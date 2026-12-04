@@ -3,6 +3,7 @@ from typing import Annotated
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.encoders import jsonable_encoder
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
@@ -287,18 +288,18 @@ async def create_personality_trait(
                 RETURNING recorded_at
                 """,
                 trait_id, request.owner_entity_id, request.trait_domain, request.trait_key,
-                json.dumps(request.trait_value, ensure_ascii=False),
-                json.dumps(request.expression_rules, ensure_ascii=False),
-                json.dumps(request.context_conditions, ensure_ascii=False),
+                json.dumps(jsonable_encoder(request.trait_value), ensure_ascii=False),
+                json.dumps(jsonable_encoder(request.expression_rules), ensure_ascii=False),
+                json.dumps(jsonable_encoder(request.context_conditions), ensure_ascii=False),
                 request.mutability, request.visibility, request.verification,
                 request.source_ref, revision, supersedes_id, principal.id,
                 request.reality_mode,
             )
             body = json.dumps(
                 {
-                    "trait_value": request.trait_value,
-                    "expression_rules": request.expression_rules,
-                    "context_conditions": request.context_conditions,
+                    "trait_value": jsonable_encoder(request.trait_value),
+                    "expression_rules": jsonable_encoder(request.expression_rules),
+                    "context_conditions": jsonable_encoder(request.context_conditions),
                 },
                 ensure_ascii=False,
             )
