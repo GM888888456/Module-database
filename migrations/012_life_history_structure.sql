@@ -132,10 +132,9 @@ CREATE TABLE life_history_coverage_history (
 );
 
 CREATE FUNCTION audit_life_history_coverage() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql AS $
 BEGIN
     IF TG_OP = 'UPDATE' THEN
-        NEW.updated_at := now();
         INSERT INTO life_history_coverage_history(
             coverage_id, operation, old_record, new_record, changed_by
         ) VALUES (
@@ -154,7 +153,7 @@ END;
 $$;
 
 CREATE TRIGGER trg_audit_life_history_coverage
-BEFORE INSERT OR UPDATE ON life_history_coverage
+AFTER INSERT OR UPDATE ON life_history_coverage
 FOR EACH ROW EXECUTE FUNCTION audit_life_history_coverage();
 
 CREATE FUNCTION reject_life_history_coverage_history_mutation() RETURNS trigger
