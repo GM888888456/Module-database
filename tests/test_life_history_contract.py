@@ -68,7 +68,9 @@ def test_enum_values_are_unique_and_stable():
 def test_coverage_ledger_has_all_age_band_track_cells_and_no_fabricated_events():
     ledger = json.loads((ROOT / "seed/life_history/shen_xinmo_coverage.json").read_text())
     assert len(ledger["cells"]) == 7 * 9
-    assert all(cell["status"] == "UNKNOWN" for cell in ledger["cells"])
+    confirmed = [cell for cell in ledger["cells"] if cell["status"] == "USER_CONFIRMED"]
+    assert {(c["age_band"], c["life_track"]) for c in confirmed} == {("23_25", "RELATIONSHIPS"), ("23_25", "MAJOR_TURNING_POINTS")}
+    assert all(cell["status"] == "UNKNOWN" for cell in ledger["cells"] if cell not in confirmed)
     assert all(cell["evidence_refs"] == [] for cell in ledger["cells"])
     assert len({(c["age_band"], c["life_track"]) for c in ledger["cells"]}) == 63
 
