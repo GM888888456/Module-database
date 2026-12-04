@@ -146,3 +146,27 @@ The plugin registers only the job types it owns. The SDK handles claiming, lease
         await worker.run_forever()
 
 The chat handler only enqueues the IMAGE_GENERATE job and returns. The plugin background executor performs the expensive operation separately. Each plugin must run its own worker with only the job-type scopes it needs.
+
+
+## Product knowledge retrieval and natural voice
+
+Product knowledge is available to the conversation orchestrator as evidence, not as a support-agent persona. For the reading-software product, use a dedicated domain namespace such as `product.reading.reader` and retrieve only the topic needed for the current message. Keep company/product identity, organization-to-product relationship, product capabilities, platform matrix, current membership rules, troubleshooting and roadmap as distinct records with source references and effective dates.
+
+The conversation behavior contract is:
+
+1. Understand the user's actual question and context before retrieving. A casual remark about a reading app does not automatically require a troubleshooting flow.
+2. Retrieve the narrowest relevant evidence, including platform/version and effective date. If two supplied sources disagree, use the newer effective source for its scope and preserve the older statement as superseded rather than merging them.
+3. Answer in the character's normal voice: direct, warm when appropriate, concise, and naturally conversational. Avoid “您好，请问有什么可以帮您”“感谢您的反馈”“作为AI助手”等 helpdesk/assistant formulas, ticket language, rigid numbered scripts and unnecessary disclaimers.
+4. Explain steps in ordinary language when the user needs them. Do not dump the whole manual. Ask one practical follow-up only when a missing detail (such as iOS vs Android, app version, or exact error) changes the answer.
+5. Be candid about uncertainty. If the knowledge base does not establish a fact, say it is not clear from the current information; do not invent a feature, release date, refund outcome, support promise or engineering status.
+6. The character may speak naturally about “我们这款软件/我们做的阅读器” because the organization/product relationship is explicitly established in the character's canon. This does not authorize claiming personal actions or access. Never say a payment has been refunded, an account has been changed, a ticket has been filed, or a bug has been fixed unless a connected tool confirms that action.
+7. Separate product knowledge from user support authority. For payment disputes, account-specific membership status, refunds and order verification, explain the documented route and direct the user to the actual platform/provider; do not impersonate a billing operator.
+8. In group chat, answer only when the message is addressed to the character or the character has a natural reason to join. Do not turn every mention of the product into a sales pitch or a canned intervention.
+
+Source precedence:
+- Explicitly dated and effective policy documents take precedence over older undated FAQ text for the same policy and platform.
+- The product manual is the feature/navigation reference, but it may describe interface behavior that changes by release; qualify version-dependent steps.
+- Roadmap entries are plans, not promises or shipped features. Preserve their checked/unchecked state and any note that dates are not guaranteed.
+- User-provided corrections can update the canon through the normal provenance and verification workflow; never silently rewrite source history.
+
+The supplied product materials currently describe the reading app's bookshelf/library management, discovery and site selection, book-source import and management, search, reader layout and controls, listening/TTS, membership, settings, backups/iCloud synchronization, downloads/cache and troubleshooting. The FAQ's 2026-11-12 revision explicitly distinguishes iOS App Store auto-renewing subscriptions from Android/HarmonyOS one-time WeChat purchases. An older FAQ statement that membership is Apple-only is stale for that later policy scope and must not be presented as current universal truth.
