@@ -4,6 +4,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from amo_data.life_history import LifeStage, required_precision
+
 
 def _require_aware_timestamps(*values: datetime | None) -> None:
     for value in values:
@@ -24,12 +26,19 @@ class ContextRetrieveRequest(BaseModel):
     time_to: datetime | None = None
     limit: int = Field(default=12, ge=1, le=50)
     include_proposed: bool = False
+    life_stages: list[Literal["PRE_PRIMARY", "PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY", "EARLY_ADULT", "POST_25", "UNKNOWN"]] = Field(default_factory=list, max_length=8)
+    life_tracks: list[Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"]] = Field(default_factory=list, max_length=9)
+    event_categories: list[Literal["IDENTITY", "EDUCATION_TRANSITION", "ACADEMIC_EXPERIENCE", "FRIENDSHIP", "FAMILY", "INTEREST", "SKILL", "WORK", "RELATIONSHIP", "HEALTH", "MILESTONE", "DAILY_LIFE", "OTHER"]] = Field(default_factory=list, max_length=13)
+    age_month_from: int | None = Field(default=None, ge=0)
+    age_month_to: int | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def validate_time_range(self):
         _require_aware_timestamps(self.time_from, self.time_to)
         if self.time_from and self.time_to and self.time_to < self.time_from:
             raise ValueError("time_to must be greater than or equal to time_from")
+        if self.age_month_from is not None and self.age_month_to is not None and self.age_month_to < self.age_month_from:
+            raise ValueError("age_month_to must be greater than or equal to age_month_from")
         return self
 
     @model_validator(mode="after")
@@ -58,6 +67,11 @@ class EvidenceItem(BaseModel):
     valid_to: datetime | None
     recorded_at: datetime
     updated_at: datetime
+    life_stage: str = "UNKNOWN"
+    life_track: str = "MAJOR_TURNING_POINTS"
+    event_category: str = "OTHER"
+    age_start_month: int | None = None
+    age_end_month: int | None = None
 
 
 class ContextRetrieveResponse(BaseModel):
@@ -74,7 +88,7 @@ class MemoryCreateRequest(BaseModel):
     title: str = Field(default="", max_length=300)
     summary: str = Field(default="", max_length=2000)
     content: str = Field(min_length=1, max_length=30000)
-    event_precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE"]
+    event_precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"]
     event_start: datetime | None = None
     event_end: datetime | None = None
     clarity: Literal["VAGUE", "PARTIAL", "CLEAR", "PRECISE", "UNKNOWN"] = "UNKNOWN"
@@ -86,12 +100,31 @@ class MemoryCreateRequest(BaseModel):
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
+    life_stage: Literal["PRE_PRIMARY", "PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY", "EARLY_ADULT", "POST_25", "UNKNOWN"] = "UNKNOWN"
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"] = "MAJOR_TURNING_POINTS"
+    event_category: Literal["IDENTITY", "EDUCATION_TRANSITION", "ACADEMIC_EXPERIENCE", "FRIENDSHIP", "FAMILY", "INTEREST", "SKILL", "WORK", "RELATIONSHIP", "HEALTH", "MILESTONE", "DAILY_LIFE", "OTHER"] = "OTHER"
+    age_start_month: int | None = Field(default=None, ge=0)
+    age_end_month: int | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def validate_event_range(self):
         _require_aware_timestamps(self.event_start, self.event_end)
         if self.event_start and self.event_end and self.event_end < self.event_start:
             raise ValueError("event_end must be greater than or equal to event_start")
+        if self.age_start_month is not None and self.age_end_month is not None and self.age_end_month < self.age_start_month:
+            raise ValueError("age_end_month must be greater than or equal to age_start_month")
+        if self.event_precision == "UNKNOWN" and (self.event_start or self.event_end):
+            raise ValueError("UNKNOWN event precision cannot include exact timestamps")
+        expected = {
+            "PRE_PRIMARY": "YEAR",
+            "PRIMARY": "TERM",
+            "MIDDLE": "TERM",
+            "HIGH": "TERM",
+            "UNIVERSITY": "MONTH",
+            "POST_25": "DAY",
+        }.get(self.life_stage)
+        if expected and self.event_precision not in {expected, "UNKNOWN"}:
+            raise ValueError(f"{self.life_stage} capture precision should be {expected} or UNKNOWN")
         return self
 
 
@@ -162,7 +195,7 @@ class TimelineEventCreateRequest(BaseModel):
     title: str = Field(min_length=1, max_length=300)
     narrative: str = Field(default="", max_length=30000)
     domain: str = Field(min_length=1, max_length=60)
-    precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE"]
+    precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"]
     start_at: datetime | None = None
     end_at: datetime | None = None
     time_label: str | None = Field(default=None, max_length=120)
@@ -173,12 +206,31 @@ class TimelineEventCreateRequest(BaseModel):
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
+    life_stage: Literal["PRE_PRIMARY", "PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY", "EARLY_ADULT", "POST_25", "UNKNOWN"] = "UNKNOWN"
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"] = "MAJOR_TURNING_POINTS"
+    event_category: Literal["IDENTITY", "EDUCATION_TRANSITION", "ACADEMIC_EXPERIENCE", "FRIENDSHIP", "FAMILY", "INTEREST", "SKILL", "WORK", "RELATIONSHIP", "HEALTH", "MILESTONE", "DAILY_LIFE", "OTHER"] = "OTHER"
+    age_start_month: int | None = Field(default=None, ge=0)
+    age_end_month: int | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def validate_timeline_range(self):
         _require_aware_timestamps(self.start_at, self.end_at)
         if self.start_at and self.end_at and self.end_at < self.start_at:
             raise ValueError("end_at must be greater than or equal to start_at")
+        if self.age_start_month is not None and self.age_end_month is not None and self.age_end_month < self.age_start_month:
+            raise ValueError("age_end_month must be greater than or equal to age_start_month")
+        if self.precision == "UNKNOWN" and (self.start_at or self.end_at):
+            raise ValueError("UNKNOWN timeline precision cannot include exact timestamps")
+        expected = {
+            "PRE_PRIMARY": "YEAR",
+            "PRIMARY": "TERM",
+            "MIDDLE": "TERM",
+            "HIGH": "TERM",
+            "UNIVERSITY": "MONTH",
+            "POST_25": "DAY",
+        }.get(self.life_stage)
+        if expected and self.precision not in {expected, "UNKNOWN"}:
+            raise ValueError(f"{self.life_stage} capture precision should be {expected} or UNKNOWN")
         return self
 
 
@@ -284,3 +336,40 @@ class RecordVerificationResponse(BaseModel):
     previous_status: str
     new_status: str
     occurred_at: datetime
+
+
+class LifeHistoryCoverageInitializeRequest(BaseModel):
+    owner_entity_id: UUID
+
+
+class LifeHistoryCoverageUpsertRequest(BaseModel):
+    owner_entity_id: UUID
+    age_band: Literal["0_2", "3_5", "6_11", "12_14", "15_17", "18_22", "23_25"]
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"]
+    coverage_status: Literal["UNKNOWN", "NOT_APPLICABLE", "PARTIAL", "SOURCED", "USER_CONFIRMED"] = "UNKNOWN"
+    evidence_refs: list[str] = Field(default_factory=list, max_length=50)
+    review_note: str = Field(default="", max_length=2000)
+
+    @model_validator(mode="after")
+    def validate_coverage_evidence(self):
+        if self.coverage_status in {"SOURCED", "USER_CONFIRMED"} and not self.evidence_refs:
+            raise ValueError("SOURCED and USER_CONFIRMED coverage require evidence_refs")
+        if self.coverage_status == "NOT_APPLICABLE" and not self.review_note.strip():
+            raise ValueError("NOT_APPLICABLE coverage requires a reason in review_note")
+        return self
+
+
+class LifeHistoryCoverageItem(BaseModel):
+    id: UUID
+    owner_entity_id: UUID
+    age_band: str
+    life_track: str
+    coverage_status: str
+    evidence_refs: list[str]
+    review_note: str
+    updated_at: datetime
+
+
+class LifeHistoryCoverageResponse(BaseModel):
+    items: list[LifeHistoryCoverageItem]
+    count: int

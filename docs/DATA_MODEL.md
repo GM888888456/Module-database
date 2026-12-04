@@ -107,3 +107,10 @@ Recommended topic domains include onboarding, navigation, library/bookshelf, dis
 
 Retrieval returns evidence and applicability metadata. The LLM chooses what is relevant and expresses it in the character's own conversational voice. Do not store polished canned support replies as personality. Do not claim to have personally processed payments, submitted tickets, changed accounts or fixed a user's device unless a tool actually did so.
 
+
+
+## Structured life-history records
+
+Migration 012 adds explicit life stage, life track, event category and age-month coordinates to timeline and memory records. The `life_history_coverage` table tracks each age-band × life-track cell independently from actual events; coverage changes are copied to an append-only history table. The Python vocabulary is centralized in `amo_data.life_history`. User precision rules are PRE_PRIMARY=YEAR, PRIMARY/MIDDLE/HIGH=TERM, UNIVERSITY=MONTH and POST_25=DAY. Ages 23–25 remain unspecified until the user defines their precision; no precision is extrapolated.
+
+The initial profile seed is `seed/life_history/shen_xinmo.json`; the separate 63-cell checklist is `seed/life_history/shen_xinmo_coverage.json`. These are controlled bootstrap inputs, not automatic production writes. The profile seed records only confirmed facts and leaves unknown school years, classes, teachers, classmates, best friends, family members and official university major name empty. The coverage ledger's UNKNOWN cells are not memories.

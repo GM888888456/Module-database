@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "subject": "沈心沫",
+  "meaning": "Coverage checklist only; these rows are not memories or claims that events occurred.",
+  "age_bands": [
+    "0_2",
+    "3_5",
+    "6_11",
+    "12_14",
+    "15_17",
+    "18_22",
+    "23_25"
+  ],
+  "life_tracks": [
+    "FAMILY_HOME",
+    "EDUCATION",
+    "FRIENDS_SOCIAL",
+    "INTERESTS_SKILLS",
+    "WORK_INDEPENDENCE",
+    "RELATIONSHIPS",
+    "DAILY_LIFE",
+    "HEALTH_DEVELOPMENT",
+    "MAJOR_TURNING_POINTS"
+  ],
+  "status_vocabulary": [
+    "UNKNOWN",
+    "NOT_APPLICABLE",
+    "PARTIAL",
+    "SOURCED",
+    "USER_CONFIRMED"
+  ],
+  "cells": [
+    {
+      "age_band": "0_2",
+      "life_track": "FAMILY_HOME",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "0_2",
+      "life_track": "EDUCATION",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "0_2",
+      "life_track": "FRIENDS_SOCIAL",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "0_2",
+      "life_track": "INTERESTS_SKILLS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "0_2",
+      "life_track": "WORK_INDEPENDENCE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "0_2",
+      "life_track": "RELATIONSHIPS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "0_2",
+      "life_track": "DAILY_LIFE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "0_2",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "0_2",
+      "life_track": "MAJOR_TURNING_POINTS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "FAMILY_HOME",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "EDUCATION",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "FRIENDS_SOCIAL",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "INTERESTS_SKILLS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "WORK_INDEPENDENCE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "RELATIONSHIPS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "DAILY_LIFE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "3_5",
+      "life_track": "MAJOR_TURNING_POINTS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "FAMILY_HOME",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "EDUCATION",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "FRIENDS_SOCIAL",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "INTERESTS_SKILLS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "WORK_INDEPENDENCE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "RELATIONSHIPS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "DAILY_LIFE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "6_11",
+      "life_track": "MAJOR_TURNING_POINTS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "FAMILY_HOME",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "EDUCATION",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "FRIENDS_SOCIAL",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "INTERESTS_SKILLS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "WORK_INDEPENDENCE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "RELATIONSHIPS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "DAILY_LIFE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "12_14",
+      "life_track": "MAJOR_TURNING_POINTS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "FAMILY_HOME",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "EDUCATION",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "FRIENDS_SOCIAL",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "INTERESTS_SKILLS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "WORK_INDEPENDENCE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "RELATIONSHIPS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "DAILY_LIFE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "15_17",
+      "life_track": "MAJOR_TURNING_POINTS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "FAMILY_HOME",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "EDUCATION",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "FRIENDS_SOCIAL",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "INTERESTS_SKILLS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "WORK_INDEPENDENCE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "RELATIONSHIPS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "DAILY_LIFE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "18_22",
+      "life_track": "MAJOR_TURNING_POINTS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "FAMILY_HOME",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "EDUCATION",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "FRIENDS_SOCIAL",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "INTERESTS_SKILLS",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "WORK_INDEPENDENCE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "RELATIONSHIPS",
+      "status": "USER_CONFIRMED",
+      "evidence_refs": [
+        "conversation:2026-12-05"
+      ],
+      "note": "",
+      "review_note": "25岁回国并与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。"
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "DAILY_LIFE",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "age_band": "23_25",
+      "life_track": "MAJOR_TURNING_POINTS",
+      "status": "USER_CONFIRMED",
+      "evidence_refs": [
+        "conversation:2026-12-05"
+      ],
+      "note": "",
+      "review_note": "25岁回国并与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ async def test_migration_ledger_and_foundation_guards():
     owner = await asyncpg.connect(OWNER_DSN)
     try:
         versions = await runtime.fetchval("SELECT count(*) FROM schema_migrations")
-        assert versions == 11
+        assert versions == 13
 
         growth_id = await runtime.fetchval(
             """
@@ -400,4 +400,162 @@ async def test_verification_events_are_append_only_and_block_foundation():
             )
     finally:
         await runtime.close()
+        await owner.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN, reason="PostgreSQL runtime DSN not configured")
+async def test_life_history_coverage_audit_is_append_only_and_rows_cannot_be_deleted():
+    runtime = await asyncpg.connect(RUNTIME_DSN)
+    try:
+        principal_id = await runtime.fetchval(
+            """
+            INSERT INTO principals(code, display_name, principal_type)
+            VALUES ($1,'Life History Coverage Test','PLUGIN')
+            RETURNING id
+            """,
+            f"life-history-coverage-{uuid4()}",
+        )
+        owner_id = await runtime.fetchval(
+            """
+            INSERT INTO entities(
+                entity_type, canonical_name, partition, visibility,
+                verification, source_type, mutability
+            ) VALUES ('PERSON',$1,'GROWTH','PRIVATE',
+                      'UNCONFIRMED','INTEGRATION_TEST','APPEND_ONLY')
+            RETURNING id
+            """,
+            f"life-history-owner-{uuid4()}",
+        )
+        coverage_id = await runtime.fetchval(
+            """
+            INSERT INTO life_history_coverage(
+                owner_entity_id, age_band, life_track, coverage_status,
+                evidence_refs, review_note, updated_by
+            ) VALUES ($1,'18_22','EDUCATION','UNKNOWN','{}','', $2)
+            RETURNING id
+            """,
+            owner_id,
+            principal_id,
+        )
+        await runtime.execute(
+            """
+            UPDATE life_history_coverage
+            SET coverage_status = 'PARTIAL',
+                evidence_refs = ARRAY['conversation:integration-test'],
+                review_note = 'Some education history is sourced',
+                updated_by = $2,
+                updated_at = now()
+            WHERE id = $1
+            """,
+            coverage_id,
+            principal_id,
+        )
+        history = await runtime.fetch(
+            """
+            SELECT operation FROM life_history_coverage_history
+            WHERE coverage_id = $1 ORDER BY id
+            """,
+            coverage_id,
+        )
+        assert [row["operation"] for row in history] == ["INSERT", "UPDATE"]
+
+        with pytest.raises(asyncpg.PostgresError):
+            await runtime.execute(
+                "DELETE FROM life_history_coverage WHERE id = $1",
+                coverage_id,
+            )
+
+        with pytest.raises(asyncpg.PostgresError):
+            await runtime.execute(
+                "UPDATE life_history_coverage_history SET operation = 'INSERT' WHERE coverage_id = $1",
+                coverage_id,
+            )
+    finally:
+        await runtime.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL bootstrap DSN not configured")
+async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_no_fake_events():
+    import json
+    from pathlib import Path
+
+    from amo_data.bootstrap_life_history import bootstrap_life_history
+
+    seed_path = Path(__file__).parents[1] / "seed" / "life_history" / "shen_xinmo.json"
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    owner = await asyncpg.connect(OWNER_DSN)
+    try:
+        first = await bootstrap_life_history(owner, seed)
+        assert first == {
+            "entities": 8,
+            "facts": 7,
+            "relationships": 7,
+            "memories": 7,
+            "coverage_cells": 63,
+        }
+
+        second = await bootstrap_life_history(owner, seed)
+        assert second == {
+            "entities": 0,
+            "facts": 0,
+            "relationships": 0,
+            "memories": 0,
+            "coverage_cells": 0,
+        }
+
+        person_id = await owner.fetchval(
+            "SELECT id FROM entities WHERE entity_type = 'PERSON' AND canonical_name = '沈心沫'"
+        )
+        coverage_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_coverage WHERE owner_entity_id = $1",
+            person_id,
+        )
+        timeline_count = await owner.fetchval(
+            "SELECT count(*) FROM timeline_events WHERE owner_entity_id = $1",
+            person_id,
+        )
+        retrieval_count = await owner.fetchval(
+            "SELECT count(*) FROM retrieval_documents WHERE entity_ids @> ARRAY[$1]::uuid[]",
+            person_id,
+        )
+        memory_count = await owner.fetchval(
+            "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1",
+            person_id,
+        )
+        proposed_wedding = await owner.fetchrow(
+            """
+            SELECT verification, visibility, life_stage, life_track
+            FROM retrieval_documents
+            WHERE domain = 'life_history.wedding'
+              AND title = '完整中式婚礼仪式流程框架（待核实实际细节）'
+            """
+        )
+        spouse_edge_count = await owner.fetchval(
+            """
+            SELECT count(*) FROM relationships
+            WHERE from_entity_id = $1 AND relation_type = 'SPOUSE_OF'
+            """,
+            person_id,
+        )
+        confirmed_coverage_count = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_coverage
+            WHERE owner_entity_id = $1 AND age_band = '23_25'
+              AND coverage_status = 'USER_CONFIRMED'
+            """,
+            person_id,
+        )
+        assert confirmed_coverage_count == 2
+        assert coverage_count == 63
+        assert timeline_count == 0
+        assert memory_count == 7
+        assert spouse_edge_count == 1
+        assert proposed_wedding["verification"] == "PROPOSED"
+        assert proposed_wedding["visibility"] == "RELATIONSHIP"
+        assert proposed_wedding["life_stage"] == "POST_25"
+        assert proposed_wedding["life_track"] == "RELATIONSHIPS"
+        assert retrieval_count >= 20
+    finally:
         await owner.close()

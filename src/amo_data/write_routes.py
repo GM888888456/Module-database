@@ -157,10 +157,11 @@ async def create_timeline_event(
                     id, owner_entity_id, title, narrative, domain, precision,
                     start_at, end_at, time_label, clarity, partition, visibility,
                     verification, confidence, source_type, source_ref, participants,
-                    details, mutability, created_by
+                    details, life_stage, life_track, event_category, age_start_month,
+                    age_end_month, mutability, created_by
                 ) VALUES (
                     $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'GROWTH',$11,$12,$13,
-                    'PLUGIN_EVENT',$14,$15,$16::jsonb,'APPEND_ONLY',$17
+                    'PLUGIN_EVENT',$14,$15,$16::jsonb,$17,$18,$19,$20,$21,'APPEND_ONLY',$22
                 )
                 RETURNING recorded_at
                 """,
@@ -168,7 +169,8 @@ async def create_timeline_event(
                 request.domain, request.precision, request.start_at, request.end_at,
                 request.time_label, request.clarity, request.visibility,
                 request.verification, request.confidence, request.source_ref,
-                participants, json.dumps(request.details), principal.id,
+                participants, json.dumps(request.details), request.life_stage, request.life_track,
+                request.event_category, request.age_start_month, request.age_end_month, principal.id,
             )
             for entity_id in participants:
                 await conn.execute(
@@ -184,12 +186,15 @@ async def create_timeline_event(
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
-                    confidence, mutability
-                ) VALUES ('TIMELINE',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY')
+                    confidence, mutability, life_stage, life_track, event_category,
+                    age_start_month, age_end_month
+                ) VALUES ('TIMELINE',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY',$12,$13,$14,$15,$16)
                 """,
                 event_id, request.domain, request.title, request.narrative,
                 request.visibility, request.verification, request.source_ref,
                 participants, request.start_at, request.end_at, request.confidence,
+                request.life_stage, request.life_track, request.event_category,
+                request.age_start_month, request.age_end_month,
             )
             await conn.execute(
                 """
@@ -255,10 +260,12 @@ async def create_memory(
                     event_precision, event_start, event_end, clarity, importance,
                     emotional_context, participants, partition, visibility, verification,
                     confidence, source_type, source_ref, created_by, idempotency_key,
-                    request_hash, revision, mutability
+                    request_hash, revision, life_stage, life_track, event_category,
+                    age_start_month, age_end_month, mutability
                 ) VALUES (
                     $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,
-                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,$19,$20,$21,1,'APPEND_ONLY'
+                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,$19,$20,$21,1,
+                    $22,$23,$24,$25,$26,'APPEND_ONLY'
                 )
                 ON CONFLICT (owner_entity_id, idempotency_key)
                     WHERE idempotency_key IS NOT NULL
@@ -270,7 +277,8 @@ async def create_memory(
                 request.event_start, request.event_end, request.clarity, request.importance,
                 json.dumps(request.emotional_context), participants, request.visibility,
                 request.verification, request.confidence, request.source_ref, principal.id,
-                request.idempotency_key, request_hash,
+                request.idempotency_key, request_hash, request.life_stage, request.life_track,
+                request.event_category, request.age_start_month, request.age_end_month,
             )
             if row is None:
                 existing = await conn.fetchrow(
@@ -293,13 +301,16 @@ async def create_memory(
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
-                    confidence, mutability
-                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY')
+                    confidence, mutability, life_stage, life_track, event_category,
+                    age_start_month, age_end_month
+                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY',$12,$13,$14,$15,$16)
                 """,
                 memory_id, request.domain, request.title or request.memory_type,
                 " ".join([request.summary, request.content]).strip(),
                 request.visibility, request.verification, request.source_ref,
                 participants, request.event_start, request.event_end, request.confidence,
+                request.life_stage, request.life_track, request.event_category,
+                request.age_start_month, request.age_end_month,
             )
             await conn.execute(
                 """

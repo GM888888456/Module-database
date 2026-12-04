@@ -1,0 +1,109 @@
+# Life-history schema and memory curation rules
+
+## Purpose
+
+The 0–25 life history is a structured, source-backed knowledge graph, not a generated biography paragraph. The canonical store remains the shared PostgreSQL data platform. This schema adds life-stage, track, category and age coordinates to the existing timeline/memory records, plus a separate age-band × track coverage ledger.
+
+## User-defined timeline precision
+
+| Stage | Required precision |
+|---|---|
+| Before primary school | YEAR |
+| Primary school | TERM |
+| Middle school | TERM |
+| High school | TERM |
+| University | MONTH |
+| After age 25 | DAY |
+| Ages 23–25 | Not specified; do not infer |
+
+A stage's required precision is a capture rule, not permission to invent a date. If only a school sequence is known, store the school sequence without fabricated attendance dates.
+
+## Canonical classification
+
+- Life stage: PRE_PRIMARY, PRIMARY, MIDDLE, HIGH, UNIVERSITY, EARLY_ADULT, POST_25, UNKNOWN.
+- Life track: FAMILY_HOME, EDUCATION, FRIENDS_SOCIAL, INTERESTS_SKILLS, WORK_INDEPENDENCE, RELATIONSHIPS, DAILY_LIFE, HEALTH_DEVELOPMENT, MAJOR_TURNING_POINTS.
+- Event category: IDENTITY, EDUCATION_TRANSITION, ACADEMIC_EXPERIENCE, FRIENDSHIP, FAMILY, INTEREST, SKILL, WORK, RELATIONSHIP, HEALTH, MILESTONE, DAILY_LIFE, OTHER.
+- Coverage state: UNKNOWN, NOT_APPLICABLE, PARTIAL, SOURCED, USER_CONFIRMED.
+
+The coverage ledger is not the biography. UNKNOWN means evidence has not yet been collected. NOT_APPLICABLE requires an explicit reason. A populated placeholder never counts as an event.
+
+## Confirmed initial profile
+
+The machine-readable seed at seed/life_history/shen_xinmo.json contains only the currently confirmed profile, Japanese proficiency, education sequence, university and computer-related major direction, and the organization/product relationship. It deliberately leaves dates, class numbers, teachers, classmates, best friends, family member names and the official major name empty.
+
+Do not reintroduce superseded persona details or any background the user explicitly removed from the current沈心沫 canon. Do not store an identity-number string that was previously described as fabricated.
+
+## Chat-to-memory write pipeline
+
+1. **Extract** a candidate fact, event, person or relationship from a conversation. Do not store every utterance.
+2. **Resolve entities** using canonical names and aliases. If identity resolution is ambiguous, keep the candidate unresolved.
+3. **Classify** life stage, track, event category, temporal precision and visibility.
+4. **Anchor time** only from explicit dates, ages, school terms or unambiguous user statements. Do not calculate school years from a birth date unless the user confirms the mapping.
+5. **Attach provenance**: source type, source reference, recorded time, source wording and whether the information is first-hand recollection, user confirmation, tool observation or inference.
+6. **Detect duplicates and conflicts** before writing. A new value that contradicts an active singleton fact becomes DISPUTED and opens a conflict; it does not overwrite the old value.
+7. **Set lifecycle**: explicit user confirmation → CONFIRMED_BY_USER; traceable recollection not yet confirmed → UNCONFIRMED/SOURCED; model-generated possibility → PROPOSED; derivation → INFERRED with links.
+8. **Write transactionally**: append the memory/event, participant links, retrieval projection, audit event and coverage update in one transaction. A failed sub-step must roll back the whole write.
+9. **Revise append-only**: corrections create a new revision linked by supersedes_id. Preserve old content and verification history.
+10. **Retrieve narrowly**: select only relevant memories by stage/time, people, school, track, visibility and verification. Do not inject the entire biography into every turn.
+
+## High-risk and identity facts
+
+Identity documents, exact identifiers, health details, legal matters, family identity, school records and intimate relationships must not be inferred. Keep the minimum necessary data, respect visibility, and require explicit user confirmation before elevating a candidate into the confirmed canon.
+
+## Coverage reporting
+
+Report coverage per age band × life track and separately report actual event counts by verification state, provenance completeness, temporal precision and unresolved conflicts. A band is complete only when every applicable track has adequate sourced/confirmed evidence and there are no unresolved conflicts. Do not report a percentage based on placeholder rows.
+
+
+## API surface
+
+- `POST /v1/life-history/coverage/initialize` creates the 63 UNKNOWN coverage cells idempotently for an existing owner entity.
+- `GET /v1/life-history/coverage/{owner_entity_id}` reads the private coverage matrix.
+- `PUT /v1/life-history/coverage` updates one age-band × track cell with provenance/reason validation and an append-only history entry.
+- `POST /v1/context/retrieve` accepts optional life_stages, life_tracks, event_categories, age_month_from and age_month_to filters.
+
+Coverage reads require private read scope and the life_history domain read scope. Writes require timeline write scope plus the life_history domain write scope. USER_CONFIRMED coverage additionally requires the explicit verification and user-confirmation scopes. Confirmed coverage cannot be downgraded by an ordinary runtime principal. Coverage rows cannot be deleted; use NOT_APPLICABLE with a reason or an authorized revision.
+
+
+## Controlled seed bootstrap
+
+`python -m amo_data.bootstrap_life_history` loads the confirmed JSON seed through the migration/bootstrap database credential. It checks bootstrap-role membership, writes FOUNDATION entities/facts/relationships and retrieval projections in one transaction, initializes the 63 UNKNOWN coverage cells, and records an audit event. It is idempotent and fails closed on seed drift. It deliberately creates no timeline event where a date or actual remembered event is unknown. The CI integration test runs it twice against PostgreSQL 16 and verifies no duplicate records and no invented timeline events.
+
+
+## Relationship, shared reading and marriage memory
+
+The relationship seed `seed/life_history/shen_xinmo_relationship.json` records the user-confirmed childhood-friends-to-spouses arc:
+- They grew up together and shared reading.
+- After middle school, the user entered a vocational school while Shen Xinmo continued to Tongren No. 1 High School.
+- Shen Xinmo later studied a computer-related subject at Ochanomizu University.
+- At age 25 she returned to China and married the user.
+
+The exact first-meeting scene, book titles, vocational-school name, contact pattern during the years apart, romance start date, return date and marriage date remain unresolved. Do not fabricate them.
+
+## Interests and skills
+
+`seed/life_history/shen_xinmo_interests.json` separates confirmed reading/language/education/entrepreneurship facts from unknown hobby domains. Studying computer science does not automatically prove a particular programming language or hobby. Founding a company does not establish a specific technical skill stack.
+
+## Full Chinese wedding memory
+
+`seed/life_history/shen_xinmo_wedding.json` stores the confirmed wedding style and a complete traditional ceremony framework: pre-wedding six-rites-inspired stages, wedding-day迎亲/出阁/敬茶/拜堂/结发合卺/婚宴/洞房礼, and post-wedding回门/anniversary memory. The framework is explicitly PROPOSED until the exact customs and lived details are supplied. Local Tujia/Dejiang customs are not assumed. Keep the wedding date, venue, outfits, participants, vows, menu, gifts, ritual choices, photos and emotional details as first-class retrievable memories once confirmed.
+
+
+## 0–25 detailed timeline scaffold
+
+`seed/life_history/shen_xinmo_timeline_0_25.json` contains 81 chronological capture slots:
+- 6 annual slots before primary school;
+- 12 primary-school semester slots;
+- 6 middle-school semester slots;
+- 6 high-school semester slots;
+- 48 university month slots;
+- 2 age-23/24 slots whose precision remains unspecified, plus an age-25 slot using day-level capture precision.
+
+Every period has nine life-track subslots (729 in total) for family/home, education, friends/social, interests/skills, work/independence, relationships, daily life, health/development and turning points. These are capture slots, not fabricated memories. School names and the university major direction are attached only where confirmed. Each event must later be linked to a source-backed record.
+
+
+## Current confirmed relationship and memory scope
+
+The current seed contains five confirmed relationship milestones: childhood friendship, shared reading, post-middle-school education divergence, Japanese university study and age-25 return/marriage. It also contains one confirmed complete-Chinese-wedding style memory and a separate PROPOSED ceremony framework. The interests file records Japanese proficiency, computer-related education, entrepreneurship and shared reading; all other interest/habit/cooking categories remain UNKNOWN.
+
+The 0–25 scaffold contains 81 periods and 729 life-track subslots. The 63-cell age-band coverage ledger has two USER_CONFIRMED cells for age-25 relationships and major turning points; 61 cells remain UNKNOWN. This is a capture framework, not a claim that 0–25 memories are complete.

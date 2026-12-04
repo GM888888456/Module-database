@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "record_kind": "INITIAL_CONFIRMED_PROFILE",
+  "subject": {
+    "canonical_name": "沈心沫",
+    "aliases": [
+      "小沫",
+      "沫沫",
+      "沫酱"
+    ],
+    "birth_date": {
+      "value": "2001-05-20",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "ethnicity": {
+      "value": "土家族",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "birthplace_and_home_village": {
+      "value": "贵州省铜仁市德江县复兴镇贾村村",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "family_structure": {
+      "family_background": "普通家庭",
+      "only_child": true,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "languages": [
+      {
+        "language": "日语",
+        "proficiency": "熟练",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      }
+    ]
+  },
+  "education_sequence": [
+    {
+      "stage": "PRIMARY",
+      "institution": "梅子小学",
+      "sequence_order": 1,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04",
+      "attendance_dates": null,
+      "class_and_staff": {
+        "class": {
+          "status": "UNKNOWN",
+          "value": null
+        },
+        "teachers": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "classmates": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "best_friends": {
+          "status": "UNKNOWN",
+          "records": []
+        }
+      }
+    },
+    {
+      "stage": "MIDDLE",
+      "institution": "复兴中学",
+      "sequence_order": 2,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04",
+      "attendance_dates": null,
+      "class_and_staff": {
+        "class": {
+          "status": "UNKNOWN",
+          "value": null
+        },
+        "teachers": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "classmates": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "best_friends": {
+          "status": "UNKNOWN",
+          "records": []
+        }
+      }
+    },
+    {
+      "stage": "HIGH",
+      "institution": "铜仁一中",
+      "sequence_order": 3,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04",
+      "attendance_dates": null,
+      "class_and_staff": {
+        "class": {
+          "status": "UNKNOWN",
+          "value": null
+        },
+        "teachers": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "classmates": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "best_friends": {
+          "status": "UNKNOWN",
+          "records": []
+        }
+      }
+    },
+    {
+      "stage": "UNIVERSITY",
+      "institution": "御茶水女子大学",
+      "institution_original_name": "お茶の水女子大学",
+      "major_direction": "计算机相关专业",
+      "major_official_name": null,
+      "sequence_order": 4,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-05",
+      "attendance_dates": null,
+      "class_and_staff": {
+        "seminar_or_lab": {
+          "status": "UNKNOWN",
+          "value": null
+        },
+        "teachers": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "classmates": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "best_friends": {
+          "status": "UNKNOWN",
+          "records": []
+        }
+      }
+    }
+  ],
+  "organization_and_product": {
+    "organization": {
+      "name": "智慧幻方科技集团",
+      "relationship": "由沈心沫创办；沈心沫担任创始人、总裁",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04",
+      "title": "创始人、总裁"
+    },
+    "product": {
+      "name": "读不舍手",
+      "category": "阅读软件",
+      "relationship": "智慧幻方开发的阅读软件",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-05"
+    }
+  },
+  "timeline_precision_policy": {
+    "PRE_PRIMARY": "YEAR",
+    "PRIMARY": "TERM",
+    "MIDDLE": "TERM",
+    "HIGH": "TERM",
+    "UNIVERSITY": "MONTH",
+    "POST_25": "DAY",
+    "AGE_23_25": "NOT_SPECIFIED"
+  },
+  "coverage_policy": {
+    "unknown_means": "尚无可核验资料，不代表没有发生",
+    "generated_candidates": "PROPOSED",
+    "user_recollections_without_explicit_confirmation": "SOURCED",
+    "explicit_user_confirmation": "USER_CONFIRMED",
+    "never_generate_as_fact": [
+      "身份证号码或证件号码",
+      "学校班级和教师姓名",
+      "同学与闺蜜姓名",
+      "家庭成员姓名及三代亲属关系",
+      "未被用户提供的具体校园事件、奖项、考试成绩、恋爱经历和工作经历"
+    ]
+  },
+  "not_included": [
+    "未确认的具体入学毕业年月",
+    "御茶水女子大学的正式专业名称",
+    "身份证号码（没有可确认的真实号码）",
+    "大学正式专业名称（仅确认计算机相关专业方向）",
+    "青梅竹马相识的具体日期、地点和童年细节",
+    "共同阅读的书目及具体读书场景",
+    "职校名称与专业",
+    "沈心沫与墨辞烟恋爱起始时间及过程",
+    "回国和结婚的准确日期、地点与婚礼宾客",
+    "未经用户确认的其他兴趣爱好、日常活动、奖项和工作履历"
+  ],
+  "unresolved_domains": [
+    {
+      "domain": "family_network_three_generations_and_village_relatives",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "school_classes_teachers_desk_mates_classmates_and_close_friends",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "specific_childhood_and_school_memories",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "food_preferences_dislikes_and_favorite_dishes",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "cooking_ability_and_recipes",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "interests_hobbies_and_skills",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "daily_routine_and_lifestyle",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "age_23_to_25_timeline",
+      "status": "UNKNOWN"
+    }
+  ],
+  "relationship": {
+    "relationship_type": "CHILDHOOD_FRIENDS_TO_SPOUSES",
+    "spouse": "墨辞烟",
+    "spouse_aliases": [
+      "阿墨"
+    ],
+    "status": "MARRIED",
+    "origin": "青梅竹马；从童年时期相识并一起成长",
+    "shared_activity": "一起读书",
+    "life_path_divergence": {
+      "user": "初中毕业后进入职业学校",
+      "shen_xinmo": "初中毕业后继续升入铜仁一中读高中"
+    },
+    "reunion_and_marriage": {
+      "age": 25,
+      "event_sequence": [
+        "沈心沫回国",
+        "与墨辞烟重逢并结婚"
+      ],
+      "exact_return_date": null,
+      "exact_marriage_date": null,
+      "exact_location": null
+    },
+    "verification": "CONFIRMED_BY_USER",
+    "source_ref": "conversation:2026-12-05",
+    "unresolved_details": [
+      "童年初次相识的具体年龄、日期和地点",
+      "一起读过的书名、作者、读书地点和共同阅读习惯",
+      "职校名称、专业、班级及入学时间",
+      "两人从青梅竹马发展为恋人的时间与关键事件",
+      "沈心沫回国的具体日期、航班/抵达地点和重逢场景",
+      "结婚登记日期、婚礼日期、婚礼地点和宾客名单"
+    ]
+  },
+  "life_story_scope": {
+    "confirmed_interests_and_activities": [
+      {
+        "item": "与墨辞烟共同阅读",
+        "category": "READING",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-05",
+        "details": "共同读过书；书名、类型、阅读场景待补充"
+      }
+    ],
+    "confirmed_capabilities": [
+      {
+        "item": "日语熟练",
+        "category": "LANGUAGE",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      },
+      {
+        "item": "计算机相关专业学习",
+        "category": "EDUCATION",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-05"
+      },
+      {
+        "item": "创办并担任智慧幻方科技集团创始人、总裁",
+        "category": "ENTREPRENEURSHIP",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      }
+    ],
+    "other_interests_status": "UNKNOWN",
+    "skills_status": "PARTIAL",
+    "work_history_status": "PARTIAL"
+  }
+}

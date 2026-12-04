@@ -10,7 +10,7 @@ All plugin-to-data traffic goes through the authenticated HTTP API. Only the ser
 
 - GET /health/live
 - GET /health/ready
-- POST /v1/context/retrieve
+- POST /v1/context/retrieve (supports optional life-stage, life-track, event-category and age-month filters)
 - POST /v1/entities
 - POST /v1/facts
 - POST /v1/relationships
@@ -19,6 +19,7 @@ All plugin-to-data traffic goes through the authenticated HTTP API. Only the ser
 - POST /v1/schedules and PATCH /v1/schedules/{schedule_id}
 - POST /v1/jobs, /v1/jobs/claim, /v1/jobs/{job_id}/heartbeat, /v1/jobs/{job_id}/complete and /v1/jobs/{job_id}/fail
 - POST /v1/records/{record_type}/{record_id}/verification
+- POST /v1/life-history/coverage/initialize, GET /v1/life-history/coverage/{owner_entity_id}, PUT /v1/life-history/coverage
 
 Write endpoints create GROWTH records only. Foundation data must be loaded through the controlled bootstrap path using the migration/owner credential. Runtime plugin tokens cannot self-declare foundation trust or verification as user-confirmed.
 
@@ -38,6 +39,7 @@ Common read scopes:
 The context request may include an explicit `visibility` filter and a `scope_type`. The API rejects any requested visibility not granted to the caller; it never treats a request filter as an authorization grant. Private retrieval uses `scope_type=PRIVATE` and the owner entity in `entity_ids`. Group retrieval must use `scope_type=GROUP` plus the registered group UUID in `scope_entity_id`; the server ignores `entity_ids` for group scope and anchors only to that group entity. Request only `GROUP` and `PUBLIC` in group scope. Never include the bot owner entity as a group anchor: entity matching is overlap-based, so doing so would make memories from other groups match. Private retrieval must not request `GROUP` visibility.
 
 Common write scopes:
+- data:write:life_history domain access uses data:write:timeline plus data:write:domain:life_history; USER_CONFIRMED coverage additionally requires data:verify:domain:life_history and data:confirm:user.
 - data:write:entity
 - data:write:fact
 - data:write:memory

@@ -39,18 +39,10 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 
 ## Current verified baseline
 
-Latest source verification: commit `1e6bbc19d9a2068741b61ed1c15301b4001fd5a2` adds migration 011 for memory revision lineage and idempotency, plus the audited `POST /v1/memories` endpoint. GitHub Actions completed successfully with PostgreSQL 16 migration, compile and test steps. This is CI verification only; it does not mean migration 011 has been applied to the production database.
+Latest verified life-history checkpoint: commit `adee794b0aa8db89e5e03d9401b276a1461afbf8`. GitHub Actions run `47450551272` passed: PostgreSQL 16 applied migrations 001–013, Python compile passed, and **48 tests passed** (one non-failing warning). These are CI results only; migrations and seed data have not been applied to production.
 
-- PostgreSQL 16 migrations 001–010 applied successfully in CI.
-- 27 unit, SDK and PostgreSQL integration tests passed on commit 47e5b33.
-- Verified runtime credentials cannot insert or mutate FOUNDATION records.
-- Verified APPEND_ONLY records reject runtime updates.
-- Verified confirmation history is append-only and runtime cannot verify foundation records.
-- Initial authenticated retrieval and create APIs exist for entities, facts, relationships, timeline events and memories.
-- Dynamic schedule API and scheduler engine support IANA timezones, exceptions and SKIP/CATCH_UP policies.
-- Async job API supports idempotent enqueue, scoped claim, unique lease tokens, heartbeat, completion, retry and dead-letter handling. The shared SDK includes a plugin-owned worker loop with lease heartbeats.
-- Shared Python SDK is tested independently of the service database.
+The initial confirmed profile, relationship history and wedding memory framework are represented in versioned seed files. The 0–25 capture scaffold has 81 periods and 729 life-track cells. Of the 63 age-band × track coverage cells, two (age 25 relationships and major turning points) are user-confirmed; the remaining 61 are UNKNOWN. The bootstrap command can load the confirmed profile, relationship and wedding memories idempotently, but it has not been run against production.
 
-This is a verified development baseline, **not yet a production-ready cognitive platform**. Full update/supersession workflows, complete persona/context retrieval, plugin-side worker integration, image/voice provider adapters, outbox delivery, backup/restore, production network wiring and five-plugin integration tests remain outstanding.
+This is a verified development baseline, **not yet a production-ready cognitive platform**. The detailed 0–25 life-history corpus remains incomplete. Food/cooking, habits, family network, classmates, teachers, close friends and specific school memories still need source-backed detail. Chat-to-memory extraction, conflict review, user confirmation/revision workflow, Terminal retrieval integration and five-plugin integration remain outstanding.
 
 See docs/ARCHITECTURE.md, docs/DATA_MODEL.md, docs/PLUGIN_INTEGRATION.md and docs/ROADMAP.md.
