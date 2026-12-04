@@ -5030,7 +5030,7 @@
         "age_year": 25,
         "label": "25岁阶段"
       },
-      "precision": "UNSPECIFIED",
+      "precision": "DAY",
       "institution": null,
       "major_direction": null,
       "status": "UNKNOWN",
@@ -5082,7 +5082,7 @@
           "event_ids": []
         }
       ],
-      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+      "note": "25岁阶段按日记录；当前只确认回国与结婚，具体日期仍未知。"
     }
   ],
   "completion_rule": "只有存在可追溯来源的真实经历才可填充；未确认的班级、老师、同桌、同学、闺蜜、兴趣、活动、奖项和生活细节保持UNKNOWN。"
