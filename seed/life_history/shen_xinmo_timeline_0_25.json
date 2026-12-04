@@ -10,7 +10,9 @@
     "high": "TERM",
     "university": "MONTH",
     "age_23_25": "UNSPECIFIED",
-    "post_25": "DAY"
+    "post_25": "DAY",
+    "age_23_24": "UNSPECIFIED",
+    "age_25_and_after": "DAY"
   },
   "confirmed_education_sequence": [
     "梅子小学",
