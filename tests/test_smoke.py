@@ -1,4 +1,6 @@
 from amo_data.main import app
+from amo_data.routes import router as read_router
+from amo_data.write_routes import router as write_router
 from amo_data.schemas import ContextRetrieveRequest
 
 
@@ -46,8 +48,9 @@ def test_context_request_bounds_result_limit():
 
 def test_memory_create_route_is_registered_once_and_uses_idempotent_handler():
     routes = [
-        route for route in app.routes
-        if getattr(route, "path", None) == "/v1/memories"
+        route for router in (read_router, write_router)
+        for route in router.routes
+        if getattr(route, "path", None) == "/memories"
         and "POST" in (getattr(route, "methods", set()) or set())
     ]
     assert len(routes) == 1
