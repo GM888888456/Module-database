@@ -134,3 +134,36 @@ def test_api_schemas_enforce_stage_precision_and_age_order():
             event_precision="YEAR",
             life_stage="UNIVERSITY",
         )
+
+
+def test_coverage_status_requires_provenance_or_reason():
+    import pytest
+    from pydantic import ValidationError
+    from uuid import uuid4
+
+    from amo_data.schemas import LifeHistoryCoverageUpsertRequest
+
+    with pytest.raises(ValidationError):
+        LifeHistoryCoverageUpsertRequest(
+            owner_entity_id=uuid4(),
+            age_band="18_22",
+            life_track="EDUCATION",
+            coverage_status="SOURCED",
+        )
+
+    with pytest.raises(ValidationError):
+        LifeHistoryCoverageUpsertRequest(
+            owner_entity_id=uuid4(),
+            age_band="0_2",
+            life_track="FAMILY_HOME",
+            coverage_status="NOT_APPLICABLE",
+        )
+
+    accepted = LifeHistoryCoverageUpsertRequest(
+        owner_entity_id=uuid4(),
+        age_band="18_22",
+        life_track="EDUCATION",
+        coverage_status="SOURCED",
+        evidence_refs=["conversation:2026-12-05"],
+    )
+    assert accepted.coverage_status == "SOURCED"
