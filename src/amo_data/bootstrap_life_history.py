@@ -5,6 +5,7 @@ It deliberately creates no dated timeline events for unknown school years or
 unprovided childhood experiences.
 """
 import asyncio
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -292,11 +293,17 @@ async def _upsert_retrieval_document(
     body: str,
     entity_ids: list,
     source_ref: str,
+    life_stage: str = "UNKNOWN",
+    life_track: str = "MAJOR_TURNING_POINTS",
+    event_category: str = "OTHER",
+    age_start_month: int | None = None,
+    age_end_month: int | None = None,
 ) -> None:
     existing = await conn.fetchrow(
         """
         SELECT domain, title, body, partition, visibility, verification,
-               source_ref, entity_ids, mutability
+               source_ref, entity_ids, mutability, life_stage, life_track,
+               event_category, age_start_month, age_end_month
         FROM retrieval_documents
         WHERE source_type = $1 AND source_id = $2
         """,
@@ -314,6 +321,11 @@ async def _upsert_retrieval_document(
             "source_ref": source_ref,
             "entity_ids": entity_ids,
             "mutability": MUTABILITY,
+            "life_stage": life_stage,
+            "life_track": life_track,
+            "event_category": event_category,
+            "age_start_month": age_start_month,
+            "age_end_month": age_end_month,
         }
         actual = dict(existing)
         if any(actual[key] != value for key, value in expected.items()):
@@ -326,8 +338,9 @@ async def _upsert_retrieval_document(
         """
         INSERT INTO retrieval_documents(
             source_type, source_id, domain, title, body, partition, visibility,
-            verification, source_ref, entity_ids, mutability
-        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+            verification, source_ref, entity_ids, mutability, life_stage,
+            life_track, event_category, age_start_month, age_end_month
+        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
         """,
         source_type,
         source_id,
@@ -340,12 +353,103 @@ async def _upsert_retrieval_document(
         source_ref,
         entity_ids,
         MUTABILITY,
+        life_stage,
+        life_track,
+        event_category,
+        age_start_month,
+        age_end_month,
     )
+
+
+async def _get_or_create_memory(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    owner_name: str,
+    memory_key: str,
+    memory_type: str,
+    domain: str,
+    title: str,
+    summary: str,
+    content: str,
+    event_precision: str,
+    life_stage: str,
+    life_track: str,
+    event_category: str,
+    age_start_month: int | None,
+    age_end_month: int | None,
+    participants: list,
+    verification: str,
+    source_ref: str,
+    importance: int = 80,
+    clarity: str = "CLEAR",
+) -> tuple[Any, bool]:
+    payload = {
+        "memory_type": memory_type, "domain": domain, "title": title,
+        "summary": summary, "content": content, "event_precision": event_precision,
+        "life_stage": life_stage, "life_track": life_track,
+        "event_category": event_category, "age_start_month": age_start_month,
+        "age_end_month": age_end_month, "participants": [str(x) for x in participants],
+        "verification": verification, "source_ref": source_ref,
+    }
+    request_hash = hashlib.sha256(_dump(payload).encode("utf-8")).hexdigest()
+    row = await conn.fetchrow(
+        """
+        SELECT id, request_hash, verification FROM memory_items
+        WHERE owner_entity_id = $1 AND idempotency_key = $2
+        """,
+        owner_id, memory_key,
+    )
+    if row:
+        if row["request_hash"] != request_hash or row["verification"] != verification:
+            raise RuntimeError(f"memory seed drift requires reviewed revision: {memory_key}")
+        memory_id = row["id"]
+        await _upsert_retrieval_document(
+            conn, source_type="MEMORY", source_id=memory_id, domain=domain,
+            title=title, body=f"{owner_name} · {summary} · {content}",
+            entity_ids=[owner_id, *participants], source_ref=source_ref,
+            life_stage=life_stage, life_track=life_track,
+            event_category=event_category, age_start_month=age_start_month,
+            age_end_month=age_end_month,
+        )
+        return memory_id, False
+
+    memory_id = uuid4()
+    source_type = "USER_CONFIRMED_SEED" if verification == VERIFICATION else "PROPOSED_SEED"
+    await conn.execute(
+        """
+        INSERT INTO memory_items(
+            id, owner_entity_id, memory_type, domain, title, summary, content,
+            event_precision, clarity, importance, participants, partition,
+            visibility, verification, source_type, source_ref, mutability,
+            idempotency_key, request_hash, life_stage, life_track, event_category,
+            age_start_month, age_end_month
+        ) VALUES (
+            $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'GROWTH','RELATIONSHIP',
+            $12,$13,$14,'APPEND_ONLY',$15,$16,$17,$18,$19,$20,$21
+        )
+        """,
+        memory_id, owner_id, memory_type, domain, title, summary, content,
+        event_precision, clarity, importance, participants, verification,
+        source_type, source_ref, memory_key, request_hash, life_stage, life_track,
+        event_category, age_start_month, age_end_month,
+    )
+    await _upsert_retrieval_document(
+        conn, source_type="MEMORY", source_id=memory_id, domain=domain,
+        title=title, body=f"{owner_name} · {summary} · {content}",
+        entity_ids=[owner_id, *participants], source_ref=source_ref,
+        life_stage=life_stage, life_track=life_track,
+        event_category=event_category, age_start_month=age_start_month,
+        age_end_month=age_end_month,
+    )
+    return memory_id, True
 
 
 async def bootstrap_life_history(
     conn: asyncpg.Connection,
     seed: dict[str, Any],
+    relationship_seed: dict[str, Any] | None = None,
+    wedding_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -354,7 +458,7 @@ async def bootstrap_life_history(
     if not allowed:
         raise PermissionError("bootstrap requires membership in amo_data_bootstrap")
 
-    created = {"entities": 0, "facts": 0, "relationships": 0, "coverage_cells": 0}
+    created = {"entities": 0, "facts": 0, "relationships": 0, "memories": 0, "coverage_cells": 0}
     async with conn.transaction():
         subject = seed["subject"]
         person_id, fresh = await _get_or_create_entity(
@@ -451,6 +555,84 @@ async def bootstrap_life_history(
         )
         created["relationships"] += int(fresh)
 
+        relationship_seed = relationship_seed or json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_relationship.json").read_text(encoding="utf-8"))
+        wedding_seed = wedding_seed or json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_wedding.json").read_text(encoding="utf-8"))
+
+        spouse_name = relationship_seed["participants"][1]["canonical_name"]
+        spouse_aliases = [relationship_seed["participants"][1].get("alias", "阿墨")]
+        spouse_id, fresh = await _get_or_create_entity(
+            conn, entity_type="PERSON", name=spouse_name, aliases=spouse_aliases,
+            attributes={"relationship_context": "用户本人；沈心沫的丈夫"},
+            source_ref=relationship_seed["provenance"]["source_ref"],
+        )
+        created["entities"] += int(fresh)
+        _, fresh = await _get_or_create_relationship(
+            conn, from_id=person_id, to_id=spouse_id,
+            relation_type="SPOUSE_OF",
+            attributes={
+                "relationship_type": relationship_seed["relationship_type"],
+                "origin": relationship_seed["canonical_summary"],
+                "status": "MARRIED",
+            },
+            source_ref=relationship_seed["provenance"]["source_ref"],
+        )
+        created["relationships"] += int(fresh)
+
+        for milestone in relationship_seed["milestones"]:
+            temporal = milestone["time"]
+            precision = temporal.get("precision", "UNKNOWN")
+            if precision == "UNKNOWN":
+                precision = "YEAR"
+            _, fresh = await _get_or_create_memory(
+                conn, owner_id=person_id, owner_name=subject["canonical_name"],
+                memory_key=f"shen-xinmo:{milestone['id']}",
+                memory_type="LIFE_EVENT", domain="life_history.relationships",
+                title=milestone["title"], summary=milestone["summary"],
+                content=_dump({"unknowns": milestone.get("unknowns", []), "time": temporal}),
+                event_precision=precision,
+                life_stage=milestone["life_stage"],
+                life_track=milestone["life_track"],
+                event_category=milestone["event_category"],
+                age_start_month=temporal.get("age_start_month"),
+                age_end_month=temporal.get("age_end_month"),
+                participants=[spouse_id], verification=VERIFICATION,
+                source_ref=milestone["source_ref"],
+                importance=95 if milestone["id"] in {"REL-001", "REL-005"} else 85,
+            )
+            created["memories"] += int(fresh)
+
+        wedding_source = wedding_seed["provenance"]["source_ref"]
+        wedding_anchor = wedding_seed["timeline_anchor"]
+        _, fresh = await _get_or_create_memory(
+            conn, owner_id=person_id, owner_name=subject["canonical_name"],
+            memory_key="shen-xinmo:wedding:confirmed-style",
+            memory_type="LIFE_EVENT", domain="life_history.wedding",
+            title="沈心沫与墨辞烟的完整中式婚礼",
+            summary="沈心沫25岁回国后与墨辞烟结婚，婚礼设定为完整中式婚礼。",
+            content=_dump({"confirmed_facts": wedding_seed["confirmed_facts"], "timeline_anchor": wedding_anchor}),
+            event_precision="DAY", life_stage="POST_25",
+            life_track="RELATIONSHIPS", event_category="MILESTONE",
+            age_start_month=300, age_end_month=311,
+            participants=[spouse_id], verification=VERIFICATION,
+            source_ref=wedding_source, importance=100,
+        )
+        created["memories"] += int(fresh)
+
+        _, fresh = await _get_or_create_memory(
+            conn, owner_id=person_id, owner_name=subject["canonical_name"],
+            memory_key="shen-xinmo:wedding:ceremony-framework",
+            memory_type="WEDDING_CEREMONY_FRAMEWORK", domain="life_history.wedding",
+            title="完整中式婚礼仪式流程框架（待核实实际细节）",
+            summary="包含婚前六礼框架、迎亲、出阁、敬茶、拜堂、结发合卺、婚宴、洞房礼及回门。",
+            content=_dump(wedding_seed["ceremony_framework"]),
+            event_precision="DAY", life_stage="POST_25",
+            life_track="RELATIONSHIPS", event_category="MILESTONE",
+            age_start_month=300, age_end_month=311,
+            participants=[spouse_id], verification="PROPOSED",
+            source_ref=wedding_source, importance=90, clarity="PARTIAL",
+        )
+        created["memories"] += int(fresh)
+
         product = seed["organization_and_product"]["product"]
         product_id, fresh = await _get_or_create_entity(
             conn,
@@ -510,9 +692,11 @@ async def main() -> None:
     settings = get_settings()
     dsn = settings.migration_database_url or settings.database_url
     seed = json.loads(DEFAULT_SEED.read_text(encoding="utf-8"))
+    relationship_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_relationship.json").read_text(encoding="utf-8"))
+    wedding_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_wedding.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn)
     try:
-        result = await bootstrap_life_history(conn, seed)
+        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     finally:
         await conn.close()
