@@ -1,0 +1,163 @@
+import asyncio
+import json
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from dateutil.rrule import rrulestr
+
+from amo_data.config import get_settings
+from amo_data.db import database
+from amo_data.jobs import enqueue_job
+
+
+def _parse_datetime(value: str, zone: ZoneInfo) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=zone)
+    return parsed.astimezone(zone)
+
+
+def next_schedule_time(
+    recurrence: dict,
+    timezone_name: str,
+    *,
+    now: datetime | None = None,
+    exceptions: list[str] | None = None,
+) -> datetime | None:
+    try:
+        zone = ZoneInfo(timezone_name)
+    except ZoneInfoNotFoundError as error:
+        raise ValueError(f"unknown timezone: {timezone_name}") from error
+
+    now_local = (now or datetime.now(timezone.utc)).astimezone(zone)
+    excluded = set(exceptions or [])
+    kind = recurrence.get("kind")
+
+    if kind == "once":
+        value = recurrence.get("run_at")
+        if not value:
+            raise ValueError("once recurrence requires run_at")
+        candidate = _parse_datetime(value, zone)
+        return candidate.astimezone(timezone.utc)
+
+    if kind != "rrule":
+        raise ValueError("recurrence kind must be once or rrule")
+
+    rule_text = recurrence.get("rule")
+    dtstart_text = recurrence.get("dtstart")
+    if not rule_text or not dtstart_text:
+        raise ValueError("rrule recurrence requires rule and dtstart")
+
+    dtstart = _parse_datetime(dtstart_text, zone)
+    rule = rrulestr(rule_text, dtstart=dtstart)
+    candidate = rule.after(now_local, inc=True)
+
+    while candidate is not None:
+        if candidate.isoformat() not in excluded and candidate.date().isoformat() not in excluded:
+            return candidate.astimezone(timezone.utc)
+        candidate = rule.after(candidate, inc=False)
+
+    return None
+
+
+def _json_value(value):
+    if isinstance(value, str):
+        return json.loads(value)
+    return value
+
+
+async def enqueue_due_schedules(batch_size: int = 50) -> int:
+    queued = 0
+    now = datetime.now(timezone.utc)
+
+    async with database.connection() as conn:
+        async with conn.transaction():
+            rows = await conn.fetch(
+                """
+                SELECT id, owner_entity_id, recurrence, timezone, next_run_at,
+                       exceptions, payload, priority, created_by
+                FROM schedules
+                WHERE enabled = true
+                  AND next_run_at IS NOT NULL
+                  AND next_run_at <= now()
+                  AND (effective_to IS NULL OR effective_to >= now())
+                ORDER BY next_run_at ASC, priority DESC
+                FOR UPDATE SKIP LOCKED
+                LIMIT $1
+                """,
+                batch_size,
+            )
+
+            for row in rows:
+                recurrence = _json_value(row["recurrence"])
+                exceptions = _json_value(row["exceptions"]) or []
+                action = _json_value(row["payload"]) or {}
+                job_type = action.get("job_type", "SCHEDULE_TRIGGER")
+                scheduled_for = row["next_run_at"]
+                idempotency_key = f"schedule:{row['id']}:{scheduled_for.isoformat()}"
+                job_payload = {
+                    "schedule_id": str(row["id"]),
+                    "owner_entity_id": str(row["owner_entity_id"]) if row["owner_entity_id"] else None,
+                    "scheduled_for": scheduled_for.isoformat(),
+                    "action": action,
+                }
+                job_id = await enqueue_job(
+                    conn,
+                    job_type=job_type,
+                    payload=job_payload,
+                    idempotency_key=idempotency_key,
+                    priority=row["priority"],
+                    created_by=row["created_by"],
+                )
+                await conn.execute(
+                    """
+                    INSERT INTO schedule_executions(schedule_id, scheduled_for, job_id, status)
+                    VALUES ($1,$2,$3,'ENQUEUED')
+                    ON CONFLICT (schedule_id, scheduled_for) DO NOTHING
+                    """,
+                    row["id"], scheduled_for, job_id,
+                )
+
+                if recurrence.get("kind") == "once":
+                    next_run = None
+                    enabled = False
+                else:
+                    next_run = next_schedule_time(
+                        recurrence,
+                        row["timezone"],
+                        now=now,
+                        exceptions=exceptions,
+                    )
+                    enabled = next_run is not None
+
+                await conn.execute(
+                    """
+                    UPDATE schedules
+                    SET next_run_at = $2, enabled = $3, updated_at = now()
+                    WHERE id = $1
+                    """,
+                    row["id"], next_run, enabled,
+                )
+                await conn.execute(
+                    """
+                    INSERT INTO audit_events
+                        (principal_id, action, resource_type, resource_id, outcome, metadata)
+                    VALUES ($1,'SCHEDULE_ENQUEUE','SCHEDULE','ALLOW',$2::jsonb)
+                    """,
+                    row["created_by"],
+                    json.dumps({
+                        "schedule_id": str(row["id"]),
+                        "job_id": str(job_id),
+                        "scheduled_for": scheduled_for.isoformat(),
+                    }),
+                )
+                queued += 1
+
+    return queued
+
+
+async def run_scheduler() -> None:
+    settings = get_settings()
+    while True:
+        await enqueue_due_schedules()
+        await asyncio.sleep(settings.scheduler_poll_seconds)
