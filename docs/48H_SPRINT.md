@@ -18,14 +18,16 @@ The repository's own ROADMAP and PLUGIN_INTEGRATION documents explicitly mark fu
 
 ## Current status (2026-12-04)
 
-- AKC branch: migrations 001–013; PostgreSQL 16 fresh-migration CI passed.
-- Data-platform CI: 63 tests passed on commit `24dad6d4`; this includes migrations 001–013, graph-wide reality-mode validation, and persona profile integration tests.
+- AKC branch: migrations 001–014; PostgreSQL 16 fresh-migration CI passed.
+- Data-platform CI: 69 tests passed on commit `0b4c7f78`; this includes migrations 001–014, graph-wide reality-mode validation, persona profile integration tests, seed import tests and capacity-policy checks.
 - Canonical domain/entity/relationship/memory taxonomy is registered in Python and tested against the domain catalogue.
 - Medical and financial domains require additional read/write capabilities, including when callers have broad ordinary-domain grants.
 - Relationship edges now carry a domain label.
 - Core entities, facts, relationships, timeline events, memories, personality traits, style examples and schedules now carry explicit `reality_mode`.
 - Source-backed knowledge has source/chunk tables, freshness/reality provenance, product-key filtering and an idempotent FAQ importer.
 - The uploaded `读不舍手` FAQ is preserved byte-for-byte in the seed directory; the transactional importer and source/chunk model are ready, but it has not yet been imported into a live database.
+- A protected canon seed and deterministic importer now cover the five confirmed core entities and five relationships; hospital/bank entities remain uncreated until names and affiliations are approved.
+- Migration 014 stores the requested 300 MB FOUNDATION / 700 MB GROWTH logical budget and exposes usage views; hard limits remain disabled.
 - A bounded profile API now retrieves identity/personality/style; growth personality traits and style examples have audited write endpoints.
 - Five plugin HTTP-shim PRs are open as drafts. Finance and Market CI passed. Terminal, Relationship and Medical have pre-existing pytest collection failures caused by the missing `astrbot` test dependency; compile steps passed.
 - No branch has been merged and no live AstrBot container or production database has been changed.
