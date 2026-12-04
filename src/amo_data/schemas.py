@@ -350,3 +350,31 @@ class ProfileRetrieveResponse(BaseModel):
     style_examples: list[ProfileStyleExample] = Field(default_factory=list)
     request_id: str
 
+class PersonalityTraitCreateRequest(BaseModel):
+    owner_entity_id: UUID
+    trait_domain: str = Field(min_length=1, max_length=80)
+    trait_key: str = Field(min_length=1, max_length=120)
+    trait_value: Any
+    expression_rules: dict[str, Any] = Field(default_factory=dict)
+    context_conditions: dict[str, Any] = Field(default_factory=dict)
+    mutability: Literal["APPEND_ONLY", "MUTABLE"] = "APPEND_ONLY"
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    source_ref: str | None = Field(default=None, max_length=500)
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
+
+
+class StyleExampleCreateRequest(BaseModel):
+    owner_entity_id: UUID
+    situation: str = Field(min_length=1, max_length=120)
+    intent: str | None = Field(default=None, max_length=200)
+    emotional_state: str | None = Field(default=None, max_length=120)
+    example_text: str = Field(min_length=1, max_length=12000)
+    style_tags: list[str] = Field(default_factory=list, max_length=40)
+    avoid_patterns: list[str] = Field(default_factory=list, max_length=40)
+    quality_score: float | None = Field(default=None, ge=0, le=1)
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    source_ref: str | None = Field(default=None, max_length=500)
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
+
