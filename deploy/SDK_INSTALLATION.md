@@ -61,6 +61,6 @@ Do not grant `data:read:all` or `data:write:all` by default. Medical and finance
 3. Confirm a Finance token without `data:read:sensitive:finance` cannot read finance records, even if it has a broad ordinary-domain read grant.
 4. Confirm a Medical token without `data:read:sensitive:medical` cannot read healthcare records.
 5. Confirm writes fail if `AMO_DATA_OWNER_ENTITY_ID` is absent or invalid.
-6. Keep `AMO_KNOWLEDGE_DISABLE=1` as the immediate rollback switch. Reverting the plugin shims also restores the old import behavior until the migration is complete.
+6. Set `AMO_KNOWLEDGE_DISABLE=1` to immediately disable AKC reads/writes (fail closed); this does not restore local SQLite behavior. To roll back to the old local implementation after merging, revert all five plugin shim changes plus the Terminal generator and `amo_shared/knowledge_link.py` alias together.
 
 The compatibility bridge is synchronous for legacy callers and may block the calling thread during network requests. New async code should use `AmoDataClient` directly.
