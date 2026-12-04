@@ -64,3 +64,24 @@ Target branch: `akc/48h-unification`
 - Extended the single Python enum registry with core knowledge domains, entity types, relationship types, memory types, reality modes, source authority and source freshness states.
 - Added domain alias normalization and namespaced plugin-domain validation (`module_<name>` / `custom_<name>`).
 - Added tests that compare the code taxonomy with the domain catalogue. This is currently a compatibility catalogue; strict API rejection of legacy/free-form values is intentionally deferred until existing plugin domain values have been inventoried and migrated.
+
+
+## Knowledge-source ingestion progress
+
+- Added migration `012_knowledge_sources.sql`: canonical `knowledge_sources` and `knowledge_chunks` tables, append-only/foundation guards, and retrieval projection fields for source date, freshness, reality mode, product key and tags.
+- Extended context retrieval responses with those provenance fields and added a product-key filter.
+- Added `amo_data.seed_import`: deterministic source/chunk IDs, heading-based splitting, full source preservation, SHA-256 validation, transactional inserts, retrieval projections and audit event. Re-importing unchanged bytes is a no-op; changed bytes under the same source key are rejected.
+- Preserved the uploaded `question.md` exactly as `seed/sources/reader_app_faq_2023-12-26.md`; byte comparison against the uploaded file succeeded. The manifest keeps the exact eight source headings and marks prices, channels, platform support, development plans and other time-sensitive content for review.
+- The FAQ is prepared in Git but has **not** been inserted into any live database. Import requires the trusted migration/bootstrap DSN after migration 012 is applied.
+
+## Latest data-platform validation
+
+- CI at commit `76c934b5`: PostgreSQL 16 migrations from zero, compilation and **50 tests passed**.
+- The current branch remains a draft pull request; no merge or production deployment has occurred.
+
+## Five-plugin HTTP migration validation
+
+- Five draft PRs replace filesystem discovery of the Terminal plugin with the shared `amo_data_client.compat` HTTP adapter. The Terminal generator now targets Relationship rather than the retired Image plugin.
+- Finance and Market branch CI passed.
+- Terminal, Relationship and Medical compile steps passed, but their existing pytest jobs fail during collection because the runners do not install the `astrbot` package. The same missing-dependency failures are present on their current `main` branches, so they are baseline CI/test-environment failures rather than evidence of a regression from the shim changes.
+- Plugin PRs remain draft and must not be merged until the SDK is installed in the shared AstrBot runtime and per-plugin tokens/scopes plus the canonical Amo owner entity ID are provisioned.
