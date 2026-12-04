@@ -50,7 +50,7 @@ def test_memory_create_route_is_registered_once_and_uses_idempotent_handler():
     routes = [
         route for router in (read_router, write_router)
         for route in router.routes
-        if getattr(route, "path", None) == "/memories"
+        if getattr(route, "path", None) == "/v1/memories"
         and "POST" in (getattr(route, "methods", set()) or set())
     ]
     assert len(routes) == 1
