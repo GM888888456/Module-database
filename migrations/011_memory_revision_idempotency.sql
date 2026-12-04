@@ -20,4 +20,4 @@ CREATE INDEX idx_memory_supersedes
 
 ALTER TABLE memory_items
     ADD CONSTRAINT ck_memory_revision_root
-    CHECK ((revision = 1 AND supersedes_id IS NULL) OR revision > 1);
+    CHECK ((revision = 1 AND supersedes_id IS NULL) OR (revision > 1 AND supersedes_id IS NOT NULL));
