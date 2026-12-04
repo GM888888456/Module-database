@@ -197,7 +197,7 @@ class KnowledgeLink:
                 snippet = snippet[:remaining]
                 rendered.append(snippet)
                 remaining -= len(snippet)
-            text = "\\n".join(rendered)
+            text = "\n".join(rendered)
             return {"ok": True, "items": items, "text": text, "chars": len(text)}
         except Exception as exc:
             self.logger.debug("[akc] retrieval failed: %s", exc)
