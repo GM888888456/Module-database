@@ -39,6 +39,8 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 
 ## Current verified baseline
 
+Latest source verification: commit `1e6bbc19d9a2068741b61ed1c15301b4001fd5a2` adds migration 011 for memory revision lineage and idempotency, plus the audited `POST /v1/memories` endpoint. GitHub Actions completed successfully with PostgreSQL 16 migration, compile and test steps. This is CI verification only; it does not mean migration 011 has been applied to the production database.
+
 - PostgreSQL 16 migrations 001–010 applied successfully in CI.
 - 27 unit, SDK and PostgreSQL integration tests passed on commit 47e5b33.
 - Verified runtime credentials cannot insert or mutate FOUNDATION records.
