@@ -77,6 +77,8 @@ async def import_seed(manifest_path: Path) -> dict:
     source_key = source_meta["source_id"]
     source_id = uuid5(NAMESPACE_URL, "amo-knowledge-source:" + source_key)
     source_date = _aware_datetime(source_meta.get("source_date"))
+    entity_key = retrieval_meta.get("entity_key")
+    entity_ids = [uuid5(NAMESPACE_URL, "amo-entity:" + entity_key)] if entity_key else []
     sections = split_markdown_sections(markdown)
     freshness_by_heading = {
         item["heading"]: item for item in manifest.get("sections", [])
@@ -108,6 +110,15 @@ async def import_seed(manifest_path: Path) -> dict:
                 source_meta.get("original_filename", "source"),
                 source_meta.get("source_date", ""),
             )
+            if entity_ids:
+                linked_entity = await conn.fetchval(
+                    "SELECT 1 FROM entities WHERE id = $1 AND deleted_at IS NULL",
+                    entity_ids[0],
+                )
+                if not linked_entity:
+                    raise RuntimeError(
+                        "linked product entity is missing; import the canon graph first"
+                    )
             metadata = {
                 "fictional_context": manifest.get("fictional_context", {}),
                 "retrieval": retrieval_meta,
@@ -198,7 +209,7 @@ async def import_seed(manifest_path: Path) -> dict:
                         product_key, tags
                     ) VALUES (
                         'KNOWLEDGE_CHUNK',$1,$2,$3,$4,'GROWTH',$5,$6,$7,
-                        '{}'::uuid[],'APPEND_ONLY',$8,$9,$10,$11,$12
+                        $8::uuid[],'APPEND_ONLY',$9,$10,$11,$12,$13
                     )
                     """,
                     chunk_id,
@@ -208,6 +219,7 @@ async def import_seed(manifest_path: Path) -> dict:
                     source_meta["visibility"],
                     source_meta["verification"],
                     source_ref + "#" + section_key,
+                    entity_ids,
                     source_date,
                     freshness,
                     source_meta["reality_mode"],
