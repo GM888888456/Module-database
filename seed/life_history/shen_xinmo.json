@@ -47,10 +47,22 @@
       "source_ref": "conversation:2026-12-04",
       "attendance_dates": null,
       "class_and_staff": {
-        "class": null,
-        "teachers": [],
-        "classmates": [],
-        "best_friends": []
+        "class": {
+          "status": "UNKNOWN",
+          "value": null
+        },
+        "teachers": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "classmates": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "best_friends": {
+          "status": "UNKNOWN",
+          "records": []
+        }
       }
     },
     {
@@ -61,10 +73,22 @@
       "source_ref": "conversation:2026-12-04",
       "attendance_dates": null,
       "class_and_staff": {
-        "class": null,
-        "teachers": [],
-        "classmates": [],
-        "best_friends": []
+        "class": {
+          "status": "UNKNOWN",
+          "value": null
+        },
+        "teachers": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "classmates": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "best_friends": {
+          "status": "UNKNOWN",
+          "records": []
+        }
       }
     },
     {
@@ -75,10 +99,22 @@
       "source_ref": "conversation:2026-12-04",
       "attendance_dates": null,
       "class_and_staff": {
-        "class": null,
-        "teachers": [],
-        "classmates": [],
-        "best_friends": []
+        "class": {
+          "status": "UNKNOWN",
+          "value": null
+        },
+        "teachers": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "classmates": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "best_friends": {
+          "status": "UNKNOWN",
+          "records": []
+        }
       }
     },
     {
@@ -92,10 +128,22 @@
       "source_ref": "conversation:2026-12-05",
       "attendance_dates": null,
       "class_and_staff": {
-        "seminar_or_lab": null,
-        "teachers": [],
-        "classmates": [],
-        "best_friends": []
+        "seminar_or_lab": {
+          "status": "UNKNOWN",
+          "value": null
+        },
+        "teachers": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "classmates": {
+          "status": "UNKNOWN",
+          "records": []
+        },
+        "best_friends": {
+          "status": "UNKNOWN",
+          "records": []
+        }
       }
     }
   ],
@@ -142,5 +190,39 @@
     "御茶水女子大学的正式专业名称",
     "身份证号码（没有可确认的真实号码）",
     "大学正式专业名称（仅确认计算机相关专业方向）"
+  ],
+  "unresolved_domains": [
+    {
+      "domain": "family_network_three_generations_and_village_relatives",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "school_classes_teachers_desk_mates_classmates_and_close_friends",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "specific_childhood_and_school_memories",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "food_preferences_dislikes_and_favorite_dishes",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "cooking_ability_and_recipes",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "interests_hobbies_and_skills",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "daily_routine_and_lifestyle",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "age_23_to_25_timeline",
+      "status": "UNKNOWN"
+    }
   ]
 }
