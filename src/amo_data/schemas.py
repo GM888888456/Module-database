@@ -250,3 +250,23 @@ class JobFailureRequest(JobLeaseRequest):
     def validate_available_at(self):
         _require_aware_timestamps(self.available_at)
         return self
+
+
+class RecordVerificationRequest(BaseModel):
+    new_status: Literal[
+        "CONFIRMED_BY_USER",
+        "CONFIRMED_BY_ADMIN",
+        "DISPUTED",
+        "REJECTED",
+    ]
+    reason: str = Field(default="", max_length=2000)
+    source_ref: str = Field(min_length=1, max_length=500)
+
+
+class RecordVerificationResponse(BaseModel):
+    event_id: UUID
+    source_type: str
+    source_id: UUID
+    previous_status: str
+    new_status: str
+    occurred_at: datetime
