@@ -39,14 +39,14 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 
 ## Current verified baseline
 
-- PostgreSQL 16 migrations 001–009 applied successfully in CI.
-- 25 unit and PostgreSQL integration tests passed on commit 344c225.
+- PostgreSQL 16 migrations 001–010 applied successfully in CI.
+- 27 unit, SDK and PostgreSQL integration tests passed on commit 47e5b33.
 - Verified runtime credentials cannot insert or mutate FOUNDATION records.
 - Verified APPEND_ONLY records reject runtime updates.
 - Verified confirmation history is append-only and runtime cannot verify foundation records.
 - Initial authenticated retrieval and create APIs exist for entities, facts, relationships, timeline events and memories.
 - Dynamic schedule API and scheduler engine support IANA timezones, exceptions and SKIP/CATCH_UP policies.
-- Async job API supports idempotent enqueue, scoped claim, unique lease tokens, heartbeat, completion, retry and dead-letter handling.
+- Async job API supports idempotent enqueue, scoped claim, unique lease tokens, heartbeat, completion, retry and dead-letter handling. The shared SDK includes a plugin-owned worker loop with lease heartbeats.
 - Shared Python SDK is tested independently of the service database.
 
 This is a verified development baseline, **not yet a production-ready cognitive platform**. Full update/supersession workflows, complete persona/context retrieval, plugin-side worker integration, image/voice provider adapters, outbox delivery, backup/restore, production network wiring and five-plugin integration tests remain outstanding.
