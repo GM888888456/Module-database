@@ -129,7 +129,8 @@ For the compatibility phase, the SDK exposes `amo_data_client.compat`, preservin
 
 Configure these secrets in the shared AstrBot runtime environment (never commit them):
 - `AMO_DATA_API_URL`: AKC service base URL.
-- `AMO_DATA_API_TOKEN`: the plugin's individually provisioned bearer token.
+- `AMO_DATA_API_TOKEN_<PLUGIN>`: an individually provisioned bearer token, for example `AMO_DATA_API_TOKEN_TERMINAL`, `AMO_DATA_API_TOKEN_FINANCE`, `AMO_DATA_API_TOKEN_RELATIONSHIP`, `AMO_DATA_API_TOKEN_MEDICAL` or `AMO_DATA_API_TOKEN_MARKET`.
+- `AMO_DATA_API_TOKEN`: optional single-token development fallback only; do not use it for production multi-plugin isolation.
 - `AMO_DATA_OWNER_ENTITY_ID`: the canonical PERSON entity ID that owns Amo's module memories.
 - `AMO_DATA_HTTP_TIMEOUT`: optional compatibility timeout; default 3 seconds.
 - `AMO_KNOWLEDGE_DISABLE=1`: emergency local disable switch.
