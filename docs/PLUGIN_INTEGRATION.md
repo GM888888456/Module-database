@@ -27,6 +27,8 @@ Write endpoints create GROWTH records only. Foundation data must be loaded throu
 Every token is attached to one principal. The principal identity and scopes come from the stored token hash, never from request JSON.
 
 Common read scopes:
+- data:read:sensitive:medical — additionally required for healthcare, medical, clinical and patient domains.
+- data:read:sensitive:finance — additionally required for finance, financial, banking and bank domains.
 - data:read — enables the retrieval endpoint.
 - data:read:domain:NAME — grants retrieval for one domain.
 - data:read:all — grants retrieval across all domains.
@@ -36,6 +38,8 @@ Common read scopes:
 - data:read:proposed — explicitly permits proposed candidates.
 
 Common write scopes:
+- data:write:sensitive:medical — additionally required to write healthcare, medical, clinical and patient domain records.
+- data:write:sensitive:finance — additionally required to write finance, financial, banking and bank domain records.
 - data:write:entity
 - data:write:fact
 - data:write:memory
