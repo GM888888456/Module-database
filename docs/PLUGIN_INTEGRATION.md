@@ -73,3 +73,39 @@ Never write every chat turn as a permanent memory. Use a learning/curation step 
 ## Important current limitations
 
 The API currently supports initial create and retrieval flows for entities, facts, relationships, timeline events and memories. Update/confirmation workflows, full batch retrieval, shared SDK, domain-specific read tests and five-plugin integration are not complete. Do not connect production plugin traffic until the release gates in ROADMAP.md pass.
+
+
+## Async image, voice and tool execution
+
+The chat request must enqueue work and return without waiting for slow media generation.
+
+1. The responsible plugin submits POST /v1/jobs with a stable idempotency key, job type (for example IMAGE_GENERATE or VOICE_GENERATE), correlation/conversation metadata and a reference to the input payload.
+2. The plugin returns control to the chat pipeline. It may send a short acknowledgement if appropriate.
+3. A background executor belonging to the responsible plugin calls POST /v1/jobs/claim. The API derives the worker identity from the credential and only returns task types explicitly granted to that principal.
+4. The executor periodically renews the lease for long-running jobs.
+5. It stores generated binary data in object storage, not PostgreSQL or Git, and completes the job with an object reference.
+6. On transient failure it reports a retryable error; on permanent failure it reports a permanent error. The platform applies retry/backoff and dead-letter policy.
+7. Completion and dead-letter events are written to the outbox. The responsible plugin uses the correlation metadata to deliver the result to the correct conversation.
+
+The API exposes enqueue, claim, heartbeat, complete and fail operations. A worker may only complete or fail a job while it owns the active lease and has the matching job-type claim scope.
+
+## Dynamic schedules
+
+Schedules are database records, not code constants. The schedule API accepts IANA timezone, recurrence, effective interval, exceptions, priority and an action payload. The standalone scheduler process reads due records and creates idempotent jobs.
+
+Example recurring schedule definition:
+
+    {
+      "kind": "rrule",
+      "rule": "FREQ=DAILY;BYHOUR=9;BYMINUTE=0",
+      "dtstart": "2026-12-04T09:00:00+08:00",
+      "misfire_policy": "SKIP"
+    }
+
+Supported misfire policies:
+- SKIP: after downtime, skip missed occurrences and calculate the next future occurrence.
+- CATCH_UP: enqueue missed occurrences one by one until the schedule catches up.
+
+One-time schedules use kind=once and a run_at timestamp. All stored execution times are normalized to UTC while recurrence evaluation uses the schedule's IANA timezone, including daylight-saving transitions.
+
+Changing a schedule updates the database record. No code change or plugin restart is required. The scheduler polling interval is an operational service setting; it is not an individual activity schedule and is not used to hard-code when Amo should do something.
