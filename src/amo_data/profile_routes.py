@@ -139,7 +139,7 @@ async def retrieve_profile(
                 """,
                 request.entity_id,
                 visibility,
-                request.limit,
+                request.trait_limit,
             )
             traits = [
                 ProfileTrait(
@@ -192,7 +192,7 @@ async def retrieve_profile(
                 """,
                 request.entity_id,
                 visibility,
-                request.limit,
+                request.style_limit,
             )
             style_examples = [
                 ProfileStyleExample(
