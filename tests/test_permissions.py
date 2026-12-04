@@ -53,6 +53,7 @@ def test_read_visibility_is_limited_to_principal_grants():
         resolve_read_visibility(actor, ["PRIVATE"], scope_type="GROUP")
     with pytest.raises(HTTPException):
         resolve_read_visibility(actor, ["GROUP"], scope_type="PRIVATE")
+    assert "GROUP" not in resolve_read_visibility(actor, scope_type="PRIVATE")
     assert resolve_read_visibility(
         principal("admin:*"), ["PRIVATE"], scope_type="PRIVATE"
     ) == ["PRIVATE"]
