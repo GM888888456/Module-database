@@ -97,6 +97,6 @@ The exact first-meeting scene, book titles, vocational-school name, contact patt
 - 6 middle-school semester slots;
 - 6 high-school semester slots;
 - 48 university month slots;
-- 3 age-23/24/25 slots whose precision remains unspecified.
+- 2 age-23/24 slots whose precision remains unspecified, plus an age-25 slot using day-level capture precision.
 
 Every period has nine life-track subslots (729 in total) for family/home, education, friends/social, interests/skills, work/independence, relationships, daily life, health/development and turning points. These are capture slots, not fabricated memories. School names and the university major direction are attached only where confirmed. Each event must later be linked to a source-backed record.
