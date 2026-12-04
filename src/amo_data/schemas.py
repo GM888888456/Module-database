@@ -1,5 +1,6 @@
 from datetime import datetime
 from uuid import UUID
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -44,9 +45,6 @@ class ContextRetrieveResponse(BaseModel):
     count: int
     request_id: str
     retrieval_mode: str = "postgres_full_text"
-
-
-from typing import Any, Literal
 
 
 class MemoryCreateRequest(BaseModel):
