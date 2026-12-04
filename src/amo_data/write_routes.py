@@ -85,7 +85,7 @@ async def create_relationship(
     principal: Annotated[Principal, Depends(require_scope("data:write:relationship_edge"))],
 ) -> CreatedRecordResponse:
     check_write_labels(principal, request.visibility, request.verification)
-    require_domain_scope(principal, 'write', 'relationship')
+    require_domain_scope(principal, "write", request.domain)
     relationship_id = uuid4()
     request_id = str(uuid4())
 
@@ -97,25 +97,25 @@ async def create_relationship(
                 INSERT INTO relationships (
                     id, from_entity_id, to_entity_id, relation_type, directionality,
                     status, partition, visibility, verification, source_type,
-                    source_ref, valid_from, valid_to, attributes, mutability, created_by
+                    source_ref, valid_from, valid_to, attributes, mutability, created_by, domain
                 ) VALUES ($1,$2,$3,$4,$5,$6,'GROWTH',$7,$8,'PLUGIN_EVENT',
-                          $9,$10,$11,$12::jsonb,'APPEND_ONLY',$13)
+                          $9,$10,$11,$12::jsonb,'APPEND_ONLY',$13,$14)
                 RETURNING recorded_at
                 """,
                 relationship_id, request.from_entity_id, request.to_entity_id,
                 request.relation_type, request.directionality, request.status,
                 request.visibility, request.verification, request.source_ref,
                 request.valid_from, request.valid_to, json.dumps(request.attributes),
-                principal.id,
+                principal.id, request.domain,
             )
             await conn.execute(
                 """
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to, mutability
-                ) VALUES ('RELATIONSHIP',$1,'relationship',$2,$3,'GROWTH',$4,$5,$6,$7,$8,$9,'APPEND_ONLY')
+                ) VALUES ('RELATIONSHIP',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,'APPEND_ONLY')
                 """,
-                relationship_id, request.relation_type,
+                relationship_id, request.domain, request.relation_type,
                 f"{request.from_entity_id} {request.relation_type} {request.to_entity_id}",
                 request.visibility, request.verification, request.source_ref,
                 [request.from_entity_id, request.to_entity_id], request.valid_from, request.valid_to,
