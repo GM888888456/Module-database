@@ -83,6 +83,8 @@ Do not call this production-ready until:
 - [ ] Create a machine-readable age 0–25 coverage ledger with age-band × life-track states; empty slots remain UNKNOWN, not fabricated memories.
 - [ ] Populate only sourced memories; record provenance, time precision, participants, visibility, confidence and verification for every event.
 - [ ] Build structured family, school, friendship, education, work and relationship entity/edge workflows.
+- [x] Add user-confirmed childhood-friends-to-spouses arc, shared-reading milestone, vocational/high-school split, Japan study and age-25 return/marriage as source-backed relationship seed.
+- [x] Add separate interests/skills inventory and full Chinese wedding memory framework; unprovided hobbies and wedding specifics remain UNKNOWN/PROPOSED.
 - [ ] Add completeness reporting that distinguishes coverage from confirmed evidence and surfaces unresolved conflicts.
 - [ ] Register 智慧幻方科技集团 as the organization entity and 读不舍手 as its reading-software product entity; record the user-confirmed development/ownership relationship with provenance.
 - [ ] Ingest the supplied 读不舍手 manual and FAQs as topic-sized, versioned product knowledge records with source references and platform applicability.
