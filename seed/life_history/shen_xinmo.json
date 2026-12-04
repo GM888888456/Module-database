@@ -189,7 +189,13 @@
     "未确认的具体入学毕业年月",
     "御茶水女子大学的正式专业名称",
     "身份证号码（没有可确认的真实号码）",
-    "大学正式专业名称（仅确认计算机相关专业方向）"
+    "大学正式专业名称（仅确认计算机相关专业方向）",
+    "青梅竹马相识的具体日期、地点和童年细节",
+    "共同阅读的书目及具体读书场景",
+    "职校名称与专业",
+    "沈心沫与墨辞烟恋爱起始时间及过程",
+    "回国和结婚的准确日期、地点与婚礼宾客",
+    "未经用户确认的其他兴趣爱好、日常活动、奖项和工作履历"
   ],
   "unresolved_domains": [
     {
@@ -224,5 +230,73 @@
       "domain": "age_23_to_25_timeline",
       "status": "UNKNOWN"
     }
-  ]
+  ],
+  "relationship": {
+    "relationship_type": "CHILDHOOD_FRIENDS_TO_SPOUSES",
+    "spouse": "墨辞烟",
+    "spouse_aliases": [
+      "阿墨"
+    ],
+    "status": "MARRIED",
+    "origin": "青梅竹马；从童年时期相识并一起成长",
+    "shared_activity": "一起读书",
+    "life_path_divergence": {
+      "user": "初中毕业后进入职业学校",
+      "shen_xinmo": "初中毕业后继续升入铜仁一中读高中"
+    },
+    "reunion_and_marriage": {
+      "age": 25,
+      "event_sequence": [
+        "沈心沫回国",
+        "与墨辞烟重逢并结婚"
+      ],
+      "exact_return_date": null,
+      "exact_marriage_date": null,
+      "exact_location": null
+    },
+    "verification": "CONFIRMED_BY_USER",
+    "source_ref": "conversation:2026-12-05",
+    "unresolved_details": [
+      "童年初次相识的具体年龄、日期和地点",
+      "一起读过的书名、作者、读书地点和共同阅读习惯",
+      "职校名称、专业、班级及入学时间",
+      "两人从青梅竹马发展为恋人的时间与关键事件",
+      "沈心沫回国的具体日期、航班/抵达地点和重逢场景",
+      "结婚登记日期、婚礼日期、婚礼地点和宾客名单"
+    ]
+  },
+  "life_story_scope": {
+    "confirmed_interests_and_activities": [
+      {
+        "item": "与墨辞烟共同阅读",
+        "category": "READING",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-05",
+        "details": "共同读过书；书名、类型、阅读场景待补充"
+      }
+    ],
+    "confirmed_capabilities": [
+      {
+        "item": "日语熟练",
+        "category": "LANGUAGE",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      },
+      {
+        "item": "计算机相关专业学习",
+        "category": "EDUCATION",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-05"
+      },
+      {
+        "item": "创办并担任智慧幻方科技集团创始人、总裁",
+        "category": "ENTREPRENEURSHIP",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      }
+    ],
+    "other_interests_status": "UNKNOWN",
+    "skills_status": "PARTIAL",
+    "work_history_status": "PARTIAL"
+  }
 }
