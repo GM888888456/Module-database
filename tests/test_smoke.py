@@ -12,6 +12,8 @@ def test_app_has_core_routes():
     assert "/v1/relationships" in paths
     assert "/v1/timeline" in paths
     assert "/v1/memories" in paths
+    assert "/v1/schedules" in paths
+    assert "/v1/schedules/{schedule_id}" in paths
 
 
 def test_context_request_rejects_invalid_time_range():
