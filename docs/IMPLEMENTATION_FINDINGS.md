@@ -18,11 +18,11 @@ Target branch: `akc/48h-unification`
 
 ## Contradictions and risks to resolve
 
-- `docs/PLUGIN_INTEGRATION.md` says plugins do not import Terminal knowledge packages and all traffic uses HTTP; current Terminal client and sibling shims still depend on Terminal filesystem imports.
+- The sibling plugin shims now import the shared SDK over HTTP, but Terminal's active `MemoryOpsMixin -> amo_core.knowledge_bridge -> KnowledgeManager` path still opens local SQLite. The five-plugin migration is incomplete until that path is moved to a scope-safe HTTP contract.
 - The existing retrieval path filters visibility, domain scopes, entity IDs and valid-time bounds, but its contract should be tested for every record family and every sensitive scope. Do not infer comprehensive medical/financial isolation from generic visibility filtering.
 - Domain names and entity/relation types are free-form strings in inspected API schemas. This risks spelling drift and cross-plugin taxonomy fragmentation.
 - The data repository README and roadmap contain CI pass claims. Re-run the current workflow against the branch before treating those claims as release evidence.
-- The SDK is described in docs, but its exact source path was not confirmed in this inspection. Locate it from the repository tree or CI packaging configuration before changing it.
+- The shared SDK source is `sdk/python/amo_data_client/` and is packaged by `sdk/python/pyproject.toml`. `compat.py` is the synchronous compatibility surface; async code should use `AmoDataClient`.
 - The README currently states that backup/restore, production network wiring and five-plugin integration remain outstanding. These are release gates, not optional polish.
 
 ## Implementation order
