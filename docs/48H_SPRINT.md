@@ -18,11 +18,12 @@ The repository's own ROADMAP and PLUGIN_INTEGRATION documents explicitly mark fu
 
 ## Current status (2026-12-04)
 
-- AKC branch: migrations 001–012; PostgreSQL 16 fresh-migration CI passed.
-- Data-platform CI: 50 tests passed on commit `76c934b5`; later documentation-only updates do not alter the tested code path.
+- AKC branch: migrations 001–013; PostgreSQL 16 fresh-migration CI passed.
+- Data-platform CI: 54 tests passed on commit `98a9f28d`; this includes migrations 001–013 and graph-wide reality-mode schema/write validation.
 - Canonical domain/entity/relationship/memory taxonomy is registered in Python and tested against the domain catalogue.
 - Medical and financial domains require additional read/write capabilities, including when callers have broad ordinary-domain grants.
 - Relationship edges now carry a domain label.
+- Core entities, facts, relationships, timeline events, memories, personality traits, style examples and schedules now carry explicit `reality_mode`.
 - Source-backed knowledge has source/chunk tables, freshness/reality provenance, product-key filtering and an idempotent FAQ importer.
 - The uploaded `读不舍手` FAQ is preserved byte-for-byte in the seed directory; it has not yet been imported into a live database.
 - Five plugin HTTP-shim PRs are open as drafts. Finance and Market CI passed. Terminal, Relationship and Medical have pre-existing pytest collection failures caused by the missing `astrbot` test dependency; compile steps passed.
