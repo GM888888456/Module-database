@@ -2,7 +2,7 @@ from typing import Annotated
 from uuid import uuid4
 import json
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 
 from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
@@ -45,16 +45,25 @@ async def retrieve_context(
         next_arg += 1
 
     if request.entity_ids:
-        conditions.append(
-            f"(source_type <> 'ENTITY' OR source_id = ANY(${next_arg}::uuid[]))"
-        )
-        args.append(request.entity_ids)
+        conditions.append(f"entity_ids && ${next_arg}::uuid[]")
+        args.append([str(value) for value in request.entity_ids])
+        next_arg += 1
+
+    if request.time_from:
+        conditions.append(f"(valid_to IS NULL OR valid_to >= ${next_arg})")
+        args.append(request.time_from)
+        next_arg += 1
+
+    if request.time_to:
+        conditions.append(f"(valid_from IS NULL OR valid_from <= ${next_arg})")
+        args.append(request.time_to)
         next_arg += 1
 
     args.append(limit)
     sql = f"""
         SELECT id, source_type, source_id, domain, title, body,
-               partition, visibility, verification, source_ref, updated_at
+               partition, visibility, verification, source_ref, confidence,
+               valid_from, valid_to, recorded_at, updated_at
         FROM retrieval_documents
         WHERE {' AND '.join(conditions)}
         ORDER BY ts_rank(search_vector, plainto_tsquery('simple', $1)) DESC,
@@ -73,7 +82,7 @@ async def retrieve_context(
             """,
             principal.id,
             request_id,
-            json.dumps({"result_count": len(rows)}),
+            json.dumps({"result_count": len(rows), "domains": request.domains}),
         )
 
     items = [
@@ -88,6 +97,10 @@ async def retrieve_context(
             visibility=row["visibility"],
             verification=row["verification"],
             source_ref=row["source_ref"],
+            confidence=float(row["confidence"]) if row["confidence"] is not None else None,
+            valid_from=row["valid_from"],
+            valid_to=row["valid_to"],
+            recorded_at=row["recorded_at"],
             updated_at=row["updated_at"],
         )
         for row in rows
