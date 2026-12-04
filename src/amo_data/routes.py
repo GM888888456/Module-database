@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
 from amo_data.db import database
+from amo_data.permissions import check_write_labels, require_domain_scope
 from amo_data.schemas import (
     ContextRetrieveRequest,
     ContextRetrieveResponse,
@@ -17,19 +18,6 @@ from amo_data.schemas import (
 )
 
 router = APIRouter(prefix="/v1", tags=["cognitive-data"])
-
-
-def _check_write_labels(principal: Principal, visibility: str, verification: str) -> None:
-    if visibility != "PRIVATE":
-        scope = f"data:write:{visibility.lower()}"
-        if scope not in principal.scopes and "admin:*" not in principal.scopes:
-            raise HTTPException(status_code=403, detail="visibility_write_scope_required")
-    if verification == "OBSERVED":
-        if "data:write:observed" not in principal.scopes and "admin:*" not in principal.scopes:
-            raise HTTPException(status_code=403, detail="observed_write_scope_required")
-    if verification == "INFERRED":
-        if "data:write:inferred" not in principal.scopes and "admin:*" not in principal.scopes:
-            raise HTTPException(status_code=403, detail="inferred_write_scope_required")
 
 
 @router.post("/context/retrieve", response_model=ContextRetrieveResponse)
@@ -61,9 +49,24 @@ async def retrieve_context(
 
     if not request.include_proposed:
         conditions.append("verification <> 'PROPOSED'")
-    if request.domains:
+
+    if "admin:*" not in principal.scopes and "data:read:all" not in principal.scopes:
+        allowed_domains = {
+            scope.removeprefix("data:read:domain:")
+            for scope in principal.scopes
+            if scope.startswith("data:read:domain:")
+        }
+        if not allowed_domains:
+            raise HTTPException(status_code=403, detail="read_domain_scope_required")
+        if request.domains and not set(request.domains).issubset(allowed_domains):
+            raise HTTPException(status_code=403, detail="requested_domain_not_allowed")
+        domains_to_query = request.domains or sorted(allowed_domains)
+    else:
+        domains_to_query = request.domains
+
+    if domains_to_query:
         conditions.append(f"domain = ANY(${next_arg}::text[])")
-        args.append(request.domains)
+        args.append(domains_to_query)
         next_arg += 1
     if request.entity_ids:
         conditions.append(f"entity_ids && ${next_arg}::uuid[]")
@@ -134,7 +137,8 @@ async def create_memory(
     request: MemoryCreateRequest,
     principal: Annotated[Principal, Depends(require_scope("data:write:memory"))],
 ) -> CreatedRecordResponse:
-    _check_write_labels(principal, request.visibility, request.verification)
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, 'write', request.domain)
     memory_id = uuid4()
     request_id = str(uuid4())
     participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
