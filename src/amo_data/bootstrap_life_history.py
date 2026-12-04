@@ -589,8 +589,6 @@ async def bootstrap_life_history(
         for milestone in relationship_seed["milestones"]:
             temporal = milestone["time"]
             precision = temporal.get("precision", "UNKNOWN")
-            if precision == "UNKNOWN":
-                precision = "YEAR"
             _, fresh = await _get_or_create_memory(
                 conn, owner_id=person_id, owner_name=subject["canonical_name"],
                 memory_key=f"shen-xinmo:{milestone['id']}",
