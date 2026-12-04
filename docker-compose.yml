@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: amo_data
+      POSTGRES_USER: amo_data
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the host .env file}
+    volumes:
+      - amo_data_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U amo_data -d amo_data"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - amo_data_internal
+
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      AMO_DATA_ENV: production
+      AMO_DATA_HOST: 0.0.0.0
+      AMO_DATA_PORT: 8090
+      AMO_DATA_DATABASE_URL: postgresql://amo_data:${POSTGRES_PASSWORD}@postgres:5432/amo_data
+      AMO_DATA_AUTH_MODE: token
+      AMO_DATA_LOG_LEVEL: INFO
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8090:8090"
+    networks:
+      - amo_data_internal
+
+volumes:
+  amo_data_pg:
+
+networks:
+  amo_data_internal:
+    driver: bridge
+    internal: true
