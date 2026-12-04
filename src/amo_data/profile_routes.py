@@ -52,15 +52,30 @@ async def retrieve_profile(
 
     async with database.connection() as conn:
         if request.include_identity:
+            identity_status_filter = (
+                "AND COALESCE(v.new_status, e.verification) IN "
+                "('CONFIRMED_BY_USER','CONFIRMED_BY_ADMIN','OBSERVED')"
+                if not request.include_proposed
+                else "AND COALESCE(v.new_status, e.verification) NOT IN ('REJECTED','SUPERSEDED')"
+            )
             row = await conn.fetchrow(
-                """
-                SELECT id, entity_type, canonical_name, aliases, attributes,
-                       partition, visibility, verification, reality_mode, recorded_at
-                FROM entities
-                WHERE id = $1
-                  AND deleted_at IS NULL
-                  AND visibility = ANY($2::text[])
-                  AND verification NOT IN ('REJECTED','SUPERSEDED')
+                f"""
+                SELECT e.id, e.entity_type, e.canonical_name, e.aliases, e.attributes,
+                       e.partition, e.visibility,
+                       COALESCE(v.new_status, e.verification) AS verification,
+                       e.reality_mode, e.recorded_at
+                FROM entities e
+                LEFT JOIN LATERAL (
+                    SELECT new_status
+                    FROM record_verification_events
+                    WHERE source_type = 'ENTITY' AND source_id = e.id
+                    ORDER BY occurred_at DESC
+                    LIMIT 1
+                ) v ON true
+                WHERE e.id = $1
+                  AND e.deleted_at IS NULL
+                  AND e.visibility = ANY($2::text[])
+                  {identity_status_filter}
                 """,
                 request.entity_id,
                 visibility,
