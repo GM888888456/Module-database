@@ -20,11 +20,14 @@ async def create_schedule(
 ) -> CreatedRecordResponse:
     check_write_labels(principal, request.visibility, request.verification)
     require_domain_scope(principal, "write", "schedule")
-    next_run = next_schedule_time(
-        request.recurrence,
-        request.timezone,
-        exceptions=request.exceptions,
-    )
+    try:
+        next_run = next_schedule_time(
+            request.recurrence,
+            request.timezone,
+            exceptions=request.exceptions,
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
     if next_run is None:
         raise HTTPException(status_code=422, detail="recurrence_has_no_future_occurrence")
 
@@ -113,11 +116,14 @@ async def update_schedule(
 
             next_run = None
             if enabled:
-                next_run = next_schedule_time(
-                    recurrence,
-                    current["timezone"],
-                    exceptions=exceptions,
-                )
+                try:
+                    next_run = next_schedule_time(
+                        recurrence,
+                        current["timezone"],
+                        exceptions=exceptions,
+                    )
+                except ValueError as error:
+                    raise HTTPException(status_code=422, detail=str(error)) from error
                 if next_run is None:
                     raise HTTPException(status_code=422, detail="recurrence_has_no_future_occurrence")
 
