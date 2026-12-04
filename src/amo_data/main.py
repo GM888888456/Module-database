@@ -9,6 +9,7 @@ from amo_data.write_routes import router as write_router
 from amo_data.schedule_routes import router as schedule_router
 from amo_data.job_routes import router as job_router
 from amo_data.verification_routes import router as verification_router
+from amo_data.life_history_routes import router as life_history_router
 
 
 @asynccontextmanager
@@ -31,6 +32,7 @@ app.include_router(write_router)
 app.include_router(schedule_router)
 app.include_router(job_router)
 app.include_router(verification_router)
+app.include_router(life_history_router)
 
 
 @app.get("/health/live", tags=["operations"])
