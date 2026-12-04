@@ -98,7 +98,7 @@ The API exposes enqueue, claim, heartbeat, complete and fail operations. A worke
 
 ## Dynamic schedules
 
-Schedules are database records, not code constants. The schedule API accepts IANA timezone, recurrence, effective interval, exceptions, priority and an action payload. The standalone scheduler process reads due records and creates idempotent jobs.
+Schedules are database records, not code constants. The schedule API accepts IANA timezone, recurrence, effective interval, exceptions, priority and an action payload. Direct user-requested schedules should be recorded as OBSERVED (requiring the observed-write scope); PROPOSED and UNCONFIRMED schedules are not executed by the scheduler. The standalone scheduler process reads due records and creates idempotent jobs.
 
 Example recurring schedule definition:
 
