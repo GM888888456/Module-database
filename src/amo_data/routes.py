@@ -7,7 +7,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
 from amo_data.db import database
-from amo_data.permissions import check_write_labels, require_domain_scope
+from amo_data.permissions import (
+    SENSITIVE_DOMAIN_SCOPES,
+    check_write_labels,
+    require_domain_scope,
+    sensitive_scope_for,
+)
 from amo_data.schemas import (
     ContextRetrieveRequest,
     ContextRetrieveResponse,
@@ -50,24 +55,47 @@ async def retrieve_context(
     if not request.include_proposed:
         conditions.append("coalesce(v.new_status, d.verification) <> 'PROPOSED'")
 
-    if "admin:*" not in principal.scopes and "data:read:all" not in principal.scopes:
-        allowed_domains = {
-            scope.removeprefix("data:read:domain:")
-            for scope in principal.scopes
-            if scope.startswith("data:read:domain:")
-        }
+    is_admin = "admin:*" in principal.scopes
+    has_all_domains = "data:read:all" in principal.scopes
+    allowed_domains = {
+        scope.removeprefix("data:read:domain:")
+        for scope in principal.scopes
+        if scope.startswith("data:read:domain:")
+    }
+
+    if request.domains:
+        # Explicit requests for sensitive domains are denied unless the principal
+        # has both the domain grant (or read:all) and the additional restricted scope.
+        for requested_domain in request.domains:
+            require_domain_scope(principal, "read", requested_domain)
+        domains_to_query = request.domains
+    elif is_admin or has_all_domains:
+        domains_to_query = []
+    else:
         if not allowed_domains:
             raise HTTPException(status_code=403, detail="read_domain_scope_required")
-        if request.domains and not set(request.domains).issubset(allowed_domains):
-            raise HTTPException(status_code=403, detail="requested_domain_not_allowed")
-        domains_to_query = request.domains or sorted(allowed_domains)
-    else:
-        domains_to_query = request.domains
+        domains_to_query = sorted(
+            domain for domain in allowed_domains
+            if sensitive_scope_for("read", domain) is None
+            or sensitive_scope_for("read", domain) in principal.scopes
+        )
 
     if domains_to_query:
         conditions.append(f"d.domain = ANY(${next_arg}::text[])")
         args.append(domains_to_query)
         next_arg += 1
+    elif not request.domains and not is_admin:
+        # read:all is intentionally broad for ordinary domains, not for medical
+        # charts or financial/account records. Exclude restricted domains unless
+        # their separate capability is present.
+        restricted_without_scope = [
+            domain for domain in SENSITIVE_DOMAIN_SCOPES
+            if (scope := sensitive_scope_for("read", domain)) not in principal.scopes
+        ]
+        if restricted_without_scope:
+            conditions.append(f"d.domain <> ALL(${next_arg}::text[])")
+            args.append(restricted_without_scope)
+            next_arg += 1
     if request.entity_ids:
         conditions.append(f"d.entity_ids && ${next_arg}::uuid[]")
         args.append(list(request.entity_ids))
