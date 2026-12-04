@@ -22,6 +22,9 @@ def test_app_has_core_routes():
     assert "/v1/jobs/{job_id}/complete" in paths
     assert "/v1/jobs/{job_id}/fail" in paths
     assert "/v1/records/{record_type}/{record_id}/verification" in paths
+    assert "/v1/life-history/coverage/initialize" in paths
+    assert "/v1/life-history/coverage/{owner_entity_id}" in paths
+    assert "/v1/life-history/coverage" in paths
     assert "/v1/jobs/{job_id}/heartbeat" in paths
 
 
@@ -70,3 +73,25 @@ def test_group_context_request_requires_group_entity_anchor():
     )
     assert request.scope_type == "GROUP"
     assert request.scope_entity_id is not None
+
+
+def test_context_request_accepts_life_history_filters_and_validates_age_range():
+    import pytest
+
+    request = ContextRetrieveRequest(
+        query="university memories",
+        life_stages=["UNIVERSITY"],
+        life_tracks=["EDUCATION"],
+        event_categories=["ACADEMIC_EXPERIENCE"],
+        age_month_from=216,
+        age_month_to=263,
+    )
+    assert request.life_stages == ["UNIVERSITY"]
+    assert request.life_tracks == ["EDUCATION"]
+
+    with pytest.raises(ValueError, match="age_month_to"):
+        ContextRetrieveRequest(
+            query="bad age window",
+            age_month_from=240,
+            age_month_to=220,
+        )
