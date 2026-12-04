@@ -87,7 +87,9 @@ async def retrieve_context(
                d.partition, d.visibility,
                coalesce(v.new_status, d.verification) AS verification,
                d.mutability, d.source_ref, d.confidence,
-               d.valid_from, d.valid_to, d.recorded_at, d.updated_at
+               d.valid_from, d.valid_to, d.recorded_at, d.updated_at,
+               d.life_stage, d.life_track, d.event_category,
+               d.age_start_month, d.age_end_month
         FROM retrieval_documents d
         LEFT JOIN LATERAL (
             SELECT new_status
@@ -135,6 +137,11 @@ async def retrieve_context(
             valid_to=row["valid_to"],
             recorded_at=row["recorded_at"],
             updated_at=row["updated_at"],
+            life_stage=row["life_stage"],
+            life_track=row["life_track"],
+            event_category=row["event_category"],
+            age_start_month=row["age_start_month"],
+            age_end_month=row["age_end_month"],
         )
         for row in rows
     ]
