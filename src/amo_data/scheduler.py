@@ -1,6 +1,6 @@
 import asyncio
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from dateutil.rrule import rrulestr
@@ -126,7 +126,7 @@ async def enqueue_due_schedules(batch_size: int = 50) -> int:
                     enabled = False
                 else:
                     misfire_policy = recurrence.get("misfire_policy", "SKIP")
-                    anchor = scheduled_for if misfire_policy == "CATCH_UP" else now
+                    anchor = scheduled_for + timedelta(microseconds=1) if misfire_policy == "CATCH_UP" else now
                     next_run = next_schedule_time(
                         recurrence,
                         row["timezone"],
