@@ -26,12 +26,19 @@ class ContextRetrieveRequest(BaseModel):
     time_to: datetime | None = None
     limit: int = Field(default=12, ge=1, le=50)
     include_proposed: bool = False
+    life_stages: list[Literal["PRE_PRIMARY", "PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY", "EARLY_ADULT", "POST_25", "UNKNOWN"]] = Field(default_factory=list, max_length=8)
+    life_tracks: list[Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"]] = Field(default_factory=list, max_length=9)
+    event_categories: list[Literal["IDENTITY", "EDUCATION_TRANSITION", "ACADEMIC_EXPERIENCE", "FRIENDSHIP", "FAMILY", "INTEREST", "SKILL", "WORK", "RELATIONSHIP", "HEALTH", "MILESTONE", "DAILY_LIFE", "OTHER"]] = Field(default_factory=list, max_length=13)
+    age_month_from: int | None = Field(default=None, ge=0)
+    age_month_to: int | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def validate_time_range(self):
         _require_aware_timestamps(self.time_from, self.time_to)
         if self.time_from and self.time_to and self.time_to < self.time_from:
             raise ValueError("time_to must be greater than or equal to time_from")
+        if self.age_month_from is not None and self.age_month_to is not None and self.age_month_to < self.age_month_from:
+            raise ValueError("age_month_to must be greater than or equal to age_month_from")
         return self
 
     @model_validator(mode="after")
@@ -311,3 +318,40 @@ class RecordVerificationResponse(BaseModel):
     previous_status: str
     new_status: str
     occurred_at: datetime
+
+
+class LifeHistoryCoverageInitializeRequest(BaseModel):
+    owner_entity_id: UUID
+
+
+class LifeHistoryCoverageUpsertRequest(BaseModel):
+    owner_entity_id: UUID
+    age_band: Literal["0_2", "3_5", "6_11", "12_14", "15_17", "18_22", "23_25"]
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"]
+    coverage_status: Literal["UNKNOWN", "NOT_APPLICABLE", "PARTIAL", "SOURCED", "USER_CONFIRMED"] = "UNKNOWN"
+    evidence_refs: list[str] = Field(default_factory=list, max_length=50)
+    review_note: str = Field(default="", max_length=2000)
+
+    @model_validator(mode="after")
+    def validate_coverage_evidence(self):
+        if self.coverage_status in {"SOURCED", "USER_CONFIRMED"} and not self.evidence_refs:
+            raise ValueError("SOURCED and USER_CONFIRMED coverage require evidence_refs")
+        if self.coverage_status == "NOT_APPLICABLE" and not self.review_note.strip():
+            raise ValueError("NOT_APPLICABLE coverage requires a reason in review_note")
+        return self
+
+
+class LifeHistoryCoverageItem(BaseModel):
+    id: UUID
+    owner_entity_id: UUID
+    age_band: str
+    life_track: str
+    coverage_status: str
+    evidence_refs: list[str]
+    review_note: str
+    updated_at: datetime
+
+
+class LifeHistoryCoverageResponse(BaseModel):
+    items: list[LifeHistoryCoverageItem]
+    count: int
