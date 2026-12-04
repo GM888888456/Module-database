@@ -1,5 +1,4 @@
 -- Extend the retrieval projection with entity and valid-time indexes.
-BEGIN;
 ALTER TABLE retrieval_documents
     ADD COLUMN entity_ids uuid[] NOT NULL DEFAULT '{}',
     ADD COLUMN valid_from timestamptz,
@@ -13,4 +12,3 @@ ALTER TABLE retrieval_documents
 
 CREATE INDEX idx_retrieval_entities ON retrieval_documents USING gin(entity_ids);
 CREATE INDEX idx_retrieval_valid_time ON retrieval_documents(valid_from, valid_to);
-COMMIT;
