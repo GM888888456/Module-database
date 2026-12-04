@@ -184,6 +184,8 @@ class ScheduleCreateRequest(BaseModel):
             raise ValueError("effective_to must be greater than or equal to effective_from")
         if self.recurrence.get("kind") not in {"once", "rrule"}:
             raise ValueError("recurrence.kind must be once or rrule")
+        if self.recurrence.get("misfire_policy", "SKIP") not in {"SKIP", "CATCH_UP"}:
+            raise ValueError("misfire_policy must be SKIP or CATCH_UP")
         return self
 
 
