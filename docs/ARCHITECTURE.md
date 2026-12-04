@@ -28,7 +28,7 @@ The platform is not placed in the critical path as a synchronous dependency for 
 
 - PostgreSQL: canonical durable store, relational graph, timeline, schedules, task state, audit and full-text search.
 - Cognitive Data API: stateless authenticated HTTP interface used by all five plugins.
-- Async worker: claims and executes durable jobs; image/voice generation and delivery never block the chat request.
+- Plugin-owned background executors: claim only their authorized job types through the API, execute work in the responsible Amo module and report completion; image/voice generation and delivery never block the chat request.
 - Scheduler: creates due jobs from database-defined schedules; no persona routine or fixed daily schedule is compiled into code.
 - Optional vector index: adapter behind the retrieval interface. It is additive; relational and full-text retrieval must work without embeddings.
 - Object storage: binary images/audio/documents. Store object keys and metadata in PostgreSQL, not large binary payloads in Git.
@@ -70,7 +70,7 @@ Retrieval order: exact IDs and relational joins, structured filters, PostgreSQL 
 
 ## Asynchronous work
 
-A job record includes type, payload reference, idempotency key, status, priority, availability time, lease, attempts, result reference and error summary. Workers claim jobs atomically, renew leases, retry transient failures with backoff and move exhausted jobs to a dead-letter state. User-facing chat must not wait for long image/voice operations; Amo can send a task acknowledgement and later deliver the result through the adapter.
+A job record includes type, payload reference, idempotency key, status, priority, availability time, lease, attempts, result reference and error summary. Plugin background executors claim jobs atomically through scoped API calls, renew unique per-attempt leases, retry transient failures with backoff and move exhausted jobs to a dead-letter state. User-facing chat must not wait for long image/voice operations; Amo can send a task acknowledgement and later deliver the result through the adapter.
 
 ## Security
 
