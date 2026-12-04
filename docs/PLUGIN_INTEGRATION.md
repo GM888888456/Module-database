@@ -17,7 +17,8 @@ All plugin-to-data traffic goes through the authenticated HTTP API. Only the ser
 - POST /v1/timeline
 - POST /v1/memories
 - POST /v1/schedules and PATCH /v1/schedules/{schedule_id}
-- POST /v1/jobs, /claim, /{job_id}/heartbeat, /{job_id}/complete and /{job_id}/fail
+- POST /v1/jobs, /v1/jobs/claim, /v1/jobs/{job_id}/heartbeat, /v1/jobs/{job_id}/complete and /v1/jobs/{job_id}/fail
+- POST /v1/records/{record_type}/{record_id}/verification
 
 Write endpoints create GROWTH records only. Foundation data must be loaded through the controlled bootstrap path using the migration/owner credential. Runtime plugin tokens cannot self-declare foundation trust or verification as user-confirmed.
 
@@ -40,6 +41,7 @@ Common write scopes:
 - data:write:memory
 - data:write:relationship_edge
 - data:write:timeline
+- data:write:schedule plus data:write:domain:schedule
 - data:write:domain:NAME
 - data:write:private / data:write:relationship / data:write:group / data:write:public
 - data:write:observed and data:write:inferred for those verification states.
