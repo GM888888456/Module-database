@@ -13,4 +13,4 @@ RUN pip install --no-cache-dir .
 
 EXPOSE 8090
 
-CMD ["sh", "-c", "python -m amo_data.migrate && uvicorn amo_data.main:app --host 0.0.0.0 --port 8090"]
+CMD ["uvicorn", "amo_data.main:app", "--host", "0.0.0.0", "--port", "8090"]
