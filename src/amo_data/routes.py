@@ -80,6 +80,26 @@ async def retrieve_context(
         conditions.append(f"(d.valid_from IS NULL OR d.valid_from <= ${next_arg})")
         args.append(request.time_to)
         next_arg += 1
+    if request.life_stages:
+        conditions.append(f"d.life_stage = ANY(${next_arg}::text[])")
+        args.append(request.life_stages)
+        next_arg += 1
+    if request.life_tracks:
+        conditions.append(f"d.life_track = ANY(${next_arg}::text[])")
+        args.append(request.life_tracks)
+        next_arg += 1
+    if request.event_categories:
+        conditions.append(f"d.event_category = ANY(${next_arg}::text[])")
+        args.append(request.event_categories)
+        next_arg += 1
+    if request.age_month_from is not None:
+        conditions.append(f"(d.age_end_month IS NULL OR d.age_end_month >= ${next_arg})")
+        args.append(request.age_month_from)
+        next_arg += 1
+    if request.age_month_to is not None:
+        conditions.append(f"(d.age_start_month IS NULL OR d.age_start_month <= ${next_arg})")
+        args.append(request.age_month_to)
+        next_arg += 1
 
     args.append(limit)
     sql = f"""
