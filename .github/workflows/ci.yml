@@ -9,6 +9,25 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: amo_data
+          POSTGRES_USER: amo_data
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U amo_data -d amo_data"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      AMO_DATA_MIGRATION_DATABASE_URL: postgresql://amo_data:postgres@localhost:5432/amo_data
+      AMO_DATA_DATABASE_URL: postgresql://amo_data_runtime:runtime@localhost:5432/amo_data
+      AMO_DATA_TEST_RUNTIME_DSN: postgresql://amo_data_runtime:runtime@localhost:5432/amo_data
+      AMO_DATA_TEST_OWNER_DSN: postgresql://amo_data:postgres@localhost:5432/amo_data
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,7 +36,24 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e ".[dev]"
+      - name: Provision database roles
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U amo_data -d amo_data -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE amo_data_bootstrap NOLOGIN;
+          GRANT amo_data_bootstrap TO amo_data;
+          CREATE ROLE amo_data_runtime LOGIN PASSWORD 'runtime';
+          GRANT CONNECT ON DATABASE amo_data TO amo_data_runtime;
+          GRANT USAGE ON SCHEMA public TO amo_data_runtime;
+          ALTER DEFAULT PRIVILEGES FOR ROLE amo_data IN SCHEMA public
+            GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO amo_data_runtime;
+          ALTER DEFAULT PRIVILEGES FOR ROLE amo_data IN SCHEMA public
+            GRANT USAGE, SELECT ON SEQUENCES TO amo_data_runtime;
+          SQL
+      - name: Apply migrations
+        run: python -m amo_data.migrate
       - name: Compile
         run: python -m compileall -q src tests
-      - name: Unit tests
+      - name: Unit and database integration tests
         run: pytest -q
