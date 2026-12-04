@@ -1,0 +1,8 @@
+# Life-history seed files
+
+- `shen_xinmo.json`: canonical identity, education sequence and concise relationship pointer.
+- `shen_xinmo_relationship.json`: childhood friendship, shared reading, educational divergence, Japan study and age-25 return/marriage timeline.
+- `shen_xinmo_interests.json`: confirmed interests/skills plus a structured UNKNOWN inventory for other life domains.
+- `shen_xinmo_wedding.json`: complete Chinese wedding ceremony framework and durable wedding-memory capture fields.
+
+The relationship arc and complete Chinese wedding style are user-confirmed. Exact dates, venue, names, book titles, hobby details and actual ritual choices remain unresolved. The ceremony sequence is a proposed memory structure, not a claim that every listed rite was performed.
