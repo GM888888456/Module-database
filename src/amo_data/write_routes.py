@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
+from amo_data.permissions import check_write_labels, require_domain_scope
 from amo_data.schemas import (
     CreatedRecordResponse,
     EntityCreateRequest,
@@ -14,17 +15,6 @@ from amo_data.schemas import (
 )
 
 router = APIRouter(prefix="/v1", tags=["cognitive-writes"])
-
-
-def _check_labels(principal: Principal, visibility: str, verification: str) -> None:
-    if visibility != "PRIVATE":
-        scope = f"data:write:{visibility.lower()}"
-        if scope not in principal.scopes and "admin:*" not in principal.scopes:
-            raise HTTPException(status_code=403, detail="visibility_write_scope_required")
-    if verification == "OBSERVED" and "data:write:observed" not in principal.scopes and "admin:*" not in principal.scopes:
-        raise HTTPException(status_code=403, detail="observed_write_scope_required")
-    if verification == "INFERRED" and "data:write:inferred" not in principal.scopes and "admin:*" not in principal.scopes:
-        raise HTTPException(status_code=403, detail="inferred_write_scope_required")
 
 
 async def _ensure_entities_exist(conn, entity_ids: list) -> None:
@@ -41,7 +31,8 @@ async def create_entity(
     request: EntityCreateRequest,
     principal: Annotated[Principal, Depends(require_scope("data:write:entity"))],
 ) -> CreatedRecordResponse:
-    _check_labels(principal, request.visibility, request.verification)
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, 'write', request.domain)
     entity_id = uuid4()
     request_id = str(uuid4())
 
@@ -93,7 +84,8 @@ async def create_relationship(
     request: RelationshipCreateRequest,
     principal: Annotated[Principal, Depends(require_scope("data:write:relationship_edge"))],
 ) -> CreatedRecordResponse:
-    _check_labels(principal, request.visibility, request.verification)
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, 'write', 'relationship')
     relationship_id = uuid4()
     request_id = str(uuid4())
 
@@ -149,7 +141,8 @@ async def create_timeline_event(
     request: TimelineEventCreateRequest,
     principal: Annotated[Principal, Depends(require_scope("data:write:timeline"))],
 ) -> CreatedRecordResponse:
-    _check_labels(principal, request.visibility, request.verification)
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, 'write', request.domain)
     event_id = uuid4()
     request_id = str(uuid4())
     participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
