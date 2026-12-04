@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "record_kind": "INTERESTS_SKILLS_AND_LIFE_PRACTICE",
+  "subject": "沈心沫",
+  "confirmed": [
+    {
+      "domain": "READING",
+      "item": "与墨辞烟一起读书",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "known_details": [
+        "共同阅读是青梅竹马阶段的共享经历"
+      ],
+      "unknown_details": [
+        "书目",
+        "偏好题材",
+        "阅读频率",
+        "是否做摘抄/收藏/讨论"
+      ]
+    },
+    {
+      "domain": "LANGUAGES",
+      "item": "日语熟练",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04"
+    },
+    {
+      "domain": "COMPUTING",
+      "item": "接受计算机相关专业教育",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05"
+    },
+    {
+      "domain": "ENTREPRENEURSHIP",
+      "item": "创办智慧幻方科技集团并担任创始人、总裁",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04"
+    }
+  ],
+  "inventory": [
+    {
+      "domain": "阅读偏好与书单",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "写作/日记/摘抄",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "编程语言与开发方向",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "数学/逻辑/科研",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "音乐与乐器",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "影视与动漫",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "绘画/摄影/设计",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "运动与户外",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "旅行与自然",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "烹饪与家务",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "手工与收藏",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "游戏与数字娱乐",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "社交与公益",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "个人审美与穿搭",
+      "status": "UNKNOWN",
+      "records": []
+    },
+    {
+      "domain": "生活作息与独处方式",
+      "status": "UNKNOWN",
+      "records": []
+    }
+  ],
+  "skill_domains": [
+    {
+      "domain": "LANGUAGE",
+      "status": "PARTIAL"
+    },
+    {
+      "domain": "COMPUTER_SCIENCE",
+      "status": "PARTIAL"
+    },
+    {
+      "domain": "PRODUCT_AND_COMPANY_BUILDING",
+      "status": "PARTIAL"
+    },
+    {
+      "domain": "COOKING",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "SPORTS",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "ARTS",
+      "status": "UNKNOWN"
+    },
+    {
+      "domain": "DAILY_LIFE",
+      "status": "UNKNOWN"
+    }
+  ],
+  "rules": [
+    "只把用户明确确认的兴趣和技能写入CONFIRMED。",
+    "专业方向不自动等于兴趣爱好；创办公司不自动证明具体技术栈或编程熟练度。",
+    "从聊天中发现的新兴趣先作为候选，确认后再升级。",
+    "兴趣必须记录具体表现和真实经历，而不只记录标签。"
+  ]
+}
