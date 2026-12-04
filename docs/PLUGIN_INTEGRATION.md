@@ -35,7 +35,7 @@ Common read scopes:
 - data:read:group — additionally permits GROUP records.
 - data:read:proposed — explicitly permits proposed candidates.
 
-The context request may include an explicit `visibility` filter. The API rejects any requested visibility not granted to the caller; it never treats a request filter as an authorization grant. For group chat retrieval, request only `GROUP` and `PUBLIC` and anchor `entity_ids` to the registered group entity. Do not include the bot owner entity as a group anchor: entity matching is overlap-based, so doing so would make memories from other groups match. Private retrieval should use the owner entity and must not request `GROUP` visibility.
+The context request may include an explicit `visibility` filter and a `scope_type`. The API rejects any requested visibility not granted to the caller; it never treats a request filter as an authorization grant. Private retrieval uses `scope_type=PRIVATE` and the owner entity in `entity_ids`. Group retrieval must use `scope_type=GROUP` plus the registered group UUID in `scope_entity_id`; the server ignores `entity_ids` for group scope and anchors only to that group entity. Request only `GROUP` and `PUBLIC` in group scope. Never include the bot owner entity as a group anchor: entity matching is overlap-based, so doing so would make memories from other groups match. Private retrieval must not request `GROUP` visibility.
 
 Common write scopes:
 - data:write:entity
