@@ -80,7 +80,7 @@ Use `POST /v1/profile/retrieve` (SDK: `await client.retrieve_profile(entity_id)`
 
 The default response includes only `CONFIRMED_BY_USER`, `CONFIRMED_BY_ADMIN` and `OBSERVED` records. Proposed/unconfirmed/inferred material requires an explicit `include_proposed=true` request and `data:read:proposed` scope. Identity reads require the `identity` domain; traits/style require `personality`; visibility is still filtered independently. The endpoint does not return the whole knowledge base.
 
-Use `POST /v1/context/retrieve` for task-specific relationships, timeline events, memories, product FAQs and other source-backed context. These two read hooks are the intended prompt integration surface.
+Use `POST /v1/context/retrieve` for task-specific relationships, timeline events, memories, product FAQs and other source-backed context. These two read hooks are the intended prompt integration surface. Growth personality data is written through `POST /v1/personality/traits` and `POST /v1/personality/style-examples`; both endpoints create audited GROWTH records only. Foundation identity/personality data remains bootstrap-only.
 
 ## Message pipeline
 
