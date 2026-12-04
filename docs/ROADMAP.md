@@ -74,7 +74,7 @@ Do not call this production-ready until:
 
 
 ## P4.1 — Life-history and company product knowledge
-- [x] Add migration 012 life-history stage/track/category metadata, age-band coverage ledger and append-only coverage audit (PostgreSQL 16 CI migration passed on first iteration; final audit-trigger refinement is pending latest CI).
+- [ ] Add migration 012 life-history stage/track/category metadata, age-band coverage ledger and append-only coverage audit (final dollar-quote fix committed; awaiting latest PostgreSQL 16 CI).
 - [x] Add confirmed沈心沫 profile/education seed and 63-cell UNKNOWN coverage checklist with automated contract tests.
 - [x] Integrate structured life-history fields into API schemas, write routes and retrieval evidence; add stage/track/category/age-month retrieval filters.
 - [ ] Add transactional chat-learning workflow for candidate extraction, conflict detection, confirmation and revision lineage.
