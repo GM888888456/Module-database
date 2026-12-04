@@ -22,3 +22,23 @@ def check_write_labels(principal: Principal, visibility: str, verification: str)
     if verification == "INFERRED":
         if "data:write:inferred" not in principal.scopes and "admin:*" not in principal.scopes:
             raise HTTPException(status_code=403, detail="inferred_write_scope_required")
+
+
+
+def resolve_read_visibility(principal: Principal, requested=None) -> list[str]:
+    """Resolve visibility filters and reject any scope escalation."""
+    if "admin:*" in principal.scopes:
+        allowed = {"PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"}
+    else:
+        allowed = {"PUBLIC"}
+        for visibility, scope in (
+            ("PRIVATE", "data:read:private"),
+            ("RELATIONSHIP", "data:read:relationship"),
+            ("GROUP", "data:read:group"),
+        ):
+            if scope in principal.scopes:
+                allowed.add(visibility)
+    wanted = {str(item).upper() for item in (requested or ())}
+    if wanted and not wanted.issubset(allowed):
+        raise HTTPException(status_code=403, detail="visibility_read_scope_required")
+    return sorted(wanted if wanted else allowed)
