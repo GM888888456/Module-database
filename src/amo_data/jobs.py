@@ -18,6 +18,10 @@ class PermanentJobError(RuntimeError):
     pass
 
 
+class IdempotencyConflictError(RuntimeError):
+    pass
+
+
 @dataclass(frozen=True)
 class ClaimedJob:
     id: UUID
@@ -55,11 +59,18 @@ async def enqueue_job(
         return row["id"]
     if idempotency_key is None:
         raise RuntimeError("job insert returned no row without an idempotency key")
-    existing = await conn.fetchval(
-        "SELECT id FROM async_jobs WHERE idempotency_key = $1",
+    existing = await conn.fetchrow(
+        "SELECT id, job_type, payload FROM async_jobs WHERE idempotency_key = $1",
         idempotency_key,
     )
-    return existing
+    if existing is None:
+        raise RuntimeError("idempotent job disappeared during enqueue")
+    existing_payload = existing["payload"]
+    if isinstance(existing_payload, str):
+        existing_payload = json.loads(existing_payload)
+    if existing["job_type"] != job_type or existing_payload != payload:
+        raise IdempotencyConflictError("idempotency key was reused with a different job payload")
+    return existing["id"]
 
 
 async def claim_next_job(worker_id: str, allowed_job_types: list[str] | None = None) -> ClaimedJob | None:
