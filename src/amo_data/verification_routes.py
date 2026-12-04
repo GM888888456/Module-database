@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
+from amo_data.permissions import require_domain_scope
 from amo_data.schemas import RecordVerificationRequest, RecordVerificationResponse
 
 router = APIRouter(prefix="/v1/records", tags=["verification"])
@@ -44,7 +45,7 @@ async def verify_record(
         async with conn.transaction():
             row = await conn.fetchrow(
                 """
-                SELECT d.partition, coalesce(v.new_status, d.verification) AS current_status
+                SELECT d.partition, d.domain, coalesce(v.new_status, d.verification) AS current_status
                 FROM retrieval_documents d
                 LEFT JOIN LATERAL (
                     SELECT new_status
@@ -62,6 +63,7 @@ async def verify_record(
                 raise HTTPException(status_code=404, detail="record_not_found")
             if row["partition"] != "GROWTH":
                 raise HTTPException(status_code=403, detail="foundation_verification_requires_bootstrap")
+            require_domain_scope(principal, "verify", row["domain"])
             if row["current_status"] in {"REJECTED", "SUPERSEDED"}:
                 raise HTTPException(status_code=409, detail="record_is_not_verifiable")
             if row["current_status"] == request.new_status:
