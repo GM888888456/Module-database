@@ -1,6 +1,6 @@
 import json
 from typing import Annotated
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -28,7 +28,7 @@ async def create_schedule(
     if next_run is None:
         raise HTTPException(status_code=422, detail="recurrence_has_no_future_occurrence")
 
-    schedule_id = UUID(int=__import__("uuid").uuid4().int)
+    schedule_id = uuid4()
     async with database.connection() as conn:
         async with conn.transaction():
             if request.owner_entity_id is not None:
