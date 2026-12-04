@@ -40,3 +40,20 @@ Target branch: `akc/48h-unification`
 - Claiming real hospital/bank affiliations or real-world assets for the fictional group.
 - Moving real patient charts, bank credentials, account numbers or secrets into the fictional knowledge base.
 - Deleting the legacy SQLite database or switching live traffic without verified backup/restore and explicit deployment approval.
+
+
+## Work completed on `akc/48h-unification`
+
+- Added dedicated `data:read:sensitive:medical`, `data:write:sensitive:medical`, `data:read:sensitive:finance` and `data:write:sensitive:finance` capabilities. Broad read/write grants no longer silently include those domains.
+- Added a relationship-edge `domain` field and migration `011_relationship_domains.sql`. The relationship retrieval projection now uses the edge's declared domain, so clinical and financial graph edges can be subject to their corresponding scopes.
+- Added a synchronous compatibility bridge at `sdk/python/amo_data_client/compat.py`. It preserves the legacy hook interface while communicating only over AKC HTTP; async code should use `AmoDataClient`.
+- Added compatibility tests and relationship-domain tests.
+- Updated the five plugin shims and Terminal's generator on separate draft PR branches. The new shims import `amo_data_client.compat` directly and no longer discover or load the Terminal plugin directory. Terminal's old `amo_shared/knowledge_link.py` path is now a guarded HTTP alias rather than an in-process KnowledgeManager.
+- Corrected the Terminal shim generator target list: it now names `DeepSeek_Harness_Amo_Relationship`, not the retired `DeepSeek_Harness_Amo_Image`.
+
+## Validation status
+
+- CI for data-platform commit `5b1efcb7`: PostgreSQL 16 migration from zero, compile step and **38 tests passed**.
+- A subsequent compatibility text-rendering correction is at commit `cf6f0af2`; its CI run is currently pending.
+- Plugin changes are in draft PRs and are not merged or deployed. The SDK must be installed in the shared AstrBot runtime, and service URL, per-plugin tokens and the canonical Amo owner entity ID must be configured before the hooks become active.
+- No production database or live AstrBot container has been changed.
