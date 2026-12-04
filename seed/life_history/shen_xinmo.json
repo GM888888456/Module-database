@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "record_kind": "INITIAL_CONFIRMED_PROFILE",
+  "subject": {
+    "canonical_name": "沈心沫",
+    "aliases": ["小沫", "沫沫", "沫酱"],
+    "birth_date": {
+      "value": "2001-05-20",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "ethnicity": {
+      "value": "土家族",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "birthplace_and_home_village": {
+      "value": "贵州省铜仁市德江县复兴镇贾村村",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "family_structure": {
+      "family_background": "普通家庭",
+      "only_child": true,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    }
+  },
+  "education_sequence": [
+    {
+      "stage": "PRIMARY",
+      "institution": "梅子小学",
+      "sequence_order": 1,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04",
+      "attendance_dates": null,
+      "class_and_staff": {
+        "class": null,
+        "teachers": [],
+        "classmates": [],
+        "best_friends": []
+      }
+    },
+    {
+      "stage": "MIDDLE",
+      "institution": "复兴中学",
+      "sequence_order": 2,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04",
+      "attendance_dates": null,
+      "class_and_staff": {
+        "class": null,
+        "teachers": [],
+        "classmates": [],
+        "best_friends": []
+      }
+    },
+    {
+      "stage": "HIGH",
+      "institution": "铜仁一中",
+      "sequence_order": 3,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04",
+      "attendance_dates": null,
+      "class_and_staff": {
+        "class": null,
+        "teachers": [],
+        "classmates": [],
+        "best_friends": []
+      }
+    },
+    {
+      "stage": "UNIVERSITY",
+      "institution": "御茶水女子大学",
+      "institution_original_name": "お茶の水女子大学",
+      "major_direction": "计算机与信息科学相关专业",
+      "major_official_name": null,
+      "sequence_order": 4,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-05",
+      "attendance_dates": null,
+      "class_and_staff": {
+        "seminar_or_lab": null,
+        "teachers": [],
+        "classmates": [],
+        "best_friends": []
+      }
+    }
+  ],
+  "organization_and_product": {
+    "organization": {
+      "name": "智慧幻方",
+      "relationship": "由沈心沫一手创办",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "product": {
+      "name": "读不舍手",
+      "category": "阅读软件",
+      "relationship": "智慧幻方开发的阅读软件",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-05"
+    }
+  },
+  "timeline_precision_policy": {
+    "PRE_PRIMARY": "YEAR",
+    "PRIMARY": "TERM",
+    "MIDDLE": "TERM",
+    "HIGH": "TERM",
+    "UNIVERSITY": "MONTH",
+    "POST_25": "DAY",
+    "AGE_23_25": "NOT_SPECIFIED"
+  },
+  "coverage_policy": {
+    "unknown_means": "尚无可核验资料，不代表没有发生",
+    "generated_candidates": "PROPOSED",
+    "user_recollections_without_explicit_confirmation": "SOURCED",
+    "explicit_user_confirmation": "USER_CONFIRMED",
+    "never_generate_as_fact": [
+      "身份证号码或证件号码",
+      "学校班级和教师姓名",
+      "同学与闺蜜姓名",
+      "家庭成员姓名及三代亲属关系",
+      "未被用户提供的具体校园事件、奖项、考试成绩、恋爱经历和工作经历"
+    ]
+  },
+  "not_included": [
+    "未确认的具体入学毕业年月",
+    "御茶水女子大学的正式专业名称",
+    "身份证号码（没有可确认的真实号码）"
+  ]
+}

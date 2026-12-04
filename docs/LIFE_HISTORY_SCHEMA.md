@@ -1,0 +1,55 @@
+# Life-history schema and memory curation rules
+
+## Purpose
+
+The 0–25 life history is a structured, source-backed knowledge graph, not a generated biography paragraph. The canonical store remains the shared PostgreSQL data platform. This schema adds life-stage, track, category and age coordinates to the existing timeline/memory records, plus a separate age-band × track coverage ledger.
+
+## User-defined timeline precision
+
+| Stage | Required precision |
+|---|---|
+| Before primary school | YEAR |
+| Primary school | TERM |
+| Middle school | TERM |
+| High school | TERM |
+| University | MONTH |
+| After age 25 | DAY |
+| Ages 23–25 | Not specified; do not infer |
+
+A stage's required precision is a capture rule, not permission to invent a date. If only a school sequence is known, store the school sequence without fabricated attendance dates.
+
+## Canonical classification
+
+- Life stage: PRE_PRIMARY, PRIMARY, MIDDLE, HIGH, UNIVERSITY, EARLY_ADULT, POST_25, UNKNOWN.
+- Life track: FAMILY_HOME, EDUCATION, FRIENDS_SOCIAL, INTERESTS_SKILLS, WORK_INDEPENDENCE, RELATIONSHIPS, DAILY_LIFE, HEALTH_DEVELOPMENT, MAJOR_TURNING_POINTS.
+- Event category: IDENTITY, EDUCATION_TRANSITION, ACADEMIC_EXPERIENCE, FRIENDSHIP, FAMILY, INTEREST, SKILL, WORK, RELATIONSHIP, HEALTH, MILESTONE, DAILY_LIFE, OTHER.
+- Coverage state: UNKNOWN, NOT_APPLICABLE, PARTIAL, SOURCED, USER_CONFIRMED.
+
+The coverage ledger is not the biography. UNKNOWN means evidence has not yet been collected. NOT_APPLICABLE requires an explicit reason. A populated placeholder never counts as an event.
+
+## Confirmed initial profile
+
+The machine-readable seed at seed/life_history/shen_xinmo.json contains only the currently confirmed profile, education sequence, university and major direction, and the organization/product relationship. It deliberately leaves dates, class numbers, teachers, classmates, best friends, family member names and the official major name empty.
+
+Do not silently merge older conflicting persona versions into the current沈心沫 canon. Preserve incompatible older versions as dated, disputed/superseded source records after an explicit reconciliation decision. Do not store an identity-number string that was previously described as fabricated.
+
+## Chat-to-memory write pipeline
+
+1. **Extract** a candidate fact, event, person or relationship from a conversation. Do not store every utterance.
+2. **Resolve entities** using canonical names and aliases. If identity resolution is ambiguous, keep the candidate unresolved.
+3. **Classify** life stage, track, event category, temporal precision and visibility.
+4. **Anchor time** only from explicit dates, ages, school terms or unambiguous user statements. Do not calculate school years from a birth date unless the user confirms the mapping.
+5. **Attach provenance**: source type, source reference, recorded time, source wording and whether the information is first-hand recollection, user confirmation, tool observation or inference.
+6. **Detect duplicates and conflicts** before writing. A new value that contradicts an active singleton fact becomes DISPUTED and opens a conflict; it does not overwrite the old value.
+7. **Set lifecycle**: explicit user confirmation → CONFIRMED_BY_USER; traceable recollection not yet confirmed → UNCONFIRMED/SOURCED; model-generated possibility → PROPOSED; derivation → INFERRED with links.
+8. **Write transactionally**: append the memory/event, participant links, retrieval projection, audit event and coverage update in one transaction. A failed sub-step must roll back the whole write.
+9. **Revise append-only**: corrections create a new revision linked by supersedes_id. Preserve old content and verification history.
+10. **Retrieve narrowly**: select only relevant memories by stage/time, people, school, track, visibility and verification. Do not inject the entire biography into every turn.
+
+## High-risk and identity facts
+
+Identity documents, exact identifiers, health details, legal matters, family identity, school records and intimate relationships must not be inferred. Keep the minimum necessary data, respect visibility, and require explicit user confirmation before elevating a candidate into the confirmed canon.
+
+## Coverage reporting
+
+Report coverage per age band × life track and separately report actual event counts by verification state, provenance completeness, temporal precision and unresolved conflicts. A band is complete only when every applicable track has adequate sourced/confirmed evidence and there are no unresolved conflicts. Do not report a percentage based on placeholder rows.
