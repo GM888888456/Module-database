@@ -15,6 +15,8 @@ class ContextRetrieveRequest(BaseModel):
     query: str = Field(min_length=1, max_length=4000)
     domains: list[str] = Field(default_factory=list, max_length=30)
     entity_ids: list[UUID] = Field(default_factory=list, max_length=50)
+    scope_type: Literal["PRIVATE", "GROUP"] = "PRIVATE"
+    scope_entity_id: UUID | None = None
     visibility: list[Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"]] = Field(
         default_factory=list, max_length=4
     )
