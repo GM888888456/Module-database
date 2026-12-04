@@ -72,6 +72,7 @@ class MemoryCreateRequest(BaseModel):
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
 
     @model_validator(mode="after")
     def validate_event_range(self):

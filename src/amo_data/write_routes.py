@@ -12,6 +12,7 @@ from amo_data.schemas import (
     EntityCreateRequest,
     RelationshipCreateRequest,
     TimelineEventCreateRequest,
+    MemoryCreateRequest,
 )
 
 router = APIRouter(prefix="/v1", tags=["cognitive-writes"])
@@ -202,5 +203,120 @@ async def create_timeline_event(
 
     return CreatedRecordResponse(
         id=event_id, verification=request.verification, partition="GROWTH",
+        created_at=row["recorded_at"],
+    )
+
+
+@router.post("/memories", response_model=CreatedRecordResponse)
+async def create_memory(
+    request: MemoryCreateRequest,
+    principal: Annotated[Principal, Depends(require_scope("data:write:memory"))],
+) -> CreatedRecordResponse:
+    """Append a memory candidate; retries with the same key are idempotent."""
+    import hashlib
+
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", request.domain)
+    memory_id = uuid4()
+    request_id = str(uuid4())
+    participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
+    canonical = json.dumps(
+        request.model_dump(mode="json", exclude={"idempotency_key"}),
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    request_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    async with database.connection() as conn:
+        async with conn.transaction():
+            await _ensure_entities_exist(conn, participants)
+            if request.idempotency_key:
+                existing = await conn.fetchrow(
+                    """
+                    SELECT id, verification, recorded_at, request_hash
+                    FROM memory_items
+                    WHERE owner_entity_id = $1 AND idempotency_key = $2
+                    """,
+                    request.owner_entity_id, request.idempotency_key,
+                )
+                if existing:
+                    if existing["request_hash"] != request_hash:
+                        raise HTTPException(status_code=409, detail="idempotency_key_payload_mismatch")
+                    return CreatedRecordResponse(
+                        id=existing["id"], verification=existing["verification"],
+                        partition="GROWTH", created_at=existing["recorded_at"],
+                    )
+
+            row = await conn.fetchrow(
+                """
+                INSERT INTO memory_items (
+                    id, owner_entity_id, memory_type, domain, title, summary, content,
+                    event_precision, event_start, event_end, clarity, importance,
+                    emotional_context, participants, partition, visibility, verification,
+                    confidence, source_type, source_ref, created_by, idempotency_key,
+                    request_hash, revision, mutability
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,
+                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,$19,$20,$21,1,'APPEND_ONLY'
+                )
+                ON CONFLICT (owner_entity_id, idempotency_key)
+                    WHERE idempotency_key IS NOT NULL
+                DO NOTHING
+                RETURNING id, recorded_at
+                """,
+                memory_id, request.owner_entity_id, request.memory_type, request.domain,
+                request.title, request.summary, request.content, request.event_precision,
+                request.event_start, request.event_end, request.clarity, request.importance,
+                json.dumps(request.emotional_context), participants, request.visibility,
+                request.verification, request.confidence, request.source_ref, principal.id,
+                request.idempotency_key, request_hash,
+            )
+            if row is None:
+                existing = await conn.fetchrow(
+                    """
+                    SELECT id, verification, recorded_at, request_hash
+                    FROM memory_items
+                    WHERE owner_entity_id = $1 AND idempotency_key = $2
+                    """,
+                    request.owner_entity_id, request.idempotency_key,
+                )
+                if existing is None or existing["request_hash"] != request_hash:
+                    raise HTTPException(status_code=409, detail="idempotency_key_payload_mismatch")
+                return CreatedRecordResponse(
+                    id=existing["id"], verification=existing["verification"],
+                    partition="GROWTH", created_at=existing["recorded_at"],
+                )
+
+            await conn.execute(
+                """
+                INSERT INTO retrieval_documents (
+                    source_type, source_id, domain, title, body, partition, visibility,
+                    verification, source_ref, entity_ids, valid_from, valid_to,
+                    confidence, mutability
+                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY')
+                """,
+                memory_id, request.domain, request.title or request.memory_type,
+                " ".join([request.summary, request.content]).strip(),
+                request.visibility, request.verification, request.source_ref,
+                participants, request.event_start, request.event_end, request.confidence,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, request_id, metadata)
+                VALUES ($1,'CREATE','MEMORY',$2,'ALLOW',$3,$4::jsonb)
+                """,
+                principal.id, str(memory_id), request_id,
+                json.dumps({
+                    "domain": request.domain,
+                    "memory_type": request.memory_type,
+                    "verification": request.verification,
+                    "idempotent": bool(request.idempotency_key),
+                }),
+            )
+
+    return CreatedRecordResponse(
+        id=memory_id, verification=request.verification, partition="GROWTH",
         created_at=row["recorded_at"],
     )
