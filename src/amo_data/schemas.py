@@ -45,6 +45,11 @@ class EvidenceItem(BaseModel):
     valid_to: datetime | None
     recorded_at: datetime
     updated_at: datetime
+    source_date: datetime | None = None
+    freshness: str = "NEEDS_REVIEW"
+    reality_mode: str = "USER_ASSERTED"
+    product_key: str | None = None
+    tags: list[str] = Field(default_factory=list)
 
 
 class ContextRetrieveResponse(BaseModel):
