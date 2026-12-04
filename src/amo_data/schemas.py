@@ -4,6 +4,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from amo_data.enums import RealityMode
+
 
 def _require_aware_timestamps(*values: datetime | None) -> None:
     for value in values:
@@ -76,6 +78,7 @@ class MemoryCreateRequest(BaseModel):
     participants: list[UUID] = Field(default_factory=list, max_length=100)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
 
@@ -94,6 +97,7 @@ class FactCreateRequest(BaseModel):
     domain: str = Field(min_length=1, max_length=60)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
     valid_from: datetime | None = None
@@ -122,6 +126,7 @@ class EntityCreateRequest(BaseModel):
     domain: str = Field(default="entity", max_length=60)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
 
@@ -137,6 +142,7 @@ class RelationshipCreateRequest(BaseModel):
     status: Literal["ACTIVE", "PENDING"] = "PENDING"
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     attributes: dict[str, Any] = Field(default_factory=dict)
     source_ref: str | None = Field(default=None, max_length=500)
     valid_from: datetime | None = None
@@ -166,6 +172,7 @@ class TimelineEventCreateRequest(BaseModel):
     details: dict[str, Any] = Field(default_factory=dict)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
 
