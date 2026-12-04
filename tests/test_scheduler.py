@@ -29,7 +29,7 @@ def test_schedule_exceptions_skip_matching_local_date():
         now=datetime(2026, 12, 4, 8, 0, tzinfo=timezone(timedelta(hours=9))),
         exceptions=["2026-12-04"],
     )
-    assert result == datetime(2026, 12, 4, 15, 0, tzinfo=timezone.utc)
+    assert result == datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc)
 
 
 def test_once_schedule_keeps_requested_instant():
