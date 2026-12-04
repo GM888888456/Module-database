@@ -57,3 +57,10 @@ Target branch: `akc/48h-unification`
 - A subsequent compatibility text-rendering correction is at commit `cf6f0af2`; its CI run is currently pending.
 - Plugin changes are in draft PRs and are not merged or deployed. The SDK must be installed in the shared AstrBot runtime, and service URL, per-plugin tokens and the canonical Amo owner entity ID must be configured before the hooks become active.
 - No production database or live AstrBot container has been changed.
+
+
+## Canonical taxonomy progress
+
+- Extended the single Python enum registry with core knowledge domains, entity types, relationship types, memory types, reality modes, source authority and source freshness states.
+- Added domain alias normalization and namespaced plugin-domain validation (`module_<name>` / `custom_<name>`).
+- Added tests that compare the code taxonomy with the domain catalogue. This is currently a compatibility catalogue; strict API rejection of legacy/free-form values is intentionally deferred until existing plugin domain values have been inventoried and migrated.
