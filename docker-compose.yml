@@ -18,6 +18,21 @@ services:
     networks:
       - amo_data_internal
 
+  scheduler:
+    build: .
+    restart: unless-stopped
+    command: ["python", "-m", "amo_data.scheduler_main"]
+    environment:
+      AMO_DATA_ENV: production
+      AMO_DATA_DATABASE_URL: postgresql://amo_data_runtime:${AMO_DATA_RUNTIME_PASSWORD}@postgres:5432/amo_data
+      AMO_DATA_LOG_LEVEL: INFO
+      AMO_DATA_SCHEDULER_POLL_SECONDS: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - amo_data_internal
+
   api:
     build: .
     restart: unless-stopped
