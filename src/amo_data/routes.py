@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
 from amo_data.db import database
-from amo_data.permissions import check_write_labels, require_domain_scope
+from amo_data.permissions import check_write_labels, require_domain_scope, resolve_read_visibility
 from amo_data.schemas import (
     ContextRetrieveRequest,
     ContextRetrieveResponse,
@@ -29,14 +29,7 @@ async def retrieve_context(
 
     settings = get_settings()
     limit = min(request.limit, settings.retrieval_max_limit)
-    allowed_visibility = ["PUBLIC"]
-    for visibility, scope in (
-        ("PRIVATE", "data:read:private"),
-        ("RELATIONSHIP", "data:read:relationship"),
-        ("GROUP", "data:read:group"),
-    ):
-        if scope in principal.scopes or "admin:*" in principal.scopes:
-            allowed_visibility.append(visibility)
+    allowed_visibility = resolve_read_visibility(principal, request.visibility)
 
     conditions = [
         "d.visibility = ANY($2::text[])",
