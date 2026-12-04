@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 
 from amo_data.config import get_settings
 from amo_data.db import database
-from amo_data.routes import router
+from amo_data.routes import router\nfrom amo_data.write_routes import router as write_router
 
 
 @asynccontextmanager
@@ -22,7 +22,7 @@ app = FastAPI(
     description="Shared data plane for all five Amo plugins; not a plugin itself.",
     lifespan=lifespan,
 )
-app.include_router(router)
+app.include_router(router)\napp.include_router(write_router)
 
 
 @app.get("/health/live", tags=["operations"])
