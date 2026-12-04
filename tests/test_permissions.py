@@ -17,7 +17,7 @@ def principal(*scopes: str) -> Principal:
 
 
 def test_domain_scope_allows_only_assigned_domain():
-    actor = principal("data:write:domain:finance")
+    actor = principal("data:write:domain:finance", "data:write:sensitive:finance")
     require_domain_scope(actor, "write", "finance")
     with pytest.raises(HTTPException):
         require_domain_scope(actor, "write", "medical")
@@ -39,6 +39,7 @@ def test_public_write_requires_explicit_scope():
 def test_observed_state_requires_explicit_scope():
     with pytest.raises(HTTPException):
         check_write_labels(principal("data:write:memory"), "PRIVATE", "OBSERVED")
+
 
 def test_read_all_does_not_grant_medical_data_without_sensitive_scope():
     actor = principal("data:read:all")
