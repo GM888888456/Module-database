@@ -151,6 +151,14 @@ async def renew_job_lease(
         await heartbeat_job(job)
     except LeaseLostError as error:
         raise HTTPException(status_code=409, detail="job_lease_lost") from error
+    async with database.connection() as conn:
+        await conn.execute(
+            """
+            INSERT INTO audit_events(principal_id, action, resource_type, resource_id, outcome)
+            VALUES ($1,'HEARTBEAT','ASYNC_JOB',$2,'ALLOW')
+            """,
+            principal.id, str(job_id),
+        )
     return {"status": "lease_renewed"}
 
 
@@ -165,6 +173,14 @@ async def finish_job(
         await complete_job(job, request.result_ref)
     except LeaseLostError as error:
         raise HTTPException(status_code=409, detail="job_lease_lost") from error
+    async with database.connection() as conn:
+        await conn.execute(
+            """
+            INSERT INTO audit_events(principal_id, action, resource_type, resource_id, outcome)
+            VALUES ($1,'COMPLETE','ASYNC_JOB',$2,'ALLOW')
+            """,
+            principal.id, str(job_id),
+        )
     return {"status": "succeeded"}
 
 
@@ -181,4 +197,13 @@ async def reject_job(
         await fail_job(job, error)
     except LeaseLostError as lease_error:
         raise HTTPException(status_code=409, detail="job_lease_lost") from lease_error
+    async with database.connection() as conn:
+        await conn.execute(
+            """
+            INSERT INTO audit_events(principal_id, action, resource_type, resource_id, outcome, metadata)
+            VALUES ($1,'FAIL','ASYNC_JOB',$2,'ALLOW',$3::jsonb)
+            """,
+            principal.id, str(job_id),
+            json.dumps({"error_code": request.error_code, "permanent": request.permanent}),
+        )
     return {"status": "dead_letter" if request.permanent or job.attempts >= job.max_attempts else "retry_wait"}
