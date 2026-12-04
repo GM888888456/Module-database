@@ -18,8 +18,8 @@ The repository's own ROADMAP and PLUGIN_INTEGRATION documents explicitly mark fu
 
 ## Current status (2026-12-04)
 
-- AKC branch: migrations 001–014; PostgreSQL 16 fresh-migration CI passed.
-- Data-platform CI: 69 tests passed on commit `0b4c7f78`; this includes migrations 001–014, graph-wide reality-mode validation, persona profile integration tests, seed import tests and capacity-policy checks.
+- AKC branch: migrations 001–015; PostgreSQL 16 fresh-migration CI passed.
+- Data-platform CI: 75 tests passed on commit `7d3264f5`; this includes migrations 001–015, graph-wide reality-mode validation, persona profile PostgreSQL integration, seed-manifest validation and capacity-policy protection.
 - Canonical domain/entity/relationship/memory taxonomy is registered in Python and tested against the domain catalogue.
 - Medical and financial domains require additional read/write capabilities, including when callers have broad ordinary-domain grants.
 - Relationship edges now carry a domain label.
@@ -27,9 +27,10 @@ The repository's own ROADMAP and PLUGIN_INTEGRATION documents explicitly mark fu
 - Source-backed knowledge has source/chunk tables, freshness/reality provenance, product-key filtering and an idempotent FAQ importer.
 - The uploaded `读不舍手` FAQ is preserved byte-for-byte in the seed directory; the transactional importer and source/chunk model are ready, but it has not yet been imported into a live database.
 - A protected canon seed and deterministic importer now cover the five confirmed core entities and five relationships; hospital/bank entities remain uncreated until names and affiliations are approved.
-- Migration 014 stores the requested 300 MB FOUNDATION / 700 MB GROWTH logical budget and exposes usage views; hard limits remain disabled.
+- Migration 014 stores the 300 MB FOUNDATION / 700 MB GROWTH logical budget and exposes usage views; migration 015 prevents runtime plugins from changing those budgets. Hard data-capacity rejection remains disabled.
 - A bounded profile API now retrieves identity/personality/style; growth personality traits and style examples have audited write endpoints.
 - Five plugin HTTP-shim PRs are open as drafts. Finance and Market CI passed. Terminal, Relationship and Medical have pre-existing pytest collection failures caused by the missing `astrbot` test dependency; compile steps passed.
+- **Additional Terminal blocker:** `MemoryOpsMixin._knowledge_observe()` still calls `amo_core.knowledge_bridge`, which initializes local `KnowledgeManager`/SQLite. The shim PR does not remove this path. Its private-user/group scope semantics must be carried into the HTTP API before it can be safely replaced.
 - No branch has been merged and no live AstrBot container or production database has been changed.
 
 ## Work plan
@@ -65,7 +66,7 @@ The repository's own ROADMAP and PLUGIN_INTEGRATION documents explicitly mark fu
 - [ ] Fresh PostgreSQL 16 database migrates from zero to head.
 - [ ] Foundation cannot be modified by any runtime plugin token, including metadata, provenance, relations, status, revisions, export and deletion.
 - [ ] Every read and write is scoped and audited.
-- [ ] No plugin imports Terminal knowledge modules or opens the database directly.
+- [ ] No plugin imports Terminal knowledge modules or opens the database directly. Terminal's active `amo_core.knowledge_bridge` local SQLite path is still outstanding; sibling shim changes alone do not satisfy this gate.
 - [ ] Five plugins use the same HTTP contract and independently provisioned credentials.
 - [ ] Retrieval returns provenance, verification, confidence, validity and visibility labels.
 - [ ] Unknown or unavailable knowledge returns an explicit miss; no fabricated fallback facts.
