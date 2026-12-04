@@ -82,19 +82,26 @@ class AmoDataClient:
     async def claim_job(self) -> dict[str, Any] | None:
         return await self._request("POST", "/v1/jobs/claim")
 
-    async def heartbeat_job(self, job_id: str) -> dict[str, Any]:
-        return await self._request("POST", f"/v1/jobs/{job_id}/heartbeat")
+    async def heartbeat_job(self, job_id: str, lease_owner: str) -> dict[str, Any]:
+        return await self._request(
+            "POST",
+            f"/v1/jobs/{job_id}/heartbeat",
+            json={"lease_owner": lease_owner},
+        )
 
-    async def complete_job(self, job_id: str, result_ref: str | None = None) -> dict[str, Any]:
+    async def complete_job(
+        self, job_id: str, lease_owner: str, result_ref: str | None = None
+    ) -> dict[str, Any]:
         return await self._request(
             "POST",
             f"/v1/jobs/{job_id}/complete",
-            json={"result_ref": result_ref},
+            json={"lease_owner": lease_owner, "result_ref": result_ref},
         )
 
     async def fail_job(
         self,
         job_id: str,
+        lease_owner: str,
         error_code: str,
         error_summary: str,
         *,
@@ -104,6 +111,7 @@ class AmoDataClient:
             "POST",
             f"/v1/jobs/{job_id}/fail",
             json={
+                "lease_owner": lease_owner,
                 "error_code": error_code,
                 "error_summary": error_summary,
                 "permanent": permanent,
