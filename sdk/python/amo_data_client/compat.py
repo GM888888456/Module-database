@@ -35,7 +35,10 @@ class KnowledgeLink:
         self.module = str(module or "terminal").strip().lower() or "terminal"
         self.logger = logger or _LOG
         self.base_url = _env("AMO_DATA_API_URL")
-        self.token = _env("AMO_DATA_API_TOKEN")
+        token_suffix = "".join(
+            ch if ch.isalnum() else "_" for ch in self.module.upper()
+        )
+        self.token = _env("AMO_DATA_API_TOKEN_" + token_suffix) or _env("AMO_DATA_API_TOKEN")
         self.owner_entity_id = _env("AMO_DATA_OWNER_ENTITY_ID")
         self.timeout = float(_env("AMO_DATA_HTTP_TIMEOUT", "3.0"))
         self.domain = "module_" + "".join(
