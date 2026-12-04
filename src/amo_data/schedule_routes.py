@@ -35,6 +35,8 @@ async def create_schedule(
         raise HTTPException(status_code=422, detail=str(error)) from error
     if next_run is None:
         raise HTTPException(status_code=422, detail="recurrence_has_no_future_occurrence")
+    if request.effective_from and next_run < request.effective_from:
+        raise HTTPException(status_code=422, detail="one_time_occurrence_before_effective_start")
     if request.effective_to and next_run > request.effective_to:
         raise HTTPException(status_code=422, detail="next_occurrence_after_effective_end")
 
