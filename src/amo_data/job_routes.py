@@ -1,6 +1,6 @@
 import json
 from typing import Annotated
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -23,6 +23,7 @@ from amo_data.schemas import (
     JobCreatedResponse,
     JobEnqueueRequest,
     JobFailureRequest,
+    JobLeaseRequest,
 )
 
 router = APIRouter(prefix="/v1/jobs", tags=["async-jobs"])
@@ -40,7 +41,9 @@ def _decode_payload(value):
     return json.loads(value) if isinstance(value, str) else value
 
 
-async def _leased_job(job_id: UUID, principal: Principal) -> ClaimedJob:
+async def _leased_job(job_id: UUID, principal: Principal, lease_owner: str) -> ClaimedJob:
+    if not lease_owner.startswith(f"{principal.code}:"):
+        raise HTTPException(status_code=403, detail="lease_token_principal_mismatch")
     async with database.connection() as conn:
         row = await conn.fetchrow(
             """
@@ -48,7 +51,7 @@ async def _leased_job(job_id: UUID, principal: Principal) -> ClaimedJob:
             FROM async_jobs
             WHERE id = $1 AND status = 'RUNNING' AND lease_owner = $2
             """,
-            job_id, principal.code,
+            job_id, lease_owner,
         )
     if row is None:
         raise HTTPException(status_code=409, detail="job_lease_not_owned")
@@ -59,7 +62,7 @@ async def _leased_job(job_id: UUID, principal: Principal) -> ClaimedJob:
         payload=_decode_payload(row["payload"]),
         attempts=row["attempts"],
         max_attempts=row["max_attempts"],
-        lease_owner=principal.code,
+        lease_owner=lease_owner,
     )
 
 
@@ -83,10 +86,7 @@ async def create_job(
                 available_at=request.available_at,
                 created_by=principal.id,
             )
-            row = await conn.fetchrow(
-                "SELECT status FROM async_jobs WHERE id = $1",
-                job_id,
-            )
+            row = await conn.fetchrow("SELECT status FROM async_jobs WHERE id = $1", job_id)
             await conn.execute(
                 """
                 INSERT INTO audit_events
@@ -115,7 +115,8 @@ async def claim_job(
         if not allowed_types:
             raise HTTPException(status_code=403, detail="job_claim_type_scope_required")
 
-    job = await claim_next_job(principal.code, allowed_types)
+    lease_owner = f"{principal.code}:{uuid4()}"
+    job = await claim_next_job(lease_owner, allowed_types)
     if job is None:
         return None
 
@@ -144,9 +145,10 @@ async def claim_job(
 @router.post("/{job_id}/heartbeat")
 async def renew_job_lease(
     job_id: UUID,
+    request: JobLeaseRequest,
     principal: Annotated[Principal, Depends(require_scope("data:jobs:claim"))],
 ) -> dict[str, str]:
-    job = await _leased_job(job_id, principal)
+    job = await _leased_job(job_id, principal, request.lease_owner)
     try:
         await heartbeat_job(job)
     except LeaseLostError as error:
@@ -168,7 +170,7 @@ async def finish_job(
     request: JobCompleteRequest,
     principal: Annotated[Principal, Depends(require_scope("data:jobs:claim"))],
 ) -> dict[str, str]:
-    job = await _leased_job(job_id, principal)
+    job = await _leased_job(job_id, principal, request.lease_owner)
     try:
         await complete_job(job, request.result_ref)
     except LeaseLostError as error:
@@ -190,7 +192,7 @@ async def reject_job(
     request: JobFailureRequest,
     principal: Annotated[Principal, Depends(require_scope("data:jobs:claim"))],
 ) -> dict[str, str]:
-    job = await _leased_job(job_id, principal)
+    job = await _leased_job(job_id, principal, request.lease_owner)
     error_message = f"{request.error_code}: {request.error_summary}"
     error = PermanentJobError(error_message) if request.permanent else RuntimeError(error_message)
     try:
@@ -200,7 +202,8 @@ async def reject_job(
     async with database.connection() as conn:
         await conn.execute(
             """
-            INSERT INTO audit_events(principal_id, action, resource_type, resource_id, outcome, metadata)
+            INSERT INTO audit_events
+                (principal_id, action, resource_type, resource_id, outcome, metadata)
             VALUES ($1,'FAIL','ASYNC_JOB',$2,'ALLOW',$3::jsonb)
             """,
             principal.id, str(job_id),
