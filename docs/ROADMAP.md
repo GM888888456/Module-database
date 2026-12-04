@@ -19,7 +19,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
 - [x] Add memory revision lineage columns and an audited, idempotent memory-create API (migration 011; duplicate-key payload mismatch is rejected).
-- [x] Run migrations against PostgreSQL 16 and add migration integration tests (7 migrations applied in CI).
+- [x] Run migrations against PostgreSQL 16 and add migration integration tests (13 migrations applied in CI).
 - [ ] Add backup/restore automation and restore verification.
 - [ ] Add conflict-safe concurrent writes and retention/compaction policy.
 
@@ -55,7 +55,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 ## P5 — Operations and integration
 - [x] Initial container build and isolated PostgreSQL/API Compose topology.
 - [x] Liveness and database readiness endpoints.
-- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (27 tests passed on commit 47e5b33).\n- [ ] Add Ruff and Docker image build checks in CI.
+- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (48 tests passed on commit adee794).\n- [ ] Add Ruff and Docker image build checks in CI.
 - [ ] Add metrics, structured logs and tracing.
 - [ ] Configure the real AstrBot/Amo container network without changing existing services.
 - [ ] Add secret rotation, encryption, least-privilege deployment and operational runbooks.
@@ -93,3 +93,16 @@ Do not call this production-ready until:
 - [ ] Verify Terminal retrieval scopes and prompt assembly so product knowledge is available in private/group contexts only where authorized, without injecting the entire manual on every turn.
 
 These items are not complete merely because this section exists. The 0–25 biography is currently an empty evidence-collection task, not a populated or complete life history.
+
+
+## P4.1 — Confirmed 0–25 life-history foundation
+- [x] Recover and seed the confirmed沈心沫 identity, education sequence, Japanese proficiency and founder/president role.
+- [x] Add the 81-period / 729-track 0–25 capture scaffold with UNKNOWN empty cells.
+- [x] Add the childhood-friends-to-spouses relationship arc, shared reading, post-middle-school education divergence, Japan study and age-25 return/marriage.
+- [x] Add a complete Chinese wedding memory framework, clearly separated into confirmed style and PROPOSED ceremony details.
+- [x] Add interest/skill inventory with explicit UNKNOWN categories; do not infer programming proficiency from degree direction.
+- [x] Add migrations 012–013, unknown temporal precision, life-history retrieval filters and scoped coverage APIs.
+- [x] Add an idempotent bootstrap loader; CI verifies 8 entities, 7 facts, 7 relationships, 7 memories and 63 coverage cells.
+- [ ] Populate remaining childhood, family/village network, school classes/teachers/classmates/close friends, food, cooking, habits and interests from actual source memories.
+- [ ] Build chat-to-memory extraction, duplicate/conflict detection, user confirmation, append-only revision and transactional coverage updates.
+- [ ] Connect Terminal context assembly and the five plugins to life-history retrieval; do not inject the full biography into every prompt.
