@@ -25,11 +25,11 @@ def test_canon_relationships_reference_existing_entities_and_have_deterministic_
     for relationship in manifest["relationships"]:
         assert relationship["from_key"] in keys
         assert relationship["to_key"] in keys
-        assert stable_relationship_id(manifest["source_key"], relationship["key"]) == stable_relationship_id(
-            manifest["source_key"], relationship["key"]
+        assert stable_relationship_id(manifest["source_key"], relationship["key"]) != stable_relationship_id(
+            manifest["source_key"], relationship["key"] + ":different"
         )
 
-    assert stable_entity_id("product:reader_dushoubu") == stable_entity_id("product:reader_dushoubu")
+    assert stable_entity_id("product:reader_dushoubu") != stable_entity_id("product:aiopamo")
 
 
 def test_reader_faq_is_linked_to_the_company_product_entity():
