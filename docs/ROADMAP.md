@@ -57,7 +57,8 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 ## P5 — Operations and integration
 - [x] Initial container build and isolated PostgreSQL/API Compose topology.
 - [x] Liveness and database readiness endpoints.
-- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (27 tests passed on commit 47e5b33).\n- [x] Add read-only dynamic migration status verification to CI.\n- [ ] Add Ruff and Docker image build checks in CI.
+- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (75 tests passed on commit 7d3264f5).
+- [x] Add read-only dynamic migration status verification to CI.\n- [ ] Add Ruff and Docker image build checks in CI.
 - [ ] Add metrics, structured logs and tracing.
 - [ ] Configure the real AstrBot/Amo container network without changing existing services.
 - [ ] Add secret rotation, encryption, least-privilege deployment and operational runbooks.
