@@ -15,13 +15,14 @@ Amo 五个插件共同使用的独立认知数据底座（Private）。
 
 User event → Amo orchestration → scoped retrieval from this platform → LLM → Amo validation/tool execution/post-processing → user.
 
-照片、语音等耗时操作进入持久化异步任务队列，不阻塞主对话。日程以数据库记录为准，由调度器解释和触发，不把某个人的日常安排写死在代码里。
+照片、语音等耗时操作通过持久化任务队列交给相应插件的后台执行器，不阻塞主对话。日程以数据库记录为准，由独立调度进程计算和触发，不把某个人的日常安排写死在代码里。
 
 ## Repository layout
 
-- docs/: architecture, data model, integration contract and release gates.
+- docs/: architecture, data model, plugin integration and release gates.
 - migrations/: versioned PostgreSQL schema changes.
-- src/amo_data/: independently deployed API/service code.
+- src/amo_data/: independently deployed API, scheduler and data services.
+- sdk/python/: lightweight shared async HTTP SDK for all five plugins.
 - seed/: explicitly approved initial data only.
 - tests/: unit tests and PostgreSQL integration tests.
 - deploy/: database role initialization and deployment assets.
@@ -31,18 +32,23 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 - Live database files, WAL, backups, logs, media and caches are not source artifacts and must not be committed.
 - No real API tokens, passwords or private keys in Git.
 - Fictional or generated details must be marked PROPOSED/UNCONFIRMED until confirmed.
-- Foundation protection covers payload, metadata, provenance, relationships, status, revision and deletion.
+- Foundation protection covers content, metadata, provenance, relations, status and verification history.
 - Runtime plugins write only to GROWTH; foundation loading uses the controlled bootstrap credential.
-- Each plugin receives a separate token with domain-specific least-privilege scopes.
+- Each plugin receives a separate token with least-privilege domain and task scopes.
+- Binary media belongs in object storage; PostgreSQL stores references and metadata.
 
 ## Current verified baseline
 
-- PostgreSQL 16 schema migrations 001–007 applied successfully in CI.
-- 13 unit and database integration tests passed on commit 9df6f8b.
+- PostgreSQL 16 migrations 001–009 applied successfully in CI.
+- 25 unit and PostgreSQL integration tests passed on commit 344c225.
 - Verified runtime credentials cannot insert or mutate FOUNDATION records.
 - Verified APPEND_ONLY records reject runtime updates.
+- Verified confirmation history is append-only and runtime cannot verify foundation records.
 - Initial authenticated retrieval and create APIs exist for entities, facts, relationships, timeline events and memories.
+- Dynamic schedule API and scheduler engine support IANA timezones, exceptions and SKIP/CATCH_UP policies.
+- Async job API supports idempotent enqueue, scoped claim, unique lease tokens, heartbeat, completion, retry and dead-letter handling.
+- Shared Python SDK is tested independently of the service database.
 
-This is a verified development baseline, **not yet a production-ready cognitive platform**. The shared SDK, full update/confirmation lifecycle, dynamic scheduler, async workers, complete retrieval/index synchronization, backups, five-plugin network integration and production recovery tests remain outstanding.
+This is a verified development baseline, **not yet a production-ready cognitive platform**. Full update/supersession workflows, complete persona/context retrieval, plugin-side worker integration, image/voice provider adapters, outbox delivery, backup/restore, production network wiring and five-plugin integration tests remain outstanding.
 
 See docs/ARCHITECTURE.md, docs/DATA_MODEL.md, docs/PLUGIN_INTEGRATION.md and docs/ROADMAP.md.
