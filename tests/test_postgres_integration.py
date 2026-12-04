@@ -72,7 +72,7 @@ async def test_migration_ledger_and_foundation_guards():
 @pytest.mark.skipif(not RUNTIME_DSN, reason="PostgreSQL runtime DSN not configured")
 async def test_durable_job_claim_heartbeat_and_completion():
     from amo_data.db import database
-    from amo_data.jobs import claim_next_job, complete_job, enqueue_job, heartbeat_job
+    from amo_data.jobs import IdempotencyConflictError, claim_next_job, complete_job, enqueue_job, heartbeat_job
 
     pool = await asyncpg.create_pool(RUNTIME_DSN, min_size=1, max_size=2)
     database.pool = pool
@@ -94,7 +94,7 @@ async def test_durable_job_claim_heartbeat_and_completion():
                 max_attempts=2,
             )
             assert duplicate_id == job_id
-            with pytest.raises(Exception):
+            with pytest.raises(IdempotencyConflictError):
                 await enqueue_job(
                     conn,
                     job_type="INTEGRATION_TEST_JOB",
