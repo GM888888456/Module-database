@@ -167,12 +167,22 @@ async def complete_job(job: ClaimedJob, result_ref: str | None = None) -> None:
                 """,
                 job.id, job.attempts,
             )
+            if job.job_type == "SCHEDULE_TRIGGER":
+                await conn.execute(
+                    "UPDATE schedule_executions SET status = 'COMPLETED' WHERE job_id = $1",
+                    job.id,
+                )
             await conn.execute(
                 """
                 INSERT INTO outbox_events(event_type, aggregate_type, aggregate_id, payload)
                 VALUES ('JOB_SUCCEEDED','ASYNC_JOB',$1,$2::jsonb)
                 """,
-                str(job.id), json.dumps({"job_type": job.job_type, "result_ref": result_ref}),
+                str(job.id),
+                json.dumps({
+                    "job_type": job.job_type,
+                    "job_payload": job.payload,
+                    "result_ref": result_ref,
+                }),
             )
 
 
@@ -217,12 +227,22 @@ async def fail_job(job: ClaimedJob, error: Exception) -> None:
                 str(error)[:2000],
             )
             if not retryable:
+                if job.job_type == "SCHEDULE_TRIGGER":
+                    await conn.execute(
+                        "UPDATE schedule_executions SET status = 'FAILED' WHERE job_id = $1",
+                        job.id,
+                    )
                 await conn.execute(
                     """
                     INSERT INTO outbox_events(event_type, aggregate_type, aggregate_id, payload)
                     VALUES ('JOB_DEAD_LETTER','ASYNC_JOB',$1,$2::jsonb)
                     """,
-                    str(job.id), json.dumps({"job_type": job.job_type, "error": str(error)[:1000]}),
+                    str(job.id),
+                    json.dumps({
+                        "job_type": job.job_type,
+                        "job_payload": job.payload,
+                        "error": str(error)[:1000],
+                    }),
                 )
 
 
