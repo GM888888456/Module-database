@@ -124,3 +124,23 @@ The shared Python SDK is in sdk/python. From a plugin deployment that can access
     pip install "git+https://github.com/GM888888456/DeepSeek_Harness_Amo_data.git#subdirectory=sdk/python"
 
 Do not embed a personal access token in the dependency URL or requirements file. Use the deployment's secret manager or GitHub App credential flow. The SDK uses HTTP only; it never imports asyncpg or connects to PostgreSQL.
+
+
+### Minimal plugin worker pattern
+
+The plugin registers only the job types it owns. The SDK handles claiming, lease heartbeats, completion and retryable/permanent failure reporting:
+
+    async def generate_image(payload):
+        # Call the existing image provider here.
+        # Upload bytes to object storage and return its object key.
+        return await image_provider.generate_and_store(payload)
+
+    async with AmoDataClient(DATA_API_URL, DATA_API_TOKEN) as client:
+        worker = AmoDataWorker(
+            client,
+            {"IMAGE_GENERATE": generate_image},
+            poll_interval=1.0,
+        )
+        await worker.run_forever()
+
+The chat handler only enqueues the IMAGE_GENERATE job and returns. The plugin background executor performs the expensive operation separately. Each plugin must run its own worker with only the job-type scopes it needs.
