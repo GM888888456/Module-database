@@ -35,6 +35,11 @@ async def test_partition_capacity_policy_is_300_700_mb():
 async def test_runtime_cannot_modify_capacity_budget_policy():
     conn = await asyncpg.connect(RUNTIME_DSN)
     try:
+        # Row-level triggers do not fire for TRUNCATE; the runtime role must
+        # lack that table privilege independently of the trigger guard.
+        assert not await conn.fetchval(
+            "SELECT has_table_privilege(current_user, 'partition_capacity_policy', 'TRUNCATE')"
+        )
         for statement in (
             "UPDATE partition_capacity_policy SET budget_bytes = budget_bytes WHERE partition = 'FOUNDATION'",
             "DELETE FROM partition_capacity_policy WHERE partition = 'FOUNDATION'",
