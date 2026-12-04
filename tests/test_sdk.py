@@ -1,3 +1,5 @@
+import json
+
 import httpx
 import pytest
 
@@ -133,3 +135,24 @@ async def test_plugin_worker_marks_permanent_handler_errors():
     failure_request = requests[-1]
     assert failure_request.url.path.endswith("/fail")
     assert b'"permanent":true' in failure_request.content
+
+@pytest.mark.asyncio
+async def test_sdk_retrieves_bounded_persona_profile():
+    async def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/v1/profile/retrieve"
+        payload = json.loads(request.content)
+        assert payload["entity_id"] == "00000000-0000-0000-0000-000000000111"
+        assert payload["include_identity"] is True
+        assert payload["include_traits"] is True
+        assert payload["include_style_examples"] is True
+        return httpx.Response(200, json={"entity_id": payload["entity_id"], "traits": [], "style_examples": []})
+
+    async with AmoDataClient(
+        "https://data.example.test",
+        "test-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        result = await client.retrieve_profile("00000000-0000-0000-0000-000000000111")
+
+    assert result["traits"] == []
+    assert result["style_examples"] == []
