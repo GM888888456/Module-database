@@ -25,7 +25,8 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Database-backed bearer authentication and per-principal scopes.
 - [x] Separate migration-owner and least-privilege runtime database credentials in Compose.
 - [x] Initial bounded context retrieval endpoint with visibility and proposal scopes.
-- [x] Add initial authorized create APIs for entities, facts, relationships, memories and timeline events.\n- [ ] Add update, correction, confirmation and supersession workflows.
+- [x] Add initial authorized create APIs for entities, facts, relationships, memories and timeline events.
+- [ ] Add update, correction, confirmation and supersession workflows.
 - [ ] Add schema discovery, batch retrieval and API version contract tests.
 - [ ] Build the shared Python SDK for all five plugins.
 - [ ] Integrate all five plugins without importing Terminal internals.
