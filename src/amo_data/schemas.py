@@ -180,7 +180,7 @@ class ScheduleCreateRequest(BaseModel):
     exceptions: list[str] = Field(default_factory=list, max_length=500)
     payload: dict[str, Any] = Field(default_factory=dict)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
-    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "OBSERVED"
     source_ref: str | None = Field(default=None, max_length=500)
 
     @model_validator(mode="after")
