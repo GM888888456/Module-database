@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 from typing import Annotated
 from uuid import UUID, uuid4
 
@@ -20,16 +21,22 @@ async def create_schedule(
 ) -> CreatedRecordResponse:
     check_write_labels(principal, request.visibility, request.verification)
     require_domain_scope(principal, "write", "schedule")
+    anchor = datetime.now(timezone.utc)
+    if request.effective_from and request.effective_from > anchor:
+        anchor = request.effective_from
     try:
         next_run = next_schedule_time(
             request.recurrence,
             request.timezone,
+            now=anchor,
             exceptions=request.exceptions,
         )
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
     if next_run is None:
         raise HTTPException(status_code=422, detail="recurrence_has_no_future_occurrence")
+    if request.effective_to and next_run > request.effective_to:
+        raise HTTPException(status_code=422, detail="next_occurrence_after_effective_end")
 
     schedule_id = uuid4()
     async with database.connection() as conn:
@@ -89,7 +96,7 @@ async def update_schedule(
             current = await conn.fetchrow(
                 """
                 SELECT created_by, recurrence, timezone, exceptions, enabled,
-                       priority, payload, verification, mutability
+                       priority, payload, verification, mutability, effective_from, effective_to
                 FROM schedules WHERE id = $1
                 FOR UPDATE
                 """,
@@ -116,16 +123,22 @@ async def update_schedule(
 
             next_run = None
             if enabled:
+                anchor = datetime.now(timezone.utc)
+                if current["effective_from"] and current["effective_from"] > anchor:
+                    anchor = current["effective_from"]
                 try:
                     next_run = next_schedule_time(
                         recurrence,
                         current["timezone"],
+                        now=anchor,
                         exceptions=exceptions,
                     )
                 except ValueError as error:
                     raise HTTPException(status_code=422, detail=str(error)) from error
                 if next_run is None:
                     raise HTTPException(status_code=422, detail="recurrence_has_no_future_occurrence")
+                if current["effective_to"] and next_run > current["effective_to"]:
+                    raise HTTPException(status_code=422, detail="next_occurrence_after_effective_end")
 
             row = await conn.fetchrow(
                 """
