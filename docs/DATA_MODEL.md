@@ -69,3 +69,16 @@ Required quality checks:
 - idempotency for event/job writes;
 - audit trail for all protected mutations;
 - no cross-visibility leakage in retrieval.
+
+
+## Source-backed knowledge documents
+
+Product manuals, FAQs, policies and other external references are stored separately from personal memories:
+
+- `knowledge_sources` stores the exact original document bytes/text, source key, source date, source kind, reality classification, verification, freshness, visibility, access scope and content hash.
+- `knowledge_chunks` stores heading-based retrieval units. Every chunk points to its source and retains the original source date, reality mode, verification and freshness.
+- `retrieval_documents` is the search projection. It now carries `source_date`, `freshness`, `reality_mode`, `product_key` and `tags`, so an LLM receives the warning labels with the text rather than losing provenance during retrieval.
+
+A source key is immutable for a given content hash. Re-importing identical bytes is a no-op; changed bytes require a new source version instead of overwriting history. Chunk freshness is independent from source truth verification: a stale document may accurately describe what was true when published, but it must not be presented as current.
+
+The initial `读不舍手` FAQ source is globally visible product knowledge, dated 2023-12-26. Membership prices, store availability, support channels, development plans, advertising behavior and version-sensitive troubleshooting remain marked for review or verification. Its company/product association is fictional canon; the FAQ text itself remains user-provided source material.
