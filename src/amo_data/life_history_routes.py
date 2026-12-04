@@ -163,7 +163,8 @@ async def upsert_coverage(
                     coverage_status = EXCLUDED.coverage_status,
                     evidence_refs = EXCLUDED.evidence_refs,
                     review_note = EXCLUDED.review_note,
-                    updated_by = EXCLUDED.updated_by
+                    updated_by = EXCLUDED.updated_by,
+                    updated_at = now()
                 RETURNING id, owner_entity_id, age_band, life_track,
                           coverage_status, evidence_refs, review_note, updated_at
                 """,
