@@ -77,7 +77,7 @@ async def enqueue_due_schedules(batch_size: int = 50) -> int:
             rows = await conn.fetch(
                 """
                 SELECT id, owner_entity_id, recurrence, timezone, next_run_at,
-                       exceptions, payload, priority, created_by
+                       exceptions, payload, priority, created_by, effective_to
                 FROM schedules
                 WHERE enabled = true
                   AND next_run_at IS NOT NULL
@@ -133,6 +133,8 @@ async def enqueue_due_schedules(batch_size: int = 50) -> int:
                         now=anchor,
                         exceptions=exceptions,
                     )
+                    if row["effective_to"] and next_run and next_run > row["effective_to"]:
+                        next_run = None
                     enabled = next_run is not None
 
                 await conn.execute(
