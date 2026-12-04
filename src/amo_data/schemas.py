@@ -232,11 +232,15 @@ class ClaimedJobResponse(BaseModel):
     lease_seconds: int
 
 
-class JobCompleteRequest(BaseModel):
+class JobLeaseRequest(BaseModel):
+    lease_owner: str = Field(min_length=8, max_length=200)
+
+
+class JobCompleteRequest(JobLeaseRequest):
     result_ref: str | None = Field(default=None, max_length=1000)
 
 
-class JobFailureRequest(BaseModel):
+class JobFailureRequest(JobLeaseRequest):
     error_code: str = Field(min_length=1, max_length=80)
     error_summary: str = Field(min_length=1, max_length=2000)
     permanent: bool = False
