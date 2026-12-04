@@ -59,3 +59,26 @@ def test_enum_values_are_unique_and_stable():
     for enum_type in (AgeBand, CoverageStatus, EventCategory, LifeStage, LifeTrack):
         values = [item.value for item in enum_type]
         assert len(values) == len(set(values))
+
+
+def test_coverage_ledger_has_all_age_band_track_cells_and_no_fabricated_events():
+    ledger = json.loads((ROOT / "seed/life_history/shen_xinmo_coverage.json").read_text())
+    assert len(ledger["cells"]) == 7 * 9
+    assert all(cell["status"] == "UNKNOWN" for cell in ledger["cells"])
+    assert all(cell["evidence_refs"] == [] for cell in ledger["cells"])
+    assert len({(c["age_band"], c["life_track"]) for c in ledger["cells"]}) == 63
+
+
+def test_migration_adds_auditable_coverage_and_life_history_indexes():
+    sql = (ROOT / "migrations/012_life_history_structure.sql").read_text()
+    for expected in (
+        "CREATE TABLE life_history_coverage",
+        "CREATE TABLE life_history_coverage_history",
+        "trg_audit_life_history_coverage",
+        "trg_immutable_life_history_coverage_history",
+        "idx_timeline_life_history",
+        "idx_memory_life_history",
+        "'USER_CONFIRMED'",
+        "'NOT_APPLICABLE'",
+    ):
+        assert expected in sql

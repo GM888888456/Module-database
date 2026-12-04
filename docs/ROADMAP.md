@@ -74,6 +74,10 @@ Do not call this production-ready until:
 
 
 ## P4.1 — Life-history and company product knowledge
+- [ ] Add migration 012 life-history stage/track/category metadata, age-band coverage ledger and append-only coverage audit (implementation on feature branch; CI pending).
+- [ ] Add confirmed沈心沫 profile/education seed and 63-cell UNKNOWN coverage checklist; validate with automated contract tests (implementation on feature branch; CI pending).
+- [ ] Integrate structured life-history fields into API schemas, write routes and retrieval response/context assembly.
+- [ ] Add transactional chat-learning workflow for candidate extraction, conflict detection, confirmation and revision lineage.
 - [ ] Create a machine-readable age 0–25 coverage ledger with age-band × life-track states; empty slots remain UNKNOWN, not fabricated memories.
 - [ ] Populate only sourced memories; record provenance, time precision, participants, visibility, confidence and verification for every event.
 - [ ] Build structured family, school, friendship, education, work and relationship entity/edge workflows.
