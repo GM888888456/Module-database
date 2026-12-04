@@ -29,7 +29,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Add initial authorized create APIs for entities, facts, relationships, memories and timeline events.
 - [ ] Add update, correction, confirmation and supersession workflows.
 - [ ] Add schema discovery, batch retrieval and API version contract tests.
-- [x] Build the lightweight shared async Python SDK for all five plugins.
+- [x] Build the lightweight shared async Python SDK and plugin-owned worker loop for all five plugins.
 - [x] Add explicit confirmation/review endpoint with actor, source reference and append-only verification history.
 - [ ] Integrate all five plugins without importing Terminal internals.
 
@@ -54,7 +54,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 ## P5 — Operations and integration
 - [x] Initial container build and isolated PostgreSQL/API Compose topology.
 - [x] Liveness and database readiness endpoints.
-- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (25 tests passed on commit 344c225).\n- [ ] Add Ruff and Docker image build checks in CI.
+- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (27 tests passed on commit 47e5b33).\n- [ ] Add Ruff and Docker image build checks in CI.
 - [ ] Add metrics, structured logs and tracing.
 - [ ] Configure the real AstrBot/Amo container network without changing existing services.
 - [ ] Add secret rotation, encryption, least-privilege deployment and operational runbooks.
