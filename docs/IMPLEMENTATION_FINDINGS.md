@@ -76,7 +76,7 @@ Target branch: `akc/48h-unification`
 
 ## Latest data-platform validation
 
-- CI at commit `98a9f28d`: PostgreSQL 16 migrations 001–013 from zero, compilation and **54 tests passed**.
+- CI at commit `24dad6d4`: PostgreSQL 16 migrations 001–013 from zero, compilation and **63 tests passed**.
 - The current branch remains a draft pull request; no merge or production deployment has occurred.
 
 ## Five-plugin HTTP migration validation
@@ -93,3 +93,12 @@ Target branch: `akc/48h-unification`
 - New write schemas accept the shared `RealityMode` enum and write routes persist it to both source tables and retrieval projections.
 - Existing rows default to `USER_ASSERTED`; no old data is silently relabelled as fictional canon or real-world fact.
 - The distinction is essential for using real-world High-Flyer/幻方量化 material as organizational inspiration without confusing it with the fictional `智慧幻方科技集团`.
+
+
+## Persona/profile API progress
+
+- Added `POST /v1/profile/retrieve` and the async SDK hook `AmoDataClient.retrieve_profile`. It returns one entity's identity, latest verified personality trait revisions and the highest-quality style examples, with independent limits (64 traits / 12 style examples by default).
+- Reads are gated separately by identity/personality domain scopes and visibility. Unconfirmed/proposed/inferred records are excluded by default; `include_proposed` requires an explicit capability.
+- Added growth-only, audited writes for `POST /v1/personality/traits` and `POST /v1/personality/style-examples`. Trait revisions are serialized with an advisory lock and supersedes link; foundation remains bootstrap-only.
+- Both personality/style records are projected into retrieval documents, allowing provenance verification events to be applied without mutating the source row.
+- Added fake-DB route tests and PostgreSQL integration coverage for verification-event timestamps.
