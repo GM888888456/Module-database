@@ -156,3 +156,31 @@ async def test_sdk_retrieves_bounded_persona_profile():
 
     assert result["traits"] == []
     assert result["style_examples"] == []
+
+@pytest.mark.asyncio
+async def test_sdk_writes_personality_trait_and_style_example():
+    seen = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        seen.append((request.url.path, json.loads(request.content)))
+        return httpx.Response(201, json={"id": "created", "verification": "UNCONFIRMED"})
+
+    async with AmoDataClient(
+        "https://data.example.test",
+        "test-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        await client.create_personality_trait(
+            owner_entity_id="00000000-0000-0000-0000-000000000111",
+            trait_domain="temperament",
+            trait_key="independent",
+            trait_value={"level": "high"},
+        )
+        await client.create_style_example(
+            owner_entity_id="00000000-0000-0000-0000-000000000111",
+            situation="casual_chat",
+            example_text="我晓得。",
+        )
+
+    assert seen[0][0] == "/v1/personality/traits"
+    assert seen[1][0] == "/v1/personality/style-examples"
