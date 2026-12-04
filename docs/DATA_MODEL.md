@@ -82,3 +82,16 @@ Product manuals, FAQs, policies and other external references are stored separat
 A source key is immutable for a given content hash. Re-importing identical bytes is a no-op; changed bytes require a new source version instead of overwriting history. Chunk freshness is independent from source truth verification: a stale document may accurately describe what was true when published, but it must not be presented as current.
 
 The initial `读不舍手` FAQ source is globally visible product knowledge, dated 2023-12-26. Membership prices, store availability, support channels, development plans, advertising behavior and version-sensitive troubleshooting remain marked for review or verification. Its company/product association is fictional canon; the FAQ text itself remains user-provided source material.
+
+
+## Reality classification
+
+All core cognitive records now carry `reality_mode`: entities, facts, relationships, timeline events, memories, personality traits, style examples and schedules. The allowed values are defined by the Python enum registry:
+
+- `REAL_WORLD_SOURCE`
+- `FICTIONAL_CANON`
+- `FICTIONAL_PROPOSAL`
+- `USER_ASSERTED`
+- `TOOL_OBSERVED`
+
+Legacy rows default to `USER_ASSERTED`; the migration does not silently classify existing records as real or fictional. New writes can explicitly mark the confirmed fictional world (for example, the company and product canon) as `FICTIONAL_CANON`, while real-world research sources remain separate. Retrieval returns this classification to the LLM alongside verification and freshness.
