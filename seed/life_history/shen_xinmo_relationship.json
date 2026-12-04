@@ -21,7 +21,7 @@
     {
       "id": "REL-001",
       "title": "童年相识与一起成长",
-      "life_stage": "PRE_PRIMARY",
+      "life_stage": "UNKNOWN",
       "life_track": "RELATIONSHIPS",
       "event_category": "RELATIONSHIP",
       "time": {
@@ -42,7 +42,7 @@
     {
       "id": "REL-002",
       "title": "一起读书",
-      "life_stage": "PRIMARY",
+      "life_stage": "UNKNOWN",
       "life_track": "FRIENDS_SOCIAL",
       "event_category": "FRIENDSHIP",
       "time": {
