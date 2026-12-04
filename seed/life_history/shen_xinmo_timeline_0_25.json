@@ -1,0 +1,5089 @@
+{
+  "schema_version": 1,
+  "record_kind": "AGE_0_25_TIMELINE_CAPTURE_SCAFFOLD",
+  "subject": "沈心沫",
+  "purpose": "将0—25岁成长史拆成可逐格补充、可按阶段和人生轨迹检索的时间节点；不把空白节点伪装成真实经历。",
+  "precision_policy": {
+    "pre_primary": "YEAR",
+    "primary": "TERM",
+    "middle": "TERM",
+    "high": "TERM",
+    "university": "MONTH",
+    "age_23_25": "UNSPECIFIED",
+    "post_25": "DAY"
+  },
+  "confirmed_education_sequence": [
+    "梅子小学",
+    "复兴中学",
+    "铜仁一中",
+    "御茶水女子大学（计算机相关专业）"
+  ],
+  "confirmed_relationship_event_refs": [
+    "REL-001",
+    "REL-002",
+    "REL-003",
+    "REL-004",
+    "REL-005"
+  ],
+  "total_period_slots": 81,
+  "life_tracks": [
+    "FAMILY_HOME",
+    "EDUCATION",
+    "FRIENDS_SOCIAL",
+    "INTERESTS_SKILLS",
+    "WORK_INDEPENDENCE",
+    "RELATIONSHIPS",
+    "DAILY_LIFE",
+    "HEALTH_DEVELOPMENT",
+    "MAJOR_TURNING_POINTS"
+  ],
+  "slots": [
+    {
+      "slot_id": "PRE-0",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRE_PRIMARY",
+      "period": {
+        "age_year": 0,
+        "label": "出生后第1年"
+      },
+      "precision": "YEAR",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRE-1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRE_PRIMARY",
+      "period": {
+        "age_year": 1,
+        "label": "出生后第2年"
+      },
+      "precision": "YEAR",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRE-2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRE_PRIMARY",
+      "period": {
+        "age_year": 2,
+        "label": "出生后第3年"
+      },
+      "precision": "YEAR",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRE-3",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRE_PRIMARY",
+      "period": {
+        "age_year": 3,
+        "label": "出生后第4年"
+      },
+      "precision": "YEAR",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRE-4",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRE_PRIMARY",
+      "period": {
+        "age_year": 4,
+        "label": "出生后第5年"
+      },
+      "precision": "YEAR",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRE-5",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRE_PRIMARY",
+      "period": {
+        "age_year": 5,
+        "label": "出生后第6年"
+      },
+      "precision": "YEAR",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-1-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 1,
+        "term": 1,
+        "label": "小学1年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-1-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 1,
+        "term": 2,
+        "label": "小学1年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-2-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 2,
+        "term": 1,
+        "label": "小学2年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-2-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 2,
+        "term": 2,
+        "label": "小学2年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-3-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 3,
+        "term": 1,
+        "label": "小学3年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-3-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 3,
+        "term": 2,
+        "label": "小学3年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-4-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 4,
+        "term": 1,
+        "label": "小学4年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-4-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 4,
+        "term": 2,
+        "label": "小学4年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-5-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 5,
+        "term": 1,
+        "label": "小学5年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-5-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 5,
+        "term": 2,
+        "label": "小学5年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-6-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 6,
+        "term": 1,
+        "label": "小学6年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "PRI-6-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "PRIMARY",
+      "period": {
+        "school_year": 6,
+        "term": 2,
+        "label": "小学6年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "梅子小学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "MID-1-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "MIDDLE",
+      "period": {
+        "school_year": 1,
+        "term": 1,
+        "label": "初中1年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "复兴中学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "MID-1-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "MIDDLE",
+      "period": {
+        "school_year": 1,
+        "term": 2,
+        "label": "初中1年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "复兴中学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "MID-2-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "MIDDLE",
+      "period": {
+        "school_year": 2,
+        "term": 1,
+        "label": "初中2年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "复兴中学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "MID-2-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "MIDDLE",
+      "period": {
+        "school_year": 2,
+        "term": 2,
+        "label": "初中2年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "复兴中学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "MID-3-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "MIDDLE",
+      "period": {
+        "school_year": 3,
+        "term": 1,
+        "label": "初中3年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "复兴中学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "MID-3-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "MIDDLE",
+      "period": {
+        "school_year": 3,
+        "term": 2,
+        "label": "初中3年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "复兴中学",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "HIGH-1-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "HIGH",
+      "period": {
+        "school_year": 1,
+        "term": 1,
+        "label": "高中1年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "铜仁一中",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "HIGH-1-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "HIGH",
+      "period": {
+        "school_year": 1,
+        "term": 2,
+        "label": "高中1年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "铜仁一中",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "HIGH-2-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "HIGH",
+      "period": {
+        "school_year": 2,
+        "term": 1,
+        "label": "高中2年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "铜仁一中",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "HIGH-2-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "HIGH",
+      "period": {
+        "school_year": 2,
+        "term": 2,
+        "label": "高中2年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "铜仁一中",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "HIGH-3-T1",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "HIGH",
+      "period": {
+        "school_year": 3,
+        "term": 1,
+        "label": "高中3年级第1学期"
+      },
+      "precision": "TERM",
+      "institution": "铜仁一中",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "HIGH-3-T2",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "HIGH",
+      "period": {
+        "school_year": 3,
+        "term": 2,
+        "label": "高中3年级第2学期"
+      },
+      "precision": "TERM",
+      "institution": "铜仁一中",
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M01",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 1,
+        "label": "御茶水女子大学第1个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M02",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 2,
+        "label": "御茶水女子大学第2个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M03",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 3,
+        "label": "御茶水女子大学第3个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M04",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 4,
+        "label": "御茶水女子大学第4个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M05",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 5,
+        "label": "御茶水女子大学第5个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M06",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 6,
+        "label": "御茶水女子大学第6个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M07",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 7,
+        "label": "御茶水女子大学第7个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M08",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 8,
+        "label": "御茶水女子大学第8个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M09",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 9,
+        "label": "御茶水女子大学第9个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M10",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 10,
+        "label": "御茶水女子大学第10个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M11",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 11,
+        "label": "御茶水女子大学第11个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M12",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 12,
+        "label": "御茶水女子大学第12个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M13",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 13,
+        "label": "御茶水女子大学第13个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M14",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 14,
+        "label": "御茶水女子大学第14个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M15",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 15,
+        "label": "御茶水女子大学第15个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M16",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 16,
+        "label": "御茶水女子大学第16个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M17",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 17,
+        "label": "御茶水女子大学第17个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M18",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 18,
+        "label": "御茶水女子大学第18个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M19",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 19,
+        "label": "御茶水女子大学第19个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M20",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 20,
+        "label": "御茶水女子大学第20个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M21",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 21,
+        "label": "御茶水女子大学第21个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M22",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 22,
+        "label": "御茶水女子大学第22个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M23",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 23,
+        "label": "御茶水女子大学第23个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M24",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 24,
+        "label": "御茶水女子大学第24个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M25",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 25,
+        "label": "御茶水女子大学第25个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M26",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 26,
+        "label": "御茶水女子大学第26个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M27",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 27,
+        "label": "御茶水女子大学第27个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M28",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 28,
+        "label": "御茶水女子大学第28个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M29",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 29,
+        "label": "御茶水女子大学第29个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M30",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 30,
+        "label": "御茶水女子大学第30个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M31",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 31,
+        "label": "御茶水女子大学第31个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M32",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 32,
+        "label": "御茶水女子大学第32个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M33",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 33,
+        "label": "御茶水女子大学第33个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M34",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 34,
+        "label": "御茶水女子大学第34个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M35",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 35,
+        "label": "御茶水女子大学第35个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M36",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 36,
+        "label": "御茶水女子大学第36个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M37",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 37,
+        "label": "御茶水女子大学第37个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M38",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 38,
+        "label": "御茶水女子大学第38个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M39",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 39,
+        "label": "御茶水女子大学第39个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M40",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 40,
+        "label": "御茶水女子大学第40个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M41",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 41,
+        "label": "御茶水女子大学第41个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M42",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 42,
+        "label": "御茶水女子大学第42个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M43",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 43,
+        "label": "御茶水女子大学第43个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M44",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 44,
+        "label": "御茶水女子大学第44个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M45",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 45,
+        "label": "御茶水女子大学第45个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M46",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 46,
+        "label": "御茶水女子大学第46个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M47",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 47,
+        "label": "御茶水女子大学第47个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "UNI-M48",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "UNIVERSITY",
+      "period": {
+        "relative_month": 48,
+        "label": "御茶水女子大学第48个月"
+      },
+      "precision": "MONTH",
+      "institution": "御茶水女子大学",
+      "major_direction": "计算机相关专业",
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "EARLY-ADULT-23",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "EARLY_ADULT",
+      "period": {
+        "age_year": 23,
+        "label": "23岁阶段"
+      },
+      "precision": "UNSPECIFIED",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "EARLY-ADULT-24",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "EARLY_ADULT",
+      "period": {
+        "age_year": 24,
+        "label": "24岁阶段"
+      },
+      "precision": "UNSPECIFIED",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    },
+    {
+      "slot_id": "EARLY-ADULT-25",
+      "record_kind": "CAPTURE_SLOT",
+      "life_stage": "EARLY_ADULT",
+      "period": {
+        "age_year": 25,
+        "label": "25岁阶段"
+      },
+      "precision": "UNSPECIFIED",
+      "institution": null,
+      "major_direction": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "tracks": [
+        {
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "event_ids": []
+        },
+        {
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "event_ids": []
+        }
+      ],
+      "note": "这是采集位置，不代表该阶段一定发生过某件具体事件。"
+    }
+  ],
+  "completion_rule": "只有存在可追溯来源的真实经历才可填充；未确认的班级、老师、同桌、同学、闺蜜、兴趣、活动、奖项和生活细节保持UNKNOWN。"
+}
