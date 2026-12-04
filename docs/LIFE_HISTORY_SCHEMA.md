@@ -100,3 +100,10 @@ The exact first-meeting scene, book titles, vocational-school name, contact patt
 - 2 age-23/24 slots whose precision remains unspecified, plus an age-25 slot using day-level capture precision.
 
 Every period has nine life-track subslots (729 in total) for family/home, education, friends/social, interests/skills, work/independence, relationships, daily life, health/development and turning points. These are capture slots, not fabricated memories. School names and the university major direction are attached only where confirmed. Each event must later be linked to a source-backed record.
+
+
+## Current confirmed relationship and memory scope
+
+The current seed contains five confirmed relationship milestones: childhood friendship, shared reading, post-middle-school education divergence, Japanese university study and age-25 return/marriage. It also contains one confirmed complete-Chinese-wedding style memory and a separate PROPOSED ceremony framework. The interests file records Japanese proficiency, computer-related education, entrepreneurship and shared reading; all other interest/habit/cooking categories remain UNKNOWN.
+
+The 0–25 scaffold contains 81 periods and 729 life-track subslots. The 63-cell age-band coverage ledger has two USER_CONFIRMED cells for age-25 relationships and major turning points; 61 cells remain UNKNOWN. This is a capture framework, not a claim that 0–25 memories are complete.
