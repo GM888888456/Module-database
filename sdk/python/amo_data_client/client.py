@@ -63,7 +63,8 @@ class AmoDataClient:
         include_traits: bool = True,
         include_style_examples: bool = True,
         include_proposed: bool = False,
-        limit: int = 100,
+        trait_limit: int = 64,
+        style_limit: int = 12,
     ) -> dict[str, Any]:
         """Retrieve the bounded identity/personality/style profile for one entity."""
         return await self._request(
@@ -75,7 +76,8 @@ class AmoDataClient:
                 "include_traits": include_traits,
                 "include_style_examples": include_style_examples,
                 "include_proposed": include_proposed,
-                "limit": limit,
+                "trait_limit": trait_limit,
+                "style_limit": style_limit,
             },
         )
 
