@@ -201,10 +201,10 @@ async def create_memory(
                     id, owner_entity_id, memory_type, domain, title, summary, content,
                     event_precision, event_start, event_end, clarity, importance,
                     emotional_context, participants, partition, visibility, verification,
-                    confidence, source_type, source_ref, mutability, created_by
+                    confidence, source_type, source_ref, mutability, created_by, reality_mode
                 ) VALUES (
                     $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,
-                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,'APPEND_ONLY',$19
+                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,'APPEND_ONLY',$19,$20
                 )
                 RETURNING recorded_at
                 """,
@@ -213,18 +213,19 @@ async def create_memory(
                 request.event_start, request.event_end, request.clarity, request.importance,
                 json.dumps(request.emotional_context), participants, request.visibility,
                 request.verification, request.confidence, request.source_ref, principal.id,
+                request.reality_mode,
             )
             await conn.execute(
                 """
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
-                    confidence, mutability
-                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'MUTABLE')
+                    confidence, mutability, reality_mode
+                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'MUTABLE',$12)
                 """,
                 memory_id, request.domain, request.title, body, request.visibility,
                 request.verification, request.source_ref, participants, request.event_start,
-                request.event_end, request.confidence,
+                request.event_end, request.confidence, request.reality_mode,
             )
             await conn.execute(
                 """
@@ -261,26 +262,26 @@ async def create_fact(
                 INSERT INTO facts (
                     id, subject_id, predicate, object_value, domain, partition,
                     visibility, mutability, verification, confidence, source_type,
-                    source_ref, valid_from, valid_to, created_by
+                    source_ref, valid_from, valid_to, created_by, reality_mode
                 ) VALUES ($1,$2,$3,$4::jsonb,$5,'GROWTH',$6,'APPEND_ONLY',$7,$8,
-                          'PLUGIN_EVENT',$9,$10,$11,$12)
+                          'PLUGIN_EVENT',$9,$10,$11,$12,$13)
                 RETURNING recorded_at
                 """,
                 fact_id, request.subject_id, request.predicate, object_json, request.domain,
                 request.visibility, request.verification, request.confidence,
-                request.source_ref, request.valid_from, request.valid_to, principal.id,
+                request.source_ref, request.valid_from, request.valid_to, principal.id, request.reality_mode,
             )
             await conn.execute(
                 """
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
-                    confidence, mutability
-                ) VALUES ('FACT',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$8]::uuid[],$9,$10,$11,'MUTABLE')
+                    confidence, mutability, reality_mode
+                ) VALUES ('FACT',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$8]::uuid[],$9,$10,$11,'MUTABLE',$12)
                 """,
                 fact_id, request.domain, request.predicate, body, request.visibility,
                 request.verification, request.source_ref, request.subject_id,
-                request.valid_from, request.valid_to, request.confidence,
+                request.valid_from, request.valid_to, request.confidence, request.reality_mode,
             )
             await conn.execute(
                 """
