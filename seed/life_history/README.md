@@ -6,3 +6,5 @@
 - `shen_xinmo_wedding.json`: complete Chinese wedding ceremony framework and durable wedding-memory capture fields.
 
 The relationship arc and complete Chinese wedding style are user-confirmed. Exact dates, venue, names, book titles, hobby details and actual ritual choices remain unresolved. The ceremony sequence is a proposed memory structure, not a claim that every listed rite was performed.
+
+- `shen_xinmo_timeline_0_25.json`: 81 chronological capture periods and 729 life-track subslots across ages 0–25. All empty cells remain UNKNOWN.
