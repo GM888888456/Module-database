@@ -56,3 +56,19 @@ def test_read_visibility_is_limited_to_principal_grants():
     assert resolve_read_visibility(
         principal("admin:*"), ["PRIVATE"], scope_type="PRIVATE"
     ) == ["PRIVATE"]
+
+
+
+def test_group_retrieval_uses_only_group_entity_anchor():
+    from amo_data.permissions import resolve_retrieval_entity_ids
+
+    owner_id = uuid4()
+    group_id = uuid4()
+    assert resolve_retrieval_entity_ids(
+        "GROUP", group_id, [owner_id]
+    ) == [group_id]
+    assert resolve_retrieval_entity_ids(
+        "PRIVATE", None, [owner_id]
+    ) == [owner_id]
+    with pytest.raises(HTTPException):
+        resolve_retrieval_entity_ids("GROUP", None, [owner_id])
