@@ -117,7 +117,8 @@ async def retrieve_context(
                d.partition, d.visibility,
                coalesce(v.new_status, d.verification) AS verification,
                d.mutability, d.source_ref, d.confidence,
-               d.valid_from, d.valid_to, d.recorded_at, d.updated_at
+               d.valid_from, d.valid_to, d.recorded_at, d.updated_at,
+               d.source_date, d.freshness, d.reality_mode, d.product_key, d.tags
         FROM retrieval_documents d
         LEFT JOIN LATERAL (
             SELECT new_status
@@ -165,6 +166,11 @@ async def retrieve_context(
             valid_to=row["valid_to"],
             recorded_at=row["recorded_at"],
             updated_at=row["updated_at"],
+            source_date=row["source_date"],
+            freshness=row["freshness"],
+            reality_mode=row["reality_mode"],
+            product_key=row["product_key"],
+            tags=list(row["tags"] or []),
         )
         for row in rows
     ]
