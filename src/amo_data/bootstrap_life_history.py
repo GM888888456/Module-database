@@ -298,6 +298,10 @@ async def _upsert_retrieval_document(
     event_category: str = "OTHER",
     age_start_month: int | None = None,
     age_end_month: int | None = None,
+    partition: str = PARTITION,
+    visibility: str = VISIBILITY,
+    verification: str = VERIFICATION,
+    mutability: str = MUTABILITY,
 ) -> None:
     existing = await conn.fetchrow(
         """
@@ -315,12 +319,12 @@ async def _upsert_retrieval_document(
             "domain": domain,
             "title": title,
             "body": body,
-            "partition": PARTITION,
-            "visibility": VISIBILITY,
-            "verification": VERIFICATION,
+            "partition": partition,
+            "visibility": visibility,
+            "verification": verification,
             "source_ref": source_ref,
             "entity_ids": entity_ids,
-            "mutability": MUTABILITY,
+            "mutability": mutability,
             "life_stage": life_stage,
             "life_track": life_track,
             "event_category": event_category,
@@ -347,12 +351,12 @@ async def _upsert_retrieval_document(
         domain,
         title,
         body,
-        PARTITION,
-        VISIBILITY,
-        VERIFICATION,
+        partition,
+        visibility,
+        verification,
         source_ref,
         entity_ids,
-        MUTABILITY,
+        mutability,
         life_stage,
         life_track,
         event_category,
@@ -410,7 +414,9 @@ async def _get_or_create_memory(
             entity_ids=[owner_id, *participants], source_ref=source_ref,
             life_stage=life_stage, life_track=life_track,
             event_category=event_category, age_start_month=age_start_month,
-            age_end_month=age_end_month,
+            age_end_month=age_end_month, partition="GROWTH",
+            visibility="RELATIONSHIP", verification=verification,
+            mutability="APPEND_ONLY",
         )
         return memory_id, False
 
@@ -440,7 +446,9 @@ async def _get_or_create_memory(
         entity_ids=[owner_id, *participants], source_ref=source_ref,
         life_stage=life_stage, life_track=life_track,
         event_category=event_category, age_start_month=age_start_month,
-        age_end_month=age_end_month,
+        age_end_month=age_end_month, partition="GROWTH",
+        visibility="RELATIONSHIP", verification=verification,
+        mutability="APPEND_ONLY",
     )
     return memory_id, True
 
