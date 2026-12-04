@@ -1,0 +1,42 @@
+# Implementation findings — initial repository inspection
+
+Inspection date: 2026-12-04
+Target branch: `akc/48h-unification`
+
+## Confirmed from source
+
+1. The data repository has a FastAPI application assembled from separate route modules: context/read, writes, schedules, jobs and verification.
+2. Authentication uses bearer tokens hashed with SHA-256 and resolves a stored principal plus scopes from PostgreSQL.
+3. The current context request supports query, domains, entity IDs, time range, limit and include_proposed. The response returns evidence with source type/id, domain, title/body, partition, visibility, verification, mutability, source reference, confidence and validity/recording timestamps.
+4. Initial write routes exist for entities, facts, relationships, timeline events and memories. Verification events are append-only in the verification route.
+5. The generic data model already contains entity, relationship, timeline, memory and retrieval concepts. The domain catalogue can be expanded without creating a new plugin for each business area.
+6. The existing Terminal `amo_shared/knowledge_link.py` imports `amo_core.knowledge`, initializes `KnowledgeManager` in-process and uses the local SQLite service. This is still a local/Terminal-owned knowledge path.
+7. The sibling plugin `knowledge_link.py` shims locate the Terminal plugin directory and load that shared file by filesystem path. This directly contradicts the intended independent HTTP service boundary in the data repository's integration document.
+8. The current Pydantic request schemas accept free-form strings for entity_type, relation_type and domain. There is not yet evidence in the inspected schema that a single canonical enum registry generates all API and SQL validation.
+9. Current visibility literals observed in the API schemas are PUBLIC, GROUP, RELATIONSHIP and PRIVATE. Healthcare and financial restricted visibility must not be introduced as a documentation-only label; it needs a complete server-side policy and migration across all relevant record families.
+10. The inspected context response does not yet expose an explicit task classification, matched entity resolution, retrieval explanation, freshness status or memory clarity. These are candidates for a versioned extension, not breaking changes to the existing endpoint.
+
+## Contradictions and risks to resolve
+
+- `docs/PLUGIN_INTEGRATION.md` says plugins do not import Terminal knowledge packages and all traffic uses HTTP; current Terminal client and sibling shims still depend on Terminal filesystem imports.
+- The existing retrieval path filters visibility, domain scopes, entity IDs and valid-time bounds, but its contract should be tested for every record family and every sensitive scope. Do not infer comprehensive medical/financial isolation from generic visibility filtering.
+- Domain names and entity/relation types are free-form strings in inspected API schemas. This risks spelling drift and cross-plugin taxonomy fragmentation.
+- The data repository README and roadmap contain CI pass claims. Re-run the current workflow against the branch before treating those claims as release evidence.
+- The SDK is described in docs, but its exact source path was not confirmed in this inspection. Locate it from the repository tree or CI packaging configuration before changing it.
+- The README currently states that backup/restore, production network wiring and five-plugin integration remain outstanding. These are release gates, not optional polish.
+
+## Implementation order
+
+1. Preserve existing API compatibility while introducing a versioned canonical taxonomy and schema contract tests.
+2. Build a new HTTP-backed client with the existing public shim interface (`get_link`, `remember`, `search`, `stats`) so callers can migrate without mass refactoring.
+3. Switch the shared implementation to HTTP only; remove filesystem discovery and `amo_core.knowledge` imports from the new path.
+4. Add domain-specific scopes and tests for corporate, healthcare and finance. Patient data and account/transaction data require separate restricted scopes and audit.
+5. Add unified context assembly hooks for identity/personality, relationships, timeline and corporate/product knowledge. Keep retrieval bounded and task-scoped.
+6. Add import/export migration tooling and reconciliation reports before moving any legacy SQLite records. Keep the old database read-only until sign-off.
+
+## Non-goals for the 48-hour release candidate
+
+- Inventing the complete employee, family, hospital, bank or patient rosters.
+- Claiming real hospital/bank affiliations or real-world assets for the fictional group.
+- Moving real patient charts, bank credentials, account numbers or secrets into the fictional knowledge base.
+- Deleting the legacy SQLite database or switching live traffic without verified backup/restore and explicit deployment approval.
