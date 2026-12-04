@@ -5,13 +5,12 @@ import asyncpg
 import pytest
 
 RUNTIME_DSN = os.getenv("AMO_DATA_TEST_RUNTIME_DSN")
-OWNER_DSN = os.getenv("AMO_DATA_TEST_OWNER_DSN")
 
 
 @pytest.mark.asyncio
 @pytest.mark.skipif(
-    not RUNTIME_DSN or not OWNER_DSN,
-    reason="PostgreSQL runtime and owner DSNs not configured",
+    not RUNTIME_DSN,
+    reason="PostgreSQL runtime DSN not configured",
 )
 async def test_profile_style_examples_use_real_verification_event_timestamp():
     from amo_data.auth import Principal
@@ -120,29 +119,7 @@ async def test_profile_style_examples_use_real_verification_event_timestamp():
         assert result.style_examples[0].verification == "CONFIRMED_BY_USER"
         assert result.style_examples[0].example_text == "自然、简短，不重复固定开场。"
     finally:
+        # CI uses a disposable PostgreSQL database. Do not try to delete the
+        # APPEND_ONLY records this test intentionally inserts.
         database.pool = previous_pool
         await pool.close()
-
-        owner = await asyncpg.connect(OWNER_DSN)
-        try:
-            async with owner.transaction():
-                await owner.execute(
-                    "DELETE FROM audit_events WHERE principal_id = $1",
-                    principal_id,
-                )
-                await owner.execute(
-                    "DELETE FROM record_verification_events WHERE source_type = 'STYLE_EXAMPLE' AND source_id = $1",
-                    style_id,
-                )
-                await owner.execute(
-                    "DELETE FROM retrieval_documents WHERE source_type = 'STYLE_EXAMPLE' AND source_id = $1",
-                    style_id,
-                )
-                await owner.execute(
-                    "DELETE FROM style_examples WHERE id = $1",
-                    style_id,
-                )
-                await owner.execute("DELETE FROM entities WHERE id = $1", entity_id)
-                await owner.execute("DELETE FROM principals WHERE id = $1", principal_id)
-        finally:
-            await owner.close()
