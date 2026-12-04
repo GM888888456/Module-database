@@ -46,3 +46,17 @@ def test_invalid_timezone_is_rejected():
             {"kind": "once", "run_at": "2026-12-05T12:30:00+08:00"},
             "Not/A_Real_Zone",
         )
+
+
+def test_catch_up_anchor_advances_past_current_occurrence():
+    due = datetime(2026, 12, 4, 9, 0, tzinfo=timezone(timedelta(hours=9)))
+    result = next_schedule_time(
+        {
+            "kind": "rrule",
+            "rule": "FREQ=DAILY;BYHOUR=9;BYMINUTE=0",
+            "dtstart": "2026-12-04T09:00:00+09:00",
+        },
+        "Asia/Tokyo",
+        now=due + timedelta(microseconds=1),
+    )
+    assert result == datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc)
