@@ -5,6 +5,12 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, model_validator
 
 
+def _require_aware_timestamps(*values: datetime | None) -> None:
+    for value in values:
+        if value is not None and value.utcoffset() is None:
+            raise ValueError("timestamps must include a timezone offset")
+
+
 class ContextRetrieveRequest(BaseModel):
     query: str = Field(min_length=1, max_length=4000)
     domains: list[str] = Field(default_factory=list, max_length=30)
@@ -16,6 +22,7 @@ class ContextRetrieveRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_time_range(self):
+        _require_aware_timestamps(self.time_from, self.time_to)
         if self.time_from and self.time_to and self.time_to < self.time_from:
             raise ValueError("time_to must be greater than or equal to time_from")
         return self
@@ -68,6 +75,7 @@ class MemoryCreateRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_event_range(self):
+        _require_aware_timestamps(self.event_start, self.event_end)
         if self.event_start and self.event_end and self.event_end < self.event_start:
             raise ValueError("event_end must be greater than or equal to event_start")
         return self
@@ -87,6 +95,7 @@ class FactCreateRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_fact_range(self):
+        _require_aware_timestamps(self.valid_from, self.valid_to)
         if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
             raise ValueError("valid_to must be greater than or equal to valid_from")
         return self
@@ -126,6 +135,7 @@ class RelationshipCreateRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_relationship(self):
+        _require_aware_timestamps(self.valid_from, self.valid_to)
         if self.from_entity_id == self.to_entity_id:
             raise ValueError("relationship endpoints must be different")
         if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
@@ -152,6 +162,7 @@ class TimelineEventCreateRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_timeline_range(self):
+        _require_aware_timestamps(self.start_at, self.end_at)
         if self.start_at and self.end_at and self.end_at < self.start_at:
             raise ValueError("end_at must be greater than or equal to start_at")
         return self
@@ -180,6 +191,7 @@ class ScheduleCreateRequest(BaseModel):
             ZoneInfo(self.timezone)
         except ZoneInfoNotFoundError as error:
             raise ValueError("timezone must be a valid IANA timezone") from error
+        _require_aware_timestamps(self.effective_from, self.effective_to)
         if self.effective_from and self.effective_to and self.effective_to < self.effective_from:
             raise ValueError("effective_to must be greater than or equal to effective_from")
         if self.recurrence.get("kind") not in {"once", "rrule"}:
@@ -229,3 +241,9 @@ class JobFailureRequest(BaseModel):
     error_code: str = Field(min_length=1, max_length=80)
     error_summary: str = Field(min_length=1, max_length=2000)
     permanent: bool = False
+
+
+    @model_validator(mode="after")
+    def validate_available_at(self):
+        _require_aware_timestamps(self.available_at)
+        return self
