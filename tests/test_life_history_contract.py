@@ -143,6 +143,18 @@ def test_api_schemas_enforce_stage_precision_and_age_order():
             life_stage="UNIVERSITY",
         )
 
+    unknown_time = MemoryCreateRequest(
+        owner_entity_id=uuid4(),
+        memory_type="LIFE_EVENT",
+        domain="life_history",
+        content="Confirmed event, exact date not recalled",
+        event_precision="UNKNOWN",
+        life_stage="UNIVERSITY",
+        age_start_month=216,
+        age_end_month=263,
+    )
+    assert unknown_time.event_precision == "UNKNOWN"
+
 
 def test_coverage_status_requires_provenance_or_reason():
     import pytest
