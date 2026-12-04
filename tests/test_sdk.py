@@ -145,6 +145,8 @@ async def test_sdk_retrieves_bounded_persona_profile():
         assert payload["include_identity"] is True
         assert payload["include_traits"] is True
         assert payload["include_style_examples"] is True
+        assert payload["trait_limit"] == 64
+        assert payload["style_limit"] == 12
         return httpx.Response(200, json={"entity_id": payload["entity_id"], "traits": [], "style_examples": []})
 
     async with AmoDataClient(
