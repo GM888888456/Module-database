@@ -26,7 +26,7 @@ async def test_knowledge_sources_and_chunks_enforce_foundation_guards():
             ) VALUES (
                 $1,$2,'foundation source','foundation.md','TEST',
                 'USER_ASSERTED','UNCONFIRMED','NEEDS_REVIEW','PRIVATE',
-                'PRIVATE','FOUNDATION','IMMUTABLE','test source','sha256-test'
+                'PRIVATE','FOUNDATION','MUTABLE','test source','sha256-test'
             )
             """,
             source_id,
