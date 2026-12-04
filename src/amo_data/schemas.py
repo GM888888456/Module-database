@@ -195,3 +195,38 @@ class ScheduleUpdateRequest(BaseModel):
     exceptions: list[str] | None = Field(default=None, max_length=500)
     priority: int | None = Field(default=None, ge=0, le=100)
     payload: dict[str, Any] | None = None
+
+
+class JobEnqueueRequest(BaseModel):
+    job_type: str = Field(pattern=r"^[A-Z][A-Z0-9_]{1,79}$")
+    payload: dict[str, Any]
+    idempotency_key: str | None = Field(default=None, max_length=200)
+    priority: int = Field(default=50, ge=0, le=100)
+    max_attempts: int = Field(default=5, ge=1, le=20)
+    available_at: datetime | None = None
+
+
+class JobCreatedResponse(BaseModel):
+    id: UUID
+    status: str
+    created: bool
+
+
+class ClaimedJobResponse(BaseModel):
+    id: UUID
+    job_type: str
+    payload: dict[str, Any]
+    attempts: int
+    max_attempts: int
+    lease_owner: str
+    lease_seconds: int
+
+
+class JobCompleteRequest(BaseModel):
+    result_ref: str | None = Field(default=None, max_length=1000)
+
+
+class JobFailureRequest(BaseModel):
+    error_code: str = Field(min_length=1, max_length=80)
+    error_summary: str = Field(min_length=1, max_length=2000)
+    permanent: bool = False
