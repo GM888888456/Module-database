@@ -23,3 +23,17 @@ A future seed manifest should be versioned JSON/YAML with stable IDs and schema 
 - Suggestions from group members are stored as `PROPOSED`; they never overwrite source-backed material automatically.
 
 The source file is preserved in Git for provenance. It has **not** yet been inserted into the live PostgreSQL database; that requires the validated importer and bootstrap/runtime deployment.
+
+
+## Import
+
+After applying all migrations to the target PostgreSQL database, run the importer from the repository root with the trusted migration/bootstrap DSN:
+
+```bash
+AMO_DATA_MIGRATION_DATABASE_URL='postgresql://<bootstrap-user>:<secret>@<host>:5432/amo_data' \
+  python -m amo_data.seed_import seed/manifests/reader_app_faq.json
+```
+
+The importer is idempotent for an unchanged source hash. If the same `source_id` is presented with different source bytes, it refuses to overwrite; create a new source version instead. It stores the complete original document, splits level-three headings into chunks, writes provenance/freshness fields and creates retrieval projections in the same transaction.
+
+The importer requires `src` on the Python path (for example, after `pip install -e .` from the repository root). It intentionally refuses to use the runtime DSN.
