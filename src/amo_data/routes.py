@@ -40,15 +40,15 @@ async def retrieve_context(
             allowed_visibility.append(visibility)
 
     conditions = [
-        "visibility = ANY($2::text[])",
-        "verification NOT IN ('REJECTED','SUPERSEDED')",
-        "search_vector @@ plainto_tsquery('simple', $1)",
+        "d.visibility = ANY($2::text[])",
+        "coalesce(v.new_status, d.verification) NOT IN ('REJECTED','SUPERSEDED')",
+        "d.search_vector @@ plainto_tsquery('simple', $1)",
     ]
     args: list[object] = [request.query, allowed_visibility]
     next_arg = 3
 
     if not request.include_proposed:
-        conditions.append("verification <> 'PROPOSED'")
+        conditions.append("coalesce(v.new_status, d.verification) <> 'PROPOSED'")
 
     if "admin:*" not in principal.scopes and "data:read:all" not in principal.scopes:
         allowed_domains = {
@@ -65,31 +65,40 @@ async def retrieve_context(
         domains_to_query = request.domains
 
     if domains_to_query:
-        conditions.append(f"domain = ANY(${next_arg}::text[])")
+        conditions.append(f"d.domain = ANY(${next_arg}::text[])")
         args.append(domains_to_query)
         next_arg += 1
     if request.entity_ids:
-        conditions.append(f"entity_ids && ${next_arg}::uuid[]")
+        conditions.append(f"d.entity_ids && ${next_arg}::uuid[]")
         args.append(list(request.entity_ids))
         next_arg += 1
     if request.time_from:
-        conditions.append(f"(valid_to IS NULL OR valid_to >= ${next_arg})")
+        conditions.append(f"(d.valid_to IS NULL OR d.valid_to >= ${next_arg})")
         args.append(request.time_from)
         next_arg += 1
     if request.time_to:
-        conditions.append(f"(valid_from IS NULL OR valid_from <= ${next_arg})")
+        conditions.append(f"(d.valid_from IS NULL OR d.valid_from <= ${next_arg})")
         args.append(request.time_to)
         next_arg += 1
 
     args.append(limit)
     sql = f"""
-        SELECT id, source_type, source_id, domain, title, body,
-               partition, visibility, verification, mutability, source_ref, confidence,
-               valid_from, valid_to, recorded_at, updated_at
-        FROM retrieval_documents
+        SELECT d.id, d.source_type, d.source_id, d.domain, d.title, d.body,
+               d.partition, d.visibility,
+               coalesce(v.new_status, d.verification) AS verification,
+               d.mutability, d.source_ref, d.confidence,
+               d.valid_from, d.valid_to, d.recorded_at, d.updated_at
+        FROM retrieval_documents d
+        LEFT JOIN LATERAL (
+            SELECT new_status
+            FROM record_verification_events e
+            WHERE e.source_type = d.source_type AND e.source_id = d.source_id
+            ORDER BY e.occurred_at DESC
+            LIMIT 1
+        ) v ON true
         WHERE {' AND '.join(conditions)}
-        ORDER BY ts_rank(search_vector, plainto_tsquery('simple', $1)) DESC,
-                 updated_at DESC
+        ORDER BY ts_rank(d.search_vector, plainto_tsquery('simple', $1)) DESC,
+                 d.updated_at DESC
         LIMIT ${next_arg}
     """
 
@@ -138,7 +147,7 @@ async def create_memory(
     principal: Annotated[Principal, Depends(require_scope("data:write:memory"))],
 ) -> CreatedRecordResponse:
     check_write_labels(principal, request.visibility, request.verification)
-    require_domain_scope(principal, 'write', request.domain)
+    require_domain_scope(principal, "write", request.domain)
     memory_id = uuid4()
     request_id = str(uuid4())
     participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
@@ -171,7 +180,7 @@ async def create_memory(
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
                     confidence, mutability
-                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY')
+                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'MUTABLE')
                 """,
                 memory_id, request.domain, request.title, body, request.visibility,
                 request.verification, request.source_ref, participants, request.event_start,
@@ -198,7 +207,8 @@ async def create_fact(
     request: FactCreateRequest,
     principal: Annotated[Principal, Depends(require_scope("data:write:fact"))],
 ) -> CreatedRecordResponse:
-    _check_write_labels(principal, request.visibility, request.verification)
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", request.domain)
     fact_id = uuid4()
     request_id = str(uuid4())
     object_json = json.dumps(request.object_value, ensure_ascii=False)
@@ -226,7 +236,7 @@ async def create_fact(
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
                     confidence, mutability
-                ) VALUES ('FACT',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$8]::uuid[],$9,$10,$11,'APPEND_ONLY')
+                ) VALUES ('FACT',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$8]::uuid[],$9,$10,$11,'MUTABLE')
                 """,
                 fact_id, request.domain, request.predicate, body, request.visibility,
                 request.verification, request.source_ref, request.subject_id,
