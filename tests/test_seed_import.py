@@ -23,6 +23,7 @@ def test_reader_faq_seed_preserves_source_hash_and_review_states():
     assert manifest["source"]["source_date"] == "2023-12-26T08:34:00+08:00"
     assert manifest["source"]["freshness"] == "NEEDS_REVIEW"
     assert manifest["retrieval"]["domain"] == "public_product_knowledge"
+    assert manifest["retrieval"]["entity_key"] == "product:reader_dushoubu"
     assert manifest["retrieval"]["default_answer_scope"] == "GLOBAL"
     assert len(markdown) > 1000
 
