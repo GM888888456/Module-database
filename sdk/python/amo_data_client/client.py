@@ -1,0 +1,111 @@
+from typing import Any
+
+import httpx
+
+
+class AmoDataError(RuntimeError):
+    def __init__(self, status_code: int, detail: Any):
+        self.status_code = status_code
+        self.detail = detail
+        super().__init__(f"Amo data API returned HTTP {status_code}: {detail}")
+
+
+class AmoDataClient:
+    """Thin async HTTP client. It never opens a database connection."""
+
+    def __init__(
+        self,
+        base_url: str,
+        token: str,
+        *,
+        timeout: float = 8.0,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
+        self._client = httpx.AsyncClient(
+            base_url=base_url.rstrip("/"),
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=httpx.Timeout(timeout),
+            transport=transport,
+        )
+
+    async def __aenter__(self) -> "AmoDataClient":
+        return self
+
+    async def __aexit__(self, exc_type, exc, traceback) -> None:
+        await self.aclose()
+
+    async def aclose(self) -> None:
+        await self._client.aclose()
+
+    async def _request(self, method: str, path: str, **kwargs) -> Any:
+        response = await self._client.request(method, path, **kwargs)
+        if response.is_error:
+            try:
+                detail = response.json()
+            except ValueError:
+                detail = response.text[:1000]
+            raise AmoDataError(response.status_code, detail)
+        if response.status_code == 204 or not response.content:
+            return None
+        return response.json()
+
+    async def health(self) -> dict[str, Any]:
+        return await self._request("GET", "/health/ready")
+
+    async def retrieve_context(self, **query: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/context/retrieve", json=query)
+
+    async def create_entity(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/entities", json=record)
+
+    async def create_fact(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/facts", json=record)
+
+    async def create_relationship(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/relationships", json=record)
+
+    async def create_timeline_event(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/timeline", json=record)
+
+    async def create_memory(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/memories", json=record)
+
+    async def create_schedule(self, **schedule: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/schedules", json=schedule)
+
+    async def update_schedule(self, schedule_id: str, **changes: Any) -> dict[str, Any]:
+        return await self._request("PATCH", f"/v1/schedules/{schedule_id}", json=changes)
+
+    async def enqueue_job(self, **job: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/jobs", json=job)
+
+    async def claim_job(self) -> dict[str, Any] | None:
+        return await self._request("POST", "/v1/jobs/claim")
+
+    async def heartbeat_job(self, job_id: str) -> dict[str, Any]:
+        return await self._request("POST", f"/v1/jobs/{job_id}/heartbeat")
+
+    async def complete_job(self, job_id: str, result_ref: str | None = None) -> dict[str, Any]:
+        return await self._request(
+            "POST",
+            f"/v1/jobs/{job_id}/complete",
+            json={"result_ref": result_ref},
+        )
+
+    async def fail_job(
+        self,
+        job_id: str,
+        error_code: str,
+        error_summary: str,
+        *,
+        permanent: bool = False,
+    ) -> dict[str, Any]:
+        return await self._request(
+            "POST",
+            f"/v1/jobs/{job_id}/fail",
+            json={
+                "error_code": error_code,
+                "error_summary": error_summary,
+                "permanent": permanent,
+            },
+        )
