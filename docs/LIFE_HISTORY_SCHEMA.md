@@ -63,3 +63,8 @@ Report coverage per age band × life track and separately report actual event co
 - `POST /v1/context/retrieve` accepts optional life_stages, life_tracks, event_categories, age_month_from and age_month_to filters.
 
 Coverage reads require private read scope and the life_history domain read scope. Writes require timeline write scope plus the life_history domain write scope. USER_CONFIRMED coverage additionally requires the explicit verification and user-confirmation scopes. Confirmed coverage cannot be downgraded by an ordinary runtime principal. Coverage rows cannot be deleted; use NOT_APPLICABLE with a reason or an authorized revision.
+
+
+## Controlled seed bootstrap
+
+`python -m amo_data.bootstrap_life_history` loads the confirmed JSON seed through the migration/bootstrap database credential. It checks bootstrap-role membership, writes FOUNDATION entities/facts/relationships and retrieval projections in one transaction, initializes the 63 UNKNOWN coverage cells, and records an audit event. It is idempotent and fails closed on seed drift. It deliberately creates no timeline event where a date or actual remembered event is unknown. The CI integration test runs it twice against PostgreSQL 16 and verifies no duplicate records and no invented timeline events.
