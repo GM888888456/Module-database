@@ -446,9 +446,12 @@
     {
       "age_band": "23_25",
       "life_track": "RELATIONSHIPS",
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": ""
+      "status": "USER_CONFIRMED",
+      "evidence_refs": [
+        "conversation:2026-12-05"
+      ],
+      "note": "",
+      "review_note": "25岁回国并与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。"
     },
     {
       "age_band": "23_25",
@@ -467,9 +470,12 @@
     {
       "age_band": "23_25",
       "life_track": "MAJOR_TURNING_POINTS",
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": ""
+      "status": "USER_CONFIRMED",
+      "evidence_refs": [
+        "conversation:2026-12-05"
+      ],
+      "note": "",
+      "review_note": "25岁回国并与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。"
     }
   ]
 }
