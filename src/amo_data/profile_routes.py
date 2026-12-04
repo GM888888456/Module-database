@@ -180,7 +180,7 @@ async def retrieve_profile(
                     SELECT new_status
                     FROM record_verification_events
                     WHERE source_type = 'STYLE_EXAMPLE' AND source_id = s.id
-                    ORDER BY created_at DESC
+                    ORDER BY occurred_at DESC
                     LIMIT 1
                 ) v ON true
                 WHERE s.owner_entity_id = $1
