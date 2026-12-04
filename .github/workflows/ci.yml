@@ -53,6 +53,8 @@ jobs:
           SQL
       - name: Apply migrations
         run: python -m amo_data.migrate
+      - name: Verify migration status (read-only)
+        run: python -m amo_data.migrate --status
       - name: Compile
         run: python -m compileall -q src tests
       - name: Unit and database integration tests
