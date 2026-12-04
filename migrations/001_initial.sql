@@ -268,18 +268,18 @@ END;
 $$;
 
 CREATE TRIGGER protect_foundation_entities
-BEFORE UPDATE OR DELETE ON entities
+BEFORE INSERT OR UPDATE OR DELETE ON entities
 FOR EACH ROW EXECUTE FUNCTION reject_foundation_mutation();
 
 CREATE TRIGGER protect_foundation_facts
-BEFORE UPDATE OR DELETE ON facts
+BEFORE INSERT OR UPDATE OR DELETE ON facts
 FOR EACH ROW EXECUTE FUNCTION reject_foundation_mutation();
 
 CREATE TRIGGER protect_foundation_relationships
-BEFORE UPDATE OR DELETE ON relationships
+BEFORE INSERT OR UPDATE OR DELETE ON relationships
 FOR EACH ROW EXECUTE FUNCTION reject_foundation_mutation();
 
 CREATE TRIGGER protect_foundation_timeline
-BEFORE UPDATE OR DELETE ON timeline_events
+BEFORE INSERT OR UPDATE OR DELETE ON timeline_events
 FOR EACH ROW EXECUTE FUNCTION reject_foundation_mutation();
 
