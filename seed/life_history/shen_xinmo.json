@@ -3,7 +3,11 @@
   "record_kind": "INITIAL_CONFIRMED_PROFILE",
   "subject": {
     "canonical_name": "沈心沫",
-    "aliases": ["小沫", "沫沫", "沫酱"],
+    "aliases": [
+      "小沫",
+      "沫沫",
+      "沫酱"
+    ],
     "birth_date": {
       "value": "2001-05-20",
       "verification": "CONFIRMED_BY_USER",
@@ -24,7 +28,15 @@
       "only_child": true,
       "verification": "CONFIRMED_BY_USER",
       "source_ref": "conversation:2026-12-04"
-    }
+    },
+    "languages": [
+      {
+        "language": "日语",
+        "proficiency": "熟练",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      }
+    ]
   },
   "education_sequence": [
     {
@@ -73,7 +85,7 @@
       "stage": "UNIVERSITY",
       "institution": "御茶水女子大学",
       "institution_original_name": "お茶の水女子大学",
-      "major_direction": "计算机与信息科学相关专业",
+      "major_direction": "计算机相关专业",
       "major_official_name": null,
       "sequence_order": 4,
       "verification": "CONFIRMED_BY_USER",
@@ -89,10 +101,11 @@
   ],
   "organization_and_product": {
     "organization": {
-      "name": "智慧幻方",
-      "relationship": "由沈心沫一手创办",
+      "name": "智慧幻方科技集团",
+      "relationship": "由沈心沫创办；沈心沫担任创始人、总裁",
       "verification": "CONFIRMED_BY_USER",
-      "source_ref": "conversation:2026-12-04"
+      "source_ref": "conversation:2026-12-04",
+      "title": "创始人、总裁"
     },
     "product": {
       "name": "读不舍手",
@@ -127,6 +140,7 @@
   "not_included": [
     "未确认的具体入学毕业年月",
     "御茶水女子大学的正式专业名称",
-    "身份证号码（没有可确认的真实号码）"
+    "身份证号码（没有可确认的真实号码）",
+    "大学正式专业名称（仅确认计算机相关专业方向）"
   ]
 }
