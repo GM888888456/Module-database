@@ -38,6 +38,8 @@ def next_schedule_time(
         if not value:
             raise ValueError("once recurrence requires run_at")
         candidate = _parse_datetime(value, zone)
+        if candidate.isoformat() in excluded or candidate.date().isoformat() in excluded:
+            return None
         return candidate.astimezone(timezone.utc)
 
     if kind != "rrule":
@@ -123,10 +125,12 @@ async def enqueue_due_schedules(batch_size: int = 50) -> int:
                     next_run = None
                     enabled = False
                 else:
+                    misfire_policy = recurrence.get("misfire_policy", "SKIP")
+                    anchor = scheduled_for if misfire_policy == "CATCH_UP" else now
                     next_run = next_schedule_time(
                         recurrence,
                         row["timezone"],
-                        now=now,
+                        now=anchor,
                         exceptions=exceptions,
                     )
                     enabled = next_run is not None
