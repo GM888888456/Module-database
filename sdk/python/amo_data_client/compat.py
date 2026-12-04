@@ -183,6 +183,7 @@ class KnowledgeLink:
         query: str,
         *,
         domains: list[str] | None = None,
+        product_key: str | None = None,
         limit: int = 5,
         budget_chars: int = 600,
     ) -> dict:
@@ -199,6 +200,7 @@ class KnowledgeLink:
                 json={
                     "query": str(query or "")[:4000],
                     "domains": domain_filter,
+                    "product_key": product_key,
                     "limit": max(1, min(int(limit), 50)),
                 },
             )
