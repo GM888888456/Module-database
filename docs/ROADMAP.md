@@ -18,6 +18,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Append-only verification events for user confirmation, admin confirmation, disputes and rejection.
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
+- [x] Add memory revision lineage columns and an audited, idempotent memory-create API (migration 011; duplicate-key payload mismatch is rejected).
 - [x] Run migrations against PostgreSQL 16 and add migration integration tests (7 migrations applied in CI).
 - [ ] Add backup/restore automation and restore verification.
 - [ ] Add conflict-safe concurrent writes and retention/compaction policy.
