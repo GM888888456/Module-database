@@ -1,17 +1,33 @@
-# 运行数据库 / 备份（体积大、二进制频繁变动，需要时手动快照后强制加入）
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+
+# Runtime databases, WAL, snapshots and logs
 *.db
 *.db-*
-*.db.bak*
 *.sqlite
 *.sqlite3
+*.dump
+*.sql.gz
 backups/
 logs/
 *.log
-__pycache__/
-*.pyc
-.DS_Store
 
-# 出图与缓存
+# Generated media and caches
 images/
 cache/
 *.png
@@ -20,3 +36,8 @@ cache/
 *.webp
 *.gif
 *.tar.gz
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
