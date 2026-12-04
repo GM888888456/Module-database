@@ -19,6 +19,7 @@ def test_app_has_core_routes():
     assert "/v1/jobs/{job_id}/heartbeat" in paths
     assert "/v1/jobs/{job_id}/complete" in paths
     assert "/v1/jobs/{job_id}/fail" in paths
+    assert "/v1/records/{record_type}/{record_id}/verification" in paths
     assert "/v1/jobs/{job_id}/heartbeat" in paths
 
 
