@@ -155,3 +155,41 @@ class TimelineEventCreateRequest(BaseModel):
         if self.start_at and self.end_at and self.end_at < self.start_at:
             raise ValueError("end_at must be greater than or equal to start_at")
         return self
+
+
+class ScheduleCreateRequest(BaseModel):
+    owner_entity_id: UUID | None = None
+    name: str = Field(min_length=1, max_length=200)
+    description: str = Field(default="", max_length=2000)
+    timezone: str = Field(min_length=1, max_length=64)
+    recurrence: dict[str, Any]
+    effective_from: datetime | None = None
+    effective_to: datetime | None = None
+    priority: int = Field(default=50, ge=0, le=100)
+    exceptions: list[str] = Field(default_factory=list, max_length=500)
+    payload: dict[str, Any] = Field(default_factory=dict)
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    source_ref: str | None = Field(default=None, max_length=500)
+
+    @model_validator(mode="after")
+    def validate_schedule(self):
+        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+        try:
+            ZoneInfo(self.timezone)
+        except ZoneInfoNotFoundError as error:
+            raise ValueError("timezone must be a valid IANA timezone") from error
+        if self.effective_from and self.effective_to and self.effective_to < self.effective_from:
+            raise ValueError("effective_to must be greater than or equal to effective_from")
+        if self.recurrence.get("kind") not in {"once", "rrule"}:
+            raise ValueError("recurrence.kind must be once or rrule")
+        return self
+
+
+class ScheduleUpdateRequest(BaseModel):
+    enabled: bool | None = None
+    recurrence: dict[str, Any] | None = None
+    exceptions: list[str] | None = Field(default=None, max_length=500)
+    priority: int | None = Field(default=None, ge=0, le=100)
+    payload: dict[str, Any] | None = None
