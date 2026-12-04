@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated\nfrom datetime import datetime, timezone
 from uuid import uuid4
 import json
 
@@ -109,3 +109,132 @@ async def retrieve_context(
         for row in rows
     ]
     return ContextRetrieveResponse(items=items, count=len(items), request_id=request_id)
+
+
+from amo_data.schemas import (
+    CreatedRecordResponse,
+    FactCreateRequest,
+    MemoryCreateRequest,
+)
+
+
+def _check_write_labels(principal: Principal, visibility: str, verification: str) -> None:
+    if visibility != "PRIVATE" and f"data:write:{visibility.lower()}" not in principal.scopes and "admin:*" not in principal.scopes:
+        raise HTTPException(status_code=403, detail="visibility_write_scope_required")
+    if verification == "OBSERVED" and "data:write:observed" not in principal.scopes and "admin:*" not in principal.scopes:
+        raise HTTPException(status_code=403, detail="observed_write_scope_required")
+    if verification == "INFERRED" and "data:write:inferred" not in principal.scopes and "admin:*" not in principal.scopes:
+        raise HTTPException(status_code=403, detail="inferred_write_scope_required")
+
+
+@router.post("/memories", response_model=CreatedRecordResponse)
+async def create_memory(
+    request: MemoryCreateRequest,
+    principal: Annotated[Principal, Depends(require_scope("data:write:memory"))],
+) -> CreatedRecordResponse:
+    _check_write_labels(principal, request.visibility, request.verification)
+    memory_id = uuid4()
+    request_id = str(uuid4())
+    participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
+    body = request.summary + "\\n" + request.content if request.summary else request.content
+
+    async with database.connection() as conn:
+        async with conn.transaction():
+            await conn.execute(
+                """
+                INSERT INTO memory_items (
+                    id, owner_entity_id, memory_type, domain, title, summary, content,
+                    event_precision, event_start, event_end, clarity, importance,
+                    emotional_context, participants, partition, visibility, verification,
+                    confidence, source_type, source_ref, mutability, created_by
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,
+                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,'APPEND_ONLY',$19
+                )
+                """,
+                memory_id, request.owner_entity_id, request.memory_type, request.domain,
+                request.title, request.summary, request.content, request.event_precision,
+                request.event_start, request.event_end, request.clarity, request.importance,
+                json.dumps(request.emotional_context), participants, request.visibility,
+                request.verification, request.confidence, request.source_ref, principal.id,
+            )
+            await conn.execute(
+                """
+                INSERT INTO retrieval_documents (
+                    source_type, source_id, domain, title, body, partition, visibility,
+                    verification, source_ref, entity_ids, valid_from, valid_to,
+                    confidence, mutability
+                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY')
+                """,
+                memory_id, request.domain, request.title, body, request.visibility,
+                request.verification, request.source_ref, participants, request.event_start,
+                request.event_end, request.confidence,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, request_id, metadata)
+                VALUES ($1,'CREATE','MEMORY',$2,'ALLOW',$3,$4::jsonb)
+                """,
+                principal.id, str(memory_id), request_id,
+                json.dumps({"domain": request.domain, "verification": request.verification}),
+            )
+
+    return CreatedRecordResponse(
+        id=memory_id, verification=request.verification, partition="GROWTH",
+        created_at=datetime.now(timezone.utc),
+    )
+
+
+@router.post("/facts", response_model=CreatedRecordResponse)
+async def create_fact(
+    request: FactCreateRequest,
+    principal: Annotated[Principal, Depends(require_scope("data:write:fact"))],
+) -> CreatedRecordResponse:
+    _check_write_labels(principal, request.visibility, request.verification)
+    fact_id = uuid4()
+    request_id = str(uuid4())
+    object_json = json.dumps(request.object_value, ensure_ascii=False)
+    body = f"{request.predicate}: {object_json}"
+
+    async with database.connection() as conn:
+        async with conn.transaction():
+            await conn.execute(
+                """
+                INSERT INTO facts (
+                    id, subject_id, predicate, object_value, domain, partition,
+                    visibility, mutability, verification, confidence, source_type,
+                    source_ref, valid_from, valid_to, created_by
+                ) VALUES ($1,$2,$3,$4::jsonb,$5,'GROWTH',$6,'APPEND_ONLY',$7,$8,
+                          'PLUGIN_EVENT',$9,$10,$11,$12)
+                """,
+                fact_id, request.subject_id, request.predicate, object_json, request.domain,
+                request.visibility, request.verification, request.confidence,
+                request.source_ref, request.valid_from, request.valid_to, principal.id,
+            )
+            await conn.execute(
+                """
+                INSERT INTO retrieval_documents (
+                    source_type, source_id, domain, title, body, partition, visibility,
+                    verification, source_ref, entity_ids, valid_from, valid_to,
+                    confidence, mutability
+                ) VALUES ('FACT',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$8]::uuid[],$9,$10,$11,'APPEND_ONLY')
+                """,
+                fact_id, request.domain, request.predicate, body, request.visibility,
+                request.verification, request.source_ref, request.subject_id,
+                request.valid_from, request.valid_to, request.confidence,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, request_id, metadata)
+                VALUES ($1,'CREATE','FACT',$2,'ALLOW',$3,$4::jsonb)
+                """,
+                principal.id, str(fact_id), request_id,
+                json.dumps({"domain": request.domain, "verification": request.verification}),
+            )
+
+    return CreatedRecordResponse(
+        id=fact_id, verification=request.verification, partition="GROWTH",
+        created_at=datetime.now(timezone.utc),
+    )
