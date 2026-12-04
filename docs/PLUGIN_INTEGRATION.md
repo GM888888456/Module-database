@@ -65,11 +65,11 @@ Example for a narrowly scoped Finance principal:
       --code finance \
       --name "Amo Finance" \
       --type PLUGIN \
-      --scopes "data:read,data:read:domain:finance,data:read:private,data:write:fact,data:write:domain:finance"
+      --scopes "data:read,data:read:domain:finance,data:read:sensitive:finance,data:read:private,data:write:fact,data:write:domain:finance,data:write:sensitive:finance"
 
 Create a separate credential for each of Terminal, Finance, Relationship, Medical and Market. Rotate by issuing a replacement token, deploying it, verifying traffic, then revoking the old credential.
 
-## Message pipeline
+Relationship edges carry a domain label. A patient/clinical edge uses a healthcare/medical domain; a bank/account edge uses finance/banking. The default `relationship` domain is only for non-sensitive generic social relationships. This prevents the graph projection from becoming a side door around medical/financial domain permissions. Existing edges migrate to `relationship` and must be reclassified before being used to represent sensitive records.\n\n## Message pipeline
 
 1. Plugin receives event and classifies the task.
 2. Plugin calls retrieval only for relevant domains/entities/time ranges.
