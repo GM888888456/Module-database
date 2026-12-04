@@ -251,9 +251,15 @@ CREATE INDEX idx_retrieval_domain ON retrieval_documents(domain, verification, p
 -- may bypass this trigger. This is defense in depth, not a substitute for API authorization.
 CREATE FUNCTION reject_foundation_mutation() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF OLD.partition = 'FOUNDATION' THEN
-        RAISE EXCEPTION 'foundation records are immutable through runtime access';
+    IF NOT pg_has_role(current_user, 'amo_data_bootstrap', 'member') THEN
+        IF TG_OP = 'INSERT' AND NEW.partition = 'FOUNDATION' THEN
+            RAISE EXCEPTION 'runtime role cannot create foundation records';
+        END IF;
+        IF TG_OP IN ('UPDATE','DELETE') AND OLD.partition = 'FOUNDATION' THEN
+            RAISE EXCEPTION 'runtime role cannot mutate foundation records';
+        END IF;
     END IF;
+
     IF TG_OP = 'DELETE' THEN
         RETURN OLD;
     END IF;
