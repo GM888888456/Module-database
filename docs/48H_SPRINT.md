@@ -10,11 +10,23 @@ The 48-hour target is an integration-ready MVP, not a claim that every fictional
 
 ## Verified starting point
 
-Repository documentation currently records PostgreSQL 16, migrations 001–010, authenticated create/retrieve APIs, foundation/growth protection, dynamic schedules, durable async jobs, and a shared async Python SDK. The existing source confirms a FastAPI service, database-backed bearer authentication, create routes for entities/relationships/timeline, retrieval and verification routes.
+The main-branch starting point documented PostgreSQL 16 and migrations 001–010, authenticated create/retrieve APIs, foundation/growth protection, dynamic schedules, durable async jobs and a shared async Python SDK. This sprint branch now adds migrations 011–012 for domain-labelled relationships and provenance-aware knowledge sources/chunks.
 
-Important integration defect to resolve: the current Terminal `amo_shared/knowledge_link.py` is still loaded by sibling plugin shims through filesystem discovery of the Terminal plugin directory. That is not an independent service boundary. The new SDK/API path must replace this dependency without breaking existing imports during migration.
+The original integration defect was that sibling plugin shims loaded Terminal's shared knowledge implementation by filesystem path. Draft PRs now replace that path with a shared HTTP SDK adapter; the changes are not merged or deployed.
 
 The repository's own ROADMAP and PLUGIN_INTEGRATION documents explicitly mark full profile/context assembly, complete update/supersession workflows, and five-plugin integration as incomplete. Existing CI claims must be re-run before release.
+
+## Current status (2026-12-04)
+
+- AKC branch: migrations 001–012; PostgreSQL 16 fresh-migration CI passed.
+- Data-platform CI: 50 tests passed on commit `76c934b5`; later documentation-only updates do not alter the tested code path.
+- Canonical domain/entity/relationship/memory taxonomy is registered in Python and tested against the domain catalogue.
+- Medical and financial domains require additional read/write capabilities, including when callers have broad ordinary-domain grants.
+- Relationship edges now carry a domain label.
+- Source-backed knowledge has source/chunk tables, freshness/reality provenance, product-key filtering and an idempotent FAQ importer.
+- The uploaded `读不舍手` FAQ is preserved byte-for-byte in the seed directory; it has not yet been imported into a live database.
+- Five plugin HTTP-shim PRs are open as drafts. Finance and Market CI passed. Terminal, Relationship and Medical have pre-existing pytest collection failures caused by the missing `astrbot` test dependency; compile steps passed.
+- No branch has been merged and no live AstrBot container or production database has been changed.
 
 ## Work plan
 
