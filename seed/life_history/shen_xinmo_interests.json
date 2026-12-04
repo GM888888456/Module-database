@@ -149,5 +149,153 @@
     "专业方向不自动等于兴趣爱好；创办公司不自动证明具体技术栈或编程熟练度。",
     "从聊天中发现的新兴趣先作为候选，确认后再升级。",
     "兴趣必须记录具体表现和真实经历，而不只记录标签。"
+  ],
+  "confirmed_experiences": [
+    {
+      "domain": "SHARED_READING",
+      "experience": "与墨辞烟一起读书",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "time_anchor": "童年/成长阶段，具体学期未知",
+      "details_status": "PARTIAL"
+    },
+    {
+      "domain": "EDUCATION",
+      "experience": "在御茶水女子大学学习计算机相关专业",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "time_anchor": "大学阶段，入学与毕业年月未知",
+      "details_status": "PARTIAL"
+    },
+    {
+      "domain": "LANGUAGE_LEARNING",
+      "experience": "日语达到熟练程度",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "time_anchor": "具体学习起始时间与过程未知",
+      "details_status": "PARTIAL"
+    },
+    {
+      "domain": "ENTREPRENEURSHIP",
+      "experience": "一手创办智慧幻方科技集团并担任创始人、总裁",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "time_anchor": "创办日期与早期发展阶段未知",
+      "details_status": "PARTIAL"
+    },
+    {
+      "domain": "PRODUCT_ECOSYSTEM",
+      "experience": "智慧幻方开发阅读软件读不舍手",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "time_anchor": "立项、开发、上线时间未知",
+      "details_status": "PARTIAL"
+    }
+  ],
+  "experience_inventory": [
+    {
+      "domain": "SCHOOL_LEADERSHIP",
+      "label": "小学班干部/学生组织",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "READING_ACTIVITIES",
+      "label": "校园读书活动、征文或演讲",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "COMPETITIONS_AWARDS",
+      "label": "学科竞赛、科技竞赛、奖项",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "SCHOOL_CLUBS",
+      "label": "初高中社团与课外活动",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "COMPUTING_PROJECTS",
+      "label": "计算机作品、编程项目与研究",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "UNIVERSITY_RESEARCH",
+      "label": "大学研究室、导师课题与论文",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "INTERNSHIPS_WORK",
+      "label": "实习、兼职与第一份工作",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "VOLUNTEERING",
+      "label": "志愿服务与社会实践",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "EARLY_PROJECTS",
+      "label": "创业前的团队协作和产品尝试",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "COMPANY_MILESTONES",
+      "label": "智慧幻方成立、团队搭建与经营节点",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "PRODUCT_MILESTONES",
+      "label": "读不舍手的产品设计、研发协作与版本节点",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    },
+    {
+      "domain": "LIFE_EXPERIENCES",
+      "label": "旅行、运动、艺术、音乐、烹饪等生活体验",
+      "status": "UNKNOWN",
+      "records": [],
+      "note": "等待可追溯经历，不生成虚构奖项或活动。"
+    }
+  ],
+  "reading_profile": {
+    "status": "PARTIAL",
+    "confirmed": "曾与墨辞烟一起读书",
+    "unknown": [
+      "第一本共同读的书",
+      "共同书单与作者",
+      "偏好题材",
+      "纸书/电子书偏好",
+      "是否交换书籍、做摘抄或讨论",
+      "最喜欢的作家和作品"
+    ]
+  },
+  "pending_capture_prompts": [
+    "两人第一次一起读的书是什么？",
+    "沈心沫在小学、初中和高中分别参加过什么活动或担任过什么角色？",
+    "她在御茶水女子大学做过哪些课程项目、研究或实习？",
+    "她创办智慧幻方前后经历了哪些关键节点？",
+    "读不舍手由谁提出构想，沈心沫具体负责哪些工作？",
+    "除阅读、计算机学习和日语外，她还有哪些确定的兴趣爱好？"
   ]
 }
