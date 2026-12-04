@@ -286,3 +286,67 @@ class RecordVerificationResponse(BaseModel):
     previous_status: str
     new_status: str
     occurred_at: datetime
+
+class ProfileRetrieveRequest(BaseModel):
+    entity_id: UUID
+    include_identity: bool = True
+    include_traits: bool = True
+    include_style_examples: bool = True
+    include_proposed: bool = False
+    limit: int = Field(default=100, ge=1, le=500)
+
+
+class ProfileIdentity(BaseModel):
+    id: UUID
+    entity_type: str
+    canonical_name: str
+    aliases: list[str]
+    attributes: dict[str, Any]
+    partition: str
+    visibility: str
+    verification: str
+    reality_mode: RealityMode
+    recorded_at: datetime
+
+
+class ProfileTrait(BaseModel):
+    id: UUID
+    trait_domain: str
+    trait_key: str
+    trait_value: Any
+    expression_rules: dict[str, Any]
+    context_conditions: dict[str, Any]
+    mutability: str
+    partition: str
+    visibility: str
+    verification: str
+    reality_mode: RealityMode
+    source_ref: str | None
+    revision: int
+    recorded_at: datetime
+
+
+class ProfileStyleExample(BaseModel):
+    id: UUID
+    situation: str
+    intent: str | None
+    emotional_state: str | None
+    example_text: str
+    style_tags: list[str]
+    avoid_patterns: list[str]
+    quality_score: float | None
+    partition: str
+    visibility: str
+    verification: str
+    reality_mode: RealityMode
+    source_ref: str | None
+    recorded_at: datetime
+
+
+class ProfileRetrieveResponse(BaseModel):
+    entity_id: UUID
+    identity: ProfileIdentity | None = None
+    traits: list[ProfileTrait] = Field(default_factory=list)
+    style_examples: list[ProfileStyleExample] = Field(default_factory=list)
+    request_id: str
+
