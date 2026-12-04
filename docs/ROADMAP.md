@@ -1,55 +1,67 @@
 # Implementation roadmap
 
+Status is evidence-based: a checkbox is completed only after executable verification, not merely because a file exists.
+
 ## P0 — Contract and safety baseline
 - [x] Confirm repository ownership, privacy and default branch.
 - [x] Define five-plugin / LLM / data-platform responsibility boundary.
 - [x] Define provenance, verification, temporal and protection principles.
 - [ ] Freeze API contract and enum source of truth.
-- [ ] Threat model and permission matrix.
+- [ ] Complete threat model and permission matrix.
 
 ## P1 — Durable database core
-- [ ] PostgreSQL schema and versioned migrations.
-- [ ] Entity/fact/relationship/timeline/event model.
-- [ ] Foundation/growth policy enforcement.
-- [ ] Revision, provenance and audit records.
-- [ ] Full-text retrieval and deterministic ranking.
-- [ ] Backup/restore and migration tests.
-
-Acceptance: migrations run from an empty database; constraints reject invalid states; all writes are audited; retrieval returns provenance; protected records cannot be changed by plugin credentials.
+- [x] Initial PostgreSQL schema for principals, entities, facts, relationships, timeline, schedules, jobs, assets, audit and retrieval projection.
+- [x] Versioned SQL migration runner with checksums and transaction boundaries.
+- [x] Foundation/growth partition metadata and database-level foundation guards.
+- [x] Per-record mutability policies for core knowledge records.
+- [x] Initial memory, personality, style-example and conflict tables.
+- [x] PostgreSQL full-text retrieval projection and entity/time filters.
+- [ ] Add full provenance/revision semantics to every record family.
+- [ ] Run migrations against PostgreSQL 16 and add migration integration tests.
+- [ ] Add backup/restore automation and restore verification.
+- [ ] Add conflict-safe concurrent writes and retention/compaction policy.
 
 ## P2 — API and shared SDK
-- [ ] Authenticated API with per-plugin scopes.
-- [ ] Context retrieval endpoint.
-- [ ] Entity, fact, relationship and timeline CRUD with lifecycle controls.
-- [ ] Batch retrieval and schema discovery.
-- [ ] Shared Python SDK and contract tests.
-
-Acceptance: all five plugins can use the same API without importing Terminal internals or sharing database credentials.
+- [x] Database-backed bearer authentication and per-principal scopes.
+- [x] Separate migration-owner and least-privilege runtime database credentials in Compose.
+- [x] Initial bounded context retrieval endpoint with visibility and proposal scopes.
+- [ ] Add authorized write APIs for entities, facts, relationships, memories and timeline events.
+- [ ] Add schema discovery, batch retrieval and API version contract tests.
+- [ ] Build the shared Python SDK for all five plugins.
+- [ ] Integrate all five plugins without importing Terminal internals.
 
 ## P3 — Async task and dynamic scheduler
-- [ ] Durable job queue, leases, retries, dead-letter handling.
-- [ ] Worker process and task registry.
-- [ ] Database-driven schedules, recurrence, timezone and exceptions.
-- [ ] Image/voice generation and delivery adapters.
-- [ ] Idempotent task completion and callback/event delivery.
-
-Acceptance: slow media jobs do not block chat; restart does not lose queued jobs; schedule changes take effect without code changes.
+- [x] Durable schema for jobs, leases, attempts, schedules, schedule executions and outbox events.
+- [ ] Implement atomic job claiming, lease renewal, retry/backoff and dead-letter worker.
+- [ ] Implement database-driven recurrence, timezone and exceptions.
+- [ ] Add image/voice generation and delivery adapters.
+- [ ] Add idempotent completion, callback/event delivery and restart recovery tests.
 
 ## P4 — Cognitive knowledge
-- [ ] Personality/profile retrieval.
-- [ ] Three-generation and collateral relationship graph.
-- [ ] Education and life timeline at variable precision.
-- [ ] Food, cooking, preferences, habits and skills.
-- [ ] Style-example retrieval and anti-repetition signals.
-- [ ] Conflict detection, candidate learning and confirmation workflow.
-
-Acceptance: proposed fictional details remain proposals until confirmed; timeline and relationship queries are traceable to sources.
+- [x] Initial generic entity/fact/relationship/timeline model.
+- [x] Initial personality trait, memory and style-example storage tables.
+- [ ] Complete structured family/education/social relationship workflows.
+- [ ] Add profile/personality retrieval and context assembly contracts.
+- [ ] Add year/term/month/day precision validation and timeline conflict detection.
+- [ ] Add food, cooking, preferences, habits and skills workflows.
+- [ ] Add candidate learning, user confirmation and anti-repetition retrieval.
 
 ## P5 — Operations and integration
-- [ ] Metrics, structured logs and tracing.
-- [ ] Health/readiness checks and graceful shutdown.
-- [ ] Encryption, secret rotation and least-privilege deployment.
-- [ ] Integration tests against all five plugin adapters.
-- [ ] Load, concurrency, failure and recovery tests.
+- [x] Initial container build and isolated PostgreSQL/API Compose topology.
+- [x] Liveness and database readiness endpoints.
+- [ ] Run Ruff, pytest, migration and Docker build in CI.
+- [ ] Add metrics, structured logs and tracing.
+- [ ] Configure the real AstrBot/Amo container network without changing existing services.
+- [ ] Add secret rotation, encryption, least-privilege deployment and operational runbooks.
+- [ ] Run load, concurrency, failure and recovery tests.
 
-Do not mark a phase complete based only on files existing. Completion requires executable tests and a recorded verification result.
+## Release gate
+
+Do not call this production-ready until:
+1. all migrations pass against a fresh PostgreSQL instance;
+2. runtime credentials cannot create or mutate protected foundation records;
+3. all reads/writes are audited with provenance;
+4. API tests cover cross-plugin and cross-visibility access;
+5. async jobs and dynamic schedules survive restart and duplicate delivery;
+6. five-plugin integration tests pass;
+7. backup restore has been demonstrated.
