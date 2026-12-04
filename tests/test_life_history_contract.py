@@ -76,6 +76,7 @@ def test_migration_adds_auditable_coverage_and_life_history_indexes():
         "CREATE TABLE life_history_coverage_history",
         "trg_audit_life_history_coverage",
         "trg_immutable_life_history_coverage_history",
+        "trg_prevent_life_history_coverage_delete",
         "idx_timeline_life_history",
         "idx_memory_life_history",
         "'USER_CONFIRMED'",
