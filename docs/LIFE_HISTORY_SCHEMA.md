@@ -87,3 +87,16 @@ The exact first-meeting scene, book titles, vocational-school name, contact patt
 ## Full Chinese wedding memory
 
 `seed/life_history/shen_xinmo_wedding.json` stores the confirmed wedding style and a complete traditional ceremony framework: pre-wedding six-rites-inspired stages, wedding-day迎亲/出阁/敬茶/拜堂/结发合卺/婚宴/洞房礼, and post-wedding回门/anniversary memory. The framework is explicitly PROPOSED until the exact customs and lived details are supplied. Local Tujia/Dejiang customs are not assumed. Keep the wedding date, venue, outfits, participants, vows, menu, gifts, ritual choices, photos and emotional details as first-class retrievable memories once confirmed.
+
+
+## 0–25 detailed timeline scaffold
+
+`seed/life_history/shen_xinmo_timeline_0_25.json` contains 81 chronological capture slots:
+- 6 annual slots before primary school;
+- 12 primary-school semester slots;
+- 6 middle-school semester slots;
+- 6 high-school semester slots;
+- 48 university month slots;
+- 3 age-23/24/25 slots whose precision remains unspecified.
+
+Every period has nine life-track subslots (729 in total) for family/home, education, friends/social, interests/skills, work/independence, relationships, daily life, health/development and turning points. These are capture slots, not fabricated memories. School names and the university major direction are attached only where confirmed. Each event must later be linked to a source-backed record.
