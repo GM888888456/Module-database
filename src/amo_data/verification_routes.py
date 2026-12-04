@@ -1,5 +1,5 @@
 from typing import Annotated
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -16,6 +16,7 @@ SOURCE_TYPES = {
     "relationship": "RELATIONSHIP",
     "timeline": "TIMELINE",
     "memory": "MEMORY",
+    "schedule": "SCHEDULE",
 }
 
 STATUS_SCOPES = {
@@ -43,22 +44,43 @@ async def verify_record(
 
     async with database.connection() as conn:
         async with conn.transaction():
-            row = await conn.fetchrow(
-                """
-                SELECT d.partition, d.domain, coalesce(v.new_status, d.verification) AS current_status
-                FROM retrieval_documents d
-                LEFT JOIN LATERAL (
-                    SELECT new_status
-                    FROM record_verification_events e
-                    WHERE e.source_type = d.source_type AND e.source_id = d.source_id
-                    ORDER BY e.occurred_at DESC
-                    LIMIT 1
-                ) v ON true
-                WHERE d.source_type = $1 AND d.source_id = $2
-                FOR UPDATE OF d
-                """,
-                source_type, record_id,
-            )
+            if source_type == "SCHEDULE":
+                row = await conn.fetchrow(
+                    """
+                    SELECT s.partition, 'schedule' AS domain,
+                           coalesce(v.new_status, s.verification) AS current_status
+                    FROM schedules s
+                    LEFT JOIN LATERAL (
+                        SELECT new_status
+                        FROM record_verification_events e
+                        WHERE e.source_type = 'SCHEDULE' AND e.source_id = s.id
+                        ORDER BY e.occurred_at DESC
+                        LIMIT 1
+                    ) v ON true
+                    WHERE s.id = $1
+                    FOR UPDATE OF s
+                    """,
+                    record_id,
+                )
+            else:
+                row = await conn.fetchrow(
+                    """
+                    SELECT d.partition, d.domain,
+                           coalesce(v.new_status, d.verification) AS current_status
+                    FROM retrieval_documents d
+                    LEFT JOIN LATERAL (
+                        SELECT new_status
+                        FROM record_verification_events e
+                        WHERE e.source_type = d.source_type AND e.source_id = d.source_id
+                        ORDER BY e.occurred_at DESC
+                        LIMIT 1
+                    ) v ON true
+                    WHERE d.source_type = $1 AND d.source_id = $2
+                    FOR UPDATE OF d
+                    """,
+                    source_type, record_id,
+                )
+
             if row is None:
                 raise HTTPException(status_code=404, detail="record_not_found")
             if row["partition"] != "GROWTH":
@@ -66,6 +88,7 @@ async def verify_record(
             require_domain_scope(principal, "verify", row["domain"])
             if row["current_status"] in {"REJECTED", "SUPERSEDED"}:
                 raise HTTPException(status_code=409, detail="record_is_not_verifiable")
+
             if row["current_status"] == request.new_status:
                 existing = await conn.fetchrow(
                     """
