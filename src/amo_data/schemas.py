@@ -88,7 +88,7 @@ class MemoryCreateRequest(BaseModel):
     title: str = Field(default="", max_length=300)
     summary: str = Field(default="", max_length=2000)
     content: str = Field(min_length=1, max_length=30000)
-    event_precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE"]
+    event_precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"]
     event_start: datetime | None = None
     event_end: datetime | None = None
     clarity: Literal["VAGUE", "PARTIAL", "CLEAR", "PRECISE", "UNKNOWN"] = "UNKNOWN"
@@ -113,9 +113,8 @@ class MemoryCreateRequest(BaseModel):
             raise ValueError("event_end must be greater than or equal to event_start")
         if self.age_start_month is not None and self.age_end_month is not None and self.age_end_month < self.age_start_month:
             raise ValueError("age_end_month must be greater than or equal to age_start_month")
-        expected = required_precision(LifeStage(self.life_stage))
-        if expected and self.event_precision != expected:
-            raise ValueError(f"{self.life_stage} requires {expected} precision")
+        if self.event_precision == "UNKNOWN" and (self.event_start or self.event_end):
+            raise ValueError("UNKNOWN event precision cannot include exact timestamps")
         return self
 
 
@@ -186,7 +185,7 @@ class TimelineEventCreateRequest(BaseModel):
     title: str = Field(min_length=1, max_length=300)
     narrative: str = Field(default="", max_length=30000)
     domain: str = Field(min_length=1, max_length=60)
-    precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE"]
+    precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"]
     start_at: datetime | None = None
     end_at: datetime | None = None
     time_label: str | None = Field(default=None, max_length=120)
@@ -210,9 +209,8 @@ class TimelineEventCreateRequest(BaseModel):
             raise ValueError("end_at must be greater than or equal to start_at")
         if self.age_start_month is not None and self.age_end_month is not None and self.age_end_month < self.age_start_month:
             raise ValueError("age_end_month must be greater than or equal to age_start_month")
-        expected = required_precision(LifeStage(self.life_stage))
-        if expected and self.precision != expected:
-            raise ValueError(f"{self.life_stage} requires {expected} precision")
+        if self.precision == "UNKNOWN" and (self.start_at or self.end_at):
+            raise ValueError("UNKNOWN timeline precision cannot include exact timestamps")
         return self
 
 
