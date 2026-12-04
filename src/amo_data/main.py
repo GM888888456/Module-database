@@ -7,6 +7,7 @@ from amo_data.db import database
 from amo_data.routes import router
 from amo_data.write_routes import router as write_router
 from amo_data.schedule_routes import router as schedule_router
+from amo_data.job_routes import router as job_router
 
 
 @asynccontextmanager
@@ -27,6 +28,7 @@ app = FastAPI(
 app.include_router(router)
 app.include_router(write_router)
 app.include_router(schedule_router)
+app.include_router(job_router)
 
 
 @app.get("/health/live", tags=["operations"])
