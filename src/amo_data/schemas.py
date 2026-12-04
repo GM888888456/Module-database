@@ -30,6 +30,7 @@ class EvidenceItem(BaseModel):
     partition: str
     visibility: str
     verification: str
+    mutability: str
     source_ref: str | None
     confidence: float | None
     valid_from: datetime | None
