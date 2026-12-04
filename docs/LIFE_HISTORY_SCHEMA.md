@@ -53,3 +53,13 @@ Identity documents, exact identifiers, health details, legal matters, family ide
 ## Coverage reporting
 
 Report coverage per age band × life track and separately report actual event counts by verification state, provenance completeness, temporal precision and unresolved conflicts. A band is complete only when every applicable track has adequate sourced/confirmed evidence and there are no unresolved conflicts. Do not report a percentage based on placeholder rows.
+
+
+## API surface
+
+- `POST /v1/life-history/coverage/initialize` creates the 63 UNKNOWN coverage cells idempotently for an existing owner entity.
+- `GET /v1/life-history/coverage/{owner_entity_id}` reads the private coverage matrix.
+- `PUT /v1/life-history/coverage` updates one age-band × track cell with provenance/reason validation and an append-only history entry.
+- `POST /v1/context/retrieve` accepts optional life_stages, life_tracks, event_categories, age_month_from and age_month_to filters.
+
+Coverage reads require private read scope and the life_history domain read scope. Writes require timeline write scope plus the life_history domain write scope. USER_CONFIRMED coverage additionally requires the explicit verification and user-confirmation scopes. Confirmed coverage cannot be downgraded by an ordinary runtime principal. Coverage rows cannot be deleted; use NOT_APPLICABLE with a reason or an authorized revision.
