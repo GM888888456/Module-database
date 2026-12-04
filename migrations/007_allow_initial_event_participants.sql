@@ -48,3 +48,5 @@ BEGIN
     RETURN NEW;
 END;
 $$;
+
+DROP FUNCTION assert_timeline_event_mutable(uuid);
