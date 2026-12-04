@@ -75,8 +75,8 @@ Relationship edges carry a domain label. A patient/clinical edge uses a healthca
 
 Use `POST /v1/profile/retrieve` (SDK: `await client.retrieve_profile(entity_id)`) for the small stable persona payload:
 - identity fields for one entity;
-- the latest verified personality trait revision per trait key;
-- style examples ordered by quality.
+- the latest verified personality trait revision per trait key (default maximum 64);
+- the top 12 style examples ordered by quality by default.
 
 The default response includes only `CONFIRMED_BY_USER`, `CONFIRMED_BY_ADMIN` and `OBSERVED` records. Proposed/unconfirmed/inferred material requires an explicit `include_proposed=true` request and `data:read:proposed` scope. Identity reads require the `identity` domain; traits/style require `personality`; visibility is still filtered independently. The endpoint does not return the whole knowledge base.
 
