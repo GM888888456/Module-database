@@ -682,6 +682,26 @@ async def bootstrap_life_history(
         )
         created["coverage_cells"] = len(rows)
 
+        confirmed_coverage = [
+            ("23_25", "RELATIONSHIPS"),
+            ("23_25", "MAJOR_TURNING_POINTS"),
+        ]
+        for age_band, life_track in confirmed_coverage:
+            await conn.execute(
+                """
+                UPDATE life_history_coverage
+                SET coverage_status = 'USER_CONFIRMED',
+                    evidence_refs = ARRAY['conversation:2026-12-05']::text[],
+                    review_note = '25岁回国并与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。',
+                    updated_at = now()
+                WHERE owner_entity_id = $1 AND age_band = $2 AND life_track = $3
+                  AND (
+                    coverage_status <> 'USER_CONFIRMED'
+                    OR evidence_refs <> ARRAY['conversation:2026-12-05']::text[]
+                  )
+                """,
+                person_id, age_band, life_track,
+            )
 
         await conn.execute(
             """
