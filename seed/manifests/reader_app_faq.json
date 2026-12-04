@@ -1,0 +1,90 @@
+{
+  "manifest_version": 1,
+  "source": {
+    "source_id": "reader-faq-question-md-2023-12-26",
+    "file": "seed/sources/reader_app_faq_2023-12-26.md",
+    "original_filename": "question.md",
+    "title": "常见问题",
+    "source_date": "2023-12-26T08:34:00+08:00",
+    "source_kind": "USER_PROVIDED_DOCUMENT",
+    "reality_mode": "USER_ASSERTED",
+    "verification": "UNCONFIRMED",
+    "freshness": "NEEDS_REVIEW",
+    "visibility": "PUBLIC",
+    "access_scope": "GLOBAL",
+    "preserve_original": true
+  },
+  "fictional_context": {
+    "organization": "智慧幻方科技集团",
+    "product": "读不舍手",
+    "relationship": "GROUP_PRODUCT",
+    "reality_mode": "FICTIONAL_CANON",
+    "verification": "CONFIRMED_BY_USER"
+  },
+  "retrieval": {
+    "domain": "public_product_knowledge",
+    "product_key": "reader_dushoubu",
+    "default_answer_scope": "GLOBAL",
+    "answer_only_from_source_or_verified_updates": true,
+    "include_provenance_in_context": true,
+    "never_treat_stale_source_as_current": true
+  },
+  "sections": [
+    {
+      "key": "feedback_channels",
+      "heading": "反馈",
+      "freshness": "NEEDS_VERIFICATION",
+      "notes": "群号和频道来自原始文件；回答前应核验是否仍有效。"
+    },
+    {
+      "key": "development_plan_2026",
+      "heading": "2026开发计划",
+      "freshness": "STALE",
+      "notes": "保留原始勾选状态，作为历史计划，不代表当前排期或当前完成情况。"
+    },
+    {
+      "key": "book_sources",
+      "heading": "书源",
+      "freshness": "NEEDS_REVIEW",
+      "notes": "导入步骤保留原文；兼容范围和当前界面可能变化。"
+    },
+    {
+      "key": "membership",
+      "heading": "会员",
+      "freshness": "NEEDS_VERIFICATION",
+      "notes": "平台支持、价格、优惠、恢复会员及TestFlight支付规则均需重新核验。"
+    },
+    {
+      "key": "audiobook_tts",
+      "heading": "听书",
+      "freshness": "NEEDS_REVIEW",
+      "notes": "TTS服务、网络要求、Sherpa-Onnx模型支持和界面入口需核验。"
+    },
+    {
+      "key": "advertising",
+      "heading": "广告",
+      "freshness": "NEEDS_VERIFICATION",
+      "notes": "广告频率、免广告时长和SDK行为可能已经改变。"
+    },
+    {
+      "key": "platform_support",
+      "heading": "安卓/鸿蒙/win/mac/linux版",
+      "freshness": "NEEDS_VERIFICATION",
+      "notes": "商店上架情况、下载链接和Linux支持状态必须重新核验。"
+    },
+    {
+      "key": "troubleshooting",
+      "heading": "常见异常",
+      "freshness": "NEEDS_REVIEW",
+      "notes": "保留原始排查步骤；OS版本、APP版本和系统行为需结合当前版本核验。"
+    }
+  ],
+  "ingestion_policy": {
+    "split_by_heading": true,
+    "keep_source_excerpt": true,
+    "retain_source_date_per_chunk": true,
+    "do_not_promote_unverified_content": true,
+    "do_not_auto_overwrite_with_group_suggestions": true,
+    "new_group_suggestions_status": "PROPOSED"
+  }
+}
