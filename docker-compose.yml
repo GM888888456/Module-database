@@ -18,15 +18,13 @@ services:
     networks:
       - amo_data_internal
 
-  scheduler:
+  migrate:
     build: .
-    restart: unless-stopped
-    command: ["python", "-m", "amo_data.scheduler_main"]
+    command: ["python", "-m", "amo_data.migrate"]
+    restart: "no"
     environment:
       AMO_DATA_ENV: production
-      AMO_DATA_DATABASE_URL: postgresql://amo_data_runtime:${AMO_DATA_RUNTIME_PASSWORD}@postgres:5432/amo_data
-      AMO_DATA_LOG_LEVEL: INFO
-      AMO_DATA_SCHEDULER_POLL_SECONDS: 1.0
+      AMO_DATA_MIGRATION_DATABASE_URL: postgresql://amo_data:${POSTGRES_PASSWORD}@postgres:5432/amo_data
     depends_on:
       postgres:
         condition: service_healthy
@@ -41,14 +39,28 @@ services:
       AMO_DATA_HOST: 0.0.0.0
       AMO_DATA_PORT: 8090
       AMO_DATA_DATABASE_URL: postgresql://amo_data_runtime:${AMO_DATA_RUNTIME_PASSWORD}@postgres:5432/amo_data
-      AMO_DATA_MIGRATION_DATABASE_URL: postgresql://amo_data:${POSTGRES_PASSWORD}@postgres:5432/amo_data
       AMO_DATA_AUTH_MODE: token
       AMO_DATA_LOG_LEVEL: INFO
     depends_on:
-      postgres:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8090:8090"
+    networks:
+      - amo_data_internal
+
+  scheduler:
+    build: .
+    restart: unless-stopped
+    command: ["python", "-m", "amo_data.scheduler_main"]
+    environment:
+      AMO_DATA_ENV: production
+      AMO_DATA_DATABASE_URL: postgresql://amo_data_runtime:${AMO_DATA_RUNTIME_PASSWORD}@postgres:5432/amo_data
+      AMO_DATA_LOG_LEVEL: INFO
+      AMO_DATA_SCHEDULER_POLL_SECONDS: 1.0
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     networks:
       - amo_data_internal
 
