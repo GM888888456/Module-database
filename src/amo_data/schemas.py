@@ -293,7 +293,8 @@ class ProfileRetrieveRequest(BaseModel):
     include_traits: bool = True
     include_style_examples: bool = True
     include_proposed: bool = False
-    limit: int = Field(default=100, ge=1, le=500)
+    trait_limit: int = Field(default=64, ge=1, le=200)
+    style_limit: int = Field(default=12, ge=1, le=50)
 
 
 class ProfileIdentity(BaseModel):
