@@ -47,7 +47,7 @@ Foundation and growth are policy partitions, not separate databases or plugin mo
 
 ## Relationship graph
 
-People and organizations are entities. Relationships are directed typed edges with optional reciprocal edge validation, validity dates, status and provenance. Family relations are not limited to a nuclear family. The model must support three-generation ancestry, collateral relatives, village/community networks, friendship and work relationships. A person can have multiple concurrent relationship types.
+People and organizations are entities. Relationships are directed typed edges with optional reciprocal edge validation, validity dates, status and provenance. Each edge also carries a domain label (for example `relationship`, `corporate`, `healthcare` or `finance`) so retrieval and write authorization apply the same domain policy to graph edges as to facts and timeline records. Existing legacy edges default to `relationship`; sensitive edges must be explicitly reclassified before use. Family relations are not limited to a nuclear family. The model must support three-generation ancestry, collateral relatives, village/community networks, friendship and work relationships. A person can have multiple concurrent relationship types.
 
 ## Retrieval and context
 
