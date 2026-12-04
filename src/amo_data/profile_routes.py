@@ -125,6 +125,14 @@ async def retrieve_profile(
                 WHERE p.owner_entity_id = $1
                   AND p.deleted_at IS NULL
                   AND p.visibility = ANY($2::text[])
+                  AND NOT EXISTS (
+                      SELECT 1 FROM personality_traits newer
+                      WHERE newer.owner_entity_id = p.owner_entity_id
+                        AND newer.trait_domain = p.trait_domain
+                        AND newer.trait_key = p.trait_key
+                        AND newer.revision > p.revision
+                        AND newer.deleted_at IS NULL
+                  )
                   {status_filter}
                 ORDER BY p.trait_domain, p.trait_key, p.revision DESC, p.recorded_at DESC
                 LIMIT $3
