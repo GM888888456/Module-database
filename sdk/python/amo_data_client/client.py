@@ -94,6 +94,12 @@ class AmoDataClient:
     async def create_memory(self, **record: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/memories", json=record)
 
+    async def create_personality_trait(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/personality/traits", json=record)
+
+    async def create_style_example(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/personality/style-examples", json=record)
+
     async def verify_record(
         self, record_type: str, record_id: str, **verification: Any
     ) -> dict[str, Any]:
