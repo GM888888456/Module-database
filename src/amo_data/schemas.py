@@ -124,6 +124,9 @@ class RelationshipCreateRequest(BaseModel):
     from_entity_id: UUID
     to_entity_id: UUID
     relation_type: str = Field(min_length=1, max_length=80)
+    # Relationship edges are domain-labelled so patient/clinical and financial
+    # relationships inherit the same restricted retrieval policy as their records.
+    domain: str = Field(default="relationship", min_length=1, max_length=60)
     directionality: Literal["DIRECTED", "SYMMETRIC"] = "DIRECTED"
     status: Literal["ACTIVE", "PENDING"] = "PENDING"
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
