@@ -1,6 +1,7 @@
 import hashlib
 from dataclasses import dataclass
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -12,7 +13,7 @@ bearer = HTTPBearer(auto_error=False)
 
 @dataclass(frozen=True)
 class Principal:
-    id: str
+    id: UUID
     code: str
     principal_type: str
     scopes: frozenset[str]
@@ -45,7 +46,7 @@ async def current_principal(
             token_hash,
         )
     return Principal(
-        id=str(row["id"]),
+        id=row["id"],
         code=row["code"],
         principal_type=row["principal_type"],
         scopes=frozenset(row["scopes"] or []),
