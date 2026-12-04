@@ -134,7 +134,7 @@ Configure these secrets in the shared AstrBot runtime environment (never commit 
 - `AMO_DATA_HTTP_TIMEOUT`: optional compatibility timeout; default 3 seconds.
 - `AMO_KNOWLEDGE_DISABLE=1`: emergency local disable switch.
 
-Each plugin's compatibility link maps its own writes and reads to a separate `module_<plugin>` domain. Provision only that module's read/write domain scopes plus the generic memory scopes. Terminal may receive explicit read grants for the other module domains if orchestration requires cross-module retrieval. Do not give every plugin blanket access.
+Each plugin's compatibility link writes to its own `module_<plugin>` domain. Its default search reads that module domain plus the shared `public_product_knowledge` domain. Provision the plugin's own read/write domain scopes, generic memory scopes, and `data:read:domain:public_product_knowledge` so all plugins can answer public product FAQs. Terminal may receive explicit read grants for other module domains if orchestration requires cross-module retrieval. Do not give every plugin blanket access.
 
 The synchronous bridge is transitional and may block the calling thread during HTTP. New async handlers should use `AmoDataClient` directly and await retrieval/writes. A missing endpoint, token or owner entity ID causes an explicit unavailable result; it must not fall back to a local SQLite database.
 
