@@ -22,6 +22,8 @@ def test_life_history_seed_contains_only_confirmed_core_facts():
     assert subject["birth_date"]["value"] == "2001-05-20"
     assert subject["ethnicity"]["value"] == "土家族"
     assert subject["family_structure"]["only_child"] is True
+    assert subject["languages"][0]["language"] == "日语"
+    assert subject["languages"][0]["proficiency"] == "熟练"
 
     education = seed["education_sequence"]
     assert [item["institution"] for item in education] == [
@@ -31,8 +33,10 @@ def test_life_history_seed_contains_only_confirmed_core_facts():
         "御茶水女子大学",
     ]
     university = education[-1]
-    assert university["major_direction"] == "计算机与信息科学相关专业"
+    assert university["major_direction"] == "计算机相关专业"
     assert university["major_official_name"] is None
+    assert seed["organization_and_product"]["organization"]["name"] == "智慧幻方科技集团"
+    assert seed["organization_and_product"]["organization"]["title"] == "创始人、总裁"
     assert university["attendance_dates"] is None
 
 
