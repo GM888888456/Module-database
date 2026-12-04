@@ -12,7 +12,8 @@ MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "migrations"
 
 async def migrate() -> None:
     settings = get_settings()
-    conn = await asyncpg.connect(settings.database_url)
+    dsn = settings.migration_database_url or settings.database_url
+    conn = await asyncpg.connect(dsn)
     try:
         await conn.execute(
             """
