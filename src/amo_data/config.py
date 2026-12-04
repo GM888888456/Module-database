@@ -9,7 +9,8 @@ class Settings(BaseSettings):
     env: str = "development"
     host: str = "0.0.0.0"
     port: int = 8090
-    database_url: str = "postgresql://amo_data:change-me@localhost:5432/amo_data"
+    database_url: str = "postgresql://amo_data_runtime:change-me@localhost:5432/amo_data"
+    migration_database_url: str | None = None
     auth_mode: str = "token"
     log_level: str = "INFO"
     retrieval_default_limit: int = 12
