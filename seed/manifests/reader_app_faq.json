@@ -74,7 +74,7 @@
     },
     {
       "key": "troubleshooting",
-      "heading": "常见异常",
+      "heading": "常见异常(输入法/内容/蓝色字体)",
       "freshness": "NEEDS_REVIEW",
       "notes": "保留原始排查步骤；OS版本、APP版本和系统行为需结合当前版本核验。"
     }
