@@ -39,3 +39,16 @@ def test_public_write_requires_explicit_scope():
 def test_observed_state_requires_explicit_scope():
     with pytest.raises(HTTPException):
         check_write_labels(principal("data:write:memory"), "PRIVATE", "OBSERVED")
+
+
+
+def test_read_visibility_is_limited_to_principal_grants():
+    from amo_data.permissions import resolve_read_visibility
+
+    actor = principal("data:read", "data:read:domain:persona", "data:read:group")
+    assert resolve_read_visibility(actor, ["GROUP", "PUBLIC"]) == ["GROUP", "PUBLIC"]
+    with pytest.raises(HTTPException):
+        resolve_read_visibility(actor, ["PRIVATE"])
+    assert resolve_read_visibility(principal("admin:*"), ["PRIVATE", "GROUP"]) == [
+        "GROUP", "PRIVATE"
+    ]
