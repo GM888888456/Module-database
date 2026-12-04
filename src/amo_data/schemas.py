@@ -98,3 +98,61 @@ class CreatedRecordResponse(BaseModel):
     verification: str
     partition: str
     created_at: datetime
+
+
+class EntityCreateRequest(BaseModel):
+    entity_type: str = Field(min_length=1, max_length=60)
+    canonical_name: str = Field(min_length=1, max_length=300)
+    aliases: list[str] = Field(default_factory=list, max_length=100)
+    attributes: dict[str, Any] = Field(default_factory=dict)
+    domain: str = Field(default="entity", max_length=60)
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    source_ref: str | None = Field(default=None, max_length=500)
+
+
+class RelationshipCreateRequest(BaseModel):
+    from_entity_id: UUID
+    to_entity_id: UUID
+    relation_type: str = Field(min_length=1, max_length=80)
+    directionality: Literal["DIRECTED", "SYMMETRIC"] = "DIRECTED"
+    status: Literal["ACTIVE", "PENDING"] = "PENDING"
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    attributes: dict[str, Any] = Field(default_factory=dict)
+    source_ref: str | None = Field(default=None, max_length=500)
+    valid_from: datetime | None = None
+    valid_to: datetime | None = None
+
+    @model_validator(mode="after")
+    def validate_relationship(self):
+        if self.from_entity_id == self.to_entity_id:
+            raise ValueError("relationship endpoints must be different")
+        if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
+            raise ValueError("valid_to must be greater than or equal to valid_from")
+        return self
+
+
+class TimelineEventCreateRequest(BaseModel):
+    owner_entity_id: UUID
+    title: str = Field(min_length=1, max_length=300)
+    narrative: str = Field(default="", max_length=30000)
+    domain: str = Field(min_length=1, max_length=60)
+    precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE"]
+    start_at: datetime | None = None
+    end_at: datetime | None = None
+    time_label: str | None = Field(default=None, max_length=120)
+    clarity: Literal["VAGUE", "PARTIAL", "CLEAR", "PRECISE", "UNKNOWN"] = "UNKNOWN"
+    participants: list[UUID] = Field(default_factory=list, max_length=100)
+    details: dict[str, Any] = Field(default_factory=dict)
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    source_ref: str | None = Field(default=None, max_length=500)
+
+    @model_validator(mode="after")
+    def validate_timeline_range(self):
+        if self.start_at and self.end_at and self.end_at < self.start_at:
+            raise ValueError("end_at must be greater than or equal to start_at")
+        return self
