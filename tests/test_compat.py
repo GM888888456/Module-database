@@ -74,3 +74,10 @@ def test_compat_disabled_without_endpoint_or_token(monkeypatch):
 
     assert link.enabled() is False
     assert link.available() is False
+
+def test_compat_prefers_per_module_token(monkeypatch):
+    monkeypatch.setenv("AMO_DATA_API_URL", "http://akc.test")
+    monkeypatch.setenv("AMO_DATA_API_TOKEN", "shared-dev-token")
+    monkeypatch.setenv("AMO_DATA_API_TOKEN_FINANCE", "finance-scoped-token")
+    link = KnowledgeLink(module="finance")
+    assert link.token == "finance-scoped-token"
