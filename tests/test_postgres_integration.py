@@ -179,3 +179,45 @@ async def test_due_schedule_creates_idempotent_job_and_execution_record():
     finally:
         database.pool = None
         await pool.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN, reason="PostgreSQL runtime DSN not configured")
+async def test_expired_lease_cannot_complete_after_reclaim():
+    from amo_data.db import database
+    from amo_data.jobs import LeaseLostError, claim_next_job, complete_job, enqueue_job
+
+    pool = await asyncpg.create_pool(RUNTIME_DSN, min_size=1, max_size=2)
+    database.pool = pool
+    key = f"lease-reclaim:{uuid4()}"
+    try:
+        async with pool.acquire() as conn:
+            job_id = await enqueue_job(
+                conn,
+                job_type="LEASE_TEST_JOB",
+                payload={"test": "lease"},
+                idempotency_key=key,
+                max_attempts=3,
+            )
+
+        stale_claim = await claim_next_job("worker:old-instance", ["LEASE_TEST_JOB"])
+        assert stale_claim is not None
+        async with pool.acquire() as conn:
+            await conn.execute(
+                "UPDATE async_jobs SET lease_until = now() - interval '1 second' WHERE id = $1",
+                job_id,
+            )
+
+        current_claim = await claim_next_job("worker:new-instance", ["LEASE_TEST_JOB"])
+        assert current_claim is not None
+        assert current_claim.attempts == 2
+        with pytest.raises(LeaseLostError):
+            await complete_job(stale_claim, "object://stale")
+        await complete_job(current_claim, "object://current")
+
+        async with pool.acquire() as conn:
+            result_ref = await conn.fetchval("SELECT result_ref FROM async_jobs WHERE id = $1", job_id)
+        assert result_ref == "object://current"
+    finally:
+        database.pool = None
+        await pool.close()
