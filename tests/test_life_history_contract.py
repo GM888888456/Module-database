@@ -172,3 +172,41 @@ def test_coverage_status_requires_provenance_or_reason():
         evidence_refs=["conversation:2026-12-05"],
     )
     assert accepted.coverage_status == "SOURCED"
+
+
+def test_childhood_friends_to_spouses_story_preserves_confirmed_separation_and_reunion():
+    profile = json.loads((ROOT / "seed/life_history/shen_xinmo.json").read_text())
+    story = json.loads((ROOT / "seed/life_history/shen_xinmo_relationship.json").read_text())
+
+    assert profile["relationship"]["relationship_type"] == "CHILDHOOD_FRIENDS_TO_SPOUSES"
+    assert profile["relationship"]["spouse"] == "墨辞烟"
+    assert profile["relationship"]["life_path_divergence"]["user"] == "初中毕业后进入职业学校"
+    assert profile["relationship"]["life_path_divergence"]["shen_xinmo"] == "初中毕业后继续升入铜仁一中读高中"
+    assert story["milestones"][-1]["title"] == "25岁回国并与墨辞烟结婚"
+    assert story["milestones"][-1]["time"]["age_start_month"] == 300
+    assert story["milestones"][-1]["time"]["exact_date"] is None
+    shared_reading = next(x for x in story["milestones"] if x["id"] == "REL-002")
+    assert shared_reading["verification"] == "USER_CONFIRMED"
+    assert "书名" in "、".join(shared_reading["unknowns"])
+
+
+def test_interests_inventory_separates_confirmed_from_unknown():
+    interests = json.loads((ROOT / "seed/life_history/shen_xinmo_interests.json").read_text())
+    assert any(x["domain"] == "READING" and x["verification"] == "USER_CONFIRMED" for x in interests["confirmed"])
+    assert any(x["domain"] == "LANGUAGES" and x["item"] == "日语熟练" for x in interests["confirmed"])
+    assert all(x["status"] == "UNKNOWN" for x in interests["inventory"])
+    assert "专业方向不自动等于兴趣爱好" in interests["rules"][1]
+
+
+def test_wedding_memory_has_complete_chinese_ceremony_structure_without_fake_specifics():
+    wedding = json.loads((ROOT / "seed/life_history/shen_xinmo_wedding.json").read_text())
+    framework = wedding["ceremony_framework"]
+    assert wedding["wedding_style"]["value"] == "完整中式婚礼"
+    assert [x["name"] for x in framework["pre_wedding"]] == [
+        "纳采", "问名", "纳吉", "纳征", "请期", "亲迎准备"
+    ]
+    assert any(x["name"] == "拜堂" and x["substeps"] == ["一拜天地", "二拜高堂", "夫妻对拜"] for x in framework["wedding_day"])
+    assert any(x["name"] == "回门" for x in framework["after_wedding"])
+    assert wedding["timeline_anchor"]["exact_date"] is None
+    assert "婚礼具体日期与地点" in wedding["not_yet_confirmed"]
+    assert framework["framework_status"] == "PROPOSED_STRUCTURE_PENDING_PERSONAL_DETAILS"
