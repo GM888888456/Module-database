@@ -29,9 +29,9 @@ The coverage ledger is not the biography. UNKNOWN means evidence has not yet bee
 
 ## Confirmed initial profile
 
-The machine-readable seed at seed/life_history/shen_xinmo.json contains only the currently confirmed profile, education sequence, university and major direction, and the organization/product relationship. It deliberately leaves dates, class numbers, teachers, classmates, best friends, family member names and the official major name empty.
+The machine-readable seed at seed/life_history/shen_xinmo.json contains only the currently confirmed profile, Japanese proficiency, education sequence, university and computer-related major direction, and the organization/product relationship. It deliberately leaves dates, class numbers, teachers, classmates, best friends, family member names and the official major name empty.
 
-Do not silently merge older conflicting persona versions into the current沈心沫 canon. Preserve incompatible older versions as dated, disputed/superseded source records after an explicit reconciliation decision. Do not store an identity-number string that was previously described as fabricated.
+Do not reintroduce superseded persona details or any background the user explicitly removed from the current沈心沫 canon. Do not store an identity-number string that was previously described as fabricated.
 
 ## Chat-to-memory write pipeline
 
