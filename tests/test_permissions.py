@@ -46,9 +46,13 @@ def test_read_visibility_is_limited_to_principal_grants():
     from amo_data.permissions import resolve_read_visibility
 
     actor = principal("data:read", "data:read:domain:persona", "data:read:group")
-    assert resolve_read_visibility(actor, ["GROUP", "PUBLIC"]) == ["GROUP", "PUBLIC"]
+    assert resolve_read_visibility(
+        actor, ["GROUP", "PUBLIC"], scope_type="GROUP"
+    ) == ["GROUP", "PUBLIC"]
     with pytest.raises(HTTPException):
-        resolve_read_visibility(actor, ["PRIVATE"])
-    assert resolve_read_visibility(principal("admin:*"), ["PRIVATE", "GROUP"]) == [
-        "GROUP", "PRIVATE"
-    ]
+        resolve_read_visibility(actor, ["PRIVATE"], scope_type="GROUP")
+    with pytest.raises(HTTPException):
+        resolve_read_visibility(actor, ["GROUP"], scope_type="PRIVATE")
+    assert resolve_read_visibility(
+        principal("admin:*"), ["PRIVATE", "GROUP"], scope_type="PRIVATE"
+    ) == ["PRIVATE"]
