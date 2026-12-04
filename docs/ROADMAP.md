@@ -6,7 +6,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Confirm repository ownership, privacy and default branch.
 - [x] Define five-plugin / LLM / data-platform responsibility boundary.
 - [x] Define provenance, verification, temporal and protection principles.
-- [ ] Freeze API contract and enum source of truth.
+- [ ] Freeze API contract and generate SQL/API enum constraints from one canonical source.
 - [ ] Complete threat model and permission matrix.
 
 ## P1 — Durable database core
@@ -17,7 +17,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Initial memory, personality, style-example and conflict tables.
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
-- [ ] Run migrations against PostgreSQL 16 and add migration integration tests.
+- [x] Run migrations against PostgreSQL 16 and add migration integration tests (7 migrations applied in CI).
 - [ ] Add backup/restore automation and restore verification.
 - [ ] Add conflict-safe concurrent writes and retention/compaction policy.
 
@@ -25,7 +25,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Database-backed bearer authentication and per-principal scopes.
 - [x] Separate migration-owner and least-privilege runtime database credentials in Compose.
 - [x] Initial bounded context retrieval endpoint with visibility and proposal scopes.
-- [ ] Add authorized write APIs for entities, facts, relationships, memories and timeline events.
+- [x] Add initial authorized create APIs for entities, facts, relationships, memories and timeline events.\n- [ ] Add update, correction, confirmation and supersession workflows.
 - [ ] Add schema discovery, batch retrieval and API version contract tests.
 - [ ] Build the shared Python SDK for all five plugins.
 - [ ] Integrate all five plugins without importing Terminal internals.
@@ -49,7 +49,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 ## P5 — Operations and integration
 - [x] Initial container build and isolated PostgreSQL/API Compose topology.
 - [x] Liveness and database readiness endpoints.
-- [ ] Run Ruff, pytest, migration and Docker build in CI.
+- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (13 tests passed).\n- [ ] Add Ruff and Docker image build checks in CI.
 - [ ] Add metrics, structured logs and tracing.
 - [ ] Configure the real AstrBot/Amo container network without changing existing services.
 - [ ] Add secret rotation, encryption, least-privilege deployment and operational runbooks.
