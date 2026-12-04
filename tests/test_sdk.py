@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from amo_data_client import AmoDataClient, AmoDataError
+from amo_data_client import AmoDataClient, AmoDataError, AmoDataWorker, PermanentTaskError
 
 
 @pytest.mark.asyncio
@@ -53,3 +53,83 @@ async def test_sdk_surfaces_api_status_and_detail_without_hiding_it():
 
     assert error.value.status_code == 403
     assert error.value.detail == {"detail": "domain_scope_required"}
+
+
+@pytest.mark.asyncio
+async def test_plugin_worker_claims_executes_and_completes_with_lease_token():
+    requests = []
+
+    async def transport_handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        if request.url.path == "/v1/jobs/claim":
+            return httpx.Response(
+                200,
+                json={
+                    "id": "00000000-0000-0000-0000-000000000123",
+                    "job_type": "IMAGE_GENERATE",
+                    "payload": {"prompt": "a quiet landscape"},
+                    "attempts": 1,
+                    "max_attempts": 4,
+                    "lease_owner": "relationship:lease-token",
+                    "lease_seconds": 60,
+                },
+            )
+        if request.url.path.endswith("/complete"):
+            return httpx.Response(200, json={"status": "succeeded"})
+        raise AssertionError(f"unexpected request {request.url.path}")
+
+    async def image_handler(payload):
+        assert payload["prompt"] == "a quiet landscape"
+        return "object://images/result.webp"
+
+    async with AmoDataClient(
+        "https://data.example.test",
+        "test-secret",
+        transport=httpx.MockTransport(transport_handler),
+    ) as client:
+        worker = AmoDataWorker(client, {"IMAGE_GENERATE": image_handler})
+        assert await worker.run_once() is True
+
+    complete_request = requests[-1]
+    assert complete_request.url.path.endswith("/complete")
+    assert b"relationship:lease-token" in complete_request.content
+    assert b"object://images/result.webp" in complete_request.content
+
+
+@pytest.mark.asyncio
+async def test_plugin_worker_marks_permanent_handler_errors():
+    requests = []
+
+    async def transport_handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        if request.url.path == "/v1/jobs/claim":
+            return httpx.Response(
+                200,
+                json={
+                    "id": "00000000-0000-0000-0000-000000000124",
+                    "job_type": "IMAGE_GENERATE",
+                    "payload": {},
+                    "attempts": 1,
+                    "max_attempts": 4,
+                    "lease_owner": "relationship:lease-token-2",
+                    "lease_seconds": 60,
+                },
+            )
+        if request.url.path.endswith("/fail"):
+            return httpx.Response(200, json={"status": "dead_letter"})
+        raise AssertionError(f"unexpected request {request.url.path}")
+
+    async def bad_handler(payload):
+        raise PermanentTaskError("unsupported input")
+
+    async with AmoDataClient(
+        "https://data.example.test",
+        "test-secret",
+        transport=httpx.MockTransport(transport_handler),
+    ) as client:
+        worker = AmoDataWorker(client, {"IMAGE_GENERATE": bad_handler})
+        assert await worker.run_once() is True
+
+    failure_request = requests[-1]
+    assert failure_request.url.path.endswith("/fail")
+    assert b'"permanent":true' in failure_request.content
