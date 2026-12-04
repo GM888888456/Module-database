@@ -68,3 +68,22 @@ Coverage reads require private read scope and the life_history domain read scope
 ## Controlled seed bootstrap
 
 `python -m amo_data.bootstrap_life_history` loads the confirmed JSON seed through the migration/bootstrap database credential. It checks bootstrap-role membership, writes FOUNDATION entities/facts/relationships and retrieval projections in one transaction, initializes the 63 UNKNOWN coverage cells, and records an audit event. It is idempotent and fails closed on seed drift. It deliberately creates no timeline event where a date or actual remembered event is unknown. The CI integration test runs it twice against PostgreSQL 16 and verifies no duplicate records and no invented timeline events.
+
+
+## Relationship, shared reading and marriage memory
+
+The relationship seed `seed/life_history/shen_xinmo_relationship.json` records the user-confirmed childhood-friends-to-spouses arc:
+- They grew up together and shared reading.
+- After middle school, the user entered a vocational school while Shen Xinmo continued to Tongren No. 1 High School.
+- Shen Xinmo later studied a computer-related subject at Ochanomizu University.
+- At age 25 she returned to China and married the user.
+
+The exact first-meeting scene, book titles, vocational-school name, contact pattern during the years apart, romance start date, return date and marriage date remain unresolved. Do not fabricate them.
+
+## Interests and skills
+
+`seed/life_history/shen_xinmo_interests.json` separates confirmed reading/language/education/entrepreneurship facts from unknown hobby domains. Studying computer science does not automatically prove a particular programming language or hobby. Founding a company does not establish a specific technical skill stack.
+
+## Full Chinese wedding memory
+
+`seed/life_history/shen_xinmo_wedding.json` stores the confirmed wedding style and a complete traditional ceremony framework: pre-wedding six-rites-inspired stages, wedding-day迎亲/出阁/敬茶/拜堂/结发合卺/婚宴/洞房礼, and post-wedding回门/anniversary memory. The framework is explicitly PROPOSED until the exact customs and lived details are supplied. Local Tujia/Dejiang customs are not assumed. Keep the wedding date, venue, outfits, participants, vows, menu, gifts, ritual choices, photos and emotional details as first-class retrievable memories once confirmed.
