@@ -42,7 +42,7 @@ async def test_knowledge_sources_and_chunks_enforce_foundation_guards():
             ) VALUES (
                 $1,$2,0,'test','identity','foundation chunk','test body',
                 'USER_ASSERTED','UNCONFIRMED','NEEDS_REVIEW','PRIVATE',
-                'FOUNDATION','IMMUTABLE'
+                'FOUNDATION','MUTABLE'
             )
             """,
             chunk_id,
