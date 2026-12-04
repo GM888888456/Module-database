@@ -15,6 +15,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Foundation/growth partition metadata and database-level foundation guards.
 - [x] Per-record mutability policies for core knowledge records.
 - [x] Initial memory, personality, style-example and conflict tables.
+- [x] Append-only verification events for user confirmation, admin confirmation, disputes and rejection.
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
 - [x] Run migrations against PostgreSQL 16 and add migration integration tests (7 migrations applied in CI).
@@ -28,15 +29,17 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Add initial authorized create APIs for entities, facts, relationships, memories and timeline events.
 - [ ] Add update, correction, confirmation and supersession workflows.
 - [ ] Add schema discovery, batch retrieval and API version contract tests.
-- [ ] Build the shared Python SDK for all five plugins.
+- [x] Build the lightweight shared async Python SDK for all five plugins.
+- [x] Add explicit confirmation/review endpoint with actor, source reference and append-only verification history.
 - [ ] Integrate all five plugins without importing Terminal internals.
 
 ## P3 — Async task and dynamic scheduler
 - [x] Durable schema for jobs, leases, attempts, schedules, schedule executions and outbox events.
-- [ ] Implement atomic job claiming, lease renewal, retry/backoff and dead-letter worker.
-- [ ] Implement database-driven recurrence, timezone and exceptions.
+- [x] Implement atomic job claiming, unique per-claim lease tokens, heartbeat, retry/backoff and dead-letter transitions.
+- [x] Implement database-driven recurrence, IANA timezone, exceptions and SKIP/CATCH_UP misfire policies.
 - [ ] Add image/voice generation and delivery adapters.
-- [ ] Add idempotent completion, callback/event delivery and restart recovery tests.
+- [x] Add idempotent job enqueue, completion/failure outbox events and PostgreSQL lease-reclaim tests.
+- [ ] Add plugin-side callback/outbox delivery integration tests.
 
 ## P4 — Cognitive knowledge
 - [x] Initial generic entity/fact/relationship/timeline model.
@@ -45,12 +48,13 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [ ] Add profile/personality retrieval and context assembly contracts.
 - [ ] Add year/term/month/day precision validation and timeline conflict detection.
 - [ ] Add food, cooking, preferences, habits and skills workflows.
-- [ ] Add candidate learning, user confirmation and anti-repetition retrieval.
+- [x] Add append-only user confirmation/rejection/dispute history.
+- [ ] Add candidate learning and anti-repetition retrieval.
 
 ## P5 — Operations and integration
 - [x] Initial container build and isolated PostgreSQL/API Compose topology.
 - [x] Liveness and database readiness endpoints.
-- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (13 tests passed).\n- [ ] Add Ruff and Docker image build checks in CI.
+- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (25 tests passed on commit 344c225).\n- [ ] Add Ruff and Docker image build checks in CI.
 - [ ] Add metrics, structured logs and tracing.
 - [ ] Configure the real AstrBot/Amo container network without changing existing services.
 - [ ] Add secret rotation, encryption, least-privilege deployment and operational runbooks.
