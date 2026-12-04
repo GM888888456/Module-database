@@ -49,3 +49,18 @@ def resolve_read_visibility(principal: Principal, requested=None, *, scope_type=
     if wanted and not wanted.issubset(allowed):
         raise HTTPException(status_code=403, detail="visibility_read_scope_required")
     return sorted(wanted if wanted else allowed)
+
+
+
+def resolve_retrieval_entity_ids(scope_type: str, scope_entity_id=None, entity_ids=None) -> list:
+    """Group retrieval must anchor only to the group entity, never the bot owner."""
+    scope = str(scope_type or "PRIVATE").upper()
+    if scope == "GROUP":
+        if scope_entity_id is None:
+            raise HTTPException(status_code=422, detail="group_scope_entity_required")
+        return [scope_entity_id]
+    if scope != "PRIVATE":
+        raise HTTPException(status_code=422, detail="unsupported_retrieval_scope")
+    if scope_entity_id is not None:
+        raise HTTPException(status_code=422, detail="scope_entity_only_valid_for_group")
+    return list(entity_ids or ())
