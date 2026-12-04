@@ -32,6 +32,14 @@ class ContextRetrieveRequest(BaseModel):
             raise ValueError("time_to must be greater than or equal to time_from")
         return self
 
+    @model_validator(mode="after")
+    def validate_retrieval_scope(self):
+        if self.scope_type == "GROUP" and self.scope_entity_id is None:
+            raise ValueError("GROUP retrieval requires scope_entity_id")
+        if self.scope_type == "PRIVATE" and self.scope_entity_id is not None:
+            raise ValueError("scope_entity_id is only valid for GROUP retrieval")
+        return self
+
 
 class EvidenceItem(BaseModel):
     id: str
