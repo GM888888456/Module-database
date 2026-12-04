@@ -224,6 +224,9 @@ def test_zero_to_twenty_five_timeline_has_81_period_slots_and_729_unknown_track_
     assert sum(x["life_stage"] == "HIGH" for x in timeline["slots"]) == 6
     assert sum(x["life_stage"] == "UNIVERSITY" for x in timeline["slots"]) == 48
     assert sum(x["life_stage"] == "EARLY_ADULT" for x in timeline["slots"]) == 3
+    age_25 = next(x for x in timeline["slots"] if x["slot_id"] == "EARLY-ADULT-25")
+    assert age_25["precision"] == "DAY"
+    assert all(next(x for x in timeline["slots"] if x["slot_id"] == f"EARLY-ADULT-{age}")["precision"] == "UNSPECIFIED" for age in (23, 24))
     assert all(slot["status"] == "UNKNOWN" for slot in timeline["slots"])
     assert all(track["status"] == "UNKNOWN" for slot in timeline["slots"] for track in slot["tracks"])
     assert sum(len(slot["tracks"]) for slot in timeline["slots"]) == 729
