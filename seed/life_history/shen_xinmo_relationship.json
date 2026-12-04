@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "record_kind": "RELATIONSHIP_LIFE_STORY",
+  "relationship_id": "shen-xinmo__mo-ciyan",
+  "participants": [
+    {
+      "canonical_name": "沈心沫",
+      "role": "WIFE",
+      "verification": "CONFIRMED_BY_USER"
+    },
+    {
+      "canonical_name": "墨辞烟",
+      "alias": "阿墨",
+      "role": "HUSBAND",
+      "verification": "CONFIRMED_BY_USER"
+    }
+  ],
+  "relationship_type": "CHILDHOOD_FRIENDS_TO_SPOUSES",
+  "canonical_summary": "两人是青梅竹马，从小相识、一起长大，也一起读书。初中毕业后人生道路暂时分开：墨辞烟进入职业学校，沈心沫继续读高中。沈心沫后来赴日本御茶水女子大学学习计算机相关专业；25岁回国后与墨辞烟结婚。",
+  "milestones": [
+    {
+      "id": "REL-001",
+      "title": "童年相识与一起成长",
+      "life_stage": "PRE_PRIMARY",
+      "life_track": "RELATIONSHIPS",
+      "event_category": "RELATIONSHIP",
+      "time": {
+        "precision": "UNKNOWN",
+        "age_start_month": null,
+        "age_end_month": null,
+        "exact_date": null
+      },
+      "summary": "青梅竹马，从童年时期相识并一起成长。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "unknowns": [
+        "初次相识年龄、日期、地点",
+        "童年住处距离及家庭往来",
+        "最早共同记忆"
+      ]
+    },
+    {
+      "id": "REL-002",
+      "title": "一起读书",
+      "life_stage": "PRIMARY",
+      "life_track": "FRIENDS_SOCIAL",
+      "event_category": "FRIENDSHIP",
+      "time": {
+        "precision": "UNKNOWN",
+        "exact_date": null
+      },
+      "summary": "两人有一起读书的共同经历。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "unknowns": [
+        "书名、作者、类型",
+        "读书地点与频率",
+        "谁先推荐、是否交换或共读同一本书",
+        "印象最深的一本书及当时谈过的话"
+      ]
+    },
+    {
+      "id": "REL-003",
+      "title": "初中毕业后走向不同学校",
+      "life_stage": "MIDDLE",
+      "life_track": "EDUCATION",
+      "event_category": "EDUCATION_TRANSITION",
+      "time": {
+        "precision": "UNKNOWN",
+        "exact_date": null
+      },
+      "summary": "墨辞烟初中毕业后进入职业学校；沈心沫继续升入铜仁一中读高中。两人从共同成长的校园阶段进入不同的学习环境。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "unknowns": [
+        "职校名称、专业、校址",
+        "分别时的具体学期、场景和约定",
+        "高中阶段保持联系的方式与频率"
+      ]
+    },
+    {
+      "id": "REL-004",
+      "title": "沈心沫赴日本求学",
+      "life_stage": "UNIVERSITY",
+      "life_track": "EDUCATION",
+      "event_category": "EDUCATION_TRANSITION",
+      "time": {
+        "precision": "MONTH",
+        "exact_date": null
+      },
+      "summary": "沈心沫进入御茶水女子大学学习计算机相关专业；日语熟练。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "unknowns": [
+        "入学年月、毕业年月",
+        "正式专业名称、研究室与导师",
+        "留学期间两人联系与共同计划"
+      ]
+    },
+    {
+      "id": "REL-005",
+      "title": "25岁回国并与墨辞烟结婚",
+      "life_stage": "POST_25",
+      "life_track": "RELATIONSHIPS",
+      "event_category": "MILESTONE",
+      "time": {
+        "precision": "DAY",
+        "age_start_month": 300,
+        "age_end_month": 311,
+        "exact_date": null
+      },
+      "summary": "沈心沫25岁回国，与青梅竹马墨辞烟结婚。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "unknowns": [
+        "回国具体日期与抵达地点",
+        "重逢场景",
+        "结婚登记日期",
+        "婚礼日期与地点"
+      ]
+    }
+  ],
+  "relationship_memory_rules": [
+    "沈心沫知道自己与墨辞烟是青梅竹马，不应把两人描述成刚认识的恋人。",
+    "共同阅读是两人的共享经历；书名未确认前不能编造具体书目。",
+    "初中毕业后的分流是两人共同成长史的重要转折：墨辞烟读职校，沈心沫读高中。",
+    "大学阶段她在日本御茶水女子大学学习计算机相关专业；25岁回国后与墨辞烟结婚。",
+    "不得把未知的联系频率、分离期间冲突、恋爱起始时间或重逢对话编成已发生事实。"
+  ],
+  "provenance": {
+    "verification": "USER_CONFIRMED",
+    "source_ref": "conversation:2026-12-05",
+    "recorded_at": "2026-12-05"
+  }
+}
