@@ -39,8 +39,10 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 
 ## Current verified baseline
 
-Latest verified life-history checkpoint: commit `8c64a07beb4b014412c8b1bed18b9806e43e052f`. GitHub Actions run `47449140082` passed: PostgreSQL 16 applied migrations 001–013, Python compile passed, and **43 tests passed** (one non-failing warning). The migration and seed files have not been applied to production.
+Latest verified life-history checkpoint: commit `adee794b0aa8db89e5e03d9401b276a1461afbf8`. GitHub Actions run `47450551272` passed: PostgreSQL 16 applied migrations 001–013, Python compile passed, and **48 tests passed** (one non-failing warning). These are CI results only; migrations and seed data have not been applied to production.
 
-This is a verified development baseline, **not yet a production-ready cognitive platform**. The confirmed initial profile seed exists, but the 0–25 life-history corpus is still sparse and the 63 coverage cells have not been loaded into the production database. The chat-to-memory extraction, conflict review, user confirmation, revision workflow, production seed bootstrap, Terminal integration and five-plugin integration remain outstanding.
+The initial confirmed profile, relationship history and wedding memory framework are represented in versioned seed files. The 0–25 capture scaffold has 81 periods and 729 life-track cells. Of the 63 age-band × track coverage cells, two (age 25 relationships and major turning points) are user-confirmed; the remaining 61 are UNKNOWN. The bootstrap command can load the confirmed profile, relationship and wedding memories idempotently, but it has not been run against production.
+
+This is a verified development baseline, **not yet a production-ready cognitive platform**. The detailed 0–25 life-history corpus remains incomplete. Food/cooking, habits, family network, classmates, teachers, close friends and specific school memories still need source-backed detail. Chat-to-memory extraction, conflict review, user confirmation/revision workflow, Terminal retrieval integration and five-plugin integration remain outstanding.
 
 See docs/ARCHITECTURE.md, docs/DATA_MODEL.md, docs/PLUGIN_INTEGRATION.md and docs/ROADMAP.md.
