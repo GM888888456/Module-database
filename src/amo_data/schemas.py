@@ -217,7 +217,6 @@ class JobEnqueueRequest(BaseModel):
     max_attempts: int = Field(default=5, ge=1, le=20)
     available_at: datetime | None = None
 
-
 class JobCreatedResponse(BaseModel):
     id: UUID
     status: str
