@@ -9,6 +9,7 @@ from amo_data.config import get_settings
 from amo_data.db import database
 from amo_data.jobs import (
     ClaimedJob,
+    IdempotencyConflictError,
     LeaseLostError,
     PermanentJobError,
     claim_next_job,
@@ -76,16 +77,19 @@ async def create_job(
 
     async with database.connection() as conn:
         async with conn.transaction():
-            job_id = await enqueue_job(
-                conn,
-                job_type=request.job_type,
-                payload=request.payload,
-                idempotency_key=key,
-                priority=request.priority,
-                max_attempts=request.max_attempts,
-                available_at=request.available_at,
-                created_by=principal.id,
-            )
+            try:
+                job_id = await enqueue_job(
+                    conn,
+                    job_type=request.job_type,
+                    payload=request.payload,
+                    idempotency_key=key,
+                    priority=request.priority,
+                    max_attempts=request.max_attempts,
+                    available_at=request.available_at,
+                    created_by=principal.id,
+                )
+            except IdempotencyConflictError as error:
+                raise HTTPException(status_code=409, detail="idempotency_key_payload_conflict") from error
             row = await conn.fetchrow("SELECT status FROM async_jobs WHERE id = $1", job_id)
             await conn.execute(
                 """
