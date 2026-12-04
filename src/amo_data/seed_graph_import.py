@@ -30,6 +30,83 @@ def load_manifest(path: Path) -> tuple[dict, str, str]:
     return manifest, text, hashlib.sha256(raw).hexdigest()
 
 
+def validate_canon_manifest(manifest: dict) -> dict:
+    """Reject unconfirmed or mutable data before it can enter FOUNDATION."""
+    required_policy = {
+        "reality_mode": "FICTIONAL_CANON",
+        "verification": "CONFIRMED_BY_USER",
+        "partition": "FOUNDATION",
+        "mutability": "IMMUTABLE",
+    }
+    for field, expected in required_policy.items():
+        if manifest.get(field) != expected:
+            raise ValueError(
+                f"canon manifest {field} must be {expected}, got {manifest.get(field)!r}"
+            )
+
+    source_key = manifest.get("source_key")
+    source_ref = manifest.get("source_ref")
+    if not isinstance(source_key, str) or not source_key.strip():
+        raise ValueError("canon manifest source_key is required")
+    if not isinstance(source_ref, str) or not source_ref.startswith("user:"):
+        raise ValueError("canon manifest source_ref must identify a user-confirmed source")
+
+    entities = manifest.get("entities")
+    relationships = manifest.get("relationships")
+    if not isinstance(entities, list) or not entities:
+        raise ValueError("canon manifest must contain at least one entity")
+    if not isinstance(relationships, list):
+        raise ValueError("canon manifest relationships must be a list")
+
+    allowed_visibility = {"PUBLIC", "GROUP", "RELATIONSHIP", "PRIVATE"}
+    entity_keys: list[str] = []
+    canonical_names: list[str] = []
+    for item in entities:
+        if not isinstance(item, dict):
+            raise ValueError("each canon entity must be an object")
+        for field in ("key", "entity_type", "canonical_name", "domain", "visibility"):
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"canon entity requires non-empty {field}")
+        if item["visibility"] not in allowed_visibility:
+            raise ValueError(f"unsupported entity visibility: {item['visibility']}")
+        if not isinstance(item.get("attributes", {}), dict):
+            raise ValueError(f"entity attributes must be an object: {item['key']}")
+        aliases = item.get("aliases", [])
+        if not isinstance(aliases, list) or any(not isinstance(alias, str) for alias in aliases):
+            raise ValueError(f"entity aliases must be a list of strings: {item['key']}")
+        entity_keys.append(item["key"])
+        canonical_names.append(item["canonical_name"])
+
+    if len(entity_keys) != len(set(entity_keys)):
+        raise ValueError("canon entity keys must be unique")
+    if len(canonical_names) != len(set(canonical_names)):
+        raise ValueError("canon canonical names must be unique")
+
+    relationship_keys: list[str] = []
+    known_entities = set(entity_keys)
+    for item in relationships:
+        if not isinstance(item, dict):
+            raise ValueError("each canon relationship must be an object")
+        for field in ("key", "from_key", "to_key", "relation_type", "domain", "directionality", "visibility"):
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"canon relationship requires non-empty {field}")
+        if item["from_key"] not in known_entities or item["to_key"] not in known_entities:
+            raise ValueError(f"canon relationship references an unknown entity: {item['key']}")
+        if item["directionality"] not in {"DIRECTED", "SYMMETRIC"}:
+            raise ValueError(f"unsupported relationship directionality: {item['directionality']}")
+        if item["visibility"] not in allowed_visibility:
+            raise ValueError(f"unsupported relationship visibility: {item['visibility']}")
+        if not isinstance(item.get("attributes", {}), dict):
+            raise ValueError(f"relationship attributes must be an object: {item['key']}")
+        relationship_keys.append(item["key"])
+
+    if len(relationship_keys) != len(set(relationship_keys)):
+        raise ValueError("canon relationship keys must be unique")
+    return manifest
+
+
 async def import_canon(manifest_path: Path) -> dict:
     settings = get_settings()
     if not settings.migration_database_url:
@@ -38,6 +115,7 @@ async def import_canon(manifest_path: Path) -> dict:
         )
 
     manifest, raw_text, content_hash = load_manifest(manifest_path)
+    validate_canon_manifest(manifest)
     source_key = manifest["source_key"]
     source_ref = "canon:" + source_key
     source_id = uuid5(NAMESPACE_URL, "amo-canon-source:" + source_key)
@@ -81,6 +159,7 @@ async def import_canon(manifest_path: Path) -> dict:
                     content_hash,
                     json.dumps({
                         "manifest_version": manifest.get("manifest_version", 1),
+                        "manifest_source_ref": manifest["source_ref"],
                         "not_yet_confirmed": manifest.get("not_yet_confirmed", []),
                     }, ensure_ascii=False),
                     source_ref,
