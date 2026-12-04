@@ -489,9 +489,10 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
     try:
         first = await bootstrap_life_history(owner, seed)
         assert first == {
-            "entities": 7,
+            "entities": 8,
             "facts": 7,
-            "relationships": 6,
+            "relationships": 7,
+            "memories": 7,
             "coverage_cells": 63,
         }
 
@@ -500,6 +501,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "entities": 0,
             "facts": 0,
             "relationships": 0,
+            "memories": 0,
             "coverage_cells": 0,
         }
 
@@ -518,8 +520,33 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "SELECT count(*) FROM retrieval_documents WHERE entity_ids @> ARRAY[$1]::uuid[]",
             person_id,
         )
+        memory_count = await owner.fetchval(
+            "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1",
+            person_id,
+        )
+        proposed_wedding = await owner.fetchrow(
+            """
+            SELECT verification, visibility, life_stage, life_track
+            FROM retrieval_documents
+            WHERE domain = 'life_history.wedding'
+              AND title = '完整中式婚礼仪式流程框架（待核实实际细节）'
+            """
+        )
+        spouse_edge_count = await owner.fetchval(
+            """
+            SELECT count(*) FROM relationships
+            WHERE from_entity_id = $1 AND relation_type = 'SPOUSE_OF'
+            """,
+            person_id,
+        )
         assert coverage_count == 63
         assert timeline_count == 0
-        assert retrieval_count >= 13
+        assert memory_count == 7
+        assert spouse_edge_count == 1
+        assert proposed_wedding["verification"] == "PROPOSED"
+        assert proposed_wedding["visibility"] == "RELATIONSHIP"
+        assert proposed_wedding["life_stage"] == "POST_25"
+        assert proposed_wedding["life_track"] == "RELATIONSHIPS"
+        assert retrieval_count >= 20
     finally:
         await owner.close()
