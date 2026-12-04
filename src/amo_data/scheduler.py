@@ -76,16 +76,25 @@ async def enqueue_due_schedules(batch_size: int = 50) -> int:
         async with conn.transaction():
             rows = await conn.fetch(
                 """
-                SELECT id, owner_entity_id, recurrence, timezone, next_run_at,
-                       exceptions, payload, priority, created_by, effective_to
-                FROM schedules
-                WHERE enabled = true
-                  AND next_run_at IS NOT NULL
-                  AND next_run_at <= now()
-                  AND (effective_from IS NULL OR effective_from <= now())
-                  AND (effective_to IS NULL OR effective_to >= now())
-                ORDER BY next_run_at ASC, priority DESC
-                FOR UPDATE SKIP LOCKED
+                SELECT s.id, s.owner_entity_id, s.recurrence, s.timezone, s.next_run_at,
+                       s.exceptions, s.payload, s.priority, s.created_by, s.effective_to
+                FROM schedules s
+                LEFT JOIN LATERAL (
+                    SELECT new_status
+                    FROM record_verification_events e
+                    WHERE e.source_type = 'SCHEDULE' AND e.source_id = s.id
+                    ORDER BY e.occurred_at DESC
+                    LIMIT 1
+                ) v ON true
+                WHERE s.enabled = true
+                  AND coalesce(v.new_status, s.verification)
+                      IN ('OBSERVED','CONFIRMED_BY_USER','CONFIRMED_BY_ADMIN')
+                  AND s.next_run_at IS NOT NULL
+                  AND s.next_run_at <= now()
+                  AND (s.effective_from IS NULL OR s.effective_from <= now())
+                  AND (s.effective_to IS NULL OR s.effective_to >= now())
+                ORDER BY s.next_run_at ASC, s.priority DESC
+                FOR UPDATE OF s SKIP LOCKED
                 LIMIT $1
                 """,
                 batch_size,
