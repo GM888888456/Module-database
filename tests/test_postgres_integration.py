@@ -143,6 +143,7 @@ async def test_due_schedule_creates_idempotent_job_and_execution_record():
     schedule_id = uuid4()
     due_at = datetime.now(timezone.utc) - timedelta(minutes=2)
     try:
+        unconfirmed_schedule_id = uuid4()
         async with pool.acquire() as conn:
             await conn.execute(
                 """
@@ -159,6 +160,22 @@ async def test_due_schedule_creates_idempotent_job_and_execution_record():
                 json.dumps({"kind": "once", "run_at": due_at.isoformat()}),
                 due_at,
                 json.dumps({"job_type": "SCHEDULE_TRIGGER", "action": "integration"}),
+            )
+            await conn.execute(
+                """
+                INSERT INTO schedules(
+                    id, name, timezone, recurrence, next_run_at, enabled,
+                    priority, exceptions, payload, partition, visibility,
+                    verification, mutability, source_type
+                ) VALUES (
+                    $1,'unconfirmed-once','UTC',$2::jsonb,$3,true,70,'[]'::jsonb,
+                    $4::jsonb,'GROWTH','PRIVATE','UNCONFIRMED','MUTABLE','INTEGRATION_TEST'
+                )
+                """,
+                unconfirmed_schedule_id,
+                json.dumps({"kind": "once", "run_at": due_at.isoformat()}),
+                due_at,
+                json.dumps({"job_type": "SCHEDULE_TRIGGER", "action": "should-not-run"}),
             )
 
         queued = await enqueue_due_schedules()
@@ -177,7 +194,18 @@ async def test_due_schedule_creates_idempotent_job_and_execution_record():
                 "SELECT job_type, status, idempotency_key FROM async_jobs WHERE id = $1",
                 execution["job_id"],
             )
+            unconfirmed = await conn.fetchrow(
+                "SELECT enabled, next_run_at FROM schedules WHERE id = $1",
+                unconfirmed_schedule_id,
+            )
+            unconfirmed_executions = await conn.fetchval(
+                "SELECT count(*) FROM schedule_executions WHERE schedule_id = $1",
+                unconfirmed_schedule_id,
+            )
 
+        assert unconfirmed["enabled"] is True
+        assert unconfirmed["next_run_at"] is not None
+        assert unconfirmed_executions == 0
         assert schedule["enabled"] is False
         assert schedule["next_run_at"] is None
         assert execution["status"] == "ENQUEUED"
