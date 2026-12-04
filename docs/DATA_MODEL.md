@@ -69,3 +69,41 @@ Required quality checks:
 - idempotency for event/job writes;
 - audit trail for all protected mutations;
 - no cross-visibility leakage in retrieval.
+
+
+## Life-history completeness (ages 0–25)
+
+A timeline is not complete merely because the schema can store events or because a persona paragraph exists. Track coverage independently from the facts themselves. Use these age bands as a coverage checklist, not as assumptions about the person's life:
+
+- 0–2: birth context, caregivers, home and early health/development context (only when supplied).
+- 3–5: family/home environment, early interests, early education and significant transitions.
+- 6–11: primary-school stages, classmates/friends, teachers, routines, interests and formative events.
+- 12–14: middle-school stages, peer relationships, interests, changes in temperament and significant events.
+- 15–17: secondary-school stages, exams/choices, friendships, family dynamics, interests and transitions.
+- 18–22: higher education or alternative path, work, relationships, independent living, skills and major decisions.
+- 23–25: work/life situation, relationships, living context, achievements, setbacks and current direction.
+
+For every band, assess separate tracks: family/home, education, friendships/social life, interests/skills, work/independence, relationships, health/development (only where appropriate and explicitly supplied), and major turning points. Each track has a coverage state: UNKNOWN, NOT_APPLICABLE, PARTIAL, SOURCED, or USER_CONFIRMED. A blank or UNKNOWN track is an explicit gap, never permission to synthesize an event.
+
+Each actual memory/event must retain:
+- who/what it concerns and participants;
+- age or date range with declared precision (never infer a birthday or exact date);
+- concise event description and optional first-person recollection;
+- source type/reference and when the system learned it;
+- verification state, confidence and clarity;
+- visibility and permitted retrieval scopes;
+- links to related people, places, schools, groups and other events;
+- revision/supersession lineage.
+
+Generated reconstructions, plausible details and LLM-completed gaps stay PROPOSED or UNCONFIRMED. They must not enter Foundation as confirmed history. If the user corrects a memory, append a revision and preserve the prior value and audit trail. Contradictory versions become DISPUTED until resolved. Do not silently choose one.
+
+Completeness reporting must show both coverage by age band/track and evidence quality. It must not report 100% because every age band has a placeholder. A band is complete only when all applicable tracks have sufficient sourced/confirmed coverage and unresolved conflicts are zero. The current project baseline has no populated, confirmed 0–25 life-history corpus; it must be reported as INCOMPLETE until source memories are collected and confirmed.
+
+## Product knowledge and natural conversation
+
+Product knowledge is durable company knowledge, not a customer-service script. Store the organization/product identity and their relationship separately from versioned product facts. Each product knowledge record should include product/domain, topic, answerable question patterns, authoritative source reference, source revision/effective date, platform/version applicability, verification state and supersession link.
+
+Recommended topic domains include onboarding, navigation, library/bookshelf, discovery/search, book sources, reader controls, typography/themes, TTS/listening, import/export/backup/sync, membership/billing, platform availability, troubleshooting, privacy/terms, feedback and roadmap. Keep platform-specific and date-sensitive rules separate. When two documents disagree, prefer the explicitly newer effective source for its stated scope, retain the older statement as superseded history, and do not blend them into a false universal rule.
+
+Retrieval returns evidence and applicability metadata. The LLM chooses what is relevant and expresses it in the character's own conversational voice. Do not store polished canned support replies as personality. Do not claim to have personally processed payments, submitted tickets, changed accounts or fixed a user's device unless a tool actually did so.
+
