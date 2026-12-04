@@ -102,6 +102,10 @@ async def retrieve_context(
         conditions.append(f"d.entity_ids && ${next_arg}::uuid[]")
         args.append(list(request.entity_ids))
         next_arg += 1
+    if request.product_key:
+        conditions.append(f"d.product_key = ${next_arg}")
+        args.append(request.product_key)
+        next_arg += 1
     if request.time_from:
         conditions.append(f"(d.valid_to IS NULL OR d.valid_to >= ${next_arg})")
         args.append(request.time_from)
