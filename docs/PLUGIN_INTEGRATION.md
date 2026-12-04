@@ -16,6 +16,8 @@ All plugin-to-data traffic goes through the authenticated HTTP API. Only the ser
 - POST /v1/relationships
 - POST /v1/timeline
 - POST /v1/memories
+- POST /v1/schedules and PATCH /v1/schedules/{schedule_id}
+- POST /v1/jobs, /claim, /{job_id}/heartbeat, /{job_id}/complete and /{job_id}/fail
 
 Write endpoints create GROWTH records only. Foundation data must be loaded through the controlled bootstrap path using the migration/owner credential. Runtime plugin tokens cannot self-declare foundation trust or verification as user-confirmed.
 
@@ -41,6 +43,8 @@ Common write scopes:
 - data:write:domain:NAME
 - data:write:private / data:write:relationship / data:write:group / data:write:public
 - data:write:observed and data:write:inferred for those verification states.
+- data:jobs:enqueue plus data:jobs:enqueue:JOB_TYPE for each task type a plugin may create.
+- data:jobs:claim plus data:jobs:claim:JOB_TYPE for each task type a plugin worker may execute.
 
 Use only the domains each plugin actually needs. Do not give every plugin data:read:all or data:write:all by default. Medical and Finance should have isolated domain scopes unless a concrete cross-domain workflow requires otherwise. Terminal may receive broader read access because it orchestrates the conversation, but its write scopes should still be explicit.
 
