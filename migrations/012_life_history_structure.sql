@@ -32,6 +32,37 @@ ALTER TABLE timeline_events
 CREATE INDEX idx_timeline_life_history
     ON timeline_events(owner_entity_id, life_stage, life_track, age_start_month);
 
+ALTER TABLE retrieval_documents
+    ADD COLUMN life_stage text NOT NULL DEFAULT 'UNKNOWN'
+        CHECK (life_stage IN (
+            'PRE_PRIMARY','PRIMARY','MIDDLE','HIGH','UNIVERSITY',
+            'EARLY_ADULT','POST_25','UNKNOWN'
+        )),
+    ADD COLUMN life_track text NOT NULL DEFAULT 'MAJOR_TURNING_POINTS'
+        CHECK (life_track IN (
+            'FAMILY_HOME','EDUCATION','FRIENDS_SOCIAL','INTERESTS_SKILLS',
+            'WORK_INDEPENDENCE','RELATIONSHIPS','DAILY_LIFE',
+            'HEALTH_DEVELOPMENT','MAJOR_TURNING_POINTS'
+        )),
+    ADD COLUMN event_category text NOT NULL DEFAULT 'OTHER'
+        CHECK (event_category IN (
+            'IDENTITY','EDUCATION_TRANSITION','ACADEMIC_EXPERIENCE',
+            'FRIENDSHIP','FAMILY','INTEREST','SKILL','WORK',
+            'RELATIONSHIP','HEALTH','MILESTONE','DAILY_LIFE','OTHER'
+        )),
+    ADD COLUMN age_start_month integer CHECK (age_start_month >= 0),
+    ADD COLUMN age_end_month integer CHECK (age_end_month >= 0);
+
+ALTER TABLE retrieval_documents
+    ADD CONSTRAINT ck_retrieval_age_range
+    CHECK (
+        age_end_month IS NULL OR age_start_month IS NULL
+        OR age_end_month >= age_start_month
+    );
+
+CREATE INDEX idx_retrieval_life_history
+    ON retrieval_documents(domain, life_stage, life_track, age_start_month);
+
 ALTER TABLE memory_items
     ADD COLUMN life_stage text NOT NULL DEFAULT 'UNKNOWN'
         CHECK (life_stage IN (
