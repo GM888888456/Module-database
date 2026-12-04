@@ -60,7 +60,23 @@ async def _get_or_create_entity(
             raise RuntimeError(f"existing entity has incompatible trust state: {name}")
         if list(row["aliases"] or []) != aliases or _load_jsonb(row["attributes"]) != attributes:
             raise RuntimeError(f"seed drift requires a reviewed foundation revision: {name}")
-        return row["id"], False
+        entity_id = row["id"]
+        await _upsert_retrieval_document(
+            conn,
+            source_type="ENTITY",
+            source_id=entity_id,
+            domain={
+                "PERSON": "life_history.profile",
+                "EDUCATIONAL_INSTITUTION": "life_history.education",
+                "ORGANIZATION": "life_history.company",
+                "SOFTWARE_PRODUCT": "product.reading.reader",
+            }.get(entity_type, "life_history.entities"),
+            title=name,
+            body=f"{name} · {entity_type} · {_dump(attributes)}",
+            entity_ids=[entity_id],
+            source_ref=source_ref,
+        )
+        return entity_id, False
 
     entity_id = uuid4()
     await conn.execute(
@@ -82,6 +98,21 @@ async def _get_or_create_entity(
         SOURCE_TYPE,
         source_ref,
         MUTABILITY,
+    )
+    await _upsert_retrieval_document(
+        conn,
+        source_type="ENTITY",
+        source_id=entity_id,
+        domain={
+            "PERSON": "life_history.profile",
+            "EDUCATIONAL_INSTITUTION": "life_history.education",
+            "ORGANIZATION": "life_history.company",
+            "SOFTWARE_PRODUCT": "product.reading.reader",
+        }.get(entity_type, "life_history.entities"),
+        title=name,
+        body=f"{name} · {entity_type} · {_dump(attributes)}",
+        entity_ids=[entity_id],
+        source_ref=source_ref,
     )
     return entity_id, True
 
@@ -205,6 +236,21 @@ async def _get_or_create_relationship(
         source_ref,
         _dump(attributes),
         MUTABILITY,
+    )
+    names = await conn.fetch(
+        "SELECT id, canonical_name FROM entities WHERE id = ANY($1::uuid[])",
+        [from_id, to_id],
+    )
+    name_by_id = {row["id"]: row["canonical_name"] for row in names}
+    await _upsert_retrieval_document(
+        conn,
+        source_type="RELATIONSHIP",
+        source_id=relationship_id,
+        domain="life_history.relationships",
+        title=relation_type,
+        body=f"{name_by_id[from_id]} · {relation_type} · {name_by_id[to_id]}",
+        entity_ids=[from_id, to_id],
+        source_ref=source_ref,
     )
     return relationship_id, True
 
