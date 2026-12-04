@@ -5,6 +5,6 @@
 - `shen_xinmo_interests.json`: confirmed interests/skills plus a structured UNKNOWN inventory for other life domains.
 - `shen_xinmo_wedding.json`: complete Chinese wedding ceremony framework and durable wedding-memory capture fields.
 
-The relationship arc and complete Chinese wedding style are user-confirmed. Exact dates, venue, names, book titles, hobby details and actual ritual choices remain unresolved. The ceremony sequence is a proposed memory structure, not a claim that every listed rite was performed.
+The relationship arc and complete Chinese wedding style are user-confirmed. The age-25 relationship/turning-point coverage cells are marked USER_CONFIRMED with their source reference. Exact dates, venue, names, book titles, hobby details and actual ritual choices remain unresolved. The ceremony sequence is a proposed memory structure, not a claim that every listed rite was performed.
 
 - `shen_xinmo_timeline_0_25.json`: 81 chronological capture periods and 729 life-track subslots across ages 0–25. All empty cells remain UNKNOWN.
