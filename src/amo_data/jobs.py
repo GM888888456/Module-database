@@ -62,7 +62,7 @@ async def enqueue_job(
     return existing
 
 
-async def claim_next_job(worker_id: str) -> ClaimedJob | None:
+async def claim_next_job(worker_id: str, allowed_job_types: list[str] | None = None) -> ClaimedJob | None:
     settings = get_settings()
     async with database.connection() as conn:
         async with conn.transaction():
@@ -71,14 +71,15 @@ async def claim_next_job(worker_id: str) -> ClaimedJob | None:
                 SELECT id, status, attempts
                 FROM async_jobs
                 WHERE (
-                    status IN ('QUEUED','RETRY_WAIT') AND available_at <= now()
-                ) OR (
-                    status = 'RUNNING' AND lease_until < now()
+                    (status IN ('QUEUED','RETRY_WAIT') AND available_at <= now())
+                    OR (status = 'RUNNING' AND lease_until < now())
                 )
+                  AND ($1::text[] IS NULL OR job_type = ANY($1::text[]))
                 ORDER BY priority DESC, available_at ASC, created_at ASC
                 FOR UPDATE SKIP LOCKED
                 LIMIT 1
-                """
+                """,
+                allowed_job_types,
             )
             if candidate is None:
                 return None
