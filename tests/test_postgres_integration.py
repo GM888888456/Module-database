@@ -401,3 +401,75 @@ async def test_verification_events_are_append_only_and_block_foundation():
     finally:
         await runtime.close()
         await owner.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN, reason="PostgreSQL runtime DSN not configured")
+async def test_life_history_coverage_audit_is_append_only_and_rows_cannot_be_deleted():
+    runtime = await asyncpg.connect(RUNTIME_DSN)
+    try:
+        principal_id = await runtime.fetchval(
+            """
+            INSERT INTO principals(code, display_name, principal_type)
+            VALUES ($1,'Life History Coverage Test','PLUGIN')
+            RETURNING id
+            """,
+            f"life-history-coverage-{uuid4()}",
+        )
+        owner_id = await runtime.fetchval(
+            """
+            INSERT INTO entities(
+                entity_type, canonical_name, partition, visibility,
+                verification, source_type, mutability
+            ) VALUES ('PERSON',$1,'GROWTH','PRIVATE',
+                      'UNCONFIRMED','INTEGRATION_TEST','APPEND_ONLY')
+            RETURNING id
+            """,
+            f"life-history-owner-{uuid4()}",
+        )
+        coverage_id = await runtime.fetchval(
+            """
+            INSERT INTO life_history_coverage(
+                owner_entity_id, age_band, life_track, coverage_status,
+                evidence_refs, review_note, updated_by
+            ) VALUES ($1,'18_22','EDUCATION','UNKNOWN','{}','', $2)
+            RETURNING id
+            """,
+            owner_id,
+            principal_id,
+        )
+        await runtime.execute(
+            """
+            UPDATE life_history_coverage
+            SET coverage_status = 'PARTIAL',
+                evidence_refs = ARRAY['conversation:integration-test'],
+                review_note = 'Some education history is sourced',
+                updated_by = $2,
+                updated_at = now()
+            WHERE id = $1
+            """,
+            coverage_id,
+            principal_id,
+        )
+        history = await runtime.fetch(
+            """
+            SELECT operation FROM life_history_coverage_history
+            WHERE coverage_id = $1 ORDER BY id
+            """,
+            coverage_id,
+        )
+        assert [row["operation"] for row in history] == ["INSERT", "UPDATE"]
+
+        with pytest.raises(asyncpg.PostgresError):
+            await runtime.execute(
+                "DELETE FROM life_history_coverage WHERE id = $1",
+                coverage_id,
+            )
+
+        with pytest.raises(asyncpg.PostgresError):
+            await runtime.execute(
+                "UPDATE life_history_coverage_history SET operation = 'INSERT' WHERE coverage_id = $1",
+                coverage_id,
+            )
+    finally:
+        await runtime.close()
