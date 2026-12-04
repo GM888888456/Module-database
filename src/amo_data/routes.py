@@ -2,7 +2,7 @@ from typing import Annotated
 from uuid import uuid4
 import json
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
 from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
@@ -18,7 +18,6 @@ async def retrieve_context(
     principal: Annotated[Principal, Depends(require_scope("data:read"))],
 ) -> ContextRetrieveResponse:
     if request.include_proposed and "data:read:proposed" not in principal.scopes and "admin:*" not in principal.scopes:
-        from fastapi import HTTPException
         raise HTTPException(status_code=403, detail="proposed_records_scope_required")
 
     settings = get_settings()
