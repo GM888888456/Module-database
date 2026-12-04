@@ -79,6 +79,8 @@ async def retrieve_context(
             if sensitive_scope_for("read", domain) is None
             or sensitive_scope_for("read", domain) in principal.scopes
         )
+        if not domains_to_query:
+            raise HTTPException(status_code=403, detail="read_domain_scope_required")
 
     if domains_to_query:
         conditions.append(f"d.domain = ANY(${next_arg}::text[])")
