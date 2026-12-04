@@ -25,19 +25,26 @@ def check_write_labels(principal: Principal, visibility: str, verification: str)
 
 
 
-def resolve_read_visibility(principal: Principal, requested=None) -> list[str]:
-    """Resolve visibility filters and reject any scope escalation."""
+def resolve_read_visibility(principal: Principal, requested=None, *, scope_type="PRIVATE") -> list[str]:
+    """Resolve visibility filters without allowing a group scope to widen to private data."""
+    scope = str(scope_type or "PRIVATE").upper()
+    if scope not in {"PRIVATE", "GROUP"}:
+        raise HTTPException(status_code=422, detail="unsupported_retrieval_scope")
     if "admin:*" in principal.scopes:
         allowed = {"PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"}
     else:
         allowed = {"PUBLIC"}
-        for visibility, scope in (
+        for visibility, scope_name in (
             ("PRIVATE", "data:read:private"),
             ("RELATIONSHIP", "data:read:relationship"),
             ("GROUP", "data:read:group"),
         ):
-            if scope in principal.scopes:
+            if scope_name in principal.scopes:
                 allowed.add(visibility)
+    if scope == "GROUP":
+        allowed &= {"GROUP", "PUBLIC"}
+    else:
+        allowed.discard("GROUP")
     wanted = {str(item).upper() for item in (requested or ())}
     if wanted and not wanted.issubset(allowed):
         raise HTTPException(status_code=403, detail="visibility_read_scope_required")
