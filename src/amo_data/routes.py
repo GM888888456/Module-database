@@ -137,7 +137,7 @@ async def create_memory(
     memory_id = uuid4()
     request_id = str(uuid4())
     participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
-    body = f"{request.summary}\\n{request.content}" if request.summary else request.content
+    body = f"{request.summary}\n{request.content}" if request.summary else request.content
 
     async with database.connection() as conn:
         async with conn.transaction():
