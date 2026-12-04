@@ -89,11 +89,19 @@ async def test_durable_job_claim_heartbeat_and_completion():
             duplicate_id = await enqueue_job(
                 conn,
                 job_type="INTEGRATION_TEST_JOB",
-                payload={"test": "duplicate"},
+                payload={"test": True},
                 idempotency_key=key,
                 max_attempts=2,
             )
             assert duplicate_id == job_id
+            with pytest.raises(Exception):
+                await enqueue_job(
+                    conn,
+                    job_type="INTEGRATION_TEST_JOB",
+                    payload={"test": "different"},
+                    idempotency_key=key,
+                    max_attempts=2,
+                )
 
         assert await claim_next_job("wrong-worker", ["OTHER_JOB"]) is None
         job = await claim_next_job("integration-worker", ["INTEGRATION_TEST_JOB"])
