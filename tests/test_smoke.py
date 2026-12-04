@@ -55,3 +55,18 @@ def test_memory_create_route_is_registered_once_and_uses_idempotent_handler():
     ]
     assert len(routes) == 1
     assert routes[0].endpoint.__module__ == "amo_data.write_routes"
+
+
+
+def test_group_context_request_requires_group_entity_anchor():
+    import pytest
+    from uuid import uuid4
+
+    with pytest.raises(ValueError, match="requires scope_entity_id"):
+        ContextRetrieveRequest(query="group memory", scope_type="GROUP")
+    request = ContextRetrieveRequest(
+        query="group memory", scope_type="GROUP", scope_entity_id=uuid4(),
+        visibility=["GROUP", "PUBLIC"],
+    )
+    assert request.scope_type == "GROUP"
+    assert request.scope_entity_id is not None
