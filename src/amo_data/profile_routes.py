@@ -1,3 +1,4 @@
+import json
 from typing import Annotated
 from uuid import uuid4
 
@@ -100,7 +101,7 @@ async def retrieve_profile(
                     SELECT new_status
                     FROM record_verification_events
                     WHERE source_type = 'PERSONALITY_TRAIT' AND source_id = p.id
-                    ORDER BY created_at DESC
+                    ORDER BY occurred_at DESC
                     LIMIT 1
                 ) v ON true
                 WHERE p.owner_entity_id = $1
@@ -196,7 +197,7 @@ async def retrieve_profile(
             principal.id,
             str(request.entity_id),
             request_id,
-            __import__("json").dumps({
+            json.dumps({
                 "identity": identity is not None,
                 "trait_count": len(traits),
                 "style_example_count": len(style_examples),
