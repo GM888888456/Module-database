@@ -210,3 +210,18 @@ def test_wedding_memory_has_complete_chinese_ceremony_structure_without_fake_spe
     assert wedding["timeline_anchor"]["exact_date"] is None
     assert "婚礼具体日期与地点" in wedding["not_yet_confirmed"]
     assert framework["framework_status"] == "PROPOSED_STRUCTURE_PENDING_PERSONAL_DETAILS"
+
+
+def test_zero_to_twenty_five_timeline_has_81_period_slots_and_729_unknown_track_cells():
+    timeline = json.loads((ROOT / "seed/life_history/shen_xinmo_timeline_0_25.json").read_text())
+    assert timeline["total_period_slots"] == 81
+    assert len(timeline["slots"]) == 81
+    assert sum(x["life_stage"] == "PRE_PRIMARY" for x in timeline["slots"]) == 6
+    assert sum(x["life_stage"] == "PRIMARY" for x in timeline["slots"]) == 12
+    assert sum(x["life_stage"] == "MIDDLE" for x in timeline["slots"]) == 6
+    assert sum(x["life_stage"] == "HIGH" for x in timeline["slots"]) == 6
+    assert sum(x["life_stage"] == "UNIVERSITY" for x in timeline["slots"]) == 48
+    assert sum(x["life_stage"] == "EARLY_ADULT" for x in timeline["slots"]) == 3
+    assert all(slot["status"] == "UNKNOWN" for slot in timeline["slots"])
+    assert all(track["status"] == "UNKNOWN" for slot in timeline["slots"] for track in slot["tracks"])
+    assert sum(len(slot["tracks"]) for slot in timeline["slots"]) == 729
