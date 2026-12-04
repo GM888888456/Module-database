@@ -25,6 +25,19 @@ A future seed manifest should be versioned JSON/YAML with stable IDs and schema 
 The source file is preserved in Git for provenance. It has **not** yet been inserted into the live PostgreSQL database; that requires the validated importer and bootstrap/runtime deployment.
 
 
+## Confirmed fictional canon graph
+
+`seed/canon/wisdom_huantu_core.json` contains only the confirmed core canon: 沈心沫, 墨辞烟, 智慧幻方科技集团, AiopAmo and 读不舍手, plus their confirmed relationships. It intentionally does not invent subsidiaries, hospitals, banks, departments, employees, facilities, accounts or financial assets.
+
+Import the canon graph before the FAQ so the FAQ chunks can reference the canonical 读不舍手 product entity:
+
+```bash
+AMO_DATA_MIGRATION_DATABASE_URL='postgresql://<bootstrap-user>:<secret>@<host>:5432/amo_data' \
+  python -m amo_data.seed_graph_import seed/canon/wisdom_huantu_core.json
+```
+
+The graph importer uses deterministic UUIDs, writes FOUNDATION/IMMUTABLE records, checks for name/ID conflicts and refuses to overwrite a changed manifest under the same source key. It is safe to rerun unchanged input.
+
 ## Import
 
 After applying all migrations to the target PostgreSQL database, run the importer from the repository root with the trusted migration/bootstrap DSN:
