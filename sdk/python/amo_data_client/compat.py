@@ -16,7 +16,7 @@ from typing import Any
 
 import httpx
 
-_LOG = logging.getLogger(__name__)
+SHIM_VERSION = 2\nSHIM_SOURCE = "akc_http"\n\n_LOG = logging.getLogger(__name__)
 _LOCK = threading.RLock()
 _LINKS: dict[tuple[str, int], "KnowledgeLink"] = {}
 _COUNTERS: Counter[str] = Counter()
