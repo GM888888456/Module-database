@@ -115,6 +115,9 @@ class MemoryCreateRequest(BaseModel):
             raise ValueError("age_end_month must be greater than or equal to age_start_month")
         if self.event_precision == "UNKNOWN" and (self.event_start or self.event_end):
             raise ValueError("UNKNOWN event precision cannot include exact timestamps")
+        expected = required_precision(LifeStage(self.life_stage))
+        if expected and self.event_precision not in {expected, "UNKNOWN"}:
+            raise ValueError(f"{self.life_stage} capture precision should be {expected} or UNKNOWN")
         return self
 
 
@@ -211,6 +214,9 @@ class TimelineEventCreateRequest(BaseModel):
             raise ValueError("age_end_month must be greater than or equal to age_start_month")
         if self.precision == "UNKNOWN" and (self.start_at or self.end_at):
             raise ValueError("UNKNOWN timeline precision cannot include exact timestamps")
+        expected = required_precision(LifeStage(self.life_stage))
+        if expected and self.precision not in {expected, "UNKNOWN"}:
+            raise ValueError(f"{self.life_stage} capture precision should be {expected} or UNKNOWN")
         return self
 
 
