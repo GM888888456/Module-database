@@ -24,6 +24,7 @@
   "retrieval": {
     "domain": "public_product_knowledge",
     "product_key": "reader_dushoubu",
+    "entity_key": "product:reader_dushoubu",
     "default_answer_scope": "GLOBAL",
     "answer_only_from_source_or_verified_updates": true,
     "include_provenance_in_context": true,
