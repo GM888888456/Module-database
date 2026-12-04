@@ -29,7 +29,17 @@ async def retrieve_context(
 
     settings = get_settings()
     limit = min(request.limit, settings.retrieval_max_limit)
-    allowed_visibility = resolve_read_visibility(principal, request.visibility)
+    if request.scope_type == "GROUP":
+        if request.scope_entity_id is None:
+            raise HTTPException(status_code=422, detail="group_scope_entity_required")
+        retrieval_entity_ids = [request.scope_entity_id]
+    else:
+        if request.scope_entity_id is not None:
+            raise HTTPException(status_code=422, detail="scope_entity_only_valid_for_group")
+        retrieval_entity_ids = request.entity_ids
+    allowed_visibility = resolve_read_visibility(
+        principal, request.visibility, scope_type=request.scope_type
+    )
 
     conditions = [
         "d.visibility = ANY($2::text[])",
@@ -60,9 +70,9 @@ async def retrieve_context(
         conditions.append(f"d.domain = ANY(${next_arg}::text[])")
         args.append(domains_to_query)
         next_arg += 1
-    if request.entity_ids:
+    if retrieval_entity_ids:
         conditions.append(f"d.entity_ids && ${next_arg}::uuid[]")
-        args.append(list(request.entity_ids))
+        args.append(list(retrieval_entity_ids))
         next_arg += 1
     if request.time_from:
         conditions.append(f"(d.valid_to IS NULL OR d.valid_to >= ${next_arg})")
