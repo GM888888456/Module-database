@@ -71,7 +71,8 @@ def test_coverage_ledger_has_all_age_band_track_cells_and_no_fabricated_events()
     confirmed = [cell for cell in ledger["cells"] if cell["status"] == "USER_CONFIRMED"]
     assert {(c["age_band"], c["life_track"]) for c in confirmed} == {("23_25", "RELATIONSHIPS"), ("23_25", "MAJOR_TURNING_POINTS")}
     assert all(cell["status"] == "UNKNOWN" for cell in ledger["cells"] if cell not in confirmed)
-    assert all(cell["evidence_refs"] == [] for cell in ledger["cells"])
+    assert all(cell["evidence_refs"] == [] for cell in ledger["cells"] if cell["status"] == "UNKNOWN")
+    assert all(cell["evidence_refs"] == ["conversation:2026-12-05"] for cell in confirmed)
     assert len({(c["age_band"], c["life_track"]) for c in ledger["cells"]}) == 63
 
 
