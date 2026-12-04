@@ -178,14 +178,29 @@ class KnowledgeLink:
             "verification": result.get("verification", "UNCONFIRMED"),
         }
 
-    def search(self, query: str, *, limit: int = 5, budget_chars: int = 600) -> dict:
+    def search(
+        self,
+        query: str,
+        *,
+        domains: list[str] | None = None,
+        limit: int = 5,
+        budget_chars: int = 600,
+    ) -> dict:
         if not self.enabled():
             return {"ok": False, "items": [], "text": "", "reason": "disabled"}
         try:
+            domain_filter = domains or list(dict.fromkeys([
+                self.domain,
+                "public_product_knowledge",
+            ]))
             result = self._request(
                 "POST",
                 "/v1/context/retrieve",
-                json={"query": str(query or "")[:4000], "domains": [self.domain], "limit": max(1, min(int(limit), 50))},
+                json={
+                    "query": str(query or "")[:4000],
+                    "domains": domain_filter,
+                    "limit": max(1, min(int(limit), 50)),
+                },
             )
             items = result.get("items") or []
             rendered = []
