@@ -15,7 +15,7 @@ from amo_data.config import get_settings
 
 
 ROOT = Path(__file__).resolve().parents[2]
-HEADING_RE = re.compile(r"^###\\s+(.+?)\\s*$")
+HEADING_RE = re.compile(r"^###\s+(.+?)\s*$")
 
 
 def split_markdown_sections(markdown: str) -> list[tuple[str, str]]:
@@ -39,9 +39,9 @@ def split_markdown_sections(markdown: str) -> list[tuple[str, str]]:
         sections.append((current_heading, current_lines))
 
     return [
-        (heading, "\\n".join(body).strip())
+        (heading, "\n".join(body).strip())
         for heading, body in sections
-        if "\\n".join(body).strip()
+        if "\n".join(body).strip()
     ]
 
 
