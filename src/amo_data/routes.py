@@ -93,11 +93,11 @@ async def retrieve_context(
         args.append(request.event_categories)
         next_arg += 1
     if request.age_month_from is not None:
-        conditions.append(f"(d.age_end_month IS NULL OR d.age_end_month >= ${next_arg})")
+        conditions.append(f"d.age_end_month >= ${next_arg}")
         args.append(request.age_month_from)
         next_arg += 1
     if request.age_month_to is not None:
-        conditions.append(f"(d.age_start_month IS NULL OR d.age_start_month <= ${next_arg})")
+        conditions.append(f"d.age_start_month <= ${next_arg}")
         args.append(request.age_month_to)
         next_arg += 1
 
