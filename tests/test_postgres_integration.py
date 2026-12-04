@@ -119,3 +119,63 @@ async def test_durable_job_claim_heartbeat_and_completion():
     finally:
         database.pool = None
         await pool.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN, reason="PostgreSQL runtime DSN not configured")
+async def test_due_schedule_creates_idempotent_job_and_execution_record():
+    import json
+    from datetime import datetime, timedelta, timezone
+
+    from amo_data.db import database
+    from amo_data.scheduler import enqueue_due_schedules
+
+    pool = await asyncpg.create_pool(RUNTIME_DSN, min_size=1, max_size=2)
+    database.pool = pool
+    schedule_id = uuid4()
+    due_at = datetime.now(timezone.utc) - timedelta(minutes=2)
+    try:
+        async with pool.acquire() as conn:
+            await conn.execute(
+                """
+                INSERT INTO schedules(
+                    id, name, timezone, recurrence, next_run_at, enabled,
+                    priority, exceptions, payload, partition, visibility,
+                    verification, mutability, source_type
+                ) VALUES (
+                    $1,'integration-once','UTC',$2::jsonb,$3,true,70,'[]'::jsonb,
+                    $4::jsonb,'GROWTH','PRIVATE','UNCONFIRMED','MUTABLE','INTEGRATION_TEST'
+                )
+                """,
+                schedule_id,
+                json.dumps({"kind": "once", "run_at": due_at.isoformat()}),
+                due_at,
+                json.dumps({"job_type": "SCHEDULE_TRIGGER", "action": "integration"}),
+            )
+
+        queued = await enqueue_due_schedules()
+        assert queued == 1
+
+        async with pool.acquire() as conn:
+            schedule = await conn.fetchrow(
+                "SELECT enabled, next_run_at FROM schedules WHERE id = $1",
+                schedule_id,
+            )
+            execution = await conn.fetchrow(
+                "SELECT status, job_id FROM schedule_executions WHERE schedule_id = $1",
+                schedule_id,
+            )
+            job = await conn.fetchrow(
+                "SELECT job_type, status, idempotency_key FROM async_jobs WHERE id = $1",
+                execution["job_id"],
+            )
+
+        assert schedule["enabled"] is False
+        assert schedule["next_run_at"] is None
+        assert execution["status"] == "ENQUEUED"
+        assert job["job_type"] == "SCHEDULE_TRIGGER"
+        assert job["status"] == "QUEUED"
+        assert job["idempotency_key"].startswith(f"schedule:{schedule_id}:")
+    finally:
+        database.pool = None
+        await pool.close()
