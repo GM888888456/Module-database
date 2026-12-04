@@ -167,3 +167,15 @@ $$;
 CREATE TRIGGER trg_immutable_life_history_coverage_history
 BEFORE UPDATE OR DELETE ON life_history_coverage_history
 FOR EACH ROW EXECUTE FUNCTION reject_life_history_coverage_history_mutation();
+
+
+CREATE FUNCTION reject_life_history_coverage_delete() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'life history coverage rows cannot be deleted; use NOT_APPLICABLE or a reviewed revision';
+END;
+$$;
+
+CREATE TRIGGER trg_prevent_life_history_coverage_delete
+BEFORE DELETE ON life_history_coverage
+FOR EACH ROW EXECUTE FUNCTION reject_life_history_coverage_delete();
