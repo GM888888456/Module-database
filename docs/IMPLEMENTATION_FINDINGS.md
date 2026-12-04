@@ -76,7 +76,7 @@ Target branch: `akc/48h-unification`
 
 ## Latest data-platform validation
 
-- CI at commit `24dad6d4`: PostgreSQL 16 migrations 001–013 from zero, compilation and **63 tests passed**.
+- CI at commit `0b4c7f78`: PostgreSQL 16 migrations 001–014 from zero, compilation and **69 tests passed**.
 - The current branch remains a draft pull request; no merge or production deployment has occurred.
 
 ## Five-plugin HTTP migration validation
@@ -102,3 +102,12 @@ Target branch: `akc/48h-unification`
 - Added growth-only, audited writes for `POST /v1/personality/traits` and `POST /v1/personality/style-examples`. Trait revisions are serialized with an advisory lock and supersedes link; foundation remains bootstrap-only.
 - Both personality/style records are projected into retrieval documents, allowing provenance verification events to be applied without mutating the source row.
 - Added fake-DB route tests and PostgreSQL integration coverage for verification-event timestamps.
+
+
+## Canonical company seed and capacity policy
+
+- Added a protected canon graph manifest for the five confirmed core entities only: 沈心沫, 墨辞烟, 智慧幻方科技集团, AiopAmo and 读不舍手, with five confirmed relationships.
+- Added a deterministic bootstrap importer for FOUNDATION/IMMUTABLE entity and relationship records. It refuses changed source bytes and conflicting canonical names/IDs. No hospitals, banks, subsidiaries, staff, patients, branches or financial assets are invented.
+- Linked the 读不舍手 FAQ retrieval chunks to the canonical product entity ID; the FAQ importer now requires the product entity to exist before import.
+- Migration 014 records the 300 MB FOUNDATION / 700 MB GROWTH logical budget and exposes usage/status views. Hard write rejection remains disabled until real storage overhead is measured.
+- The source files and importers are committed to the branch, but neither canon nor FAQ has been loaded into a live PostgreSQL database.
