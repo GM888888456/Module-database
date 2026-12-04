@@ -71,3 +71,17 @@ Do not call this production-ready until:
 5. async jobs and dynamic schedules survive restart and duplicate delivery;
 6. five-plugin integration tests pass;
 7. backup restore has been demonstrated.
+
+
+## P4.1 — Life-history and company product knowledge
+- [ ] Create a machine-readable age 0–25 coverage ledger with age-band × life-track states; empty slots remain UNKNOWN, not fabricated memories.
+- [ ] Populate only sourced memories; record provenance, time precision, participants, visibility, confidence and verification for every event.
+- [ ] Build structured family, school, friendship, education, work and relationship entity/edge workflows.
+- [ ] Add completeness reporting that distinguishes coverage from confirmed evidence and surfaces unresolved conflicts.
+- [ ] Register 智慧幻方科技集团 as the organization entity and 读不舍手 as its reading-software product entity; record the user-confirmed development/ownership relationship with provenance.
+- [ ] Ingest the supplied 读不舍手 manual and FAQs as topic-sized, versioned product knowledge records with source references and platform applicability.
+- [ ] Resolve conflicting product documents by effective date and platform scope; keep superseded statements auditable.
+- [ ] Add natural-voice response tests: no generic assistant/customer-service framing, no canned support language, no invented product capability or unsupported personal action.
+- [ ] Verify Terminal retrieval scopes and prompt assembly so product knowledge is available in private/group contexts only where authorized, without injecting the entire manual on every turn.
+
+These items are not complete merely because this section exists. The 0–25 biography is currently an empty evidence-collection task, not a populated or complete life history.
