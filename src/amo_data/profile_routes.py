@@ -6,12 +6,15 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
-from amo_data.permissions import require_domain_scope
+from amo_data.permissions import check_write_labels, require_domain_scope
 from amo_data.schemas import (
     ProfileIdentity,
     ProfileRetrieveRequest,
     ProfileRetrieveResponse,
     ProfileStyleExample,
+    CreatedRecordResponse,
+    PersonalityTraitCreateRequest,
+    StyleExampleCreateRequest,
     ProfileTrait,
 )
 
@@ -226,3 +229,171 @@ async def retrieve_profile(
         style_examples=style_examples,
         request_id=request_id,
     )
+
+@router.post("/personality/traits", response_model=CreatedRecordResponse)
+async def create_personality_trait(
+    request: PersonalityTraitCreateRequest,
+    principal: Annotated[Principal, Depends(require_scope("data:write:personality_trait"))],
+) -> CreatedRecordResponse:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", "personality")
+    trait_id = uuid4()
+    request_id = str(uuid4())
+    lock_key = "%s|%s|%s" % (
+        request.owner_entity_id, request.trait_domain, request.trait_key
+    )
+
+    async with database.connection() as conn:
+        async with conn.transaction():
+            exists = await conn.fetchval(
+                "SELECT 1 FROM entities WHERE id = $1 AND deleted_at IS NULL",
+                request.owner_entity_id,
+            )
+            if not exists:
+                raise HTTPException(status_code=404, detail="owner_entity_not_found")
+            await conn.execute(
+                "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+                lock_key,
+            )
+            previous = await conn.fetchrow(
+                """
+                SELECT id, revision FROM personality_traits
+                WHERE owner_entity_id = $1 AND trait_domain = $2 AND trait_key = $3
+                ORDER BY revision DESC LIMIT 1
+                """,
+                request.owner_entity_id, request.trait_domain, request.trait_key,
+            )
+            revision = (int(previous["revision"]) + 1) if previous else 1
+            supersedes_id = previous["id"] if previous else None
+            row = await conn.fetchrow(
+                """
+                INSERT INTO personality_traits (
+                    id, owner_entity_id, trait_domain, trait_key, trait_value,
+                    expression_rules, context_conditions, mutability, partition,
+                    visibility, verification, source_type, source_ref, revision,
+                    supersedes_id, created_by, reality_mode
+                ) VALUES (
+                    $1,$2,$3,$4,$5::jsonb,$6::jsonb,$7::jsonb,$8,'GROWTH',
+                    $9,$10,'PLUGIN_EVENT',$11,$12,$13,$14,$15
+                )
+                RETURNING recorded_at
+                """,
+                trait_id, request.owner_entity_id, request.trait_domain, request.trait_key,
+                json.dumps(request.trait_value, ensure_ascii=False),
+                json.dumps(request.expression_rules, ensure_ascii=False),
+                json.dumps(request.context_conditions, ensure_ascii=False),
+                request.mutability, request.visibility, request.verification,
+                request.source_ref, revision, supersedes_id, principal.id,
+                request.reality_mode,
+            )
+            body = json.dumps(
+                {
+                    "trait_value": request.trait_value,
+                    "expression_rules": request.expression_rules,
+                    "context_conditions": request.context_conditions,
+                },
+                ensure_ascii=False,
+            )
+            await conn.execute(
+                """
+                INSERT INTO retrieval_documents (
+                    source_type, source_id, domain, title, body, partition,
+                    visibility, verification, source_ref, entity_ids, mutability,
+                    reality_mode
+                ) VALUES (
+                    'PERSONALITY_TRAIT',$1,'personality',$2,$3,'GROWTH',
+                    $4,$5,$6,ARRAY[$7]::uuid[],$8,$9
+                )
+                """,
+                trait_id, request.trait_key, body, request.visibility,
+                request.verification, request.source_ref, request.owner_entity_id,
+                request.mutability, request.reality_mode,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events (
+                    principal_id, action, resource_type, resource_id,
+                    outcome, request_id, metadata
+                ) VALUES ($1,'CREATE','PERSONALITY_TRAIT',$2,'ALLOW',$3,$4::jsonb)
+                """,
+                principal.id, str(trait_id), request_id,
+                json.dumps({
+                    "trait_domain": request.trait_domain,
+                    "trait_key": request.trait_key,
+                    "revision": revision,
+                }),
+            )
+
+    return CreatedRecordResponse(
+        id=trait_id, verification=request.verification, partition="GROWTH",
+        created_at=row["recorded_at"],
+    )
+
+
+@router.post("/personality/style-examples", response_model=CreatedRecordResponse)
+async def create_style_example(
+    request: StyleExampleCreateRequest,
+    principal: Annotated[Principal, Depends(require_scope("data:write:style_example"))],
+) -> CreatedRecordResponse:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", "personality")
+    style_id = uuid4()
+    request_id = str(uuid4())
+
+    async with database.connection() as conn:
+        async with conn.transaction():
+            exists = await conn.fetchval(
+                "SELECT 1 FROM entities WHERE id = $1 AND deleted_at IS NULL",
+                request.owner_entity_id,
+            )
+            if not exists:
+                raise HTTPException(status_code=404, detail="owner_entity_not_found")
+            row = await conn.fetchrow(
+                """
+                INSERT INTO style_examples (
+                    id, owner_entity_id, situation, intent, emotional_state,
+                    example_text, style_tags, avoid_patterns, quality_score,
+                    partition, visibility, verification, source_type, source_ref,
+                    created_by, reality_mode
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,'GROWTH',$10,$11,
+                    'PLUGIN_EVENT',$12,$13,$14
+                )
+                RETURNING recorded_at
+                """,
+                style_id, request.owner_entity_id, request.situation, request.intent,
+                request.emotional_state, request.example_text, request.style_tags,
+                request.avoid_patterns, request.quality_score, request.visibility,
+                request.verification, request.source_ref, principal.id, request.reality_mode,
+            )
+            await conn.execute(
+                """
+                INSERT INTO retrieval_documents (
+                    source_type, source_id, domain, title, body, partition,
+                    visibility, verification, source_ref, entity_ids, mutability,
+                    reality_mode
+                ) VALUES (
+                    'STYLE_EXAMPLE',$1,'personality',$2,$3,'GROWTH',
+                    $4,$5,$6,ARRAY[$7]::uuid[],'APPEND_ONLY',$8
+                )
+                """,
+                style_id, request.situation, request.example_text, request.visibility,
+                request.verification, request.source_ref, request.owner_entity_id,
+                request.reality_mode,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events (
+                    principal_id, action, resource_type, resource_id,
+                    outcome, request_id, metadata
+                ) VALUES ($1,'CREATE','STYLE_EXAMPLE',$2,'ALLOW',$3,$4::jsonb)
+                """,
+                principal.id, str(style_id), request_id,
+                json.dumps({"situation": request.situation, "intent": request.intent}),
+            )
+
+    return CreatedRecordResponse(
+        id=style_id, verification=request.verification, partition="GROWTH",
+        created_at=row["recorded_at"],
+    )
+
