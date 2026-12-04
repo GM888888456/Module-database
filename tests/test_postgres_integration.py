@@ -144,7 +144,16 @@ async def test_due_schedule_creates_idempotent_job_and_execution_record():
     due_at = datetime.now(timezone.utc) - timedelta(minutes=2)
     try:
         unconfirmed_schedule_id = uuid4()
+        confirmed_schedule_id = uuid4()
         async with pool.acquire() as conn:
+            verifier_id = await conn.fetchval(
+                """
+                INSERT INTO principals(code, display_name, principal_type)
+                VALUES ($1,'Schedule Verification Principal','PLUGIN')
+                RETURNING id
+                """,
+                f"schedule-verifier-{uuid4()}",
+            )
             await conn.execute(
                 """
                 INSERT INTO schedules(
@@ -177,9 +186,35 @@ async def test_due_schedule_creates_idempotent_job_and_execution_record():
                 due_at,
                 json.dumps({"job_type": "SCHEDULE_TRIGGER", "action": "should-not-run"}),
             )
+            await conn.execute(
+                """
+                INSERT INTO schedules(
+                    id, name, timezone, recurrence, next_run_at, enabled,
+                    priority, exceptions, payload, partition, visibility,
+                    verification, mutability, source_type
+                ) VALUES (
+                    $1,'confirmed-proposal','UTC',$2::jsonb,$3,true,70,'[]'::jsonb,
+                    $4::jsonb,'GROWTH','PRIVATE','PROPOSED','MUTABLE','INTEGRATION_TEST'
+                )
+                """,
+                confirmed_schedule_id,
+                json.dumps({"kind": "once", "run_at": due_at.isoformat()}),
+                due_at,
+                json.dumps({"job_type": "SCHEDULE_TRIGGER", "action": "confirmed"}),
+            )
+            await conn.execute(
+                """
+                INSERT INTO record_verification_events(
+                    source_type, source_id, previous_status, new_status,
+                    actor_id, reason, source_ref
+                ) VALUES ('SCHEDULE',$1,'PROPOSED','CONFIRMED_BY_USER',$2,
+                          'user accepted schedule','message:schedule-confirm')
+                """,
+                confirmed_schedule_id, verifier_id,
+            )
 
         queued = await enqueue_due_schedules()
-        assert queued == 1
+        assert queued == 2
 
         async with pool.acquire() as conn:
             schedule = await conn.fetchrow(
@@ -202,10 +237,15 @@ async def test_due_schedule_creates_idempotent_job_and_execution_record():
                 "SELECT count(*) FROM schedule_executions WHERE schedule_id = $1",
                 unconfirmed_schedule_id,
             )
+            confirmed_execution = await conn.fetchrow(
+                "SELECT status, job_id FROM schedule_executions WHERE schedule_id = $1",
+                confirmed_schedule_id,
+            )
 
         assert unconfirmed["enabled"] is True
         assert unconfirmed["next_run_at"] is not None
         assert unconfirmed_executions == 0
+        assert confirmed_execution["status"] == "ENQUEUED"
         assert schedule["enabled"] is False
         assert schedule["next_run_at"] is None
         assert execution["status"] == "ENQUEUED"
