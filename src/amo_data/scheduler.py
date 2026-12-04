@@ -80,6 +80,7 @@ async def enqueue_due_schedules(batch_size: int = 50) -> int:
                 WHERE enabled = true
                   AND next_run_at IS NOT NULL
                   AND next_run_at <= now()
+                  AND (effective_from IS NULL OR effective_from <= now())
                   AND (effective_to IS NULL OR effective_to >= now())
                 ORDER BY next_run_at ASC, priority DESC
                 FOR UPDATE SKIP LOCKED
@@ -142,9 +143,10 @@ async def enqueue_due_schedules(batch_size: int = 50) -> int:
                     """
                     INSERT INTO audit_events
                         (principal_id, action, resource_type, resource_id, outcome, metadata)
-                    VALUES ($1,'SCHEDULE_ENQUEUE','SCHEDULE','ALLOW',$2::jsonb)
+                    VALUES ($1,'SCHEDULE_ENQUEUE','SCHEDULE',$2,'ALLOW',$3::jsonb)
                     """,
                     row["created_by"],
+                    str(row["id"]),
                     json.dumps({
                         "schedule_id": str(row["id"]),
                         "job_id": str(job_id),
