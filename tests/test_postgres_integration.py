@@ -152,7 +152,7 @@ async def test_due_schedule_creates_idempotent_job_and_execution_record():
                     verification, mutability, source_type
                 ) VALUES (
                     $1,'integration-once','UTC',$2::jsonb,$3,true,70,'[]'::jsonb,
-                    $4::jsonb,'GROWTH','PRIVATE','UNCONFIRMED','MUTABLE','INTEGRATION_TEST'
+                    $4::jsonb,'GROWTH','PRIVATE','OBSERVED','MUTABLE','INTEGRATION_TEST'
                 )
                 """,
                 schedule_id,
