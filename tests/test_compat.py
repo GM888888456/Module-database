@@ -37,7 +37,7 @@ def test_compat_remember_uses_akchttp_and_module_domain(monkeypatch):
     assert kwargs["json"]["visibility"] == "PRIVATE"
 
 
-def test_compat_search_is_limited_to_calling_module(monkeypatch):
+def test_compat_search_includes_module_and_global_product_knowledge(monkeypatch):
     link = configured_link(monkeypatch)
     calls = []
 
@@ -50,7 +50,7 @@ def test_compat_search_is_limited_to_calling_module(monkeypatch):
 
     assert result["ok"] is True
     assert result["text"] == "matched note"
-    assert calls[0][2]["json"]["domains"] == ["module_finance"]
+    assert calls[0][2]["json"]["domains"] == ["module_finance", "public_product_knowledge"]
 
 
 def test_compat_remember_refuses_without_owner_entity(monkeypatch):
