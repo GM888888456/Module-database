@@ -71,6 +71,17 @@ Create a separate credential for each of Terminal, Finance, Relationship, Medica
 
 Relationship edges carry a domain label. A patient/clinical edge uses a healthcare/medical domain; a bank/account edge uses finance/banking. The default `relationship` domain is only for non-sensitive generic social relationships. This prevents the graph projection from becoming a side door around medical/financial domain permissions. Existing edges migrate to `relationship` and must be reclassified before being used to represent sensitive records.
 
+## Bounded profile retrieval
+
+Use `POST /v1/profile/retrieve` (SDK: `await client.retrieve_profile(entity_id)`) for the small stable persona payload:
+- identity fields for one entity;
+- the latest verified personality trait revision per trait key;
+- style examples ordered by quality.
+
+The default response includes only `CONFIRMED_BY_USER`, `CONFIRMED_BY_ADMIN` and `OBSERVED` records. Proposed/unconfirmed/inferred material requires an explicit `include_proposed=true` request and `data:read:proposed` scope. Identity reads require the `identity` domain; traits/style require `personality`; visibility is still filtered independently. The endpoint does not return the whole knowledge base.
+
+Use `POST /v1/context/retrieve` for task-specific relationships, timeline events, memories, product FAQs and other source-backed context. These two read hooks are the intended prompt integration surface.
+
 ## Message pipeline
 
 1. Plugin receives event and classifies the task.
