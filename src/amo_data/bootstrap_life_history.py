@@ -147,7 +147,18 @@ async def _get_or_create_fact(
             or _load_jsonb(row["object_value"]) != value
         ):
             raise RuntimeError(f"seed fact conflict requires reviewed revision: {predicate}")
-        return row["id"], False
+        fact_id = row["id"]
+        await _upsert_retrieval_document(
+            conn,
+            source_type="FACT",
+            source_id=fact_id,
+            domain=domain,
+            title=predicate,
+            body=f"{subject_name} · {predicate}: {_dump(value)}",
+            entity_ids=[subject_id],
+            source_ref=source_ref,
+        )
+        return fact_id, False
 
     fact_id = uuid4()
     body = f"{subject_name} · {predicate}: {_dump(value)}"
@@ -214,7 +225,23 @@ async def _get_or_create_relationship(
             or _load_jsonb(row["attributes"]) != attributes
         ):
             raise RuntimeError(f"seed relationship conflict: {relation_type}")
-        return row["id"], False
+        relationship_id = row["id"]
+        names = await conn.fetch(
+            "SELECT id, canonical_name FROM entities WHERE id = ANY($1::uuid[])",
+            [from_id, to_id],
+        )
+        name_by_id = {item["id"]: item["canonical_name"] for item in names}
+        await _upsert_retrieval_document(
+            conn,
+            source_type="RELATIONSHIP",
+            source_id=relationship_id,
+            domain="life_history.relationships",
+            title=relation_type,
+            body=f"{name_by_id[from_id]} · {relation_type} · {name_by_id[to_id]}",
+            entity_ids=[from_id, to_id],
+            source_ref=source_ref,
+        )
+        return relationship_id, False
 
     relationship_id = uuid4()
     await conn.execute(
@@ -266,24 +293,41 @@ async def _upsert_retrieval_document(
     entity_ids: list,
     source_ref: str,
 ) -> None:
+    existing = await conn.fetchrow(
+        """
+        SELECT domain, title, body, partition, visibility, verification,
+               source_ref, entity_ids, mutability
+        FROM retrieval_documents
+        WHERE source_type = $1 AND source_id = $2
+        """,
+        source_type,
+        source_id,
+    )
+    if existing:
+        expected = {
+            "domain": domain,
+            "title": title,
+            "body": body,
+            "partition": PARTITION,
+            "visibility": VISIBILITY,
+            "verification": VERIFICATION,
+            "source_ref": source_ref,
+            "entity_ids": entity_ids,
+            "mutability": MUTABILITY,
+        }
+        actual = dict(existing)
+        if any(actual[key] != value for key, value in expected.items()):
+            raise RuntimeError(
+                f"retrieval projection drift requires reviewed foundation revision: {source_type}:{source_id}"
+            )
+        return
+
     await conn.execute(
         """
         INSERT INTO retrieval_documents(
             source_type, source_id, domain, title, body, partition, visibility,
             verification, source_ref, entity_ids, mutability
         ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
-        ON CONFLICT(source_type, source_id)
-        DO UPDATE SET
-            domain = EXCLUDED.domain,
-            title = EXCLUDED.title,
-            body = EXCLUDED.body,
-            partition = EXCLUDED.partition,
-            visibility = EXCLUDED.visibility,
-            verification = EXCLUDED.verification,
-            source_ref = EXCLUDED.source_ref,
-            entity_ids = EXCLUDED.entity_ids,
-            mutability = EXCLUDED.mutability,
-            updated_at = now()
         """,
         source_type,
         source_id,
