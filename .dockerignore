@@ -1,0 +1,28 @@
+# Secrets and local developer state
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Runtime state and large artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+backups/
+images/
+cache/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.tar.gz
