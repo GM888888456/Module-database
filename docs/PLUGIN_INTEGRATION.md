@@ -15,7 +15,7 @@ All plugin-to-data traffic goes through the authenticated HTTP API. Only the ser
 - POST /v1/facts
 - POST /v1/relationships
 - POST /v1/timeline
-- POST /v1/memories
+- POST /v1/memories (append-only, idempotent when an idempotency key is supplied)
 - POST /v1/schedules and PATCH /v1/schedules/{schedule_id}
 - POST /v1/jobs, /v1/jobs/claim, /v1/jobs/{job_id}/heartbeat, /v1/jobs/{job_id}/complete and /v1/jobs/{job_id}/fail
 - POST /v1/records/{record_type}/{record_id}/verification
@@ -34,6 +34,8 @@ Common read scopes:
 - data:read:relationship — additionally permits RELATIONSHIP records.
 - data:read:group — additionally permits GROUP records.
 - data:read:proposed — explicitly permits proposed candidates.
+
+The context request may include an explicit `visibility` filter. The API rejects any requested visibility not granted to the caller; it never treats a request filter as an authorization grant. For group chat retrieval, request only `GROUP` and `PUBLIC` and anchor `entity_ids` to the registered group entity. Do not include the bot owner entity as a group anchor: entity matching is overlap-based, so doing so would make memories from other groups match. Private retrieval should use the owner entity and must not request `GROUP` visibility.
 
 Common write scopes:
 - data:write:entity
@@ -79,7 +81,7 @@ Never write every chat turn as a permanent memory. Use a learning/curation step 
 
 ## Important current limitations
 
-The API currently supports initial create and retrieval flows for entities, facts, relationships, timeline events and memories. Update/confirmation workflows, full batch retrieval, shared SDK, domain-specific read tests and five-plugin integration are not complete. Do not connect production plugin traffic until the release gates in ROADMAP.md pass.
+The API currently supports initial create and retrieval flows for entities, facts, relationships, timeline events and memories. Memory create retries are idempotent by owner plus key; reusing a key with a different payload returns 409. Memory revision/supersession, retention/deletion lifecycle, full persona/context assembly, backup/restore verification and five-plugin integration are not complete. Group-scoped memory writes require a registered group entity UUID; the Terminal gateway fails closed when that mapping is absent. Do not connect production plugin traffic until the release gates in ROADMAP.md pass.
 
 
 ## Async image, voice and tool execution
