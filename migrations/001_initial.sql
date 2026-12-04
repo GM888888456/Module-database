@@ -1,7 +1,5 @@
 -- Amo Cognitive Data Platform: canonical PostgreSQL schema.
 -- Apply through a versioned migration runner, never by editing production tables manually.
-BEGIN;
-
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
@@ -279,4 +277,3 @@ CREATE TRIGGER protect_foundation_timeline
 BEFORE UPDATE OR DELETE ON timeline_events
 FOR EACH ROW EXECUTE FUNCTION reject_foundation_mutation();
 
-COMMIT;
