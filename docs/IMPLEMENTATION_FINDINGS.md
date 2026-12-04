@@ -76,7 +76,7 @@ Target branch: `akc/48h-unification`
 
 ## Latest data-platform validation
 
-- CI at commit `76c934b5`: PostgreSQL 16 migrations from zero, compilation and **50 tests passed**.
+- CI at commit `98a9f28d`: PostgreSQL 16 migrations 001–013 from zero, compilation and **54 tests passed**.
 - The current branch remains a draft pull request; no merge or production deployment has occurred.
 
 ## Five-plugin HTTP migration validation
