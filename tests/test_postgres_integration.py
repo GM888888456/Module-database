@@ -473,3 +473,53 @@ async def test_life_history_coverage_audit_is_append_only_and_rows_cannot_be_del
             )
     finally:
         await runtime.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL bootstrap DSN not configured")
+async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_no_fake_events():
+    import json
+    from pathlib import Path
+
+    from amo_data.bootstrap_life_history import bootstrap_life_history
+
+    seed_path = Path(__file__).parents[1] / "seed" / "life_history" / "shen_xinmo.json"
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    owner = await asyncpg.connect(OWNER_DSN)
+    try:
+        first = await bootstrap_life_history(owner, seed)
+        assert first == {
+            "entities": 7,
+            "facts": 7,
+            "relationships": 6,
+            "coverage_cells": 63,
+        }
+
+        second = await bootstrap_life_history(owner, seed)
+        assert second == {
+            "entities": 0,
+            "facts": 0,
+            "relationships": 0,
+            "coverage_cells": 0,
+        }
+
+        person_id = await owner.fetchval(
+            "SELECT id FROM entities WHERE entity_type = 'PERSON' AND canonical_name = '沈心沫'"
+        )
+        coverage_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_coverage WHERE owner_entity_id = $1",
+            person_id,
+        )
+        timeline_count = await owner.fetchval(
+            "SELECT count(*) FROM timeline_events WHERE owner_entity_id = $1",
+            person_id,
+        )
+        retrieval_count = await owner.fetchval(
+            "SELECT count(*) FROM retrieval_documents WHERE entity_ids @> ARRAY[$1]::uuid[]",
+            person_id,
+        )
+        assert coverage_count == 63
+        assert timeline_count == 0
+        assert retrieval_count >= 20
+    finally:
+        await owner.close()
