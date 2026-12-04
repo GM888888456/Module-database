@@ -211,6 +211,9 @@ def test_interests_inventory_separates_confirmed_from_unknown():
     assert any(x["domain"] == "LANGUAGES" and x["item"] == "日语熟练" for x in interests["confirmed"])
     assert all(x["status"] == "UNKNOWN" for x in interests["inventory"])
     assert "专业方向不自动等于兴趣爱好" in interests["rules"][1]
+    assert len(interests["confirmed_experiences"]) == 5
+    assert len(interests["experience_inventory"]) >= 10
+    assert all(x["status"] == "UNKNOWN" for x in interests["experience_inventory"])
 
 
 def test_wedding_memory_has_complete_chinese_ceremony_structure_without_fake_specifics():
