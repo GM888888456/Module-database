@@ -43,6 +43,7 @@ Common write scopes:
 - data:write:domain:NAME
 - data:write:private / data:write:relationship / data:write:group / data:write:public
 - data:write:observed and data:write:inferred for those verification states.
+- data:verify plus data:confirm:user or data:confirm:admin for explicit confirmation; data:review:dispute and data:review:reject for review outcomes.
 - data:jobs:enqueue plus data:jobs:enqueue:JOB_TYPE for each task type a plugin may create.
 - data:jobs:claim plus data:jobs:claim:JOB_TYPE for each task type a plugin worker may execute.
 
