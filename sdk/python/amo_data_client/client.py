@@ -55,6 +55,30 @@ class AmoDataClient:
     async def retrieve_context(self, **query: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/context/retrieve", json=query)
 
+    async def retrieve_profile(
+        self,
+        entity_id: str,
+        *,
+        include_identity: bool = True,
+        include_traits: bool = True,
+        include_style_examples: bool = True,
+        include_proposed: bool = False,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        """Retrieve the bounded identity/personality/style profile for one entity."""
+        return await self._request(
+            "POST",
+            "/v1/profile/retrieve",
+            json={
+                "entity_id": entity_id,
+                "include_identity": include_identity,
+                "include_traits": include_traits,
+                "include_style_examples": include_style_examples,
+                "include_proposed": include_proposed,
+                "limit": limit,
+            },
+        )
+
     async def create_entity(self, **record: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/entities", json=record)
 
