@@ -209,7 +209,6 @@ class JobEnqueueRequest(BaseModel):
 class JobCreatedResponse(BaseModel):
     id: UUID
     status: str
-    created: bool
 
 
 class ClaimedJobResponse(BaseModel):
