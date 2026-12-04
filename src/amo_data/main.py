@@ -1,14 +1,19 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 from amo_data.config import get_settings
+from amo_data.db import database
+from amo_data.routes import router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Database pool and workers are wired in the database/API implementation phase.
-    yield
+    await database.connect()
+    try:
+        yield
+    finally:
+        await database.close()
 
 
 app = FastAPI(
@@ -17,6 +22,7 @@ app = FastAPI(
     description="Shared data plane for all five Amo plugins; not a plugin itself.",
     lifespan=lifespan,
 )
+app.include_router(router)
 
 
 @app.get("/health/live", tags=["operations"])
@@ -26,8 +32,9 @@ async def live() -> dict[str, str]:
 
 @app.get("/health/ready", tags=["operations"])
 async def ready() -> dict[str, str]:
-    # Readiness must include a real database check before production deployment.
-    return {"status": "not_ready", "reason": "database_pool_not_configured"}
+    if not await database.ping():
+        raise HTTPException(status_code=503, detail="database_unavailable")
+    return {"status": "ready"}
 
 
 @app.get("/", tags=["operations"])
