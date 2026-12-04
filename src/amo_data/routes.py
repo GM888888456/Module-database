@@ -81,7 +81,7 @@ async def retrieve_context(
     args.append(limit)
     sql = f"""
         SELECT id, source_type, source_id, domain, title, body,
-               partition, visibility, verification, source_ref, confidence,
+               partition, visibility, verification, mutability, source_ref, confidence,
                valid_from, valid_to, recorded_at, updated_at
         FROM retrieval_documents
         WHERE {' AND '.join(conditions)}
@@ -116,6 +116,7 @@ async def retrieve_context(
             partition=row["partition"],
             visibility=row["visibility"],
             verification=row["verification"],
+            mutability=row["mutability"],
             source_ref=row["source_ref"],
             confidence=float(row["confidence"]) if row["confidence"] is not None else None,
             valid_from=row["valid_from"],
