@@ -54,11 +54,10 @@ The platform is not placed in the critical path as a synchronous dependency for 
 
 PostgreSQL is the production source of truth. The first migration creates generic records and typed domain tables for entities, facts, relationships, timeline events, schedules, jobs, assets, audit events and retrieval documents. SQLite may be used for isolated unit tests only; it is not a production multi-plugin shared database.
 
-The logical 1 GB planning budget is a quota/allocation policy, not a target to fill with fabricated content:
-- 300 MB protected foundation allocation.
-- 700 MB growth allocation.
-Indexes, WAL, backups and binary object storage are accounted for separately.
-Unused capacity remains unused.
+The logical 1 GB planning budget is a content-allocation policy, not a target to fill with fabricated content:
+- 300,000,000 bytes (30%) protected foundation allocation.
+- 700,000,000 bytes (70%) growth allocation.
+These are decimal content-budget units. PostgreSQL indexes, row overhead, WAL, backups and binary object storage are accounted for separately. The initial schema records the partition boundaries, but byte-accurate quota metering/enforcement is a later operations milestone. Unused capacity remains unused.
 
 ## Retrieval contract
 
