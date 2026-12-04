@@ -256,7 +256,10 @@ BEGIN
     IF OLD.partition = 'FOUNDATION' THEN
         RAISE EXCEPTION 'foundation records are immutable through runtime access';
     END IF;
-    RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+    RETURN NEW;
 END;
 $$;
 
