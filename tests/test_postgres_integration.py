@@ -221,3 +221,107 @@ async def test_expired_lease_cannot_complete_after_reclaim():
     finally:
         database.pool = None
         await pool.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN or not OWNER_DSN, reason="PostgreSQL integration DSNs not configured")
+async def test_verification_events_are_append_only_and_block_foundation():
+    runtime = await asyncpg.connect(RUNTIME_DSN)
+    owner = await asyncpg.connect(OWNER_DSN)
+    try:
+        principal_id = await runtime.fetchval(
+            """
+            INSERT INTO principals(code, display_name, principal_type)
+            VALUES ($1,'Verification Test Principal','PLUGIN')
+            RETURNING id
+            """,
+            f"verification-test-{uuid4()}",
+        )
+        growth_id = uuid4()
+        await runtime.execute(
+            """
+            INSERT INTO entities(
+                id, entity_type, canonical_name, partition, visibility,
+                verification, source_type, mutability
+            ) VALUES ($1,'TEST','proposed-growth','GROWTH','PRIVATE',
+                      'PROPOSED','INTEGRATION_TEST','APPEND_ONLY')
+            """,
+            growth_id,
+        )
+        await runtime.execute(
+            """
+            INSERT INTO retrieval_documents(
+                source_type, source_id, domain, title, body, partition,
+                visibility, verification, entity_ids, mutability
+            ) VALUES ('ENTITY',$1,'people','proposed-growth','candidate record',
+                      'GROWTH','PRIVATE','PROPOSED',ARRAY[$1]::uuid[],'MUTABLE')
+            """,
+            growth_id,
+        )
+        event_id = await runtime.fetchval(
+            """
+            INSERT INTO record_verification_events(
+                source_type, source_id, previous_status, new_status,
+                actor_id, reason, source_ref
+            ) VALUES ('ENTITY',$1,'PROPOSED','CONFIRMED_BY_USER',$2,
+                      'explicit test confirmation','message:test-1')
+            RETURNING id
+            """,
+            growth_id, principal_id,
+        )
+        effective_status = await runtime.fetchval(
+            """
+            SELECT coalesce(v.new_status, d.verification)
+            FROM retrieval_documents d
+            LEFT JOIN LATERAL (
+                SELECT new_status FROM record_verification_events e
+                WHERE e.source_type = d.source_type AND e.source_id = d.source_id
+                ORDER BY e.occurred_at DESC LIMIT 1
+            ) v ON true
+            WHERE d.source_type = 'ENTITY' AND d.source_id = $1
+            """,
+            growth_id,
+        )
+        assert effective_status == "CONFIRMED_BY_USER"
+
+        with pytest.raises(asyncpg.PostgresError):
+            await runtime.execute(
+                "UPDATE record_verification_events SET reason = 'tampered' WHERE id = $1",
+                event_id,
+            )
+
+        foundation_id = uuid4()
+        await owner.execute(
+            """
+            INSERT INTO entities(
+                id, entity_type, canonical_name, partition, visibility,
+                verification, source_type, mutability
+            ) VALUES ($1,'TEST','foundation-person','FOUNDATION','PRIVATE',
+                      'CONFIRMED_BY_USER','BOOTSTRAP_TEST','IMMUTABLE')
+            """,
+            foundation_id,
+        )
+        await owner.execute(
+            """
+            INSERT INTO retrieval_documents(
+                source_type, source_id, domain, title, body, partition,
+                visibility, verification, entity_ids, mutability
+            ) VALUES ('ENTITY',$1,'people','foundation-person','protected record',
+                      'FOUNDATION','PRIVATE','CONFIRMED_BY_USER',ARRAY[$1]::uuid[],'MUTABLE')
+            """,
+            foundation_id,
+        )
+        with pytest.raises(asyncpg.PostgresError):
+            await runtime.execute(
+                """
+                INSERT INTO record_verification_events(
+                    source_type, source_id, previous_status, new_status,
+                    actor_id, reason, source_ref
+                ) VALUES ('ENTITY',$1,'CONFIRMED_BY_USER','DISPUTED',$2,
+                          'runtime tampering','test')
+                """,
+                foundation_id, principal_id,
+            )
+    finally:
+        await runtime.close()
+        await owner.close()
