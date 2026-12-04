@@ -492,16 +492,7 @@ async def bootstrap_life_history(
         )
         created["coverage_cells"] = len(rows)
 
-        await _upsert_retrieval_document(
-            conn,
-            source_type="ENTITY",
-            source_id=person_id,
-            domain="life_history.profile",
-            title=subject["canonical_name"],
-            body=f"{subject['canonical_name']} · 已确认身份与成长档案索引",
-            entity_ids=[person_id],
-            source_ref="conversation:2026-12-04",
-        )
+
         await conn.execute(
             """
             INSERT INTO audit_events(
