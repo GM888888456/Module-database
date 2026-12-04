@@ -4,6 +4,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from amo_data.life_history import LifeStage, required_precision
+
 
 def _require_aware_timestamps(*values: datetime | None) -> None:
     for value in values:
@@ -58,6 +60,11 @@ class EvidenceItem(BaseModel):
     valid_to: datetime | None
     recorded_at: datetime
     updated_at: datetime
+    life_stage: str = "UNKNOWN"
+    life_track: str = "MAJOR_TURNING_POINTS"
+    event_category: str = "OTHER"
+    age_start_month: int | None = None
+    age_end_month: int | None = None
 
 
 class ContextRetrieveResponse(BaseModel):
@@ -86,12 +93,22 @@ class MemoryCreateRequest(BaseModel):
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
+    life_stage: Literal["PRE_PRIMARY", "PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY", "EARLY_ADULT", "POST_25", "UNKNOWN"] = "UNKNOWN"
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"] = "MAJOR_TURNING_POINTS"
+    event_category: Literal["IDENTITY", "EDUCATION_TRANSITION", "ACADEMIC_EXPERIENCE", "FRIENDSHIP", "FAMILY", "INTEREST", "SKILL", "WORK", "RELATIONSHIP", "HEALTH", "MILESTONE", "DAILY_LIFE", "OTHER"] = "OTHER"
+    age_start_month: int | None = Field(default=None, ge=0)
+    age_end_month: int | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def validate_event_range(self):
         _require_aware_timestamps(self.event_start, self.event_end)
         if self.event_start and self.event_end and self.event_end < self.event_start:
             raise ValueError("event_end must be greater than or equal to event_start")
+        if self.age_start_month is not None and self.age_end_month is not None and self.age_end_month < self.age_start_month:
+            raise ValueError("age_end_month must be greater than or equal to age_start_month")
+        expected = required_precision(LifeStage(self.life_stage))
+        if expected and self.event_precision != expected:
+            raise ValueError(f"{self.life_stage} requires {expected} precision")
         return self
 
 
@@ -173,12 +190,22 @@ class TimelineEventCreateRequest(BaseModel):
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
+    life_stage: Literal["PRE_PRIMARY", "PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY", "EARLY_ADULT", "POST_25", "UNKNOWN"] = "UNKNOWN"
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"] = "MAJOR_TURNING_POINTS"
+    event_category: Literal["IDENTITY", "EDUCATION_TRANSITION", "ACADEMIC_EXPERIENCE", "FRIENDSHIP", "FAMILY", "INTEREST", "SKILL", "WORK", "RELATIONSHIP", "HEALTH", "MILESTONE", "DAILY_LIFE", "OTHER"] = "OTHER"
+    age_start_month: int | None = Field(default=None, ge=0)
+    age_end_month: int | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def validate_timeline_range(self):
         _require_aware_timestamps(self.start_at, self.end_at)
         if self.start_at and self.end_at and self.end_at < self.start_at:
             raise ValueError("end_at must be greater than or equal to start_at")
+        if self.age_start_month is not None and self.age_end_month is not None and self.age_end_month < self.age_start_month:
+            raise ValueError("age_end_month must be greater than or equal to age_start_month")
+        expected = required_precision(LifeStage(self.life_stage))
+        if expected and self.precision != expected:
+            raise ValueError(f"{self.life_stage} requires {expected} precision")
         return self
 
 
