@@ -7,7 +7,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
 from amo_data.db import database
-from amo_data.permissions import check_write_labels, require_domain_scope, resolve_read_visibility
+from amo_data.permissions import (
+    check_write_labels, require_domain_scope, resolve_read_visibility,
+    resolve_retrieval_entity_ids,
+)
 from amo_data.schemas import (
     ContextRetrieveRequest,
     ContextRetrieveResponse,
@@ -29,14 +32,9 @@ async def retrieve_context(
 
     settings = get_settings()
     limit = min(request.limit, settings.retrieval_max_limit)
-    if request.scope_type == "GROUP":
-        if request.scope_entity_id is None:
-            raise HTTPException(status_code=422, detail="group_scope_entity_required")
-        retrieval_entity_ids = [request.scope_entity_id]
-    else:
-        if request.scope_entity_id is not None:
-            raise HTTPException(status_code=422, detail="scope_entity_only_valid_for_group")
-        retrieval_entity_ids = request.entity_ids
+    retrieval_entity_ids = resolve_retrieval_entity_ids(
+        request.scope_type, request.scope_entity_id, request.entity_ids
+    )
     allowed_visibility = resolve_read_visibility(
         principal, request.visibility, scope_type=request.scope_type
     )
