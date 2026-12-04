@@ -82,3 +82,55 @@ def test_migration_adds_auditable_coverage_and_life_history_indexes():
         "'NOT_APPLICABLE'",
     ):
         assert expected in sql
+
+
+def test_api_schemas_enforce_stage_precision_and_age_order():
+    import pytest
+    from pydantic import ValidationError
+    from uuid import uuid4
+
+    from amo_data.schemas import MemoryCreateRequest, TimelineEventCreateRequest
+
+    common = {
+        "owner_entity_id": uuid4(),
+        "title": "A school-term memory",
+        "domain": "life_history",
+        "precision": "TERM",
+        "life_stage": "PRIMARY",
+        "life_track": "EDUCATION",
+        "event_category": "ACADEMIC_EXPERIENCE",
+        "age_start_month": 72,
+        "age_end_month": 83,
+    }
+    event = TimelineEventCreateRequest(**common)
+    assert event.life_track == "EDUCATION"
+
+    with pytest.raises(ValidationError):
+        TimelineEventCreateRequest(**{**common, "precision": "YEAR"})
+
+    with pytest.raises(ValidationError):
+        TimelineEventCreateRequest(**{**common, "age_start_month": 90, "age_end_month": 80})
+
+    memory = MemoryCreateRequest(
+        owner_entity_id=uuid4(),
+        memory_type="LIFE_EVENT",
+        domain="life_history",
+        content="A sourced recollection",
+        event_precision="MONTH",
+        life_stage="UNIVERSITY",
+        life_track="EDUCATION",
+        event_category="ACADEMIC_EXPERIENCE",
+        age_start_month=216,
+        age_end_month=217,
+    )
+    assert memory.life_stage == "UNIVERSITY"
+
+    with pytest.raises(ValidationError):
+        MemoryCreateRequest(
+            owner_entity_id=uuid4(),
+            memory_type="LIFE_EVENT",
+            domain="life_history",
+            content="Bad precision",
+            event_precision="YEAR",
+            life_stage="UNIVERSITY",
+        )
