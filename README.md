@@ -19,12 +19,12 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 
 ## Repository layout
 
-- docs/: architecture, data model and implementation acceptance gates.
+- docs/: architecture, data model, integration contract and release gates.
 - migrations/: versioned PostgreSQL schema changes.
 - src/amo_data/: independently deployed API/service code.
-- sdk/: shared client contract for all five plugins (to be implemented).
-- deploy/: deployment manifests (to be implemented).
 - seed/: explicitly approved initial data only.
+- tests/: unit tests and PostgreSQL integration tests.
+- deploy/: database role initialization and deployment assets.
 
 ## Data safety
 
@@ -32,10 +32,17 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 - No real API tokens, passwords or private keys in Git.
 - Fictional or generated details must be marked PROPOSED/UNCONFIRMED until confirmed.
 - Foundation protection covers payload, metadata, provenance, relationships, status, revision and deletion.
-- Production API credentials must be least-privilege and separate per plugin.
+- Runtime plugins write only to GROWTH; foundation loading uses the controlled bootstrap credential.
+- Each plugin receives a separate token with domain-specific least-privilege scopes.
 
-## Status
+## Current verified baseline
 
-The repository currently contains the architecture contract, initial data-model specification, a first PostgreSQL migration and a minimal FastAPI shell. This is an implementation baseline, **not yet a production-ready database service**. Authentication, authorization, connection pooling, retrieval, auditing enforcement, async workers, scheduler, SDK, deployment and automated integration tests remain to be implemented and verified.
+- PostgreSQL 16 schema migrations 001–007 applied successfully in CI.
+- 13 unit and database integration tests passed on commit 9df6f8b.
+- Verified runtime credentials cannot insert or mutate FOUNDATION records.
+- Verified APPEND_ONLY records reject runtime updates.
+- Initial authenticated retrieval and create APIs exist for entities, facts, relationships, timeline events and memories.
 
-See docs/ARCHITECTURE.md, docs/DATA_MODEL.md and docs/ROADMAP.md.
+This is a verified development baseline, **not yet a production-ready cognitive platform**. The shared SDK, full update/confirmation lifecycle, dynamic scheduler, async workers, complete retrieval/index synchronization, backups, five-plugin network integration and production recovery tests remain outstanding.
+
+See docs/ARCHITECTURE.md, docs/DATA_MODEL.md, docs/PLUGIN_INTEGRATION.md and docs/ROADMAP.md.
