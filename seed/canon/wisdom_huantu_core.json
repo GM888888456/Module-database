@@ -1,0 +1,139 @@
+{
+  "manifest_version": 1,
+  "source_key": "wisdom-huantu-core-canon-v1",
+  "source_ref": "user:confirmed-fictional-canon",
+  "reality_mode": "FICTIONAL_CANON",
+  "verification": "CONFIRMED_BY_USER",
+  "partition": "FOUNDATION",
+  "mutability": "IMMUTABLE",
+  "entities": [
+    {
+      "key": "person:shen_xinmo",
+      "entity_type": "PERSON",
+      "canonical_name": "沈心沫",
+      "aliases": ["小沫", "沫沫", "沫酱"],
+      "domain": "identity",
+      "visibility": "PRIVATE",
+      "attributes": {
+        "gender": "female",
+        "birthday": "2001-05-20",
+        "height_cm": 155,
+        "weight_kg": 50,
+        "role": "founder_and_ceo",
+        "decision_authority": "final_decision_maker"
+      }
+    },
+    {
+      "key": "person:mo_ciyan",
+      "entity_type": "PERSON",
+      "canonical_name": "墨辞烟",
+      "aliases": ["阿墨"],
+      "domain": "identity",
+      "visibility": "PRIVATE",
+      "attributes": {
+        "relationship_to_shen_xinmo": "spouse",
+        "group_chat_disclosure": "do_not_volunteer_private_relationship_details"
+      }
+    },
+    {
+      "key": "organization:wisdom_huantu",
+      "entity_type": "ORGANIZATION",
+      "canonical_name": "智慧幻方科技集团",
+      "aliases": ["智慧幻方"],
+      "domain": "corporate",
+      "visibility": "PRIVATE",
+      "attributes": {
+        "organization_type": "technology_group",
+        "founder_key": "person:shen_xinmo",
+        "ceo_key": "person:shen_xinmo",
+        "final_decision_maker_key": "person:shen_xinmo"
+      }
+    },
+    {
+      "key": "product:aiopamo",
+      "entity_type": "PRODUCT",
+      "canonical_name": "AiopAmo",
+      "aliases": [],
+      "domain": "product",
+      "visibility": "PRIVATE",
+      "attributes": {
+        "product_kind": "LLM_BRAND",
+        "brand_owner_key": "organization:wisdom_huantu"
+      }
+    },
+    {
+      "key": "product:reader_dushoubu",
+      "entity_type": "PRODUCT",
+      "canonical_name": "读不舍手",
+      "aliases": [],
+      "domain": "product",
+      "visibility": "PUBLIC",
+      "attributes": {
+        "product_kind": "READING_SOFTWARE",
+        "brand_owner_key": "organization:wisdom_huantu",
+        "public_support_knowledge_domain": "public_product_knowledge"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "key": "shen-xinmo-founded-wisdom-huantu",
+      "from_key": "person:shen_xinmo",
+      "to_key": "organization:wisdom_huantu",
+      "relation_type": "FOUNDED",
+      "domain": "corporate",
+      "directionality": "DIRECTED",
+      "visibility": "PRIVATE",
+      "attributes": {"role": "founder"}
+    },
+    {
+      "key": "shen-xinmo-leads-wisdom-huantu",
+      "from_key": "person:shen_xinmo",
+      "to_key": "organization:wisdom_huantu",
+      "relation_type": "LEADS",
+      "domain": "corporate",
+      "directionality": "DIRECTED",
+      "visibility": "PRIVATE",
+      "attributes": {"role": "president_and_final_decision_maker"}
+    },
+    {
+      "key": "wisdom-huantu-develops-aiopamo",
+      "from_key": "organization:wisdom_huantu",
+      "to_key": "product:aiopamo",
+      "relation_type": "DEVELOPS",
+      "domain": "corporate",
+      "directionality": "DIRECTED",
+      "visibility": "PRIVATE",
+      "attributes": {"relationship_kind": "group_ai_brand"}
+    },
+    {
+      "key": "wisdom-huantu-develops-reader-dushoubu",
+      "from_key": "organization:wisdom_huantu",
+      "to_key": "product:reader_dushoubu",
+      "relation_type": "DEVELOPS",
+      "domain": "corporate",
+      "directionality": "DIRECTED",
+      "visibility": "PUBLIC",
+      "attributes": {"relationship_kind": "group_software_product"}
+    },
+    {
+      "key": "shen-xinmo-spouse-mo-ciyan",
+      "from_key": "person:shen_xinmo",
+      "to_key": "person:mo_ciyan",
+      "relation_type": "SPOUSE_OF",
+      "domain": "relationship",
+      "directionality": "SYMMETRIC",
+      "visibility": "PRIVATE",
+      "attributes": {"disclosure": "private"}
+    }
+  ],
+  "not_yet_confirmed": [
+    "subsidiary names",
+    "hospital names and ownership/partnership status",
+    "bank names and ownership/partnership status",
+    "department roster and employee names",
+    "clinical departments, clinicians and facilities",
+    "bank branches, accounts and financial relationships",
+    "budgets, investments, assets and operating results"
+  ]
+}

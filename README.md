@@ -33,18 +33,27 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 - No real API tokens, passwords or private keys in Git.
 - Fictional or generated details must be marked PROPOSED/UNCONFIRMED until confirmed.
 - Foundation protection covers content, metadata, provenance, relations, status and verification history.
-- Runtime plugins write only to GROWTH; foundation loading uses the controlled bootstrap credential.
+- Runtime plugins write only to GROWTH; foundation loading uses the controlled bootstrap credential. The capacity-budget policy itself is bootstrap-only and cannot be changed by runtime plugins.
 - Each plugin receives a separate token with least-privilege domain and task scopes.
 - Binary media belongs in object storage; PostgreSQL stores references and metadata.
 
+## Migration operations
+
+Migration files are discovered dynamically from `migrations/[0-9][0-9][0-9]_*.sql`; the total is never hard-coded.
+
+- Apply pending migrations: `python -m amo_data.migrate`
+- Inspect migration state without writing: `python -m amo_data.migrate --status`
+
+The read-only status command connects with `AMO_DATA_DATABASE_URL` and reports discovered, applied, pending, checksum-mismatched and orphaned ledger entries. It does not create `schema_migrations`, apply SQL, or alter production data. A non-zero exit code indicates pending migrations or ledger drift.
+
 ## Current verified baseline
 
-- PostgreSQL 16 migrations 001–010 applied successfully in CI.
-- 27 unit, SDK and PostgreSQL integration tests passed on commit 47e5b33.
-- Verified runtime credentials cannot insert or mutate FOUNDATION records.
-- Verified APPEND_ONLY records reject runtime updates.
-- Verified confirmation history is append-only and runtime cannot verify foundation records.
-- Initial authenticated retrieval and create APIs exist for entities, facts, relationships, timeline events and memories.
+- PostgreSQL 16 CI applies every migration discovered from the current branch from a fresh database; the read-only status command reports the exact discovered/applied/pending counts.
+- PostgreSQL-backed tests exercise bearer-token authentication and sensitive-domain retrieval isolation.
+- Runtime credentials cannot insert or mutate FOUNDATION records.
+- APPEND_ONLY records reject runtime updates.
+- Confirmation history is append-only and runtime cannot verify foundation records.
+- Authenticated retrieval and create APIs exist for entities, facts, relationships, timeline events and memories.
 - Dynamic schedule API and scheduler engine support IANA timezones, exceptions and SKIP/CATCH_UP policies.
 - Async job API supports idempotent enqueue, scoped claim, unique lease tokens, heartbeat, completion, retry and dead-letter handling. The shared SDK includes a plugin-owned worker loop with lease heartbeats.
 - Shared Python SDK is tested independently of the service database.

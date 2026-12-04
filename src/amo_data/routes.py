@@ -7,7 +7,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
 from amo_data.db import database
-from amo_data.permissions import check_write_labels, require_domain_scope
+from amo_data.permissions import (
+    SENSITIVE_DOMAIN_SCOPES,
+    check_write_labels,
+    require_domain_scope,
+    sensitive_scope_for,
+)
 from amo_data.schemas import (
     ContextRetrieveRequest,
     ContextRetrieveResponse,
@@ -50,27 +55,56 @@ async def retrieve_context(
     if not request.include_proposed:
         conditions.append("coalesce(v.new_status, d.verification) <> 'PROPOSED'")
 
-    if "admin:*" not in principal.scopes and "data:read:all" not in principal.scopes:
-        allowed_domains = {
-            scope.removeprefix("data:read:domain:")
-            for scope in principal.scopes
-            if scope.startswith("data:read:domain:")
-        }
+    is_admin = "admin:*" in principal.scopes
+    has_all_domains = "data:read:all" in principal.scopes
+    allowed_domains = {
+        scope.removeprefix("data:read:domain:")
+        for scope in principal.scopes
+        if scope.startswith("data:read:domain:")
+    }
+
+    if request.domains:
+        # Explicit requests for sensitive domains are denied unless the principal
+        # has both the domain grant (or read:all) and the additional restricted scope.
+        for requested_domain in request.domains:
+            require_domain_scope(principal, "read", requested_domain)
+        domains_to_query = request.domains
+    elif is_admin or has_all_domains:
+        domains_to_query = []
+    else:
         if not allowed_domains:
             raise HTTPException(status_code=403, detail="read_domain_scope_required")
-        if request.domains and not set(request.domains).issubset(allowed_domains):
-            raise HTTPException(status_code=403, detail="requested_domain_not_allowed")
-        domains_to_query = request.domains or sorted(allowed_domains)
-    else:
-        domains_to_query = request.domains
+        domains_to_query = sorted(
+            domain for domain in allowed_domains
+            if sensitive_scope_for("read", domain) is None
+            or sensitive_scope_for("read", domain) in principal.scopes
+        )
+        if not domains_to_query:
+            raise HTTPException(status_code=403, detail="read_domain_scope_required")
 
     if domains_to_query:
         conditions.append(f"d.domain = ANY(${next_arg}::text[])")
         args.append(domains_to_query)
         next_arg += 1
+    elif not request.domains and not is_admin:
+        # read:all is intentionally broad for ordinary domains, not for medical
+        # charts or financial/account records. Exclude restricted domains unless
+        # their separate capability is present.
+        restricted_without_scope = [
+            domain for domain in SENSITIVE_DOMAIN_SCOPES
+            if (scope := sensitive_scope_for("read", domain)) not in principal.scopes
+        ]
+        if restricted_without_scope:
+            conditions.append(f"d.domain <> ALL(${next_arg}::text[])")
+            args.append(restricted_without_scope)
+            next_arg += 1
     if request.entity_ids:
         conditions.append(f"d.entity_ids && ${next_arg}::uuid[]")
         args.append(list(request.entity_ids))
+        next_arg += 1
+    if request.product_key:
+        conditions.append(f"d.product_key = ${next_arg}")
+        args.append(request.product_key)
         next_arg += 1
     if request.time_from:
         conditions.append(f"(d.valid_to IS NULL OR d.valid_to >= ${next_arg})")
@@ -87,7 +121,8 @@ async def retrieve_context(
                d.partition, d.visibility,
                coalesce(v.new_status, d.verification) AS verification,
                d.mutability, d.source_ref, d.confidence,
-               d.valid_from, d.valid_to, d.recorded_at, d.updated_at
+               d.valid_from, d.valid_to, d.recorded_at, d.updated_at,
+               d.source_date, d.freshness, d.reality_mode, d.product_key, d.tags
         FROM retrieval_documents d
         LEFT JOIN LATERAL (
             SELECT new_status
@@ -135,6 +170,11 @@ async def retrieve_context(
             valid_to=row["valid_to"],
             recorded_at=row["recorded_at"],
             updated_at=row["updated_at"],
+            source_date=row["source_date"],
+            freshness=row["freshness"],
+            reality_mode=row["reality_mode"],
+            product_key=row["product_key"],
+            tags=list(row["tags"] or []),
         )
         for row in rows
     ]
@@ -161,10 +201,10 @@ async def create_memory(
                     id, owner_entity_id, memory_type, domain, title, summary, content,
                     event_precision, event_start, event_end, clarity, importance,
                     emotional_context, participants, partition, visibility, verification,
-                    confidence, source_type, source_ref, mutability, created_by
+                    confidence, source_type, source_ref, mutability, created_by, reality_mode
                 ) VALUES (
                     $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,
-                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,'APPEND_ONLY',$19
+                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,'APPEND_ONLY',$19,$20
                 )
                 RETURNING recorded_at
                 """,
@@ -173,18 +213,19 @@ async def create_memory(
                 request.event_start, request.event_end, request.clarity, request.importance,
                 json.dumps(request.emotional_context), participants, request.visibility,
                 request.verification, request.confidence, request.source_ref, principal.id,
+                request.reality_mode,
             )
             await conn.execute(
                 """
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
-                    confidence, mutability
-                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'MUTABLE')
+                    confidence, mutability, reality_mode
+                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'MUTABLE',$12)
                 """,
                 memory_id, request.domain, request.title, body, request.visibility,
                 request.verification, request.source_ref, participants, request.event_start,
-                request.event_end, request.confidence,
+                request.event_end, request.confidence, request.reality_mode,
             )
             await conn.execute(
                 """
@@ -221,26 +262,26 @@ async def create_fact(
                 INSERT INTO facts (
                     id, subject_id, predicate, object_value, domain, partition,
                     visibility, mutability, verification, confidence, source_type,
-                    source_ref, valid_from, valid_to, created_by
+                    source_ref, valid_from, valid_to, created_by, reality_mode
                 ) VALUES ($1,$2,$3,$4::jsonb,$5,'GROWTH',$6,'APPEND_ONLY',$7,$8,
-                          'PLUGIN_EVENT',$9,$10,$11,$12)
+                          'PLUGIN_EVENT',$9,$10,$11,$12,$13)
                 RETURNING recorded_at
                 """,
                 fact_id, request.subject_id, request.predicate, object_json, request.domain,
                 request.visibility, request.verification, request.confidence,
-                request.source_ref, request.valid_from, request.valid_to, principal.id,
+                request.source_ref, request.valid_from, request.valid_to, principal.id, request.reality_mode,
             )
             await conn.execute(
                 """
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
-                    confidence, mutability
-                ) VALUES ('FACT',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$8]::uuid[],$9,$10,$11,'MUTABLE')
+                    confidence, mutability, reality_mode
+                ) VALUES ('FACT',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$8]::uuid[],$9,$10,$11,'MUTABLE',$12)
                 """,
                 fact_id, request.domain, request.predicate, body, request.visibility,
                 request.verification, request.source_ref, request.subject_id,
-                request.valid_from, request.valid_to, request.confidence,
+                request.valid_from, request.valid_to, request.confidence, request.reality_mode,
             )
             await conn.execute(
                 """

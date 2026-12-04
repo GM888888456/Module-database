@@ -55,6 +55,32 @@ class AmoDataClient:
     async def retrieve_context(self, **query: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/context/retrieve", json=query)
 
+    async def retrieve_profile(
+        self,
+        entity_id: str,
+        *,
+        include_identity: bool = True,
+        include_traits: bool = True,
+        include_style_examples: bool = True,
+        include_proposed: bool = False,
+        trait_limit: int = 64,
+        style_limit: int = 12,
+    ) -> dict[str, Any]:
+        """Retrieve the bounded identity/personality/style profile for one entity."""
+        return await self._request(
+            "POST",
+            "/v1/profile/retrieve",
+            json={
+                "entity_id": entity_id,
+                "include_identity": include_identity,
+                "include_traits": include_traits,
+                "include_style_examples": include_style_examples,
+                "include_proposed": include_proposed,
+                "trait_limit": trait_limit,
+                "style_limit": style_limit,
+            },
+        )
+
     async def create_entity(self, **record: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/entities", json=record)
 
@@ -69,6 +95,12 @@ class AmoDataClient:
 
     async def create_memory(self, **record: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/memories", json=record)
+
+    async def create_personality_trait(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/personality/traits", json=record)
+
+    async def create_style_example(self, **record: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/personality/style-examples", json=record)
 
     async def verify_record(
         self, record_type: str, record_id: str, **verification: Any

@@ -27,6 +27,8 @@ Write endpoints create GROWTH records only. Foundation data must be loaded throu
 Every token is attached to one principal. The principal identity and scopes come from the stored token hash, never from request JSON.
 
 Common read scopes:
+- data:read:sensitive:medical — additionally required for healthcare, medical, clinical and patient domains.
+- data:read:sensitive:finance — additionally required for finance, financial, banking and bank domains.
 - data:read — enables the retrieval endpoint.
 - data:read:domain:NAME — grants retrieval for one domain.
 - data:read:all — grants retrieval across all domains.
@@ -36,6 +38,8 @@ Common read scopes:
 - data:read:proposed — explicitly permits proposed candidates.
 
 Common write scopes:
+- data:write:sensitive:medical — additionally required to write healthcare, medical, clinical and patient domain records.
+- data:write:sensitive:finance — additionally required to write finance, financial, banking and bank domain records.
 - data:write:entity
 - data:write:fact
 - data:write:memory
@@ -61,9 +65,22 @@ Example for a narrowly scoped Finance principal:
       --code finance \
       --name "Amo Finance" \
       --type PLUGIN \
-      --scopes "data:read,data:read:domain:finance,data:read:private,data:write:fact,data:write:domain:finance"
+      --scopes "data:read,data:read:domain:finance,data:read:sensitive:finance,data:read:private,data:write:fact,data:write:domain:finance,data:write:sensitive:finance"
 
 Create a separate credential for each of Terminal, Finance, Relationship, Medical and Market. Rotate by issuing a replacement token, deploying it, verifying traffic, then revoking the old credential.
+
+Relationship edges carry a domain label. A patient/clinical edge uses a healthcare/medical domain; a bank/account edge uses finance/banking. The default `relationship` domain is only for non-sensitive generic social relationships. This prevents the graph projection from becoming a side door around medical/financial domain permissions. Existing edges migrate to `relationship` and must be reclassified before being used to represent sensitive records.
+
+## Bounded profile retrieval
+
+Use `POST /v1/profile/retrieve` (SDK: `await client.retrieve_profile(entity_id)`) for the small stable persona payload:
+- identity fields for one entity;
+- the latest verified personality trait revision per trait key (default maximum 64);
+- the top 12 style examples ordered by quality by default.
+
+The default response includes only `CONFIRMED_BY_USER`, `CONFIRMED_BY_ADMIN` and `OBSERVED` records. Proposed/unconfirmed/inferred material requires an explicit `include_proposed=true` request and `data:read:proposed` scope. Identity reads require the `identity` domain; traits/style require `personality`; visibility is still filtered independently. The endpoint does not return the whole knowledge base.
+
+Use `POST /v1/context/retrieve` for task-specific relationships, timeline events, memories, product FAQs and other source-backed context. These two read hooks are the intended prompt integration surface. Growth personality data is written through `POST /v1/personality/traits` and `POST /v1/personality/style-examples`; both endpoints create audited GROWTH records only. Foundation identity/personality data remains bootstrap-only.
 
 ## Message pipeline
 
@@ -116,6 +133,22 @@ Supported misfire policies:
 One-time schedules use kind=once and a run_at timestamp. All stored execution times are normalized to UTC while recurrence evaluation uses the schedule's IANA timezone, including daylight-saving transitions.
 
 Changing a schedule updates the database record. No code change or plugin restart is required. The scheduler polling interval is an operational service setting; it is not an individual activity schedule and is not used to hard-code when Amo should do something.
+
+## Legacy knowledge hook bridge
+
+For the compatibility phase, the SDK exposes `amo_data_client.compat`, preserving the old synchronous `get_link / remember / search / available / stats` shape without importing Terminal modules.
+
+Configure these secrets in the shared AstrBot runtime environment (never commit them):
+- `AMO_DATA_API_URL`: AKC service base URL.
+- `AMO_DATA_API_TOKEN_<PLUGIN>`: an individually provisioned bearer token, for example `AMO_DATA_API_TOKEN_TERMINAL`, `AMO_DATA_API_TOKEN_FINANCE`, `AMO_DATA_API_TOKEN_RELATIONSHIP`, `AMO_DATA_API_TOKEN_MEDICAL` or `AMO_DATA_API_TOKEN_MARKET`.
+- `AMO_DATA_API_TOKEN`: optional single-token development fallback only; do not use it for production multi-plugin isolation.
+- `AMO_DATA_OWNER_ENTITY_ID`: the canonical PERSON entity ID that owns Amo's module memories.
+- `AMO_DATA_HTTP_TIMEOUT`: optional compatibility timeout; default 3 seconds.
+- `AMO_KNOWLEDGE_DISABLE=1`: emergency local disable switch.
+
+Each plugin's compatibility link writes to its own `module_<plugin>` domain. Its default search reads that module domain plus the shared `public_product_knowledge` domain. Provision the plugin's own read/write domain scopes, generic memory scopes, and `data:read:domain:public_product_knowledge` so all plugins can answer public product FAQs. Terminal may receive explicit read grants for other module domains if orchestration requires cross-module retrieval. Do not give every plugin blanket access.
+
+The synchronous bridge is transitional and may block the calling thread during HTTP. New async handlers should use `AmoDataClient` directly and await retrieval/writes. A missing endpoint, token or owner entity ID causes an explicit unavailable result; it must not fall back to a local SQLite database.
 
 # SDK installation
 

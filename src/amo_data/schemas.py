@@ -4,6 +4,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from amo_data.enums import RealityMode
+
 
 def _require_aware_timestamps(*values: datetime | None) -> None:
     for value in values:
@@ -15,6 +17,7 @@ class ContextRetrieveRequest(BaseModel):
     query: str = Field(min_length=1, max_length=4000)
     domains: list[str] = Field(default_factory=list, max_length=30)
     entity_ids: list[UUID] = Field(default_factory=list, max_length=50)
+    product_key: str | None = Field(default=None, min_length=1, max_length=100)
     time_from: datetime | None = None
     time_to: datetime | None = None
     limit: int = Field(default=12, ge=1, le=50)
@@ -45,6 +48,11 @@ class EvidenceItem(BaseModel):
     valid_to: datetime | None
     recorded_at: datetime
     updated_at: datetime
+    source_date: datetime | None = None
+    freshness: str = "NEEDS_REVIEW"
+    reality_mode: str = "USER_ASSERTED"
+    product_key: str | None = None
+    tags: list[str] = Field(default_factory=list)
 
 
 class ContextRetrieveResponse(BaseModel):
@@ -70,6 +78,7 @@ class MemoryCreateRequest(BaseModel):
     participants: list[UUID] = Field(default_factory=list, max_length=100)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
 
@@ -88,6 +97,7 @@ class FactCreateRequest(BaseModel):
     domain: str = Field(min_length=1, max_length=60)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
     valid_from: datetime | None = None
@@ -116,6 +126,7 @@ class EntityCreateRequest(BaseModel):
     domain: str = Field(default="entity", max_length=60)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
 
@@ -124,10 +135,14 @@ class RelationshipCreateRequest(BaseModel):
     from_entity_id: UUID
     to_entity_id: UUID
     relation_type: str = Field(min_length=1, max_length=80)
+    # Relationship edges are domain-labelled so patient/clinical and financial
+    # relationships inherit the same restricted retrieval policy as their records.
+    domain: str = Field(default="relationship", min_length=1, max_length=60)
     directionality: Literal["DIRECTED", "SYMMETRIC"] = "DIRECTED"
     status: Literal["ACTIVE", "PENDING"] = "PENDING"
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     attributes: dict[str, Any] = Field(default_factory=dict)
     source_ref: str | None = Field(default=None, max_length=500)
     valid_from: datetime | None = None
@@ -157,6 +172,7 @@ class TimelineEventCreateRequest(BaseModel):
     details: dict[str, Any] = Field(default_factory=dict)
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
     verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
     confidence: float | None = Field(default=None, ge=0, le=1)
     source_ref: str | None = Field(default=None, max_length=500)
 
@@ -270,3 +286,96 @@ class RecordVerificationResponse(BaseModel):
     previous_status: str
     new_status: str
     occurred_at: datetime
+
+class ProfileRetrieveRequest(BaseModel):
+    entity_id: UUID
+    include_identity: bool = True
+    include_traits: bool = True
+    include_style_examples: bool = True
+    include_proposed: bool = False
+    trait_limit: int = Field(default=64, ge=1, le=200)
+    style_limit: int = Field(default=12, ge=1, le=50)
+
+
+class ProfileIdentity(BaseModel):
+    id: UUID
+    entity_type: str
+    canonical_name: str
+    aliases: list[str]
+    attributes: dict[str, Any]
+    partition: str
+    visibility: str
+    verification: str
+    reality_mode: RealityMode
+    recorded_at: datetime
+
+
+class ProfileTrait(BaseModel):
+    id: UUID
+    trait_domain: str
+    trait_key: str
+    trait_value: Any
+    expression_rules: dict[str, Any]
+    context_conditions: dict[str, Any]
+    mutability: str
+    partition: str
+    visibility: str
+    verification: str
+    reality_mode: RealityMode
+    source_ref: str | None
+    revision: int
+    recorded_at: datetime
+
+
+class ProfileStyleExample(BaseModel):
+    id: UUID
+    situation: str
+    intent: str | None
+    emotional_state: str | None
+    example_text: str
+    style_tags: list[str]
+    avoid_patterns: list[str]
+    quality_score: float | None
+    partition: str
+    visibility: str
+    verification: str
+    reality_mode: RealityMode
+    source_ref: str | None
+    recorded_at: datetime
+
+
+class ProfileRetrieveResponse(BaseModel):
+    entity_id: UUID
+    identity: ProfileIdentity | None = None
+    traits: list[ProfileTrait] = Field(default_factory=list)
+    style_examples: list[ProfileStyleExample] = Field(default_factory=list)
+    request_id: str
+
+class PersonalityTraitCreateRequest(BaseModel):
+    owner_entity_id: UUID
+    trait_domain: str = Field(min_length=1, max_length=80)
+    trait_key: str = Field(min_length=1, max_length=120)
+    trait_value: Any
+    expression_rules: dict[str, Any] = Field(default_factory=dict)
+    context_conditions: dict[str, Any] = Field(default_factory=dict)
+    mutability: Literal["APPEND_ONLY", "MUTABLE"] = "APPEND_ONLY"
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    source_ref: str | None = Field(default=None, max_length=500)
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
+
+
+class StyleExampleCreateRequest(BaseModel):
+    owner_entity_id: UUID
+    situation: str = Field(min_length=1, max_length=120)
+    intent: str | None = Field(default=None, max_length=200)
+    emotional_state: str | None = Field(default=None, max_length=120)
+    example_text: str = Field(min_length=1, max_length=12000)
+    style_tags: list[str] = Field(default_factory=list, max_length=40)
+    avoid_patterns: list[str] = Field(default_factory=list, max_length=40)
+    quality_score: float | None = Field(default=None, ge=0, le=1)
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PRIVATE"
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    source_ref: str | None = Field(default=None, max_length=500)
+    reality_mode: RealityMode = RealityMode.USER_ASSERTED
+

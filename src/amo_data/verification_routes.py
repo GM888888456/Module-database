@@ -16,6 +16,9 @@ SOURCE_TYPES = {
     "relationship": "RELATIONSHIP",
     "timeline": "TIMELINE",
     "memory": "MEMORY",
+    "knowledge_chunk": "KNOWLEDGE_CHUNK",
+    "personality_trait": "PERSONALITY_TRAIT",
+    "style_example": "STYLE_EXAMPLE",
     "schedule": "SCHEDULE",
 }
 

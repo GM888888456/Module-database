@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "amo-data-client"
 version = "0.1.0"
 description = "Shared async HTTP SDK for all Amo plugins"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = ["httpx>=0.27,<1"]
 
 [tool.setuptools.packages.find]

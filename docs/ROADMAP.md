@@ -18,7 +18,8 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Append-only verification events for user confirmation, admin confirmation, disputes and rejection.
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
-- [x] Run migrations against PostgreSQL 16 and add migration integration tests (7 migrations applied in CI).
+- [x] Run migrations against PostgreSQL 16 and add migration integration tests (15 migrations applied from zero in CI).
+- [x] Add logical FOUNDATION/GROWTH capacity views (300 MB / 700 MB) and protect budget policy from runtime writes.
 - [ ] Add backup/restore automation and restore verification.
 - [ ] Add conflict-safe concurrent writes and retention/compaction policy.
 
@@ -31,7 +32,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [ ] Add schema discovery, batch retrieval and API version contract tests.
 - [x] Build the lightweight shared async Python SDK and plugin-owned worker loop for all five plugins.
 - [x] Add explicit confirmation/review endpoint with actor, source reference and append-only verification history.
-- [ ] Integrate all five plugins without importing Terminal internals.
+- [ ] Integrate all five plugins without importing Terminal internals; also migrate Terminal's active local `amo_core.knowledge_bridge` SQLite learning path to a scope-safe HTTP contract.
 
 ## P3 — Async task and dynamic scheduler
 - [x] Durable schema for jobs, leases, attempts, schedules, schedule executions and outbox events.
@@ -45,16 +46,19 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] Initial generic entity/fact/relationship/timeline model.
 - [x] Initial personality trait, memory and style-example storage tables.
 - [ ] Complete structured family/education/social relationship workflows.
-- [ ] Add profile/personality retrieval and context assembly contracts.
+- [x] Add bounded identity/personality/style profile retrieval contract with independent result limits.
+- [ ] Integrate task-scoped profile/context assembly into the live plugin conversation path.
 - [ ] Add year/term/month/day precision validation and timeline conflict detection.
 - [ ] Add food, cooking, preferences, habits and skills workflows.
 - [x] Add append-only user confirmation/rejection/dispute history.
-- [ ] Add candidate learning and anti-repetition retrieval.
+- [ ] Add candidate learning and anti-repetition retrieval with explicit private-user/group scope isolation.
+- [x] Add protected fictional canon graph seed and deterministic bootstrap importer with manifest validation.
 
 ## P5 — Operations and integration
 - [x] Initial container build and isolated PostgreSQL/API Compose topology.
 - [x] Liveness and database readiness endpoints.
-- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (27 tests passed on commit 47e5b33).\n- [ ] Add Ruff and Docker image build checks in CI.
+- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (75 tests passed on commit 7d3264f5).
+- [x] Add read-only dynamic migration status verification to CI.\n- [ ] Add Ruff and Docker image build checks in CI.
 - [ ] Add metrics, structured logs and tracing.
 - [ ] Configure the real AstrBot/Amo container network without changing existing services.
 - [ ] Add secret rotation, encryption, least-privilege deployment and operational runbooks.

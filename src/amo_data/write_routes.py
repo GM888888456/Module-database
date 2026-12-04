@@ -43,25 +43,26 @@ async def create_entity(
                 INSERT INTO entities (
                     id, entity_type, canonical_name, aliases, attributes, partition,
                     visibility, verification, confidence, source_type, source_ref,
-                    mutability, created_by
+                    mutability, created_by, reality_mode
                 ) VALUES ($1,$2,$3,$4,$5::jsonb,'GROWTH',$6,$7,$8,
-                          'PLUGIN_EVENT',$9,'APPEND_ONLY',$10)
+                          'PLUGIN_EVENT',$9,'APPEND_ONLY',$10,$11)
                 RETURNING recorded_at
                 """,
                 entity_id, request.entity_type, request.canonical_name, request.aliases,
                 json.dumps(request.attributes), request.visibility, request.verification,
-                request.confidence, request.source_ref, principal.id,
+                request.confidence, request.source_ref, principal.id, request.reality_mode,
             )
             await conn.execute(
                 """
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
-                    verification, source_ref, entity_ids, confidence, mutability
-                ) VALUES ('ENTITY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$1]::uuid[],$8,'APPEND_ONLY')
+                    verification, source_ref, entity_ids, confidence, mutability, reality_mode
+                ) VALUES ('ENTITY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,ARRAY[$1]::uuid[],$8,'APPEND_ONLY',$9)
                 """,
                 entity_id, request.domain, request.canonical_name,
                 " ".join([request.canonical_name, *request.aliases]),
                 request.visibility, request.verification, request.source_ref, request.confidence,
+                request.reality_mode,
             )
             await conn.execute(
                 """
@@ -85,7 +86,7 @@ async def create_relationship(
     principal: Annotated[Principal, Depends(require_scope("data:write:relationship_edge"))],
 ) -> CreatedRecordResponse:
     check_write_labels(principal, request.visibility, request.verification)
-    require_domain_scope(principal, 'write', 'relationship')
+    require_domain_scope(principal, "write", request.domain)
     relationship_id = uuid4()
     request_id = str(uuid4())
 
@@ -97,28 +98,29 @@ async def create_relationship(
                 INSERT INTO relationships (
                     id, from_entity_id, to_entity_id, relation_type, directionality,
                     status, partition, visibility, verification, source_type,
-                    source_ref, valid_from, valid_to, attributes, mutability, created_by
+                    source_ref, valid_from, valid_to, attributes, mutability, created_by, domain, reality_mode
                 ) VALUES ($1,$2,$3,$4,$5,$6,'GROWTH',$7,$8,'PLUGIN_EVENT',
-                          $9,$10,$11,$12::jsonb,'APPEND_ONLY',$13)
+                          $9,$10,$11,$12::jsonb,'APPEND_ONLY',$13,$14,$15)
                 RETURNING recorded_at
                 """,
                 relationship_id, request.from_entity_id, request.to_entity_id,
                 request.relation_type, request.directionality, request.status,
                 request.visibility, request.verification, request.source_ref,
                 request.valid_from, request.valid_to, json.dumps(request.attributes),
-                principal.id,
+                principal.id, request.domain, request.reality_mode,
             )
             await conn.execute(
                 """
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
-                    verification, source_ref, entity_ids, valid_from, valid_to, mutability
-                ) VALUES ('RELATIONSHIP',$1,'relationship',$2,$3,'GROWTH',$4,$5,$6,$7,$8,$9,'APPEND_ONLY')
+                    verification, source_ref, entity_ids, valid_from, valid_to, mutability, reality_mode
+                ) VALUES ('RELATIONSHIP',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,'APPEND_ONLY',$11)
                 """,
-                relationship_id, request.relation_type,
+                relationship_id, request.domain, request.relation_type,
                 f"{request.from_entity_id} {request.relation_type} {request.to_entity_id}",
                 request.visibility, request.verification, request.source_ref,
                 [request.from_entity_id, request.to_entity_id], request.valid_from, request.valid_to,
+                request.reality_mode,
             )
             await conn.execute(
                 """
@@ -156,10 +158,10 @@ async def create_timeline_event(
                     id, owner_entity_id, title, narrative, domain, precision,
                     start_at, end_at, time_label, clarity, partition, visibility,
                     verification, confidence, source_type, source_ref, participants,
-                    details, mutability, created_by
+                    details, mutability, created_by, reality_mode
                 ) VALUES (
                     $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'GROWTH',$11,$12,$13,
-                    'PLUGIN_EVENT',$14,$15,$16::jsonb,'APPEND_ONLY',$17
+                    'PLUGIN_EVENT',$14,$15,$16::jsonb,'APPEND_ONLY',$17,$18
                 )
                 RETURNING recorded_at
                 """,
@@ -167,7 +169,7 @@ async def create_timeline_event(
                 request.domain, request.precision, request.start_at, request.end_at,
                 request.time_label, request.clarity, request.visibility,
                 request.verification, request.confidence, request.source_ref,
-                participants, json.dumps(request.details), principal.id,
+                participants, json.dumps(request.details), principal.id, request.reality_mode,
             )
             for entity_id in participants:
                 await conn.execute(
@@ -183,12 +185,12 @@ async def create_timeline_event(
                 INSERT INTO retrieval_documents (
                     source_type, source_id, domain, title, body, partition, visibility,
                     verification, source_ref, entity_ids, valid_from, valid_to,
-                    confidence, mutability
-                ) VALUES ('TIMELINE',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY')
+                    confidence, mutability, reality_mode
+                ) VALUES ('TIMELINE',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,'APPEND_ONLY',$12)
                 """,
                 event_id, request.domain, request.title, request.narrative,
                 request.visibility, request.verification, request.source_ref,
-                participants, request.start_at, request.end_at, request.confidence,
+                participants, request.start_at, request.end_at, request.confidence, request.reality_mode,
             )
             await conn.execute(
                 """
