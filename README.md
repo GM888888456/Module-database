@@ -33,7 +33,7 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 - No real API tokens, passwords or private keys in Git.
 - Fictional or generated details must be marked PROPOSED/UNCONFIRMED until confirmed.
 - Foundation protection covers content, metadata, provenance, relations, status and verification history.
-- Runtime plugins write only to GROWTH; foundation loading uses the controlled bootstrap credential.
+- Runtime plugins write only to GROWTH; foundation loading uses the controlled bootstrap credential. The capacity-budget policy itself is bootstrap-only and cannot be changed by runtime plugins.
 - Each plugin receives a separate token with least-privilege domain and task scopes.
 - Binary media belongs in object storage; PostgreSQL stores references and metadata.
 
@@ -48,7 +48,7 @@ The read-only status command connects with `AMO_DATA_DATABASE_URL` and reports d
 
 ## Current verified baseline
 
-- PostgreSQL 16 CI applies the current migration sequence 001–013 from a fresh database.
+- PostgreSQL 16 CI applies every migration discovered from the current branch from a fresh database; the read-only status command reports the exact discovered/applied/pending counts.
 - PostgreSQL-backed tests exercise bearer-token authentication and sensitive-domain retrieval isolation.
 - Runtime credentials cannot insert or mutate FOUNDATION records.
 - APPEND_ONLY records reject runtime updates.
