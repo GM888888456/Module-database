@@ -44,9 +44,9 @@ def test_unknown_people_and_school_details_are_not_fabricated():
     seed = json.loads((ROOT / "seed/life_history/shen_xinmo.json").read_text())
     for school in seed["education_sequence"]:
         details = school["class_and_staff"]
-        assert details["teachers"] == []
-        assert details["classmates"] == []
-        assert details["best_friends"] == []
+        assert details["teachers"] == {"status": "UNKNOWN", "records": []}
+        assert details["classmates"] == {"status": "UNKNOWN", "records": []}
+        assert details["best_friends"] == {"status": "UNKNOWN", "records": []}
 
 
 def test_precision_policy_matches_user_instructions_without_extrapolation():
