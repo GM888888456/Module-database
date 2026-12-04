@@ -39,9 +39,7 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 
 ## Current verified baseline
 
-Latest fully verified life-history checkpoint: commit `f1cd54432ed11211104f3587d9751ea7807dfe1e`. GitHub Actions run `47448919987` passed: PostgreSQL 16 applied migrations 001–012, Python compile passed, and **42 tests passed** (one non-failing warning). This is CI verification only; migration 012 and the seed files have not been applied to production.
-
-The following commit `82e6b5706fa4e3bc67095dc920d6626ae7e8584e` tightens age-range retrieval so unknown-age records are excluded from bounded age queries; its CI run is pending.
+Latest verified life-history checkpoint: commit `8c64a07beb4b014412c8b1bed18b9806e43e052f`. GitHub Actions run `47449140082` passed: PostgreSQL 16 applied migrations 001–012, Python compile passed, and **43 tests passed** (one non-failing warning). The migration and seed files have not been applied to production.
 
 This is a verified development baseline, **not yet a production-ready cognitive platform**. The confirmed initial profile seed exists, but the 0–25 life-history corpus is still sparse and the 63 coverage cells have not been loaded into the production database. The chat-to-memory extraction, conflict review, user confirmation, revision workflow, production seed bootstrap, Terminal integration and five-plugin integration remain outstanding.
 
