@@ -27,3 +27,20 @@ async def test_partition_capacity_policy_is_300_700_mb():
         assert all(row["remaining_bytes"] >= 0 for row in status)
     finally:
         await conn.close()
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN, reason="PostgreSQL runtime DSN not configured")
+async def test_runtime_cannot_modify_capacity_budget_policy():
+    conn = await asyncpg.connect(RUNTIME_DSN)
+    try:
+        for statement in (
+            "UPDATE partition_capacity_policy SET budget_bytes = budget_bytes WHERE partition = 'FOUNDATION'",
+            "DELETE FROM partition_capacity_policy WHERE partition = 'FOUNDATION'",
+            "INSERT INTO partition_capacity_policy(partition, budget_bytes) VALUES ('FOUNDATION', 300000000)",
+        ):
+            with pytest.raises(asyncpg.PostgresError, match="runtime role cannot mutate partition capacity policy"):
+                await conn.execute(statement)
+    finally:
+        await conn.close()
