@@ -2,9 +2,8 @@ import asyncio
 import json
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from amo_data.config import get_settings
 from amo_data.db import database
@@ -230,6 +229,42 @@ async def fail_job(job: ClaimedJob, error: Exception) -> None:
 JobHandler = Callable[[dict[str, Any]], Awaitable[str | None]]
 
 
+async def _heartbeat_loop(job: ClaimedJob, stop: asyncio.Event) -> None:
+    lease_seconds = get_settings().job_lease_seconds
+    interval = max(1.0, lease_seconds / 3)
+    while not stop.is_set():
+        try:
+            await asyncio.wait_for(stop.wait(), timeout=interval)
+        except TimeoutError:
+            await heartbeat_job(job)
+
+
+async def _run_handler_with_lease(job: ClaimedJob, handler: JobHandler) -> str | None:
+    stop = asyncio.Event()
+    heartbeat = asyncio.create_task(_heartbeat_loop(job, stop))
+    execution = asyncio.create_task(handler(job.payload))
+    try:
+        done, _ = await asyncio.wait(
+            {heartbeat, execution},
+            return_when=asyncio.FIRST_COMPLETED,
+        )
+        if heartbeat in done:
+            error = heartbeat.exception()
+            if error is not None:
+                execution.cancel()
+                await asyncio.gather(execution, return_exceptions=True)
+                raise error
+        result_ref = await execution
+        stop.set()
+        await heartbeat
+        return result_ref
+    finally:
+        stop.set()
+        if not heartbeat.done():
+            heartbeat.cancel()
+        await asyncio.gather(heartbeat, return_exceptions=True)
+
+
 async def run_worker(worker_id: str, handlers: dict[str, JobHandler]) -> None:
     settings = get_settings()
     while True:
@@ -242,7 +277,7 @@ async def run_worker(worker_id: str, handlers: dict[str, JobHandler]) -> None:
         try:
             if handler is None:
                 raise PermanentJobError(f"no handler registered for {job.job_type}")
-            result_ref = await handler(job.payload)
+            result_ref = await _run_handler_with_lease(job, handler)
             await complete_job(job, result_ref)
         except LeaseLostError:
             continue
