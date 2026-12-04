@@ -1,0 +1,22 @@
+# 运行数据库 / 备份（体积大、二进制频繁变动，需要时手动快照后强制加入）
+*.db
+*.db-*
+*.db.bak*
+*.sqlite
+*.sqlite3
+backups/
+logs/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+
+# 出图与缓存
+images/
+cache/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.tar.gz
