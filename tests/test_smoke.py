@@ -3,7 +3,7 @@ from amo_data.schemas import ContextRetrieveRequest
 
 
 def test_app_has_core_routes():
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"])
     assert "/health/live" in paths
     assert "/health/ready" in paths
     assert "/v1/context/retrieve" in paths
