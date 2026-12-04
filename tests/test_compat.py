@@ -46,11 +46,12 @@ def test_compat_search_includes_module_and_global_product_knowledge(monkeypatch)
         return {"items": [{"body": "matched note"}]}
 
     monkeypatch.setattr(link, "_request", fake_request)
-    result = link.search("portfolio", limit=3, budget_chars=20)
+    result = link.search("portfolio", product_key="reader_dushoubu", limit=3, budget_chars=20)
 
     assert result["ok"] is True
     assert result["text"] == "matched note"
     assert calls[0][2]["json"]["domains"] == ["module_finance", "public_product_knowledge"]
+    assert calls[0][2]["json"]["product_key"] == "reader_dushoubu"
 
 
 def test_compat_remember_refuses_without_owner_entity(monkeypatch):
