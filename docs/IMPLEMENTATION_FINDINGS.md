@@ -76,7 +76,7 @@ Target branch: `akc/48h-unification`
 
 ## Latest data-platform validation
 
-- CI at commit `0b4c7f78`: PostgreSQL 16 migrations 001–014 from zero, compilation and **69 tests passed**.
+- CI at commit `7d3264f5`: PostgreSQL 16 migrations 001–015 from zero, compilation and **75 tests passed**. The read-only migration status reported 15 discovered/applied, 0 pending, 0 checksum mismatches and 0 orphaned ledger entries.
 - The current branch remains a draft pull request; no merge or production deployment has occurred.
 
 ## Five-plugin HTTP migration validation
@@ -109,5 +109,19 @@ Target branch: `akc/48h-unification`
 - Added a protected canon graph manifest for the five confirmed core entities only: 沈心沫, 墨辞烟, 智慧幻方科技集团, AiopAmo and 读不舍手, with five confirmed relationships.
 - Added a deterministic bootstrap importer for FOUNDATION/IMMUTABLE entity and relationship records. It refuses changed source bytes and conflicting canonical names/IDs. No hospitals, banks, subsidiaries, staff, patients, branches or financial assets are invented.
 - Linked the 读不舍手 FAQ retrieval chunks to the canonical product entity ID; the FAQ importer now requires the product entity to exist before import.
-- Migration 014 records the 300 MB FOUNDATION / 700 MB GROWTH logical budget and exposes usage/status views. Hard write rejection remains disabled until real storage overhead is measured.
+- Migration 014 records the 300 MB FOUNDATION / 700 MB GROWTH logical budget and exposes usage/status views. Migration 015 makes the budget table bootstrap-only; PostgreSQL integration tests prove runtime cannot insert, update or delete policy rows. Hard data-capacity rejection remains disabled until real storage overhead is measured.
 - The source files and importers are committed to the branch, but neither canon nor FAQ has been loaded into a live PostgreSQL database.
+
+
+## Remaining Terminal-local AKC path — release blocker
+
+The five shim PRs remove sibling plugins' filesystem discovery of the Terminal plugin, but they do **not** yet remove Terminal's own active local SQLite learning path:
+
+- `amo_core/memory_ops.py` calls `_knowledge_observe()` after successful memory writes and calls `_knowledge_observe_text()` for incoming messages.
+- `_knowledge_observe()` imports `amo_core.knowledge_bridge.observe_memory`.
+- `amo_core/knowledge_bridge.py` still imports `KnowledgeManager`, `KnowledgeService`, `LearningEngine` and `LearningScheduler` from `amo_core.knowledge`; its `_runtime()` initializes the local SQLite manager.
+- Therefore, changing `amo_shared/knowledge_link.py` to an HTTP alias is not sufficient to make Terminal's knowledge-learning path independent of Terminal-local storage.
+
+Do not mark the five-plugin migration complete or merge the Terminal PR as the final migration until this path is addressed. The old bridge distinguishes private-user scope from group scope (`scope_type` / `scope_id`); the current HTTP compatibility `remember()` contract does not carry those fields. Replacing it blindly could mix private and group knowledge. The data API needs an explicit scope-aware write and retrieval contract before this bridge is ported.
+
+The canon graph importer now validates that a manifest is user-sourced, `FICTIONAL_CANON`, `CONFIRMED_BY_USER`, `FOUNDATION` and `IMMUTABLE`, and rejects duplicate keys/names or dangling relationships before opening the database connection.
