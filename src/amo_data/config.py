@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     retrieval_default_limit: int = 12
     retrieval_max_limit: int = 50
     job_lease_seconds: int = 90
+    job_poll_seconds: float = 1.0
+    scheduler_poll_seconds: float = 1.0
 
 
 @lru_cache(maxsize=1)
