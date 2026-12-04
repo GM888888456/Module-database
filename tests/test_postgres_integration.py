@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from uuid import uuid4
 
 import asyncpg
@@ -16,7 +17,8 @@ async def test_migration_ledger_and_foundation_guards():
     owner = await asyncpg.connect(OWNER_DSN)
     try:
         versions = await runtime.fetchval("SELECT count(*) FROM schema_migrations")
-        assert versions == 10
+        expected = len(list((Path(__file__).parents[1] / "migrations").glob("[0-9][0-9][0-9]_*.sql")))
+        assert versions == expected
 
         growth_id = await runtime.fetchval(
             """
