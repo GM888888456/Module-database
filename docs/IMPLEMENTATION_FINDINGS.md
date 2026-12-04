@@ -85,3 +85,11 @@ Target branch: `akc/48h-unification`
 - Finance and Market branch CI passed.
 - Terminal, Relationship and Medical compile steps passed, but their existing pytest jobs fail during collection because the runners do not install the `astrbot` package. The same missing-dependency failures are present on their current `main` branches, so they are baseline CI/test-environment failures rather than evidence of a regression from the shim changes.
 - Plugin PRs remain draft and must not be merged until the SDK is installed in the shared AstrBot runtime and per-plugin tokens/scopes plus the canonical Amo owner entity ID are provisioned.
+
+
+## Reality provenance across the graph
+
+- Migration `013_reality_provenance.sql` adds `reality_mode` to entities, facts, relationships, timeline events, memories, personality traits, style examples and schedules.
+- New write schemas accept the shared `RealityMode` enum and write routes persist it to both source tables and retrieval projections.
+- Existing rows default to `USER_ASSERTED`; no old data is silently relabelled as fictional canon or real-world fact.
+- The distinction is essential for using real-world High-Flyer/幻方量化 material as organizational inspiration without confusing it with the fictional `智慧幻方科技集团`.
