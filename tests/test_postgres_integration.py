@@ -539,6 +539,15 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             """,
             person_id,
         )
+        confirmed_coverage_count = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_coverage
+            WHERE owner_entity_id = $1 AND age_band = '23_25'
+              AND coverage_status = 'USER_CONFIRMED'
+            """,
+            person_id,
+        )
+        assert confirmed_coverage_count == 2
         assert coverage_count == 63
         assert timeline_count == 0
         assert memory_count == 7
