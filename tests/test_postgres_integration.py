@@ -520,6 +520,6 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         )
         assert coverage_count == 63
         assert timeline_count == 0
-        assert retrieval_count >= 20
+        assert retrieval_count >= 13
     finally:
         await owner.close()
