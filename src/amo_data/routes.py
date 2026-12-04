@@ -17,6 +17,10 @@ async def retrieve_context(
     request: ContextRetrieveRequest,
     principal: Annotated[Principal, Depends(require_scope("data:read"))],
 ) -> ContextRetrieveResponse:
+    if request.include_proposed and "data:read:proposed" not in principal.scopes and "admin:*" not in principal.scopes:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=403, detail="proposed_records_scope_required")
+
     settings = get_settings()
     limit = min(request.limit, settings.retrieval_max_limit)
     allowed_visibility = ["PUBLIC"]
