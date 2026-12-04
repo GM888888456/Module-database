@@ -113,3 +113,11 @@ Supported misfire policies:
 One-time schedules use kind=once and a run_at timestamp. All stored execution times are normalized to UTC while recurrence evaluation uses the schedule's IANA timezone, including daylight-saving transitions.
 
 Changing a schedule updates the database record. No code change or plugin restart is required. The scheduler polling interval is an operational service setting; it is not an individual activity schedule and is not used to hard-code when Amo should do something.
+
+# SDK installation
+
+The shared Python SDK is in sdk/python. From a plugin deployment that can access this private repository, install the subdirectory package using the organization's GitHub authentication mechanism:
+
+    pip install "git+https://github.com/GM888888456/DeepSeek_Harness_Amo_data.git#subdirectory=sdk/python"
+
+Do not embed a personal access token in the dependency URL or requirements file. Use the deployment's secret manager or GitHub App credential flow. The SDK uses HTTP only; it never imports asyncpg or connects to PostgreSQL.
