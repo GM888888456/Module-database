@@ -41,3 +41,14 @@ def test_context_request_bounds_result_limit():
     except ValueError:
         return
     raise AssertionError("oversized result limit was accepted")
+
+
+
+def test_memory_create_route_is_registered_once_and_uses_idempotent_handler():
+    routes = [
+        route for route in app.routes
+        if getattr(route, "path", None) == "/v1/memories"
+        and "POST" in (getattr(route, "methods", set()) or set())
+    ]
+    assert len(routes) == 1
+    assert routes[0].endpoint.__module__ == "amo_data.write_routes"
