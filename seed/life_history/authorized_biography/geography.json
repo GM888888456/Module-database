@@ -1,0 +1,815 @@
+{
+  "geography": [
+    {
+      "geo_id": "BIO-GEO-001",
+      "place_id": "BIO-PLC-001",
+      "place_name": "家（沈家木房与院坝）",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村大顶组",
+      "coordinates_fuzzy": {
+        "lat": 28.045,
+        "lon": 107.905,
+        "radius_km": 2.0
+      },
+      "terrain": "喀斯特山间小聚落，木房建于缓坡山坳，四面是坡，坡下为梯田与苞谷地",
+      "climate": "亚热带湿润季风气候，多雨雾，屋内偏湿冷；灶房与火铺冬天整天不熄",
+      "nearby_landmarks": [
+        "大顶组",
+        "贾村村",
+        "复兴镇",
+        "屋后山坡",
+        "爷爷奶奶的菜地"
+      ],
+      "distance_from_home_km": 0,
+      "travel_notes": "全数据集距离的起点；木房两间正屋加半间偏房，院坝是夯土晒谷场；坐标只给约2km模糊区，不指认门牌与住宅位置",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "记忆原点、密度最高：能闭眼说出堂屋、灶房、猪圈、柴房的相对位置；灶房是柴火、酸菜和腊肉的烟味，堂屋是香灰和陈年木头味；院墙高度和瓦片颜色说不准",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-002",
+      "place_id": "BIO-PLC-002",
+      "place_name": "大顶组",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村大顶组",
+      "coordinates_fuzzy": {
+        "lat": 28.046,
+        "lon": 107.907,
+        "radius_km": 2.0
+      },
+      "terrain": "二十几户沿缓坡散居的自然村组，屋前屋后是苞谷地、竹林与菜地",
+      "climate": "喀斯特山地，坝子与坡地交错，亚热带湿润季风气候，多雨雾，四季分明，夏无酷暑冬无严寒",
+      "nearby_landmarks": [
+        "贾村村",
+        "花院子",
+        "寨上",
+        "下坎土",
+        "屋后山坡"
+      ],
+      "distance_from_home_km": 0.2,
+      "travel_notes": "离家步行可达；组内小路她最熟，雨天哪里是黄泥、哪里垫过石头、哪家门口的狗最凶都在腿上记着",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "每一户人家的位置她基本都指得出（沈家二伯家在坡上、田婶家在沟边、杨婆婆家在最里侧）；但正式组界、户数与名称写法（大顶还是大鼎）说不清，这些是听大人说过的知识",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-003",
+      "place_id": "BIO-PLC-003",
+      "place_name": "贾村村",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村",
+      "coordinates_fuzzy": {
+        "lat": 28.055,
+        "lon": 107.918,
+        "radius_km": 2.5
+      },
+      "terrain": "喀斯特山间坝子与沟谷，几个寨子沿沟分布，被稻田和坡地隔开",
+      "climate": "喀斯特山地，坝子与坡地交错，亚热带湿润季风气候，多雨雾，四季分明，夏无酷暑冬无严寒",
+      "nearby_landmarks": [
+        "复兴镇",
+        "乌江支流（贾村河方向）",
+        "梵净山方向",
+        "村口石桥"
+      ],
+      "distance_from_home_km": 1.7,
+      "travel_notes": "从大顶组到村部约一公里多，走被牛车压出两道槽的土路；村部喇叭一响整个湾子都听得见",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "村域含大顶组、花院子、寨上、下坎土、田家坳等居民点；行政边界她只知道大概，村部与主干道最清楚；村名来历是爷爷讲的「贾家先住」版本",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-004",
+      "place_id": "BIO-PLC-048",
+      "place_name": "贾村河（河沟）",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村（贾村河）",
+      "coordinates_fuzzy": {
+        "lat": 28.033,
+        "lon": 107.912,
+        "radius_km": 2.0
+      },
+      "terrain": "村中河沟，河床多石，上游在更深的山里；属乌江水系一侧的山溪（地方设定）",
+      "climate": "水汽与青苔味重；夏暴雨后洪水涨得快，水比平时宽一倍",
+      "nearby_landmarks": [
+        "贾村村",
+        "河上跳石与漫水桥",
+        "河边洗衣/戏水处"
+      ],
+      "distance_from_home_km": 1.5,
+      "travel_notes": "家门口这一段她最熟；夏天放学沿水渠走、周末去下游洗衣戏水；发大水时大人拦着不让过漫水桥",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "河水是石头缝里滤出来的清冽，水声在山谷里放大，石头上滑腻；河的名与上游去向不确定，早年和后来水量变过",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-005",
+      "place_id": "BIO-PLC-046",
+      "place_name": "村口石桥",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村（村口石桥）",
+      "coordinates_fuzzy": {
+        "lat": 28.038,
+        "lon": 107.915,
+        "radius_km": 1.5
+      },
+      "terrain": "青石板桥，被踩得发亮；桥下河水声很响，夏天发大水会漫到桥面",
+      "climate": "桥面湿滑，过桥要牵牛或互相搀扶",
+      "nearby_landmarks": [
+        "贾村河",
+        "村口古树（黄葛树）",
+        "村口候车点"
+      ],
+      "distance_from_home_km": 1.3,
+      "travel_notes": "进村主路上；爷爷讲过老古：修桥前过河只能靠渡；赶场等车的人都在桥边黄葛树下歇",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "每天上学从这两处经过，却记不住树到底有多大、桥有几孔；桥的来历属听大人说的知识",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-006",
+      "place_id": "BIO-PLC-037",
+      "place_name": "屋后山坡（看日落的地方）",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村大顶组（屋后山坡）",
+      "coordinates_fuzzy": {
+        "lat": 28.042,
+        "lon": 107.899,
+        "radius_km": 1.0
+      },
+      "terrain": "屋后缓坡，看日落的地方；坡上是苞谷地与打猪草的坡地",
+      "climate": "傍晚坡顶风大，能俯看全组炊烟",
+      "nearby_landmarks": [
+        "大顶组",
+        "家",
+        "屋后的苞谷地"
+      ],
+      "distance_from_home_km": 0.7,
+      "travel_notes": "从家步行几分钟；苞谷叶边缘有细齿，划得胳膊全是血丝；八月瓜和野栗子二月里熟",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "小时候常去看日落、看云从山这头走到那头；坡地边界与哪块是谁家的地说不上来",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-007",
+      "place_id": "BIO-PLC-053",
+      "place_name": "沈家祖坟山",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村（沈家祖坟山）",
+      "coordinates_fuzzy": {
+        "lat": 28.023,
+        "lon": 107.9,
+        "radius_km": 2.0
+      },
+      "terrain": "村西南坡地，清明、春节挂青；羊肠小路露水重",
+      "climate": "坟山湿土与腐叶气味，鞭炮后硫磺味很久不散",
+      "nearby_landmarks": [
+        "贾村村",
+        "清明挂青的山路"
+      ],
+      "distance_from_home_km": 2.5,
+      "travel_notes": "清明爷爷背背篓带她上山，砍杂柴、挂白纸、念祖先名字；下山采一把蕨菜炒腊肉",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "去过多次，但每座坟是谁的只知道几位长辈；精确方位按隐私政策只给约2km模糊区",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-008",
+      "place_id": "BIO-PLC-057",
+      "place_name": "田家坳（外婆家所在村落）",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村田家坳",
+      "coordinates_fuzzy": {
+        "lat": 28.066,
+        "lon": 107.914,
+        "radius_km": 2.0
+      },
+      "terrain": "沟口小聚落，田姓聚居，泥路进沟，几户人家的烟囱一起冒烟",
+      "climate": "喀斯特山地，坝子与坡地交错，亚热带湿润季风气候，多雨雾，四季分明，夏无酷暑冬无严寒",
+      "nearby_landmarks": [
+        "贾村村",
+        "外婆家",
+        "沿途竹林与猪圈"
+      ],
+      "distance_from_home_km": 2.5,
+      "travel_notes": "从大顶组沿村组小路一直走到田家坳，中途经过谁家的猪圈和一片竹林；动线记得顺序和拐弯，记不住里程",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "外婆家所在村落；她熟悉路线与外婆家，聚落的正式范围说不清；外婆家灶上的腊肉味隔着老远就闻到",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-009",
+      "place_id": "BIO-PLC-061",
+      "place_name": "梅子小学",
+      "region": "中国贵州省铜仁市德江县复兴镇贾村村（梅子小学）",
+      "coordinates_fuzzy": {
+        "lat": 28.06,
+        "lon": 107.912,
+        "radius_km": 2.0
+      },
+      "terrain": "村小，操场是夯土，一下雨就成泥塘；铁皮课桌刻满字",
+      "climate": "喀斯特山地，坝子与坡地交错，亚热带湿润季风气候，多雨雾，四季分明，夏无酷暑冬无严寒",
+      "nearby_landmarks": [
+        "贾村村",
+        "大顶组土路",
+        "花院子方向"
+      ],
+      "distance_from_home_km": 1.8,
+      "travel_notes": "2007-09至2013-06就读；从大顶组到梅子小学那条土路是她走了六年的上学路（2017年校征文写的就是这条路）",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "校舍、操场、铁门、厕所在哪一侧都记得；铁门响得刺耳、黑板擦一拍就扬粉笔灰；校名「梅子」的来历不知道",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-010",
+      "place_id": "BIO-PLC-080",
+      "place_name": "许家湾（墨母族村落）",
+      "region": "中国贵州省铜仁市德江县复兴镇（许家湾，墨辞烟母族村落，方位与位置不确定）",
+      "coordinates_fuzzy": {
+        "lat": 28.115,
+        "lon": 107.945,
+        "radius_km": 3.0
+      },
+      "terrain": "与家乡同类型的山谷聚落：山、坟山与苞谷地（想象成分多）",
+      "climate": "与家乡相同",
+      "nearby_landmarks": [
+        "复兴镇",
+        "方位不明"
+      ],
+      "distance_from_home_km": 8.7,
+      "travel_notes": "「他方地点」：只听墨辞烟说过、可能没去过；方位按复兴镇东北方向推测给模糊区，村名写法与准确位置均不确定",
+      "knowledge_channel": "HEARSAY",
+      "what_she_knows": "只从别人嘴里知道许家湾在哪个方向，想象里那里也有一样的山、一样的坟山和苞谷地，具体样子完全模糊",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-011",
+      "place_id": "BIO-PLC-004",
+      "place_name": "复兴镇",
+      "region": "中国贵州省铜仁市德江县复兴镇",
+      "coordinates_fuzzy": {
+        "lat": 28.0891,
+        "lon": 107.8916,
+        "radius_km": 3.0
+      },
+      "terrain": "山区河谷中的集镇，集镇中心在七星社区一带，老街路是邮局等地名锚点",
+      "climate": "镇子冬天雾大，回家路上常看不见对面人",
+      "nearby_landmarks": [
+        "七星场老街",
+        "复兴中学",
+        "镇卫生院",
+        "镇汽车站",
+        "煎茶镇方向"
+      ],
+      "distance_from_home_km": 5.1,
+      "travel_notes": "直线约5公里，走盘山路约一个小时；盘山路的回头弯能看见镇子屋顶在很下面，那是她第一次意识到「家」可以被俯看",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "只熟赶场那条主街：粉店、邮政所、中学铁门朝哪开都记得；背街小巷一拐进去就会混；逢农历二、五、八赶场，街上一片挤",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-012",
+      "place_id": "BIO-PLC-066",
+      "place_name": "复兴集镇（七星场老街）",
+      "region": "中国贵州省铜仁市德江县复兴镇（复兴集镇·七星场老街）",
+      "coordinates_fuzzy": {
+        "lat": 28.0891,
+        "lon": 107.8916,
+        "radius_km": 3.0
+      },
+      "terrain": "老街青石板被踩得发亮；赶场天油烟、猪油、柴油味混在一起",
+      "climate": "同上，场上人声鼎沸",
+      "nearby_landmarks": [
+        "复兴镇",
+        "老街照相馆",
+        "镇上粉店",
+        "镇邮政所"
+      ],
+      "distance_from_home_km": 5.1,
+      "travel_notes": "赶场天全家起得最早，背篓天不亮就收拾好；场上说话全靠喊",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "主街与几个路口清楚，背街与巷子容易混；照相馆、粉店、卫生院是她给集镇贴的几枚图钉，图钉之间是大片没记住的空白",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-013",
+      "place_id": "BIO-PLC-068",
+      "place_name": "复兴中学",
+      "region": "中国贵州省铜仁市德江县复兴镇（复兴中学）",
+      "coordinates_fuzzy": {
+        "lat": 28.087,
+        "lon": 107.895,
+        "radius_km": 2.5
+      },
+      "terrain": "镇属初中，铁门锈得发红，操场白线被踩得模糊",
+      "climate": "喀斯特山地，坝子与坡地交错，亚热带湿润季风气候，多雨雾，四季分明，夏无酷暑冬无严寒",
+      "nearby_landmarks": [
+        "复兴镇",
+        "镇中学门口的书店与文具店",
+        "镇卫生院"
+      ],
+      "distance_from_home_km": 4.8,
+      "travel_notes": "2013-09至2016-06就读；下课铃是老式电铃；毕业后墨辞烟去贵阳读职校，她考铜仁一中",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "教学楼、操场、食堂方位清楚，校园外街巷模糊；班主任冯修文周末骑摩托家访的事发生在这所学校",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-014",
+      "place_id": "BIO-PLC-087",
+      "place_name": "煎茶镇",
+      "region": "中国贵州省铜仁市德江县煎茶镇",
+      "coordinates_fuzzy": {
+        "lat": 28.16,
+        "lon": 107.98,
+        "radius_km": 3.0
+      },
+      "terrain": "县道旁的镇，街比复兴宽，路边砂石和煤灰味混着",
+      "climate": "喀斯特山地，坝子与坡地交错，亚热带湿润季风气候，多雨雾，四季分明，夏无酷暑冬无严寒",
+      "nearby_landmarks": [
+        "德江县城方向",
+        "复兴镇方向",
+        "县道"
+      ],
+      "distance_from_home_km": 15,
+      "travel_notes": "去县城途中（是否必经点不确定，places.json 设定），多为车上路过",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "只是路过，只记得「比复兴大一点」，街名记不清；汽车站不停有人上下车",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-015",
+      "place_id": "BIO-PLC-005",
+      "place_name": "德江县",
+      "region": "中国贵州省铜仁市德江县",
+      "coordinates_fuzzy": {
+        "lat": 28.26,
+        "lon": 108.06,
+        "radius_km": 4.0
+      },
+      "terrain": "德江位于黔东北山区、武陵山脉一带，喀斯特与高中山原交错；河流属乌江水系",
+      "climate": "亚热带湿润季风气候，山地垂直差异明显，多雨雾",
+      "nearby_landmarks": [
+        "复兴镇",
+        "煎茶镇",
+        "玉溪河",
+        "铜仁市方向"
+      ],
+      "distance_from_home_km": 28,
+      "travel_notes": "直线约28公里、公路约35公里；她进过县城的次数两只手数得过来：看病、升学、转车",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "只记得属于铜仁，县界完全不知道；县城是点状记忆：车站、县医院、百货大楼、新华书店，街道方向常搞混",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-016",
+      "place_id": "BIO-PLC-082",
+      "place_name": "德江县城（青龙街道一带）",
+      "region": "中国贵州省铜仁市德江县青龙街道（县城一带）",
+      "coordinates_fuzzy": {
+        "lat": 28.26,
+        "lon": 108.06,
+        "radius_km": 4.0
+      },
+      "terrain": "县城沿河谷发育，楼比山多，城市沿着河与路生长",
+      "climate": "同上",
+      "nearby_landmarks": [
+        "德江县汽车站",
+        "德江县人民医院",
+        "县城老街与百货大楼",
+        "新华书店",
+        "玉溪河"
+      ],
+      "distance_from_home_km": 28,
+      "travel_notes": "进城常是爷爷把行李袋往肩上又提了提；车站广播声混着喇叭声",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "只形成点状记忆：车站很大、医院走廊白得晃眼、电梯门开合的声响；说不清县城有几条街、河从哪个方向穿过去",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-017",
+      "place_id": "BIO-PLC-095",
+      "place_name": "铜仁到德江的省道与高速（车窗记忆）",
+      "region": "中国贵州省铜仁市（德江—铜仁之间的省道与高速走廊）",
+      "coordinates_fuzzy": {
+        "lat": 28.0,
+        "lon": 108.6,
+        "radius_km": 5.0
+      },
+      "terrain": "山区公路，隧道与弯道相间，车窗外山一层层退",
+      "climate": "隧道里灯一闪一闪，耳朵因气压发闷",
+      "nearby_landmarks": [
+        "德江县城",
+        "铜仁市区",
+        "服务区"
+      ],
+      "distance_from_home_km": 68,
+      "travel_notes": "往返铜仁—德江—复兴的公路走廊；只记得偶尔路过的服务区和一瓶矿泉水",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "车窗记忆：具体路线与出口不知道，只剩「隧道、山、服务区」的碎片",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-018",
+      "place_id": "BIO-PLC-006",
+      "place_name": "铜仁市",
+      "region": "中国贵州省铜仁市（碧江一带市区）",
+      "coordinates_fuzzy": {
+        "lat": 27.72,
+        "lon": 109.19,
+        "radius_km": 5.0
+      },
+      "terrain": "地级市市区位于河谷盆地，沿河（锦江方向）发育，四面是山",
+      "climate": "亚热带湿润季风气候，市区夏季偏热，多雨",
+      "nearby_landmarks": [
+        "铜仁站",
+        "铜仁一中",
+        "梵净山方向",
+        "九龙洞方向"
+      ],
+      "distance_from_home_km": 131,
+      "travel_notes": "高中三年和坐火车的城市；夜里的铜仁到处是灯，她在车窗上哈气画了个圈，圈里的灯变得毛茸茸的",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "只有「车站—学校—几条街」的线状记忆；城区结构、河流走向说不上来",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-019",
+      "place_id": "BIO-PLC-093",
+      "place_name": "铜仁一中",
+      "region": "中国贵州省铜仁市（铜仁一中）",
+      "coordinates_fuzzy": {
+        "lat": 27.74,
+        "lon": 109.16,
+        "radius_km": 3.0
+      },
+      "terrain": "校园比镇上中学大得多，教学楼之间的风很大",
+      "climate": "同上",
+      "nearby_landmarks": [
+        "铜仁市区",
+        "铜仁站方向"
+      ],
+      "distance_from_home_km": 128,
+      "travel_notes": "2016-09至2019-06就读并住校；2019年6月在这里参加高考（理科615分），随后赴日本留学",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "教室、宿舍、食堂、操场的位置清楚；铃声是电子铃，食堂有消毒水和饭菜混在一起的味道",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-020",
+      "place_id": "BIO-PLC-096",
+      "place_name": "梵净山（她记得名字里有“梵”）",
+      "region": "中国贵州省铜仁市（江口县与印江县一带，梵净山）",
+      "coordinates_fuzzy": {
+        "lat": 27.91,
+        "lon": 108.69,
+        "radius_km": 5.0
+      },
+      "terrain": "武陵山脉主峰，最高峰约2570米；世界自然遗产、明代以来佛教圣地，有蘑菇石、红云金顶等景观",
+      "climate": "山地气候，雾重湿冷，垂直变化明显",
+      "nearby_landmarks": [
+        "江口县",
+        "印江县",
+        "铜仁市区方向"
+      ],
+      "distance_from_home_km": 79,
+      "travel_notes": "她只确切记得「雾、冷、索道」，山名记得一半（「有梵字」）；是否确为梵净山需核实，本条地点与名称为数据集按铜仁地理的推断",
+      "knowledge_channel": "HEARSAY",
+      "what_she_knows": "高度碎片化：记得山上雾很重、树是深绿的、索道箱在风里轻晃、空气湿冷；其余细节要靠照片才想得起来；2020年看《航拍中国》贵州篇梵净山晨雾时，想起过这座「名字里有个梵字」的山",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-021",
+      "place_id": "BIO-PLC-097",
+      "place_name": "某个溶洞（疑似九龙洞）",
+      "region": "中国贵州省铜仁市（某溶洞，疑似九龙洞）",
+      "coordinates_fuzzy": {
+        "lat": 27.75,
+        "lon": 109.35,
+        "radius_km": 5.0
+      },
+      "terrain": "大型天然喀斯特溶洞，钟乳石林立、彩灯照石（现实九龙洞位于铜仁城区东南约17公里锦江河畔，公开资料）",
+      "climate": "洞内凉而湿，温度比洞外低，水从钟乳石尖上滴落",
+      "nearby_landmarks": [
+        "锦江河方向",
+        "铜仁市区方向"
+      ],
+      "distance_from_home_km": 146,
+      "travel_notes": "旅行地高度模糊；坐标为数据集粗估（疑似方向在铜仁市区以东/东南），不指认实际位置",
+      "knowledge_channel": "HEARSAY",
+      "what_she_knows": "只记得洞、彩灯、凉气，「冷」和「湿」；名字记不清，疑似铜仁碧江的九龙洞但不确定",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-022",
+      "place_id": "BIO-PLC-098",
+      "place_name": "某条河（春游/漂流，记不清哪条）",
+      "region": "中国贵州省铜仁市一带（某条河，春游/漂流，记不清哪条）",
+      "coordinates_fuzzy": {
+        "lat": 27.73,
+        "lon": 109.28,
+        "radius_km": 5.0
+      },
+      "terrain": "河岸地貌，水是浑黄的",
+      "climate": "河边风里有水腥味",
+      "nearby_landmarks": [
+        "UNKNOWN"
+      ],
+      "distance_from_home_km": 140,
+      "travel_notes": "集体春游或跟家人玩水的模糊地点；河名、具体位置均UNKNOWN，坐标仅为数据集粗估",
+      "knowledge_channel": "HEARSAY",
+      "what_she_knows": "只保留「水腥味、船、湿衣服」三样：船开起来水花溅到衣服上；记不清是哪条河",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-023",
+      "place_id": "BIO-PLC-104",
+      "place_name": "贵阳",
+      "region": "中国贵州省贵阳市",
+      "coordinates_fuzzy": {
+        "lat": 26.647,
+        "lon": 106.63,
+        "radius_km": 5.0
+      },
+      "terrain": "山城，多山少平地，城市沿谷地发育，桥梁多",
+      "climate": "亚热带湿润季风气候，「天无三日晴」，夏无酷暑",
+      "nearby_landmarks": [
+        "贵州省",
+        "贵阳女子学院",
+        "德江县方向"
+      ],
+      "distance_from_home_km": 200,
+      "travel_notes": "省城，直线约200公里；对她是「火车要坐很久才到的地方」",
+      "knowledge_channel": "HEARSAY",
+      "what_she_knows": "她自己未必去过（places.json 注），认知以「墨辞烟去贵阳读书」和他人转述拼成：有山、有桥、有很多车，画面全是拼的",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-024",
+      "place_id": "BIO-PLC-105",
+      "place_name": "贵阳女子学院（墨辞烟读的职校）",
+      "region": "中国贵州省贵阳市（贵阳女子学院）",
+      "coordinates_fuzzy": {
+        "lat": 26.66,
+        "lon": 106.64,
+        "radius_km": 5.0
+      },
+      "terrain": "城区职业技术类学校，教室楼很旧",
+      "climate": "同上",
+      "nearby_landmarks": [
+        "贵阳",
+        "宿舍（铁床）"
+      ],
+      "distance_from_home_km": 198,
+      "travel_notes": "墨辞烟2016年初中毕业后就读的职校；她从未去过",
+      "knowledge_channel": "HEARSAY",
+      "what_she_knows": "「他方地点」，仅有转述记忆：听他描述教室楼很旧、宿舍里有铁床，具体方位完全空白",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-025",
+      "place_id": "BIO-PLC-007",
+      "place_name": "贵州省",
+      "region": "中国西南·贵州省",
+      "coordinates_fuzzy": {
+        "lat": 26.647,
+        "lon": 106.63,
+        "radius_km": 5.0
+      },
+      "terrain": "「八山一水一分田」，喀斯特地貌广布，地处云贵高原向东部丘陵盆地过渡带，武陵山脉横亘省东北",
+      "climate": "亚热带湿润季风气候，「天无三日晴」，雨雾多，冬夏温差小",
+      "nearby_landmarks": [
+        "贵阳（省会）",
+        "铜仁市",
+        "德江县",
+        "梵净山"
+      ],
+      "distance_from_home_km": 200,
+      "travel_notes": "行政层级索引，不是亲历空间；距离为到她家直线约200km的省会贵阳（places.json 设定）",
+      "knowledge_channel": "TEXTBOOK",
+      "what_she_knows": "省的样子来自教室墙上的地图：一片起伏的绿和密密麻麻的地名；她知道自己家在黔东北铜仁德江，省界形状只是地图概念",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-026",
+      "place_id": "BIO-PLC-008",
+      "place_name": "中国（国家层级·模糊边界）",
+      "region": "中国",
+      "coordinates_fuzzy": {
+        "lat": 35.0,
+        "lon": 105.0,
+        "radius_km": 5.0
+      },
+      "terrain": "地势三级阶梯，西高东低；她家在黔东北武陵山一带山区，属云贵高原向盆地过渡的斜坡地带",
+      "climate": "季风气候显著，东南半湿润多雨、西北干旱，她所在的西南山区多云雾",
+      "nearby_landmarks": [
+        "贵州省",
+        "铜仁市",
+        "德江县"
+      ],
+      "distance_from_home_km": 0,
+      "travel_notes": "国家层级索引，坐标是国土范围的模糊参考点，不代表任何亲历地点；她居住于国内，距离记0",
+      "knowledge_channel": "TEXTBOOK",
+      "what_she_knows": "国家在地图上是一整块颜色，她没有身体性的印象，只记得新闻联播里的地图和解说声；「国家」概念来自课本与新闻",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-027",
+      "place_id": "BIO-PLC-099",
+      "place_name": "广东佛山",
+      "region": "中国广东省佛山市（珠江三角洲）",
+      "coordinates_fuzzy": {
+        "lat": 23.02,
+        "lon": 113.12,
+        "radius_km": 5.0
+      },
+      "terrain": "珠江三角洲水网平原，地势平坦、河涌纵横，制造业与工厂密集",
+      "climate": "南亚热带季风气候，夏季长且高温高湿，冬季短促温和，春秋多台风雨",
+      "nearby_landmarks": [
+        "珠江三角洲",
+        "广州方向",
+        "父母的电子厂",
+        "佛山城中村"
+      ],
+      "distance_from_home_km": 765,
+      "travel_notes": "父母常年务工的城市；她只在视频和照片里「去过」，画面是晃的；爸爸曾举着手机让她看佛山的楼，说「楼比山还高」",
+      "knowledge_channel": "VIDEO",
+      "what_she_knows": "第二手记忆：知道在广东、很热、讲白话；父母在这里的厂里打工、过年才回来；天花板在视频里晃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-028",
+      "place_id": "BIO-PLC-100",
+      "place_name": "佛山的城中村（父母租住处）",
+      "region": "中国广东省佛山市（父母租住的城中村）",
+      "coordinates_fuzzy": {
+        "lat": 23.03,
+        "lon": 113.1,
+        "radius_km": 5.0
+      },
+      "terrain": "城市里的城中村，窄巷，头顶是晾衣杆和电线，楼下小炒油烟往上飘",
+      "climate": "同上，闷热",
+      "nearby_landmarks": [
+        "佛山",
+        "父母租住处",
+        "楼下小炒店"
+      ],
+      "distance_from_home_km": 763,
+      "travel_notes": "父母视频里举着手机走过窄巷给她「看」过无数次",
+      "knowledge_channel": "VIDEO",
+      "what_she_knows": "具体楼层、房号、街道完全不知道（也不应生成）；她的想象里一直有风扇的嗡声",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-029",
+      "place_id": "BIO-PLC-101",
+      "place_name": "父母的电子厂",
+      "region": "中国广东省佛山市（父母打工的电子/五金厂）",
+      "coordinates_fuzzy": {
+        "lat": 23.05,
+        "lon": 113.08,
+        "radius_km": 5.0
+      },
+      "terrain": "制造业城市的郊区工业区，厂房与工人宿舍",
+      "climate": "同上",
+      "nearby_landmarks": [
+        "佛山",
+        "父母租住处"
+      ],
+      "distance_from_home_km": 760,
+      "travel_notes": "父母打工的厂（电子/五金类，具体厂名与产品未提供，不得虚构为确定事实）",
+      "knowledge_channel": "VIDEO",
+      "what_she_knows": "从未进入，仅由父母描述拼成：流水线的白光、塑料与酒精味、车间噪音大要喊话；她只听声音就想象出那种嗡嗡",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-030",
+      "place_id": "BIO-PLC-009",
+      "place_name": "日本（国家层级·模糊边界）",
+      "region": "日本（本州·关东方向）",
+      "coordinates_fuzzy": {
+        "lat": 35.68,
+        "lon": 139.69,
+        "radius_km": 5.0
+      },
+      "terrain": "列岛国家，山地约占七成，平原小而沿海分布（关东平原为最大）",
+      "climate": "季风气候为主，四季分明，太平洋侧多雨，夏季湿热",
+      "nearby_landmarks": [
+        "东京",
+        "御茶水女子大学",
+        "京都方向"
+      ],
+      "distance_from_home_km": 3104,
+      "travel_notes": "国家层级索引，中心取东京；2019-2026年她在此留学与工作",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "日本对她先是教科书上的假名和磁带里的发音，后来才是站台的风、便利店的关东煮味和电车的报站声；空间认知集中在东京一带，其他地区只是地图概念",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-031",
+      "place_id": "BIO-PLC-106",
+      "place_name": "东京",
+      "region": "日本关东地方东京都",
+      "coordinates_fuzzy": {
+        "lat": 35.68,
+        "lon": 139.69,
+        "radius_km": 5.0
+      },
+      "terrain": "关东平原边缘的超大城市，铁路网密集，地铁与JR织成网",
+      "climate": "亚热带季风气候（向温带过渡），四季分明，夏季湿热、冬季相对干燥少雪",
+      "nearby_landmarks": [
+        "御茶水女子大学",
+        "成田/羽田机场",
+        "换乘站"
+      ],
+      "distance_from_home_km": 3104,
+      "travel_notes": "2019年起留学的城市；空间认知以「学校—住处—换乘站」为主，城区很大，她只熟几条线",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "站台风是硬的，线路图密密麻麻，人走路都快；第一次换乘时手心全是汗；只熟几条线，其余靠线路图硬记",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-032",
+      "place_id": "BIO-PLC-107",
+      "place_name": "御茶水女子大学",
+      "region": "日本东京都文京区御茶水（御茶水女子大学）",
+      "coordinates_fuzzy": {
+        "lat": 35.7178,
+        "lon": 139.7315,
+        "radius_km": 2.5
+      },
+      "terrain": "文京区老城区校园，旧砖墙与树影，邻近皇居外苑方向",
+      "climate": "同上",
+      "nearby_landmarks": [
+        "御茶水站（JR中央线/总武线）",
+        "皇居堀方向",
+        "不忍池方向"
+      ],
+      "distance_from_home_km": 3109,
+      "travel_notes": "2019-10至2023-09就读（信息科学/计算机方向，10月入学）；校园内部熟悉度高，周边街区方向感一般",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "校园里是旧砖墙和树影味，图书馆有纸与空调的凉气，走廊里说话声压得很低，她最喜欢靠窗的座位",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-033",
+      "place_id": "BIO-PLC-108",
+      "place_name": "东京的公寓（她的住处）",
+      "region": "日本东京都（她留学期间的租住处）",
+      "coordinates_fuzzy": {
+        "lat": 35.7,
+        "lon": 139.72,
+        "radius_km": 2.5
+      },
+      "terrain": "城区公寓，格局小",
+      "climate": "同上",
+      "nearby_landmarks": [
+        "楼下自动贩卖机",
+        "窗下铁轨",
+        "御茶水女子大学方向"
+      ],
+      "distance_from_home_km": 3107,
+      "travel_notes": "留学期间的租住处；具体街区、房号按隐私政策模糊化",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "公寓很小，推拉门一开是榻榻米的草味，楼下自动贩卖机一直在嗡嗡，夜里电车经过窗下会轻轻震",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-034",
+      "place_id": "BIO-PLC-109",
+      "place_name": "成田/羽田机场",
+      "region": "日本·东京都市圈（成田/羽田机场）",
+      "coordinates_fuzzy": {
+        "lat": 35.77,
+        "lon": 140.39,
+        "radius_km": 3.0
+      },
+      "terrain": "城郊机场，由轨道快线与市区连接",
+      "climate": "同上",
+      "nearby_landmarks": [
+        "东京",
+        "免税店",
+        "安检口"
+      ],
+      "distance_from_home_km": 3168,
+      "travel_notes": "往返中日的机场；两个机场的记忆可能混在一起，具体从哪个机场走说不清",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "只记得安检、免税店、行李轮子在大理石上响得格外清楚；广播用日语和英语轮流念",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "geo_id": "BIO-GEO-035",
+      "place_id": "BIO-PLC-110",
+      "place_name": "日本某处海边小站（记不清名字）",
+      "region": "日本（某处海边，站名UNKNOWN）",
+      "coordinates_fuzzy": {
+        "lat": 35.3,
+        "lon": 139.2,
+        "radius_km": 5.0
+      },
+      "terrain": "海边小站，风里咸味很重",
+      "climate": "沿海风大，空气咸湿",
+      "nearby_landmarks": [
+        "海",
+        "木椅",
+        "铁轨"
+      ],
+      "distance_from_home_km": 3055,
+      "travel_notes": "留学期间的短途旅行地之一；站名、线路、具体位置均UNKNOWN，坐标仅为数据集粗估，属合法模糊状态",
+      "knowledge_channel": "SELF",
+      "what_she_knows": "只保留「海、咸风、木椅、铁轨响」四个碎片：电车来的时候整条铁轨都在响——名字完全想不起来了",
+      "reality_mode": "FICTIONAL_CANON"
+    }
+  ]
+}

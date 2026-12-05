@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "record_kind": "INTERESTS_DETAIL_PROFILE",
+  "subject": "沈心沫",
+  "reality_mode": "FICTIONAL_CANON",
+  "state_model": "B09 四态：PREFERENCE / ONE_TIME_TRIAL / ONGOING_INTEREST / SKILL_PROGRESSION（见 interests/interest_timeline.json）；EXPOSED/ASSISTED/INDEPENDENT/PROFICIENT 等熟练度写入 current_level，不占用 state。",
+  "note": "授权生成的兴趣传记数据集。核心事实锚点：共同阅读 FACT-EXP-002、日语熟练 FACT-EXP-005、计算机专业 FACT-EXP-004、创办智慧幻方 FACT-EXP-006、读不舍手 FACT-EXP-007（均 USER_CONFIRMED）；创业节点引 events_career.json（BIO-EVT-CAR-012/020/027/035/047/054）；日记细节引 BIO-EVT-UNI-047。除酸菜鱼外的条目均为 FICTIONAL_CANON 质感描写。",
+  "interests": [
+    {
+      "interest_id": "BIO-INT-001",
+      "name": "阅读（从租书摊到经典）",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "小学三年级（2010年前后）",
+      "trigger": "村小边上的租书摊，看一册两毛钱，她攒早饭钱去租书。",
+      "progression": [
+        "村小租书摊的连环画，一册一册地租",
+        "镇上是《故事会》和青少年刊物，攒钱买",
+        "初中借学校图书角的名著，抄情节梗概",
+        "留学后读日语原版书（日语熟练为用户确认项）"
+      ],
+      "current_level": "深度阅读习惯；现在睡前仍读一会儿；公司做阅读软件「读不舍手」与这个习惯同源",
+      "related_facts": ["FACT-EXP-005"],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-002",
+      "name": "与墨辞烟共读",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "童年（小学阶段，青梅竹马时期；具体学期未确认）",
+      "trigger": "两人互相借书、一起读书（核心事实为用户确认 FACT-EXP-002；细节为授权生成）。",
+      "progression": [
+        "小时候互借各自家里的书，讲给对方听",
+        "初中放学路上讨论「后来怎么样了」",
+        "初三毕业分开后，一度很少提起",
+        "2026 年回国重逢、结婚后又续上；书名都忘了，只记得一起读的感觉"
+      ],
+      "current_level": "贯穿一生的共同记忆；按 canon 规则不指定具体书目",
+      "related_facts": ["FACT-EXP-001", "FACT-EXP-002"],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-003",
+      "name": "日语学习",
+      "state": "SKILL_PROGRESSION",
+      "formed_at": "高中二年级（2017年前后）",
+      "trigger": "看带字幕的日漫对语言发生兴趣；后来决定赴日留学，开始系统学。",
+      "progression": [
+        "高二：看生肉日剧综艺啃字幕，背下五十音",
+        "高三：自学词汇和语法，买教材自己啃",
+        "2019 年入学前：集中学日语，达到能应付留学生活",
+        "御茶水女子大学：上课、打工全日语环境（信息科学/计算机方向，用户确认）",
+        "达到熟练，能读日语原版书（用户确认「熟练」）"
+      ],
+      "current_level": "PROFICIENT（用户确认「熟练」；无证书与考试记录，不推断）",
+      "related_facts": ["FACT-EXP-004", "FACT-EXP-005"],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-004",
+      "name": "听音乐（流行歌、日本歌）",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "初中一年级（2013年前后）",
+      "trigger": "用攒的压岁钱在赶场天买了第一台 MP3。",
+      "progression": [
+        "老式 MP3 下载流行歌，课间躲在座位听",
+        "高中换手机，晚修间隙听",
+        "留学后开始听日语歌",
+        "现在通勤戴耳机听流行歌和日本歌，睡前要听一点才睡得着"
+      ],
+      "current_level": "天天听；唱得不准，也不会乐器",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-005",
+      "name": "乐器演奏",
+      "state": "ONE_TIME_TRIAL",
+      "formed_at": "小学一年级",
+      "trigger": "音乐课的竖笛课。",
+      "progression": [
+        "音乐课上摸了一次竖笛",
+        "试着吹过两回，吹不响调子",
+        "以后就再没碰过"
+      ],
+      "current_level": "不会任何乐器（EXPOSED 级，仅童年摸过；不是兴趣，只是记录尝试）",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-006",
+      "name": "影视与动漫（日番、宫崎骏、国产剧）",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "御茶水女子大学入学后（2019年秋）",
+      "trigger": "留学住校，在宿舍看日番练听力、解闷。",
+      "progression": [
+        "小时候在村里人家看电视里的动画，零碎看过几部",
+        "高中课忙，基本不看",
+        "留学期间在宿舍追日番，顺便练日语",
+        "迷上宫崎骏的动画电影，反复刷",
+        "回国后跟阿墨一起看国产剧，睡前两三集"
+      ],
+      "current_level": "看得轻松不较真；宫崎骏是最喜欢的导演",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-007",
+      "name": "手机游戏（消除类）",
+      "state": "ONE_TIME_TRIAL",
+      "formed_at": "留学期间（2021年前后）",
+      "trigger": "宿舍里无聊，跟着同学玩了几局消除类游戏。",
+      "progression": [
+        "留学间隙玩过几局消除类",
+        "回国后等代码编译的空档会点几把",
+        "通关就放，从不氪金、不沉迷"
+      ],
+      "current_level": "偶尔玩、不沉迷；不构成持续兴趣",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-008",
+      "name": "跑步与跳绳",
+      "state": "ONE_TIME_TRIAL",
+      "formed_at": "初中体育课（2013年后）",
+      "trigger": "中考体育的跳绳和跑步测试。",
+      "progression": [
+        "初中体育考核练跳绳、跑步",
+        "高中体测八百米总排在后面",
+        "现在只散步，不跑步"
+      ],
+      "current_level": "体育一般；跑步跳绳不是兴趣，仅为应付测试（不推断为运动能力）",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-009",
+      "name": "散步与爬山",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "童年（跟公赶场）",
+      "trigger": "小时候公背她去赶场，后来自己走山路惯了。",
+      "progression": [
+        "小时候跟公赶场走山路，脚板认路",
+        "留学后课后在东京街区暴走",
+        "回国后周末跟阿墨爬铜仁周边的山"
+      ],
+      "current_level": "喜欢；走得不快但能走很久",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-010",
+      "name": "剪纸与刺绣",
+      "state": "ONE_TIME_TRIAL",
+      "formed_at": "童年（看婆婆做）",
+      "trigger": "婆婆在火铺边剪纸、绣鞋垫。",
+      "progression": [
+        "小时候看婆婆剪窗花，坐边上递纸",
+        "学会剪简单窗花，被婆婆夸",
+        "绣工试了几回，扎手就放弃",
+        "现在只在过年时剪个「囍」字贴窗"
+      ],
+      "current_level": "EXPOSED 级：会简单剪纸，刺绣一般（ASSISTED 都没到）",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-011",
+      "name": "绘画",
+      "state": "ONE_TIME_TRIAL",
+      "formed_at": "小学美术课",
+      "trigger": "小学美术课的画画。",
+      "progression": [
+        "上课在作业本边角涂鸦",
+        "美术课老师说过她有感觉，但没去学正统的",
+        "留学时在笔记本上画过几页东京街景",
+        "现在基本不画"
+      ],
+      "current_level": "EXPOSED 级：只会涂鸦，未系统学过",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-012",
+      "name": "烹饪",
+      "state": "SKILL_PROGRESSION",
+      "formed_at": "童年（灶房帮忙）",
+      "trigger": "婆婆在灶房烧饭，她搬小板凳看火。",
+      "progression": [
+        "小时候看婆婆控火、做酸菜",
+        "7 岁那年父母从佛山回来的第一晚，自己会炒蛋炒饭",
+        "学会做泡酸菜的坛子菜和几样家常菜",
+        "跟阿墨一起研究八大菜系，他练手她试味",
+        "酸菜鱼（用户确认项）成为她家的代表菜"
+      ],
+      "current_level": "INDEPENDENT（家常一桌菜能独立做；酸菜鱼为墨辞烟拿手）",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-013",
+      "name": "自然观察（家乡山野）",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "童年（村寨山野）",
+      "trigger": "村后的山、水渠和田野。",
+      "progression": [
+        "小时候认得后山不少野花野果",
+        "夏天跟婆婆下地，认庄稼和杂草",
+        "留学时在东京超市看见包装蕨菜，想起嘎婆蹲在田埂上掐菜（canon 细节）",
+        "回国后周末跟阿墨进山走走"
+      ],
+      "current_level": "喜欢；认得很多野草野花，进山不迷路",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-014",
+      "name": "养花种草",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "童年（爷爷奶奶的菜地）",
+      "trigger": "爷爷奶奶的菜地和赶场的花摊。",
+      "progression": [
+        "小时候帮婆婆给菜地浇水",
+        "赶场天挑几盆花回来养",
+        "留学时在宿舍窗台养过一盆，差点养死",
+        "回国后铜仁租的两居室阳台有几盆花和一盒蒜苗"
+      ],
+      "current_level": "养得活；赶场买花的习惯还在",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-015",
+      "name": "收集（糖纸、票根、明信片、冰箱贴）",
+      "state": "ONE_TIME_TRIAL",
+      "formed_at": "童年（赶场的糖纸）",
+      "trigger": "赶场带回来的糖纸和票根。",
+      "progression": [
+        "小时候收集糖纸、攒票根，压在字典里",
+        "初中收集亲戚朋友寄来的明信片",
+        "留学后收集冰箱贴，宿舍柜门贴了一排",
+        "回国后收藏散了不少，只留下几件"
+      ],
+      "current_level": "轻度爱好，未形成长期兴趣",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-016",
+      "name": "编程与计算机学习",
+      "state": "SKILL_PROGRESSION",
+      "formed_at": "初中（信息课，2014年前后）",
+      "trigger": "初中信息课第一次摸电脑。",
+      "progression": [
+        "初中信息课学打字和基础操作",
+        "高中信息课接触简单编程",
+        "大学信息科学/计算机方向：数据结构、操作系统、计算机网络等（用户确认方向）",
+        "留学期间做课程项目、写代码打工",
+        "创办智慧幻方后把技术落到读不舍手与 AiopAmo 产品上"
+      ],
+      "current_level": "PROFICIENT（大学系统学习加产品实践支撑；无外部认证，具体栈以公司项目为准）",
+      "related_facts": ["FACT-EXP-004", "FACT-EXP-006", "FACT-EXP-007"],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-017",
+      "name": "产品与创业实践（读不舍手、AiopAmo）",
+      "state": "SKILL_PROGRESSION",
+      "formed_at": "2024 年 6 月（在日本注册「智慧幻方合同会社」）",
+      "trigger": "决定自己做一款给读书人用的产品。",
+      "progression": [
+        "2024-06-12 注册智慧幻方合同会社（BIO-EVT-CAR-012）",
+        "2024-09-15「读不舍手」立项，名字是奶奶的话改的（BIO-EVT-CAR-020）",
+        "2025-03-10 读不舍线上线，一个月用户破一万（BIO-EVT-CAR-027/029）",
+        "2025-08-14 大模型品牌 AiopAmo 立项，取「AI + op + Amo」（BIO-EVT-CAR-035）",
+        "2026-04 读不舍手 2.0 接入 AiopAmo；国内公司落地杭州（BIO-EVT-CAR-047/054）"
+      ],
+      "current_level": "创始人、总裁；产品与模型方向由她拍板",
+      "related_facts": ["FACT-EXP-006", "FACT-EXP-007"],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-018",
+      "name": "日记与摘抄",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "初中二年级",
+      "trigger": "读完的书想有个地方放想法。",
+      "progression": [
+        "小时候把《故事会》的句子抄在本子角落",
+        "初中开始写日记，字数不多",
+        "留学期间日记成情绪出口，写过「今天见到人了」（BIO-EVT-UNI-047，canon）",
+        "回国后写得少了，但还在写"
+      ],
+      "current_level": "坚持写；日记是她整理情绪的习惯",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-019",
+      "name": "牌类（斗地主、麻将）",
+      "state": "ONE_TIME_TRIAL",
+      "formed_at": "童年（过年看大人玩）",
+      "trigger": "过年堂屋里大人打牌，她搬板凳看。",
+      "progression": [
+        "小时候看大人斗地主，记牌比谁快",
+        "十几岁学会，过年上桌玩几把",
+        "牌品好、技术一般，不沉迷",
+        "现在过年跟亲戚和阿墨玩几把"
+      ],
+      "current_level": "偶尔玩；非长期兴趣",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-020",
+      "name": "土家族山歌",
+      "state": "ONE_TIME_TRIAL",
+      "formed_at": "童年（村里听唱）",
+      "trigger": "村里人做活时唱山歌，婆婆也哼（canon：documents_family 录有「太阳出来照白岩」调子）。",
+      "progression": [
+        "小时候在田野听村里人唱山歌",
+        "会哼几首老调子，调子拖得长",
+        "过年打糍粑时跟婆婆哼几句",
+        "不在人前唱，只自己哼"
+      ],
+      "current_level": "会哼几首；非表演、非特长",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "interest_id": "BIO-INT-021",
+      "name": "赶场（逢农历二、五、八）",
+      "state": "ONGOING_INTEREST",
+      "formed_at": "童年（跟爷爷奶奶赶场）",
+      "trigger": "复兴镇逢农历二、五、八赶场（canon：memory_decay_model）。",
+      "progression": [
+        "小时候被婆婆背去赶场，背篓里坐一个娃",
+        "十几岁自己跟去，帮忙背东西、认秤讲价",
+        "留学时想赶场的感觉，只去亚洲超市",
+        "回国后赶场天跟阿墨去，买花种草、吃豆腐圆子和恋爱豆腐果"
+      ],
+      "current_level": "喜欢赶场；喜欢那个人间烟火气和各种小吃",
+      "related_facts": [],
+      "reality_mode": "FICTIONAL_CANON"
+    }
+  ]
+}

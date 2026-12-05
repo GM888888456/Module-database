@@ -1,0 +1,5340 @@
+{
+ "events": [
+  {
+   "event_id": "BIO-EVT-PAR-001",
+   "day_key": "2007-09-04",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2007-09-04",
+   "title": "第一节语文课，老师让她起立念课文",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-09-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002"
+   ],
+   "place_label": "梅子小学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "开学第三天上语文课，李国芬老师让她起立念课文，她声音小得全班只听见半句。",
+   "details": "教室里满是新课本的油墨味。李国芬老师把她排在第二排靠窗，念到「一月一日是元旦」时她漏了「是」字，老师没批评，让她再念一遍，这次她念全了，手心全是汗。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-004",
+     "relation_type": "ENABLES",
+     "causal_strength": "POSSIBLE",
+     "explanation": "上了课晚上才有东西可「复述」",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-002",
+   "day_key": "2007-09-04",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2007-09-04",
+   "title": "课间田小满把橡皮掰成两半分她一块",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-09-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "梅子小学",
+   "domain": "PEER_PLAY",
+   "life_stage": "PRIMARY",
+   "summary": "课间她的铅笔盒忘了带橡皮，同桌田小满把自己那块橡皮掰成两半，分了她一半。",
+   "details": "两块橡皮都是那种带草莓味的软橡皮。田小满说「半边还你，半边送你」，上课把橡皮按中线划开，一人用一边，谁用完谁吃亏，结果两人一上午都没用完。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-003",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "因为课间交了朋友，放学才肯一起走山路",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-003",
+   "day_key": "2007-09-04",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2007-09-04",
+   "title": "放学和田小满走山路回家，路上摘野葡萄",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-09-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "大顶组到贾村村的土路",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "放学和田小满一起走山路回家，路边的野葡萄藤上挂着青果子，两人摘了一路。",
+   "details": "山路是那种被踩出来的土路，一边是苞谷地一边是小水沟。野葡萄还青色，酸得两人龇牙，还是边走边摘，到家各人手里攥一小把，够酸一路。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-004",
+   "day_key": "2007-09-04",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2007-09-04",
+   "title": "晚上给奶奶「上课」，把学校学的念一遍",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-09-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "晚上烤火时她学老师的样子给爷爷奶奶「上课」，把今天认的字逐个念一遍。",
+   "details": "奶奶在灶房炒酸菜，她坐在火铺边学老师敲桌子当铃，念「人、手、口、耳」。爷爷放下手里的竹篾听她念完，说「明后天老师教的，一并念来听」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-005",
+   "day_key": "2008-02-07",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2008-02-07",
+   "title": "清早给爷爷奶奶磕头拿红包",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-02-07",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "正月初一天没亮就起来，给爷爷奶奶磕头，两人各给了她一个红包，奶奶的红包里是五块。",
+   "details": "院坝还黑着，红灯笼在门边晃。她跪在铺好的垫子上磕了三个头，喊「爷爷奶奶新年好」，爷爷把早就备好的红包塞给她，说「要得，要得」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-006",
+   "day_key": "2008-02-07",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2008-02-07",
+   "title": "上午去大爷爷家拜年，学了句「年年有余」",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-02-07",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-011"
+   ],
+   "place_label": "寨上（村民组）",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "跟着大人走半里路去大爷爷家拜年，大爷爷教她说「年年有余」，她学了句土话味的。",
+   "details": "大婆婆抓了瓜子花生招待，大爷爷听她口音不对，笑说「这句要念准」。她念了好几遍，大爷爷高兴，额外塞了张五块，说「乖，好好读」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-006",
+    "gave_up": "BIO-EVT-PAR-007",
+    "reason": "大爷爷留吃糖，拜年队伍又走不动，想着炮随时能放",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "错过下午和玩伴放炮，第二天玩伴说「喊你你没来，一个人放了」",
+    "gain": "大爷爷多给了五块红包还教了句吉祥话，回程送她到村口，说「明年你来得早，炮给你留一串」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-007",
+     "relation_type": "PREVENTS",
+     "causal_strength": "NECESSARY",
+     "explanation": "因为去了大爷爷家拜年，才错过了下午的鞭炮",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-007",
+   "day_key": "2008-02-07",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2008-02-07",
+   "title": "下午约好玩鞭炮，没去",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-02-07",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "村口古树（黄葛树）",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "下午约好的放炮没去成，只在寨上听见噼啪声，第二年玩伴说「喊你你没来」。",
+   "details": "她其实想去的，但拜年队伍走到大爷爷家就延住了，大爷爷留她吃糖，她抹不开脸。下午只听见村口黄葛树那边鞭炮响，心里有点空。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-008",
+   "day_key": "2008-02-07",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2008-02-07",
+   "title": "晚上在邻居家看春晚回放",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-02-07",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-052"
+   ],
+   "place_label": "邻居家",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "晚上罗永芝家电视放春晚回放，她挤在长凳上看，看到小品处跟着笑。",
+   "details": "邻居家电视是黑白的，信号不好，雪花一闪一闪。她坐在小板凳上，看到赵本山出来才安心，笑出声，被奶奶招手喊回去睡。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-009",
+   "day_key": "2008-07-19",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2008-07-19",
+   "title": "上午打猪草，篓子只装了半背",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-07-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "打猪草的坡地",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "上午一个人上坡打猪草，日头上来得早，篓子只装了半背就歇了。",
+   "details": "坡上猪草多，但她锄头挥得慢，看旁的娃儿都装得冒尖，她有点急。日头毒的时候干脆坐在地头看云，心里记着还没装够。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-010",
+   "day_key": "2008-07-19",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2008-07-19",
+   "title": "下午和墨辞烟去河边钓鱼洗澡",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-07-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "贾村河（河沟）",
+   "domain": "PEER_PLAY",
+   "life_stage": "PRIMARY",
+   "summary": "下午墨辞烟喊她去河边，说河尾鱼多，她带着没打完的猪草篓去了，一下午都在河边。",
+   "details": "河尾水浅，墨辞烟用荆条条穿了条鱼线，她帮他拿鱼。钓上来的鱼小，两人养在随身的塑料瓶里。后来干脆下水洗澡，湿到胸口，篓子搁在岸上干了一下午。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-010",
+    "gave_up": "BIO-EVT-PAR-011",
+    "reason": "墨辞烟说河尾鱼今天不上钩明天就没空了",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "猪草没打够，作业也只剩一半，晚上被奶奶罚抄到十点",
+    "gain": "第一次自己钓到鱼，和墨辞烟成了「共犯」，第二天他教她用荆条做鱼线",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-012",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "NECESSARY",
+     "explanation": "因为下午去河边没写作业，晚上才被罚抄",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-MO-009",
+     "relation_type": "MAINTAINS",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "从2006年河边认识起，「去河边」成了两人固定的事",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-011",
+   "day_key": "2008-07-19",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2008-07-19",
+   "title": "暑假作业写了一半就丢下了",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-07-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "暑假作业本来打算上午写，被放牛打猪草岔开，写了一半就搁在火铺席子底下。",
+   "details": "作业本是学期末发的，封面写了名字。前十天写了两页，后来贪玩就忘了，只在火铺席子底下压着，等奶奶问起才想起来。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-012",
+   "day_key": "2008-07-19",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2008-07-19",
+   "title": "晚上被奶奶发现作业没写，罚在灶房抄字到十点",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-07-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "灶房",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "奶奶收拾火铺翻出作业本，发现只写了两页，罚她在灶房抄字到十点。",
+   "details": "奶奶没骂，把作业本拍在火铺上，让她搬小板凳到灶房抄。「抄完才能睡。」灶房柴火噼啪，她抄得手指发酸，奶奶一边烧火一边盯着，抄到十点才放行。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-013",
+   "day_key": "2009-01-26",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2009-01-26",
+   "title": "清早磕头拿红包，晚上给广东的爸妈打电话拜年",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-01-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "初一一早磕头拿了红包，晚上用村里小卖部的电话给广东的爸妈拜年。",
+   "details": "红包是奶奶提前包的，里面两张五块。小卖部电话排了半截队才轮上，爸妈那头说「要听爷爷奶奶的话」，她嗯嗯应着，心里还是想把红包攥热了再收。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-014",
+   "day_key": "2009-01-26",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2009-01-26",
+   "title": "下午和玩伴去村口放炮",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-01-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "村口古树（黄葛树）",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "下午约好玩伴去村口放炮，她玩得最野，把小摔炮扔进了水沟。",
+   "details": "摔炮、擦炮轮着放，她怕水，把摔炮扔过河面听响。玩伴教她把擦炮折成直角插牛屎里，炸得牛屎飞。她手冻得通红，舍不得走。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-014",
+    "gave_up": "BIO-EVT-PAR-015",
+    "reason": "玩伴约好了，想着作业夜里补也来得及",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "晚上被奶奶翻出作业没写，罚补到十一点，困得直点头",
+    "gain": "炮放得过瘾，还学会摔炮扔河面听响；但补作业那晚让她记住「作业别留到天黑」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-016",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "NECESSARY",
+     "explanation": "因为下午贪玩放炮，晚上才被奶奶罚补作业到十一点",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-015",
+   "day_key": "2009-01-26",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2009-01-26",
+   "title": "寒假作业写了两页就丢下了",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-01-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "上学期末剩的作业她写了两页就压在了席子底下。",
+   "details": "本来打算「玩完再写」，结果一玩就忘了。火铺席子底下压着本子，奶奶大扫除翻出来时，她正和玩伴在院坝里编柳哨。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-016",
+   "day_key": "2009-01-26",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2009-01-26",
+   "title": "晚上被奶奶发现，罚把作业补完才给睡",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-01-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "灶房",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "奶奶没打她，让她把剩的作业补完，补到十一点，困得直点头。",
+   "details": "奶奶说「明日还要走亲戚，今夜补完」。她一边打哈欠一边补，字越写越歪，奶奶把台灯往她跟前推了推，没再说什么。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-017",
+   "day_key": "2009-07-18",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2009-07-18",
+   "title": "清早和奶奶走二十里山路去复兴镇赶场",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-07-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "通镇盘山路",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "五点多和奶奶背篓走盘山路去复兴镇赶场，路上遇见同样背篓的人。",
+   "details": "天还没亮透，路上全是背篓。奶奶背玉米，她背小背篓，里面放着奶奶的布。盘山路的回头弯走三个，雾大得看不见脚。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-018",
+   "day_key": "2009-07-18",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2009-07-18",
+   "title": "场上和小卖部老板聊天，买了酸梅粉和米豆腐",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-07-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "复兴集镇（七星场老街）",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "赶场上她蹲在小卖部看租书摊，老板分了她一把酸梅粉，中午又请她吃了碗米豆腐。",
+   "details": "小卖部兼租书，按本收钱。老板认识她奶奶，说「孙女又来看书」。她用零钱买了包酸梅粉，酸得眯眼。中午奶奶买布，她蹲在粉店摊子边吃米豆腐，辣子放得少。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-018",
+    "gave_up": "BIO-EVT-PAR-019",
+    "reason": "租书摊新到了几本，想着猪晚点喂也来得及",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "回村天黑猪饿得打转，奶奶念叨「猪饿等不得人」",
+    "gain": "省下的零钱买了酸梅粉，回程分给墨辞烟一半，他说「下次你请我」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-019",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "NECESSARY",
+     "explanation": "因为场上拖住，回村喂猪才拖到天黑猪饿打转",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-019",
+   "day_key": "2009-07-18",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2009-07-18",
+   "title": "答应回村喂猪，场上拖住了没回去",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-07-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "猪圈",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "本来晌午要回喂猪，场上一拖，等回村天都黑了，猪饿得打转。",
+   "details": "米豆腐吃完又看了会儿摊，想起猪还没喂，回村时月亮出来了。猪在圈里拱食槽，奶奶提着猪食桶跟在后面，没骂她，只说「猪饿等不得人」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-020",
+   "day_key": "2009-07-18",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2009-07-18",
+   "title": "晚上喂猪时奶奶念叨，她决定以后先喂猪再玩",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-07-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "猪圈",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "晚上她主动喂猪，奶奶一边舀猪食一边念叨，她答应以后先喂猪再赶场。",
+   "details": "猪食桶敲得邦邦响，猪挤上来。奶奶说「场场赶，猪也记到」。她嗯嗯应着，心里把「先喂猪」排在了赶场前头。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-021",
+   "day_key": "2010-02-14",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2010-02-14",
+   "title": "清早磕头，爸妈头一回在跟前给红包",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-02-14",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "父母回家过年，清早她给爸妈磕头，爸妈也给了她红包，还带了台复读机。",
+   "details": "红包是爸妈提前包好的，厚度不一样。复读机是新的，绿色塑料壳，能放磁带。爸爸教她按复读键，她说「这是啥」，爸爸说「是你妈的声音」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-CH-036",
+     "relation_type": "MAINTAINS",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "每年初一磕头从2006年（BIO-EVT-CH-036）一直续着",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-022",
+   "day_key": "2010-02-14",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2010-02-14",
+   "title": "上午爸爸支着相机在院坝拍全家福",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-02-14",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "爸爸从佛山带回新相机，在院坝支着给全家拍了一张合影，是她家头一回有全家福。",
+   "details": "相机架在长凳上，爸爸定时十秒跑回去站。奶奶换了新布衫，爷爷被拽到中间，她站爷爷背后。拍了三张，第三张大家都笑了，照片洗出来贴在堂屋墙上。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-023",
+   "day_key": "2010-02-14",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2010-02-14",
+   "title": "晚上妈妈就着煤油灯给她缝书包带",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-02-14",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "晚上妈妈就灯给她缝书包带，爸爸在旁边教复读机，她一边听磁带一边看妈妈缝。",
+   "details": "书包带断了一星期，妈妈摸黑缝，针脚密。复读机里放妈妈年前录的课，她按复读键跟读，妈妈听见了，笑说「读慢点」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-024",
+   "day_key": "2010-09-10",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2010-09-10",
+   "title": "课间田小满把攒的糖纸盒子贡献出来装粉笔",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-09-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "梅子小学",
+   "domain": "PEER_PLAY",
+   "life_stage": "PRIMARY",
+   "summary": "课间田小满把她攒的糖纸盒拿来装粉笔，盒子还是草莓味的。",
+   "details": "糖纸盒她攒了一学期，本来要卖。田小满说「装粉笔正好，张老师一打开就闻到糖味」。粉笔买回来，糖纸盒里还垫了张纸巾防碎。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-025",
+     "relation_type": "ENABLES",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "有糖纸盒才能装粉笔送出去",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-025",
+   "day_key": "2010-09-10",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2010-09-10",
+   "title": "放学值日，她帮张老师抱作业回办公室",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-09-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003"
+   ],
+   "place_label": "梅子小学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "放学值日她帮张老师抱作业去办公室，办公室桌上真放了一盒粉笔和一张画。",
+   "details": "作业本垒得老高，她抱不动，张老师只让她抱一半。办公室其他老师逗她「今天教师节」，她脸红，把画放桌上就跑。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-026",
+   "day_key": "2010-09-10",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2010-09-10",
+   "title": "晚上在家画了张画，让田小满题字一起送给张老师",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-09-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "晚上她画了张画，画的是教室门口那棵老槐树，让田小满题了「教师节快乐」。",
+   "details": "画纸是作业本反面，蜡笔只有三根。田小满字写得大，题在右下角。第二天两人一起送，张老师把画贴在了办公室墙上。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-027",
+   "day_key": "2011-02-03",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2011-02-03",
+   "title": "清早磕头，奶奶给了二十块让她「存着」",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-02-03",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "初一磕头奶奶给了二十块，说「帮你存着，开学交学费」。",
+   "details": "奶奶把钱压在堂屋谷柜底下，交代她「莫弄丢」。她当天就摸了好几遍，晚上睡觉攥在被窝里。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-028",
+   "day_key": "2011-02-03",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2011-02-03",
+   "title": "上午去姑婆家拜年，姑婆讲了小时候背背篓赶场的故事",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-02-03",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-013"
+   ],
+   "place_label": "田家坳（外婆家所在村落）",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "在姑婆家听了个故事：姑婆小时候也背背篓赶场，走过的路比她现在还远。",
+   "details": "姑婆烤着火盆，说她妈（姨婆张玉芬）以前带姐妹赶场，背篓比人高。她问「那你们逃学不」，姑婆笑说「逃学要挨打，不如多认两个字」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-028",
+    "gave_up": "BIO-EVT-PAR-029",
+    "reason": "姑婆留吃甜酒，想着动画明天还放",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "错过《喜羊羊》，玩伴说「灰太狼把羊全抓走了」",
+    "gain": "听到姑婆小时候赶场的故事，知道「逃学不如多认两个字」，那二十块后来真交了学费",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-029",
+     "relation_type": "PREVENTS",
+     "causal_strength": "NECESSARY",
+     "explanation": "因为姑婆家留吃甜酒拜年拖住了，才错过下午的《喜羊羊》",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-029",
+   "day_key": "2011-02-03",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2011-02-03",
+   "title": "下午约好看《喜羊羊》，没去成",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-02-03",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "邻居家",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "下午约好的动画没看成，邻居家放到一半她被姑婆留吃甜酒，回家时已经放完。",
+   "details": "甜酒煮蛋她只吃了一个，肚子已经饱。回家路上玩伴说「喜羊羊被灰太狼抓走了，你没看见」，她哦了一声，心里有点亏。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-030",
+   "day_key": "2011-02-03",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2011-02-03",
+   "title": "晚上全家看春晚，她靠着奶奶睡着",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-02-03",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "晚上守岁看春晚，她靠着奶奶睡着，被奶奶抱到火铺上睡。",
+   "details": "春晚开到一半她就困了，奶奶把她揽到火铺上，盖了床旧棉絮。爷爷守岁没睡，说「你们睡，我看着火」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-031",
+   "day_key": "2011-06-11",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2011-06-11",
+   "title": "上午跟爷爷下田栽秧，秧苗插得东倒西歪",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-06-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "屋前的稻田",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "栽秧季跟爷爷下田，她插的秧苗东倒西歪，爷爷教她「行对行，苗对苗」。",
+   "details": "水田冰脚，她下了田就站不稳。爷爷示范，退着插，行直苗匀。她学着退，退两步绊一下，秧苗歪成斜线。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-032",
+   "day_key": "2011-06-11",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2011-06-11",
+   "title": "中午和田小满比赛谁插得快",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-06-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "屋前的稻田",
+   "domain": "PEER_PLAY",
+   "life_stage": "PRIMARY",
+   "summary": "中午和田小满赌了一碗甜酒：谁先插完那垄谁赢，她赌气插得飞快。",
+   "details": "田小满从田那头过来，两人隔着水垄喊。她插得只求快不管直，爷爷远处喊「快是快，歪得牛都不认」。她红了眼，更快了。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-032",
+    "gave_up": "BIO-EVT-PAR-033",
+    "reason": "田小满就在对面，赌了一碗甜酒，想着插完这垄就回去吃",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "饿了手抖把秧插歪，被爷爷拉开歇口气，那顿饭在田埂上吃的冷饭",
+    "gain": "赢了田小满那碗甜酒，也记住干活别赌气误了饭点",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-033",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "NECESSARY",
+     "explanation": "赌气没吃饭直接导致下午手抖插歪",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-SCH-105",
+     "relation_type": "CONTRIBUTES_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "栽秧天饿着肚子干完活，后来体育中考八百米她靠的就是这股忍劲",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-033",
+   "day_key": "2011-06-11",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2011-06-11",
+   "title": "中午该回家吃饭没回，下午饿了手抖秧插歪",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-06-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "屋前的稻田",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "为了赢中午没回家吃饭，下午饿了手抖，秧插歪了一片，爷爷让她直起腰歇口气。",
+   "details": "日头最毒的时候她肚子叫，手抖得秧苗拿不住。爷爷过来把她拉开，说「先吃饭，秧又不会跑」。那顿饭在田埂上吃的，冷饭就咸菜。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-034",
+   "day_key": "2011-06-11",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2011-06-11",
+   "title": "晚上脚上全是泥，奶奶打了盆热水让她泡",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-06-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "晚上脚上全是泥泡，奶奶打了热水让她泡，泡完给她抹了裂口膏。",
+   "details": "脚趾缝都是泥，泡出水时血口子蛰得她吸气。奶奶抹裂口膏，说「栽秧季就这样，过了这季就好了」。她第二天脚还是疼，但田已插完。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-035",
+   "day_key": "2011-10-15",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2011-10-15",
+   "title": "上午拿镰刀割稻，割得慢被爷爷嫌",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "屋前的稻田",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "秋收上午帮爷爷割稻，她割得慢，爷爷在后面一行一行赶。",
+   "details": "镰刀挥不圆，稻茬扎手。爷爷割到她半垄，直起腰锤背。她说「明天还来」，爷爷说「明天稻都黄透了，就今天」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-036",
+     "relation_type": "ENABLES",
+     "causal_strength": "NECESSARY",
+     "explanation": "上午割完才有中午的稻可背、下午的谷可打",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-036",
+   "day_key": "2011-10-15",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2011-10-15",
+   "title": "中午把割好的稻捆成捆往晒谷坝背",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "打谷机与晒谷坝",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "中午把稻捆成捆往晒谷坝背，一捆比人高，她背两步就要歇。",
+   "details": "稻捆压得腿弯，晒谷坝还有一截坡。她背一趟歇一趟，爷爷从后面托一把。晒谷坝上已经堆了几堆，爷爷数给她看「那是你上午的」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-037",
+   "day_key": "2011-10-15",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2011-10-15",
+   "title": "下午踩打谷机脱粒，脚踩空了一次",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "打谷机与晒谷坝",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "下午踩打谷机，脚踩空一次被皮带蹭掉点皮，没哭，缠了圈布继续踩。",
+   "details": "打谷机轰隆隆，脚要跟着节奏踩。她分神踩空，鞋面蹭掉一块皮。田边布扯了条缠上，继续踩。爷爷说「哭啥，干活受的伤不算伤」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-038",
+   "day_key": "2012-01-23",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2012-01-23",
+   "title": "清早磕头拿红包，今年红包都归她「管」",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-01-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "初一磕头的红包妈妈让她自己「管」，说「归你，但你要记账」。",
+   "details": "红包四个，最厚的是爷爷奶奶。妈妈给她一个旧作业本当账本，让她记「谁家给了多少」。她记一笔画个圈，圈得歪歪扭扭。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-039",
+   "day_key": "2012-01-23",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2012-01-23",
+   "title": "上午走两家拜年：大爷爷家和二爷爷家",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-01-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-011"
+   ],
+   "place_label": "寨上（村民组）",
+   "domain": "FESTIVAL",
+   "life_stage": "PRIMARY",
+   "summary": "上午走大爷爷和二爷爷两家，回来账本上多了两笔，她数了数红包厚度。",
+   "details": "大爷爷家给了十块，二爷爷家给了五块。回程她翻账本，发现二爷爷给的红包最薄，爷爷说「不在多少，在记不记得到」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-040",
+   "day_key": "2012-01-23",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2012-01-23",
+   "title": "下午拿红包去小卖部，买了辣条和作业本",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-01-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-052"
+   ],
+   "place_label": "村小卖部",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "下午拿红包去小卖部买了辣条、作业本和一支笔，花掉两块五，剩下的攥出了汗。",
+   "details": "小卖部老板找零时她数了两遍。辣条分给玩伴一人一根，自己含在嘴里舍不得咬完。作业本是新发的那种，带格子。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-040",
+    "gave_up": "BIO-EVT-PAR-041",
+    "reason": "辣条味道好，想着红包是自己「管」的，花点没关系",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "晚上被妈妈查账发现乱花，剩下的被收进陶瓷罐「学期本」",
+    "gain": "学会记账：作业本上记一笔，陶瓷罐里存一笔，「存是未来的花」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-041",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "乱花钱被妈妈查账，才开了记账的习惯",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-041",
+   "day_key": "2012-01-23",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2012-01-23",
+   "title": "晚上妈妈发现她乱花钱，教她把剩下的存进陶瓷罐",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-01-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_label": "灶房",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "晚上妈妈查账，发现辣条花了两块，没骂，教她把剩的存进院坝的陶瓷罐。",
+   "details": "陶瓷罐是装盐的，妈妈洗了干净，红包塞进去当「学期本」。妈妈在她账本上补了一笔「存」。她问「存的算不算花」，妈妈笑说「存是未来的花」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-042",
+   "day_key": "2012-07-21",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2012-07-21",
+   "title": "上午喂猪洗猪食槽，猪食煮糊了一点",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-07-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "猪圈",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "上午煮猪食火大了一点，底糊了，她把上层舀出来喂，糊的留着自己中午就咸菜。",
+   "details": "猪食桶烫手，糊味冲。她舀上层时手抖，还是烫出个泡。猪拱得欢，她看着食槽想「糊的其实也能吃」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-043",
+   "day_key": "2012-07-21",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2012-07-21",
+   "title": "下午田小满喊去水塘游泳，她忘了中午答应奶奶看菜地",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-07-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "大顶组小水塘",
+   "domain": "PEER_PLAY",
+   "life_stage": "PRIMARY",
+   "summary": "下午田小满喊去水塘，她应了，把奶奶交代的「看菜地」忘得一干二净。",
+   "details": "水塘是村头那口，水没腰。她俩从田埂上跳下去，湿透衣服。上来时日头偏西，菜地早没人看，奶奶种的辣椒被鸡啄了几棵。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-043",
+    "gave_up": "BIO-EVT-PAR-044",
+    "reason": "田小满就站在院坝坎上喊，想着水塘跑不了，菜地也跑不了",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "菜地没人看辣椒被鸡啄，奶奶晚上一个人挑水肩红肿，她心里发虚",
+    "gain": "第二天一早帮奶奶挑水，学会扁担换肩不落地，挑五趟水缸就满",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-044",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "NECESSARY",
+     "explanation": "因为去游泳忘了看菜地，辣椒被鸡啄，奶奶晚上一个人挑水肩红肿",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-044",
+   "day_key": "2012-07-21",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2012-07-21",
+   "title": "中午该看菜地忘了，辣椒被鸡啄了几棵",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-07-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "爷爷奶奶的菜地",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "中午该她看菜地，她忘了，奶奶种的辣椒被鸡啄了几棵。",
+   "details": "她下水塘前把「看菜地」抛在脑后。鸡从篱笆缝钻进去，啄了几棵新辣椒。奶奶傍晚发现，没吭声，先去挑水。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-045",
+   "day_key": "2012-07-21",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2012-07-21",
+   "title": "晚上奶奶一个人名挑水浇菜，肩红肿了，她心里发虚",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-07-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "爷爷奶奶的菜地",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "晚上奶奶一个人名挑水浇菜，肩红肿了，她想起自己忘了看菜地，心里发虚。",
+   "details": "水桶在肩上压出红印，奶奶没骂她，只说「菜干等不得」。她端着水瓢想帮忙，被奶奶推开「你手还烫着」。第二天一早她起来帮奶奶挑水，学会扁担在肩间换肩不用放地。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-046",
+   "day_key": "2012-10-13",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2012-10-13",
+   "title": "上午帮奶奶收白菜，拔得半人高",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-10-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "爷爷奶奶的菜地",
+   "domain": "FARM",
+   "life_stage": "PRIMARY",
+   "summary": "上午帮奶奶收白菜，白菜半人高，她拔一棵抱一棵，抱不动就用背篓背。",
+   "details": "白菜帮子上全是虫眼，奶奶说「虫眼的是自己没打药」。背篓装十棵就压背，她背一趟歇一趟，奶奶在田头数「那是你背的」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-047",
+   "day_key": "2012-10-13",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2012-10-13",
+   "title": "下午跟奶奶背白菜去赶场卖，换了几块钱",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-10-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "复兴集镇（七星场老街）",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "下午背白菜去场上卖，白菜好卖，换了几块钱，奶奶让她自己攥着。",
+   "details": "场边摆开，十分钟卖完一半。剩下的半背背回家，奶奶把几块钱塞她手里「你背的，你攥着」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-047",
+    "gave_up": "BIO-EVT-PAR-048",
+    "reason": "白菜还没卖完，奶奶背得慢，想着书又不会跑，下周二再来",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "等她想起去书摊，那期《故事会》已被租走，多等了一星期",
+    "gain": "奶奶给的两块「搬运费」加上省下的辣条钱，够租整套《故事会》，她第一次读完整套",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-048",
+     "relation_type": "PREVENTS",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "因为背白菜赶场卖拖住了，书摊那期才被别人租走",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-048",
+   "day_key": "2012-10-13",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2012-10-13",
+   "title": "想顺路去小卖部租书摊看书，书被租走了",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-10-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-052"
+   ],
+   "place_label": "村小卖部",
+   "domain": "INTEREST",
+   "life_stage": "PRIMARY",
+   "summary": "想顺路去租书摊看《故事会》，上一期被租走了，摊主说「下周二到，你要就早点」。",
+   "details": "租书摊一条长凳，书用报纸包着。她翻到目录，那期正好缺。摊主说下周二到，让她记着。她记在作业本背面。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-049",
+   "day_key": "2012-10-13",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2012-10-13",
+   "title": "晚上奶奶给她两块钱「搬运费」，她存起来准备下周二租书",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-10-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "summary": "晚上奶奶给她两块「搬运费」，她存起来，准备下周二去租书摊租整套。",
+   "details": "两块纸钞压在作业本下。她想租整套要四块，还差两块，决定把辣条钱再省省。作业本背面记着「下周二，租书」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-CAR-020",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "从小「想看书没书看」，后来她做了阅读软件读不舍手",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-050",
+   "day_key": "2013-05-10",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2013-05-10",
+   "title": "放学值日，毕业季前最后一次擦黑板",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-05-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-004"
+   ],
+   "place_label": "梅子小学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "毕业季前放学值日，她负责擦黑板，擦到一半发现黑板右下角写了「毕业快乐」。",
+   "details": "黑板擦扬起粉笔灰，右下角那行字是上学期的值日生留的。她没擦那行，用黑板沿挡着，留到毕业那天。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-051",
+   "day_key": "2013-05-10",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2013-05-10",
+   "title": "课间田小满问「初中还同班不」",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-05-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "梅子小学",
+   "domain": "PEER_PLAY",
+   "life_stage": "PRIMARY",
+   "summary": "课间田小满问「初中还同班不」，她说不确定，两人约好「尽量」。",
+   "details": "田小满手里捏着小升初准考证。她说「尽量」，小满说「尽量就是一定要」。上课铃响，两人跑回教室。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-053",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "小满那句「尽量就是一定要」让她把同班写进目标",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-052",
+   "day_key": "2013-05-10",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2013-05-10",
+   "title": "放学路上摘桑葚，嘴巴染紫了",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-05-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "大顶组村组小路",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "放学路上摘桑葚，两人嘴巴都染紫了，回家被奶奶笑。",
+   "details": "桑树在路背阴面，果子熟透。她俩边摘边吃，紫墨水似的汁水顺手下流。奶奶看见笑「跟吃了死孩子一样」，还是给她洗了头。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-053",
+   "day_key": "2013-05-10",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2013-05-10",
+   "title": "晚上在作业本上写「初中要读好，要和小满同班」",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-05-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "PRIMARY",
+   "summary": "晚上她在作业本上写「初中要读好，要和小满同班」，写完又加了句「读书给自己」。",
+   "details": "作业本是语文本，字写在最后一页。写完她想了想，把「读书给自己」补在后面，怕自己只为小满读。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-061",
+     "relation_type": "CONTRIBUTES_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "升复兴中学后真和小满同班（初一(3)班）",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-054",
+   "day_key": "2013-09-17",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2013-09-17",
+   "title": "早自习读语文，冯修文在窗外背手站",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-09-17",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009"
+   ],
+   "place_label": "复兴中学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "初一早自习读语文，冯修文背手在窗外站，她读得最大声。",
+   "details": "教室外走廊有脚步声，冯修文背手站在窗边。她本来声音小，一听是冯老师，立刻放大。冯老师走时在她窗边停了半秒。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-055",
+   "day_key": "2013-09-17",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2013-09-17",
+   "title": "课间田小满来班门口喊她打水，两人拎暖水瓶走一路",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-09-17",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "复兴中学",
+   "domain": "PEER_PLAY",
+   "life_stage": "MIDDLE",
+   "summary": "课间田小满来班门口喊她去水房打水，两人拎暖水瓶走一路。",
+   "details": "水房在厕所边，暖水瓶沉。小满拧瓶盖她抬瓶，两人配合。回教室时上课铃响，老师还没到，赚了三分钟。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-056",
+   "day_key": "2013-09-17",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2013-09-17",
+   "title": "晚上写作业时妈妈打电话来，问初中怎么样",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-09-17",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_label": "大顶组村组小路",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "summary": "晚上妈妈从佛山打电话回来，问初中怎么样，她说「好，就是作业多」。",
+   "details": "电话在小卖部接，按分钟算钱。妈妈问「负数难不」，她说「难，但田老师讲得好」。挂了电话她多写了半页数学。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-057",
+   "day_key": "2013-12-21",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2013-12-21",
+   "title": "上午上坡打猪草，冬猪草硬，割得慢",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-12-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "打猪草的坡地",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "冬天打猪草，叶子硬割得慢，她割半坡日头才斜。",
+   "details": "冬猪草贴地长，镰刀割不断要用手拔。她拔一把抖抖根，日头从坡东爬到坡西，篓子才见底。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-058",
+   "day_key": "2013-12-21",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2013-12-21",
+   "title": "下午和墨辞烟去河边钓冬鱼",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-12-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "贾村河（河沟）",
+   "domain": "PEER_PLAY",
+   "life_stage": "MIDDLE",
+   "summary": "下午和墨辞烟去河边钓冬鱼，水清鱼少，钓了一下午上了三条小指头长的。",
+   "details": "冬天水位低，鱼藏深潭。墨辞烟找深水坎，她递线。三条小鱼养瓶里，他说「回去给奶奶加菜」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-058",
+    "gave_up": "BIO-EVT-PAR-057",
+    "reason": "墨辞烟说深水坎有鱼，想着猪草明天打也来得及",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "天黑才回猪草半背，猪食不够猪拱槽，她心里发虚",
+    "gain": "钓了三条小鱼给奶奶加菜；记住「天黑前」是真的会黑的",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-059",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "NECESSARY",
+     "explanation": "因为下午去钓鱼，猪草才拖到天黑没打完",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-059",
+   "day_key": "2013-12-21",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2013-12-21",
+   "title": "答应天黑前打完猪草，没做到，天黑了才回",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-12-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "打猪草的坡地",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "答应天黑前打完猪草，结果河边忘了时间，天黑才回，猪草只够半背。",
+   "details": "河风冷，她没觉时间。回坡上天擦黑，猪草篓半背。爷爷在猪圈那边喊「猪饿不」，她应「明天早」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-060",
+   "day_key": "2013-12-21",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2013-12-21",
+   "title": "晚上喂猪，猪食不够，猪拱槽，她心里发虚",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-12-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "猪圈",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "晚上猪食不够，猪拱槽拱得邦邦响，她心里发虚，答应明天起早补。",
+   "details": "猪食桶见底，她添了些米糠。猪不领情，拱槽。爷爷没骂，说明早早点起。她嗯嗯应着，把「起早」写进心里。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-061",
+   "day_key": "2014-01-31",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2014-01-31",
+   "title": "清早磕头拿红包，爸妈给的红包最厚",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-01-31",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FESTIVAL",
+   "life_stage": "MIDDLE",
+   "summary": "爸妈在家，初一磕头爸妈给的红包最厚，还带了新文具。",
+   "details": "红包里两张十块。新文具是套笔，爸爸说是「城里带的」。她闻了闻笔杆，有股塑料味，舍不得用。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-062",
+   "day_key": "2014-01-31",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2014-01-31",
+   "title": "上午爸爸在院坝拍全家福，这回她站中间",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-01-31",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "summary": "上午院坝拍全家福，这回她站中间，爷爷站边上笑她「抢位」。",
+   "details": "相机还是那台，定时十秒。她站中间，爷爷站边上「哎哟，抢位咯」。拍了四张，第二张爸妈都笑了，她数「这次成了」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-022",
+     "relation_type": "MAINTAINS",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "2010年那张院坝全家福之后，过年拍照成了规矩",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-063",
+   "day_key": "2014-01-31",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2014-01-31",
+   "title": "晚上守岁，她没睡着，数爸妈的呼吸声",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-01-31",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "summary": "晚上守岁她装睡，听爸妈在火铺边说话，数他们的呼吸声，困了才睡。",
+   "details": "爸妈说佛山的厂里忙，说「明年不一定回」。她装睡没应。守岁到十二点，炮声一响她真睡着了。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-064",
+   "day_key": "2014-05-24",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2014-05-24",
+   "title": "上午爷爷让她背猪草去猪圈，她答应了",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-05-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "猪圈",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "上午爷爷交代背猪草去猪圈，她答应了，背篓也背上了。",
+   "details": "猪草是前天的，蔫了。爷爷说「今天背完，猪明天就肥」。她背出门，走到院坝坎又折返——杨春燕在坎下喊。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-065",
+   "day_key": "2014-05-24",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2014-05-24",
+   "title": "下午给杨春燕补数学，补了三个小时",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-05-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-034"
+   ],
+   "place_label": "大顶组村组小路",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "下午给杨春燕补数学，从有理数补到一元一次方程，补了三个钟头。",
+   "details": "杨春燕家里开理发店，脑子不笨就是没人讲。她讲一遍不懂讲两遍，用算盘演示方程移项。杨春燕记满一本子。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-065",
+    "gave_up": "BIO-EVT-PAR-064",
+    "reason": "杨春燕下午才来，想着先把猪草背了也行，结果一等就过了午",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "猪草没背完爷爷自己背去猪圈并念叨，她心里过意不去",
+    "gain": "杨春燕数学进步，月考后送她橡皮；她第一次觉得「教别人比自己学更有用」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-066",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "补数学误了背猪草，爷爷才自己背并念叨",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-CAR-027",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "「教别人比自己学更有用」这件事，后来成了读不舍手上线的初心之一",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-066",
+   "day_key": "2014-05-24",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2014-05-24",
+   "title": "猪草没背完，爷爷自己背了，念叨「猪也要吃饭」",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-05-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "猪圈",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "猪草没背完，爷爷自己背去猪圈，一边倒一边念叨「书要读，猪也要吃饭」。",
+   "details": "爷爷背起半篓猪草，没骂她，只说「猪饿等不得」。她跟在后面想，自己补数学是对的，可猪草也是真没背。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-067",
+   "day_key": "2014-05-24",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2014-05-24",
+   "title": "晚上杨春燕送来两个橡皮，说「谢我」",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-05-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-034"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "晚上杨春燕送来两个橡皮谢她，她收下一个，另一个让杨春燕留用。",
+   "details": "橡皮是带香味的，杨春燕硬塞。她收下一个，另一个推回去「你留着，下次不会的再来问」。两人约定每星期六补一次。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-068",
+   "day_key": "2014-07-12",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2014-07-12",
+   "title": "上午去镇上补数学课，补考过了",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-07-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-010"
+   ],
+   "place_label": "复兴中学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "期末考砸一科被留下补课，上午去镇上补数学，补考过了，68分。",
+   "details": "补教室在旧教室，人少。田老师讲应用题，她这次听懂了。补考卷68分，田老师「下次努力」，她嗯。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-069",
+   "day_key": "2014-07-12",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2014-07-12",
+   "title": "中午走回家吃饭，爷爷说「考砸一次不要紧」",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-07-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "大顶组村组小路",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "summary": "中午走回家吃饭，爷爷在院坝等，说「考砸一次不要紧，下次补上」。",
+   "details": "爷爷把冷饭热了热，就咸菜。他说「我小时候放过牛，书读不好就放牛，你比我强」。她扒饭，没说话。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-070",
+   "day_key": "2014-07-12",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2014-07-12",
+   "title": "下午写作业，她在本子角写「先作业后玩」",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-07-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "下午写作业，她在作业本角写「先作业后玩」，想起这规矩犯过两次。",
+   "details": "本子角字小，她写「下次先写作业」，想了想又划掉，改成「先作业后玩」。写完才想起这规矩犯过两次。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-081",
+     "relation_type": "CONTRIBUTES_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "「先作业后玩」的规矩立住后，月考回到年级第五",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-071",
+   "day_key": "2014-12-23",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2014-12-23",
+   "title": "上午第一节课是物理，安世邦讲密度她记全了",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-12-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-012"
+   ],
+   "place_label": "复兴中学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "初二上学期物理课，安世邦讲密度，她记全了笔记，下课又看了一遍。",
+   "details": "安世邦写公式「ρ=m/V」，她记在本子左上角。提问到她，她答「密度是单位体积的质量」。安老师点头。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-072",
+   "day_key": "2014-12-23",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2014-12-23",
+   "title": "课间张恒凑过来说「墨辞烟又逃课去网吧了」",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-12-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-036"
+   ],
+   "place_label": "复兴中学",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "课间张恒从后桌凑过来，压低声音说墨辞烟又逃课去网吧了。",
+   "details": "张恒椅子往前拽半尺，脑袋凑过来。「真的？」「真的，我看见他翻墙。」她嗯了一声，笔记继续记，心里记下了。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-073",
+   "day_key": "2014-12-23",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2014-12-23",
+   "title": "晚自习她选择复习错题，没去寨上找墨辞烟",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-12-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-035"
+   ],
+   "place_label": "复兴中学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "晚自习她选择留下来复习错题，没去寨上找墨辞烟，想着明天再劝。",
+   "details": "教室剩她和周敏。周敏在刷数学，她复习物理错题。本来想去寨上堵墨辞烟，想想太晚，明天早自习再堵。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-073",
+    "gave_up": "BIO-EVT-PAR-074",
+    "reason": "晚自习时间紧，想着明天早自习再堵人，先复习",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "没去成，心里一直挂着他，晚上想太多没睡好",
+    "gain": "复习完物理错题，第二天早自习真堵到人，开口没那么冲",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-074",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了晚自习复习没去寨上，心里挂着他在宿舍翻来覆去",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-SCH-087",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "从「先劝」开始，3月她正式劝他上课，他摔了笔",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-074",
+   "day_key": "2014-12-23",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2014-12-23",
+   "title": "晚上回宿舍想「该不该去找他」，翻来覆去没睡好",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-12-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "复兴中学",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "晚上回宿舍她翻来覆去想「该不该去找他」，天亮才眯了一会儿。",
+   "details": "宿舍八人间，小满睡下铺。她躺下想：堵他他肯定烦，不堵他继续混。想到天亮，决定先劝，不行再告诉老师。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-075",
+   "day_key": "2015-03-07",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2015-03-07",
+   "title": "上午帮爷爷点玉米种，学「点种子要对行」",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-03-07",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "屋后的苞谷地",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "春播帮爷爷点玉米种，爷爷教她「点种子要对行，一穴三粒」。",
+   "details": "玉米种硬，她点播时深浅不一。爷爷说「太浅会晒干，太深不顶土」。她试了一穴，深浅刚好，爷爷「嗯」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-076",
+   "day_key": "2015-03-07",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2015-03-07",
+   "title": "晌午田小满喊她下午去坡上挖笋，两人约好",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-03-07",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "院坝与晒谷坝",
+   "domain": "PEER_PLAY",
+   "life_stage": "MIDDLE",
+   "summary": "晌午田小满在院坝坎喊她下午去坡上挖笋，两人约好。",
+   "details": "小满说她知道坡背一处笋肥。她应「下午就来」。最后一片玉米还没点完，爷爷一个人在那垄慢慢点。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-077",
+   "day_key": "2015-03-07",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2015-03-07",
+   "title": "她选择先帮爷爷点完最后一片，没去挖笋",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-03-07",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "屋后的苞谷地",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "下午她选择先帮爷爷点完最后一片玉米，没去挖笋，小满一个人上坡。",
+   "details": "最后一片点完已近午，小满等了一会儿，说「笋又不会跑」，一个人上坡了。她跟着爷爷收工具。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-077",
+    "gave_up": "BIO-EVT-PAR-076",
+    "reason": "最后一片玉米爷爷一个人点得慢，想着笋明天也能挖",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "小满一个人上坡没挖到笋，傍晚她让田小满妈妈带话明天补",
+    "gain": "爷爷夸她点得直，教她拉绳点种；小满那句「笋跑了算我的」也保住了",
+    "reality_mode": "FICTIONAL_CANON"
+   }
+  },
+  {
+   "event_id": "BIO-EVT-PAR-078",
+   "day_key": "2015-03-07",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2015-03-07",
+   "title": "晚上爷爷夸她点得直教她拉绳点种；小满妈妈来问，她带话明天挖",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-03-07",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-052"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "summary": "晚上爷爷夸她那片点得直，教她拉绳点种；田小满妈妈来问，她带话「明天坡背，笋跑了算我的」。",
+   "details": "爷爷拿了根麻绳，两端拴桩，沿绳点种。田小满妈妈在院坝坎喊，她跑出去带话。小满妈妈笑「这娃说话算话」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-079",
+   "day_key": "2015-05-23",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2015-05-23",
+   "title": "上午给墨辞烟抄笔记，一天两份",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-05-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "复兴中学",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "墨辞烟右手还打着石膏，她上午给他抄物理笔记，一份他一份她。",
+   "details": "他右手只能动两根手指，翻页都慢。她抄两遍，一份干净的给他，一份自己留着复习。他看时她用左手压书。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-090",
+     "relation_type": "MAINTAINS",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "从4月21日开始每天给他抄笔记一直续着",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-080",
+   "day_key": "2015-05-23",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2015-05-23",
+   "title": "晌午奶奶喊她下午去菜地薅草",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-05-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "爷爷奶奶的菜地",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "summary": "晌午奶奶喊她下午去菜地薅草，她答应了。",
+   "details": "奶奶说菜地草长得快。她应着，手里化学笔记还差最后一页没抄完。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-081",
+   "day_key": "2015-05-23",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2015-05-23",
+   "title": "下午她选择接着抄完笔记，没去薅草",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-05-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "复兴中学",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "下午她选择接着把墨辞烟的化学笔记抄完，没去薅草，薅草推给晚上。",
+   "details": "笔记还差化学一页。奶奶在菜地喊「草等不得」。她说「奶奶我抄完这点就来」，奶奶嗯了声，自己先薅。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-081",
+    "gave_up": "BIO-EVT-PAR-080",
+    "reason": "笔记差一页就抄完，想着菜地草晚上薅也来得及",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "菜地草晚上才薅，奶奶一个人薅了半垄，没说什么",
+    "gain": "整理笔记时发现三个自己没懂的点，问了安老师，安老师夸「问得对」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-082",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "因为下午接着抄笔记，晚上整理时才发现三个自己没懂的点",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-082",
+   "day_key": "2015-05-23",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2015-05-23",
+   "title": "晚上整理抄过的笔记，发现三个点自己没懂，红笔标出",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-05-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "晚上整理抄过的笔记，发现自己也有三个知识点没真懂，用红笔标出来，第二天问安老师。",
+   "details": "抄第二遍时发现「比热容」那里自己也是背的。红笔标三个点，第二天问安世邦，安老师讲完夸她「问得对，比问答案强」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-104",
+     "relation_type": "ENABLES",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "「笔记共享」的习惯让她3月和周敏和解时很自然",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-083",
+   "day_key": "2015-10-24",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2015-10-24",
+   "title": "上午和爷爷在土里挖红苕，挖破两个",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-10-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "屋后的苞谷地",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "上午和爷爷挖红苕，挖破两个大的，爷爷说「破的先吃，好的存」。",
+   "details": "红苕藤被土盖住，挖时要用劲。她挖破两个，爷爷挑破的放一边「今天煮这个」。好的进窖，破的中午煮。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-084",
+   "day_key": "2015-10-24",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2015-10-24",
+   "title": "晌午罗小兵在田对岸喊她去帮挖他家的红苕",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-10-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-037"
+   ],
+   "place_label": "屋后的苞谷地",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "晌午罗小兵在田对岸喊她去帮挖他家的红苕，他家缺人。",
+   "details": "罗小兵他家地远，一家人挖得慢。他喊她「来帮！」。她看看爷爷那垄还剩半截。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-085",
+   "day_key": "2015-10-24",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2015-10-24",
+   "title": "下午她选择先帮爷爷挖完自己家的，没去罗小兵家",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-10-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "屋后的苞谷地",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "下午她选择先帮爷爷挖完自己家的红苕，罗小兵家推给明天。",
+   "details": "她跟罗小兵说「先帮完我爷爷，明天来」。罗小兵嗯了声，自己家慢慢挖。爷爷那垄挖完已近酉时。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-085",
+    "gave_up": "BIO-EVT-PAR-084",
+    "reason": "爷爷那垄还剩半截，想着明天再帮罗小兵",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "回家晚饭凉了，奶奶热了又让她趁热吃",
+    "gain": "帮爷爷挖完那垄，爷爷说「明天我帮你去罗小兵家」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-086",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "因为先帮爷爷挖完，回家才晚了饭才凉了",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-086",
+   "day_key": "2015-10-24",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2015-10-24",
+   "title": "晚上回家晚，饭凉了，奶奶热了又让她趁热吃",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-10-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "灶房",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "summary": "晚上回家晚，饭凉了，奶奶热了又让她趁热吃，没骂。",
+   "details": "她进灶房饭已凉，奶奶端去热。热完说「趁热，凉了伤胃」。她扒两口，饭淡了，咸菜咸，还是吃完。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-087",
+   "day_key": "2016-03-12",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2016-03-12",
+   "title": "上午帮爷爷给菜地施肥，担粪水",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "爷爷奶奶的菜地",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "中考前周六上午帮爷爷担粪水浇菜，担得手抖，爷爷说「读书也是这劲」。",
+   "details": "粪水桶沉，她担半桶。爷爷教她「腰马齐用」。担完五趟，手抖，爷爷「读书也是这劲，熬过去就好」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-088",
+   "day_key": "2016-03-12",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2016-03-12",
+   "title": "下午她选择在家做中考数学模拟卷，没去和周敏对错题",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-035"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "下午她选择在家做中考数学模拟卷，没去和周敏对错题，两人还在冷战。",
+   "details": "模拟卷限时两小时，她做了110分钟，错三道大题。周敏那边约好对错题，她想着先做完自己的。做完天黑了。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-088",
+    "gave_up": "BIO-EVT-PAR-089",
+    "reason": "模拟卷限时，想着先做完自己的，对错题明天也行",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "周敏等到天黑，第二天眼睛红「你下次要来」，冷战还在",
+    "gain": "模拟卷做完错了三道大题，晚上想清楚「其实想和周敏说话」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-089",
+     "relation_type": "PREVENTS",
+     "causal_strength": "NECESSARY",
+     "explanation": "选了限时做模拟卷，就没去和周敏对错题",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-089",
+   "day_key": "2016-03-12",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2016-03-12",
+   "title": "和周敏约好对错题，她没去",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "复兴中学",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "和周敏约好对错题，她没去，周敏一个人对完，第二天说「你下次要来」。",
+   "details": "周敏在教室等她，等到天黑。第二天周敏眼睛红「你下次要来」。她嗯，心里想「其实我也想来」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-090",
+   "day_key": "2016-03-12",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2016-03-12",
+   "title": "晚上她在日记里写「其实我想和周敏说话」",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-035"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "晚上她在日记里写「其实我想和周敏说话」，写完又画了个问号。",
+   "details": "日记本上写「今天没去对错题。其实我想和她说话。」问号画在「想」字旁边。她想：冷战到中考完？还是现在？",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-104",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "晚上那句「其实想说话」成了3月18日和周敏和解的推手",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-091",
+   "day_key": "2016-05-28",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2016-05-28",
+   "title": "上午做中考英语模拟卷，第一套做完第二套还剩一篇",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-05-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "中考前上午在家做英语模拟卷两套，第一套做完，第二套还剩一篇阅读。",
+   "details": "第一套错五道阅读，她回头翻原文找到三处。第二套还剩一篇阅读没做，作文写了「我的初中」，写墨辞烟那行划了又写。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-092",
+   "day_key": "2016-05-28",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2016-05-28",
+   "title": "下午墨辞烟来喊她去村口坐，说想聊志愿",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-05-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "村口古树（黄葛树）",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "下午墨辞烟来喊她去村口坐，说想聊志愿，她放下英语卷去了。",
+   "details": "村口黄葛树下坐，他说「我去贵阳，你在铜仁」。她嗯。他说「写信？」她点头。风大，吹得试卷角翻。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-093",
+   "day_key": "2016-05-28",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2016-05-28",
+   "title": "她选择陪他坐完，第二套模拟卷没做完",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-05-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "村口古树（黄葛树）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "她选择陪他坐完，第二套模拟卷没做完，晚上熬夜补，少睡两小时。",
+   "details": "第二套还差一篇阅读。她想着陪他坐完，回去再补。补到十一点，眼睛酸，睡。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-093",
+    "gave_up": "BIO-EVT-PAR-091",
+    "reason": "他想聊志愿，想着模拟卷明天还能做",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "第二套没做完，晚上熬夜补，少睡两小时",
+    "gain": "村口那坐让她想清楚「联系要主动」，后来11月他生日她主动打电话",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-091",
+     "relation_type": "PREVENTS",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了陪他坐，第二套模拟卷就拖着没做",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-MO-073",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "「主动联系」想明白后，他11月5日生日她主动打了电话",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-094",
+   "day_key": "2016-05-28",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2016-05-28",
+   "title": "晚上她睡不着，想贵阳和铜仁的距离",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-05-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "summary": "晚上她睡不着，想贵阳和铜仁的距离，想「联系要主动」。",
+   "details": "躺下想：贵阳到铜仁，大巴多久？写信要多久？她决定「我主动写」。想到天微亮才眯。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-095",
+   "day_key": "2016-06-25",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2016-06-25",
+   "title": "上午打猪草，毕业后的猪草打得没压力",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "打猪草的坡地",
+   "domain": "FARM",
+   "life_stage": "MIDDLE",
+   "summary": "毕业后上午打猪草，不用赶时间，打得慢，日头正好。",
+   "details": "猪草篓背起不压肩，她边打边看云。云是一丝一丝的，爷爷说「风吹丝，日头晒」。她嗯。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-096",
+   "day_key": "2016-06-25",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2016-06-25",
+   "title": "下午和田小满去河边，玩到日头落",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_label": "贾村河（河沟）",
+   "domain": "PEER_PLAY",
+   "life_stage": "MIDDLE",
+   "summary": "下午和田小满去河边，脱鞋下水，玩到日头落，被奶奶拿竹竿赶。",
+   "details": "河水过脚背，凉。她俩打水仗，湿到腰。奶奶在岸上喊「回来！」，竹竿挥。两人跑，笑。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-097",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "河边玩到日头落，晚上日记写得特别顺",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-097",
+   "day_key": "2016-06-25",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2016-06-25",
+   "title": "晚上她写日记「八月我就去铜仁一中了」",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "MIDDLE",
+   "summary": "晚上她写日记「八月我就去铜仁一中了」，写完把日记本塞进书包。",
+   "details": "日记写「毕业第五天。八月去铜仁一中报到。要住校。」写完塞进书包最里层，怕奶奶翻到问。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-098",
+   "day_key": "2016-09-06",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2016-09-06",
+   "title": "上午第一节语文课，龙秀成讲课文",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-09-06",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-018"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "高一上午第一节语文课，龙秀成讲课文，她笔记记满两页。",
+   "details": "龙秀成写板书，字大。她记「碑文」那段，抬头时黑板反光，眯眼看。下课她把两页折角。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-099",
+   "day_key": "2016-09-06",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2016-09-06",
+   "title": "课间黎晓雨说她家粉店的事，两人笑",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-09-06",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "summary": "课间黎晓雨说她家粉店「牛肉粉汤要吊三小时」，两人笑教室吵。",
+   "details": "黎晓雨比划吊汤的锅，说「我家粉店在碧江，你来」。她「嗯，放假来」。上课铃救教室。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-100",
+   "day_key": "2016-09-06",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2016-09-06",
+   "title": "晚上晚自习她想家，选择先背单词，没给家里打电话",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-09-06",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-047"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "晚上晚自习她想家，选择先背单词，没给家里打电话，怕妈妈问成绩。",
+   "details": "想家想给家里打电话，又想「考好再说」。背单词背到熄灯，躲在被窝背了一会儿。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-100",
+    "gave_up": "BIO-EVT-PAR-101",
+    "reason": "想「考好再说」，电话打通也不知道说啥",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "没打成电话，想家的情绪压着，晚上没睡好",
+    "gain": "背单词背进被窝，第二天电话里说「都好」，学会先报平安",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-101",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了先背单词把想家压下去，晚上在洗手间没哭出声，第二天电话里说「都好」",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-101",
+   "day_key": "2016-09-06",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2016-09-06",
+   "title": "晚上她在宿舍洗手间没哭出声，第二天打电话说「都好」",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-09-06",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "summary": "晚上她在宿舍洗手间没哭出声，第二天给家里打电话说「都好」。",
+   "details": "洗手间水龙头开着掩盖。第二天电话里妈妈说「瘦没瘦」，她说「都好」。挂了电话又有点后悔。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-117",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "从「报喜不报忧」开始，10月15日月考垫底她在阳台哭没敢说",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-102",
+   "day_key": "2016-11-19",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2016-11-19",
+   "title": "上午教室自习，她连着学两周状态不好",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-11-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "summary": "高一周六上午教室自习，她连着学两周状态差，想歇。",
+   "details": "自习课她看不进书，转笔。黎晓雨吴霜在邻桌。她想「歇半天？」又想「作业」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-103",
+   "day_key": "2016-11-19",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2016-11-19",
+   "title": "下午她和黎晓雨选择去锦江边走走，没按原计划复习数学",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-11-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "铜仁市区的街道与步行街",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "summary": "下午她和黎晓雨选择去锦江边走走散心，没按原计划复习数学错题。",
+   "details": "锦江边走一趟，风大。黎晓雨说「你不休息会烧干」。她嗯，回来路上买了两个锅盔。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-103",
+    "gave_up": "BIO-EVT-PAR-104",
+    "reason": "状态太差，想着歇半天再学效率高",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "晚上熬夜补数学到十二点，周一上课打瞌睡被点名",
+    "gain": "锦江那趟让黎晓雨说出「会休息才会学」，她后来把休息排进时间表",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-104",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了去锦江，数学错题就拖到晚上熬夜补",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-104",
+   "day_key": "2016-11-19",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2016-11-19",
+   "title": "晚上她赶着补数学，熬夜到十二点，周一上课打瞌睡被点名",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-11-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "晚上她赶着补数学，熬夜到十二点，周一数学课打瞌睡被点名。",
+   "details": "错题还剩半本，她熬夜补。周一数学课点头，同桌捅她。下课她把错题抄清。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-105",
+   "day_key": "2016-11-19",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2016-11-19",
+   "title": "晚上黎晓雨说「会休息才会学」，她记在心里",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-11-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "summary": "晚上黎晓雨说「会休息才会学」，她记在心里，后来把休息排进时间表。",
+   "details": "锅盔边吃边听。黎晓雨「你会休息才会学」。她想想，在时间表加了「周六下午歇」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-155",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "「会休息」的道理后来在她把目标拆成每日任务时派上用场",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-106",
+   "day_key": "2017-05-12",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2017-05-12",
+   "title": "上午自习她背英语单词，听力还是跟不上",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-05-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-020"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "高二她上午背英语单词，单词本翻烂一本，听力还是跟不上。",
+   "details": "单词本用皮筋捆着，边角卷。听力录音放第三遍，她还是只听出「is」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-107",
+   "day_key": "2017-05-12",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2017-05-12",
+   "title": "晌午她想给妈妈讲英语难，犹豫了",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-05-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "晌午她想给妈妈打电话时讲英语难，犹豫了。",
+   "details": "想拨家里的号，又想「讲了妈妈又要担心」。把话咽回去。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-108",
+   "day_key": "2017-05-12",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2017-05-12",
+   "title": "中午妈妈打电话，她选择报喜不报忧，没讲英语难",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-05-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "中午妈妈打电话，她选择报喜不报忧，没讲英语拖后腿。",
+   "details": "妈妈问「英语咋样」，她说「还行，就听力差点」。妈妈「差点就是好」。她嗯，挂了电话有点心虚。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-108",
+    "gave_up": "BIO-EVT-PAR-107",
+    "reason": "想讲又怕妈妈担心，觉得还能自己慢慢搞",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "妈妈不放心打电话给龙老师，她听见「慢慢来」鼻子酸",
+    "gain": "当晚做了本英语错题本，每天背十分钟，不贪多",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-109",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "报了喜不报忧，妈妈还是不放心打电话给龙老师，她听见「慢慢来」鼻子酸",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-109",
+   "day_key": "2017-05-12",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2017-05-12",
+   "title": "晚上妈妈打电话给龙老师，龙老师说她自理强；她做了英语错题本",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-05-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-018"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "晚上妈妈不放心打电话给龙秀成，龙老师说「娃自理强，英语你别催」。她当晚做了本英语错题本，每天背十分钟。",
+   "details": "龙秀成在办公室接电话，说「她单词背得凶，听力慢慢来」。妈妈电话里转述，她听见「慢慢来」，鼻子酸。当晚错题本用零头本，抄听力错的词，每天十分钟。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-110",
+   "day_key": "2017-08-05",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2017-08-05",
+   "title": "上午帮奶奶挑干辣椒，指甲染红",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-08-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "灶房",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "暑假上午帮奶奶挑干辣椒，指甲染红，挑出一堆坏椒。",
+   "details": "干辣椒堆里挑坏的，指甲缝红。奶奶说「好的卖，坏的自家食」。她挑一小时，眼睛花。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-111",
+   "day_key": "2017-08-05",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2017-08-05",
+   "title": "中午爷爷在火铺边讲「合作社」旧事",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-08-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "中午爷爷在火铺边讲「合作社」旧事，说「那时候分粮，粮票」。",
+   "details": "爷爷火铺边敲烟灰，说合作社时分粮用粮票。她问「粮票是啥」，爷爷「买粮的纸」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-112",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "爷爷讲旧事让她觉得「读书才有得选」，晚上日记写「高二英语不能垫底」",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-112",
+   "day_key": "2017-08-05",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2017-08-05",
+   "title": "晚上她在日记里写「高二英语不能垫底」",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-08-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "晚上她在日记里写「高二英语不能垫底」，写完把错题本塞枕头边。",
+   "details": "日记「高二了，英语不能垫底。」错题本塞枕头边，想着「每天十分钟」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-113",
+   "day_key": "2017-10-13",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2017-10-13",
+   "title": "上午自习她做数学错题，严开林画了条线",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-10-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "她上午做数学错题，严开林走过来画了条线「这类题你错过」。",
+   "details": "严开林红线画在「函数最值」那类。她记「同类错三次」。严老师「错一次改一次，别攒」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-114",
+   "day_key": "2017-10-13",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2017-10-13",
+   "title": "下午她和令狐娟选择整理日语小组资料，没去问严老师数学",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-10-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "INTEREST",
+   "life_stage": "HIGH",
+   "summary": "下午她和令狐娟选择整理日语小组资料，没去问严老师数学错题。",
+   "details": "日语小组资料是五十音卡片和单词表。令狐娟教她「どうも」的语调。她整理卡片，数学题想着。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-114",
+    "gave_up": "BIO-EVT-PAR-113",
+    "reason": "日语小组活动难得，想着数学错题晚上再问",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "周五测同类型题她又错，晚上抄错题本红线画三",
+    "gain": "整理资料被令狐娟夸「会整理」，她第一次觉得整理也是本事",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-115",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了整理日语资料，没去问老师，周五测同类型题又错",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-115",
+   "day_key": "2017-10-13",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2017-10-13",
+   "title": "晚上测同类型题她又错，把题抄进错题本",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-10-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "晚上测同类型题她又错，把题抄进错题本，红线画三道。",
+   "details": "测卷「函数最值」又错，她抄进错题本，红线画三道。想想严老师「错一次改一次」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-116",
+   "day_key": "2017-10-13",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2017-10-13",
+   "title": "晚上令狐娟夸她「会整理」，她第一次觉得整理也是本事",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-10-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "INTEREST",
+   "life_stage": "HIGH",
+   "summary": "晚上令狐娟夸她「会整理」，她第一次觉得整理也是本事，不只是抄。",
+   "details": "资料整理成册，令狐娟「你这以后能当组长」。她嗯，心里想「整理也是本事」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-117",
+   "day_key": "2018-04-21",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2018-04-21",
+   "title": "上午周六补课，化学竞赛讲评试卷",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-04-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-022"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "高二下她化学竞赛二等奖的卷子被田茂盛当范卷讲评。",
+   "details": "田茂盛讲她的卷子，有步骤跳了，她补上。同学看她。田茂盛「她自己补得对」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-118",
+   "day_key": "2018-04-21",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2018-04-21",
+   "title": "课间石静路过说「下次竞赛比你强」",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-04-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-041"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "summary": "课间石静从窗边过，说「下次竞赛比你强」，她笑「那我让着你」。",
+   "details": "石静隔壁班的，化学也好。她这句半真半假。石静走时丢句「认真」。她嗯。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-119",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "石静那句「认真」后来成了她日记里的圈",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-119",
+   "day_key": "2018-04-21",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2018-04-21",
+   "title": "晚上她写日记「下次要一等奖」",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-04-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-041"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "晚上她写日记「下次要一等奖」，写完把石静那句「认真」也记上。",
+   "details": "日记「下次一等奖」。又记「石静说认真」。她想想，把「认真」圈起来。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-120",
+   "day_key": "2018-08-18",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2018-08-18",
+   "title": "上午帮奶奶薅菜地，日头毒",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-08-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "爷爷奶奶的菜地",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "高二升高三暑假上午帮奶奶薅菜地，日头毒，她薅半小时要歇。",
+   "details": "日头晒背，她薅半小时歇十分钟。奶奶「你读你的书，地我薅」。她「一起」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-121",
+   "day_key": "2018-08-18",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2018-08-18",
+   "title": "晌午爷爷喊她下午去山上砍柴，她答应了",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-08-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "柴房与柴堆",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "晌午爷爷喊她下午去山上砍柴，她答应了。",
+   "details": "柴房柴垛矮了，爷爷去拿背篓。她想着下午把日语单词抄完，又想着砍柴答应在前。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-122",
+   "day_key": "2018-08-18",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2018-08-18",
+   "title": "下午她选择接着抄日语单词，没去砍柴，爷爷自己去了",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-08-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "小阁楼",
+   "domain": "INTEREST",
+   "life_stage": "HIGH",
+   "summary": "下午她选择接着抄日语单词，没去帮爷爷砍柴，爷爷自己背背篓上了山。",
+   "details": "日语单词本抄到「つ」。她在院坝坎看见爷爷背背篓上山，腰弯着。她想着「晚点去」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-122",
+    "gave_up": "BIO-EVT-PAR-121",
+    "reason": "单词抄到一半，想着柴晚上也砍得住",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "爷爷自己背背篓上山，腰又弯了，晚上看见她日语本说写大字",
+    "gain": "抄完五十个单词能拼读，「日语好像不难」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-123",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了抄单词没去砍柴，爷爷自己背背篓上山腰又弯了",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-123",
+   "day_key": "2018-08-18",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2018-08-18",
+   "title": "晚上爷爷腰疼，看见她日语本说「写大字，我看不清」；她抄完五十个单词",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-08-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "晚上爷爷腰疼，看见她日语本说「写大字，我看不清」，她把单词写大写；当晚抄完五十个单词，能拼读了。",
+   "details": "爷爷腰弯着，看她本子「这是哪国字」。她「日语」。爷爷「写大字，我看不清」。她把「お」写大写。抄完五十个，拼读顺了，「ありがとう」能读。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-124",
+   "day_key": "2018-12-14",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2018-12-14",
+   "title": "上午自习她按严开林的方法做错题，不贪多",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-12-14",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "高三她上午按严开林的方法做错题，每天十五道，不贪多。",
+   "details": "严开林教的「拆任务」，她每天十五道数学。今天做到函数，错三道，红笔标。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-159",
+     "relation_type": "CONTRIBUTES_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "「拆任务+不贪多」的方法后来期末考了年级三十五",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-125",
+   "day_key": "2018-12-14",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2018-12-14",
+   "title": "晌午黎晓雨吴霜约她下午一起去街上买年货",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-12-14",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "summary": "晌午黎晓雨吴霜约她下午一起去街上买年货。",
+   "details": "两人说街上杀鸡宰鸭，年货便宜。她想想，错题十五道还剩五道。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-126",
+   "day_key": "2018-12-14",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2018-12-14",
+   "title": "下午她选择留在宿舍做错题，没去买了年货",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-12-14",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "下午她选择留在宿舍做错题，没去街上买年货。",
+   "details": "她「你们去，我把这十五章错题做完」。两人嗯，走了。她做错题，窗外鞭炮声。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-126",
+    "gave_up": "BIO-EVT-PAR-125",
+    "reason": "错题十五道还剩五道，想着年货随时买",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "没买成年货，黎晓雨带了她份烤红薯；当晚又失眠到两点",
+    "gain": "失眠夜里把函数最值想通，写纸上贴床头",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-125",
+     "relation_type": "PREVENTS",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了做错题，年货就拖着没买",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-127",
+   "day_key": "2018-12-14",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2018-12-14",
+   "title": "晚上黎晓雨回来分她烤红薯；她又失眠到两点但把错题想通",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-12-14",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "summary": "晚上黎晓雨回来分她烤红薯，说「你比红薯靠谱」；她又失眠到两点，但把下午的错题想通了。",
+   "details": "烤红薯热乎，黎晓雨「年货你没了，红薯有」。她接咬一口。两点还清醒，函数最值那类想通了，写纸上贴床头。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-128",
+   "day_key": "2019-03-29",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2019-03-29",
+   "title": "上午自习她订正二模数学卷，错四道",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-03-29",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "二模后她上午订正数学卷，错四道，严开林画「这类再错罚抄」。",
+   "details": "二模数学她错四道，严开林红线画「函数+概率」。她记「再错抄」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-129",
+   "day_key": "2019-03-29",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2019-03-29",
+   "title": "课间她看见杂志上日本大学介绍，想把「留学」藏心里",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-03-29",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "INTEREST",
+   "life_stage": "HIGH",
+   "summary": "课间她看见杂志上日本大学介绍，想把「留学日本」这想法藏心里。",
+   "details": "杂志是日语小组的，她翻到「御茶水女子大学」。想「日本？」。黎晓雨凑过来看啥，她合上。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-130",
+   "day_key": "2019-03-29",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2019-03-29",
+   "title": "下午她选择继续订正错题，没把「留学」告诉黎晓雨",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-03-29",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "INTEREST",
+   "life_stage": "HIGH",
+   "summary": "下午她选择继续订正错题，没把「留学」告诉黎晓雨，晚上才写进日记。",
+   "details": "错题订正完，日记写「想去日本学计算机」。写完又加「先日语，再考，再申请」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-130",
+    "gave_up": "BIO-EVT-PAR-129",
+    "reason": "留学这事没底，想着先订正错题，晚上再想",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "黎晓雨后来看见杂志问「你要去日本？」，她说「瞎想」",
+    "gain": "晚上把计划写进日记：先日语，再考试，再申请",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-131",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了先订正错题，「留学」念头晚上才写进日记",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-131",
+   "day_key": "2019-03-29",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2019-03-29",
+   "title": "晚上她把计划写进日记：先学日语，再考试，再申请",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-03-29",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "铜仁一中",
+   "domain": "INTEREST",
+   "life_stage": "HIGH",
+   "summary": "晚上她把计划写进日记：先学日语，再考试，再申请，三条列好。",
+   "details": "日记三条列好。她想想，「一步步来」。想想严开林「拆任务」，差不多。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-SCH-163",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "日记里那三条计划，5月20日填志愿时真写了日本",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-132",
+   "day_key": "2019-06-09",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2019-06-09",
+   "title": "上午她睡到自然醒，三年来头一回没定闹钟",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-09",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "铜仁市区的旅馆（开学前一晚）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "高考后上午她睡到自然醒，三年来头一回没定闹钟，睡到九点。",
+   "details": "考场附近旅馆，她睡到九点。自然醒的感觉像「放假」。想想「还有成绩」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-133",
+   "day_key": "2019-06-09",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2019-06-09",
+   "title": "中午全班一起吃米粉，讨论去哪玩",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-09",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-018"
+   ],
+   "place_label": "铜仁市区的街道与步行街",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "HIGH",
+   "summary": "中午全班一起吃米粉，讨论去哪玩，她说「先回家」。",
+   "details": "米粉店挤，全班十多人。讨论「毕业游」，她说「先回家」。龙老师「该回」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-134",
+   "day_key": "2019-06-09",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2019-06-09",
+   "title": "下午坐班车回德江，第一次觉得回家的路短",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-09",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "铜仁到德江的省道与高速（车窗记忆）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "下午坐班车回德江，第一次觉得回家的路短，车窗上的灯毛茸茸。",
+   "details": "班车晃，她看窗外。铜仁到德江四小时，这次觉得短。想想「考完了，路都短」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-135",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "路上觉得短，晚上到家才松下来",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-135",
+   "day_key": "2019-06-09",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2019-06-09",
+   "title": "晚上到家，爷爷问「考得咋样」，她说「考完了」",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-09",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "家（沈家木房与院坝）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "HIGH",
+   "summary": "晚上到家爷爷问「考得咋样」，她说「考完了」，爷爷没再问。",
+   "details": "爷爷院坝等，问「考得咋样」。她「考完了」。爷爷「嗯，进去吃饭」。没再问分。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-136",
+   "day_key": "2019-10-15",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2019-10-15",
+   "title": "上午专业课，她只听懂一半，笔记记满",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "御茶水女子大学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "UNIVERSITY",
+   "summary": "大学上午专业课，她只听懂一半，笔记记满，下课问留学生会的人。",
+   "details": "课上术语快，她记「定义」那页。下课问同乡「刚才那个公式」，同乡「回去查」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-137",
+   "day_key": "2019-10-15",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2019-10-15",
+   "title": "中午她选择去图书馆预习，没给家里打电话",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_label": "御茶水女子大学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "UNIVERSITY",
+   "summary": "中午她选择去图书馆预习下午的课，没给家里打电话，想「报喜不报忧」。",
+   "details": "图书馆位好占，她预习「线代」。想打电话给妈妈，又「报喜不报忧」。预习完下午课听懂一半。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-137",
+    "gave_up": "BIO-EVT-PAR-138",
+    "reason": "下午的课难，想着先预习，电话晚上打",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "没打成电话，想家的劲写进日记「我很好，莫担心」",
+    "gain": "预习起了作用，第二天课听懂一半多",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-138",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了去图书馆，电话没打，想家的劲写进日记",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-PAR-139",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "预习起了作用，第二天课听懂一半多",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-138",
+   "day_key": "2019-10-15",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2019-10-15",
+   "title": "晚上她写日记「我很好，莫担心」，没打电话",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "UNIVERSITY",
+   "summary": "晚上她写日记「我很好，莫担心」，还是没打电话，把想家的劲写进日记。",
+   "details": "日记「我很好，莫担心。」写完想想，「写了等于打了」。想想「下周打」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-UNI-013",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "情绪平下来后，10月25日她主动和墨辞烟打了跨时差视频",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-139",
+   "day_key": "2019-10-15",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2019-10-15",
+   "title": "第二天上课她听懂了一半多，预习起了作用",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "御茶水女子大学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "UNIVERSITY",
+   "summary": "第二天上课她听懂了一半多，预习起了作用，下课把笔记借同学对。",
+   "details": "同堂课听懂一半多。笔记借同学对，补两页。想想「预习有用」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-140",
+   "day_key": "2020-04-11",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2020-04-11",
+   "title": "上午上网课，她小组作业代码还没写完",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-04-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "UNIVERSITY",
+   "summary": "疫情网课上午，她小组作业代码还没写完，课上偷看代码。",
+   "details": "网课老师讲PPT，她屏幕开两半，一半代码。代码卡在「循环出口」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-141",
+   "day_key": "2020-04-11",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2020-04-11",
+   "title": "下午小组线上会，她接了最多的模块",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-04-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "UNIVERSITY",
+   "summary": "下午小组线上会，她接了最多的模块，另外两人各接一点。",
+   "details": "线上会四人，她接「数据处理」，另两人「界面」「报告」。她说「我代码多，我多接」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-142",
+   "day_key": "2020-04-11",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2020-04-11",
+   "title": "晚上她选择熬夜改小组作业代码，没和墨辞烟视频",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-04-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "UNIVERSITY",
+   "summary": "晚上她选择熬夜改代码，没和墨辞烟视频，说好周五视频的她忘了。",
+   "details": "代码改到一点，出口还差一点。想起周五视频，想着「太晚，明天补」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-142",
+    "gave_up": "BIO-EVT-PAR-143",
+    "reason": "代码差一点就改完，想着视频明天补",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "他没接到视频以为吵架，发消息来，她解释到深夜",
+    "gain": "解释后感情更好，约定「每周日视频，忙留言」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-143",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "NECESSARY",
+     "explanation": "选了熬夜改代码，周五视频错过，他发消息以为吵架",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-UNI-044",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "定了视频规矩后，5月自粛期间升级成每天视频",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-MO-137",
+     "relation_type": "MAINTAINS",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "「忙留言」的规矩一直延续到2026年11月每天十点视频",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-143",
+   "day_key": "2020-04-11",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2020-04-11",
+   "title": "深夜他没接到视频，以为她吵架，发消息解释后约定每周日视频",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-04-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "UNIVERSITY",
+   "summary": "深夜他发消息「你生气了？」，她解释在改代码，两人约定每周日视频，忙要留言。",
+   "details": "他消息「你生气了？」她解释。他「改代码不早说」。两人约定「每周日视频，忙留言」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-144",
+   "day_key": "2021-05-15",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2021-05-15",
+   "title": "上午她在便利店早班，店长夸她理货快",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-05-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "UNIVERSITY",
+   "summary": "大学周六上午便利店早班，店长夸她理货快，饭团摆得齐。",
+   "details": "早班六点到，饭团摆三排。店长「你理货比我快」。她嗯，围裙口袋装零钱。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-145",
+   "day_key": "2021-05-15",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2021-05-15",
+   "title": "下午她选择替同事多顶一个班，没去图书馆复习期中考",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-05-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "UNIVERSITY",
+   "summary": "下午她选择替同事多顶一个班，没去图书馆复习期中考，想着「多挣点」。",
+   "details": "同事家里事，问她顶不顶。她「顶」。时薪多，想「期中考下周，先看两页」。结果看了一页。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-145",
+    "gave_up": "BIO-EVT-PAR-146",
+    "reason": "同事顶班缺人，想着时薪高，期中考下周再看两页",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "期中考成绩出来，比预期低，她晚上列了张「打工-学习」时间表",
+    "gain": "那张表后来派上用场，研究室配属时她排得清楚",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-146",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了顶班，期中考没复习好，晚上列了「打工-学习」时间表",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-146",
+   "day_key": "2021-05-15",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2021-05-15",
+   "title": "晚上她后悔了，列了张「打工-学习」时间表",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-05-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "UNIVERSITY",
+   "summary": "晚上她后悔没复习，列了张「打工-学习」时间表，打工学习分开排。",
+   "details": "晚上想想期中考，列出时间表：打工排周末，学习排工作日晚上。贴墙。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-UNI-052",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "「打工-学习」分排的习惯，研究室配属时她拿来用",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-147",
+   "day_key": "2021-05-15",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2021-05-15",
+   "title": "后来研究室配属时她做了时间表，师哥师姐说她排得清楚",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-05-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "御茶水女子大学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "UNIVERSITY",
+   "summary": "后来研究室配属她做时间表，师哥师姐说她「排得清楚」，她想起那张打工-学习表。",
+   "details": "配属后任务多，她做时间表贴墙。师哥师姐「你排得清」。她想起便利店那张表。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-148",
+   "day_key": "2022-03-12",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2022-03-12",
+   "title": "上午她看企业说明会回放，不敢提问",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "UNIVERSITY",
+   "summary": "就职季上午她看企业说明会回放，想提问不敢，截图记公司名。",
+   "details": "回放倍速看，她记「这家要算法」。想提问「实习转正率？」，没提。截图记名。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-149",
+   "day_key": "2022-03-12",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2022-03-12",
+   "title": "下午她选择留宿舍练面试题，没接墨辞烟视频",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "UNIVERSITY",
+   "summary": "下午她选择留宿舍练面试题，没接墨辞烟视频，想着「练完再回」。",
+   "details": "面试题「为什么选择我们」，她练十遍。墨辞烟视频来，她挂「在练」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-149",
+    "gave_up": "BIO-EVT-PAR-150",
+    "reason": "面试题练十遍才顺，想着视频晚点回",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "他以为她不想理他，冷战两天，她解释才说开",
+    "gain": "解释后他说「你决定，我撑你」，她第一次觉得「有人撑」是真的",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-150",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了练面试题没接视频，他以为她不想理他，冷战两天",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-150",
+   "day_key": "2022-03-12",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2022-03-12",
+   "title": "晚上他以为她不想理他，冷战两天，她解释后他说「你决定」",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "UNIVERSITY",
+   "summary": "晚上他以为她不想理他，冷战两天，她解释「在练面试」，他说「你决定，我撑你」。",
+   "details": "他消息「不想理就直说」。她解释「练面试，没接」。他「你决定，我撑你」。她鼻子酸。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-UNI-063",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "他那句「你决定」让她稳住心态，7月1日拿到内定",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-151",
+   "day_key": "2022-03-12",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2022-03-12",
+   "title": "后来她终面过了，想起他那句「你决定」",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "UNIVERSITY",
+   "summary": "后来终面过了，她想起他那句「你决定」，觉得「有人撑」是真的。",
+   "details": "终面过，她想起「你决定，我撑你」。想想「有人撑」。内定下来，截图给他。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-152",
+   "day_key": "2023-03-25",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2023-03-25",
+   "title": "上午她在实验室，数据又跑砸了，重跑",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-03-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "御茶水女子大学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "UNIVERSITY",
+   "summary": "毕业学年上午她在实验室，数据跑砸，重跑，师哥让她晚上挂机跑。",
+   "details": "数据跑砸，她重跑。师哥「晚上挂机跑，明天看」。她设好脚本，等。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-153",
+   "day_key": "2023-03-25",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2023-03-25",
+   "title": "下午她选择留实验室重跑实验，没和墨辞烟视频",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-03-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "御茶水女子大学",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "UNIVERSITY",
+   "summary": "下午她选择留实验室盯重跑，没和墨辞烟视频，想着「跑完再打」。",
+   "details": "脚本跑到一半，她盯屏幕。墨辞烟视频来，她挂「在跑」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-153",
+    "gave_up": "BIO-EVT-PAR-154",
+    "reason": "实验重跑要紧，想着视频跑完再打",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "他没接到，发消息来，她解释实验砸了",
+    "gain": "他说「你答辩我去」，她第一次想「叫他来日本」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-154",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了盯实验没接视频，晚上发消息解释，他说「你答辩我去」",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-154",
+   "day_key": "2023-03-25",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2023-03-25",
+   "title": "晚上她发消息解释实验砸了，他说「你答辩我去」",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-03-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "御茶水女子大学",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "UNIVERSITY",
+   "summary": "晚上她发消息解释，他说「你答辩我去日本」，她第一次想「叫他来」。",
+   "details": "她消息「实验砸了，重跑」。他「你答辩我去」。她盯着「我去」两字，想「叫他来」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-UNI-070",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "「叫他来答辩」当动力，8月10日答辩她过了",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-155",
+   "day_key": "2023-03-25",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2023-03-25",
+   "title": "她把「叫他来答辩」当动力，实验第二天跑通",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-03-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "御茶水女子大学",
+   "domain": "SCHOOL_LIFE",
+   "life_stage": "UNIVERSITY",
+   "summary": "她把「叫他来答辩」当动力，第二天实验跑通，数据对了。",
+   "details": "第二天数据对了，她截图给他「跑通了」。他「那我去」。她笑，「等你」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-156",
+   "day_key": "2024-06-15",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2024-06-15",
+   "title": "上午她在老公寓写创业计划书二稿",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-06-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "注册完公司上午她写创业计划书二稿，产品定位改了三遍。",
+   "details": "计划书改「阅读」定位，三遍。想想「读不舍手」名字，写「让阅读不放手」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-157",
+   "day_key": "2024-06-15",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2024-06-15",
+   "title": "下午她选择接着写计划书，没接墨辞烟视频",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-06-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "summary": "下午她选择接着写计划书，没接墨辞烟视频，他想问注册的事。",
+   "details": "他视频来，她挂「在写」。他消息「注册咋样」。她回「注册完了，计划书」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-157",
+    "gave_up": "BIO-EVT-PAR-158",
+    "reason": "计划书二稿下午要交，想着视频晚上补",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "他没接到以为她注册完就疏远，晚上补视频才说开",
+    "gain": "他恭喜「沈总」，她笑说「做出来你来当第一个客户」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-158",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了写计划书没接视频，晚上补视频他恭喜「沈总」",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-158",
+   "day_key": "2024-06-15",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2024-06-15",
+   "title": "晚上她补视频，他恭喜「沈总」，她笑说「做出来你来当第一个客户」",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-06-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "summary": "晚上她补视频，他恭喜「沈总」，她笑说「做出来你来当第一个客户」。",
+   "details": "视频里他「恭喜沈总」。她「做出来你第一个客户」。他「那我要终身免费？」她「终身免费」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-159",
+   "day_key": "2024-06-15",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2024-06-15",
+   "title": "晚上她想到半夜「智慧幻方」名字怎么来的",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-06-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "晚上她想到半夜「智慧幻方」名字怎么来的，写进计划书附页。",
+   "details": "附页写「幻方」来源：矩阵、对称。她想想「架构参考幻方，不是隶属」。写进附页。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-CAR-013",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "那晚想「智慧幻方」名字到半夜，写进计划书附页",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-160",
+   "day_key": "2025-03-15",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2025-03-15",
+   "title": "上午她看数据后台，翻页卡顿反馈变多",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-03-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "读不舍手上線第五天上午她看后台，翻页卡顿反馈变多，她叫技术改。",
+   "details": "后台反馈「翻页卡」半小时十七条。她叫技术「今天改」。技术「晚上发版」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-161",
+   "day_key": "2025-03-15",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2025-03-15",
+   "title": "下午她选择优先修卡顿，没开2.0功能排期会",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-03-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "下午她选择优先修卡顿，没开2.0功能排期会，想着「稳定优先」。",
+   "details": "排期会改到下周。技术晚上发版，卡顿降到两条。她截图「还有两条」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-161",
+    "gave_up": "BIO-EVT-PAR-163",
+    "reason": "卡顿十七条，想着排期会下周再开",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "2.0排期会推一周，团队晚上十一点还在改",
+    "gain": "卡顿降下来，用户「谢谢修复」评论被截图发团队",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-162",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "选了修卡顿，排期会推一周，晚上卡顿降下来她截图用户评论发团队",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-162",
+   "day_key": "2025-03-15",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2025-03-15",
+   "title": "晚上卡顿降下来，她截图用户「谢谢修复」的评论发团队",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-03-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "晚上卡顿降下来，她截图用户「谢谢修复」的评论发团队，说「用户的下一页」。",
+   "details": "截图发团队群「用户的下一页」。技术回「值」。她想想，写进公司笔记。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-CAR-049",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "「用户的下一页」后来写进了4月20日的公司文化宣言",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-163",
+   "day_key": "2025-03-15",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2025-03-15",
+   "title": "后来公司文化宣言里写了「用户的下一页」",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-03-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "后来公司文化宣言写了「用户的下一页」，她想起那张截图。",
+   "details": "文化宣言评审，她提「用户的下一页」。团队通过。她想起3月那张截图。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-164",
+   "day_key": "2025-12-13",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2025-12-13",
+   "title": "上午她对发布会流程，场地确认完",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-12-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "发布会前一周上午她对流程，场地确认，演讲改五遍。",
+   "details": "流程表贴墙，场地确认。演讲改五遍，「读不舍手」开场白定稿。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-165",
+   "day_key": "2025-12-13",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2025-12-13",
+   "title": "下午她选择再练三遍演讲，没接墨辞烟两小时视频",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-12-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "summary": "下午她选择再练三遍演讲，没接墨辞烟两小时视频，想着「练完再打」。",
+   "details": "他视频来，她挂「在练，晚点」。他消息「又练」。她「嗯，发布会」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-165",
+    "gave_up": "BIO-EVT-PAR-166",
+    "reason": "演讲还没顺，想着视频练完再打",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "他视频没接到，以为她又忙，她晚上发照片才说开",
+    "gain": "发布会成功，他说「你发光」，那晚她发了现场照片给他",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-166",
+     "relation_type": "RESULTS_IN",
+     "causal_strength": "NECESSARY",
+     "explanation": "选了练演讲没接视频，发布会成功后她发现场照片给他",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-CAR-041",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "SUFFICIENT",
+     "explanation": "练出来的演讲让12月20日发布会成了",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-CAR-042",
+     "relation_type": "CONTRIBUTES_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "发布会带来用户增长，1月15日破五十万",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-166",
+   "day_key": "2025-12-13",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2025-12-13",
+   "title": "晚上发布会成功，她发现场照片给他，他说「你发光」",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-12-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "summary": "晚上发布会成功，她发现场照片给他，他说「你发光」，她笑。",
+   "details": "发布会成，她发照片。他「你发光」。她「你该看回放」。他「看十遍」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-167",
+   "day_key": "2025-12-13",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2025-12-13",
+   "title": "后来发布会带来用户增长，一月用户破五十万",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-12-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "东京的公寓（她的住处）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "后来发布会带来用户增长，1月15日用户破五十万，她想起那晚照片。",
+   "details": "1月15日五十万，她想起发布会那晚。团队截图发群，她回「继续」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-168",
+   "day_key": "2026-06-27",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2026-06-27",
+   "title": "上午她在老屋帮奶奶煮酸辣粉",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-27",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "灶房",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "summary": "回国婚后上午她在老屋帮奶奶煮酸辣粉，奶奶说她「酸得不对」。",
+   "details": "奶奶煮酸辣粉，她放醋多，奶奶「酸得不对」。她试两遍，奶奶「像样」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-169",
+   "day_key": "2026-06-27",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2026-06-27",
+   "title": "下午公司周会（东京时间），她让副手代持",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-27",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "家（沈家木房与院坝）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "下午公司周会（东京时间），她让副手代持，东京那边发文字纪要。",
+   "details": "周会她让副手代持，东京发文字纪要。爷爷在院坝喊「沫沫，来走走」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-170",
+   "day_key": "2026-06-27",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2026-06-27",
+   "title": "她选择陪爷爷在院坝走走，没参加周会",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-27",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "家（沈家木房与院坝）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "summary": "她选择陪爷爷在院坝走走，没参加周会，周会纪要晚上补看。",
+   "details": "她陪爷爷院坝走，爷爷腿慢，她扶着。走两圈，爷爷讲合作社。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-170",
+    "gave_up": "BIO-EVT-PAR-169",
+    "reason": "周会可代持，爷爷腿慢，想着多陪走一趟",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "周会纪要晚上补看，她陪爷爷走了两圈",
+    "gain": "爷爷讲「合作社」旧事，她录音记进产品笔记「口述历史」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-169",
+     "relation_type": "PREVENTS",
+     "causal_strength": "NECESSARY",
+     "explanation": "选了陪爷爷走走，周会就没参加（副手代持）",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-PAR-171",
+     "relation_type": "ENABLES",
+     "causal_strength": "POSSIBLE",
+     "explanation": "爷爷的口述史让她想到阅读软件也能装口述历史",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-171",
+   "day_key": "2026-06-27",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2026-06-27",
+   "title": "晚上爷爷讲「合作社」旧事，她录音记进产品笔记",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-27",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "火铺（火塘）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "summary": "晚上爷爷讲「合作社」旧事，她录音，记进产品笔记「口述历史」：阅读也该装口述历史，标记「待评估」。",
+   "details": "爷爷火铺边讲，她手机录音。笔记写「口述历史模块，待评估」。她想想，「爷爷的故事值得装」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-172",
+   "day_key": "2026-11-21",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2026-11-21",
+   "title": "上午公司开外包评测项目启动会，十二月交",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "家（沈家木房与院坝）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "年底冲刺前上午公司开外包评测项目启动会，十二月交，她接了。",
+   "details": "启动会定十二月交，她接「评测报告」。团队三人。她想想「能挣」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-173",
+   "day_key": "2026-11-21",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2026-11-21",
+   "title": "下午她选择赶外包项目进度，没去县医院陪爷爷复查",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "家（沈家木房与院坝）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "下午她选择赶外包进度，没去县医院陪爷爷复查，想着「晚上视频」。",
+   "details": "复查约的周五，她想着「下午赶进度，晚上视频爷爷」。复查奶奶陪。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-173",
+    "gave_up": "BIO-EVT-PAR-174",
+    "reason": "外包十二月交，想着复查周五，下午赶进度，晚上视频",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "爷爷等到中午问她「回来不」，奶奶一个人陪复查，她晚上视频哭了",
+    "gain": "她答应「下次必陪」，后来把「陪爷爷复查」写进年底清单最上面",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-174",
+     "relation_type": "PREVENTS",
+     "causal_strength": "NECESSARY",
+     "explanation": "选了赶外包进度，就没去陪复查",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-CAR-073",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "POSSIBLE",
+     "explanation": "爷爷后来12月4日真住进监护室，她没想到会那样",
+     "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+     "to_event_id": "BIO-EVT-CAR-075",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "「下次必陪」后，12月6日年底清单最上面写了「陪爷爷复查」",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-174",
+   "day_key": "2026-11-21",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2026-11-21",
+   "title": "答应陪爷爷去县医院复查，她没去",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_label": "家（沈家木房与院坝）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "summary": "答应陪爷爷去县医院复查，她没去，奶奶一个人陪，爷爷等到中午问她「回来不」。",
+   "details": "奶奶陪复查，爷爷等中午，问「回来不」。奶奶电话「你爷爷问」。她「奶奶我赶完这点」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-175",
+   "day_key": "2026-11-21",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2026-11-21",
+   "title": "晚上她视频爷爷，爷爷说「工作要紧」，她哭了",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_label": "家（沈家木房与院坝）",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "summary": "晚上她视频爷爷，爷爷说「工作要紧，爷爷好」，她哭了，答应「下次必陪」。",
+   "details": "视频里爷爷「工作要紧」。她哭「下次必陪」。爷爷「好，好」。挂了电话她记「下次必陪」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-176",
+   "day_key": "2026-12-04",
+   "sequence_in_day": 1,
+   "parallel_group": "BIO-DAY-2026-12-04",
+   "title": "下午她正在开公司视频会，接到电话说爷爷进了监护室",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "家（沈家木房与院坝）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "爷爷住院日下午她正在开公司视频会，电话来说爷爷进了德江县医院监护室。",
+   "details": "视频会开一半，电话响。奶奶声音「你爷爷喘不上气」。她退出会议，拿车钥匙。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-PAR-177",
+   "day_key": "2026-12-04",
+   "sequence_in_day": 2,
+   "parallel_group": "BIO-DAY-2026-12-04",
+   "title": "她选择先开车去县医院，视频会后半段没开完",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_label": "德江县（青龙街道一带）",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "她选择先开车去县医院，视频会后半段没开完，路上闯了一个黄灯。",
+   "details": "车开快，黄灯闯了。视频会「结论发你」。团队没人怪。她想到「会没爷爷重要」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "tradeoff": {
+    "chose": "BIO-EVT-PAR-177",
+    "gave_up": "BIO-EVT-PAR-176",
+    "reason": "爷爷进监护室，会可退出，医院不能等",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "consequence": {
+    "outcome": "视频会后半段没开完，结论团队发她，没人怪",
+    "gain": "爷爷当晚好转，她想到「没有会比重病的人重要」",
+    "reality_mode": "FICTIONAL_CANON"
+   },
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-PAR-176",
+     "relation_type": "PREVENTS",
+     "causal_strength": "NECESSARY",
+     "explanation": "选了先开车去医院，视频会后半段就没开完",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-178",
+   "day_key": "2026-12-04",
+   "sequence_in_day": 3,
+   "parallel_group": "BIO-DAY-2026-12-04",
+   "title": "晚上她在走廊用电脑改了两页文档，给金华的他打电话",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "德江县人民医院",
+   "domain": "WORK_INDEPENDENCE",
+   "life_stage": "EARLY_ADULT",
+   "summary": "晚上爷爷好转，她坐在走廊塑料椅上改了两页文档，给在金华的他打电话。",
+   "details": "走廊塑料椅，电脑改文档。电话他「爷爷咋样」她「好点了」。他「我请假」她「不用」。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "causal_links": [
+    {
+     "to_event_id": "BIO-EVT-CAR-075",
+     "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY",
+     "explanation": "经这一晚，年底清单最上面写「陪爷爷复查」",
+     "reality_mode": "FICTIONAL_CANON"
+    }
+   ]
+  },
+  {
+   "event_id": "BIO-EVT-PAR-179",
+   "day_key": "2026-12-04",
+   "sequence_in_day": 4,
+   "parallel_group": "BIO-DAY-2026-12-04",
+   "title": "深夜他来电睡不着，她说「那你闭眼」，挂了天快亮",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_label": "德江县人民医院",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "summary": "深夜他来电睡不着，她说「那你闭眼」，两人聊到天快亮，她坐走廊。",
+   "details": "凌晨电话他「睡不着」。她「那你闭眼」。他「闭上更清楚」。她压低声音。挂了天快亮。",
+   "salience": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  }
+ ]
+}

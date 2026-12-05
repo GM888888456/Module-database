@@ -28,7 +28,7 @@
   "macro_stage_slots": 81,
   "monthly_slots": 307,
   "monthly_retrieval_points": 5526,
-  "daily_calendar_days": 9327,
+  "daily_calendar_days": 9357,
   "age_25_daily_capture_days": 196,
   "education_period_slots": {
    "primary": 12,
@@ -43,13 +43,23 @@
   "authorized_biography": {
    "people": 146,
    "places": 110,
-   "events": 611,
-   "routines": 27,
+   "events": 790,
+   "event_routines": 27,
    "memories": 490,
-   "facts": 370,
-   "edges": 353,
+   "facts_shard": 370,
+   "relationship_edges": 353,
    "documents": 21,
-   "note": "用户授权生成；reality_mode=FICTIONAL_CANON/USER_ASSERTED。"
+   "knowledge_items": 101,
+   "life_skills": 55,
+   "communication": 30,
+   "food": 37,
+   "interests": 21,
+   "geography": 35,
+   "profiles_total": 279,
+   "parallel_days": 47,
+   "causal_links": 75,
+   "daily_calendar_days": 9357,
+   "note": "B12 深化：并行日/因果链、知识来源渠道、地理、润色回答契约；全部 FICTIONAL_CANON/USER_ASSERTED，不冒充现实取证。"
   }
  },
  "batches": [
@@ -838,6 +848,77 @@
     "reality_mode": "FICTIONAL_CANON（生成）/USER_ASSERTED（用户直接给出）",
     "bbox_to_note": "个人场景记忆从 0 增加到 490 条，但全部是授权虚构设定，不得当作现实取证；UNKNOWN 槽位仍保留。"
    }
+  },
+  {
+   "id": "B12_BIOGRAPHY_DEEPENING",
+   "label": "授权经历深化：并行日/因果链、知识来源渠道、地理、润色回答闭环（1024 项目）",
+   "status": "COMPLETED_LOADED_VERIFIED",
+   "scope": [
+    "一天多事件并行、为 B 放弃 A 的取舍与因果链（后果+收获）",
+    "知识来源渠道：课本/刷视频/朋友说/自己学/传闻/官方",
+    "生活常识、交流方式（德江方言例句）、饮食偏好、兴趣爱好",
+    "她到过的地方地理位置（区域/地形/气候/地标/距离/获知渠道）",
+    "检索→LLM→润色→落库→发送闭环与润色回答持久化契约",
+    "日历扩展到 2026-12-31 以对齐近期事件；月度网格保持 2026-12-01"
+   ],
+   "primary_files": [
+    "seed/life_history/authorized_biography/events_parallel.json",
+    "seed/life_history/authorized_biography/knowledge_school.json",
+    "seed/life_history/authorized_biography/geography.json",
+    "docs/RETRIEVAL_AND_POLISHED_ANSWER.md"
+   ],
+   "deliverables": [
+    "events_parallel.json（179 事件/47 并行日/35 取舍/75 因果链）",
+    "knowledge_school.json（101 条，含 source_channel）",
+    "life_skills.json（55）/communication.json（30）/food.json（37）/interests_detail.json（21）",
+    "geography.json（35）",
+    "src/amo_data/bootstrap_authorized_biography.py（因果链/并行关系/画像画像写入）",
+    "docs/RETRIEVAL_AND_POLISHED_ANSWER.md + tests/test_polished_answer_persistence_contract.py"
+   ],
+   "acceptance": [
+    "并行日≥2事件/天、≥40%含取舍、因果链三段式（取舍+后果+收获）具体",
+    "知识来源渠道覆盖课本/视频/朋友/自学/传闻/官方",
+    "地理知识含区域/地形/气候/地标/模糊坐标/获知渠道",
+    "润色回答契约零迁移落库（memory_type=ASSISTANT_RESPONSE、GROWTH、TOOL_OBSERVED、幂等）",
+    "日历对齐：B12 事件（至2026-12-06）落在日历区间内",
+    "loader 幂等：二次执行全部计数为 0"
+   ],
+   "completion_report": {
+    "completed_at": "2026-12-06",
+    "dataset_counts": {
+     "events_total": 790,
+     "parallel_events": 179,
+     "parallel_days": 47,
+     "tradeoff_days": 35,
+     "causal_links": 75,
+     "knowledge_items": 101,
+     "life_skills": 55,
+     "communication": 30,
+     "food": 37,
+     "interests": 21,
+     "geography": 35,
+     "profiles_total": 279
+    },
+    "database_first_run": {
+     "timeline_events": 817,
+     "event_people": 1888,
+     "facts": 649,
+     "memories": 490,
+     "causal_links": 75,
+     "concurrent_relations": 255,
+     "profile_facts": 279,
+     "profile_documents": 279,
+     "retrieval_documents": 1861,
+     "coverage_cells_updated": 41,
+     "period_coverage_updated": 190,
+     "day_event_links": 589,
+     "missing_calendar_days": 2
+    },
+    "idempotency": "第二次执行 22 项计数全部为 0",
+    "missing_calendar_days_note": "2 条为墨辞烟出生前事件（2000-11-05、2000-12-20），早于沈心沫日历起点 2001-05-20，属预期，不强行挂历。",
+    "tests": "完整 pytest 493 passed / 0 failed / 0 skipped（一次性 PostgreSQL 16，未加载授权数据集时）",
+    "human_likeness": "方言例句、感官细节、不完美记忆（『其实是在摔，只是刚好摔进她怀里』）、取舍的具体后果与收获；AI 腔填充词扫描 0 命中。"
+   }
   }
  ],
  "context_budget_policy": {
@@ -1006,7 +1087,8 @@
    "B08": "STRUCTURE_CREATED_FACTS_PENDING",
    "B09": "STRUCTURE_CREATED_FACTS_PENDING",
    "B10": "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING",
-   "B11": "COMPLETED_LOADED_VERIFIED"
+   "B11": "COMPLETED_LOADED_VERIFIED",
+   "B12": "COMPLETED_LOADED_VERIFIED"
   },
   "completed_subtasks": [
    "完成跨模型家庭事件参与者与接触档案引用审计；外公外婆直接接触仅关联其到访贾村事件，不推断每次春节/暑假均在场。",
@@ -1034,7 +1116,11 @@
    "授权生成并落库完整虚构人生经历：146 人物、110 地点、611 事件、27 项循环惯例、490 条第一人称记忆、370 事实、353 关系边、21 篇叙事文档。",
    "实现 bootstrap_authorized_biography 幂等 loader：确定性 UUID、GROWTH/APPEND_ONLY、reality_mode、自然日链接、覆盖账本单向更新；二次执行全部为 0。",
    "建立记忆衰减模型：以贾村村大顶组为原点，7 个距离带保留率单调下降，叠加时间衰减与闪光灯记忆例外，地点坐标全部 ±1-5km 模糊化。",
-   "新增契约测试（10 项）与 PostgreSQL 集成测试（事务回滚），全套测试 492 passed。"
+   "新增契约测试（10 项）与 PostgreSQL 集成测试（事务回滚），全套测试 492 passed。",
+   "B12：并行日 179 事件/47 天/35 取舍/75 因果链（含跨分片因果）；知识来源渠道 101 条（课本/视频/朋友/自学/传闻/官方）；生活常识 55、交流 30、饮食 37、兴趣 21、地理 35。",
+   "B12：日历扩展到 2026-12-31（9357 天）对齐近期事件；月度网格保持 2026-12-01；修复 monthly cutoff 误改。",
+   "B12：定义检索→LLM→润色→落库→发送闭环与润色回答持久化契约（memory_type=ASSISTANT_RESPONSE、GROWTH、TOOL_OBSERVED、幂等、provenance），零迁移。",
+   "B12：loader 写因果链与 CONCURRENT_WITH 并行关系；修复并发关系 owner 校验 bug；二次执行全 0；完整 pytest 493 passed。"
   ],
   "validation": {
    "passed": 481,
@@ -1094,9 +1180,10 @@
    "world/knowledge 端点目前只有静态契约测试，缺少 live HTTP+PG 集成测试。",
    "生产网络 amo_data_internal 实测 Internal=false，与仓库 compose 的 internal:true 声明存在配置漂移，待运维决定是否收敛。",
    "授权生成内容均为虚构设定（FICTIONAL_CANON），不能作为现实取证；如需现实版本须用户逐条确认来源。",
-   "生产部署尚未加载 B11 数据集（等待本次提交合并后执行 bootstrap）。"
+   "B12 生产加载与检索验证（并行日/知识渠道/地理记录）待本次合并部署后执行。",
+   "Terminal/AstrBot 插件接入检索→LLM→润色回答闭环（独立显式步骤，见 E3）。"
   ],
-  "next_step": "提交并推送本轮修复（覆盖账本seed→DB一致性、运行角色最小权限、迁移目录歧义fail-loud、文档真实性），在一次性 PostgreSQL 16 上复跑全量测试；合并到 main 后重建部署镜像并复跑 bootstrap（预期新增 2 个早期 FAMILY_HOME 确认格）。",
+  "next_step": "提交并推送 B12，合并 main 后重建部署镜像并加载授权数据集（含并行日/知识渠道/地理），验证检索与幂等；随后按 E3 报告推进 Terminal 插件接入检索→润色回答闭环。",
   "independent_audit": {
    "mainline": "amo/reports/E1_mainline_independent_audit.md",
    "docs": "amo/reports/E2_docs_truth_audit.md",
@@ -1269,6 +1356,41 @@
    },
    "production_migration": "B11_LOAD_PENDING_AFTER_MERGE",
    "note": "用户明确授权自主生成虚构人生经历；loader 首跑成功、二跑全 0；全部内容标记 FICTIONAL_CANON/USER_ASSERTED。"
+  },
+  {
+   "date": "2026-12-06",
+   "result": "B12_BIOGRAPHY_DEEPENING_PARALLEL_CAUSALITY_KNOWLEDGE_GEOGRAPHY_POLISHED_ANSWER",
+   "dataset": {
+    "events": 790,
+    "parallel_events": 179,
+    "parallel_days": 47,
+    "tradeoffs": 35,
+    "causal_links": 75,
+    "knowledge": 101,
+    "skills": 55,
+    "communication": 30,
+    "food": 37,
+    "interests": 21,
+    "geography": 35,
+    "profiles": 279
+   },
+   "database_first_run": {
+    "timeline_events": 817,
+    "memories": 490,
+    "causal_links": 75,
+    "concurrent_relations": 255,
+    "profile_facts": 279,
+    "retrieval_documents": 1861
+   },
+   "idempotency": "second run all zero",
+   "tests": {
+    "passed": 493,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "fresh PostgreSQL 16, biography not loaded"
+   },
+   "production_migration": "B12_LOAD_PENDING_AFTER_MERGE",
+   "note": "用户授权深化：并行日/因果链、知识来源渠道、地理、润色回答闭环（1024 项目）；日历对齐 2026-12-31；493 tests passed。"
   }
  ]
 }

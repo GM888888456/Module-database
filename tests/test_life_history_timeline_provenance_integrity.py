@@ -13,10 +13,10 @@ def test_timeline_count_fields_have_distinct_semantics_and_match_actual_arrays()
     dimensions = len(seed["retrieval_dimensions"])
     assert macro == seed["total_period_slots"] == 81
     assert months == seed["monthly_period_slots"] == 307
-    assert days == 9327
+    assert days == 9357
     assert months * dimensions == seed["total_retrieval_points"] == 5526
-    assert macro + months + days == seed["total_capture_positions"] == 9715
-    assert seed["granularity_model"]["daily_calendar_axis"].endswith("2026-12-01（首尾包含）")
+    assert macro + months + days == seed["total_capture_positions"] == 9745
+    assert seed["granularity_model"]["daily_calendar_axis"].endswith("2026-12-31（首尾包含）")
     assert "2027-05-19" not in json.dumps(seed, ensure_ascii=False)
     assert "312个月" not in json.dumps(seed, ensure_ascii=False)
     assert "5616" not in json.dumps(seed, ensure_ascii=False)
