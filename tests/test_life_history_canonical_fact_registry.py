@@ -13,8 +13,8 @@ def test_canonical_registry_preserves_all_source_records_and_provenance():
     facts = registry["facts"]
     event_facts = [fact for fact in facts if fact["source_event_id"] is not None]
     context_facts = [fact for fact in facts if fact["source_event_id"] is None]
-    assert len(facts) == 19
-    assert len(event_facts) == len(source_ids) == 16
+    assert len(facts) == 26
+    assert len(event_facts) == len(source_ids) == 23
     assert len(context_facts) == 3
     assert {fact["source_event_id"] for fact in event_facts} == source_ids
     for fact in event_facts:
