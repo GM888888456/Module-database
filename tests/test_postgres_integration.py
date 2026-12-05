@@ -933,8 +933,8 @@ async def test_storage_budget_enforces_partition_capacity_and_protects_policy():
                 WHERE partition = 'GROWTH'
                 """
             )
-            async with owner.transaction():
-                with pytest.raises(asyncpg.PostgresError):
+            with pytest.raises(asyncpg.PostgresError):
+                async with owner.transaction():
                     await owner.execute(
                         """
                         INSERT INTO entities(
