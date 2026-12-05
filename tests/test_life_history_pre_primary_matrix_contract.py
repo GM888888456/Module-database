@@ -67,3 +67,21 @@ def test_pre_primary_matrix_has_720_prompts_and_no_false_personal_events():
     assert sum(len(cell["dimensions"]) for period in data["periods"] for cell in period["cells"]) == 720
     assert data["completeness"]["confirmed_personal_scene_facts"] == 0
     assert data["completeness"]["unknown_cells"] == 114
+
+
+
+def test_unassigned_pre_primary_context_anchors_resolve_to_canonical_facts():
+    stage = json.loads((LIFE / "stages/pre_primary.json").read_text(encoding="utf-8"))
+    matrix = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
+    registry = json.loads((LIFE / "canonical_fact_registry.json").read_text(encoding="utf-8"))
+    ledger = json.loads((LIFE / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8"))
+    facts = {x["fact_id"]: x for x in registry["facts"]}
+    events = {x["event_id"] for x in ledger["events"]}
+    expected = {"EXP-017", "EXP-018", "EXP-019", "EXP-020", "EXP-022", "EXP-023"}
+    for collection in (stage["unassigned_childhood_anchors"], matrix["shared_unassigned_anchors"]):
+        assert {x["source_event_id"] for x in collection} == expected
+        for item in collection:
+            fact = facts[item["canonical_fact_ref"]]
+            assert fact["source_event_id"] == item["source_event_id"]
+            assert item["source_event_id"] in events
+            assert item["period_assignment"] == "AGE_0_TO_5_CONTEXT_ONLY"
