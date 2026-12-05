@@ -6374,37 +6374,55 @@
       "source_event_id": "EXP-019",
       "domain_id": "FESTIVALS_AND_RITUALS",
       "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
-      "note": "春节父母返家属于0–5岁阶段背景，具体年度和日期未逐一确认。"
+      "note": "春节父母返家属于0–5岁阶段背景，具体年度和日期未逐一确认。",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-020",
       "domain_id": "GRANDPARENT_CONTACT",
       "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
-      "note": "春节拜年涉及外公外婆及其他亲戚；具体人员和每次往来未逐一确认。"
+      "note": "春节拜年涉及外公外婆及其他亲戚；具体人员和每次往来未逐一确认。",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-017",
       "domain_id": "FAMILY_HOME",
       "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
-      "note": "主要照料者已确认是父系祖父母，但未按单岁定位"
+      "note": "主要照料者已确认是父系祖父母，但未按单岁定位",
+      "canonical_fact_ref": "FACT-FAMILY-CARE-001",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-018",
       "domain_id": "FAMILY_HOME",
       "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
-      "note": "父母佛山务工是0–5岁阶段背景，起止时间未知"
+      "note": "父母佛山务工是0–5岁阶段背景，起止时间未知",
+      "canonical_fact_ref": "FACT-FAMILY-WORK-001",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-022",
       "domain_id": "GRANDPARENT_CONTACT",
       "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
-      "note": "暑假偶尔探望外公外婆，逐年场次未知"
+      "note": "暑假偶尔探望外公外婆，逐年场次未知",
+      "canonical_fact_ref": "FACT-FAMILY-SUMMER-VISITS-001",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-023",
       "domain_id": "GRANDPARENT_CONTACT",
       "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
-      "note": "外公外婆偶尔到贾村看望，逐年场次未知"
+      "note": "外公外婆偶尔到贾村看望，逐年场次未知",
+      "canonical_fact_ref": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     }
   ],
   "evidence_contract": {
