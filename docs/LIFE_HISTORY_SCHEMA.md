@@ -183,3 +183,19 @@ A life-history memory is not restricted to an event the subject personally exper
 - Each claim's verification/confidence is separate from the source reliability and acquisition channel. A high-reliability source does not automatically make every interpretation true.
 
 Retrieval should present the memory content together with its perspective and provenance, so the model can phrase it correctly (e.g. “I was there”, “X told me”, “I read about it”, “I found a public record”, or “I infer this from several clues”).
+
+
+## Confirmed experience-ledger ingestion
+
+`seed/life_history/shen_xinmo_experience_ledger.json` is the source-backed event index for the confirmed 0–25 biography anchors. The bootstrap now projects each record into `timeline_events` and its derived retrieval document, then links:
+
+- event time bounds in `life_history_event_time_bounds`;
+- person-only participation roles in `life_history_event_people` (organizations/products remain ordinary event participants);
+- chronology/context relations in `life_history_event_causality`, with `causal_strength=UNKNOWN` unless actual causal evidence is supplied;
+- chat source records in `life_history_knowledge_sources`;
+- per-event, per-source acquisition records in `life_history_memory_acquisitions`;
+- support links in `life_history_event_source_links`.
+
+The 16 current ledger records include one compound summary (EXP-008) plus its two separately retrievable age-25 components (EXP-015 return, EXP-016 marriage). This is a record count, not 16 independent real-world occurrences. Chat-sourced information is SECOND_HAND relative to 沈心沫; the informant is not automatically a witness, and no first-person recollection is fabricated. Source reliability and user-confirmation status remain separate dimensions.
+
+The bootstrap is idempotent and rejects seed drift rather than silently overwriting existing event/source records. Unknown dates remain null; age-only milestones retain an age label. The 034 migration makes causal-cycle validation safe for INSERT and UPDATE operations.
