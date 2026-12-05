@@ -9,6 +9,7 @@ from io import BytesIO
 from pathlib import PurePath
 from xml.etree import ElementTree
 
+import jieba
 from pypdf import PdfReader
 
 
@@ -152,6 +153,18 @@ def extract_document(file_name: str, raw: bytes) -> ExtractedDocument:
     )
 
 
+def tokenize_local_text(text: str) -> list[str]:
+    """Tokenize Chinese and mixed-language text locally; never downloads a model."""
+    tokens = []
+    seen = set()
+    for raw_token in jieba.cut_for_search(text, HMM=False):
+        token = re.sub(r"[^0-9A-Za-z_\\u4e00-\\u9fff]+", "", raw_token).strip()
+        if token and token not in seen:
+            seen.add(token)
+            tokens.append(token)
+    return tokens
+
+
 def chunk_document(document: ExtractedDocument):
     chunks = []
     global_offset = 0
@@ -178,6 +191,7 @@ def chunk_document(document: ExtractedDocument):
                     "character_start": global_offset + start,
                     "character_end": global_offset + end,
                     "content": piece,
+                    "search_text": " ".join(tokenize_local_text(piece)),
                 })
                 index += 1
             if end >= len(text):
