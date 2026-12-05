@@ -199,3 +199,5 @@ Retrieval should present the memory content together with its perspective and pr
 The 16 current ledger records include one compound summary (EXP-008) plus its two separately retrievable age-25 components (EXP-015 return, EXP-016 marriage). This is a record count, not 16 independent real-world occurrences. Chat-sourced information is SECOND_HAND relative to 沈心沫; the informant is not automatically a witness, and no first-person recollection is fabricated. Source reliability and user-confirmation status remain separate dimensions.
 
 The bootstrap is idempotent and rejects seed drift rather than silently overwriting existing event/source records. Unknown dates remain null; age-only milestones retain an age label. The 034 migration makes causal-cycle validation safe for INSERT and UPDATE operations.
+
+知识归属另有独立字段：`knowledge_holder=PROJECT` 与 `acquisition_context=PROJECT_INGESTION` 表示 Amo/项目从用户聊天获得这条资料，不代表沈心沫本人当时知道或经历了“被告知”。将来只有在确认她本人从朋友处获知、自己搜索或阅读资料时，才建立 `knowledge_holder=SUBJECT` 的相应 acquisition；信息提供者、事件见证者和主体本人必须分别标记。
