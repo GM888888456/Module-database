@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -58,3 +59,14 @@ def test_unknown_dates_and_user_supplied_provenance_are_preserved():
         assert fact["source_ref"]
         assert fact["verification"] == "USER_CONFIRMED"
     assert any("第一人称回忆" in rule for rule in registry["integrity_rules"])
+
+
+def test_registry_is_pinned_to_exact_git_blob_of_experience_ledger():
+    ledger_bytes = (LIFE / "shen_xinmo_experience_ledger.json").read_bytes()
+    git_blob = b"blob " + str(len(ledger_bytes)).encode("ascii") + b"\\0" + ledger_bytes
+    expected = hashlib.sha1(git_blob).hexdigest()
+    registry = json.loads((LIFE / "canonical_fact_registry.json").read_text(encoding="utf-8"))
+    assert registry["source_ledger_blob_sha"] == expected
+    for fact in registry["facts"]:
+        assert fact["knowledge_holder"] == "PROJECT"
+        assert fact["acquisition_context"] == "PROJECT_INGESTION"
