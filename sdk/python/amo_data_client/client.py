@@ -191,6 +191,19 @@ class AmoDataClient:
     async def get_local_document_metadata(self, document_id: str) -> dict[str, Any]:
         return await self._request("GET", f"/v1/knowledge/local-documents/{document_id}")
 
+    async def get_local_document_chunks(
+        self, document_id: str, *, offset: int = 0, limit: int = 50
+    ) -> dict[str, Any]:
+        return await self._request(
+            "GET",
+            f"/v1/knowledge/local-documents/{document_id}/chunks",
+            params={"offset": offset, "limit": limit},
+        )
+
+    async def create_local_knowledge_term(self, **term: Any) -> dict[str, Any]:
+        """Add a permission-scoped, source-backed local synonym."""
+        return await self._request("POST", "/v1/knowledge/local-terms", json=term)
+
     async def create_schedule(self, **schedule: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/schedules", json=schedule)
 
