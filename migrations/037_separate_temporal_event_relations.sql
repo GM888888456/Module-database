@@ -35,9 +35,14 @@ CREATE TABLE life_history_event_relations (
         OR
         (relation_type NOT IN ('CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS')
             AND directionality = 'DIRECTED')
-    ),
-    UNIQUE(owner_entity_id, from_event_id, to_event_id, relation_type)
+    )
 );
+
+-- New edges are unique by semantic pair. Migrated legacy edges retain separate
+-- rows so every original evidence record and legacy ID remains recoverable.
+CREATE UNIQUE INDEX uq_life_history_event_relations_new_edge
+    ON life_history_event_relations(owner_entity_id, from_event_id, to_event_id, relation_type)
+    WHERE legacy_causality_id IS NULL;
 
 -- Move legacy temporal/contextual/associative edges without losing their provenance.
 INSERT INTO life_history_event_relations(
