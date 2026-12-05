@@ -96,4 +96,14 @@ The LLM receives only topic-relevant evidence, a compact source/uncertainty summ
 
 ## Rollout boundary
 
-Migration 018 is development-only. It must be validated against a fresh disposable PostgreSQL 16 database and integration tests before production rollout. No production migration, bootstrap or Terminal deployment is implied by this document.
+Migrations 018–021 are development-only. It must be validated against a fresh disposable PostgreSQL 16 database and integration tests before production rollout. No production migration, bootstrap or Terminal deployment is implied by this document.
+
+
+## API and permission contract
+
+- Read acquisition routes: GET /v1/knowledge/acquisition-routes with data:read and a matching data:read:domain:<domain> scope (or data:read:all).
+- Register a source, world profile, concept, claim, interpretation or learning log: the data:write:knowledge scope plus the narrow data:write:domain:<domain> scope.
+- Non-private visibility additionally requires the corresponding visibility write scope.
+- Local search requires data:read and the requested domain read scope; it applies the caller's visibility envelope and excludes PROPOSED, REJECTED and SUPERSEDED records.
+- Learning logs default to PRIVATE. Group retrieval must never widen into private learning records.
+- Corrections append a successor record; the API never edits an existing source, claim, concept, world profile or interpretation in place.
