@@ -833,6 +833,47 @@ async def _bootstrap_daily_calendar(
     return len(rows)
 
 
+async def _bootstrap_calendar_sources(
+    conn: asyncpg.Connection,
+    *,
+    calendar_seed: dict[str, Any],
+) -> int:
+    """Persist the approved calendar source catalog without importing unverified dates."""
+    calendars = calendar_seed.get("calendars", [])
+    source_ref = "seed:shen_xinmo_calendar_sources:v1"
+    created = 0
+    for item in calendars:
+        code = item["calendar_code"]
+        source_data = item
+        existing = await conn.fetchrow(
+            """
+            SELECT region_code, title, source_data, source_ref
+            FROM life_history_calendar_sources
+            WHERE calendar_code = $1
+            """,
+            code,
+        )
+        if existing:
+            if (
+                existing["region_code"] != item["region_code"]
+                or existing["title"] != item["title"]
+                or _load_jsonb(existing["source_data"]) != source_data
+                or existing["source_ref"] != source_ref
+            ):
+                raise RuntimeError(f"calendar source catalog drift requires reviewed revision: {code}")
+            continue
+        await conn.execute(
+            """
+            INSERT INTO life_history_calendar_sources(
+                calendar_code, region_code, title, source_data, source_ref
+            ) VALUES($1,$2,$3,$4::jsonb,$5)
+            """,
+            code, item["region_code"], item["title"], _dump(source_data), source_ref,
+        )
+        created += 1
+    return created
+
+
 async def bootstrap_life_history(
     conn: asyncpg.Connection,
     seed: dict[str, Any],
@@ -840,6 +881,7 @@ async def bootstrap_life_history(
     wedding_seed: dict[str, Any] | None = None,
     timeline_seed: dict[str, Any] | None = None,
     personality_seed: dict[str, Any] | None = None,
+    calendar_sources_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -1199,6 +1241,10 @@ async def bootstrap_life_history(
         created["daily_calendar_days"] = await _bootstrap_daily_calendar(
             conn, owner_id=person_id, timeline_seed=timeline_seed,
         )
+        if calendar_sources_seed is not None:
+            created["calendar_sources"] = await _bootstrap_calendar_sources(
+                conn, calendar_seed=calendar_sources_seed,
+            )
 
         confirmed_coverage = [
             ("23_25", "RELATIONSHIPS"),
@@ -1270,9 +1316,10 @@ async def main() -> None:
     wedding_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_wedding.json").read_text(encoding="utf-8"))
     timeline_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8"))
     personality_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_personality.json").read_text(encoding="utf-8"))
+    calendar_sources_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_calendar_sources.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn)
     try:
-        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed)
+        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     finally:
         await conn.close()
