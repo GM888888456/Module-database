@@ -91,5 +91,37 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
         self.assertIn("乡", dates["1992-10"]["event"])
         self.assertIn("设镇", dates["2011-12-30"]["event"])
 
+    def test_geospatial_feature_layers_keep_scales_and_geometry_unknown(self):
+        data = self.load("geospatial_place_context_capture.json")
+        layers = {x["layer_id"]: x for x in data["geographic_feature_layers"]["layers"]}
+        self.assertEqual(len(layers), 4)
+        transport = layers["GEO-LAYER-TRANSPORT-CURRENT-CANDIDATES"]["features"]
+        self.assertEqual({x["name"] for x in transport}, {"326国道", "杭瑞高速公路（G56）"})
+        self.assertTrue(all(x["geometry"] is None for x in transport))
+        self.assertTrue(all(x["historical_status"] == "NOT_ESTABLISHED_FOR_2001_2007" for x in transport))
+
+    def test_township_terrain_and_school_context_is_not_projected_to_subject(self):
+        data = self.load("geospatial_place_context_capture.json")
+        layer = next(x for x in data["geographic_feature_layers"]["layers"] if x["layer_id"] == "GEO-LAYER-TOWNSHIP-REGIONAL-CONTEXT")
+        self.assertTrue(all(x["geometry"] is None for x in layer["features"]))
+        self.assertTrue(all("不得据此" in x["note"] or "不得" in x["note"] for x in layer["features"]))
+
+    def test_neighboring_villages_are_candidates_without_boundary_geometry(self):
+        data = self.load("geospatial_place_context_capture.json")
+        layer = next(x for x in data["geographic_feature_layers"]["layers"] if x["layer_id"] == "GEO-LAYER-NEIGHBOR-VILLAGE-CANDIDATES")
+        self.assertEqual(len(layer["features"]), 14)
+        self.assertTrue(all(x["geometry"] is None for x in layer["features"]))
+
+    def test_historical_map_acquisition_tasks_are_explicit_and_uncompleted(self):
+        data = self.load("geospatial_place_context_capture.json")
+        tasks = data["historical_map_acquisition_queue"]
+        self.assertEqual(len(tasks), 6)
+        self.assertTrue(all(x["status"] in {"NOT_ACQUIRED", "NOT_PERFORMED"} for x in tasks))
+
+    def test_current_transport_sources_do_not_claim_childhood_road_history(self):
+        data = self.load("geospatial_place_context_capture.json")
+        self.assertTrue(any("不得作为2001—2007年道路记忆" in x for x in data["historical_mapping_warning"]))
+        self.assertEqual(data["current_state"]["verified_road_geometries"], 0)
+
 if __name__ == "__main__":
     unittest.main()
