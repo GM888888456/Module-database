@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from typing import Annotated
 from uuid import UUID, uuid4
 
@@ -357,4 +358,99 @@ async def upsert_period_coverage(
         "event_ids": [str(item) for item in row["event_ids"]],
         "review_note": row["review_note"],
         "updated_at": row["updated_at"].isoformat(),
+    }
+
+
+@router.get("/calendar/{owner_entity_id}")
+async def get_daily_calendar(
+    owner_entity_id: UUID,
+    start_date: date,
+    end_date: date,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
+) -> dict:
+    """Return daily calendar rows with source-backed observances and linked personal events."""
+    _require_private_read(principal)
+    require_domain_scope(principal, "read", "life_history")
+    if end_date < start_date:
+        raise HTTPException(status_code=422, detail="invalid_calendar_date_range")
+    if (end_date - start_date).days > 365:
+        raise HTTPException(status_code=422, detail="calendar_range_exceeds_366_days")
+
+    async with database.connection() as conn:
+        exists = await conn.fetchval(
+            "SELECT EXISTS(SELECT 1 FROM entities WHERE id = $1 AND deleted_at IS NULL)",
+            owner_entity_id,
+        )
+        if not exists:
+            raise HTTPException(status_code=404, detail="owner_entity_not_found")
+        rows = await conn.fetch(
+            """
+            SELECT d.calendar_date, d.day_order, d.age_year, d.age_month_index,
+                   d.day_of_week, d.calendar_context, d.personal_memory_status,
+                   COALESCE((
+                       SELECT jsonb_agg(jsonb_build_object(
+                           'calendar_code', cp.calendar_code,
+                           'region_code', cp.region_code,
+                           'institution', cp.institution,
+                           'period_kind', cp.period_kind,
+                           'title', cp.title,
+                           'start_date', cp.start_date,
+                           'end_date', cp.end_date,
+                           'official_status', cp.official_status,
+                           'source_ref', cp.source_ref,
+                           'source_url', cp.source_url,
+                           'participation_status', dp.participation_status,
+                           'evidence_refs', dp.evidence_refs
+                       ) ORDER BY cp.start_date, cp.title)
+                       FROM life_history_calendar_day_periods dp
+                       JOIN life_history_calendar_periods cp ON cp.id = dp.calendar_period_id
+                       WHERE dp.calendar_day_id = d.id
+                   ), '[]'::jsonb) AS calendar_periods,
+                   COALESCE((
+                       SELECT jsonb_agg(jsonb_build_object(
+                           'event_id', e.id,
+                           'title', e.title,
+                           'narrative', e.narrative,
+                           'precision', e.precision,
+                           'start_at', e.start_at,
+                           'end_at', e.end_at,
+                           'time_label', e.time_label,
+                           'link_role', l.link_role,
+                           'time_precision', l.time_precision,
+                           'verification', e.verification,
+                           'source_ref', e.source_ref
+                       ) ORDER BY e.start_at NULLS LAST, e.title)
+                       FROM life_history_day_event_links l
+                       JOIN timeline_events e ON e.id = l.timeline_event_id
+                       WHERE l.calendar_day_id = d.id
+                   ), '[]'::jsonb) AS events
+            FROM life_history_calendar_days d
+            WHERE d.owner_entity_id = $1
+              AND d.calendar_date BETWEEN $2 AND $3
+            ORDER BY d.calendar_date
+            """,
+            owner_entity_id, start_date, end_date,
+        )
+
+    def decode_json(value):
+        return json.loads(value) if isinstance(value, str) else value
+
+    return {
+        "owner_entity_id": str(owner_entity_id),
+        "start_date": start_date.isoformat(),
+        "end_date": end_date.isoformat(),
+        "days": [
+            {
+                "date": row["calendar_date"].isoformat(),
+                "day_order": row["day_order"],
+                "age_year": row["age_year"],
+                "age_month_index": row["age_month_index"],
+                "day_of_week": row["day_of_week"],
+                "calendar_context": decode_json(row["calendar_context"]),
+                "personal_memory_status": row["personal_memory_status"],
+                "calendar_periods": decode_json(row["calendar_periods"]),
+                "events": decode_json(row["events"]),
+            }
+            for row in rows
+        ],
     }
