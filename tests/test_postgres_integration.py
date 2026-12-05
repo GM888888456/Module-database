@@ -502,14 +502,14 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "life_history_reference_indexes": 6,
             "public_context_sources": 4,
             "personality_traits": 14,
-            "timeline_events": 16,
-            "event_people": 22,
-            "event_time_bounds": 16,
+            "timeline_events": 23,
+            "event_people": 29,
+            "event_time_bounds": 23,
             "knowledge_sources": 6,
-            "memory_acquisitions": 23,
-            "event_source_links": 19,
+            "memory_acquisitions": 30,
+            "event_source_links": 26,
             "event_relations": 13,
-            "event_retrieval_documents": 16,
+            "event_retrieval_documents": 23,
             "day_event_links": 1,
             "monthly_periods": 307,
             "retrieval_points": 5526,
@@ -725,7 +725,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         assert unknown_period_cells == 727
         assert confirmed_period_cells == 2
         assert marriage_period_event_links == 2
-        assert timeline_count == 16
+        assert timeline_count == 23
         assert memory_count == 11
         event_people_count = await owner.fetchval(
             "SELECT count(*) FROM life_history_event_people WHERE owner_entity_id = $1",
@@ -755,8 +755,8 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "SELECT count(*) FROM life_history_event_relations WHERE owner_entity_id = $1",
             person_id,
         )
-        assert (event_people_count, time_bound_count, knowledge_source_count) == (22, 16, 6)
-        assert (acquisition_count, event_source_link_count) == (23, 19)
+        assert (event_people_count, time_bound_count, knowledge_source_count) == (29, 23, 6)
+        assert (acquisition_count, event_source_link_count) == (30, 26)
         assert causal_relation_count + temporal_relation_count == 13
         day_event_link_count = await owner.fetchval(
             "SELECT count(*) FROM life_history_day_event_links WHERE owner_entity_id = $1",
@@ -787,7 +787,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             """,
             person_id,
         )
-        assert project_scope_count == 23
+        assert project_scope_count == 30
         event_birth = await owner.fetchrow(
             "SELECT precision, start_at, end_at, time_label FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-010'",
             person_id,
