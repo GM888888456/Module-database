@@ -472,6 +472,9 @@ async def get_daily_calendar(
                                    'learned_at', ma.learned_at,
                                    'informant_id', ma.informant_entity_id,
                                    'informant_name', informant.canonical_name,
+                                   'informant_role', ma.informant_role,
+                                   'source_contributor_id', ks.source_entity_id,
+                                   'source_contributor_name', source_author.canonical_name,
                                    'source_kind', ks.source_kind,
                                    'source_name', ks.display_name,
                                    'source_uri', ks.canonical_uri,
@@ -486,6 +489,7 @@ async def get_daily_calendar(
                                JOIN life_history_memory_acquisitions ma ON ma.id = esl.acquisition_id
                                JOIN life_history_knowledge_sources ks ON ks.id = ma.source_id
                                LEFT JOIN entities informant ON informant.id = ma.informant_entity_id
+                               LEFT JOIN entities source_author ON source_author.id = ks.source_entity_id
                                WHERE esl.event_id = e.id
                            ), '[]'::jsonb),
                            'causal_links', COALESCE((
