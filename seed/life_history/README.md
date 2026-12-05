@@ -11,7 +11,7 @@ The relationship arc and complete Chinese wedding style are user-confirmed. The 
 
 The life-texture file is a capture and retrieval contract, not a list of experiences that have already happened. Its domain labels and prompts must never be turned into autobiographical facts. Unknown means not yet known, not absent. Stable habits require repeated evidence; skills distinguish exposure, independent ability and proficiency; generated candidates remain unconfirmed.
 
-- `shen_xinmo_experience_ledger.json`: source-backed index of nine already-confirmed life experiences, with time precision, participants, source pointers, unknown details and topic-based retrieval hints. It is a projection/index, not a new independent source of truth.
+- `shen_xinmo_experience_ledger.json`: source-backed index of 16 confirmed experience/background records, with time precision, participants, source pointers, unknown details and topic-based retrieval hints. It is a projection/index, not a new independent source of truth.
 
 - `shen_xinmo_personality.json`: 14 user-confirmed, context-sensitive personality and voice rules. It is immutable Foundation seed data; it is not a fixed phrase script. Real style examples are not fabricated.
 - `shen_xinmo_family_network.json` v2: identity resolution, three-generation kinship slots, village social categories, family-event and kinship-term capture contracts.
@@ -50,3 +50,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 字段语义严格区分：`total_period_slots`只表示宏观阶段；`total_retrieval_points`只表示月度检索提示；`total_capture_positions`才表示三种时间采集位置的合计。不得将旧版312个月、5,616检索点或2027-05-19日历边界混入当前版本。
 
 经验索引的每条记录分别保存事件发生时间（`time`）与项目获知/记录时间（`knowledge_acquisition`）。当前9条已确认经历均来自用户聊天提供的设定/事实，不代表沈心沫本人第一人称回忆。人物参与角色、事件关系和因果关系分别记录；证据不足时因果状态保持`NOT_ESTABLISHED`。共同背景、教育顺序和组织—产品归属不能自动解释为因果。
+
+经验索引当前包含16条来源支持的经历/背景记录：出生、家乡成长背景、学校阶段、青梅竹马与共同阅读、初中毕业升学分流、大学学习、语言能力、学习表现、创业与产品、25岁回国及婚姻等。EXP-008是回国与结婚的合并摘要，EXP-015与EXP-016是两个独立节点；统计事件链时不得把合并摘要重复算作第三个现实事件。学校阶段记录只确认学校经历，不代表已确认具体入学年份、班级或校内人物。
