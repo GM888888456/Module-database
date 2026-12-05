@@ -51,4 +51,5 @@ def test_schedule_verification_and_history_partition_sync_precede_accounting():
     assert "IF NEW.source_type = 'SCHEDULE' THEN" in migration
     assert "FROM schedules WHERE id = NEW.source_id" in migration
     assert "FROM retrieval_documents" in migration
-    assert "CREATE TRIGGER a_sync_period_coverage_history_partition" in migration
+    accounting = (ROOT / "migrations/040_complete_knowledge_storage_accounting.sql").read_text(encoding="utf-8")
+    assert "CREATE TRIGGER a_sync_period_coverage_history_partition" in accounting
