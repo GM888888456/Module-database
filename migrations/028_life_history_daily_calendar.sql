@@ -63,6 +63,9 @@ CREATE TABLE life_history_calendar_periods (
     source_ref text,
     source_url text,
     notes text NOT NULL DEFAULT '',
+    partition text NOT NULL DEFAULT 'GROWTH' CHECK (partition IN ('FOUNDATION','GROWTH')),
+    visibility text NOT NULL DEFAULT 'PRIVATE' CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
+    mutability text NOT NULL DEFAULT 'MUTABLE' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
     created_at timestamptz NOT NULL DEFAULT now(),
     CHECK (end_date >= start_date),
     UNIQUE(calendar_code, period_kind, title, start_date, end_date)
@@ -76,6 +79,9 @@ CREATE TABLE life_history_calendar_day_periods (
     participation_status text NOT NULL DEFAULT 'UNKNOWN'
         CHECK (participation_status IN ('UNKNOWN','NOT_PARTICIPATING','PARTICIPATED','USER_CONFIRMED')),
     evidence_refs text[] NOT NULL DEFAULT '{}',
+    partition text NOT NULL DEFAULT 'GROWTH' CHECK (partition IN ('FOUNDATION','GROWTH')),
+    visibility text NOT NULL DEFAULT 'PRIVATE' CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
+    mutability text NOT NULL DEFAULT 'MUTABLE' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
     PRIMARY KEY(calendar_day_id, calendar_period_id)
 );
 
@@ -84,6 +90,13 @@ BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_days
 FOR EACH ROW EXECUTE FUNCTION account_knowledge_storage();
 CREATE TRIGGER account_knowledge_storage_life_history_day_event_links
 BEFORE INSERT OR UPDATE OR DELETE ON life_history_day_event_links
+FOR EACH ROW EXECUTE FUNCTION account_knowledge_storage();
+
+CREATE TRIGGER account_knowledge_storage_life_history_calendar_periods
+BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_periods
+FOR EACH ROW EXECUTE FUNCTION account_knowledge_storage();
+CREATE TRIGGER account_knowledge_storage_life_history_calendar_day_periods
+BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_day_periods
 FOR EACH ROW EXECUTE FUNCTION account_knowledge_storage();
 
 CREATE TRIGGER protect_foundation_life_history_calendar_days
