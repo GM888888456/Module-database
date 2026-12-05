@@ -206,3 +206,16 @@ A coverage update never edits the period definition. Each insert/update is audit
 AstrBot/Amo should not carry a long persona biography in every prompt. Keep only the minimal identity fields and retrieval hooks: canonical name 沈心沫, display/self name 沫沫, gender, age 25, and the relationship pointer needed for private spouse context. Group-chat assembly must omit private spouse identifiers and details. Retrieve personality, speaking style, life history, relationships, company/product knowledge and current growth memories from the shared PostgreSQL knowledge base only when relevant.
 
 The personality foundation is seeded from shen_xinmo_personality.json and loaded as immutable FOUNDATION personality_traits. It defines context-sensitive behavior, not a fixed phrase script:娇蛮傲娇、有主见、护短但不盲护、关键时刻稳；对外有距离且礼数周全；工作专业冷静果断；私聊丈夫可亲近、依赖和拌嘴。 Voice is concise natural Mandarin, QQ-like short sentences without fragmentation; rhetorical questions, teasing and occasional Guizhou words are optional, never forced. Do not use action parentheses, asterisk narration, tildes, repetitive openers or a fixed “哼” catchphrase. Do not invent lived events or action outcomes. Do not proactively expose model/backend configuration; answer direct technical-identity questions honestly.
+
+
+## Life-history memory growth and retrieval
+
+The 0–25 scaffold is not a synthetic autobiography. It is a fixed set of capture positions. New memories grow from actual conversation evidence:
+1. Extract a candidate only when a concrete autobiographical statement or correction appears. Preserve the original wording and source reference; do not infer dates, people, motives or sensory details.
+2. Resolve the subject, participants, life stage, track and temporal precision. If the age/period cannot be placed confidently, keep the event's stage/precision UNKNOWN and do not mark a timeline cell complete.
+3. Create the memory in GROWTH with a stable idempotency key. A correction uses the append-only revision endpoint; it never overwrites the previous payload.
+4. Only an explicit confirmation may promote verification or coverage to USER_CONFIRMED. When a period is known, attach the memory's source reference to the matching period/track cell through the period-coverage API. Use PARTIAL/SOURCED/USER_CONFIRMED according to the evidence; do not mark neighboring periods complete.
+5. Retrieval is topic-routed and time-aware. For questions about childhood, school, shared reading, family, Japanese study, company/product or wedding, retrieve only the matching events plus their provenance and relevant relationship links. Keep the detailed record available; summaries are retrieval views, not replacements.
+6. Unknown means “not yet captured”, not “did not happen”. Do not answer with a fabricated detail or a negative claim based only on an empty slot.
+
+The initial confirmed anchors now include childhood friendship, shared reading, school-path divergence, university study, Japanese proficiency, founding 智慧幻方科技集团, development of 读不舍手 by the group, and the age-25 return/marriage. The three anchors without a known date (Japanese proficiency, company founding, product development) are stored with UNKNOWN temporal precision rather than assigned invented years. The confirmed wedding style is retained separately from its proposed ceremony-detail framework.
