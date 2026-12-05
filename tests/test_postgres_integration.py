@@ -497,6 +497,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "periods": 81,
             "period_track_cells": 729,
             "capture_templates": 63,
+            "pre_primary_capture_documents": 115,
             "public_context_sources": 4,
             "personality_traits": 14,
             "timeline_events": 16,
@@ -524,6 +525,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "periods": 0,
             "period_track_cells": 0,
             "capture_templates": 0,
+            "pre_primary_capture_documents": 0,
             "public_context_sources": 0,
             "personality_traits": 0,
             "timeline_events": 0,
@@ -631,6 +633,15 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "SELECT count(*) FROM retrieval_documents WHERE entity_ids @> ARRAY[$1]::uuid[]",
             person_id,
         )
+        pre_primary_doc_count = await owner.fetchval(
+            """
+            SELECT count(*) FROM retrieval_documents
+            WHERE owner_entity_id = $1
+              AND source_ref = 'seed:shen_xinmo_pre_primary_capture_matrix:v1'
+            """,
+            person_id,
+        )
+        assert pre_primary_doc_count == 115
         memory_count = await owner.fetchval(
             "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1",
             person_id,
