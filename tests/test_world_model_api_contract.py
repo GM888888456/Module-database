@@ -6,6 +6,7 @@ import pytest
 from pydantic import ValidationError
 
 from amo_data.main import app
+from amo_data.local_document_ingest import chunk_document, extract_document
 from amo_data.auth import Principal
 from amo_data.permissions import resolve_read_visibility
 from amo_data.world_routes import KnowledgeClaimCreate, KnowledgeConceptCreate, WorldProfileCreate, _LINKABLE_VISIBILITY
@@ -185,3 +186,39 @@ def test_source_search_uses_consistent_sql_parameter_positions():
     assert "title ILIKE $4 OR coalesce(publisher,'') ILIKE $4" in query
     assert "LIMIT $5" in query
     assert "publisher,'') ILIKE $5" not in query
+
+
+
+def test_local_document_import_and_search_routes_are_registered():
+    paths = {route.path for route in app.routes}
+    assert "/v1/knowledge/local-documents" in paths
+    assert "/v1/knowledge/local-search" in paths
+    assert "/v1/knowledge/local-documents/{document_id}" in paths
+
+
+def test_local_document_ingestion_is_deterministic_and_does_not_need_an_llm():
+    raw = "重庆位于中国西南地区。长江和嘉陵江在重庆主城区交汇。".encode("utf-8")
+    extracted = extract_document("geography.txt", raw)
+    chunks = chunk_document(extracted)
+    assert extracted.sha256
+    assert extracted.byte_size == len(raw)
+    assert extracted.parser_name == "python-stdlib-text"
+    assert len(chunks) == 1
+    assert "长江和嘉陵江" in chunks[0]["content"]
+
+
+def test_local_document_parser_rejects_unsupported_and_oversized_inputs():
+    with pytest.raises(ValueError, match="unsupported_document_type"):
+        extract_document("file.exe", b"not supported")
+    with pytest.raises(ValueError, match="document_exceeds_25_mib_limit"):
+        extract_document("large.txt", b"x" * (25 * 1024 * 1024 + 1))
+
+
+def test_local_corpus_migration_has_originals_chunks_and_local_indexes():
+    migration = (ROOT / "migrations/024_local_knowledge_corpus.sql").read_text(encoding="utf-8")
+    assert "original_bytes bytea NOT NULL" in migration
+    assert "knowledge_document_chunks" in migration
+    assert "USING gin(search_vector)" in migration
+    assert "gin_trgm_ops" in migration
+    assert "account_knowledge_storage()" in migration
+    assert "reject_knowledge_append_only_mutation()" in migration
