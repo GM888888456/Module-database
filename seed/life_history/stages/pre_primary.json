@@ -188,19 +188,35 @@
   "unassigned_childhood_anchors": [
     {
       "source_event_id": "EXP-019",
-      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。"
+      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-020",
-      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。"
+      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-022",
-      "reason": "已确认暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家，但具体年份、次数和单次场景未知；不分配到特定年龄年。"
+      "reason": "已确认暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家，但具体年份、次数和单次场景未知；不分配到特定年龄年。",
+      "canonical_fact_ref": "FACT-FAMILY-SUMMER-VISITS-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-023",
-      "reason": "已确认外公外婆偶尔到贾村看望沈心沫，但具体年份、次数和单次场景未知；不分配到特定年龄年。"
+      "reason": "已确认外公外婆偶尔到贾村看望沈心沫，但具体年份、次数和单次场景未知；不分配到特定年龄年。",
+      "canonical_fact_ref": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
     },
     {
       "source_event_id": "EXP-017",
