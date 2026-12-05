@@ -583,6 +583,19 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "SELECT count(*) FROM life_history_periods WHERE owner_entity_id = $1",
             person_id,
         )
+        canonical_fact_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_canonical_fact_registry WHERE owner_entity_id=$1",
+            person_id,
+        )
+        canonical_event_targets = await owner.fetchval(
+            "SELECT count(*) FROM life_history_canonical_fact_registry WHERE owner_entity_id=$1 AND timeline_event_id IS NOT NULL",
+            person_id,
+        )
+        canonical_context_targets = await owner.fetchval(
+            "SELECT count(*) FROM life_history_canonical_fact_registry WHERE owner_entity_id=$1 AND fact_id IS NOT NULL",
+            person_id,
+        )
+        assert (canonical_fact_count, canonical_event_targets, canonical_context_targets) == (26, 23, 3)
         university_period = await owner.fetchrow(
             """
             SELECT period_data, institution, precision
