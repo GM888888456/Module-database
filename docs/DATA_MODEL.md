@@ -114,3 +114,16 @@ Retrieval returns evidence and applicability metadata. The LLM chooses what is r
 Migration 012 adds explicit life stage, life track, event category and age-month coordinates to timeline and memory records. The `life_history_coverage` table tracks each age-band × life-track cell independently from actual events; coverage changes are copied to an append-only history table. The Python vocabulary is centralized in `amo_data.life_history`. User precision rules are PRE_PRIMARY=YEAR, PRIMARY/MIDDLE/HIGH=TERM, UNIVERSITY=MONTH and POST_25=DAY. Ages 23–25 remain unspecified until the user defines their precision; no precision is extrapolated.
 
 The initial profile seed is `seed/life_history/shen_xinmo.json`; the separate 63-cell checklist is `seed/life_history/shen_xinmo_coverage.json`. These are controlled bootstrap inputs, not automatic production writes. The profile seed records only confirmed facts and leaves unknown school years, classes, teachers, classmates, best friends, family members and official university major name empty. The coverage ledger's UNKNOWN cells are not memories.
+
+
+## Append-only memory revisions
+
+Growth memory corrections use a new `memory_items` row with `revision = previous.revision + 1` and `supersedes_id = previous.id`. The previous row is never rewritten. A `SUPERSEDED` verification event is appended in the same database transaction as the new memory and its retrieval projection. Retrieval resolves the latest verification event and excludes superseded records.
+
+Revision writes require:
+- the same owner entity and domain as the source memory;
+- a non-empty source reference and stable idempotency key;
+- a Growth source record that is still active;
+- a single-successor constraint to prevent branching revision chains.
+
+Retries with the same idempotency key and identical payload return the original revision even though its predecessor has since become superseded. Reusing the key with a different payload or predecessor returns a conflict. A correction is not automatically confirmed: the new record retains its submitted verification state and must pass the explicit confirmation workflow when needed.
