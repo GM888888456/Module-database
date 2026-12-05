@@ -115,6 +115,57 @@
       "period_assignment": "AGE_0_TO_5_CONTEXT",
       "canonical_fact_ref": "FACT-FAMILY-WORK-001",
       "note": "父母各自的务工起止时间、是否同时在佛山、职业及返乡频率尚未确认。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "kind": "NEW_YEAR_FAMILY_REUNION",
+      "fact": "沈心沫0–5岁童年背景中，父母平时在广东佛山务工，春节期间会回家团聚。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_RECURRING_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "source_event_ref": "EXP-019",
+      "recurrence_scope": "SEASONAL_RECURRING_CONTEXT",
+      "note": "父母具体哪几年返家、返家日期、交通方式和停留时长未知。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "kind": "NEW_YEAR_KINSHIP_VISITS",
+      "fact": "沈心沫0–5岁童年背景中，春节期间会去外公外婆以及其他亲戚家拜年。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_RECURRING_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "source_event_ref": "EXP-020",
+      "recurrence_scope": "SEASONAL_RECURRING_CONTEXT",
+      "note": "亲戚名单、拜年顺序、地点、同行人员及每年具体安排未知。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-BANQUETS-001",
+      "kind": "OCCASIONAL_KINSHIP_BANQUETS",
+      "fact": "沈心沫0–5岁童年期间，偶尔会到亲戚家吃席、参加亲戚家举办的酒席。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_RECURRING_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-BANQUETS-001",
+      "source_event_ref": "EXP-021",
+      "recurrence_scope": "OCCASIONAL_NON_PERIODIC",
+      "note": "办席亲戚、办席原因/类型、年份、日期、地点、频率和具体场景未知；不默认某一种酒席类型。"
     }
   ],
   "unassigned_childhood_anchors": [
@@ -125,6 +176,18 @@
     {
       "source_event_id": "EXP-002",
       "reason": "共同阅读已确认，但开始年龄、书目和阅读场景未知；不分配到特定年龄年。"
+    },
+    {
+      "source_event_id": "EXP-019",
+      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。"
+    },
+    {
+      "source_event_id": "EXP-020",
+      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。"
+    },
+    {
+      "source_event_id": "EXP-021",
+      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。"
     }
   ],
   "periods": [
@@ -638,11 +701,12 @@
     "confirmed_dated_events": 1,
     "confirmed_unperiodized_context_anchors": 4,
     "unknown_track_cells": 48,
-    "known_event_refs": 3,
+    "known_event_refs": 6,
     "personal_scene_memories": 0,
-    "note": "按当前文件内容更新的覆盖计数；0–5岁家庭背景事实已确认，但具体个人场景记忆仍为0。六个年龄年×九条轨迹=54个采集格；6个家庭背景格已确认，其余48格待采集。",
+    "note": "按当前文件内容更新的覆盖计数；0–5岁家庭背景事实已确认，但具体个人场景记忆仍为0。六个年龄年×九条轨迹=54个采集格；6个家庭背景格已确认，其余48格待采集。 另有3条0–5岁阶段重复性/偶发背景锚点（春节父母返家、春节拜年、亲戚家偶尔吃席），不等于每个年龄年均有一条独立事件记录。",
     "fine_grained_domains": 19,
-    "fine_grained_capture_cells": 114
+    "fine_grained_capture_cells": 114,
+    "confirmed_recurring_context_anchors": 3
   },
   "integrity_rules": [
     "年龄年边界由已确认出生日期计算，不能据此推算入学日期或其他事件日期。",
