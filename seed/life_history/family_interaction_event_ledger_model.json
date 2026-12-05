@@ -333,7 +333,9 @@
       "time_precision": "UNKNOWN",
       "time_window": "童年；当前无法确认每次是否都在0—5岁",
       "place_ref": null,
-      "participant_person_refs": [],
+      "participant_person_refs": [
+        "PERSON-SHEN-XINMO"
+      ],
       "subject_role": "PARTICIPANT",
       "event_status": "PARTIALLY_CONFIRMED",
       "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
@@ -353,7 +355,7 @@
         "参加人员",
         "是否涉及婚礼/寿宴/乔迁/丧事等"
       ],
-      "participant_link_status": "RELATIVE_IDENTITIES_UNKNOWN_NO_PERSON_NODES_CREATED",
+      "participant_link_status": "SUBJECT_LINKED_RELATIVE_IDENTITIES_UNKNOWN_NO_PERSON_NODES_CREATED",
       "canonical_experience_event_refs": [
         "EXP-021"
       ],
