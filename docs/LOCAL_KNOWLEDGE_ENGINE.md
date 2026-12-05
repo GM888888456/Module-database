@@ -49,10 +49,10 @@ curl 'http://127.0.0.1:8000/v1/knowledge/local-search?q=工业革命&domain=educ
 
 Download the exact original source bytes:
 
-\`\`\`bash
+```bash
 curl -L 'http://127.0.0.1:8000/v1/knowledge/local-documents/<document-uuid>/download' \
   -H 'Authorization: Bearer …' -o original-source.pdf
-\`\`\`
+```
 
 Read the original indexed chunks:
 
