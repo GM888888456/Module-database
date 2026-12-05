@@ -39,8 +39,8 @@ def test_b00_b01_age_partition_and_unknowns_are_preserved():
     assert len(stage["periods"]) == 6
     assert stage["periods"][0]["known_event_refs"] == ["FACT-EXP-010"]
     assert contract["current_handoff"]["known_childhood_scene_memories"] == 0
-    assert contract["current_handoff"]["unassigned_childhood_source_event_ids"] == ["EXP-001", "EXP-002"]
-    for period in stage["periods"][1:]:
+    assert contract["current_handoff"]["unassigned_childhood_source_event_ids"] == ["EXP-001", "EXP-002", "EXP-017", "EXP-018", "EXP-019", "EXP-020", "EXP-021", "EXP-022", "EXP-023"]
+    for period in stage["periods"]:
         assert all(track["status"] == "UNKNOWN" for track in period["tracks"])
 
 
