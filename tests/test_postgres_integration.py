@@ -687,6 +687,11 @@ async def test_memory_revision_waits_for_confirmation_then_supersedes_ancestor()
                     "data:verify",
                     "data:verify:domain:life_history.relationships",
                     "data:confirm:user",
+                    "data:write:memory",
+                    "data:write:domain:life_history",
+                    "data:verify",
+                    "data:verify:domain:life_history",
+                    "data:promote:foundation",
                 ],
             )
             await conn.execute(
@@ -925,6 +930,69 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
             )
             assert updated.status_code == 200, updated.text
             assert updated.json()["coverage_status"] == "PARTIAL"
+
+            candidate = await client.post(
+                "/v1/memories",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "memory_type": "LIFE_EVENT",
+                    "domain": "life_history",
+                    "title": "幼年家庭生活记忆候选",
+                    "summary": "用户补充的一条幼年家庭生活记忆。",
+                    "content": "这是一条用于验证增长记忆经用户确认后提升为固定人生记忆的集成测试记录。",
+                    "event_precision": "YEAR",
+                    "clarity": "CLEAR",
+                    "importance": 70,
+                    "visibility": "PRIVATE",
+                    "verification": "UNCONFIRMED",
+                    "source_ref": "conversation:integration-promotion",
+                    "idempotency_key": "integration:growth-memory:promotion",
+                    "life_stage": "PRE_PRIMARY",
+                    "life_track": "FAMILY_HOME",
+                    "event_category": "FAMILY",
+                },
+            )
+            assert candidate.status_code == 200, candidate.text
+            candidate_id = candidate.json()["id"]
+
+            verified = await client.post(
+                f"/v1/records/memory/{candidate_id}/verification",
+                json={
+                    "new_status": "CONFIRMED_BY_USER",
+                    "reason": "The user explicitly confirmed this childhood memory.",
+                    "source_ref": "conversation:integration-promotion-confirmation",
+                },
+            )
+            assert verified.status_code == 200, verified.text
+
+            promoted = await client.post(
+                f"/v1/memories/{candidate_id}/promote-to-foundation",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "slot_id": "PRE-0",
+                    "life_track": "FAMILY_HOME",
+                    "source_ref": "conversation:integration-promotion-confirmation",
+                    "idempotency_key": "integration:foundation-memory:promotion",
+                    "review_note": "User-confirmed and placed in the birth-to-age-25 Foundation period.",
+                },
+            )
+            assert promoted.status_code == 200, promoted.text
+            assert promoted.json()["partition"] == "FOUNDATION"
+            promoted_id = promoted.json()["id"]
+
+            retried = await client.post(
+                f"/v1/memories/{candidate_id}/promote-to-foundation",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "slot_id": "PRE-0",
+                    "life_track": "FAMILY_HOME",
+                    "source_ref": "conversation:integration-promotion-confirmation",
+                    "idempotency_key": "integration:foundation-memory:promotion",
+                    "review_note": "User-confirmed and placed in the birth-to-age-25 Foundation period.",
+                },
+            )
+            assert retried.status_code == 200, retried.text
+            assert retried.json()["id"] == promoted_id
 
             confirmed = await client.put(
                 "/v1/life-history/period-coverage",
