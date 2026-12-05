@@ -30,3 +30,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - Cutoff correction: `daily_calendar.coverage_end` is the explicit seed-controlled boundary. The bootstrap no longer derives the end date from age 26 and validates the inclusive day count before writing. Dates from 2026-12-02 onward are reserved for later conversational growth.
 
 - Monthly cutoff correction: five age-months after 2026-12-01 are excluded from this historical batch. The final included month is partial; 307 months × 18 dimensions = 5,526 retrieval prompts.
+
+- Continuity model: the timeline seed defines persistent threads, daily state carry-forward, explicit transitions, dependencies and a day-close protocol. Open/blocked/paused items cannot silently disappear; completion/cancellation requires a reason and evidence. This is a recording contract, not invented biography.
