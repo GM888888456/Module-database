@@ -1,0 +1,102 @@
+{
+ "schema_version": 1,
+ "record_kind": "UNIVERSITY_MONTH_LIFE_HISTORY",
+ "subject": "沈心沫",
+ "coverage": {
+  "birth_date": "2001-05-20",
+  "age_years": [18, 22],
+  "stage_slots": 48,
+  "calendar_rule": "月份槽位按 UNI-M01 至 UNI-M48 顺序编号，代表大学期间的相对月份序列；具体入学与毕业年月未经确认，不按年龄推算绝对日期。",
+  "period_count": 48
+ },
+ "source_policy": "本文件仅把已确认事实放入有证据支持的时间位置；入学年月、专业名称、课程、导师、同学与具体月份事件未确认前保持 UNKNOWN。",
+ "confirmed_context_anchors": [
+  {
+   "anchor_id": "EDU-004",
+   "kind": "EDUCATION_STAGE",
+   "fact": "沈心沫赴日本，在御茶水女子大学接受信息科学/计算机方向的大学教育",
+   "time": {"precision": "MONTH_RANGE_UNKNOWN", "start": null, "end": null},
+   "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+   "verification": "USER_CONFIRMED",
+   "period_assignment": "UNPERIODIZED_STAGE_CONTEXT",
+   "canonical_fact_ref": "FACT-EXP-004",
+   "experience_event_ids": ["EXP-004"]
+  }
+ ],
+ "unassigned_childhood_anchors": [
+  {
+   "source_event_id": "EXP-005",
+   "reason": "日语熟练是跨阶段纵向属性，学习起点与过程未确认，不绑定到具体大学月份。",
+   "canonical_fact_ref": "FACT-EXP-005",
+   "status": "CONFIRMED_LONGITUDINAL_ATTRIBUTE_UNASSIGNED",
+   "time_precision": "UNKNOWN",
+   "period_assignment": "LONGITUDINAL_ATTRIBUTE_ONLY"
+  }
+ ],
+ "periods": [
+  {"period_id": "UNI-M01", "slot_ref": "UNI-M01", "month_index": 1, "label": "大学第1个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "入学年月、课程、导师、同学与室友均未确认。"},
+  {"period_id": "UNI-M02", "slot_ref": "UNI-M02", "month_index": 2, "label": "大学第2个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M03", "slot_ref": "UNI-M03", "month_index": 3, "label": "大学第3个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M04", "slot_ref": "UNI-M04", "month_index": 4, "label": "大学第4个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M05", "slot_ref": "UNI-M05", "month_index": 5, "label": "大学第5个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M06", "slot_ref": "UNI-M06", "month_index": 6, "label": "大学第6个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M07", "slot_ref": "UNI-M07", "month_index": 7, "label": "大学第7个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M08", "slot_ref": "UNI-M08", "month_index": 8, "label": "大学第8个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M09", "slot_ref": "UNI-M09", "month_index": 9, "label": "大学第9个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M10", "slot_ref": "UNI-M10", "month_index": 10, "label": "大学第10个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M11", "slot_ref": "UNI-M11", "month_index": 11, "label": "大学第11个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M12", "slot_ref": "UNI-M12", "month_index": 12, "label": "大学第12个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M13", "slot_ref": "UNI-M13", "month_index": 13, "label": "大学第13个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M14", "slot_ref": "UNI-M14", "month_index": 14, "label": "大学第14个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M15", "slot_ref": "UNI-M15", "month_index": 15, "label": "大学第15个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M16", "slot_ref": "UNI-M16", "month_index": 16, "label": "大学第16个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M17", "slot_ref": "UNI-M17", "month_index": 17, "label": "大学第17个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M18", "slot_ref": "UNI-M18", "month_index": 18, "label": "大学第18个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M19", "slot_ref": "UNI-M19", "month_index": 19, "label": "大学第19个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M20", "slot_ref": "UNI-M20", "month_index": 20, "label": "大学第20个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M21", "slot_ref": "UNI-M21", "month_index": 21, "label": "大学第21个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M22", "slot_ref": "UNI-M22", "month_index": 22, "label": "大学第22个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M23", "slot_ref": "UNI-M23", "month_index": 23, "label": "大学第23个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M24", "slot_ref": "UNI-M24", "month_index": 24, "label": "大学第24个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M25", "slot_ref": "UNI-M25", "month_index": 25, "label": "大学第25个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M26", "slot_ref": "UNI-M26", "month_index": 26, "label": "大学第26个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M27", "slot_ref": "UNI-M27", "month_index": 27, "label": "大学第27个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M28", "slot_ref": "UNI-M28", "month_index": 28, "label": "大学第28个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M29", "slot_ref": "UNI-M29", "month_index": 29, "label": "大学第29个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M30", "slot_ref": "UNI-M30", "month_index": 30, "label": "大学第30个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M31", "slot_ref": "UNI-M31", "month_index": 31, "label": "大学第31个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M32", "slot_ref": "UNI-M32", "month_index": 32, "label": "大学第32个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M33", "slot_ref": "UNI-M33", "month_index": 33, "label": "大学第33个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M34", "slot_ref": "UNI-M34", "month_index": 34, "label": "大学第34个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M35", "slot_ref": "UNI-M35", "month_index": 35, "label": "大学第35个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M36", "slot_ref": "UNI-M36", "month_index": 36, "label": "大学第36个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M37", "slot_ref": "UNI-M37", "month_index": 37, "label": "大学第37个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M38", "slot_ref": "UNI-M38", "month_index": 38, "label": "大学第38个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M39", "slot_ref": "UNI-M39", "month_index": 39, "label": "大学第39个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M40", "slot_ref": "UNI-M40", "month_index": 40, "label": "大学第40个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M41", "slot_ref": "UNI-M41", "month_index": 41, "label": "大学第41个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M42", "slot_ref": "UNI-M42", "month_index": 42, "label": "大学第42个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M43", "slot_ref": "UNI-M43", "month_index": 43, "label": "大学第43个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M44", "slot_ref": "UNI-M44", "month_index": 44, "label": "大学第44个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M45", "slot_ref": "UNI-M45", "month_index": 45, "label": "大学第45个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M46", "slot_ref": "UNI-M46", "month_index": 46, "label": "大学第46个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M47", "slot_ref": "UNI-M47", "month_index": 47, "label": "大学第47个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "课程、考试、作业与适应情况未确认。"},
+  {"period_id": "UNI-M48", "slot_ref": "UNI-M48", "month_index": 48, "label": "大学第48个月", "institution": "御茶水女子大学", "tracks": "UNKNOWN_CAPTURE", "note": "毕业与后续去留未确认，不按年龄推算。"}
+ ],
+ "completeness": {
+  "confirmed_dated_events": 0,
+  "confirmed_unperiodized_stage_anchors": 1,
+  "period_slots": 48,
+  "unknown_period_slots": 48,
+  "personal_scene_memories": 0,
+  "note": "大学阶段只确认学校「御茶水女子大学」与信息科学/计算机方向；48 个月份槽位全部保持 UNKNOWN。正式专业名称、入学年月、课程、导师、研究室、同学与实习待用户提供来源后逐月补充。"
+ },
+ "integrity_rules": [
+  "月份槽位编号固定为 UNI-M<序号>，与 shen_xinmo_timeline_0_25.json 的 slots 一一对应。",
+  "相对月份序列不代表绝对日历月份；未确认入学年月前不得换算日期。",
+  "不虚构专业全称、课程名、导师、研究室、同学与室友。",
+  "未确认的月份内容保持 UNKNOWN；UNKNOWN 不代表没有发生。",
+  "用户后续补充的回忆必须保留原话、来源时间与验证状态。"
+ ],
+ "handoff_contract_ref": "seed/life_history/b00_b01_handoff_contract.json"
+}

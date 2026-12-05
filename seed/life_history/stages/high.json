@@ -1,0 +1,60 @@
+{
+ "schema_version": 1,
+ "record_kind": "HIGH_TERM_LIFE_HISTORY",
+ "subject": "沈心沫",
+ "coverage": {
+  "birth_date": "2001-05-20",
+  "age_years": [15, 17],
+  "stage_slots": 6,
+  "calendar_rule": "学期槽位按 1–3 年级 × 上/下学期编号（HIGH-<年级>-T<1|2>）；具体入学与毕业年份未经确认，不按年龄推算。",
+  "period_count": 6
+ },
+ "source_policy": "本文件仅把已确认事实放入有证据支持的时间位置；学校名称、选科、同学、老师、成绩、活动与具体日期未确认前保持 UNKNOWN。",
+ "confirmed_context_anchors": [
+  {
+   "anchor_id": "EDU-003",
+   "kind": "EDUCATION_STAGE",
+   "fact": "沈心沫就读铜仁一中",
+   "time": {"precision": "UNKNOWN", "start": null, "end": null},
+   "source_ref": "conversation:2026-12-04",
+   "verification": "USER_CONFIRMED",
+   "period_assignment": "UNPERIODIZED_STAGE_CONTEXT",
+   "canonical_fact_ref": "FACT-EXP-014",
+   "experience_event_ids": ["EXP-014"]
+  }
+ ],
+ "unassigned_childhood_anchors": [
+  {
+   "source_event_id": "EXP-009",
+   "reason": "求学阶段成绩很好是跨阶段纵向属性，不能拆成高中具体成绩事件。",
+   "canonical_fact_ref": "FACT-EXP-009",
+   "status": "CONFIRMED_LONGITUDINAL_ATTRIBUTE_UNASSIGNED",
+   "time_precision": "UNKNOWN",
+   "period_assignment": "LONGITUDINAL_ATTRIBUTE_ONLY"
+  }
+ ],
+ "periods": [
+  {"period_id": "HIGH-1-T1", "slot_ref": "HIGH-1-T1", "grade": 1, "term": 1, "label": "高中1年级第1学期", "institution": "铜仁一中", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、选科方向（待证）与成绩均未确认。"},
+  {"period_id": "HIGH-1-T2", "slot_ref": "HIGH-1-T2", "grade": 1, "term": 2, "label": "高中1年级第2学期", "institution": "铜仁一中", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、选科方向（待证）与成绩均未确认。"},
+  {"period_id": "HIGH-2-T1", "slot_ref": "HIGH-2-T1", "grade": 2, "term": 1, "label": "高中2年级第1学期", "institution": "铜仁一中", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、选科方向（待证）与成绩均未确认。"},
+  {"period_id": "HIGH-2-T2", "slot_ref": "HIGH-2-T2", "grade": 2, "term": 2, "label": "高中2年级第2学期", "institution": "铜仁一中", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、选科方向（待证）与成绩均未确认。"},
+  {"period_id": "HIGH-3-T1", "slot_ref": "HIGH-3-T1", "grade": 3, "term": 1, "label": "高中3年级第1学期", "institution": "铜仁一中", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、备考与成绩均未确认。"},
+  {"period_id": "HIGH-3-T2", "slot_ref": "HIGH-3-T2", "grade": 3, "term": 2, "label": "高中3年级第2学期", "institution": "铜仁一中", "tracks": "UNKNOWN_CAPTURE", "note": "毕业与升学去向未确认，不按年龄推算。"}
+ ],
+ "completeness": {
+  "confirmed_dated_events": 0,
+  "confirmed_unperiodized_stage_anchors": 1,
+  "period_slots": 6,
+  "unknown_period_slots": 6,
+  "personal_scene_memories": 0,
+  "note": "高中阶段只确认学校名称「铜仁一中」；6 个学期槽位全部保持 UNKNOWN。墨辞烟进入职业学校属初中毕业分流（见 middle.json REL-003），不在本阶段重复计入。"
+ },
+ "integrity_rules": [
+  "学期槽位编号固定为 HIGH-<年级>-T<学期>，与 shen_xinmo_timeline_0_25.json 的 slots 一一对应。",
+  "选科方向、成绩、排名与考试未确认前保持 UNKNOWN，不得写成事实。",
+  "不虚构同学、老师、宿舍关系与具体课堂、活动。",
+  "未确认的学期内容保持 UNKNOWN；UNKNOWN 不代表没有发生。",
+  "用户后续补充的回忆必须保留原话、来源时间与验证状态。"
+ ],
+ "handoff_contract_ref": "seed/life_history/b00_b01_handoff_contract.json"
+}

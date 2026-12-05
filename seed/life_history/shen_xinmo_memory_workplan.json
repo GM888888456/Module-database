@@ -520,7 +520,7 @@
   {
    "id": "B02_PRIMARY",
    "label": "梅子小学（小学六年十二学期）",
-   "status": "PENDING",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
    "scope": [
     "每学期班级与教师",
     "同桌、同学、好友、闺蜜",
@@ -546,7 +546,7 @@
   {
    "id": "B03_MIDDLE",
    "label": "复兴中学（初中三年六学期）",
-   "status": "PENDING",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
    "scope": [
     "六学期班级与教师",
     "同桌、同学、闺蜜",
@@ -571,7 +571,7 @@
   {
    "id": "B04_HIGH",
    "label": "铜仁一中（高中三年六学期）",
-   "status": "PENDING",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
    "scope": [
     "六学期班级与师生",
     "课程、考试、成绩和学习节奏",
@@ -596,7 +596,7 @@
   {
    "id": "B05_UNIVERSITY",
    "label": "御茶水女子大学（48个月）",
-   "status": "PENDING",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
    "scope": [
     "入学/毕业年月和正式专业名称",
     "48个月课程、学分、考试、作业",
@@ -623,7 +623,7 @@
   {
    "id": "B06_AGE_23_24",
    "label": "23–24岁（毕业后、创业前后）",
-   "status": "PENDING",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
    "scope": [
     "大学毕业和去向",
     "工作/实习/独立生活",
@@ -649,7 +649,7 @@
   {
    "id": "B07_AGE_25",
    "label": "25岁（2026-05-20至2026-12-01）",
-   "status": "PENDING",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
    "scope": [
     "逐日事件与活动",
     "回国和抵达",
@@ -823,7 +823,16 @@
    "B01_13": "EVIDENCE_INTAKE_API_AND_CANONICAL_FACT_IDENTITY_COMPLETE_REAL_SCENE_ACQUISITION_PENDING",
    "B01_14": "CI_PASS_398_0_1",
    "B01_15": "NOT_STARTED",
-   "B02_TO_B10": "PENDING"
+   "B02_TO_B10": "PENDING",
+   "B02": "STRUCTURE_CREATED_FACTS_PENDING",
+   "B03": "STRUCTURE_CREATED_FACTS_PENDING",
+   "B04": "STRUCTURE_CREATED_FACTS_PENDING",
+   "B05": "STRUCTURE_CREATED_FACTS_PENDING",
+   "B06": "STRUCTURE_CREATED_FACTS_PENDING",
+   "B07": "STRUCTURE_CREATED_FACTS_PENDING",
+   "B08": "PENDING",
+   "B09": "PENDING",
+   "B10": "PENDING"
   },
   "completed_subtasks": [
    "完成跨模型家庭事件参与者与接触档案引用审计；外公外婆直接接触仅关联其到访贾村事件，不推断每次春节/暑假均在场。",
@@ -839,13 +848,13 @@
   "validation": {
    "push_run_id": 47518314640,
    "pull_request_run_id": 47518316736,
-   "passed": 391,
+   "passed": 400,
    "failed": 0,
    "warning_count": 1,
    "migrations_applied_in_ephemeral_ci": "001–051",
    "python_compile": true,
    "postgres_integration": true,
-   "note": "2026-12-05 本地复跑 mainline/db-2026-12-05：391 passed, 21 skipped；生产迁移已应用至 051。"
+   "note": "2026-12-05 本地复跑 mainline/db-2026-12-05：400 passed, 21 skipped（含新增 9 个阶段投影契约测试）；生产迁移已应用至 051。"
   },
   "verified_inventory": {
    "experience_ledger_events": 23,
@@ -870,7 +879,8 @@
    "0–5岁具体年份、亲属真实姓名、拜年顺序、探亲次数/路线、酒席类型和单次场景仍未知。",
    "来源谱系与原始见证人信息目前只在字段/入口层可表达，真实人物与独立来源仍需实际证据后录入。",
    "B01.15尚未执行Terminal/AstrBot运行时接入验收。",
-   "生产数据库迁移未执行；CI仅验证临时PostgreSQL数据库。"
+   "生产数据库迁移未执行；CI仅验证临时PostgreSQL数据库。",
+   "B02–B07 阶段投影文件已建立结构（槽位映射+已确认锚点），但个人场景记忆仍为 0，等待真实来源资料逐学期/逐月/逐日补充。"
   ],
   "next_step": "继续审计证据入口的来源谱系持久化、canonical FACT映射与bootstrap重复执行边界；随后检查0–5岁阶段资料是否可以按已有事实拆成原子主张，但不制造未获证实的场景。"
  },

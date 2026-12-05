@@ -1,0 +1,98 @@
+{
+ "schema_version": 1,
+ "record_kind": "AGE_23_24_YEAR_LIFE_HISTORY",
+ "subject": "沈心沫",
+ "coverage": {
+  "birth_date": "2001-05-20",
+  "age_years": [
+   23,
+   24
+  ],
+  "stage_slots": 2,
+  "calendar_rule": "年龄年槽位 EARLY-ADULT-23 / EARLY-ADULT-24 按已确认出生日期 2001-05-20 的周年划分；槽位内事件日期未确认前保持 UNKNOWN。",
+  "period_count": 2
+ },
+ "source_policy": "本文件仅把已确认事实放入有证据支持的时间位置；创业、产品、就业与关系发展未确认具体日期前保持 UNKNOWN，不按年龄推算。",
+ "confirmed_context_anchors": [],
+ "unassigned_childhood_anchors": [
+  {
+   "source_event_id": "EXP-006",
+   "reason": "创办智慧幻方科技集团已确认，但创办时间与地点未确认；不绑定到 23/24 岁某个年龄年。",
+   "canonical_fact_ref": "FACT-EXP-006",
+   "status": "CONFIRMED_PROJECT_CONTEXT_UNASSIGNED",
+   "time_precision": "UNKNOWN",
+   "period_assignment": "PROJECT_CONTEXT_ONLY"
+  },
+  {
+   "source_event_id": "EXP-007",
+   "reason": "智慧幻方开发读不舍手已确认，但需求、研发与发布时间未确认；不绑定到具体年龄年。",
+   "canonical_fact_ref": "FACT-EXP-007",
+   "status": "CONFIRMED_PROJECT_CONTEXT_UNASSIGNED",
+   "time_precision": "UNKNOWN",
+   "period_assignment": "PROJECT_CONTEXT_ONLY"
+  }
+ ],
+ "periods": [
+  {
+   "period_id": "EARLY-ADULT-23",
+   "slot_ref": "EARLY-ADULT-23",
+   "age_year": 23,
+   "label": "23岁",
+   "time": {
+    "precision": "YEAR_OF_AGE",
+    "start": "2024-05-20",
+    "end": "2025-05-19"
+   },
+   "tracks": "UNKNOWN_CAPTURE",
+   "focus": [
+    "毕业、深造或就业状态",
+    "工作经历、创业准备和团队关系",
+    "智慧幻方构思、筹备、注册和启动（逐项核实）",
+    "读不舍手需求、设计、研发、测试和发布（逐项核实）",
+    "生活地点、经济独立和日常安排",
+    "与墨辞烟的关系发展、联系和共同决定",
+    "回国计划的提出、变化和执行条件"
+   ],
+   "note": "本年龄年无已确认个人事件；创业与产品事实保持未分配状态，不虚构年度事件。"
+  },
+  {
+   "period_id": "EARLY-ADULT-24",
+   "slot_ref": "EARLY-ADULT-24",
+   "age_year": 24,
+   "label": "24岁",
+   "time": {
+    "precision": "YEAR_OF_AGE",
+    "start": "2025-05-20",
+    "end": "2026-05-19"
+   },
+   "tracks": "UNKNOWN_CAPTURE",
+   "focus": [
+    "毕业、深造或就业状态",
+    "工作经历、创业准备和团队关系",
+    "智慧幻方构思、筹备、注册和启动（逐项核实）",
+    "读不舍手需求、设计、研发、测试和发布（逐项核实）",
+    "生活地点、经济独立和日常安排",
+    "与墨辞烟的关系发展、联系和共同决定",
+    "回国计划的提出、变化和执行条件"
+   ],
+   "note": "本年龄年无已确认个人事件；25岁回国与结婚属于下一阶段（age25.json），不在本槽位重复计入。"
+  }
+ ],
+ "completeness": {
+  "confirmed_dated_events": 0,
+  "confirmed_unperiodized_stage_anchors": 0,
+  "unassigned_project_contexts": 2,
+  "period_slots": 2,
+  "unknown_period_slots": 2,
+  "personal_scene_memories": 0,
+  "note": "23–24 岁阶段没有已确认的个人事件或日期；智慧幻方与读不舍手两项已确认事实因时间未知保持未分配。毕业去向、工作经历、团队关系与回国计划待用户提供来源后补充。"
+ },
+ "integrity_rules": [
+  "年龄年边界由已确认出生日期 2001-05-20 计算，不得据此推算创业、就业或关系事件日期。",
+  "EXP-006/EXP-007 是已确认事实但时间未知，保持未分配，不塞进 23 或 24 岁。",
+  "25岁回国与结婚（EXP-008/015/016）属于 age25 阶段，不在本文件重复计入。",
+  "不虚构创业团队、公司名称细节、产品功能、发布时间与地点。",
+  "用户后续补充的回忆必须保留原话、来源时间与验证状态。"
+ ],
+ "handoff_contract_ref": "seed/life_history/b00_b01_handoff_contract.json"
+}

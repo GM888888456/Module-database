@@ -1,0 +1,92 @@
+{
+ "schema_version": 1,
+ "record_kind": "AGE25_DAILY_LIFE_HISTORY",
+ "subject": "沈心沫",
+ "coverage": {
+  "birth_date": "2001-05-20",
+  "age_years": [
+   25,
+   25
+  ],
+  "stage_slots": 1,
+  "daily_capture_window": {
+   "start": "2026-05-20",
+   "end": "2026-12-01",
+   "days": 196
+  },
+  "calendar_rule": "25岁年龄年从 2026-05-20 开始；逐日采集视图覆盖 2026-05-20 至 2026-12-01（含首尾，196 天），与全生命史 9,327 日日历是不同层级，不重复计算个人事件。",
+  "period_count": 1
+ },
+ "source_policy": "本文件仅把已确认事实放入有证据支持的时间位置；回国日期、婚礼日期与流程细节未确认前保持 UNKNOWN，逐日索引初始全部 UNKNOWN，不绑定虚构事件。",
+ "confirmed_context_anchors": [
+  {
+   "anchor_id": "REL-004",
+   "kind": "LIFE_MILESTONE",
+   "fact": "25岁回国并与墨辞烟结婚，举行完整中式婚礼",
+   "time": {
+    "precision": "AGE_YEAR",
+    "start": "2026-05-20",
+    "end": "2026-12-01"
+   },
+   "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+   "verification": "USER_CONFIRMED",
+   "period_assignment": "AGE_YEAR_CONTEXT",
+   "canonical_fact_ref": "FACT-EXP-008",
+   "experience_event_ids": [
+    "EXP-008",
+    "EXP-015",
+    "EXP-016"
+   ],
+   "note": "EXP-008 是回国与结婚的合并摘要，EXP-015（回国）与 EXP-016（结婚）是两个独立节点；统计事件链时不得把合并摘要重复算作第三个现实事件。"
+  }
+ ],
+ "unassigned_childhood_anchors": [],
+ "periods": [
+  {
+   "period_id": "EARLY-ADULT-25",
+   "slot_ref": "EARLY-ADULT-25",
+   "age_year": 25,
+   "label": "25岁",
+   "time": {
+    "precision": "YEAR_OF_AGE",
+    "start": "2026-05-20",
+    "end": null
+   },
+   "tracks": "UNKNOWN_CAPTURE",
+   "focus": [
+    "2026-05-20至2026-12-01逐日记录",
+    "回国日期、路线、同行人和原因",
+    "重逢、关系确认与重要对话（需来源）",
+    "领证、双方家庭沟通和婚礼筹备",
+    "完整中式婚礼的仪式节点（见 shen_xinmo_wedding.json，均为 PROPOSED 结构）"
+   ],
+   "note": "已确认 25 岁回国并与墨辞烟结婚；具体日期、路线、仪式细节未确认。"
+  }
+ ],
+ "daily_capture_index": {
+  "window_start": "2026-05-20",
+  "window_end": "2026-12-01",
+  "day_count": 196,
+  "status": "ALL_UNKNOWN",
+  "policy": "逐日索引全部初始为 UNKNOWN；不绑定虚构事件；后续对话补充必须逐日记录并带来源。"
+ },
+ "completeness": {
+  "confirmed_dated_events": 0,
+  "confirmed_age_year_anchors": 1,
+  "confirmed_undated_milestones": 3,
+  "period_slots": 1,
+  "unknown_period_slots": 1,
+  "daily_capture_days": 196,
+  "personal_scene_memories": 0,
+  "note": "25岁阶段已确认回国与结婚两个独立里程碑加一个合并摘要；具体日期、婚礼流程与场景记忆仍为 0。196 个逐日采集位全部 UNKNOWN。"
+ },
+ "integrity_rules": [
+  "EXP-008 是合并摘要，不与 EXP-015/EXP-016 重复计数。",
+  "不虚构回国路线、同行人、婚礼仪式细节与具体日期；未确认内容保持 UNKNOWN。",
+  "回国日期、领证日期、婚礼日期未确认前保持 UNKNOWN，不按 25 岁推算。",
+  "婚礼 18 个仪式节点来自 shen_xinmo_wedding.json 的 PROPOSED 结构，不代表每项都已举行。",
+  "逐日采集索引与全生命史日历分层，不重复计入个人事件。",
+  "用户后续补充的回忆必须保留原话、来源时间与验证状态。"
+ ],
+ "handoff_contract_ref": "seed/life_history/b00_b01_handoff_contract.json"
+}

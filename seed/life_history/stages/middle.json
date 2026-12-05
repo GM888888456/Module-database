@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "record_kind": "MIDDLE_TERM_LIFE_HISTORY",
+ "subject": "沈心沫",
+ "coverage": {
+  "birth_date": "2001-05-20",
+  "age_years": [12, 14],
+  "stage_slots": 6,
+  "calendar_rule": "学期槽位按 1–3 年级 × 上/下学期编号（MID-<年级>-T<1|2>）；具体入学与毕业年份未经确认，不按年龄推算。",
+  "period_count": 6
+ },
+ "source_policy": "本文件仅把已确认事实放入有证据支持的时间位置；学校名称、同学、老师、成绩、活动与具体日期未确认前保持 UNKNOWN。",
+ "confirmed_context_anchors": [
+  {
+   "anchor_id": "EDU-002",
+   "kind": "EDUCATION_STAGE",
+   "fact": "沈心沫就读复兴中学",
+   "time": {"precision": "UNKNOWN", "start": null, "end": null},
+   "source_ref": "conversation:2026-12-04",
+   "verification": "USER_CONFIRMED",
+   "period_assignment": "UNPERIODIZED_STAGE_CONTEXT",
+   "canonical_fact_ref": "FACT-EXP-013",
+   "experience_event_ids": ["EXP-013"]
+  },
+  {
+   "anchor_id": "REL-003",
+   "kind": "EDUCATION_TRANSITION",
+   "fact": "初中毕业后，墨辞烟进入职业学校，沈心沫继续读高中",
+   "time": {"precision": "TERM", "start": null, "end": null},
+   "source_ref": "conversation:2026-12-05",
+   "verification": "USER_CONFIRMED",
+   "period_assignment": "STAGE_EXIT_TRANSITION",
+   "canonical_fact_ref": "FACT-EXP-003",
+   "experience_event_ids": ["EXP-003"],
+   "note": "该里程碑发生在初中阶段结束时；具体学期/日期未确认，不绑定到 MID-3-T2。"
+  }
+ ],
+ "unassigned_childhood_anchors": [],
+ "periods": [
+  {"period_id": "MID-1-T1", "slot_ref": "MID-1-T1", "grade": 1, "term": 1, "label": "初中1年级第1学期", "institution": "复兴中学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、课程难度与成绩变化均未确认。"},
+  {"period_id": "MID-1-T2", "slot_ref": "MID-1-T2", "grade": 1, "term": 2, "label": "初中1年级第2学期", "institution": "复兴中学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、课程难度与成绩变化均未确认。"},
+  {"period_id": "MID-2-T1", "slot_ref": "MID-2-T1", "grade": 2, "term": 1, "label": "初中2年级第1学期", "institution": "复兴中学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、课程难度与成绩变化均未确认。"},
+  {"period_id": "MID-2-T2", "slot_ref": "MID-2-T2", "grade": 2, "term": 2, "label": "初中2年级第2学期", "institution": "复兴中学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、课程难度与成绩变化均未确认。"},
+  {"period_id": "MID-3-T1", "slot_ref": "MID-3-T1", "grade": 3, "term": 1, "label": "初中3年级第1学期", "institution": "复兴中学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、课程难度与成绩变化均未确认。"},
+  {"period_id": "MID-3-T2", "slot_ref": "MID-3-T2", "grade": 3, "term": 2, "label": "初中3年级第2学期", "institution": "复兴中学", "tracks": "UNKNOWN_CAPTURE", "note": "毕业分流背景见 REL-003；具体学期与场景未确认。"}
+ ],
+ "completeness": {
+  "confirmed_dated_events": 0,
+  "confirmed_unperiodized_stage_anchors": 1,
+  "confirmed_stage_exit_transitions": 1,
+  "period_slots": 6,
+  "unknown_period_slots": 6,
+  "personal_scene_memories": 0,
+  "note": "初中阶段只确认学校名称「复兴中学」与毕业分流里程碑（墨辞烟读职校、沈心沫读高中）；6 个学期槽位全部保持 UNKNOWN。青春期生活、同学关系、学习方法等待用户提供来源后补充。"
+ },
+ "integrity_rules": [
+  "学期槽位编号固定为 MID-<年级>-T<学期>，与 shen_xinmo_timeline_0_25.json 的 slots 一一对应。",
+  "REL-003 是阶段出口里程碑，不强行绑定到某个学期或日期。",
+  "不虚构同学、老师、班主任姓名与具体课堂、活动、成绩。",
+  "未确认的学期内容保持 UNKNOWN；UNKNOWN 不代表没有发生。",
+  "用户后续补充的回忆必须保留原话、来源时间与验证状态。"
+ ],
+ "handoff_contract_ref": "seed/life_history/b00_b01_handoff_contract.json"
+}
