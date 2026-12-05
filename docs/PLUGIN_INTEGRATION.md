@@ -172,3 +172,13 @@ Source precedence:
 - User-provided corrections can update the canon through the normal provenance and verification workflow; never silently rewrite source history.
 
 The supplied product materials currently describe the reading app's bookshelf/library management, discovery and site selection, book-source import and management, search, reader layout and controls, listening/TTS, membership, settings, backups/iCloud synchronization, downloads/cache and troubleshooting. The FAQ's 2026-11-12 revision explicitly distinguishes iOS App Store auto-renewing subscriptions from Android/HarmonyOS one-time WeChat purchases. An older FAQ statement that membership is Apple-only is stale for that later policy scope and must not be presented as current universal truth.
+
+
+## Memory correction and revision lifecycle
+
+- Create a candidate through `POST /v1/memories`; use a stable idempotency key for retries.
+- Confirm, dispute or reject through the verification endpoint with the corresponding explicit scope.
+- Correct an existing Growth memory through `POST /v1/memories/{memory_id}/revisions`. The caller must have memory-write permission for the same domain, provide a source reference and idempotency key, and identify the same owner and domain as the previous record.
+- The service appends a new revision row and a `SUPERSEDED` verification event for the previous row in one transaction. It never edits the previous memory payload. Retrieval excludes the superseded version while the audit trail remains.
+- Foundation memories cannot be revised through runtime credentials; they require the controlled bootstrap/review path.
+- A revision is not automatically user-confirmed. The new row keeps its submitted verification state and must go through the normal confirmation workflow when explicit user confirmation is required.
