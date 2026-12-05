@@ -43,11 +43,28 @@ CREATE TABLE life_history_day_event_links (
 CREATE INDEX idx_life_history_day_event_owner
     ON life_history_day_event_links(owner_entity_id, calendar_day_id);
 
+-- Registered source catalogs define which regional/institutional calendars may be imported.
+CREATE TABLE life_history_calendar_sources (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    calendar_code text NOT NULL UNIQUE,
+    region_code text NOT NULL,
+    title text NOT NULL,
+    source_data jsonb NOT NULL,
+    source_ref text NOT NULL,
+    partition text NOT NULL DEFAULT 'GROWTH' CHECK (partition IN ('FOUNDATION','GROWTH')),
+    visibility text NOT NULL DEFAULT 'PRIVATE' CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
+    mutability text NOT NULL DEFAULT 'ADMIN_ONLY' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TRIGGER account_knowledge_storage_life_history_calendar_sources
+BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_sources
+FOR EACH ROW EXECUTE FUNCTION account_knowledge_storage();
+
 -- Calendar periods represent externally verifiable public holidays, school terms,
 -- school breaks and institution-specific academic calendars. No dates are inferred.
 CREATE TABLE life_history_calendar_periods (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    calendar_code text NOT NULL,
+    calendar_code text NOT NULL REFERENCES life_history_calendar_sources(calendar_code),
     region_code text NOT NULL,
     institution text,
     period_kind text NOT NULL CHECK (period_kind IN (
