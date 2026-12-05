@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "record_kind": "LIFE_HISTORY_GEOSPATIAL_PLACE_AND_ROUTE_CONTEXT",
   "subject": "沈心沫",
   "scope": {
@@ -127,13 +127,20 @@
       "HISTORICALLY_PART_OF",
       "RENAMED_TO",
       "MERGED_INTO",
-      "SPLIT_FROM"
+      "SPLIT_FROM",
+      "SUBJECT_FAMILIAR_WITH",
+      "SUBJECT_LIVED_IN",
+      "SUBJECT_RECOGNIZES_LANDMARK",
+      "SUBJECT_RECALLS_ROUTE_SEGMENT",
+      "SUBJECT_HAS_COARSE_DIRECTIONAL_KNOWLEDGE"
     ],
     "rules": [
       "空间邻近不等于社会关系。",
       "道路连通不证明主体曾经走过。",
       "地图测距/导航时间是当前或指定地图时点的估算，不等于童年实际出行路线和耗时。",
-      "历史行政区划变更使用有效时间，不覆盖旧名称。"
+      "历史行政区划变更使用有效时间，不覆盖旧名称。",
+      "主体对地点的模糊熟悉感是一种有效空间记忆，不因缺少坐标或路线细节而清零。",
+      "主观空间关系可用方向词、相对位置、先后顺序和模糊距离表达，并标注不确定度。"
     ]
   },
   "visit_and_route_evidence": {
@@ -148,7 +155,8 @@
       "地点实体存在与主体访问是两类独立事实。",
       "主体到访需要事件参与证据、本人回忆或可靠旁证。",
       "地图上的学校、商店、道路、景点不能自动转为童年访问记忆。",
-      "路径必须有起点、终点、时间范围、交通方式、来源及主体参与证据；否则只保存为地图路径参考。"
+      "路径必须有起点、终点、时间范围、交通方式、来源及主体参与证据；否则只保存为地图路径参考。",
+      "确认主体去过某地后，应另建主体空间熟悉度记录；不应因为缺少精确轨迹而将其熟悉度设为零。"
     ]
   },
   "known_place_candidates": [
@@ -278,7 +286,7 @@
     "place_candidates": 5,
     "verified_village_boundary": false,
     "google_maps_visual_review": "NOT_PERFORMED_LINKS_ADDED_FOR_MANUAL_REFERENCE",
-    "confirmed_subject_visits": 0,
+    "confirmed_subject_visits": 1,
     "status": "GEOSPATIAL_LAYER_MODEL_EXPANDED_NO_VERIFIED_VILLAGE_GEOMETRY_OR_SUBJECT_VISITS",
     "historical_admin_events": 6,
     "village_subarea_name_candidates": 3,
@@ -289,7 +297,11 @@
     "verified_road_geometries": 0,
     "verified_hydrography_features": 0,
     "township_scale_official_context_refs": 1,
-    "township_scale_features": 4
+    "township_scale_features": 4,
+    "subject_spatial_familiarity_records": 1,
+    "subject_places_with_lived_experience_context": 1,
+    "subject_spatial_familiarity_status": "GENERAL_AREA_FAMILIARITY_EXPECTED_SPECIFIC_MENTAL_MAP_DETAILS_PENDING_RECALL",
+    "confirmed_subject_visit_note": "用户明确确认主体去过/成长于贾村村；具体访问事件日期、路线和地标未提供。"
   },
   "administrative_history_timeline": [
     {
@@ -783,6 +795,89 @@
         ],
         "status": "NOT_PERFORMED"
       }
+    ]
+  },
+  "subject_spatial_familiarity": {
+    "purpose": "记录主体因居住、成长、反复到访或长期生活而形成的主观空间熟悉感；不要求精确坐标，也不把模糊熟悉感误当成精确地图知识。",
+    "core_principle": "去过/住过一个地方的人可以具有分层、模糊、局部且不完整的空间记忆。地点客观坐标、主体主观空间认知、主体到访事件必须分开存储并可互相引用。",
+    "familiarity_levels": [
+      "PLACE_NAME_RECOGNITION",
+      "ADMINISTRATIVE_HIERARCHY_FAMILIARITY",
+      "GENERAL_AREA_FAMILIARITY",
+      "RELATIVE_DIRECTIONAL_FAMILIARITY",
+      "LANDMARK_RECOGNITION",
+      "ROUTE_SEGMENT_FAMILIARITY",
+      "ROUTE_SEQUENCE_RECALL",
+      "PRECISE_SPATIAL_RECALL"
+    ],
+    "spatial_memory_components": [
+      "PLACE_IDENTITY: 知道这个地方是什么、叫什么",
+      "HIERARCHICAL_LOCATION: 知道它属于哪个省市县乡镇或村",
+      "COARSE_MENTAL_MAP: 大致知道周围区域、方向和相对位置，不要求经纬度",
+      "RELATIVE_ANCHORS: 记得某地相对家、学校、集市、道路或其他熟悉地点的大概方位",
+      "LANDMARK_GESTALT: 对山坡、河沟、桥、路口、房屋群等形成模糊视觉/空间印象；具体要素需有证据",
+      "ROUTE_SCHEMA: 记得大致经过哪些路段或先后顺序，可缺失中间段",
+      "TRAVEL_EFFORT: 对远近、步行/乘车、上坡下坡等形成粗略感受，不强求精确距离和分钟数",
+      "TEMPORAL_MAP_CHANGE: 能区分小时候、后来和现在的道路/建筑/行政区变化",
+      "MEMORY_GAPS: 明确标记想不起、方向不确定、路线断片或地图对不上"
+    ],
+    "records": [
+      {
+        "spatial_memory_id": "SPMEM-SXM-001",
+        "subject": "沈心沫",
+        "place_candidate_ref": "PLACE-CAND-001",
+        "place_name": "贾村村",
+        "familiarity_origin": "GROWTH_PLACE_AND_LIVED_EXPERIENCE_CONTEXT",
+        "time_scope": {
+          "start": "2001-05-20",
+          "end": "2007-05-19",
+          "precision": "BIRTH_TO_PRE_PRIMARY_STAGE_WINDOW"
+        },
+        "knowledge_provenance": {
+          "knowledge_holder": "PROJECT",
+          "source_type": "USER_SUPPLIED_LIFE_HISTORY_FACT_AND_CLARIFICATION",
+          "source_statement_summary": "用户已提供沈心沫成长地为贵州省铜仁市德江县复兴镇贾村村，并明确说明主体去过该地，地理记忆至少应有模糊熟悉感。",
+          "subject_first_person_recollection_transcript": null,
+          "original_witness": "UNKNOWN",
+          "acquired_time": "2026-12-05",
+          "recorded_time": "2026-12-05"
+        },
+        "subject_cognitive_state": {
+          "place_identity": "EXPECTED_FAMILIAR_FROM_LIVED_EXPERIENCE",
+          "administrative_hierarchy": "COARSE_KNOWLEDGE_SUPPORTED_BY_LIFE_HISTORY_CONTEXT",
+          "general_area_familiarity": "EXPECTED_BUT_NOT_YET_DESCRIBED_IN_SUBJECT_VOICE",
+          "relative_directions": "UNKNOWN",
+          "landmarks": "UNKNOWN",
+          "routes": "UNKNOWN",
+          "terrain_visual_impression": "UNKNOWN",
+          "distance_and_travel_effort": "UNKNOWN",
+          "precise_coordinates": "NOT_REQUIRED_AND_NOT_CLAIMED"
+        },
+        "familiarity_level": "GENERAL_AREA_FAMILIARITY_PENDING_SUBJECT_SPECIFIC_RECALL",
+        "confidence": "LIVED_EXPERIENCE_CONTEXT_SUPPORTED_SPATIAL_DETAILS_UNCOLLECTED",
+        "visibility": "PRIVATE_MEMORY_CONTEXT",
+        "do_not_infer": [
+          "不得凭乡镇地图或公开村情资料生成主体第一人称童年路线。",
+          "不得自动把花院子、寨上、下坎土指定为主体居住的村民组。",
+          "不得自动生成家门朝向、邻居位置、河流山体、道路名称或步行时间。",
+          "不得将当前卫星图像中的道路、建筑和植被当成2001—2007年的视觉记忆。"
+        ],
+        "retrieval_behavior": {
+          "allow_fuzzy_spatial_answer": true,
+          "allow_hierarchical_location_answer": true,
+          "allow_relative_direction_answer_only_if_supported": true,
+          "allow_route_reconstruction_only_if_supported": true,
+          "when_detail_missing": "表达对贾村村/复兴镇这一片有成长经历形成的整体熟悉背景，但具体方位、地标和路线尚未回忆或录入；不要回答成完全不知道这个地方在哪里。"
+        }
+      }
+    ],
+    "memory_update_policy": [
+      "主体说出大概方向也要保存，direction_precision可为ROUGH或UNCERTAIN，不强求经纬度。",
+      "主体说记得某个转弯、坡、桥、溪沟但叫不出名字时，先建匿名地标或路线锚点，之后再消歧。",
+      "一个地点可以有多个版本的主观地图；不同年龄、不同路线、不同季节的印象并存。",
+      "地图查询可帮助识别候选地标，但必须由主体确认后才能升级为主体熟悉地标。",
+      "空间记忆可通过反复对照地图、照片、旧地图和回忆逐步细化；每次更新保留来源和旧版本。",
+      "熟悉程度与坐标精度独立：空间熟悉可以很高而坐标精度很低。"
     ]
   }
 }
