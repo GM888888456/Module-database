@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -14,11 +15,6 @@ from amo_data.permissions import require_domain_scope, resolve_read_visibility
 
 
 router = APIRouter(prefix="/v1/knowledge", tags=["local-semantic-retrieval"])
-
-
-def _vector_literal(values: list[float]) -> str:
-    # Numeric values come from the local encoder, never from user-provided SQL.
-    return "[" + ",".join(format(value, ".8g") for value in values) + "]"
 
 
 def _encoder():
@@ -43,6 +39,7 @@ async def index_local_chunks(
             SELECT c.id, c.content, c.visibility, c.partition, c.source_ref
             FROM knowledge_document_chunks c
             WHERE (c.domain = $1 OR c.domain LIKE $1 || '.%')
+              AND c.visibility = ANY($4::text[])
               AND NOT EXISTS (
                   SELECT 1 FROM knowledge_chunk_embeddings e
                   WHERE e.chunk_id = c.id AND e.model_id = $2
@@ -50,7 +47,7 @@ async def index_local_chunks(
             ORDER BY c.created_at, c.id
             LIMIT $3
             """,
-            domain, encoder.model_id, batch_size,
+            domain, encoder.model_id, resolve_read_visibility(principal, scope_type="PRIVATE"), batch_size,
         )
     if not chunks:
         return {
@@ -58,7 +55,7 @@ async def index_local_chunks(
             "model": encoder.model_id, "llm_calls": 0, "remote_fetches": 0,
         }
     try:
-        vectors = await __import__("asyncio").to_thread(
+        vectors = await asyncio.to_thread(
             encoder.encode, [row["content"] for row in chunks]
         )
     except LocalSemanticUnavailable as exc:
@@ -70,13 +67,13 @@ async def index_local_chunks(
                 INSERT INTO knowledge_chunk_embeddings(
                     chunk_id, domain, visibility, partition, model_id,
                     dimensions, embedding, source_ref
-                ) VALUES ($1,$2,$3,$4,$5,512,$6::vector,$7)
+                ) VALUES ($1,$2,$3,$4,$5,512,$6::real[]::vector,$7)
                 ON CONFLICT (chunk_id, model_id) DO NOTHING
                 """,
                 [
                     (
                         row["id"], domain, row["visibility"], row["partition"],
-                        encoder.model_id, _vector_literal(vector), row["source_ref"],
+                        encoder.model_id, vector, row["source_ref"],
                     )
                     for row, vector in zip(chunks, vectors, strict=True)
                 ],
@@ -128,10 +125,10 @@ async def search_local_semantics(
               AND c.visibility = ANY($2::text[])
               AND d.visibility = ANY($2::text[])
               AND e.model_id = $4
-            ORDER BY e.embedding <=> $3::vector
+            ORDER BY e.embedding <=> $3::real[]::vector
             LIMIT $5
             """,
-            domain, allowed_visibility, _vector_literal(vector), encoder.model_id, limit,
+            domain, allowed_visibility, vector, encoder.model_id, limit,
         )
     return {
         "items": [dict(row) for row in rows],
