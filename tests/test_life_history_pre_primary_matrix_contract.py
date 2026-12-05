@@ -8,10 +8,10 @@ LIFE = ROOT / "seed/life_history"
 def test_pre_primary_capture_matrix_covers_six_years_and_108_cells():
     data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
     assert data["coverage"]["period_count"] == 6
-    assert data["coverage"]["domains"] == 18
-    assert data["coverage"]["capture_cells"] == 108
+    assert data["coverage"]["domains"] == 19
+    assert data["coverage"]["capture_cells"] == 114
     assert len(data["periods"]) == 6
-    assert all(len(period["cells"]) == 18 for period in data["periods"])
+    assert all(len(period["cells"]) == 19 for period in data["periods"])
 
 
 def test_pre_primary_capture_cells_default_to_unknown_without_fake_facts():
