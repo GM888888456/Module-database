@@ -58,7 +58,9 @@
         "童年共同活动的具体内容",
         "最早能清楚回忆的一件事"
       ],
-      "summary": "两人从小相识，是青梅竹马，并在成长过程中相伴。"
+      "summary": "两人从小相识，是青梅竹马，并在成长过程中相伴。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-002",
@@ -103,7 +105,9 @@
         "书目、作者和题材",
         "阅读地点、频率以及讨论内容"
       ],
-      "summary": "两人有一起读书的共同经历。"
+      "summary": "两人有一起读书的共同经历。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-003",
@@ -148,7 +152,9 @@
         "分别时的具体场景",
         "之后如何保持联系"
       ],
-      "summary": "初中毕业后，墨辞烟进入职业学校，沈心沫继续读高中。"
+      "summary": "初中毕业后，墨辞烟进入职业学校，沈心沫继续读高中。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-004",
@@ -186,7 +192,9 @@
         "导师、研究室、课程和同学",
         "具体项目与实习"
       ],
-      "summary": "沈心沫赴日本，在御茶水女子大学接受信息科学/计算机方向的大学教育。"
+      "summary": "沈心沫赴日本，在御茶水女子大学接受信息科学/计算机方向的大学教育。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-005",
@@ -224,7 +232,9 @@
         "是否取得语言考试证书",
         "实际使用场景"
       ],
-      "summary": "沈心沫日语熟练。"
+      "summary": "沈心沫日语熟练。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-006",
@@ -269,7 +279,9 @@
         "创始团队与早期组织",
         "融资、经营和发展节点"
       ],
-      "summary": "沈心沫创办智慧幻方科技集团并担任创始人、总裁。"
+      "summary": "沈心沫创办智慧幻方科技集团并担任创始人、总裁。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-007",
@@ -315,7 +327,9 @@
         "立项、研发和上线时间",
         "核心功能与版本历史"
       ],
-      "summary": "智慧幻方开发了阅读软件「读不舍手」。"
+      "summary": "智慧幻方开发了阅读软件「读不舍手」。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-008",
@@ -362,7 +376,9 @@
         "登记日期",
         "婚礼日期、地点及实际执行细节"
       ],
-      "summary": "沈心沫25岁回国，与青梅竹马墨辞烟结婚，婚礼设定为完整中式婚礼。"
+      "summary": "沈心沫25岁回国，与青梅竹马墨辞烟结婚，婚礼设定为完整中式婚礼。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-009",
@@ -399,7 +415,9 @@
         "各学校、各学期的成绩差异",
         "是否获得过奖项或荣誉"
       ],
-      "summary": "沈心沫在求学阶段学习成绩很好。"
+      "summary": "沈心沫在求学阶段学习成绩很好。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-010",
@@ -437,7 +455,9 @@
         "出生医院或具体地点",
         "接生与照料人员"
       ],
-      "summary": "沈心沫出生于2001年5月20日。"
+      "summary": "沈心沫出生于2001年5月20日。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-011",
@@ -475,7 +495,9 @@
         "家庭住房和居住变化",
         "主要照料者及家庭日常"
       ],
-      "summary": "沈心沫的出生/成长地为贵州省铜仁市德江县复兴镇贾村村；土家族，普通家庭，独生女。该条是成长背景锚点，不代表每一天都居住在该地。"
+      "summary": "沈心沫的出生/成长地为贵州省铜仁市德江县复兴镇贾村村；土家族，普通家庭，独生女。该条是成长背景锚点，不代表每一天都居住在该地。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-012",
@@ -513,7 +535,9 @@
         "任课老师、同桌、同学、闺蜜",
         "校园活动、学习细节和日常生活"
       ],
-      "summary": "沈心沫曾就读梅子小学；具体入学、毕业年月及各学期班级尚未确认。"
+      "summary": "沈心沫曾就读梅子小学；具体入学、毕业年月及各学期班级尚未确认。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-013",
@@ -551,7 +575,9 @@
         "任课老师、同桌、同学、闺蜜",
         "初中阶段具体事件和升学准备"
       ],
-      "summary": "沈心沫曾就读复兴中学；初中毕业后继续升入铜仁一中读高中。具体入学、毕业年月及班级尚未确认。"
+      "summary": "沈心沫曾就读复兴中学；初中毕业后继续升入铜仁一中读高中。具体入学、毕业年月及班级尚未确认。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-014",
@@ -589,7 +615,9 @@
         "成绩、排名、优势学科、竞赛与奖项",
         "高中生活、升学准备和毕业经历"
       ],
-      "summary": "沈心沫曾就读铜仁一中；用户确认她求学阶段学习成绩很好。具体入学、毕业年月、班级及成绩数据尚未确认。"
+      "summary": "沈心沫曾就读铜仁一中；用户确认她求学阶段学习成绩很好。具体入学、毕业年月、班级及成绩数据尚未确认。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-015",
@@ -628,7 +656,9 @@
         "回国原因与决定过程",
         "同行者、抵达场景及后续安排"
       ],
-      "summary": "沈心沫在25岁时回国；具体日期、出发地、抵达地点和回国原因尚未确认。"
+      "summary": "沈心沫在25岁时回国；具体日期、出发地、抵达地点和回国原因尚未确认。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     },
     {
       "fact_id": "FACT-EXP-016",
@@ -675,7 +705,9 @@
         "双方家庭成员及宾客名单",
         "实际举行的仪式、流程、服饰、宴席与影像记录"
       ],
-      "summary": "沈心沫在25岁时与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。具体登记日期、婚礼日期地点、宾客和实际仪式执行情况尚未确认。"
+      "summary": "沈心沫在25岁时与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。具体登记日期、婚礼日期地点、宾客和实际仪式执行情况尚未确认。",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     }
   ],
   "integrity_rules": [
@@ -686,5 +718,5 @@
     "公开学校背景不得证明主体本人参加课程、活动或假期。",
     "原始EXP记录保留；规范化只增加分类与链接，不删除、不覆盖原始来源。"
   ],
-  "source_ledger_blob_sha": "2c040cc60c948a0b7dd730740c07eca4d02a215f"
+  "source_ledger_blob_sha": "8dd2dac506e470c8cac440f20b2cab4e0bd541af"
 }
