@@ -236,8 +236,7 @@
       ],
       "participant_link_status": "CONFIRMED_ROLE_ANCHORS_LINKED",
       "related_family_branch_refs": [
-        "LINEAGE-MATERNAL-SHENXINMO",
-        "PATERNAL_SIDE_UNSPECIFIED"
+        "LINEAGE-MATERNAL-SHENXINMO"
       ],
       "canonical_experience_event_refs": [
         "EXP-019",
@@ -250,6 +249,9 @@
       ],
       "unresolved_visit_target_roles": [
         "其他亲戚（身份待确认）"
+      ],
+      "unresolved_family_branch_descriptors": [
+        "其他亲戚的具体父系/母系支系未知"
       ]
     },
     {
