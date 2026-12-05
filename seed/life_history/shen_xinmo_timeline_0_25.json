@@ -11466,8 +11466,7 @@
     ],
     "precision_policy": [
       "DAY",
-      "MINUTE",
-      "SECOND",
+      "DATETIME",
       "DATE_RANGE",
       "MONTH_ONLY",
       "YEAR_ONLY",
@@ -11482,6 +11481,7 @@
       "同一事件只保存一个事件本体，通过日期关联表连接多个日期，避免重复记忆",
       "不确定具体日期时保留日期范围或更粗精度，不强行填入某一天"
     ],
-    "status": "STRUCTURE_DEFINED_CALENDAR_ANNOTATIONS_PENDING_VERIFIED_SOURCES"
+    "status": "STRUCTURE_DEFINED_CALENDAR_ANNOTATIONS_PENDING_VERIFIED_SOURCES",
+    "time_detail_policy": "DATETIME事件可在事件details中保留小时、分钟、秒及时区；日期精度与时刻精度分开保存。"
   }
 }
