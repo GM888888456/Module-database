@@ -75,3 +75,8 @@ def test_daily_event_route_exposes_anchor_and_compound_record_identity():
     assert "'confirmed_anchor_ids', COALESCE(e.details->'confirmed_anchor_ids'" in route
     assert "'event_kind', e.details->>'event_kind'" in route
     assert "'component_event_ids', COALESCE(e.details->'component_event_ids'" in route
+
+
+def test_route_keeps_unmapped_undirected_or_unordered_seed_relations():
+    route = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert "'seed_relation_edges', COALESCE(e.details->'event_relation_edges'" in route
