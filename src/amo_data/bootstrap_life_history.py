@@ -1256,7 +1256,7 @@ async def _bootstrap_experience_ledger(
                     age_end_month
                 ) VALUES (
                     $1,$2,$3,$4,$5,$6,$7,$8,$9,NULL,'USER_STATEMENT',NULL,$10,$11,
-                    $12,$13,$14,NULL,$15,$16,$17,$18,$19::jsonb,$20,$21,$22,$23,$24
+                    $12,$13,$14,$15,NULL,$16,$17,$18,$19::jsonb,$20,$21,$22,$23,$24
                 )
                 """,
                 event_id, owner_id, expected_event["title"], expected_event["narrative"],
