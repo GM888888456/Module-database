@@ -181,6 +181,8 @@ def test_evidence_intake_deduplicates_acquisitions_without_collapsing_distinct_r
     assert "acquisition_context=$8" in query
     assert "informant_entity_id IS NOT DISTINCT FROM $9" in query
     assert "learned_at IS NOT DISTINCT FROM $10" in query
+    assert "learned_at_precision=$11" in query
+    assert "source_excerpt=$12 AND source_location=$13" in query
 
 def test_evidence_intake_retries_do_not_duplicate_audit_records():
     route = (ROOT / "src/amo_data/life_history_evidence_routes.py").read_text(encoding="utf-8")
@@ -190,3 +192,23 @@ def test_evidence_intake_retries_do_not_duplicate_audit_records():
     assert "if source_created or acquisition_created or link_created:" in route
     assert '"status": "created" if source_created or acquisition_created or link_created else "reused"' in route
     assert "RETURNING id" in route
+
+def test_evidence_intake_requires_consistent_learning_time_precision():
+    import pytest
+    from pydantic import ValidationError
+    from uuid import uuid4
+    from amo_data.life_history_evidence_routes import LifeHistoryEvidenceIntakeRequest
+
+    base = {
+        "owner_entity_id": uuid4(), "event_id": uuid4(),
+        "source_ref": "conversation:2026-12-05", "source_kind": "CHAT",
+        "display_name": "Conversation record", "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "perspective": "SECOND_HAND", "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+    }
+    with pytest.raises(ValidationError, match="known_learning_precision_requires_learned_at"):
+        LifeHistoryEvidenceIntakeRequest(**{**base, "learned_at_precision": "DAY"})
+    with pytest.raises(ValidationError, match="unknown_learning_precision_cannot_have_learned_at"):
+        LifeHistoryEvidenceIntakeRequest(**{
+            **base, "learned_at": "2026-12-05T00:00:00+00:00"
+        })
