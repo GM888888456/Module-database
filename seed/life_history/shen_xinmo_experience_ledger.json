@@ -580,6 +580,13 @@
       "people_roles": [
         {
           "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        },
+        {
+          "name": "沈心沫",
           "role": "FOUNDER",
           "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
@@ -590,7 +597,8 @@
         "status": "NOT_ESTABLISHED",
         "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
         "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
-      }
+      },
+      "people_roles_semantics": "同一人物可有SUBJECT身份和FOUNDER事件角色；主体身份不可被事件职务替代。"
     },
     {
       "event_id": "EXP-007",
