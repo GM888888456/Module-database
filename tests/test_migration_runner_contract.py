@@ -30,3 +30,5 @@ def test_world_knowledge_fts_indexes_use_immutable_regconfig_overload():
     ).read_text(encoding="utf-8")
     assert migration.count("to_tsvector('simple'::regconfig,") == 3
     assert "to_tsvector('simple'," not in migration
+    assert "array_to_string" not in migration
+    assert "CREATE INDEX idx_knowledge_concepts_aliases" in migration
