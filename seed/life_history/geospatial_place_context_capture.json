@@ -370,7 +370,7 @@
     "geographic_feature_layers": 6,
     "transport_corridor_candidates": 2,
     "neighboring_admin_unit_candidates": 14,
-    "historical_map_tasks": 6,
+    "historical_map_tasks": 8,
     "verified_road_geometries": 0,
     "verified_hydrography_features": 0,
     "township_scale_official_context_refs": 1,
