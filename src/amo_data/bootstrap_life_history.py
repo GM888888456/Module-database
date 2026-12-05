@@ -1126,7 +1126,7 @@ async def _bootstrap_experience_ledger(
                        knowledge_holder_note
                 FROM life_history_memory_acquisitions
                 WHERE owner_entity_id = $1 AND source_id = $2
-                  AND acquisition_channel = 'CHAT_MESSAGE'
+                  AND acquisition_channel IN ('CHAT_MESSAGE','USER_SUPPLIED_ACCOUNT')
                   AND perspective = 'SECOND_HAND'
                   AND source_refs = $3::text[] AND acquisition_note = $4
                 """,
@@ -1168,7 +1168,7 @@ async def _bootstrap_experience_ledger(
                         source_location, source_refs, verification, confidence,
                         partition, visibility, mutability, knowledge_holder,
                         acquisition_context, knowledge_holder_note
-                    ) VALUES ($1,$2,$3,'CHAT_MESSAGE','SECOND_HAND',$4,'DAY',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
+                    ) VALUES ($1,$2,$3,'USER_SUPPLIED_ACCOUNT','SECOND_HAND',$4,'DAY',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
                     """,
                     acquisition_id, owner_id, source_id, learned_at,
                     expected_acquisition["informant_role"], original_time_known,
