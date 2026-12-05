@@ -133,7 +133,7 @@
     "family_relationship_edges": 1,
     "confirmed_pre_primary_person_entities": 0,
     "confirmed_pre_primary_relationship_edges": 0,
-    "note": "家庭图中的两个人物实体为沈心沫本人和成年阶段配偶墨辞烟；唯一关系边是25岁配偶关系，明确禁止投影到0–5岁。父母、祖辈、旁系亲属、邻居和童年玩伴仍未知，未创建虚构人物。"
+    "note": "本handoff中的家庭人物实体统计仅针对shen_xinmo_family_network.json：该文件当前仅有沈心沫本人及成年阶段配偶墨辞烟两个人物实体和一条成年配偶关系。父母、祖辈及旁系亲属的真实身份仍未核实；family_kinship_and_burial_memory_model.json另含明确标注为合成设定的亲属角色，不得将其视为现实亲属事实或导入为已确认人物。"
   },
   "batch_gate": {
     "B01_may_close_only_when": [
