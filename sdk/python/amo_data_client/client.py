@@ -70,6 +70,11 @@ class AmoDataClient:
     async def create_memory(self, **record: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/memories", json=record)
 
+    async def promote_memory_to_foundation(self, memory_id: str, **promotion: Any) -> dict[str, Any]:
+        return await self._request(
+            "POST", f"/v1/memories/{memory_id}/promote-to-foundation", json=promotion
+        )
+
     async def revise_memory(self, memory_id: str, **revision: Any) -> dict[str, Any]:
         """Append a corrected memory version; require source_ref and idempotency_key."""
         return await self._request(
