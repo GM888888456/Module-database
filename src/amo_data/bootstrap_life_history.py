@@ -2358,6 +2358,8 @@ async def bootstrap_life_history(
         "calendar_sources": 0,
         "pre_primary_capture_documents": 0,
         "life_history_reference_indexes": 0,
+        "canonical_fact_registry_rows": 0,
+        "canonical_fact_source_links": 0,
     }
     async with conn.transaction():
         subject = seed["subject"]
@@ -2739,6 +2741,12 @@ async def bootstrap_life_history(
             conn, owner_id=person_id, experience_ledger_seed=experience_ledger_seed,
             reference_indexes_seed=reference_indexes_seed,
         )
+        canonical_fact_counts = await _bootstrap_canonical_fact_registry(
+            conn, owner_id=person_id,
+            registry_seed=reference_indexes_seed["canonical_fact_registry"],
+        )
+        created["canonical_fact_registry_rows"] = canonical_fact_counts[0]
+        created["canonical_fact_source_links"] = canonical_fact_counts[1]
         public_context_seed = public_context_seed or json.loads(
             (ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8")
         )
