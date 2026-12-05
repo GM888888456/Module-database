@@ -51,14 +51,17 @@ CREATE TABLE life_history_calendar_sources (
     title text NOT NULL,
     source_data jsonb NOT NULL,
     source_ref text NOT NULL,
-    partition text NOT NULL DEFAULT 'GROWTH' CHECK (partition IN ('FOUNDATION','GROWTH')),
+    partition text NOT NULL DEFAULT 'FOUNDATION' CHECK (partition IN ('FOUNDATION','GROWTH')),
     visibility text NOT NULL DEFAULT 'PRIVATE' CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
-    mutability text NOT NULL DEFAULT 'ADMIN_ONLY' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
+    mutability text NOT NULL DEFAULT 'IMMUTABLE' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
     created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE TRIGGER account_knowledge_storage_life_history_calendar_sources
 BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_sources
 FOR EACH ROW EXECUTE FUNCTION account_knowledge_storage();
+CREATE TRIGGER protect_foundation_life_history_calendar_sources
+BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_sources
+FOR EACH ROW EXECUTE FUNCTION reject_foundation_mutation();
 
 -- Calendar periods represent externally verifiable public holidays, school terms,
 -- school breaks and institution-specific academic calendars. No dates are inferred.
@@ -146,6 +149,23 @@ FOR EACH ROW EXECUTE FUNCTION account_knowledge_storage();
 CREATE TRIGGER protect_foundation_life_history_calendar_days
 BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_days
 FOR EACH ROW EXECUTE FUNCTION reject_foundation_mutation();
+
+CREATE FUNCTION require_calendar_catalog_admin() RETURNS trigger
+LANGUAGE plpgsql AS $calendar_admin$
+BEGIN
+    IF NOT pg_has_role(current_user, 'amo_data_bootstrap', 'member') THEN
+        RAISE EXCEPTION 'calendar catalog imports require bootstrap/admin capability';
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+    RETURN NEW;
+END;
+$calendar_admin$;
+
+CREATE TRIGGER protect_life_history_calendar_period_catalog
+BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_periods
+FOR EACH ROW EXECUTE FUNCTION require_calendar_catalog_admin();
 
 COMMENT ON TABLE life_history_calendar_days IS
 'Daily date index from the confirmed birth date through the day before age 26; empty personal memory remains UNKNOWN.';
