@@ -1,5 +1,5 @@
 import os
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import asyncpg
 import pytest
@@ -1013,7 +1013,7 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
             assert reread.status_code == 200, reread.text
             first = next(item for item in reread.json()["periods"] if item["slot_id"] == "PRE-0")
             family_cell = next(item for item in first["tracks"] if item["life_track"] == "FAMILY_HOME")
-            assert family_cell["coverage_status"] == "PARTIAL"
+            assert family_cell["coverage_status"] == "USER_CONFIRMED"
 
         async with pool.acquire() as conn:
             with pytest.raises(asyncpg.PostgresError):
@@ -1030,7 +1030,38 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
                 """,
                 owner_id,
             )
-        assert history_count >= 730
+            promoted_record = await conn.fetchrow(
+                """
+                SELECT id, partition, mutability, revision, supersedes_id, verification
+                FROM memory_items
+                WHERE owner_entity_id = $1
+                  AND idempotency_key = 'integration:foundation-memory:promotion'
+                """,
+                owner_id,
+            )
+            source_status = await conn.fetchval(
+                """
+                SELECT new_status FROM record_verification_events
+                WHERE source_type = 'MEMORY' AND source_id = $1
+                ORDER BY occurred_at DESC LIMIT 1
+                """,
+                UUID(candidate_id),
+            )
+            promotion_coverage_links = await conn.fetchval(
+                """
+                SELECT count(*) FROM life_history_period_coverage
+                WHERE event_ids @> ARRAY[$1]::uuid[]
+                """,
+                promoted_record["id"],
+            )
+        assert history_count >= 733
+        assert promoted_record["partition"] == "FOUNDATION"
+        assert promoted_record["mutability"] == "IMMUTABLE"
+        assert promoted_record["revision"] == 2
+        assert promoted_record["supersedes_id"] == UUID(candidate_id)
+        assert promoted_record["verification"] == "CONFIRMED_BY_USER"
+        assert source_status == "SUPERSEDED"
+        assert promotion_coverage_links == 1
     finally:
         database.pool = None
         await pool.close()
