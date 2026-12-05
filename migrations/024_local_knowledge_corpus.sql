@@ -27,7 +27,7 @@ CREATE TABLE knowledge_documents (
     source_ref text NOT NULL,
     imported_by uuid REFERENCES principals(id),
     imported_at timestamptz NOT NULL DEFAULT now(),
-    UNIQUE(domain, content_sha256)
+    UNIQUE(domain, content_sha256, visibility)
 );
 CREATE INDEX idx_knowledge_documents_domain ON knowledge_documents(domain, imported_at DESC);
 CREATE INDEX idx_knowledge_documents_checksum ON knowledge_documents(content_sha256);
