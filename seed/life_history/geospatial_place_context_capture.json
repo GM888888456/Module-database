@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_GEOSPATIAL_PLACE_AND_ROUTE_CONTEXT",
+  "subject": "沈心沫",
+  "scope": {
+    "current_batch": "B01_PRE_PRIMARY",
+    "time_window": {
+      "start": "2001-05-20",
+      "end": "2007-05-19"
+    }
+  },
+  "purpose": "为生命史记忆提供可追溯的地理上下文、地点实体、历史行政区划、道路/路径和空间关系。地图用于定位与环境参考，不单独证明主体到访或经历。",
+  "map_provider_policy": {
+    "preferred_visual_reference": "Google Maps",
+    "providers": [
+      {
+        "provider": "Google Maps",
+        "role": [
+          "地点检索参考",
+          "道路与路线可视化",
+          "卫星/地形影像参考",
+          "街景参考（若覆盖）"
+        ],
+        "status": "REFERENCE_ONLY_NOT_YET_VERIFIED",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%B4%BE%E6%9D%91%E6%9D%91%20%E8%B4%B5%E5%B7%9E%E7%9C%81%E9%93%9C%E4%BB%81%E5%B8%82%E5%BE%B7%E6%B1%9F%E5%8E%BF%E5%A4%8D%E5%85%B4%E9%95%87"
+      },
+      {
+        "provider": "Amap",
+        "role": [
+          "中国境内地名与坐标交叉核验",
+          "道路/POI辅助参考"
+        ],
+        "status": "SECONDARY_REFERENCE"
+      },
+      {
+        "provider": "Official_administrative_records",
+        "role": [
+          "行政区划名称/代码/调整时间核验"
+        ],
+        "status": "PREFERRED_FOR_ADMINISTRATIVE_FACTS"
+      },
+      {
+        "provider": "Historical_maps_and_archives",
+        "role": [
+          "历史道路/地貌/行政边界对照"
+        ],
+        "status": "REQUIRES_SOURCE_SPECIFIC_VERIFICATION"
+      }
+    ],
+    "rules": [
+      "Google Maps是用户指定的优先地图参考，不将地图标注自动视为官方行政边界。",
+      "不同地图服务的坐标基准和偏移可能不同，坐标不得未经转换直接叠加。",
+      "地图搜索结果、POI和路线规划必须记录查询时间、地图版本/图层（若可得）及原始链接。",
+      "卫星图或街景的拍摄时间与当前地图浏览时间分开记录。",
+      "历史时期地图与当前地图分层保存，不把当前道路/建筑投射到2001–2007年。"
+    ]
+  },
+  "place_entity_model": {
+    "place_types": [
+      "COUNTRY",
+      "PROVINCE",
+      "PREFECTURE_LEVEL_CITY",
+      "COUNTY",
+      "TOWNSHIP",
+      "VILLAGE",
+      "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "ROAD",
+      "RIVER",
+      "MOUNTAIN",
+      "SCHOOL",
+      "BUILDING",
+      "PUBLIC_SPACE",
+      "HOUSEHOLD_SITE",
+      "UNKNOWN_PLACE"
+    ],
+    "required_fields": [
+      "place_entity_id",
+      "canonical_name",
+      "place_type",
+      "parent_place_ref",
+      "alternate_names",
+      "geometry_type",
+      "geometry",
+      "coordinate_reference_system",
+      "valid_time",
+      "recorded_time",
+      "source_refs",
+      "verification_status",
+      "visibility",
+      "historical_status"
+    ],
+    "geometry_types": [
+      "POINT",
+      "LINESTRING",
+      "POLYGON",
+      "MULTIPOLYGON",
+      "APPROXIMATE_AREA",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "地点层级和边界必须带来源与有效时间。",
+      "行政村、自然村、村民组、寨子/院落不能默认视为同一层级。",
+      "同名地点按行政区划、坐标、上下级关系和时间消歧。",
+      "精确家庭住址默认RESTRICTED，不进入普通上下文。",
+      "未核实坐标不得伪装成精确点；可使用APPROXIMATE_AREA或UNKNOWN。"
+    ]
+  },
+  "spatial_relation_model": {
+    "relation_types": [
+      "CONTAINS",
+      "ADJACENT_TO",
+      "CONNECTED_BY_ROAD",
+      "UPSTREAM_OF",
+      "DOWNSTREAM_OF",
+      "NEAR",
+      "WITHIN_TRAVEL_RANGE",
+      "HISTORICALLY_PART_OF",
+      "RENAMED_TO",
+      "MERGED_INTO",
+      "SPLIT_FROM"
+    ],
+    "rules": [
+      "空间邻近不等于社会关系。",
+      "道路连通不证明主体曾经走过。",
+      "地图测距/导航时间是当前或指定地图时点的估算，不等于童年实际出行路线和耗时。",
+      "历史行政区划变更使用有效时间，不覆盖旧名称。"
+    ]
+  },
+  "visit_and_route_evidence": {
+    "visit_statuses": [
+      "CONFIRMED_VISIT",
+      "SUPPORTED_VISIT",
+      "CANDIDATE_VISIT",
+      "NO_EVIDENCE",
+      "DISPUTED"
+    ],
+    "rules": [
+      "地点实体存在与主体访问是两类独立事实。",
+      "主体到访需要事件参与证据、本人回忆或可靠旁证。",
+      "地图上的学校、商店、道路、景点不能自动转为童年访问记忆。",
+      "路径必须有起点、终点、时间范围、交通方式、来源及主体参与证据；否则只保存为地图路径参考。"
+    ]
+  },
+  "known_place_candidates": [
+    {
+      "candidate_id": "PLACE-CAND-001",
+      "canonical_name": "贾村村",
+      "place_type": "VILLAGE",
+      "parent_chain": [
+        "中国",
+        "贵州省",
+        "铜仁市",
+        "德江县",
+        "复兴镇"
+      ],
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "coordinate_reference_system": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "NAME_AND_ADMINISTRATIVE_ASSOCIATION_SUPPORTED_COORDINATES_UNVERIFIED",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html",
+        "https://xzqh.org/show/china/2023/52/520626.html"
+      ],
+      "google_maps_reference_status": "NOT_QUERIED_OR_VISUALLY_VERIFIED",
+      "note": "村名与行政归属有公开地名资料线索；尚未取得可核验的村界或中心坐标，不创建正式PLACE实体。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-002",
+      "canonical_name": "复兴镇",
+      "place_type": "TOWNSHIP",
+      "parent_chain": [
+        "中国",
+        "贵州省",
+        "铜仁市",
+        "德江县"
+      ],
+      "place_entity_id": null,
+      "geometry_type": "POINT",
+      "geometry": {
+        "latitude": 28.089134,
+        "longitude": 107.891613,
+        "precision": "TOWNSHIP_LEVEL_REFERENCE_ONLY"
+      },
+      "coordinate_reference_system": "SOURCE_PROVIDER_UNSPECIFIED",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "SECONDARY_MAP_REFERENCE_ONLY",
+      "source_refs": [
+        "https://www.amap.com/place/B03580N3KD"
+      ],
+      "google_maps_reference_status": "NOT_CROSS_CHECKED",
+      "note": "此坐标来自高德复兴镇地名条目，只作为乡镇级参考点，不能替代贾村村坐标或边界。"
+    }
+  ],
+  "evidence_registry_rules": [
+    "每个坐标、边界、道路、POI、地貌或历史名称单独登记来源。",
+    "记录source_provider、source_url、retrieved_at、map_layer、imagery_capture_date（若有）、coordinate_reference_system、precision和verification_status。",
+    "同一地理对象的多源坐标冲突并存，先检查坐标基准、定位对象和精度，再决定是否统一。",
+    "地图网页的当前呈现不等于历史事实；历史地理结论需要历史地图或档案支持。"
+  ],
+  "retrieval_queries": [
+    "某人在哪些地点有确认访问事件",
+    "某地点在指定历史时间的名称/行政归属",
+    "两地点之间是否有已证实的主体出行事件",
+    "某村庄周边道路/河流/山地等地理背景（明确标注为项目检索）",
+    "地图参考信息与主体亲历记忆的差异"
+  ],
+  "privacy_rules": [
+    "精确家庭住址、常用路线和未成年人活动地点默认RESTRICTED。",
+    "地图结果进入LLM前先做权限过滤和位置精度降级。",
+    "公开地图不意味着家庭住址或个人轨迹可公开。"
+  ],
+  "current_state": {
+    "confirmed_place_entities": 0,
+    "place_candidates": 2,
+    "verified_village_boundary": false,
+    "google_maps_visual_review": "NOT_PERFORMED",
+    "confirmed_subject_visits": 0,
+    "status": "GEOSPATIAL_SCHEMA_CREATED_NO_VISIT_FACTS_ADDED"
+  }
+}
