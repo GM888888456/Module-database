@@ -237,3 +237,10 @@ Temporal precision is enforced at the API boundary: DAY/DATETIME memory or timel
 The Python SDK includes amo_data_client.compat for the existing module knowledge_link.py entrypoints. It preserves KnowledgeLink, get_link, remember, search, available and stats, but writes and searches through the shared PostgreSQL HTTP API. It does not open a local SQLite database or inspect the Terminal filesystem. Each module is isolated under its own module.<name> domain and writes private, unconfirmed Growth memories with source references and idempotency keys. Group-scoped writes are not inferred from raw group IDs; they remain disabled until a real group entity can be resolved.
 
 Configuration uses AMO_DATA_API_URL, AMO_DATA_API_TOKEN and AMO_DATA_OWNER_ENTITY_ID. Enable module writes with AMO_KNOWLEDGE_MODULES=1 or the plugin setting. Missing configuration fails closed. Module credentials should be limited to that module's read/write domain scopes.
+
+
+## Verified Growth-to-Foundation promotion
+
+New chat memories are first appended to GROWTH as UNCONFIRMED records. After the user explicitly confirms the record and its 0–25 period is established, the curation pipeline calls POST /v1/memories/{memory_id}/promote-to-foundation with owner_entity_id, slot_id, life_track, source_ref, idempotency_key and review_note. The endpoint requires data:write:memory, data:write:domain:life_history, data:verify, data:verify:domain:life_history, data:confirm:user and data:promote:foundation (or admin override).
+
+Promotion does not move or edit the Growth row. A SECURITY DEFINER database function creates a new immutable FOUNDATION revision, links it to the Growth source through supersedes_id, marks the Growth source SUPERSEDED, updates the selected period/track coverage cell and writes audit history. The operation is idempotent. A 25-year-old DAY slot without an exact event_start remains UNKNOWN precision; the system never invents a calendar date.
