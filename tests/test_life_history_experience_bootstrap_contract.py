@@ -20,7 +20,8 @@ def test_experience_ledger_is_loaded_into_timeline_and_provenance_tables():
     assert "acquisition_cache[f\"{event_key}|{source_ref}\"]" in bootstrap
     assert "original_event_time_known" in bootstrap
     assert "USER_SUPPLIED_CANON" in bootstrap
-    assert "FIRST_PERSON" not in bootstrap
+    assert '"PROJECT"' in bootstrap
+    assert '"PROJECT_INGESTION"' in bootstrap
 
 
 def test_event_cycle_trigger_does_not_dereference_old_on_insert():
@@ -29,3 +30,15 @@ def test_event_cycle_trigger_does_not_dereference_old_on_insert():
     assert "old_link_id := OLD.id;" in migration
     assert "(old_link_id IS NULL OR c.id <> old_link_id)" in migration
     assert "OLD.id" not in migration.split("IF TG_OP = 'UPDATE' THEN", 1)[1].split("END IF;", 1)[1]
+
+
+def test_project_ingestion_is_not_misrepresented_as_subject_learning():
+    migration = (ROOT / "migrations/035_memory_knowledge_holder_scope.sql").read_text(encoding="utf-8")
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    route = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert "knowledge_holder" in migration
+    assert "'SUBJECT','PROJECT','INFORMANT','UNKNOWN'" in migration
+    assert "'PROJECT_INGESTION'" in migration
+    assert '"PROJECT", "PROJECT_INGESTION"' in bootstrap
+    assert "'knowledge_holder', ma.knowledge_holder" in route
+    assert "'acquisition_context', ma.acquisition_context" in route
