@@ -25,3 +25,16 @@ def test_period_grid_preserves_user_precision_and_unknown_cells():
     assert by_stage["HIGH"] == {"TERM"}
     assert by_stage["UNIVERSITY"] == {"MONTH"}
     assert all(track["status"] == "UNKNOWN" for slot in seed["slots"] for track in slot["tracks"])
+
+
+def test_period_grid_is_persisted_and_bootstrapped_idempotently():
+    migration = (ROOT / "migrations/016_life_history_period_grid.sql").read_text(encoding="utf-8")
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "CREATE TABLE life_history_periods" in migration
+    assert "CREATE TABLE life_history_period_coverage" in migration
+    assert "CREATE TABLE life_history_period_coverage_history" in migration
+    assert "protect_foundation_life_history_periods" in migration
+    assert "account_knowledge_storage_life_history_periods" in migration
+    assert "async def _bootstrap_period_grid" in bootstrap
+    assert "life-history period scaffold drift" in bootstrap
+    assert "period_track_cells" in bootstrap
