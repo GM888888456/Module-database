@@ -759,5 +759,33 @@
     "no_monolithic_rewrite": "小改动不得重新序列化整个大文件，避免无关差异和冲突。",
     "execution_report": "每批次报告读取文件、修改文件、校验项目、提交SHA、未执行的测试/迁移。"
   },
-  "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。"
+  "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。",
+  "database_validation": {
+    "branch": "feature/shen-xinmo-world-model-cognition",
+    "latest_migration": "036_life_history_participant_identity_integrity.sql",
+    "migration_count": 36,
+    "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
+    "postgres_version": 16,
+    "database_image": "pgvector/pgvector:pg16",
+    "latest_ci_run_id": 47493002858,
+    "latest_ci_commit": "db7ab2690e30517c72b37f468d88b90190166619",
+    "latest_ci_status": "PASSED",
+    "latest_test_result": {
+      "passed": 349,
+      "failed": 0,
+      "warning_count": 1
+    },
+    "validated": {
+      "all_migrations_apply": true,
+      "python_compile": true,
+      "unit_tests": true,
+      "postgres_integration_tests": true,
+      "life_history_seed_bootstrap": true,
+      "seed_bootstrap_idempotency": true,
+      "event_participant_identity_constraints": true
+    },
+    "production_migration_status": "NOT_EXECUTED",
+    "terminal_runtime_integration_status": "NOT_EXECUTED",
+    "note": "GitHub Actions在全新PostgreSQL 16 + pgvector环境验证迁移001–036、Python编译和349项测试通过；这不代表生产数据库已迁移或Terminal运行时已接入。"
+  }
 }
