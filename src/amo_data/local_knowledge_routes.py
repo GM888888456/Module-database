@@ -36,8 +36,15 @@ async def import_local_document(
     if not safe_name or safe_name in {".", ".."}:
         raise HTTPException(status_code=422, detail="invalid_file_name")
     content_length = request.headers.get("content-length")
-    if content_length and int(content_length) > MAX_DOCUMENT_BYTES:
-        raise HTTPException(status_code=413, detail="document_exceeds_25_mib_limit")
+    if content_length:
+        try:
+            declared_length = int(content_length)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="invalid_content_length") from exc
+        if declared_length < 0:
+            raise HTTPException(status_code=400, detail="invalid_content_length")
+        if declared_length > MAX_DOCUMENT_BYTES:
+            raise HTTPException(status_code=413, detail="document_exceeds_25_mib_limit")
     raw_parts: list[bytes] = []
     total = 0
     async for part in request.stream():
@@ -60,6 +67,10 @@ async def import_local_document(
     source_ref = f"local://sha256/{extracted.sha256}"
     async with database.connection() as conn:
         async with conn.transaction():
+            await conn.execute(
+                "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+                f"{domain}:{extracted.sha256}:{visibility}",
+            )
             existing = await conn.fetchrow(
                 """
                 SELECT d.id, d.source_id, d.title, d.content_sha256,
