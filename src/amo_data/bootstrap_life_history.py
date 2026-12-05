@@ -1625,8 +1625,8 @@ async def _bootstrap_pre_primary_capture_matrix(
         raise RuntimeError("pre-primary matrix period IDs must cover PRE-00 through PRE-05")
     cells = [cell for period in periods for cell in period.get("cells", [])]
     dimension_prompts = sum(len(cell.get("dimensions", [])) for cell in cells)
-    if len(cells) != 114 or dimension_prompts != 570:
-        raise RuntimeError("pre-primary matrix must contain 114 cells and 570 dimension prompts")
+    if len(cells) != 114 or dimension_prompts != 720:
+        raise RuntimeError("pre-primary matrix must contain 114 cells and 720 dimension prompts")
     if matrix_seed.get("coverage", {}).get("capture_cells") != len(cells):
         raise RuntimeError("pre-primary capture cell count metadata mismatch")
     if matrix_seed.get("completeness", {}).get("unknown_cells") != len(cells):
