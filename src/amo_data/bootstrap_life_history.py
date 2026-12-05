@@ -877,54 +877,6 @@ async def bootstrap_life_history(
         )
         created["relationships"] += int(fresh)
 
-        _, fresh = await _get_or_create_memory(
-            conn, owner_id=person_id, owner_name=subject["canonical_name"],
-            memory_key="shen-xinmo:skill:japanese-fluent",
-            memory_type="SKILL_PROFILE", domain="life_history.skills",
-            title="日语熟练",
-            summary="沈心沫日语熟练。",
-            content=_dump({"proficiency": "熟练", "unknowns": ["开始学习时间", "学习方式和持续时间", "语言考试证书", "具体使用场景"]}),
-            event_precision="UNKNOWN", life_stage="UNKNOWN",
-            life_track="INTERESTS_SKILLS", event_category="SKILL",
-            age_start_month=None, age_end_month=None,
-            participants=[], verification=VERIFICATION,
-            partition="GROWTH", visibility="PRIVATE", mutability="APPEND_ONLY",
-            source_ref=subject["languages"][0]["source_ref"], importance=75,
-        )
-        created["memories"] += int(fresh)
-
-        _, fresh = await _get_or_create_memory(
-            conn, owner_id=person_id, owner_name=subject["canonical_name"],
-            memory_key="shen-xinmo:company:founding",
-            memory_type="LIFE_EVENT", domain="life_history.company",
-            title="创办智慧幻方科技集团",
-            summary="沈心沫创办智慧幻方科技集团，并担任创始人、总裁。",
-            content=_dump({"title": company["title"], "unknowns": ["创办时间与地点", "创业动机和最初构想", "创始团队", "融资与发展节点"]}),
-            event_precision="UNKNOWN", life_stage="UNKNOWN",
-            life_track="WORK_INDEPENDENCE", event_category="WORK",
-            age_start_month=None, age_end_month=None,
-            participants=[company_id], verification=VERIFICATION,
-            partition="GROWTH", visibility="PRIVATE", mutability="APPEND_ONLY",
-            source_ref=company["source_ref"], importance=90,
-        )
-        created["memories"] += int(fresh)
-
-        _, fresh = await _get_or_create_memory(
-            conn, owner_id=person_id, owner_name=subject["canonical_name"],
-            memory_key="shen-xinmo:product:reading-so-bu-she",
-            memory_type="PRODUCT_MILESTONE", domain="life_history.company",
-            title="智慧幻方开发读不舍手",
-            summary="智慧幻方科技集团开发了阅读软件「读不舍手」。",
-            content=_dump({"product": product["name"], "category": product["category"], "unknowns": ["产品构想提出者", "立项与上线时间", "沈心沫在产品中的具体职责", "版本和功能历史"]}),
-            event_precision="UNKNOWN", life_stage="UNKNOWN",
-            life_track="WORK_INDEPENDENCE", event_category="WORK",
-            age_start_month=None, age_end_month=None,
-            participants=[company_id, product_id], verification=VERIFICATION,
-            partition="GROWTH", visibility="PRIVATE", mutability="APPEND_ONLY",
-            source_ref=product["source_ref"], importance=85,
-        )
-        created["memories"] += int(fresh)
-
         # Confirmed long-term life anchors that are not yet date-anchored.
         # UNKNOWN temporal precision is deliberate; do not infer a founding or launch date.
         confirmed_life_anchors = [
@@ -979,6 +931,7 @@ async def bootstrap_life_history(
                 life_track=anchor["life_track"], event_category=anchor["event_category"],
                 age_start_month=None, age_end_month=None,
                 participants=anchor["participants"], verification=VERIFICATION,
+                partition="GROWTH", visibility="PRIVATE", mutability="APPEND_ONLY",
                 source_ref=anchor["source_ref"], importance=anchor["importance"],
             )
             created["memories"] += int(fresh)
