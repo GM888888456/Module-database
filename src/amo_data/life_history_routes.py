@@ -282,7 +282,6 @@ async def upsert_period_coverage(
                     """
                     SELECT id FROM timeline_events
                     WHERE owner_entity_id = $1 AND id = ANY($2::uuid[])
-                      AND deleted_at IS NULL
                     """,
                     request.owner_entity_id, request.event_ids,
                 )
