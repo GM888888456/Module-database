@@ -132,3 +132,14 @@ Retries with the same idempotency key and identical payload return the original 
 ## Rich experience capture fields
 
 The confirmed experience ledger keeps the factual event summary separate from subjective recollection. Each event has explicit slots for first-person recollection, scene, sensory details, emotional context, personal meaning, before/after changes, artifacts and related events. Empty slots are intentionally UNKNOWN/null; they are not prompts for the model to improvise. Life-history records default to PRIVATE visibility. Only a user's supplied recollection or an explicitly confirmed account may populate the first-person narrative.
+
+
+## Knowledge capacity and protected partitions
+
+The agreed logical knowledge budget is 1,000,000,000 bytes (decimal 1 GB), split into:
+- FOUNDATION: 300,000,000 bytes (30%).
+- GROWTH: 700,000,000 bytes (70%).
+
+Migration 015 adds transactional accounting and write-time capacity enforcement for canonical PostgreSQL knowledge rows and their retrieval projections: entities, facts, relationships, timeline events, memories, personality traits, style examples and retrieval documents. Existing rows are baseline-counted during migration. Every insert/update/delete changes the usage ledger and appends an immutable storage event in the same transaction. Partition reassignment is rejected. The policy table is bootstrap-managed; runtime callers cannot increase their own quota.
+
+The byte counter uses PostgreSQL row-size accounting (pg_column_size), so it is a logical row-payload budget, not a promise about total disk consumption: indexes, WAL, vacuum bloat, backups and external object-store media are operational storage tracked separately. Keep reserve capacity for those overheads. FOUNDATION remains immutable-by-default and is populated only through controlled bootstrap; GROWTH is the appendable/revisable 70% area.
