@@ -766,6 +766,12 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         assert event_return["time_label"].startswith("25岁")
         assert event_return["age_start_month"] is None
         assert event_return["age_end_month"] is None
+        home_context = await owner.fetchrow(
+            "SELECT location_label, location_precision FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-011'",
+            person_id,
+        )
+        assert home_context["location_label"] == "贵州省铜仁市德江县复兴镇贾村村"
+        assert home_context["location_precision"] == "REGION"
         assert personality_count == 14
         assert foundation_memory_count == 6
         assert growth_memory_count == 5
