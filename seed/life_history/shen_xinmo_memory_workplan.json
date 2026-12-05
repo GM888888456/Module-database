@@ -467,9 +467,9 @@
         "b01_deliverable_paths_corrected": 2,
         "b01_stage_status_summary": "12/15结构子阶段完成（80%结构设计）；B01.13已建立资料导入与地理上下文协议，但真实资料采集仍待进行；B01.14测试执行和B01.15运行时/数据库验收未完成。不得将结构完成率表述为人生记忆完成率。",
         "unified_graph_validated_at": "2026-12-05",
-        "b01_deliverable_paths_verified": 23,
-        "b01_deliverable_paths_total": 23,
-        "b01_deliverable_path_validation": "ALL_23_PATHS_PRESENT_AFTER_CORRECTING_TWO_PREFIXES",
+        "b01_deliverable_paths_verified": 26,
+        "b01_deliverable_paths_total": 26,
+        "b01_deliverable_path_validation": "ALL_26_PATHS_PRESENT_PREVIOUS_23_PLUS_3_NEW_INTAKE_GEOSPATIAL_ARTIFACTS",
         "pre_primary_intake_protocol": "V1_CREATED",
         "pre_primary_intake_contract_test": "ADDED_NOT_EXECUTED",
         "pre_primary_intake_contract_test_count": 9,
@@ -481,7 +481,9 @@
         "geospatial_place_candidates": 2,
         "geospatial_confirmed_place_entities": 0,
         "geospatial_verified_village_boundary": false,
-        "geospatial_confirmed_subject_visits": 0
+        "geospatial_confirmed_subject_visits": 0,
+        "pre_primary_intake_validation": "STATIC_JSON_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "geospatial_validation": "STATIC_SCHEMA_REVIEWED_GOOGLE_MAPS_NOT_VISUALLY_VERIFIED"
       }
     },
     {
