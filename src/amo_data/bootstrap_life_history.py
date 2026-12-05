@@ -305,7 +305,7 @@ async def _upsert_retrieval_document(
     visibility: str = VISIBILITY,
     verification: str = VERIFICATION,
     mutability: str = MUTABILITY,
-) -> None:
+) -> bool:
     existing = await conn.fetchrow(
         """
         SELECT domain, title, body, partition, visibility, verification,
@@ -339,7 +339,7 @@ async def _upsert_retrieval_document(
             raise RuntimeError(
                 f"retrieval projection drift requires reviewed foundation revision: {source_type}:{source_id}"
             )
-        return
+        return False
 
     await conn.execute(
         """
@@ -366,6 +366,7 @@ async def _upsert_retrieval_document(
         age_start_month,
         age_end_month,
     )
+    return True
 
 
 async def _get_or_create_memory(
@@ -1553,7 +1554,7 @@ async def _bootstrap_capture_map_documents(
                 "unknown_policy": stage["unknown_policy"],
                 "purpose": "retrieval_prompt_only_not_a_personal_fact",
             }
-            await _upsert_retrieval_document(
+            created += int(await _upsert_retrieval_document(
                 conn,
                 source_type="LIFE_HISTORY_CAPTURE_TEMPLATE",
                 source_id=source_id,
@@ -1571,8 +1572,7 @@ async def _bootstrap_capture_map_documents(
                 visibility="PRIVATE",
                 verification="PROPOSED",
                 mutability="APPEND_ONLY",
-            )
-            created += 1
+            ))
     return created
 
 
@@ -1761,7 +1761,7 @@ async def _bootstrap_public_context_sources(
             "scope": "PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE",
             "no_personal_inference": True,
         }
-        await _upsert_retrieval_document(
+        created_documents += int(await _upsert_retrieval_document(
             conn,
             source_type="PUBLIC_CONTEXT_SOURCE",
             source_id=source_id,
@@ -1779,8 +1779,7 @@ async def _bootstrap_public_context_sources(
             visibility="PRIVATE",
             verification="OBSERVED",
             mutability="APPEND_ONLY",
-        )
-        created_documents += 1
+        ))
     return created_sources, created_acquisitions, created_documents
 
 
