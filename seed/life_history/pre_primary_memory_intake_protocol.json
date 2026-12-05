@@ -385,5 +385,193 @@
       "同一资料可能有不同查看者和不同信息持有人；必须按实际获取过程记录，不按文件类型自动推断。",
       "PROJECT_EXISTING_RECORD必须继承原记录来源链；缺失的来源字段不能在迁移时补猜。"
     ]
+  },
+  "database_persistence_mapping": {
+    "purpose": "将规范证据模型映射到PostgreSQL life_history_knowledge_sources.source_kind 与 life_history_memory_acquisitions.acquisition_channel/perspective/knowledge_holder/acquisition_context。数据库字段不是上层枚举的原样复制；映射必须显式且保留旧值兼容。",
+    "authority_refs": {
+      "source_kind": "migrations/043_align_memory_acquisition_channels_with_intake_contract.sql",
+      "acquisition_channel": "migrations/043_align_memory_acquisition_channels_with_intake_contract.sql",
+      "knowledge_holder_and_context": "migrations/035_memory_knowledge_holder_scope.sql",
+      "perspective": "migrations/033_life_history_multi_perspective_memory.sql"
+    },
+    "mapping": {
+      "USER_CURRENT_CHAT": {
+        "source_kind": "OTHER_PERSON_ACCOUNT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "perspective": "SECOND_HAND",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "rule": "用户在当前对话提供的叙述由项目接收；不表示沈心沫本人当时知道或回忆。"
+      },
+      "SUBJECT_SELF_RECOLLECTION": {
+        "source_kind": "SUBJECT_RECOLLECTION",
+        "acquisition_channel": "SELF_RECOLLECTION",
+        "perspective": "FIRST_PERSON",
+        "knowledge_holder": "SUBJECT",
+        "acquisition_context": "SUBJECT_LEARNING",
+        "rule": "主体本人回忆；事件级参与/目击角色仍需逐项判断，不能只凭回忆渠道认定参与。"
+      },
+      "FAMILY_TOLD": {
+        "source_kind": "FAMILY_ORAL_ACCOUNT",
+        "acquisition_channel": "FAMILY_TOLD",
+        "perspective": "THIRD_PARTY_REPORT",
+        "knowledge_holder": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "acquisition_context": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "rule": "若家人讲给主体，使用SUBJECT/SUBJECT_LEARNING；若讲给项目，使用PROJECT/PROJECT_INGESTION；若该记录表示信息仍由告知者持有，使用INFORMANT/INFORMANT_REPORT。信息提供者实体未知时允许informant_entity_id为空。"
+      },
+      "FRIEND_TOLD": {
+        "source_kind": "FRIEND_ORAL_ACCOUNT",
+        "acquisition_channel": "FRIEND_TOLD",
+        "perspective": "THIRD_PARTY_REPORT",
+        "knowledge_holder": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "acquisition_context": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "rule": "按实际接收者确定知识持有人与获知上下文；朋友不是默认原始事件见证者。"
+      },
+      "OTHER_PERSON_TOLD": {
+        "source_kind": "OTHER_PERSON_ACCOUNT",
+        "acquisition_channel": "OTHER_PERSON_TOLD",
+        "perspective": "THIRD_PARTY_REPORT",
+        "knowledge_holder": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "acquisition_context": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "rule": "记录完整转述链；不得把提供者、原始见证者和知识持有人混为一人。"
+      },
+      "PHOTO_REVIEW": {
+        "source_kind": "PHOTO",
+        "acquisition_channel": "PHOTO_VIDEO_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "主体查看时为SUBJECT/SUBJECT_LEARNING，项目查看时为PROJECT/PROJECT_INGESTION；只记录照片可见事实。"
+      },
+      "VIDEO_REVIEW": {
+        "source_kind": "VIDEO",
+        "acquisition_channel": "PHOTO_VIDEO_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "主体查看时为SUBJECT/SUBJECT_LEARNING，项目查看时为PROJECT/PROJECT_INGESTION；只记录可观察片段。"
+      },
+      "AUDIO_REVIEW": {
+        "source_kind": "AUDIO",
+        "acquisition_channel": "AUDIO_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "记录实际听取者；转写/摘要保留原始音频来源链。"
+      },
+      "DIARY_OR_LETTER": {
+        "source_kind": "LETTER_OR_DIARY",
+        "acquisition_channel": "DOCUMENT_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "区分作者、收件人、保管者、查看者；文档作者不自动等于主体。"
+      },
+      "SCHOOL_OR_OFFICIAL_DOCUMENT": {
+        "source_kind": "SCHOOL_OR_OFFICIAL_DOCUMENT",
+        "acquisition_channel": "DOCUMENT_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "只支持文档明确记载的内容；不能扩展成主体的主观体验。"
+      },
+      "PUBLIC_RECORD": {
+        "source_kind": "PUBLIC_RECORD",
+        "acquisition_channel": "PUBLIC_RECORD",
+        "perspective": "PUBLIC_INFORMATION",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "rule": "公共记录仅支持其范围内公共事实，不证明主体个人参与。"
+      },
+      "WEB_SEARCH": {
+        "source_kind": "WEB_PAGE",
+        "acquisition_channel": "WEB_SEARCH",
+        "perspective": "PUBLIC_INFORMATION",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "rule": "保存URL、页面标题、访问时间和段落定位；不推断主体本人搜索或阅读。"
+      },
+      "BOOK_OR_ARCHIVE": {
+        "source_kind": "BOOK_OR_PUBLICATION",
+        "acquisition_channel": "RESOLVE_READING_OR_DOCUMENT_REVIEW",
+        "perspective": "RESOLVE_PUBLIC_INFORMATION_OR_DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_READER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_READER",
+        "rule": "主体本人阅读时使用READING与SUBJECT/SUBJECT_LEARNING；项目查阅时使用DOCUMENT_REVIEW或READING与PROJECT/PROJECT_INGESTION；未确认阅读者不得写成主体读过。"
+      },
+      "PROJECT_EXISTING_RECORD": {
+        "source_kind": "PROJECT_EXISTING_RECORD",
+        "acquisition_channel": "PRESERVE_ORIGINAL_PROVENANCE",
+        "perspective": "PRESERVE_ORIGINAL_PROVENANCE",
+        "knowledge_holder": "PRESERVE_ORIGINAL_PROVENANCE",
+        "acquisition_context": "PRESERVE_ORIGINAL_PROVENANCE",
+        "rule": "不创建新的替代来源记录；继承原始source/acquisition/knowledge_holder上下文。"
+      },
+      "INFERENCE": {
+        "source_kind": "INFERENCE_NOTE",
+        "acquisition_channel": "INFERENCE",
+        "perspective": "INFERRED",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "rule": "推断只生成候选主张，不能直接升级为确认事件或主体记忆。"
+      }
+    },
+    "recipient_resolution": {
+      "allowed_pairs": [
+        {
+          "knowledge_holder": "SUBJECT",
+          "acquisition_context": "SUBJECT_LEARNING"
+        },
+        {
+          "knowledge_holder": "PROJECT",
+          "acquisition_context": "PROJECT_INGESTION"
+        },
+        {
+          "knowledge_holder": "INFORMANT",
+          "acquisition_context": "INFORMANT_REPORT"
+        },
+        {
+          "knowledge_holder": "UNKNOWN",
+          "acquisition_context": "UNKNOWN"
+        }
+      ],
+      "rule": "knowledge_holder与acquisition_context必须成对使用；所有RESOLVE_*值均为协议占位，不得写入数据库。"
+    },
+    "legacy_compatibility": {
+      "retained_channels": [
+        "PERSONAL_EXPERIENCE",
+        "DIRECT_OBSERVATION",
+        "TOLD_BY_PERSON",
+        "WITNESSED_BY_OTHER",
+        "WEB_SEARCH",
+        "READING",
+        "NEWS_MEDIA",
+        "OFFICIAL_DOCUMENT",
+        "PHOTO_VIDEO_AUDIO",
+        "CHAT_MESSAGE",
+        "SOCIAL_MEDIA",
+        "DATABASE_LOOKUP",
+        "LLM_INFERENCE",
+        "CROSS_SOURCE_SYNTHESIS",
+        "UNKNOWN"
+      ],
+      "rule": "旧数据和旧调用方可继续使用原枚举；新资料按本映射写入更精确的规范值，不静默重写历史记录。"
+    },
+    "non_persistable_placeholders": [
+      "RESOLVE_FROM_RECIPIENT_CHAIN",
+      "RESOLVE_FROM_ACTUAL_REVIEWER",
+      "RESOLVE_READING_OR_DOCUMENT_REVIEW",
+      "RESOLVE_PUBLIC_INFORMATION_OR_DOCUMENTARY",
+      "RESOLVE_FROM_ACTUAL_READER",
+      "PRESERVE_ORIGINAL_PROVENANCE"
+    ],
+    "rules": [
+      "上层intake_channel、规范source_type/acquisition_channel与数据库source_kind/acquisition_channel分别保存，禁止直接复用同一字段值。",
+      "数据库perspective表示资料视角，不等同于subject_witness_role。",
+      "知识持有人与获知上下文按实际接收链确定；未知时使用UNKNOWN/UNKNOWN，不得把协议占位写入数据库。",
+      "FAMILY_TOLD/FRIEND_TOLD/OTHER_PERSON_TOLD允许告知者身份尚未解析；已解析时保留informant_entity_id，未解析时不创建虚构人物实体。",
+      "旧TOLD_BY_PERSON渠道仍按原约束要求已解析informant；新规范渠道不强制虚构informant实体。",
+      "项目既有记录沿用原始来源链，不通过新的导入渠道覆盖。"
+    ]
   }
 }
