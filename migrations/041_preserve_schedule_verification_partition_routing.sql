@@ -22,10 +22,5 @@ BEGIN
 END;
 $$;
 
--- Parent coverage writes create history rows in an AFTER trigger. Ensure the
--- partition synchronizer runs before storage accounting on that history row.
-DROP TRIGGER sync_period_coverage_history_partition
-    ON life_history_period_coverage_history;
-CREATE TRIGGER a_sync_period_coverage_history_partition
-BEFORE INSERT OR UPDATE ON life_history_period_coverage_history
-FOR EACH ROW EXECUTE FUNCTION sync_period_coverage_history_partition();
+-- Migration 040 already creates the history partition synchronizer with an
+-- alphabetically early trigger name, so it executes before storage accounting.
