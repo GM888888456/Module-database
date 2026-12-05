@@ -15,7 +15,7 @@
     {
       "id": "ANCHOR-001",
       "domain": "IDENTITY",
-      "fact": "土家族；出生日期为2001-05-20",
+      "fact": "2001年5月20日出生；土家族",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-04"
     },
@@ -67,6 +67,20 @@
       "fact": "25岁回国后与墨辞烟结婚，婚礼设定为完整中式婚礼",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05"
+    },
+    {
+      "id": "ANCHOR-009",
+      "domain": "PHYSICAL_PROFILE",
+      "fact": "身高155厘米，体重50千克",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04"
+    },
+    {
+      "id": "ANCHOR-010",
+      "domain": "UNIVERSITY_MAJOR",
+      "fact": "御茶水女子大学学习信息科学/计算机方向",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
     }
   ],
   "evidence_states": {
@@ -87,7 +101,9 @@
         "姻亲",
         "亲属称谓与亲疏",
         "重要家庭事件",
-        "家族职业与迁居史"
+        "家族职业与迁居史",
+        "亲属间称呼与方言称谓",
+        "家族聚会和探亲往来"
       ],
       "status": "PARTIAL",
       "known_refs": [
@@ -127,7 +143,10 @@
         "社团与班级职务",
         "考试与升学",
         "校服与校园空间",
-        "校外补习与通勤"
+        "校外补习与通勤",
+        "宿舍生活",
+        "毕业照与纪念册",
+        "校外同学往来"
       ],
       "status": "PARTIAL",
       "known_refs": [
@@ -208,7 +227,9 @@
         "绘画与设计",
         "摄影",
         "舞台与演出",
-        "收藏"
+        "收藏",
+        "播客与有声内容",
+        "网络文学与阅读社区"
       ],
       "status": "UNKNOWN",
       "known_refs": [],
@@ -263,7 +284,10 @@
         "消费习惯",
         "时间管理",
         "压力时的行为",
-        "休息方式"
+        "休息方式",
+        "通勤路线",
+        "个人数字设备",
+        "常用应用与信息获取"
       ],
       "status": "UNKNOWN",
       "known_refs": [],
@@ -341,7 +365,10 @@
         "婚礼影像",
         "新房与共同家务",
         "婚后旅行",
-        "周年纪念"
+        "周年纪念",
+        "聘礼与嫁妆",
+        "婚后家庭分工",
+        "双方家庭节日往来"
       ],
       "status": "PARTIAL",
       "known_refs": [
@@ -359,7 +386,10 @@
         "回国旅程",
         "婚后旅行",
         "喜欢的城市与景色",
-        "重要地点的共同记忆"
+        "重要地点的共同记忆",
+        "探亲与返乡",
+        "独自旅行",
+        "旅行中的突发事件"
       ],
       "status": "UNKNOWN",
       "known_refs": [],
@@ -408,6 +438,83 @@
         "ANCHOR-008"
       ],
       "capture_rule": "只保留已确认的转折锚点；动机、情绪和具体经过需要单独来源。"
+    },
+    {
+      "id": "HOME_ENVIRONMENT",
+      "label": "住房与居住空间",
+      "subdomains": [
+        "童年住房结构",
+        "房间与个人空间",
+        "家庭物件",
+        "家具与布置",
+        "居住地变化",
+        "独居/宿舍生活",
+        "婚后共同居所"
+      ],
+      "status": "UNKNOWN",
+      "known_refs": [],
+      "capture_rule": "不根据籍贯、留学经历或婚姻状态推断具体住房、宿舍或居住条件。"
+    },
+    {
+      "id": "PETS_ANIMALS",
+      "label": "宠物与动物相处",
+      "subdomains": [
+        "养过的宠物",
+        "宠物名字与时间",
+        "照料责任",
+        "喜欢的动物",
+        "村庄常见动物的真实接触经历"
+      ],
+      "status": "UNKNOWN",
+      "known_refs": [],
+      "capture_rule": "喜欢某种动物不等于养过；接触过不等于长期饲养。"
+    },
+    {
+      "id": "GAMES_PLAY",
+      "label": "游戏与娱乐活动",
+      "subdomains": [
+        "童年游戏",
+        "校园游戏",
+        "桌游与棋牌",
+        "电子游戏",
+        "手机游戏",
+        "游戏搭子",
+        "偏好类型与代表作品"
+      ],
+      "status": "UNKNOWN",
+      "known_refs": [],
+      "capture_rule": "具体游戏名称、游玩时期、平台和参与者需要分别记录。"
+    },
+    {
+      "id": "GIFTS_OBJECTS",
+      "label": "礼物、纪念物与重要物件",
+      "subdomains": [
+        "童年礼物",
+        "生日礼物",
+        "两人互赠物品",
+        "毕业纪念",
+        "旅行纪念品",
+        "首饰与收藏",
+        "遗失或保存的重要物品"
+      ],
+      "status": "UNKNOWN",
+      "known_refs": [],
+      "capture_rule": "礼物需记录赠送者、接收者、时间锚点与意义；不得编造互赠史。"
+    },
+    {
+      "id": "FESTIVALS_CUSTOMS",
+      "label": "节庆、仪式与地方文化体验",
+      "subdomains": [
+        "春节与家庭团聚",
+        "土家族节庆体验",
+        "村庄公共活动",
+        "学校节庆",
+        "日本节日体验",
+        "婚礼及家庭礼俗"
+      ],
+      "status": "UNKNOWN",
+      "known_refs": [],
+      "capture_rule": "民族身份与籍贯不自动证明参加过某种仪式；仅记录本人实际经历。"
     }
   ],
   "experience_record_contract": {
