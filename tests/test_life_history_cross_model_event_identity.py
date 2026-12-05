@@ -165,3 +165,31 @@ def test_undated_relationship_and_reading_memories_remain_outside_pre_primary():
         assert event_id not in {x["source_event_id"] for x in stage["unassigned_childhood_anchors"]}
         assert event_id not in {x["source_event_id"] for x in matrix["shared_unassigned_anchors"]}
         assert event_id in handoff["childhood_age_unknown_source_event_ids"]
+
+
+
+def test_family_spouse_refs_match_edges_and_unconfirmed_core_pairs_stay_unknown():
+    family = load("family_kinship_and_burial_memory_model.json")
+    nodes = {x["person_id"]: x for x in family["person_nodes"]}
+    spouse_edges = {
+        (x["source_person_id"], x["target_person_id"])
+        for x in family["person_relationship_edges"]
+        if x["relation_type"] == "SPOUSE_OF"
+    }
+    for person in nodes.values():
+        for spouse_id in person.get("spouse_refs", []):
+            assert spouse_id in nodes
+            assert (person["person_id"], spouse_id) in spouse_edges or (spouse_id, person["person_id"]) in spouse_edges
+            assert person["person_id"] in nodes[spouse_id].get("spouse_refs", [])
+    core = (
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-MOTHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+    )
+    for person_id in core:
+        assert nodes[person_id]["spouse_refs"] == []
+        assert nodes[person_id]["spouse_relationship_status"] == "UNKNOWN_NOT_EXPLICITLY_CONFIRMED"
+    assert len(spouse_edges) == 12
