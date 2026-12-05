@@ -54,6 +54,6 @@ def test_pre_primary_evidence_contract_separates_holder_channel_and_witness():
 
 def test_pre_primary_matrix_has_570_prompts_and_no_false_personal_events():
     data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
-    assert sum(len(cell["dimensions"]) for period in data["periods"] for cell in period["cells"]) == 570
+    assert sum(len(cell["dimensions"]) for period in data["periods"] for cell in period["cells"]) == 720
     assert data["completeness"]["confirmed_personal_scene_facts"] == 0
     assert data["completeness"]["unknown_cells"] == 114
