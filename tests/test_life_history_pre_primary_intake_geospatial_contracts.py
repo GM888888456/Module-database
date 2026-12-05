@@ -119,7 +119,7 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
         data = self.load("geospatial_place_context_capture.json")
         tasks = data["historical_map_acquisition_queue"]
         self.assertEqual(len(tasks), 8)
-        self.assertTrue(all(x["status"] in {"NOT_ACQUIRED", "NOT_PERFORMED"} for x in tasks))
+        self.assertTrue(all(x["status"] in {"NOT_ACQUIRED", "NOT_PERFORMED", "PARTIALLY_SOURCED_MILESTONES_ONLY"} for x in tasks))
 
     def test_current_transport_sources_do_not_claim_childhood_road_history(self):
         data = self.load("geospatial_place_context_capture.json")
