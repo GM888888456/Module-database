@@ -53,3 +53,15 @@ def test_event_people_and_relation_graph_never_promote_unknown_causality():
         assert edge["causal"] is False
     assert any(edge["relation"] == "EDUCATION_SEQUENCE" for edge in ledger["event_relation_graph"]["edges"])
     assert any(edge["relation"] == "ORGANIZATION_PRODUCT_CONTEXT" for edge in ledger["event_relation_graph"]["edges"])
+
+
+def test_every_confirmed_experience_record_is_reachable_from_a_timeline_anchor():
+    timeline = json.loads((LIFE / "shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8"))
+    ledger = json.loads((LIFE / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8"))
+    linked = {
+        event_id
+        for anchor in timeline["confirmed_anchors"]
+        for event_id in anchor.get("experience_event_ids", [])
+    }
+    assert linked == {event["event_id"] for event in ledger["events"]}
+    assert timeline["experience_anchor_integrity"]["record_count"] == len(linked) == 16
