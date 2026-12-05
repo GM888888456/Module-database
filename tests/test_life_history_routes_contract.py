@@ -34,6 +34,9 @@ def test_daily_calendar_route_is_private_scoped_and_bounded():
     assert "life_history_calendar_day_periods" in routes
     assert "life_history_day_event_links" in routes
     assert "participation_status" in routes
+    assert "e.verification = 'CONFIRMED_BY_USER'" in routes
+    assert "THEN 'USER_CONFIRMED'" in routes
+    assert "THEN 'HAS_CANDIDATE'" in routes
 
 
 def test_timeline_event_can_be_explicitly_linked_to_local_calendar_date():
