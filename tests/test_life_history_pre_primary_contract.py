@@ -111,3 +111,20 @@ def test_database_provenance_persists_informant_witness_and_source_independence_
     assert "INDIRECTLY_INFORMED" in migration
     assert storage["defaults"]["source_independence"] == "UNKNOWN"
     assert storage["defaults"]["subject_witness_role"] == "UNKNOWN"
+
+def test_source_lineage_graph_preserves_dependency_and_privacy_contracts():
+    protocol = json.loads((LIFE / "pre_primary_memory_intake_protocol.json").read_text(encoding="utf-8"))
+    lineage = protocol["database_persistence_mapping"]["source_lineage_graph_storage"]
+    migration = (ROOT / "migrations/045_create_source_lineage_graph.sql").read_text(encoding="utf-8")
+
+    assert lineage["table"] == "life_history_source_lineage_edges"
+    for relation in lineage["relation_types"]:
+        assert f"'{relation}'" in migration
+    for assessment in lineage["independence_assessments"]:
+        assert f"'{assessment}'" in migration
+    assert "source lineage endpoints must share the declared owner" in migration
+    assert "source lineage endpoints must share a storage partition" in migration
+    assert "source lineage visibility cannot exceed either endpoint visibility" in migration
+    assert "uq_life_history_source_lineage_symmetric" in migration
+    assert "account_knowledge_storage_life_history_source_lineage_edges" in migration
+    assert "protect_foundation_life_history_source_lineage_edges" in migration
