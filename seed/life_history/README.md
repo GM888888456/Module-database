@@ -64,3 +64,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - Experience-ledger bootstrap: `shen_xinmo_experience_ledger.json` is now loaded by the bootstrap into `timeline_events`, event time bounds, event-person roles, non-causal chronology/context links, knowledge-source records, acquisition records and event-source links. Every event remains a Growth/PRIVATE append-only record. User-provided chat information is stored as SECOND_HAND, not as沈心沫的第一人称回忆; the informant's witness status remains UNKNOWN.
 - Bootstrap records exact date bounds only when the seed supplies a date. Age-only milestones retain an age label and null calendar timestamps. Causal strength remains UNKNOWN; chronology/context relations are not treated as causes.
 - `migrations/034_safe_event_causal_cycle_trigger.sql` replaces the earlier cycle trigger body so INSERT does not dereference the unassigned OLD row.
+
+采集模板已由 `bootstrap_life_history.py` 作为63份 `LIFE_HISTORY_CAPTURE_TEMPLATE` 检索文档投影：每个成长阶段对应9条轨迹。模板使用确定性UUID，重复bootstrap不会重复创建；内容标记为 `PROPOSED`、`GROWTH`、`APPEND_ONLY`，并明确声明 `retrieval_prompt_only_not_a_personal_fact`。模板不会创建任何个人事件，也不会把未知轨迹标成已发生。
