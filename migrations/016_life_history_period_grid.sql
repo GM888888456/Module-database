@@ -7,6 +7,23 @@ ALTER TABLE life_history_coverage
     ADD COLUMN mutability text NOT NULL DEFAULT 'MUTABLE'
         CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE'));
 
+-- Include any pre-existing coarse coverage rows in the Growth allocation before enabling triggers.
+UPDATE knowledge_partition_usage usage
+SET used_bytes = usage.used_bytes + measured.bytes,
+    updated_at = now()
+FROM (
+    SELECT partition, coalesce(sum(pg_column_size(c)), 0)::bigint AS bytes
+    FROM life_history_coverage c
+    GROUP BY partition
+) measured
+WHERE usage.partition = measured.partition;
+
+INSERT INTO knowledge_storage_events(partition, table_name, operation, delta_bytes)
+SELECT partition, 'life_history_coverage', 'MIGRATION_SNAPSHOT',
+       coalesce(sum(pg_column_size(c)), 0)::bigint
+FROM life_history_coverage c
+GROUP BY partition;
+
 CREATE TABLE life_history_periods (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     owner_entity_id uuid NOT NULL REFERENCES entities(id),
