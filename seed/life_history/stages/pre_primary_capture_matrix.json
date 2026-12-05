@@ -6244,9 +6244,9 @@
     "confirmed_personal_scene_facts": 0,
     "unknown_cells": 114,
     "dated_childhood_anchors": 1,
-    "unassigned_confirmed_anchors": 5,
+    "unassigned_confirmed_anchors": 7,
     "unknown_dimension_prompts": 612,
-    "note": "新增暑假爷爷奶奶带去外公外婆家、外公外婆主动来访两个维度，并在祖辈接触与出行领域中分别映射；均为0–5岁跨阶段偶发背景，不表示六个年龄年各自都有独立场景。"
+    "note": "采集提示总量按19个领域、六个年龄槽及各领域维度统计；新增春节返家、父母带去拜年、暑假爷爷奶奶偶尔带去外公外婆家、外公外婆偶尔到贾村看望及亲戚家酒席背景。新增两个祖辈往来维度，并分别映射至祖辈接触和出行领域；均为跨0–5岁阶段背景，不代表六个年龄年各自都有独立场景。"
   },
   "retrieval": {
     "route_by_question": {
