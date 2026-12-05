@@ -30,7 +30,7 @@ def test_compat_writes_module_isolated_private_memory_and_searches_same_domain(m
             assert payload["entity_ids"] == ["owner-1"]
             return httpx.Response(200, json={
                 "count": 1,
-                "items": [{"id": "memory-1", "title": "贷款利率", "body": "3.45% 起"}],
+                "items": [{"id": "memory-1", "title": "贷款利率", "body": "3.45% 起", "verification": "UNCONFIRMED", "source_ref": "conversation:rate-card"}],
             })
         raise AssertionError(request.url.path)
 
@@ -49,6 +49,8 @@ def test_compat_writes_module_isolated_private_memory_and_searches_same_domain(m
         assert found["ok"] is True
         assert found["items"][0]["id"] == "memory-1"
         assert "3.45% 起" in found["text"]
+        assert "[待核验]" in found["text"]
+        assert "conversation:rate-card" in found["text"]
         assert link.stats()["stats"]["domain"] == "module.finance"
         assert len(requests) == 2
     finally:
