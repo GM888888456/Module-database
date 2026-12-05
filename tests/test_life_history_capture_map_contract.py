@@ -71,7 +71,7 @@ def test_public_context_catalog_contains_only_read_sources_and_personal_inferenc
     assert len(data["sources"]) == 4
     for source in data["sources"]:
         assert source["url"].startswith("https://")
-        assert source["acquisition_channel"] == "WEB_PAGE_READ"
+        assert source["acquisition_channel"] == "WEB_SEARCH"
         assert source["claims"] and source["limitations"]
         assert source["perspective"] == "PUBLIC_INFORMATION"
         assert any(any(token in limitation for token in ("不能", "不得", "不等于", "待核实", "未确认")) for limitation in source["limitations"])
@@ -85,7 +85,8 @@ def test_bootstrap_indexes_public_sources_as_context_not_personal_events():
     assert "PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE" in bootstrap
     assert '"no_personal_inference": True' in bootstrap
     assert "shen_xinmo_public_context_sources.json" in bootstrap
-    assert 'created["public_context_sources"] = await _bootstrap_public_context_sources' in bootstrap
+    assert 'source_counts = await _bootstrap_public_context_sources' in bootstrap
+    assert 'created["public_context_sources"] += source_counts[2]' in bootstrap
 
 def test_public_context_sources_are_normalized_with_web_acquisition_and_not_personal_event_links():
     bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
