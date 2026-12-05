@@ -232,7 +232,12 @@
       "related_family_branch_refs": [
         "LINEAGE-MATERNAL-SHENXINMO",
         "PATERNAL_SIDE_UNSPECIFIED"
-      ]
+      ],
+      "canonical_experience_event_refs": [
+        "EXP-019",
+        "EXP-020"
+      ],
+      "canonical_mapping_type": "SPLIT_COMPOSITE_SOURCE"
     },
     {
       "event_id": "FAM-EVT-002",
@@ -271,7 +276,11 @@
       "related_family_branch_refs": [
         "LINEAGE-PATERNAL-SHENXINMO",
         "LINEAGE-MATERNAL-SHENXINMO"
-      ]
+      ],
+      "canonical_experience_event_refs": [
+        "EXP-022"
+      ],
+      "canonical_mapping_type": "SAME_FACT_ALIAS"
     },
     {
       "event_id": "FAM-EVT-003",
@@ -309,7 +318,11 @@
       "participant_link_status": "CONFIRMED_ROLE_ANCHORS_LINKED",
       "related_family_branch_refs": [
         "LINEAGE-MATERNAL-SHENXINMO"
-      ]
+      ],
+      "canonical_experience_event_refs": [
+        "EXP-023"
+      ],
+      "canonical_mapping_type": "SAME_FACT_ALIAS"
     },
     {
       "event_id": "FAM-EVT-004",
@@ -317,7 +330,7 @@
       "description": "童年期间偶尔参加亲戚家酒席；酒席类型和具体亲属未知。",
       "time_start": null,
       "time_end": null,
-      "time_precision": "AGE_RANGE",
+      "time_precision": "UNKNOWN",
       "time_window": "童年；当前无法确认每次是否都在0—5岁",
       "place_ref": null,
       "participant_person_refs": [],
@@ -340,7 +353,11 @@
         "参加人员",
         "是否涉及婚礼/寿宴/乔迁/丧事等"
       ],
-      "participant_link_status": "RELATIVE_IDENTITIES_UNKNOWN_NO_PERSON_NODES_CREATED"
+      "participant_link_status": "RELATIVE_IDENTITIES_UNKNOWN_NO_PERSON_NODES_CREATED",
+      "canonical_experience_event_refs": [
+        "EXP-021"
+      ],
+      "canonical_mapping_type": "SAME_FACT_ALIAS"
     }
   ],
   "family_branch_linkage": {
@@ -409,5 +426,10 @@
     "event_person_links": 3,
     "confirmed_family_anchor_participants_linked": 6,
     "note": "已关联父亲、母亲、爷爷、奶奶、外公、外婆六个关系身份锚点；六人的姓名仍未知，因此named_relative_participants_linked保持0。三类家庭往来事件已关联对应人物节点。"
+  },
+  "canonical_mapping_contract": {
+    "target_model": "seed/life_history/shen_xinmo_experience_ledger.json",
+    "rule": "family event ledger records are source-level family interaction records; canonical_experience_event_refs point to the canonical experience ledger. Composite source records may map to multiple atomic events, but source records are not counted again as independent life experiences.",
+    "age_scope_rule": "FAM-EVT-004 / EXP-021 is childhood-only with unknown age range and must not be assigned to PRE_PRIMARY."
   }
 }
