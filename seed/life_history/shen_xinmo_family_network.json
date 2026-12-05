@@ -420,5 +420,46 @@
     ],
     "status": "UNKNOWN",
     "note": "贾村地域与土家族身份已确认，但具体方言词汇、亲属称呼和本人使用方式未知。"
+  },
+  "pre_primary_family_capture": {
+    "period": "2001-05-20/2007-05-19",
+    "matrix_ref": "seed/life_history/stages/pre_primary_capture_matrix.json",
+    "known_facts": [
+      {
+        "fact": "普通家庭",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "time_precision": "UNKNOWN"
+      },
+      {
+        "fact": "独生女",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "time_precision": "UNKNOWN"
+      },
+      {
+        "fact": "出生/成长地为贵州省铜仁市德江县复兴镇贾村村",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "time_precision": "UNKNOWN"
+      }
+    ],
+    "unknown_dimensions": [
+      "父母姓名、年龄、职业及实际照料分工",
+      "四位祖辈身份、姓名、是否健在、接触频率及照料情况",
+      "父系/母系旁系亲属数量、身份及来往",
+      "0–5岁家庭成员是否同住及居住变化",
+      "童年房屋结构、个人空间与村内具体活动地点",
+      "邻居、玩伴、同宗亲缘及家庭往来",
+      "家庭语言、方言词汇和实际使用场景",
+      "家庭收入来源、劳动分工与家庭重大事件"
+    ],
+    "interpretation_rules": [
+      "普通家庭不代表收入水平、住房条件、父母职业或家庭氛围。",
+      "独生女只确认没有兄弟姐妹，不代表没有堂表亲或其他共同生活成员。",
+      "出生/成长地不证明0–5岁每一天都居住在同一处。",
+      "亲属槽位UNKNOWN不表示该亲属不存在，只表示身份和关系未核实。"
+    ],
+    "status": "PARTIAL_CONTEXT_ONLY_NO_NAMED_RELATIVES_CONFIRMED"
   }
 }
