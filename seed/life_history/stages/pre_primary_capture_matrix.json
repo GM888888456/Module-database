@@ -12,7 +12,7 @@
     "domains": 19,
     "capture_cells": 114,
     "calendar_rule": "按2001-05-20出生周年划分年龄年。",
-    "dimension_prompts": 570
+    "dimension_prompts": 720
   },
   "purpose": "将0–5岁九条宽泛轨迹细化为可检索的家庭照料、成长、村庄、人际、日常和启蒙子维度。所有单元默认UNKNOWN，只有带来源的个人事实才能更新。",
   "domain_catalog": [
@@ -301,24 +301,16 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
@@ -477,35 +469,22 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知",
-            "春节期间会去外公外婆及其他亲戚家拜年；这确认了节日期间接触，不代表外祖父母承担主要照料"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
@@ -515,13 +494,9 @@
             },
             {
               "name": "探访往来",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
@@ -531,23 +506,15 @@
             },
             {
               "name": "父系祖辈暑假带去外祖父母家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母主动来贾村看望",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "爷爷个人的照料与互动",
@@ -1084,15 +1051,9 @@
           "domain_id": "FESTIVALS_AND_RITUALS",
           "label": "节庆与家庭仪式",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁阶段背景：春节期间父母会从佛山返家",
-            "0–5岁阶段背景：春节期间会去外公外婆及其他亲戚家拜年",
-            "0–5岁期间偶尔参加亲戚家酒席；具体场次和原因未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
@@ -1127,33 +1088,21 @@
             },
             {
               "name": "春节期间父母返家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-RETURN-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节期间拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲戚家酒席/宴席",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-BANQUETS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
@@ -1165,24 +1114,16 @@
           "domain_id": "OUTINGS_AND_TRAVEL",
           "label": "出行与探亲",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "春节期间会前往外公外婆及其他亲戚家拜年；具体地点、顺序和交通方式未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "家庭探亲",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
@@ -1210,23 +1151,15 @@
             },
             {
               "name": "暑假由爷爷奶奶带去外公外婆家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节由父母带去亲戚家拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -1381,24 +1314,16 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
@@ -1557,35 +1482,22 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知",
-            "春节期间会去外公外婆及其他亲戚家拜年；这确认了节日期间接触，不代表外祖父母承担主要照料"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
@@ -1595,13 +1507,9 @@
             },
             {
               "name": "探访往来",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
@@ -1611,23 +1519,15 @@
             },
             {
               "name": "父系祖辈暑假带去外祖父母家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母主动来贾村看望",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "爷爷个人的照料与互动",
@@ -2164,15 +2064,9 @@
           "domain_id": "FESTIVALS_AND_RITUALS",
           "label": "节庆与家庭仪式",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁阶段背景：春节期间父母会从佛山返家",
-            "0–5岁阶段背景：春节期间会去外公外婆及其他亲戚家拜年",
-            "0–5岁期间偶尔参加亲戚家酒席；具体场次和原因未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
@@ -2207,33 +2101,21 @@
             },
             {
               "name": "春节期间父母返家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-RETURN-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节期间拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲戚家酒席/宴席",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-BANQUETS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
@@ -2245,24 +2127,16 @@
           "domain_id": "OUTINGS_AND_TRAVEL",
           "label": "出行与探亲",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "春节期间会前往外公外婆及其他亲戚家拜年；具体地点、顺序和交通方式未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "家庭探亲",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
@@ -2290,23 +2164,15 @@
             },
             {
               "name": "暑假由爷爷奶奶带去外公外婆家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节由父母带去亲戚家拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -2461,24 +2327,16 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
@@ -2637,35 +2495,22 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知",
-            "春节期间会去外公外婆及其他亲戚家拜年；这确认了节日期间接触，不代表外祖父母承担主要照料"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
@@ -2675,13 +2520,9 @@
             },
             {
               "name": "探访往来",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
@@ -2691,23 +2532,15 @@
             },
             {
               "name": "父系祖辈暑假带去外祖父母家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母主动来贾村看望",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "爷爷个人的照料与互动",
@@ -3244,15 +3077,9 @@
           "domain_id": "FESTIVALS_AND_RITUALS",
           "label": "节庆与家庭仪式",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁阶段背景：春节期间父母会从佛山返家",
-            "0–5岁阶段背景：春节期间会去外公外婆及其他亲戚家拜年",
-            "0–5岁期间偶尔参加亲戚家酒席；具体场次和原因未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
@@ -3287,33 +3114,21 @@
             },
             {
               "name": "春节期间父母返家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-RETURN-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节期间拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲戚家酒席/宴席",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-BANQUETS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
@@ -3325,24 +3140,16 @@
           "domain_id": "OUTINGS_AND_TRAVEL",
           "label": "出行与探亲",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "春节期间会前往外公外婆及其他亲戚家拜年；具体地点、顺序和交通方式未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "家庭探亲",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
@@ -3370,23 +3177,15 @@
             },
             {
               "name": "暑假由爷爷奶奶带去外公外婆家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节由父母带去亲戚家拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -3541,24 +3340,16 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
@@ -3717,35 +3508,22 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知",
-            "春节期间会去外公外婆及其他亲戚家拜年；这确认了节日期间接触，不代表外祖父母承担主要照料"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
@@ -3755,13 +3533,9 @@
             },
             {
               "name": "探访往来",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
@@ -3771,23 +3545,15 @@
             },
             {
               "name": "父系祖辈暑假带去外祖父母家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母主动来贾村看望",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "爷爷个人的照料与互动",
@@ -4324,15 +4090,9 @@
           "domain_id": "FESTIVALS_AND_RITUALS",
           "label": "节庆与家庭仪式",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁阶段背景：春节期间父母会从佛山返家",
-            "0–5岁阶段背景：春节期间会去外公外婆及其他亲戚家拜年",
-            "0–5岁期间偶尔参加亲戚家酒席；具体场次和原因未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
@@ -4367,33 +4127,21 @@
             },
             {
               "name": "春节期间父母返家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-RETURN-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节期间拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲戚家酒席/宴席",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-BANQUETS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
@@ -4405,24 +4153,16 @@
           "domain_id": "OUTINGS_AND_TRAVEL",
           "label": "出行与探亲",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "春节期间会前往外公外婆及其他亲戚家拜年；具体地点、顺序和交通方式未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "家庭探亲",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
@@ -4450,23 +4190,15 @@
             },
             {
               "name": "暑假由爷爷奶奶带去外公外婆家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节由父母带去亲戚家拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -4621,24 +4353,16 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
@@ -4797,35 +4521,22 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知",
-            "春节期间会去外公外婆及其他亲戚家拜年；这确认了节日期间接触，不代表外祖父母承担主要照料"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
@@ -4835,13 +4546,9 @@
             },
             {
               "name": "探访往来",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
@@ -4851,23 +4558,15 @@
             },
             {
               "name": "父系祖辈暑假带去外祖父母家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母主动来贾村看望",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "爷爷个人的照料与互动",
@@ -5404,15 +5103,9 @@
           "domain_id": "FESTIVALS_AND_RITUALS",
           "label": "节庆与家庭仪式",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁阶段背景：春节期间父母会从佛山返家",
-            "0–5岁阶段背景：春节期间会去外公外婆及其他亲戚家拜年",
-            "0–5岁期间偶尔参加亲戚家酒席；具体场次和原因未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
@@ -5447,33 +5140,21 @@
             },
             {
               "name": "春节期间父母返家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-RETURN-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节期间拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲戚家酒席/宴席",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-BANQUETS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
@@ -5485,24 +5166,16 @@
           "domain_id": "OUTINGS_AND_TRAVEL",
           "label": "出行与探亲",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "春节期间会前往外公外婆及其他亲戚家拜年；具体地点、顺序和交通方式未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "家庭探亲",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
@@ -5530,23 +5203,15 @@
             },
             {
               "name": "暑假由爷爷奶奶带去外公外婆家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节由父母带去亲戚家拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -5701,24 +5366,16 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
@@ -5877,35 +5534,22 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知",
-            "春节期间会去外公外婆及其他亲戚家拜年；这确认了节日期间接触，不代表外祖父母承担主要照料"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-CARE-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
@@ -5915,13 +5559,9 @@
             },
             {
               "name": "探访往来",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
@@ -5931,23 +5571,15 @@
             },
             {
               "name": "父系祖辈暑假带去外祖父母家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母主动来贾村看望",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "爷爷个人的照料与互动",
@@ -6484,15 +6116,9 @@
           "domain_id": "FESTIVALS_AND_RITUALS",
           "label": "节庆与家庭仪式",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "0–5岁阶段背景：春节期间父母会从佛山返家",
-            "0–5岁阶段背景：春节期间会去外公外婆及其他亲戚家拜年",
-            "0–5岁期间偶尔参加亲戚家酒席；具体场次和原因未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
@@ -6527,33 +6153,21 @@
             },
             {
               "name": "春节期间父母返家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-RETURN-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节期间拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲戚家酒席/宴席",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-BANQUETS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
@@ -6565,24 +6179,16 @@
           "domain_id": "OUTINGS_AND_TRAVEL",
           "label": "出行与探亲",
           "life_track": "DAILY_LIFE",
-          "status": "PARTIALLY_CONFIRMED",
-          "facts": [
-            "春节期间会前往外公外婆及其他亲戚家拜年；具体地点、顺序和交通方式未知"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "家庭探亲",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
@@ -6610,23 +6216,15 @@
             },
             {
               "name": "暑假由爷爷奶奶带去外公外婆家",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-SUMMER-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "春节由父母带去亲戚家拜年",
-              "status": "USER_CONFIRMED",
-              "fact_refs": [
-                "FACT-FAMILY-NEWYEAR-VISITS-001"
-              ],
-              "evidence_refs": [
-                "conversation:2026-12-05"
-              ]
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -6801,6 +6399,30 @@
       "domain_id": "FESTIVALS_AND_RITUALS",
       "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
       "note": "亲戚家酒席为偶发背景，办席原因和类型未知，不分配到特定年龄年。"
+    },
+    {
+      "source_event_id": "EXP-017",
+      "domain_id": "FAMILY_HOME",
+      "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
+      "note": "主要照料者已确认是父系祖父母，但未按单岁定位"
+    },
+    {
+      "source_event_id": "EXP-018",
+      "domain_id": "FAMILY_HOME",
+      "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
+      "note": "父母佛山务工是0–5岁阶段背景，起止时间未知"
+    },
+    {
+      "source_event_id": "EXP-022",
+      "domain_id": "GRANDPARENT_CONTACT",
+      "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
+      "note": "暑假偶尔探望外公外婆，逐年场次未知"
+    },
+    {
+      "source_event_id": "EXP-023",
+      "domain_id": "GRANDPARENT_CONTACT",
+      "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
+      "note": "外公外婆偶尔到贾村看望，逐年场次未知"
     }
   ],
   "evidence_contract": {
