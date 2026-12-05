@@ -180,6 +180,8 @@
       "familiarity_level": "UNKNOWN",
       "has_confirmed_direct_contact_event": true,
       "linked_event_refs": [
+        "FAM-EVT-001",
+        "FAM-EVT-002",
         "FAM-EVT-003"
       ],
       "contact_evidence_status": "BROAD_CHILDHOOD_EVENT_LINK_ONLY_DETAILS_UNRESOLVED",
@@ -199,6 +201,8 @@
       "familiarity_level": "UNKNOWN",
       "has_confirmed_direct_contact_event": true,
       "linked_event_refs": [
+        "FAM-EVT-001",
+        "FAM-EVT-002",
         "FAM-EVT-003"
       ],
       "contact_evidence_status": "BROAD_CHILDHOOD_EVENT_LINK_ONLY_DETAILS_UNRESOLVED",
