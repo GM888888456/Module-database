@@ -83,3 +83,22 @@ def test_daily_calendar_separates_calendar_facts_from_personal_participation():
     assert "ON CONFLICT(owner_entity_id, calendar_date) DO NOTHING" in bootstrap
     assert "(current.year - birth_date.year) * 12 + current.month - birth_date.month" in bootstrap
     assert '"birthday_anniversary": (current.month, current.day) == (birth_date.month, birth_date.day)' in bootstrap
+
+
+def test_calendar_source_catalog_is_bootstrapped_without_fabricating_holiday_dates():
+    seed = json.loads((ROOT / "seed/life_history/shen_xinmo_calendar_sources.json").read_text(encoding="utf-8"))
+    migration = (ROOT / "migrations/028_life_history_daily_calendar.sql").read_text(encoding="utf-8")
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    codes = {item["calendar_code"] for item in seed["calendars"]}
+    assert {
+        "CN_MAINLAND_STATUTORY_HOLIDAYS",
+        "JP_NATIONAL_HOLIDAYS",
+        "CN_GUIZHOU_SCHOOL_CALENDAR",
+        "JP_OCHANOMIZU_ACADEMIC_CALENDAR",
+        "CN_LUNAR_TRADITIONAL_FESTIVALS",
+    } <= codes
+    assert "CREATE TABLE life_history_calendar_sources" in migration
+    assert "REFERENCES life_history_calendar_sources(calendar_code)" in migration
+    assert "_bootstrap_calendar_sources" in bootstrap
+    assert "shen_xinmo_calendar_sources.json" in bootstrap
+    assert all(item["import_status"] != "IMPORTED" for item in seed["calendars"])
