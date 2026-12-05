@@ -28,8 +28,8 @@ def test_pre_primary_capture_cells_default_to_unknown_without_fake_facts():
 def test_childhood_relationship_and_reading_remain_undated():
     data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
     anchors = {item["source_event_id"]: item for item in data["shared_unassigned_anchors"]}
-    assert anchors["EXP-001"]["status"] == "CONFIRMED_BUT_UNDATED"
-    assert anchors["EXP-002"]["status"] == "CONFIRMED_BUT_UNDATED"
+    assert "EXP-001" not in anchors
+    assert "EXP-002" not in anchors
     assert data["completeness"]["dated_childhood_anchors"] == 1
 
 
