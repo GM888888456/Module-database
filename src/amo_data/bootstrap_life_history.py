@@ -777,12 +777,14 @@ async def _bootstrap_daily_calendar(
         age_year = current.year - birth_date.year
         if (current.month, current.day) < (birth_date.month, birth_date.day):
             age_year -= 1
-        age_month_index = age_year * 12 + current.month - birth_date.month
+        age_month_index = (current.year - birth_date.year) * 12 + current.month - birth_date.month
         if current.day < birth_date.day:
             age_month_index -= 1
         age_month_index = max(0, min(311, age_month_index))
         context = {
             "weekday_name": current.strftime("%A"),
+            "birthday_anniversary": (current.month, current.day) == (birth_date.month, birth_date.day),
+            "birthday_celebration_status": "UNKNOWN",
             "lunar_date_status": "UNKNOWN",
             "china_public_holiday_status": "UNKNOWN",
             "china_adjusted_workday_status": "UNKNOWN",
