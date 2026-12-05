@@ -45,6 +45,16 @@
           "历史道路/地貌/行政边界对照"
         ],
         "status": "REQUIRES_SOURCE_SPECIFIC_VERIFICATION"
+      },
+      {
+        "provider": "OpenStreetMap_via_Mapcarta",
+        "role": [
+          "复兴镇乡镇级坐标交叉核验",
+          "邻近地名与地理关系辅助发现"
+        ],
+        "status": "SECONDARY_CROSS_CHECK_ONLY",
+        "source_url": "https://mapcarta.com/15967422",
+        "note": "Mapcarta页面标注复兴镇约28.09315,107.88651；仅乡镇级地名点，不能定位贾村村或历史村界。"
       }
     ],
     "rules": [
@@ -193,6 +203,54 @@
       ],
       "google_maps_reference_status": "NOT_CROSS_CHECKED",
       "note": "此坐标来自高德复兴镇地名条目，只作为乡镇级参考点，不能替代贾村村坐标或边界。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-003",
+      "canonical_name": "花院子",
+      "place_type": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "SECONDARY_SOURCE_REPORTED_AS_ORIGINAL_JIACUN_VILLAGER_GROUP",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ],
+      "note": "公开地名资料称原贾村包括该村民组；当前是否仍为同名村民组及其边界未知。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-004",
+      "canonical_name": "寨上",
+      "place_type": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "SECONDARY_SOURCE_REPORTED_AS_ORIGINAL_JIACUN_VILLAGER_GROUP",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ],
+      "note": "公开地名资料称原贾村包括该村民组；同名地名需结合村民组沿革核对。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-005",
+      "canonical_name": "下坎土",
+      "place_type": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "SECONDARY_SOURCE_REPORTED_AS_ORIGINAL_JIACUN_VILLAGER_GROUP",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ],
+      "note": "公开地名资料称原贾村包括该村民组；名称写法、现存状态及范围均待核验。"
     }
   ],
   "evidence_registry_rules": [
@@ -215,35 +273,121 @@
   ],
   "current_state": {
     "confirmed_place_entities": 0,
-    "place_candidates": 2,
+    "place_candidates": 5,
     "verified_village_boundary": false,
-    "google_maps_visual_review": "NOT_PERFORMED",
+    "google_maps_visual_review": "NOT_PERFORMED_LINKS_ADDED_FOR_MANUAL_REFERENCE",
     "confirmed_subject_visits": 0,
-    "status": "GEOSPATIAL_SCHEMA_CREATED_NO_VISIT_FACTS_ADDED"
+    "status": "GEOSPATIAL_SCHEMA_CREATED_NO_VISIT_FACTS_ADDED",
+    "historical_admin_events": 6,
+    "village_subarea_name_candidates": 3
   },
   "administrative_history_timeline": [
     {
-      "date": "2007-11",
-      "event": "公开地名资料记载原贾村村被撤销并与原客店村合并建立沙滩村",
-      "scope": "行政建制变化线索，不等于自然村/村民组消失",
-      "verification_status": "SECONDARY_SOURCE_REPORTED_OFFICIAL_DOCUMENT_CITATION_PENDING",
+      "date": "1984",
+      "event": "公开地名资料记载贾村属梅子乡贾村",
+      "level": "TOWNSHIP_TO_VILLAGE",
+      "verification_status": "SECONDARY_SOURCE_REPORTED",
       "source_refs": [
-        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ]
+    },
+    {
+      "date": "1992-10",
+      "event": "公开地名资料记载撤并建后贾村属复兴土家族苗族乡",
+      "level": "TOWNSHIP_TO_VILLAGE",
+      "verification_status": "SECONDARY_SOURCE_REPORTED",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ]
+    },
+    {
+      "date": "2007-11",
+      "event": "德府函〔2007〕118号相关资料称撤销原贾村村，与原客店村合并建立沙滩村",
+      "level": "VILLAGE_ADMINISTRATION",
+      "verification_status": "SECONDARY_SOURCE_REPORTS_DOCUMENT_NUMBER_OFFICIAL_DOCUMENT_NOT_YET_RETRIEVED",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html",
+        "https://xzqh.org/html/show/gz/21911.html"
+      ]
+    },
+    {
+      "date": "2009",
+      "event": "德江县2009年行政区划资料将复兴土家族苗族乡列为辖沙滩村",
+      "level": "VILLAGE_ADMINISTRATION",
+      "verification_status": "SECONDARY_ADMINISTRATIVE_LIST",
+      "source_refs": [
+        "https://www.xzqh.org/html/show/gz/21911.html"
       ]
     },
     {
       "date": "2010-11",
-      "event": "公开地名资料记载撤销原沙滩村并调整建立贾村村",
-      "scope": "行政建制恢复/调整线索，边界仍需官方档案或历史地图核验",
-      "verification_status": "SECONDARY_SOURCE_REPORTED_OFFICIAL_DOCUMENT_CITATION_PENDING",
+      "event": "德府函〔2010〕107号相关资料称撤销沙滩村，调整建立客店村、贾村村",
+      "level": "VILLAGE_ADMINISTRATION",
+      "verification_status": "SECONDARY_SOURCE_REPORTS_DOCUMENT_NUMBER_OFFICIAL_DOCUMENT_NOT_YET_RETRIEVED",
       "source_refs": [
-        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ]
+    },
+    {
+      "date": "2011-12-30",
+      "event": "复兴土家族苗族乡撤乡设镇",
+      "level": "TOWNSHIP_TO_TOWN",
+      "verification_status": "SECONDARY_SOURCE_SUPPORTED_OFFICIAL_APPROVAL_CITATION_REPORTED",
+      "source_refs": [
+        "https://bkso.baidu.com/item/%E5%A4%8D%E5%85%B4%E9%95%87/3273303?fromModule=lemma_inlink",
+        "https://zh.wikipedia.org/wiki/%E5%A4%8D%E5%85%B4%E9%95%87_%28%E5%BE%B7%E6%B1%9F%E5%8E%BF%29"
       ]
     }
   ],
   "historical_mapping_warning": [
     "2001–2007成长时间窗跨越公开资料所述2007年贾村村行政建制调整；不得将当前村界直接套用整个童年时间窗。",
     "行政村建制调整不自动意味着自然村、村民组、家庭住址或实际活动空间同步消失/迁移。",
-    "需要分别核对当年行政区划文件、村民组沿革、历史地图、道路和水系变化。"
+    "需要分别核对当年行政区划文件、村民组沿革、历史地图、道路和水系变化。",
+    "公开资料称原贾村村包括花院子、寨上、下坎土等村民组；这些名称只登记为历史地名候选，不能据此确认沈心沫居住、到访或认识其中居民。",
+    "2009年德江县行政区划资料记录复兴土家族苗族乡辖沙滩村，与2007年撤并、2010年恢复调整的时间线相互呼应；仍需取得德府函原件确认边界与实施日期。",
+    "乡镇级坐标存在不同来源的轻微差异；本库只记录来源坐标，不平均、不擅自转换为贾村村坐标。"
+  ],
+  "map_reference_urls": {
+    "google_maps_village": "https://www.google.com/maps/search/?api=1&query=%E8%B4%BE%E6%9D%91%E6%9D%91%2C%E5%BE%B7%E6%B1%9F%E5%8E%BF%2C%E8%B4%B5%E5%B7%9E",
+    "google_maps_township": "https://www.google.com/maps/search/?api=1&query=%E5%A4%8D%E5%85%B4%E9%95%87%2C%E5%BE%B7%E6%B1%9F%E5%8E%BF%2C%E8%B4%B5%E5%B7%9E",
+    "note": "链接用于打开Google Maps搜索结果，不代表地图结果已人工核验。"
+  },
+  "geographic_hierarchy_candidates": [
+    {
+      "node": "贵州省",
+      "level": "PROVINCE",
+      "parent": null,
+      "status": "KNOWN_ADMINISTRATIVE_CONTEXT"
+    },
+    {
+      "node": "铜仁市",
+      "level": "PREFECTURE_LEVEL_CITY",
+      "parent": "贵州省",
+      "status": "KNOWN_ADMINISTRATIVE_CONTEXT"
+    },
+    {
+      "node": "德江县",
+      "level": "COUNTY",
+      "parent": "铜仁市",
+      "status": "KNOWN_ADMINISTRATIVE_CONTEXT"
+    },
+    {
+      "node": "复兴乡/复兴镇",
+      "level": "TOWNSHIP",
+      "parent": "德江县",
+      "status": "HISTORICAL_NAME_AND_CURRENT_NAME"
+    },
+    {
+      "node": "贾村村（不同年份行政建制需区分）",
+      "level": "VILLAGE",
+      "parent": "复兴乡/复兴镇",
+      "status": "HISTORICAL_ADMINISTRATIVE_ENTITY_CANDIDATE"
+    },
+    {
+      "node": "花院子、寨上、下坎土",
+      "level": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent": "历史贾村村",
+      "status": "SECONDARY_SOURCE_REPORTED_NAMES_NO_GEOMETRY"
+    }
   ]
 }
