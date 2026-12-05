@@ -445,14 +445,14 @@
     "confirmed_grave_sites": 0,
     "confirmed_grave_visits": 0,
     "unknown_personal_details_preserved": true,
-    "status": "SIX_CORE_ANCHORS_PLUS_SYNTHETIC_EXTENDED_RELATIVE_NETWORK_REAL_WORLD_VERIFICATION_PENDING",
-    "note": "六个核心亲属身份锚点均已分配用户授权的合成姓名；这些姓名不代表现实亲属真实姓名。父系血缘男性使用沈姓，母系外公及母亲使用周姓，母系血缘男性按周姓规则；女性亲属可使用独立姓氏。本轮新增24个合成旁系人物节点及52条关系边，均非现实核实资料；现实旁系亲属人数、身份和姓名仍待核实。",
+    "status": "CORE_ANCHORS_AND_TWO_LAYERS_OF_SYNTHETIC_COLLATERAL_FAMILY_REGISTERED_REAL_WORLD_VERIFICATION_PENDING",
+    "note": "六个核心亲属锚点及其合成姓名已登记。本轮新增24名第一轮旁系亲属，以及为8位祖辈同辈亲属分支补充的配偶和一子一女示例，共计新增合成角色节点；这些不是现实家谱核实结果，现实亲属人数、姓名、婚姻与子女均待核实。",
     "synthetic_names_assigned": 6,
     "real_world_verified_names": 0,
-    "synthetic_extended_relative_nodes": 24,
-    "synthetic_extended_relationship_edges": 52,
-    "total_person_nodes": 30,
-    "total_relationship_edges": 58,
+    "synthetic_extended_relative_nodes": 48,
+    "synthetic_extended_relationship_edges": 92,
+    "total_person_nodes": 54,
+    "total_relationship_edges": 98,
     "real_world_verified_extended_relatives": 0
   },
   "person_nodes": [
@@ -1471,6 +1471,814 @@
       ],
       "privacy_level": "PRIVATE",
       "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE",
+      "name": "方淑珍",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "方",
+      "display_role": "爷爷的哥哥的配偶",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "AFFINAL",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-1"
+      ],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "配偶"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-SON",
+      "name": "沈强文",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "沈",
+      "display_role": "爷爷的哥哥的儿子",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-DAUGHTER",
+      "name": "沈梅燕",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "沈",
+      "display_role": "爷爷的哥哥的女儿",
+      "gender": "FEMALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-SPOUSE",
+      "name": "罗秀英",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "罗",
+      "display_role": "爷爷的弟弟的配偶",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "AFFINAL",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-2"
+      ],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "配偶"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-SON",
+      "name": "沈宇峰",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "沈",
+      "display_role": "爷爷的弟弟的儿子",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-2",
+        "PERSON-SHEN-XINMO-PGF-BROTHER-2-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-DAUGHTER",
+      "name": "沈芳娟",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "沈",
+      "display_role": "爷爷的弟弟的女儿",
+      "gender": "FEMALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-2",
+        "PERSON-SHEN-XINMO-PGF-BROTHER-2-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-SPOUSE",
+      "name": "杨文斌",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "杨",
+      "display_role": "爷爷的妹妹的配偶",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "AFFINAL",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-SISTER-1"
+      ],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "配偶"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-SON",
+      "name": "杨轩远",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "杨",
+      "display_role": "爷爷的妹妹的儿子",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-SISTER-1",
+        "PERSON-SHEN-XINMO-PGF-SISTER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-DAUGHTER",
+      "name": "杨霞慧",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "杨",
+      "display_role": "爷爷的妹妹的女儿",
+      "gender": "FEMALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-SISTER-1",
+        "PERSON-SHEN-XINMO-PGF-SISTER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-SPOUSE",
+      "name": "彭玉兰",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "彭",
+      "display_role": "奶奶的兄弟的配偶",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "AFFINAL",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-BROTHER-1"
+      ],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "配偶"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-SON",
+      "name": "刘明涛",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "刘",
+      "display_role": "奶奶的兄弟的儿子",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-PGM-BROTHER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-DAUGHTER",
+      "name": "刘敏琴",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "刘",
+      "display_role": "奶奶的兄弟的女儿",
+      "gender": "FEMALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-PGM-BROTHER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-SPOUSE",
+      "name": "赵明远",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "赵",
+      "display_role": "奶奶的姐妹的配偶",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "AFFINAL",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1"
+      ],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "配偶"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-SON",
+      "name": "赵杰军",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "赵",
+      "display_role": "奶奶的姐妹的儿子",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1",
+        "PERSON-SHEN-XINMO-PGM-SISTER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-DAUGHTER",
+      "name": "赵丽华",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "赵",
+      "display_role": "奶奶的姐妹的女儿",
+      "gender": "FEMALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_PATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1",
+        "PERSON-SHEN-XINMO-PGM-SISTER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-SPOUSE",
+      "name": "田秀兰",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "田",
+      "display_role": "外公的哥哥/弟弟的配偶",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_MATERNAL",
+      "generation_from_subject": "AFFINAL",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-1"
+      ],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "配偶"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-SON",
+      "name": "周磊凯",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "周",
+      "display_role": "外公的哥哥/弟弟的儿子",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-MGF-BROTHER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-DAUGHTER",
+      "name": "周兰云",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "周",
+      "display_role": "外公的哥哥/弟弟的女儿",
+      "gender": "FEMALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-MGF-BROTHER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-SPOUSE",
+      "name": "冉秋月",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "冉",
+      "display_role": "外公的哥哥/弟弟的配偶",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_MATERNAL",
+      "generation_from_subject": "AFFINAL",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-2"
+      ],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "配偶"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-SON",
+      "name": "周浩林",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "周",
+      "display_role": "外公的哥哥/弟弟的儿子",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-2",
+        "PERSON-SHEN-XINMO-MGF-BROTHER-2-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-DAUGHTER",
+      "name": "周婷玲",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "周",
+      "display_role": "外公的哥哥/弟弟的女儿",
+      "gender": "FEMALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-2",
+        "PERSON-SHEN-XINMO-MGF-BROTHER-2-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-SPOUSE",
+      "name": "田国安",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "田",
+      "display_role": "外公的姐姐/妹妹的配偶",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_MATERNAL",
+      "generation_from_subject": "AFFINAL",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-SISTER-1"
+      ],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "配偶"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-SON",
+      "name": "田伟成",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "田",
+      "display_role": "外公的姐姐/妹妹的儿子",
+      "gender": "MALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_MATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-SISTER-1",
+        "PERSON-SHEN-XINMO-MGF-SISTER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-DAUGHTER",
+      "name": "田秀英",
+      "name_status": "SYNTHETIC_GENERATED",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "田",
+      "display_role": "外公的姐姐/妹妹的女儿",
+      "gender": "FEMALE",
+      "gender_source": "SYNTHETIC_FAMILY_WORLD_BUILDING",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "AFFINAL_MATERNAL",
+      "generation_from_subject": "COUSIN_ONCE_REMOVED",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-SISTER-1",
+        "PERSON-SHEN-XINMO-MGF-SISTER-1-SPOUSE"
+      ],
+      "spouse_refs": [],
+      "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "远房堂/表亲（具体称谓待关系路径确认）"
+      ],
+      "subject_relation_paths": [],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "SYNTHETIC_RELATIVE_NODE_NOT_REAL_WORLD_VERIFIED",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "privacy_level": "PRIVATE",
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
     }
   ],
   "person_relationship_edges": [
@@ -2111,6 +2919,446 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-100",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE",
+      "relation_type": "SPOUSE_OF",
+      "kinship_view": "沈德林与方淑珍为配偶（合成设定）",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-101",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "沈德林→沈强文",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-102",
+      "source_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "方淑珍→沈强文",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-103",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "沈德林→沈梅燕",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-104",
+      "source_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "方淑珍→沈梅燕",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-105",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-2",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-SPOUSE",
+      "relation_type": "SPOUSE_OF",
+      "kinship_view": "沈德海与罗秀英为配偶（合成设定）",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-106",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-2",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "沈德海→沈宇峰",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-107",
+      "source_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "罗秀英→沈宇峰",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-108",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-2",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "沈德海→沈芳娟",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-109",
+      "source_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "罗秀英→沈芳娟",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-110",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-SPOUSE",
+      "relation_type": "SPOUSE_OF",
+      "kinship_view": "赵秀云与杨文斌为配偶（合成设定）",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-111",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "赵秀云→杨轩远",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-112",
+      "source_person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "杨文斌→杨轩远",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-113",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "赵秀云→杨霞慧",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-114",
+      "source_person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "杨文斌→杨霞慧",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-115",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-SPOUSE",
+      "relation_type": "SPOUSE_OF",
+      "kinship_view": "刘福生与彭玉兰为配偶（合成设定）",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-116",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "刘福生→刘明涛",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-117",
+      "source_person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "彭玉兰→刘明涛",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-118",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "刘福生→刘敏琴",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-119",
+      "source_person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "彭玉兰→刘敏琴",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-120",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-SPOUSE",
+      "relation_type": "SPOUSE_OF",
+      "kinship_view": "孙桂芝与赵明远为配偶（合成设定）",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-121",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "孙桂芝→赵杰军",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-122",
+      "source_person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "赵明远→赵杰军",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-123",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "孙桂芝→赵丽华",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-124",
+      "source_person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "赵明远→赵丽华",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-125",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-SPOUSE",
+      "relation_type": "SPOUSE_OF",
+      "kinship_view": "周建民与田秀兰为配偶（合成设定）",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-126",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "周建民→周磊凯",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-127",
+      "source_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "田秀兰→周磊凯",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-128",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "周建民→周兰云",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-129",
+      "source_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "田秀兰→周兰云",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-130",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-2",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-SPOUSE",
+      "relation_type": "SPOUSE_OF",
+      "kinship_view": "周建华与冉秋月为配偶（合成设定）",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-131",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-2",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "周建华→周浩林",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-132",
+      "source_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "冉秋月→周浩林",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-133",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-2",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "周建华→周婷玲",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-134",
+      "source_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "冉秋月→周婷玲",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-135",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-SPOUSE",
+      "relation_type": "SPOUSE_OF",
+      "kinship_view": "郑秀琴与田国安为配偶（合成设定）",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-136",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "郑秀琴→田伟成",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-137",
+      "source_person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-SON",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "田国安→田伟成",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-138",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-SISTER-1",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "郑秀琴→田秀英",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
+    },
+    {
+      "edge_id": "FAM-SYN-EDGE-139",
+      "source_person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-SPOUSE",
+      "target_person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-DAUGHTER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "田国安→田秀英",
+      "evidence_refs": [
+        "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
+      ],
+      "status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     }
   ],
   "surname_and_name_generation_policy": {
@@ -2192,8 +3440,8 @@
       "外公的兄弟姐妹及其家庭"
     ],
     "maternal_grandmother_collateral": "仅先登记待扩展范围，不随机展开外婆旁系，避免超出用户指定的母系熟悉范围。",
-    "generated_person_count": 24,
-    "generated_relationship_edge_count": 52,
+    "generated_person_count": 48,
+    "generated_relationship_edge_count": 92,
     "generated_person_ids": [
       "PERSON-SHEN-XINMO-FATHER-YOUNGER-BROTHER",
       "PERSON-SHEN-XINMO-FATHER-YOUNGER-SISTER",
@@ -2218,8 +3466,39 @@
       "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-2",
       "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-SISTER-1",
       "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-BROTHER-1",
-      "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1"
+      "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1",
+      "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE",
+      "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-SON",
+      "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-DAUGHTER",
+      "PERSON-SHEN-XINMO-PGF-BROTHER-2-SPOUSE",
+      "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-SON",
+      "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-DAUGHTER",
+      "PERSON-SHEN-XINMO-PGF-SISTER-1-SPOUSE",
+      "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-SON",
+      "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-DAUGHTER",
+      "PERSON-SHEN-XINMO-PGM-BROTHER-1-SPOUSE",
+      "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-SON",
+      "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-DAUGHTER",
+      "PERSON-SHEN-XINMO-PGM-SISTER-1-SPOUSE",
+      "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-SON",
+      "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-DAUGHTER",
+      "PERSON-SHEN-XINMO-MGF-BROTHER-1-SPOUSE",
+      "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-SON",
+      "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-DAUGHTER",
+      "PERSON-SHEN-XINMO-MGF-BROTHER-2-SPOUSE",
+      "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-SON",
+      "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-DAUGHTER",
+      "PERSON-SHEN-XINMO-MGF-SISTER-1-SPOUSE",
+      "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-SON",
+      "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-DAUGHTER"
     ],
-    "next_expansion": "继续为爷爷/奶奶/外公同辈兄弟姐妹的各自家庭补充配偶与子女分支，并建立亲属熟悉度、接触场景与年龄排行；所有细节保持合成标记。"
+    "next_expansion": "继续扩展父亲兄弟姐妹、舅舅姨妈及堂表亲各自家庭的子女与配偶；再建立家庭成员熟悉度、具体见面事件、年龄排行和村落分布。",
+    "latest_layer": {
+      "layer": "GRANDPARENTS_SIBLINGS_SPOUSES_AND_CHILDREN",
+      "added_person_nodes": 24,
+      "added_relationship_edges": 40,
+      "branches_expanded": 8,
+      "rule": "每位已登记的爷爷/奶奶/外公同辈兄弟姐妹增加配偶与一子一女的合成示例；不是现实人数统计，不表示每支现实中确有两个子女。"
+    }
   }
 }
