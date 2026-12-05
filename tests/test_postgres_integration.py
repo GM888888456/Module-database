@@ -2007,3 +2007,120 @@ async def test_normalized_intake_channels_persist_without_fabricated_informants(
         assert by_channel["SELF_RECOLLECTION"]["acquisition_context"] == "SUBJECT_LEARNING"
     finally:
         await owner.close()
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_informant_original_witness_and_subject_role_remain_distinct():
+    owner = await asyncpg.connect(OWNER_DSN)
+    suffix = uuid4().hex
+    try:
+        async def create_entity(kind: str, label: str):
+            return await owner.fetchval(
+                """
+                INSERT INTO entities(
+                    entity_type,canonical_name,partition,visibility,
+                    verification,source_type,mutability
+                ) VALUES ($1,$2,'GROWTH','PRIVATE','UNCONFIRMED',
+                          'INTEGRATION_TEST','APPEND_ONLY')
+                RETURNING id
+                """,
+                kind, f"{label}-{suffix}",
+            )
+
+        subject_id = await create_entity("PERSON", "provenance-subject")
+        informant_id = await create_entity("PERSON", "provenance-informant")
+        witness_id = await create_entity("PERSON", "provenance-witness")
+        organization_id = await create_entity("ORGANIZATION", "provenance-organization")
+        source_id = await owner.fetchval(
+            """
+            INSERT INTO life_history_knowledge_sources(
+                owner_entity_id,source_kind,display_name,verification,
+                partition,visibility,mutability
+            ) VALUES ($1,'FAMILY_ORAL_ACCOUNT',$2,'UNCONFIRMED',
+                      'GROWTH','PRIVATE','APPEND_ONLY')
+            RETURNING id
+            """,
+            subject_id, f"family-test-source-{suffix}",
+        )
+
+        resolved_id = await owner.fetchval(
+            """
+            INSERT INTO life_history_memory_acquisitions(
+                owner_entity_id,source_id,acquisition_channel,perspective,
+                informant_entity_id,informant_label,original_witness_entity_id,
+                original_witness_label,original_witness_status,subject_witness_role,
+                source_independence,source_lineage_note,knowledge_holder,
+                acquisition_context,verification,partition,visibility,mutability
+            ) VALUES (
+                $1,$2,'FAMILY_TOLD','THIRD_PARTY_REPORT',
+                $3,'亲属A',$4,'见证者B','RESOLVED','INDIRECTLY_INFORMED',
+                'INDEPENDENT_ORIGIN','independent first-hand account chain',
+                'PROJECT','PROJECT_INGESTION','UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY'
+            )
+            RETURNING id
+            """,
+            subject_id, source_id, informant_id, witness_id,
+        )
+        unresolved_id = await owner.fetchval(
+            """
+            INSERT INTO life_history_memory_acquisitions(
+                owner_entity_id,source_id,acquisition_channel,perspective,
+                informant_label,original_witness_label,original_witness_status,
+                subject_witness_role,source_independence,knowledge_holder,
+                acquisition_context,verification,partition,visibility,mutability
+            ) VALUES (
+                $1,$2,'FAMILY_TOLD','THIRD_PARTY_REPORT',
+                '身份未核实的亲属','某位在场者','UNRESOLVED','UNKNOWN','UNKNOWN',
+                'UNKNOWN','UNKNOWN','UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY'
+            )
+            RETURNING id
+            """,
+            subject_id, source_id,
+        )
+
+        resolved = await owner.fetchrow(
+            """
+            SELECT informant_entity_id,original_witness_entity_id,
+                   original_witness_status,subject_witness_role,source_independence
+            FROM life_history_memory_acquisitions WHERE id=$1
+            """,
+            resolved_id,
+        )
+        unresolved = await owner.fetchrow(
+            """
+            SELECT informant_entity_id,informant_label,original_witness_entity_id,
+                   original_witness_label,original_witness_status,subject_witness_role,
+                   source_independence
+            FROM life_history_memory_acquisitions WHERE id=$1
+            """,
+            unresolved_id,
+        )
+        assert resolved["informant_entity_id"] == informant_id
+        assert resolved["original_witness_entity_id"] == witness_id
+        assert resolved["informant_entity_id"] != resolved["original_witness_entity_id"]
+        assert resolved["original_witness_status"] == "RESOLVED"
+        assert resolved["subject_witness_role"] == "INDIRECTLY_INFORMED"
+        assert resolved["source_independence"] == "INDEPENDENT_ORIGIN"
+        assert unresolved["informant_entity_id"] is None
+        assert unresolved["informant_label"] == "身份未核实的亲属"
+        assert unresolved["original_witness_entity_id"] is None
+        assert unresolved["original_witness_status"] == "UNRESOLVED"
+        assert unresolved["subject_witness_role"] == "UNKNOWN"
+        assert unresolved["source_independence"] == "UNKNOWN"
+
+        with pytest.raises(asyncpg.PostgresError, match="original witness must reference an active PERSON entity"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_memory_acquisitions(
+                    owner_entity_id,source_id,acquisition_channel,perspective,
+                    original_witness_entity_id,original_witness_status,
+                    knowledge_holder,acquisition_context,verification,
+                    partition,visibility,mutability
+                ) VALUES ($1,$2,'FAMILY_TOLD','THIRD_PARTY_REPORT',$3,'RESOLVED',
+                          'PROJECT','PROJECT_INGESTION','UNCONFIRMED',
+                          'GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, source_id, organization_id,
+            )
+    finally:
+        await owner.close()
