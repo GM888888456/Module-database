@@ -214,7 +214,7 @@ COMMENT ON COLUMN life_history_thread_updates.progress_units IS 'Optional struct
 COMMENT ON COLUMN life_history_thread_updates.completion_override_reason IS 'Explicit explanation when a terminal outcome cannot be represented as 100 percent.';
 
 CREATE OR REPLACE FUNCTION validate_life_history_progress_batch_thread()
-RETURNS trigger LANGUAGE plpgsql AS $
+RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE batch_owner uuid; batch_date date; batch_event uuid; thread_owner uuid; update_owner uuid;
  update_thread uuid; update_date date; update_batch uuid; segment_owner uuid; segment_date date; segment_batch uuid;
 BEGIN
@@ -250,7 +250,7 @@ CREATE TRIGGER validate_life_history_activity_segment_batch
  FOR EACH ROW EXECUTE FUNCTION validate_life_history_activity_segment_batch();
 
 CREATE OR REPLACE FUNCTION validate_life_history_event_time_bounds_owner()
-RETURNS trigger LANGUAGE plpgsql AS $
+RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE event_owner uuid;
 BEGIN
  SELECT owner_entity_id INTO event_owner FROM timeline_events WHERE id=NEW.event_id;
@@ -258,7 +258,7 @@ BEGIN
   RAISE EXCEPTION 'event time bounds must share event owner';
  END IF;
  RETURN NEW;
-END; $;
+END; $$;
 CREATE TRIGGER validate_life_history_event_time_bounds_owner
  BEFORE INSERT OR UPDATE ON life_history_event_time_bounds
  FOR EACH ROW EXECUTE FUNCTION validate_life_history_event_time_bounds_owner();
