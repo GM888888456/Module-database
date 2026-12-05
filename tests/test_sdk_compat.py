@@ -67,3 +67,16 @@ def test_compat_fails_closed_without_shared_api_configuration(monkeypatch):
     assert result["ok"] is False
     assert result["status"] == "unavailable"
     link.close()
+
+
+def test_knowledge_module_uses_shared_knowledge_domain(monkeypatch):
+    monkeypatch.setenv("AMO_DATA_API_URL", "https://data.example.test")
+    monkeypatch.setenv("AMO_DATA_API_TOKEN", "secret")
+    monkeypatch.setenv("AMO_DATA_OWNER_ENTITY_ID", "owner-1")
+    monkeypatch.setenv("AMO_KNOWLEDGE_MODULES", "1")
+    monkeypatch.delenv("AMO_KNOWLEDGE_DISABLE", raising=False)
+    link = KnowledgeLink(module="knowledge", transport=httpx.MockTransport(lambda request: httpx.Response(200, json={})))
+    try:
+        assert link.domain == "knowledge.general"
+    finally:
+        link.close()
