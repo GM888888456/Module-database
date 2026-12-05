@@ -34,13 +34,15 @@
       "university": 48
     },
     "confirmed_experience_ledger_records": 16,
-    "note": "16条是当前索引记录数，不等于16件完全独立且细节完整的真实事件；其中部分为长期属性、阶段性经历或重复锚点。"
+    "note": "16条是当前索引记录数，不等于16件完全独立且细节完整的真实事件；其中部分为长期属性、阶段性经历或重复锚点。 B00已建立16条规范事实映射和5组重复/关联语义关系；测试已添加但尚未执行。",
+    "canonical_fact_registry_records": 16,
+    "event_dedup_groups": 5
   },
   "batches": [
     {
       "id": "B00_FOUNDATION_AUDIT",
       "label": "事实底座与重复项审计",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "scope": [
         "统一唯一事实来源",
         "区分事件、长期属性、阶段经历、关系里程碑",
@@ -50,19 +52,41 @@
       "primary_files": [
         "shen_xinmo.json",
         "shen_xinmo_experience_ledger.json",
-        "shen_xinmo_life_texture.json",
         "shen_xinmo_relationship.json"
       ],
       "deliverables": [
         "canonical_fact_registry.json",
-        "event_dedup_map.json"
+        "event_dedup_map.json",
+        "tests/test_life_history_canonical_fact_registry.py"
       ],
       "acceptance": [
         "所有事实有稳定ID和来源",
         "重复事件以别名/包含关系连接，不丢失原始记录",
         "长期属性不伪装成单次事件",
         "无法确定发生时间的记录仍为UNKNOWN"
-      ]
+      ],
+      "completion_report": {
+        "completed_at": "2026-12-05",
+        "source_record_count": 16,
+        "classifications": {
+          "event": 1,
+          "relationship": 1,
+          "longitudinal_activity": 1,
+          "life_stage_milestone": 1,
+          "life_stage": 3,
+          "longitudinal_attribute": 3,
+          "project_organization": 1,
+          "project": 1,
+          "composite_summary": 1,
+          "relationship_milestone": 1
+        },
+        "dedup_groups": 5,
+        "key_resolution": "EXP-008仅作为EXP-015回国与EXP-016结婚的组合摘要，不重复计为第三个独立事件。",
+        "preserved_unknowns": true,
+        "source_provenance_preserved": true,
+        "test_status": "ADDED_NOT_EXECUTED",
+        "database_migration_status": "NOT_RUN"
+      }
     },
     {
       "id": "B01_PRE_PRIMARY",
