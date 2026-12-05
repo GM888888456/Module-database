@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import html
 import re
 import zipfile
 from dataclasses import dataclass
