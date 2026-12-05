@@ -198,7 +198,7 @@ The 0–25 timeline is persisted as 81 immutable Foundation period definitions a
 - GET /v1/life-history/period-coverage/{owner_entity_id} — returns the ordered periods and nine track cells for each period; requires data:read, data:read:private and data:read:domain:life_history.
 - PUT /v1/life-history/period-coverage — updates one period/track cell; requires data:write:timeline and data:write:domain:life_history. USER_CONFIRMED additionally requires data:verify:domain:life_history and data:confirm:user.
 
-A coverage update never edits the period definition. Each insert/update is audited in life_history_period_coverage_history. Event links must belong to the same owner. A confirmed coverage cell cannot be downgraded without admin review. The 63-cell age-band endpoint remains a coarse summary; it does not replace the 729 period-level cells.
+A coverage update never edits the period definition. Each insert/update is audited in life_history_period_coverage_history. Event links must belong to the same owner and life track. A confirmed coverage cell cannot be downgraded without admin review. The 63-cell age-band endpoint remains a coarse summary; it does not replace the 729 period-level cells.
 
 
 ## Minimal persona prompt and knowledge retrieval
