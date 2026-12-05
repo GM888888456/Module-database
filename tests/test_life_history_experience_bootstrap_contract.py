@@ -145,3 +145,8 @@ def test_evidence_intake_resolves_canonical_fact_refs_before_linking():
     assert "life_history_canonical_fact_registry" in route
     assert "canonical_fact_ref_not_found" in route
     assert "exactly_one_event_fact_or_canonical_fact_ref_required" in route
+
+def test_composite_summary_fact_cannot_receive_independent_evidence_links():
+    route = (ROOT / "src/amo_data/life_history_evidence_routes.py").read_text(encoding="utf-8")
+    assert 'canonical_payload.get("canonicality") == "NON_CANONICAL_COMPOSITE"' in route
+    assert "composite_summary_cannot_receive_independent_evidence_link_components_must_be_linked" in route
