@@ -109,7 +109,6 @@
       "FACT-FAMILY-WORK-001",
       "FACT-FAMILY-NEWYEAR-RETURN-001",
       "FACT-FAMILY-NEWYEAR-VISITS-001",
-      "FACT-FAMILY-BANQUETS-001",
       "FACT-FAMILY-SUMMER-VISITS-001",
       "FACT-FAMILY-MATERNAL-GP-VISITS-001"
     ],
@@ -133,7 +132,21 @@
     "family_relationship_edges": 1,
     "confirmed_pre_primary_person_entities": 0,
     "confirmed_pre_primary_relationship_edges": 0,
-    "note": "本handoff中的家庭人物实体统计仅针对shen_xinmo_family_network.json：该文件当前仅有沈心沫本人及成年阶段配偶墨辞烟两个人物实体和一条成年配偶关系。父母、祖辈及旁系亲属的真实身份仍未核实；family_kinship_and_burial_memory_model.json另含明确标注为合成设定的亲属角色，不得将其视为现实亲属事实或导入为已确认人物。"
+    "note": "本handoff中的家庭人物实体统计仅针对shen_xinmo_family_network.json：该文件当前仅有沈心沫本人及成年阶段配偶墨辞烟两个人物实体和一条成年配偶关系。父母、祖辈及旁系亲属的真实身份仍未核实；family_kinship_and_burial_memory_model.json另含明确标注为合成设定的亲属角色，不得将其视为现实亲属事实或导入为已确认人物。 另有EXP-021/FACT-FAMILY-BANQUETS-001只确认发生于童年，具体年龄范围未知，单独保留在全局童年经历中，不归入B01。",
+    "childhood_age_unknown_source_event_ids": [
+      "EXP-021"
+    ],
+    "childhood_age_unknown_fact_ids": [
+      "FACT-FAMILY-BANQUETS-001"
+    ],
+    "b01_age_range_confirmed_source_event_ids": [
+      "EXP-017",
+      "EXP-018",
+      "EXP-019",
+      "EXP-020",
+      "EXP-022",
+      "EXP-023"
+    ]
   },
   "batch_gate": {
     "B01_may_close_only_when": [
