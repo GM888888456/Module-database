@@ -1087,7 +1087,8 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
             )
             promoted_record = await conn.fetchrow(
                 """
-                SELECT id, partition, mutability, revision, supersedes_id, verification
+                SELECT id, partition, mutability, revision, supersedes_id, verification,
+                       domain, age_start_month, age_end_month
                 FROM memory_items
                 WHERE owner_entity_id = $1
                   AND idempotency_key = 'integration:foundation-memory:promotion'
@@ -1115,6 +1116,9 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
         assert promoted_record["revision"] == 2
         assert promoted_record["supersedes_id"] == UUID(candidate_id)
         assert promoted_record["verification"] == "CONFIRMED_BY_USER"
+        assert promoted_record["domain"] == "life_history"
+        assert promoted_record["age_start_month"] == 0
+        assert promoted_record["age_end_month"] == 11
         assert source_status == "SUPERSEDED"
         assert promotion_coverage_links == 1
     finally:
