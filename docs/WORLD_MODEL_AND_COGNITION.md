@@ -120,12 +120,3 @@ The local knowledge search endpoint returns distinct record types rather than fl
 - ACQUISITION_ROUTE: instructions for where and how to search; never factual evidence.
 
 Ordinary retrieval excludes PROPOSED, UNCONFIRMED, REJECTED and SUPERSEDED source/concept/claim/world-profile records. INFERRED and DISPUTED items remain explicitly labelled. Interpretation records retain their epistemic status. Visibility is resolved before querying every record family; GROUP-only records are never included in private-scope retrieval and private records are never included in group-scope retrieval.
-
-
-## Local corpus storage and retrieval
-
-Migration 024 adds `knowledge_documents` and `knowledge_document_chunks`. Original document bytes and extracted chunks are stored in the same self-hosted PostgreSQL instance, subject to the existing FOUNDATION/GROWTH storage accounting and append-only rules. The chunk index combines PostgreSQL `tsvector` full-text search with `pg_trgm` substring similarity. Every hit retains its source ID, checksum, document title, chunk index and page/section locator.
-
-The local import API accepts a file body and parses it inside the API container using local libraries. The local search API runs only SQL against the local database. Neither endpoint calls an LLM, a cloud embedding endpoint, a web search endpoint or a remote OCR service. Remote source acquisition is a separate explicit background operation and is not part of chat-time retrieval.
-
-Current parser coverage is TXT, Markdown, HTML, XML, CSV, JSON, DOCX, EPUB and text-based PDF. Image-only/scanned PDF is intentionally not silently uploaded elsewhere; it needs a local OCR worker. Retrieval is lexical at this stage; optional local embeddings and language-aware tokenization are future enhancements, never remote dependencies.
