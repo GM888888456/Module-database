@@ -33,6 +33,8 @@ def test_experience_events_separate_occurrence_time_from_acquisition_time():
         assert acquisition["informant"] == "墨辞烟"
         assert acquisition["perspective"] == "SECOND_HAND"
         assert acquisition["asserted_as"] == "USER_SUPPLIED_CANON"
+        assert acquisition["knowledge_holder"] == "PROJECT"
+        assert acquisition["acquisition_context"] == "PROJECT_INGESTION"
         assert acquisition["informant_witness_status"] == "UNKNOWN"
         assert acquisition["is_subject_first_person_recollection"] is False
         assert acquisition["source_ref"] == event["source_ref"]
