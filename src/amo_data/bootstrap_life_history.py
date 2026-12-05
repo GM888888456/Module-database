@@ -1745,16 +1745,23 @@ async def _bootstrap_life_history_reference_indexes(
     event_by_id = {event["event_id"]: event for event in experience_ledger_seed["events"]}
     registry = reference_indexes_seed["canonical_fact_registry"]
     registry_facts = registry.get("facts", [])
-    if len(registry_facts) != len(event_by_id):
-        raise RuntimeError("canonical fact registry count differs from experience ledger")
-    if {fact.get("source_event_id") for fact in registry_facts} != set(event_by_id):
+    event_facts = [fact for fact in registry_facts if fact.get("source_event_id") is not None]
+    context_facts = [fact for fact in registry_facts if fact.get("source_event_id") is None]
+    if len(event_facts) != len(event_by_id) or len(context_facts) != 3:
+        raise RuntimeError("canonical registry must contain sixteen event facts and three context-only facts")
+    if {fact.get("source_event_id") for fact in event_facts} != set(event_by_id):
         raise RuntimeError("canonical fact registry event references do not match ledger")
-    for fact in registry_facts:
+    for fact in event_facts:
         event = event_by_id[fact["source_event_id"]]
         if fact.get("source_ref") != event.get("source_ref"):
             raise RuntimeError(f"canonical fact source drift: {fact['fact_id']}")
         if fact.get("source_seed_ref") != event.get("source_seed_ref"):
             raise RuntimeError(f"canonical fact seed reference drift: {fact['fact_id']}")
+    for fact in context_facts:
+        if fact.get("verification") != "USER_CONFIRMED" or not fact.get("source_ref"):
+            raise RuntimeError(f"context-only canonical fact lacks confirmation/source: {fact['fact_id']}")
+        if fact.get("knowledge_holder") != "PROJECT" or fact.get("acquisition_context") != "PROJECT_INGESTION":
+            raise RuntimeError(f"context-only fact has invalid knowledge scope: {fact['fact_id']}")
 
     dedup = reference_indexes_seed["event_dedup_map"]
     dedup_ids = set()
