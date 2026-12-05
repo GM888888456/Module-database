@@ -662,6 +662,93 @@ async def _bootstrap_period_grid(
     return created_periods, created_cells
 
 
+async def _bootstrap_monthly_retrieval_grid(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    timeline_seed: dict[str, Any],
+) -> tuple[int, int]:
+    """Persist 312 relative-age months and 5,616 deterministic retrieval prompts."""
+    months = timeline_seed.get("monthly_slots", [])
+    dimensions = timeline_seed.get("retrieval_dimensions", [])
+    if len(months) != 312 or len(dimensions) != 18:
+        raise RuntimeError("monthly scaffold must contain 312 months and 18 retrieval dimensions")
+    created_months = 0
+    created_points = 0
+    source_ref = "seed:shen_xinmo_timeline_0_25:v3"
+    month_ids: dict[str, Any] = {}
+    for month in months:
+        month_id = await conn.fetchval(
+            "SELECT id FROM life_history_monthly_periods WHERE owner_entity_id = $1 AND slot_id = $2",
+            owner_id, month["slot_id"],
+        )
+        if month_id:
+            row = await conn.fetchrow(
+                "SELECT period_order, period_data, source_ref FROM life_history_monthly_periods WHERE id = $1",
+                month_id,
+            )
+            actual = dict(row)
+            if isinstance(actual["period_data"], str):
+                actual["period_data"] = json.loads(actual["period_data"])
+            if actual["period_order"] != month["period_order"] or actual["period_data"] != month or actual["source_ref"] != source_ref:
+                raise RuntimeError(f"monthly scaffold drift requires reviewed migration: {month['slot_id']}")
+        else:
+            month_id = uuid4()
+            await conn.execute(
+                """
+                INSERT INTO life_history_monthly_periods(
+                    id, owner_entity_id, slot_id, period_order, age_year, month_in_age,
+                    label, period_data, source_ref
+                ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9)
+                """,
+                month_id, owner_id, month["slot_id"], month["period_order"],
+                month["period"]["age_year"], month["period"]["month_in_age"],
+                month["period"]["label"], _dump(month), source_ref,
+            )
+            created_months += 1
+        month_ids[month["slot_id"]] = month_id
+
+    for month in months:
+        month_id = month_ids[month["slot_id"]]
+        age = month["period"]["age_year"]
+        month_number = month["period"]["month_in_age"]
+        for dimension in dimensions:
+            key = f"RP-{month['period_order'] + 1:03d}-{dimension['dimension']}"
+            point_data = {
+                "point_id": key, "period_slot_id": month["slot_id"],
+                "period_order": month["period_order"], "dimension": dimension["dimension"],
+                "label": dimension["label"],
+                "query_keys": [dimension["dimension"].lower(), dimension["label"], f"{age}岁", f"{age}岁第{month_number}个月"],
+                "prompt": dimension["prompt"], "status": "UNPOPULATED",
+                "verification": "UNKNOWN", "evidence_refs": [],
+                "applicability": "UNASSESSED", "visibility": "PRIVATE",
+            }
+            existing = await conn.fetchrow(
+                "SELECT dimension, prompt_data, source_ref FROM life_history_retrieval_points WHERE point_id = $1 AND owner_entity_id = $2",
+                key, owner_id,
+            )
+            if existing:
+                actual = dict(existing)
+                if isinstance(actual["prompt_data"], str):
+                    actual["prompt_data"] = json.loads(actual["prompt_data"])
+                if actual["dimension"] != dimension["dimension"] or actual["prompt_data"] != point_data or actual["source_ref"] != source_ref:
+                    raise RuntimeError(f"retrieval point drift requires reviewed migration: {key}")
+                continue
+            await conn.execute(
+                """
+                INSERT INTO life_history_retrieval_points(
+                    owner_entity_id, monthly_period_id, point_id, dimension,
+                    prompt_data, status, verification, source_ref
+                ) VALUES ($1,$2,$3,$4,$5::jsonb,'UNPOPULATED','UNKNOWN',$6)
+                """,
+                owner_id, month_id, key, dimension["dimension"], _dump(point_data), source_ref,
+            )
+            created_points += 1
+    if len(months) * len(dimensions) != 5616:
+        raise RuntimeError("retrieval point count invariant failed")
+    return created_months, created_points
+
+
 async def bootstrap_life_history(
     conn: asyncpg.Connection,
     seed: dict[str, Any],
@@ -1020,6 +1107,9 @@ async def bootstrap_life_history(
             (ROOT / "seed" / "life_history" / "shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8")
         )
         created["periods"], created["period_track_cells"] = await _bootstrap_period_grid(
+            conn, owner_id=person_id, timeline_seed=timeline_seed,
+        )
+        created["monthly_periods"], created["retrieval_points"] = await _bootstrap_monthly_retrieval_grid(
             conn, owner_id=person_id, timeline_seed=timeline_seed,
         )
 
