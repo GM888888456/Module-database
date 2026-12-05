@@ -222,3 +222,30 @@ async def test_sdk_resolves_exact_canonical_entity_name():
         entity = await client.resolve_entity("沈心沫")
 
     assert entity["id"] == "owner-25"
+
+
+@pytest.mark.asyncio
+async def test_sdk_promotes_verified_growth_memory_to_foundation():
+    async def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "POST"
+        assert request.url.path == "/v1/memories/growth-1/promote-to-foundation"
+        payload = request.read()
+        assert b'"slot_id":"PRE-0"' in payload
+        return httpx.Response(200, json={"id": "foundation-1", "partition": "FOUNDATION", "verification": "CONFIRMED_BY_USER"})
+
+    async with AmoDataClient(
+        "https://data.example.test",
+        "test-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        promoted = await client.promote_memory_to_foundation(
+            "growth-1",
+            owner_entity_id="owner-25",
+            slot_id="PRE-0",
+            life_track="FAMILY_HOME",
+            source_ref="conversation:confirmed",
+            idempotency_key="promote:one",
+            review_note="User confirmed and anchored to the correct period.",
+        )
+
+    assert promoted["partition"] == "FOUNDATION"
