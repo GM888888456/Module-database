@@ -118,12 +118,12 @@ The initial profile seed is `seed/life_history/shen_xinmo.json`; the separate 63
 
 ## Append-only memory revisions
 
-Growth memory corrections use a new `memory_items` row with `revision = previous.revision + 1` and `supersedes_id = previous.id`. The previous row is never rewritten. A `SUPERSEDED` verification event is appended in the same database transaction as the new memory and its retrieval projection. Retrieval resolves the latest verification event and excludes superseded records.
+Growth memory corrections use a new `memory_items` row with `revision = previous.revision + 1` and `supersedes_id = previous.id`. The previous row is never rewritten. The new revision must start as `PROPOSED`, so ordinary retrieval continues using the last confirmed version while the correction is reviewed. Only after explicit confirmation does the verification workflow append `SUPERSEDED` events for the confirmed ancestors in the same transaction. Retrieval resolves the latest verification event, excludes superseded records and excludes proposed candidates by default.
 
 Revision writes require:
 - the same owner entity and domain as the source memory;
 - a non-empty source reference and stable idempotency key;
-- a Growth source record that is still active;
+- a Growth source record that is active (a rejected candidate may be revised again, while its active ancestor remains available);
 - a single-successor constraint to prevent branching revision chains.
 
-Retries with the same idempotency key and identical payload return the original revision even though its predecessor has since become superseded. Reusing the key with a different payload or predecessor returns a conflict. A correction is not automatically confirmed: the new record retains its submitted verification state and must pass the explicit confirmation workflow when needed.
+Retries with the same idempotency key and identical payload return the original candidate. A candidate is not activated and does not retire its predecessor until it is explicitly confirmed. Reusing the key with a different payload or predecessor returns a conflict. A correction is not automatically confirmed: the new record retains its submitted verification state and must pass the explicit confirmation workflow when needed.
