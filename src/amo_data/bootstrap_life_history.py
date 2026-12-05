@@ -1517,6 +1517,71 @@ async def _bootstrap_capture_map_documents(
 
 
 
+async def _bootstrap_public_context_sources(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    source_seed: dict[str, Any],
+) -> int:
+    """Index public school context while explicitly separating it from personal memories."""
+    if source_seed.get("subject") != "沈心沫":
+        raise RuntimeError("public context source catalog subject mismatch")
+    sources = source_seed.get("sources", [])
+    if not sources:
+        raise RuntimeError("public context source catalog cannot be empty")
+    seen = set()
+    created = 0
+    for source in sources:
+        source_key = source.get("source_id")
+        url = source.get("url")
+        if not source_key or source_key in seen or not url or not source.get("claims"):
+            raise RuntimeError("public context sources require unique IDs, URLs and claims")
+        seen.add(source_key)
+        if source.get("acquisition_channel") != "WEB_PAGE_READ":
+            raise RuntimeError(f"public context source must be a read webpage: {source_key}")
+        stable_key = f"amo:public-context:{source_key}:v{source_seed.get('schema_version', 1)}"
+        source_id = uuid5(NAMESPACE_URL, stable_key)
+        payload = {
+            "source_id": source_key,
+            "source_kind": source["source_kind"],
+            "title": source["title"],
+            "publisher": source["publisher"],
+            "url": url,
+            "source_date": source.get("source_date"),
+            "accessed_at": source.get("accessed_at"),
+            "acquisition_channel": source["acquisition_channel"],
+            "perspective": source["perspective"],
+            "reliability_band": source["reliability_band"],
+            "claim_scope": source["claim_scope"],
+            "claims": source["claims"],
+            "limitations": source.get("limitations", []),
+            "scope": "PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE",
+            "no_personal_inference": True,
+        }
+        await _upsert_retrieval_document(
+            conn,
+            source_type="PUBLIC_CONTEXT_SOURCE",
+            source_id=source_id,
+            domain="life_history.public_education_context",
+            title=source["title"],
+            body=_dump(payload),
+            entity_ids=[owner_id],
+            source_ref=f"public_web:{source_key}:{url}",
+            life_stage="UNKNOWN",
+            life_track="EDUCATION",
+            event_category="OTHER",
+            age_start_month=None,
+            age_end_month=None,
+            partition="GROWTH",
+            visibility="PRIVATE",
+            verification="OBSERVED",
+            mutability="APPEND_ONLY",
+        )
+        created += 1
+    return created
+
+
+
 async def bootstrap_life_history(
     conn: asyncpg.Connection,
     seed: dict[str, Any],
@@ -1527,6 +1592,7 @@ async def bootstrap_life_history(
     calendar_sources_seed: dict[str, Any] | None = None,
     experience_ledger_seed: dict[str, Any] | None = None,
     capture_map_seed: dict[str, Any] | None = None,
+    public_context_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -1537,7 +1603,7 @@ async def bootstrap_life_history(
 
     created = {
         "entities": 0, "facts": 0, "relationships": 0, "memories": 0,
-        "coverage_cells": 0, "periods": 0, "period_track_cells": 0, "capture_templates": 0,
+        "coverage_cells": 0, "periods": 0, "period_track_cells": 0, "capture_templates": 0, "public_context_sources": 0,
         "personality_traits": 0,
         "timeline_events": 0, "event_people": 0, "event_time_bounds": 0,
         "knowledge_sources": 0, "memory_acquisitions": 0,
@@ -1905,6 +1971,12 @@ async def bootstrap_life_history(
         created["capture_templates"] = await _bootstrap_capture_map_documents(
             conn, owner_id=person_id, capture_map_seed=capture_map_seed,
         )
+        public_context_seed = public_context_seed or json.loads(
+            (ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8")
+        )
+        created["public_context_sources"] = await _bootstrap_public_context_sources(
+            conn, owner_id=person_id, source_seed=public_context_seed,
+        )
         if calendar_sources_seed is not None:
             created["calendar_sources"] = await _bootstrap_calendar_sources(
                 conn, calendar_seed=calendar_sources_seed,
@@ -1983,9 +2055,10 @@ async def main() -> None:
     calendar_sources_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_calendar_sources.json").read_text(encoding="utf-8"))
     experience_ledger_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8"))
     capture_map_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_life_history_capture_map.json").read_text(encoding="utf-8"))
+    public_context_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn)
     try:
-        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed, experience_ledger_seed, capture_map_seed)
+        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed, experience_ledger_seed, capture_map_seed, public_context_seed)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     finally:
         await conn.close()
