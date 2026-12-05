@@ -12,7 +12,7 @@ UPDATE knowledge_partition_usage AS u
 SET used_bytes = u.used_bytes + measured.bytes,
     updated_at = now()
 FROM (
-    SELECT partition, coalesce(sum(pg_column_size(c)), 0)::bigint AS bytes
+    SELECT partition, coalesce(sum(pg_column_size(to_jsonb(c))), 0)::bigint AS bytes
     FROM life_history_coverage c
     GROUP BY partition
 ) measured
