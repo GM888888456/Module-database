@@ -27,7 +27,7 @@
     "REL-004",
     "REL-005"
   ],
-  "total_period_slots": 9524,
+  "total_period_slots": 9889,
   "life_tracks": [
     "FAMILY_HOME",
     "EDUCATION",
@@ -5692,8 +5692,8 @@
     "monthly_period_slots": 312,
     "monthly_retrieval_points": 5616,
     "note": "结构规模统计不等于事实覆盖率；日历日期索引、节假日注释、个人事件是三种独立数据。只有带来源且经确认的个人事实才计入事实覆盖。",
-    "daily_calendar_days": 9131,
-    "total_capture_positions": 9524,
+    "daily_calendar_days": 9496,
+    "total_capture_positions": 9889,
     "legacy_macro_period_slots": 81
   },
   "legacy_macro_period_slots": 81,
@@ -11413,11 +11413,11 @@
     "monthly_age_axis": "312个相对年龄月，覆盖0岁至25岁全年",
     "legacy_stage_axis": "保留既有81个年/学期/月度宏观槽位",
     "school_axis": "小学12学期、初中6学期、高中6学期、大学48个月独立关联；未确认入学年月前不绑定年龄月",
-    "total_capture_positions": 9524,
+    "total_capture_positions": 9889,
     "retrieval_points": 5616,
     "retrieval_points_per_month": 18,
     "semantics": "检索点是问题入口/采集字段，不是已经发生的事实。",
-    "daily_calendar_axis": "9131个连续公历日索引，2001-05-20至2026-05-19"
+    "daily_calendar_axis": "9496个连续公历日索引，2001-05-20至2027-05-19"
   },
   "monthly_retrieval_contract": {
     "point_id_format": "RP-{1-based-month-order-3digits}-{DIMENSION}",
@@ -11438,12 +11438,12 @@
       "不根据常见成长规律、学校学制或生日推导具体经历"
     ]
   },
-  "total_capture_positions": 9524,
+  "total_capture_positions": 9889,
   "daily_calendar": {
     "coverage_start": "2001-05-20",
-    "coverage_end": "2026-05-19",
-    "coverage_rule": "出生日期至26周岁生日的前一日，覆盖0至25周岁；日期范围只依据已确认生日计算。",
-    "day_slots": 9131,
+    "coverage_end": "2027-05-19",
+    "coverage_rule": "出生日期至26周岁生日的前一日，覆盖0至25周岁完整年龄段；日期范围只依据已确认生日计算。",
+    "day_slots": 9496,
     "calendar_systems": [
       "中国公历",
       "中国农历（需历法来源核验）",
