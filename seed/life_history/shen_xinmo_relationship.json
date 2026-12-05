@@ -100,11 +100,11 @@
     {
       "id": "REL-005",
       "title": "25岁回国并与墨辞烟结婚",
-      "life_stage": "POST_25",
+      "life_stage": "EARLY_ADULT",
       "life_track": "RELATIONSHIPS",
       "event_category": "MILESTONE",
       "time": {
-        "precision": "DAY",
+        "precision": "UNKNOWN",
         "age_start_month": 300,
         "age_end_month": 311,
         "exact_date": null
