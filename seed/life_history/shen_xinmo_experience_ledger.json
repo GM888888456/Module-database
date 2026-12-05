@@ -1637,7 +1637,7 @@
       "event_id": "EXP-017",
       "title": "0–5岁主要由父系祖父母照顾",
       "domain": "FAMILY_CARE_AND_UPBRINGING",
-      "life_stage": "EARLY_CHILDHOOD",
+      "life_stage": "PRE_PRIMARY",
       "time": {
         "precision": "AGE_RANGE",
         "start": "2001-05-20",
@@ -1646,9 +1646,7 @@
         "age_year_end": 5
       },
       "participants": [
-        "沈心沫",
-        "爷爷（父系祖父，姓名待确认）",
-        "奶奶（父系祖母，姓名待确认）"
+        "沈心沫"
       ],
       "summary": "沈心沫在0–5岁阶段主要由父亲这一方的爷爷和奶奶照顾。母亲这一方的长辈称为外公、外婆；目前只确认爷爷奶奶承担主要照料，外公外婆是否参与照料、接触频率及具体安排尚未确认。是否同住、日常分工和阶段变化也尚未确认。",
       "verification": "USER_CONFIRMED",
@@ -1726,7 +1724,7 @@
       "people_roles": [
         {
           "name": "沈心沫",
-          "role": "CHILD_SUBJECT",
+          "role": "SUBJECT",
           "involvement": "USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
@@ -1750,13 +1748,25 @@
         "status": "NOT_ESTABLISHED",
         "rule": "照料关系与父母务工背景暂记为并存背景，不自动建立因果关系。",
         "unresolved_question": "父母外出务工与祖辈照料安排之间的具体决策过程尚未确认。"
-      }
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "爷爷（父系祖父，姓名待确认）",
+          "role": "PATERNAL_GRANDFATHER_CAREGIVER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "奶奶（父系祖母，姓名待确认）",
+          "role": "PATERNAL_GRANDMOTHER_CAREGIVER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
     },
     {
       "event_id": "EXP-018",
       "title": "父母在广东佛山务工",
       "domain": "PARENTAL_EMPLOYMENT_AND_FAMILY_CONTEXT",
-      "life_stage": "EARLY_CHILDHOOD",
+      "life_stage": "PRE_PRIMARY",
       "time": {
         "precision": "AGE_RANGE",
         "start": "2001-05-20",
@@ -1765,9 +1775,7 @@
         "age_year_end": 5
       },
       "participants": [
-        "沈心沫",
-        "父亲（身份待解析）",
-        "母亲（身份待解析）"
+        "沈心沫"
       ],
       "summary": "沈心沫0–5岁童年背景中，父母在广东省佛山市外出务工。具体开始和结束时间、工作单位、职业、是否同时在佛山以及返乡频率均未确认。",
       "verification": "USER_CONFIRMED",
@@ -1845,7 +1853,7 @@
       "people_roles": [
         {
           "name": "沈心沫",
-          "role": "CHILD_SUBJECT",
+          "role": "SUBJECT",
           "involvement": "USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
@@ -1869,13 +1877,25 @@
         "status": "NOT_ESTABLISHED",
         "rule": "父母务工与祖辈照料暂记为并行家庭背景，不将相关性写成已证实因果。",
         "unresolved_question": "父母务工与家庭照料安排的具体因果、时间先后和决策过程尚未确认。"
-      }
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "父亲（身份待解析）",
+          "role": "FATHER_WORKING_AWAY",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "母亲（身份待解析）",
+          "role": "MOTHER_WORKING_AWAY",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
     },
     {
       "event_id": "EXP-019",
       "title": "春节期间父母从佛山返家",
       "domain": "FAMILY_REUNION_AND_SEASONAL_RETURN",
-      "life_stage": "EARLY_CHILDHOOD",
+      "life_stage": "PRE_PRIMARY",
       "time": {
         "precision": "AGE_RANGE",
         "start": "2001-05-20",
@@ -1884,14 +1904,12 @@
         "age_year_end": 5
       },
       "participants": [
-        "沈心沫",
-        "父亲（姓名待确认）",
-        "母亲（姓名待确认）"
+        "沈心沫"
       ],
       "summary": "沈心沫0–5岁童年背景中，父母平时在广东佛山务工，春节期间会回家团聚。当前确认的是春节返家这一规律性家庭背景；具体哪几年返家、返家日期、交通方式、停留时长及每次团聚场景尚未确认。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05",
-      "source_seed_ref": "seed/life_history/stages/pre_primary.json#EXP-019",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-NEWYEAR-RETURN-001",
       "unknowns": [
         "0–5岁中具体哪些春节父母返家",
         "每次返家日期、交通方式与停留时长",
@@ -1960,7 +1978,7 @@
       "people_roles": [
         {
           "name": "沈心沫",
-          "role": "CHILD_SUBJECT",
+          "role": "SUBJECT",
           "involvement": "春节家庭团聚背景已确认，具体参与场景未知",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
@@ -1992,13 +2010,25 @@
         "scope": "0–5岁阶段整体",
         "annual_pattern_confirmed": true,
         "do_not_generate_individual_dated_occurrences_without_evidence": true
-      }
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "父亲（姓名待确认）",
+          "role": "FATHER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "母亲（姓名待确认）",
+          "role": "MOTHER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
     },
     {
       "event_id": "EXP-020",
       "title": "春节期间到外公外婆及其他亲戚家拜年",
       "domain": "NEW_YEAR_KINSHIP_VISITS",
-      "life_stage": "EARLY_CHILDHOOD",
+      "life_stage": "PRE_PRIMARY",
       "time": {
         "precision": "AGE_RANGE",
         "start": "2001-05-20",
@@ -2007,17 +2037,12 @@
         "age_year_end": 5
       },
       "participants": [
-        "沈心沫",
-        "父亲（姓名待确认）",
-        "母亲（姓名待确认）",
-        "外公（姓名待确认）",
-        "外婆（姓名待确认）",
-        "其他亲戚（身份待确认）"
+        "沈心沫"
       ],
       "summary": "沈心沫0–5岁童年背景中，春节期间由父母带着去外公外婆以及其他亲戚家拜年。同行安排已由用户明确：春节拜年由父母带着去；具体亲戚名单、拜年顺序、地点、交通方式及每年具体安排尚未确认。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05",
-      "source_seed_ref": "seed/life_history/stages/pre_primary.json#EXP-020",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-NEWYEAR-VISITS-001",
       "unknowns": [
         "外公外婆及其他亲戚的姓名、具体亲属关系",
         "拜年地点与顺序",
@@ -2088,7 +2113,7 @@
       "people_roles": [
         {
           "name": "沈心沫",
-          "role": "CHILD_SUBJECT",
+          "role": "SUBJECT",
           "involvement": "春节拜年活动背景已确认，逐年参与细节未知",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
@@ -2141,13 +2166,40 @@
         "scope": "0–5岁阶段整体",
         "annual_pattern_confirmed": true,
         "do_not_generate_individual_dated_occurrences_without_evidence": true
-      }
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "父亲（姓名待确认）",
+          "role": "FATHER_ESCORT",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "母亲（姓名待确认）",
+          "role": "MOTHER_ESCORT",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "其他亲戚（身份待确认）",
+          "role": "KIN",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
     },
     {
       "event_id": "EXP-021",
       "title": "童年期间偶尔参加亲戚家酒席",
       "domain": "KINSHIP_BANQUETS_AND_FAMILY_FEASTS",
-      "life_stage": "EARLY_CHILDHOOD",
+      "life_stage": "PRE_PRIMARY",
       "time": {
         "precision": "AGE_RANGE",
         "start": "2001-05-20",
@@ -2156,14 +2208,12 @@
         "age_year_end": 5
       },
       "participants": [
-        "沈心沫",
-        "亲戚（身份待确认）",
-        "亲属及其他宾客（身份待确认）"
+        "沈心沫"
       ],
       "summary": "沈心沫0–5岁童年期间，偶尔会到某位亲戚家吃席、参加其家举办的酒席。这是非固定日期的亲属社会活动背景；具体亲戚身份、办席原因、地点、年份、频率和沈心沫是否每次都参加尚未确认。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05",
-      "source_seed_ref": "seed/life_history/stages/pre_primary.json#EXP-021",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-BANQUETS-001",
       "unknowns": [
         "办席亲戚的姓名和亲属关系",
         "酒席的具体原因/类型（不默认是婚礼、寿宴或其他某一种）",
@@ -2233,7 +2283,7 @@
       "people_roles": [
         {
           "name": "沈心沫",
-          "role": "CHILD_SUBJECT",
+          "role": "SUBJECT",
           "involvement": "童年偶尔参加亲戚家酒席的背景已确认，具体场次未知",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
@@ -2264,13 +2314,25 @@
         "frequency": "偶尔；非固定周期",
         "scope": "0–5岁阶段整体",
         "do_not_expand_to_every_year": true
-      }
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "亲戚（身份待确认）",
+          "role": "KIN_HOST",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "亲属及其他宾客（身份待确认）",
+          "role": "GUESTS",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
     },
     {
       "event_id": "EXP-022",
       "title": "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家",
       "domain": "SUMMER_MATERNAL_KINSHIP_VISITS",
-      "life_stage": "EARLY_CHILDHOOD",
+      "life_stage": "PRE_PRIMARY",
       "time": {
         "precision": "AGE_RANGE",
         "start": "2001-05-20",
@@ -2279,16 +2341,12 @@
         "age_year_end": 5
       },
       "participants": [
-        "沈心沫",
-        "爷爷（父系祖父，姓名待确认）",
-        "奶奶（父系祖母，姓名待确认）",
-        "外公（姓名待确认）",
-        "外婆（姓名待确认）"
+        "沈心沫"
       ],
       "summary": "沈心沫0–5岁童年阶段，父系爷爷奶奶偶尔会在暑假带她去外公外婆家。这是已确认的偶发暑期探亲方式；具体哪年、次数、日期、地点、路线、停留时长及每次同行人员以外的参与者尚未确认。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05",
-      "source_seed_ref": "seed/life_history/stages/pre_primary.json#EXP-022",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-SUMMER-VISITS-001",
       "unknowns": [
         "具体哪几个暑假发生、次数和日期",
         "外公外婆家的具体地点与路线",
@@ -2358,7 +2416,7 @@
       "people_roles": [
         {
           "name": "沈心沫",
-          "role": "CHILD_SUBJECT",
+          "role": "SUBJECT",
           "involvement": "暑假探亲背景已确认，具体场次未知",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
@@ -2403,13 +2461,35 @@
         "frequency": "偶尔；非每年固定发生",
         "scope": "0–5岁阶段整体",
         "do_not_expand_to_every_year": true
-      }
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "爷爷（父系祖父，姓名待确认）",
+          "role": "PATERNAL_GRANDFATHER_ESCORT",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "奶奶（父系祖母，姓名待确认）",
+          "role": "PATERNAL_GRANDMOTHER_ESCORT",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER_VISITEE",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER_VISITEE",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
     },
     {
       "event_id": "EXP-023",
       "title": "外公外婆偶尔到贾村看望沈心沫",
       "domain": "MATERNAL_GRANDPARENTS_HOME_VISITS",
-      "life_stage": "EARLY_CHILDHOOD",
+      "life_stage": "PRE_PRIMARY",
       "time": {
         "precision": "AGE_RANGE",
         "start": "2001-05-20",
@@ -2418,14 +2498,12 @@
         "age_year_end": 5
       },
       "participants": [
-        "沈心沫",
-        "外公（姓名待确认）",
-        "外婆（姓名待确认）"
+        "沈心沫"
       ],
       "summary": "沈心沫0–5岁童年阶段，外公外婆偶尔会到贾村看望她。这确认了外公外婆也会主动来访，不只是沈心沫前往外公外婆家；具体哪年、次数、日期、来访时长、同行人员和每次活动内容尚未确认。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05",
-      "source_seed_ref": "seed/life_history/stages/pre_primary.json#EXP-023",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-MATERNAL-GP-VISITS-001",
       "unknowns": [
         "具体哪几年、次数和日期",
         "外公外婆来访时是否总是两人同行",
@@ -2495,7 +2573,7 @@
       "people_roles": [
         {
           "name": "沈心沫",
-          "role": "CHILD_SUBJECT",
+          "role": "SUBJECT",
           "involvement": "外祖父母偶尔来访背景已确认，具体场次未知",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
@@ -2526,7 +2604,19 @@
         "frequency": "偶尔；非固定周期",
         "scope": "0–5岁阶段整体",
         "do_not_expand_to_every_year": true
-      }
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER_VISITOR",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER_VISITOR",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
     }
   ],
   "event_count": 23,
