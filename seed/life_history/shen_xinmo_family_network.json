@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "record_kind": "FAMILY_AND_VILLAGE_KINSHIP_CAPTURE_MODEL",
   "subject": "沈心沫",
   "purpose": "建立三代直系、父系/母系旁系、姻亲与村庄社会关系的可审计关系图；空节点是待采集位置，不代表亲属不存在。",
@@ -128,8 +128,15 @@
       "relation_type",
       "lineage_side",
       "generation_offset",
+      "valid_time",
+      "recorded_time",
+      "frequency",
+      "contact_context",
       "verification",
       "source_ref",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
       "visibility"
     ],
     "relation_types": [
@@ -144,7 +151,15 @@
       "IN_LAW",
       "VILLAGE_KIN",
       "NEIGHBOR",
-      "GODPARENT_OR_SOCIAL_KIN"
+      "GODPARENT_OR_SOCIAL_KIN",
+      "CAREGIVER_OF",
+      "CO_RESIDENT_WITH",
+      "REGULAR_CONTACT_WITH",
+      "OCCASIONAL_CONTACT_WITH",
+      "MET_AT_EVENT",
+      "SOCIAL_FRIEND_OF",
+      "SCHOOLMATE_OF",
+      "PLAYMATE_OF"
     ],
     "rules": [
       "血缘、姻亲、邻里和社会性亲属必须分开建边。",
@@ -152,8 +167,22 @@
       "称谓不等于已解析的具体人物；先记录称谓，再补姓名和关系边。",
       "独生女是已确认信息，不得创建兄弟姐妹实体。",
       "亲属姓名、出生信息、住址和私人事件不得推测；敏感细节按最小必要原则保存。",
-      "用户修正亲属关系时追加修订，旧关系标记SUPERSEDED或DISPUTED，不直接删除。"
-    ]
+      "用户修正亲属关系时追加修订，旧关系标记SUPERSEDED或DISPUTED，不直接删除。",
+      "血缘边只表达亲属身份，不自动代表共同居住、照料或亲密程度；后者必须使用独立关系边。",
+      "照料关系、同住关系、探访/联系关系、玩伴/朋友关系分别建边，允许同一对人物同时存在多种边。",
+      "关系边必须支持valid_time与recorded_time双时间；回忆晚于关系发生时不得覆盖事件时间。",
+      "频率和亲疏程度不能由亲属称谓、同村身份或一次见面推断。",
+      "边的from_entity和to_entity必须引用已解析实体；未知人物先保留称谓采集记录，不创建虚构实体。",
+      "关系变化以新边或边状态修订记录，保留旧边的有效时间与来源，不覆盖历史。"
+    ],
+    "temporal_contract": {
+      "valid_time": "关系/照料/同住/往来的实际有效时间，与录入时间分开。",
+      "recorded_time": "该关系信息被本人或项目获知/记录的时间。",
+      "start_and_end": "允许只知道起点或终点；未知边界必须为空并标记精度UNKNOWN。",
+      "frequency": "仅在来源明确时记录 DAILY/WEEKLY/MONTHLY/OCCASIONAL/ONE_OFF/UNKNOWN，不从关系类型推断。",
+      "contact_context": "同住、探访、电话、节庆见面、共同活动等具体场景；无证据不推断。",
+      "cardinality": "一条关系边连接两个已解析实体；不能把‘祖辈’或‘邻居’泛称直接当作人物实体。"
+    }
   },
   "village_network_capture": [
     "同村同宗但非直系亲属的人",
@@ -196,7 +225,10 @@
     "identity_resolution": [
       "姓名相同不代表同一人",
       "称谓相同不代表同一人",
-      "未确认身份时保留独立候选，不合并节点"
+      "未确认身份时保留独立候选，不合并节点",
+      "同一人可能有多个称谓；只有存在交叉证据时才建立alias映射。",
+      "只有称谓而没有身份解析依据时，保留称谓记录，不创建可被误认为真实人物的实体。",
+      "人物实体的存在状态、姓名状态、关系状态分开维护；姓名未知不等于人物不存在。"
     ],
     "privacy_fields": [
       "出生日期",
@@ -211,9 +243,27 @@
       "source_ref",
       "recorded_at",
       "recorded_by",
-      "revision"
+      "revision",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "visibility"
     ],
-    "visibility_default": "PRIVATE"
+    "visibility_default": "PRIVATE",
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "INFERENCE"
+    ]
   },
   "family_slot_catalog": [
     {
@@ -460,6 +510,53 @@
       "出生/成长地不证明0–5岁每一天都居住在同一处。",
       "亲属槽位UNKNOWN不表示该亲属不存在，只表示身份和关系未核实。"
     ],
-    "status": "PARTIAL_CONTEXT_ONLY_NO_NAMED_RELATIVES_CONFIRMED"
+    "status": "PARTIAL_CONTEXT_ONLY_NO_NAMED_RELATIVES_CONFIRMED",
+    "relationship_dimensions": [
+      {
+        "dimension": "biological_kinship",
+        "meaning": "血缘亲属身份",
+        "status": "PARTIAL",
+        "fact_refs": [
+          "confirmed_context.only_child"
+        ]
+      },
+      {
+        "dimension": "caregiving",
+        "meaning": "谁在何时承担何种照料",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      },
+      {
+        "dimension": "co_residence",
+        "meaning": "谁在何时与沈心沫共同居住",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      },
+      {
+        "dimension": "contact_frequency",
+        "meaning": "亲属/邻里往来频率与场景",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      },
+      {
+        "dimension": "emotional_closeness",
+        "meaning": "关系亲疏与情感互动",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      },
+      {
+        "dimension": "village_social_ties",
+        "meaning": "邻居、玩伴、同宗及互助关系",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      }
+    ],
+    "relationship_rules": [
+      "独生女只说明没有兄弟姐妹；堂表亲、旁系亲属、邻居及共同居住者仍需独立确认。",
+      "父母身份不等于主要照料者；照料者与生物学亲属分别记录。",
+      "亲属存在不等于曾共同居住；共同居住不等于主要照料。",
+      "同村不等于亲戚、邻居或朋友；每种关系都需单独来源。",
+      "关系时间未知时不得把当前关系倒推到0–5岁。"
+    ]
   }
 }
