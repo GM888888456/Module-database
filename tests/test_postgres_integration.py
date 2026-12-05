@@ -843,6 +843,11 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
                 "SELECT id FROM entities WHERE entity_type = 'PERSON' AND canonical_name = '沈心沫'"
             )
             assert owner_id is not None
+            marriage_memory_id = await conn.fetchval(
+                "SELECT id FROM memory_items WHERE owner_entity_id = $1 AND idempotency_key = 'shen-xinmo:REL-005'",
+                owner_id,
+            )
+            assert marriage_memory_id is not None
             principal_id = await conn.fetchval(
                 """
                 INSERT INTO principals(code, display_name, principal_type)
@@ -864,6 +869,8 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
                     "data:read:domain:life_history",
                     "data:write:timeline",
                     "data:write:domain:life_history",
+                    "data:verify:domain:life_history",
+                    "data:confirm:user",
                 ],
             )
 
@@ -891,6 +898,21 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
             )
             assert updated.status_code == 200, updated.text
             assert updated.json()["coverage_status"] == "PARTIAL"
+
+            confirmed = await client.put(
+                "/v1/life-history/period-coverage",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "slot_id": "EARLY-ADULT-25",
+                    "life_track": "MAJOR_TURNING_POINTS",
+                    "coverage_status": "USER_CONFIRMED",
+                    "evidence_refs": ["conversation:2026-12-05"],
+                    "event_ids": [str(marriage_memory_id)],
+                    "review_note": "The confirmed age-25 marriage memory supports this life track.",
+                },
+            )
+            assert confirmed.status_code == 200, confirmed.text
+            assert confirmed.json()["coverage_status"] == "USER_CONFIRMED"
 
             reread = await client.get(f"/v1/life-history/period-coverage/{owner_id}")
             assert reread.status_code == 200, reread.text
