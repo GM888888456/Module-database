@@ -143,6 +143,54 @@ class AmoDataClient:
             params={"q": query, "domain": domain, "limit": limit},
         )
 
+    async def import_local_document(
+        self,
+        *,
+        domain: str,
+        title: str,
+        file_name: str,
+        content: bytes,
+        content_type: str = "application/octet-stream",
+        visibility: str = "PRIVATE",
+        language_code: str | None = None,
+        jurisdiction: str | None = None,
+        edition: str | None = None,
+    ) -> dict[str, Any]:
+        """Import bytes into the self-hosted corpus; parsing is local and makes no LLM call."""
+        params: dict[str, Any] = {
+            "domain": domain,
+            "title": title,
+            "file_name": file_name,
+            "visibility": visibility,
+        }
+        for key, value in (
+            ("language_code", language_code),
+            ("jurisdiction", jurisdiction),
+            ("edition", edition),
+        ):
+            if value is not None:
+                params[key] = value
+        return await self._request(
+            "POST",
+            "/v1/knowledge/local-documents",
+            params=params,
+            content=content,
+            headers={"Content-Type": content_type},
+        )
+
+    async def search_local_documents(
+        self, query: str, domain: str, *, limit: int = 8
+    ) -> dict[str, Any]:
+        """Search only the self-hosted PostgreSQL corpus; zero LLM/remote retrieval calls."""
+        return await self._request(
+            "GET",
+            "/v1/knowledge/local-search",
+            params={"q": query, "domain": domain, "limit": limit},
+        )
+
+    async def get_local_document_metadata(self, document_id: str) -> dict[str, Any]:
+        return await self._request("GET", f"/v1/knowledge/local-documents/{document_id}")
+
     async def create_schedule(self, **schedule: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/schedules", json=schedule)
 
