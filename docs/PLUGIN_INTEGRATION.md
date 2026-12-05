@@ -180,6 +180,6 @@ The supplied product materials currently describe the reading app's bookshelf/li
 - Create a candidate through `POST /v1/memories`; use a stable idempotency key for retries.
 - Confirm, dispute or reject through the verification endpoint with the corresponding explicit scope.
 - Correct an existing Growth memory through `POST /v1/memories/{memory_id}/revisions`. The caller must have memory-write permission for the same domain, provide a source reference and idempotency key, and identify the same owner and domain as the previous record.
-- The service appends a new revision row and a `SUPERSEDED` verification event for the previous row in one transaction. It never edits the previous memory payload. Retrieval excludes the superseded version while the audit trail remains.
+- The service appends a new `PROPOSED` revision row and leaves the previous memory active. After an explicit confirmation through the verification endpoint, the service appends `SUPERSEDED` events for the confirmed ancestors in one transaction. It never edits previous memory payloads. Retrieval excludes proposed candidates by default and excludes superseded versions while retaining their audit trail.
 - Foundation memories cannot be revised through runtime credentials; they require the controlled bootstrap/review path.
 - A revision is not automatically user-confirmed. The new row keeps its submitted verification state and must go through the normal confirmation workflow when explicit user confirmation is required.
