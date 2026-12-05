@@ -359,6 +359,26 @@ class LifeHistoryCoverageUpsertRequest(BaseModel):
         return self
 
 
+class LifeHistoryPeriodCoverageUpsertRequest(BaseModel):
+    owner_entity_id: UUID
+    slot_id: str = Field(min_length=1, max_length=40)
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"]
+    coverage_status: Literal["UNKNOWN", "NOT_APPLICABLE", "PARTIAL", "SOURCED", "USER_CONFIRMED"] = "UNKNOWN"
+    evidence_refs: list[str] = Field(default_factory=list, max_length=50)
+    event_ids: list[UUID] = Field(default_factory=list, max_length=50)
+    review_note: str = Field(default="", max_length=2000)
+
+    @model_validator(mode="after")
+    def validate_period_coverage_evidence(self):
+        if self.coverage_status in {"SOURCED", "USER_CONFIRMED"} and not self.evidence_refs:
+            raise ValueError("SOURCED and USER_CONFIRMED period coverage require evidence_refs")
+        if self.coverage_status == "NOT_APPLICABLE" and not self.review_note.strip():
+            raise ValueError("NOT_APPLICABLE period coverage requires a reason in review_note")
+        if len(set(self.event_ids)) != len(self.event_ids):
+            raise ValueError("event_ids must be unique")
+        return self
+
+
 class LifeHistoryCoverageItem(BaseModel):
     id: UUID
     owner_entity_id: UUID
