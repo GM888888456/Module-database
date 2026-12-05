@@ -195,8 +195,9 @@
         "confirmed_childhood_person_entities": 0,
         "confirmed_childhood_relationship_edges": 0,
         "family_graph_test": "ADDED_NOT_EXECUTED",
-        "unperiodized_canonical_context_facts": 4,
-        "unassigned_childhood_source_event_ids": 2
+        "unassigned_childhood_source_event_ids": 2,
+        "unperiodized_background_fact_refs": 4,
+        "unperiodized_context_only_canonical_facts": 3
       }
     },
     {
