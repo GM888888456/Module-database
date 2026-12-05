@@ -437,6 +437,9 @@ async def get_daily_calendar(
                            'time_precision', l.time_precision,
                            'verification', e.verification,
                            'source_ref', e.source_ref,
+                           'confirmed_anchor_ids', COALESCE(e.details->'confirmed_anchor_ids', '[]'::jsonb),
+                           'event_kind', e.details->>'event_kind',
+                           'component_event_ids', COALESCE(e.details->'component_event_ids', '[]'::jsonb),
                            'time_bounds', COALESCE((
                                SELECT jsonb_agg(jsonb_build_object(
                                    'bound_kind', tb.bound_kind,
