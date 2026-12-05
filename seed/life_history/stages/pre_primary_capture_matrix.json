@@ -25,7 +25,15 @@
         "共同照料者",
         "照料时段",
         "照料方式",
-        "照料者变化"
+        "照料者变化",
+        "白天主要照看者",
+        "夜间照料与陪睡安排",
+        "日常饮食准备与喂养",
+        "洗漱穿衣等生活照料",
+        "陪伴玩耍与看护",
+        "生病时的照料者与就医陪同",
+        "安抚哭闹与情绪照料",
+        "照料责任交接与变化"
       ],
       "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工"
     },
@@ -38,7 +46,12 @@
         "母亲互动",
         "家庭沟通方式",
         "安抚与鼓励",
-        "规则与边界"
+        "规则与边界",
+        "父母不在家时的联系渠道",
+        "父母非春节返家的探访",
+        "父母返家时的日常互动",
+        "分别前后的互动与适应",
+        "父母各自的陪伴方式"
       ],
       "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围"
     },
@@ -53,7 +66,12 @@
         "探访往来",
         "祖辈讲述",
         "父系祖辈暑假带去外祖父母家",
-        "外祖父母主动来贾村看望"
+        "外祖父母主动来贾村看望",
+        "爷爷个人的照料与互动",
+        "奶奶个人的照料与互动",
+        "外公外婆来访时的互动内容",
+        "探亲时是否留宿及停留时长",
+        "祖辈与父母之间的照料交接"
       ],
       "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在"
     },
@@ -325,10 +343,58 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "白天主要照看者",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "夜间照料与陪睡安排",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "日常饮食准备与喂养",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "洗漱穿衣等生活照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "陪伴玩耍与看护",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "生病时的照料者与就医陪同",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "安抚哭闹与情绪照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "照料责任交接与变化",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -370,10 +436,40 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父母不在家时的联系渠道",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母非春节返家的探访",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母返家时的日常互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "分别前后的互动与适应",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母各自的陪伴方式",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -452,10 +548,40 @@
               "evidence_refs": [
                 "conversation:2026-12-05"
               ]
+            },
+            {
+              "name": "爷爷个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "奶奶个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "外公外婆来访时的互动内容",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "探亲时是否留宿及停留时长",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "祖辈与父母之间的照料交接",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。",
+          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -1297,10 +1423,58 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "白天主要照看者",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "夜间照料与陪睡安排",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "日常饮食准备与喂养",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "洗漱穿衣等生活照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "陪伴玩耍与看护",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "生病时的照料者与就医陪同",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "安抚哭闹与情绪照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "照料责任交接与变化",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -1342,10 +1516,40 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父母不在家时的联系渠道",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母非春节返家的探访",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母返家时的日常互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "分别前后的互动与适应",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母各自的陪伴方式",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -1424,10 +1628,40 @@
               "evidence_refs": [
                 "conversation:2026-12-05"
               ]
+            },
+            {
+              "name": "爷爷个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "奶奶个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "外公外婆来访时的互动内容",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "探亲时是否留宿及停留时长",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "祖辈与父母之间的照料交接",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。",
+          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -2269,10 +2503,58 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "白天主要照看者",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "夜间照料与陪睡安排",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "日常饮食准备与喂养",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "洗漱穿衣等生活照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "陪伴玩耍与看护",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "生病时的照料者与就医陪同",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "安抚哭闹与情绪照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "照料责任交接与变化",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -2314,10 +2596,40 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父母不在家时的联系渠道",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母非春节返家的探访",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母返家时的日常互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "分别前后的互动与适应",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母各自的陪伴方式",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -2396,10 +2708,40 @@
               "evidence_refs": [
                 "conversation:2026-12-05"
               ]
+            },
+            {
+              "name": "爷爷个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "奶奶个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "外公外婆来访时的互动内容",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "探亲时是否留宿及停留时长",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "祖辈与父母之间的照料交接",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。",
+          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -3241,10 +3583,58 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "白天主要照看者",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "夜间照料与陪睡安排",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "日常饮食准备与喂养",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "洗漱穿衣等生活照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "陪伴玩耍与看护",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "生病时的照料者与就医陪同",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "安抚哭闹与情绪照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "照料责任交接与变化",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -3286,10 +3676,40 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父母不在家时的联系渠道",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母非春节返家的探访",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母返家时的日常互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "分别前后的互动与适应",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母各自的陪伴方式",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -3368,10 +3788,40 @@
               "evidence_refs": [
                 "conversation:2026-12-05"
               ]
+            },
+            {
+              "name": "爷爷个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "奶奶个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "外公外婆来访时的互动内容",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "探亲时是否留宿及停留时长",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "祖辈与父母之间的照料交接",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。",
+          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -4213,10 +4663,58 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "白天主要照看者",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "夜间照料与陪睡安排",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "日常饮食准备与喂养",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "洗漱穿衣等生活照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "陪伴玩耍与看护",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "生病时的照料者与就医陪同",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "安抚哭闹与情绪照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "照料责任交接与变化",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -4258,10 +4756,40 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父母不在家时的联系渠道",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母非春节返家的探访",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母返家时的日常互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "分别前后的互动与适应",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母各自的陪伴方式",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -4340,10 +4868,40 @@
               "evidence_refs": [
                 "conversation:2026-12-05"
               ]
+            },
+            {
+              "name": "爷爷个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "奶奶个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "外公外婆来访时的互动内容",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "探亲时是否留宿及停留时长",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "祖辈与父母之间的照料交接",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。",
+          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -5185,10 +5743,58 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "白天主要照看者",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "夜间照料与陪睡安排",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "日常饮食准备与喂养",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "洗漱穿衣等生活照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "陪伴玩耍与看护",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "生病时的照料者与就医陪同",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "安抚哭闹与情绪照料",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "照料责任交接与变化",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -5230,10 +5836,40 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父母不在家时的联系渠道",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母非春节返家的探访",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母返家时的日常互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "分别前后的互动与适应",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "父母各自的陪伴方式",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -5312,10 +5948,40 @@
               "evidence_refs": [
                 "conversation:2026-12-05"
               ]
+            },
+            {
+              "name": "爷爷个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "奶奶个人的照料与互动",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "外公外婆来访时的互动内容",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "探亲时是否留宿及停留时长",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
+            },
+            {
+              "name": "祖辈与父母之间的照料交接",
+              "status": "UNKNOWN",
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。",
+          "note": "父系祖父母主要照料已确认；春节期间会拜访外公外婆及其他亲戚。是否参与日常照料、平时接触频率和是否同住仍未知。 新增照料分工、具体互动和照料交接采集项；这些是待核实问题，不代表事实已发生。",
           "evidence_records": []
         },
         {
@@ -6245,8 +6911,8 @@
     "unknown_cells": 114,
     "dated_childhood_anchors": 1,
     "unassigned_confirmed_anchors": 7,
-    "unknown_dimension_prompts": 612,
-    "note": "采集提示总量按19个领域、六个年龄槽及各领域维度统计；新增春节返家、父母带去拜年、暑假爷爷奶奶偶尔带去外公外婆家、外公外婆偶尔到贾村看望及亲戚家酒席背景。新增两个祖辈往来维度，并分别映射至祖辈接触和出行领域；均为跨0–5岁阶段背景，不代表六个年龄年各自都有独立场景。"
+    "unknown_dimension_prompts": 720,
+    "note": "采集提示总量按19个领域、六个年龄槽及各领域维度统计。本轮新增照料者日夜分工、生活照料、安抚与疾病照护，父母联系/探访/返家互动，以及爷爷奶奶个体互动、外祖父母来访互动和照料交接等待采集维度。新增维度在六个年龄槽均保持UNKNOWN，不构成已确认经历。"
   },
   "retrieval": {
     "route_by_question": {
