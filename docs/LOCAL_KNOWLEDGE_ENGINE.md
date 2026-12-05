@@ -1,0 +1,94 @@
+# Local knowledge engine
+
+## Non-negotiable execution rule
+
+Normal retrieval is local-only. A search request must not call a hosted search engine, remote embedding endpoint, browser fetcher or LLM. The document bytes, extracted text, chunks, lexical indexes and synonym lexicon are stored in the self-hosted Amo data database.
+
+The local corpus is an index and evidence store, not a replacement for the learner's autobiographical memory. Personal life-history records remain in their dedicated tables and permissions.
+
+## Data flow
+
+1. An authorized operator uploads a file as the raw HTTP request body to `POST /v1/knowledge/local-documents`.
+2. The API enforces a 25 MiB compressed/input limit, computes SHA-256, parses the file in a worker thread and deterministically chunks the extracted text.
+3. The original bytes, parser metadata, source record and chunks are committed in one database transaction.
+4. Duplicate imports with the same domain, checksum and visibility return the existing record.
+5. PostgreSQL GIN full-text and trigram indexes serve `GET /v1/knowledge/local-search`.
+6. Optional aliases are expanded from `knowledge_local_terms`, never from a model call.
+7. `GET /v1/knowledge/local-documents/{id}/chunks` returns source excerpts with page, section and character offsets for verification.
+
+## Supported formats and limits
+
+- Text: TXT, Markdown, CSV, JSON, XML.
+- Documents: PDF (text layer), DOCX, EPUB.
+- Web archive: HTML/HTM.
+- Maximum uploaded file size: 25 MiB.
+- Chunk target: 1,800 characters with 180 characters of overlap.
+- PDF page numbers and EPUB section filenames are retained where available.
+- Scanned/image-only PDFs are not OCR'd yet. They fail explicitly rather than silently storing an empty index. A later local OCR worker can be added without changing the retrieval API.
+- Parser name/version and source SHA-256 are retained so re-indexing is reproducible.
+
+## API examples
+
+Upload raw bytes; do not JSON/base64-wrap the document:
+
+```bash
+curl -X POST 'http://127.0.0.1:8000/v1/knowledge/local-documents?domain=education.history&title=World%20History&file_name=world-history.pdf&visibility=PRIVATE' \
+  -H 'Authorization: Bearer …' \
+  -H 'Content-Type: application/pdf' \
+  --data-binary @world-history.pdf
+```
+
+Search locally:
+
+```bash
+curl 'http://127.0.0.1:8000/v1/knowledge/local-search?q=工业革命&domain=education.history&limit=8' \
+  -H 'Authorization: Bearer …'
+```
+
+Read the original indexed chunks:
+
+```bash
+curl 'http://127.0.0.1:8000/v1/knowledge/local-documents/<document-uuid>/chunks?offset=0&limit=50' \
+  -H 'Authorization: Bearer …'
+```
+
+Add a sourced alias (for example, a synonym or historical name):
+
+```json
+{
+  "domain": "world.geography",
+  "canonical_term": "长江",
+  "alias_term": "扬子江",
+  "language_code": "zh",
+  "weight": 0.95,
+  "visibility": "PRIVATE",
+  "source_ref": "local://verified-glossary/yangtze"
+}
+```
+
+Send that JSON to `POST /v1/knowledge/local-terms` with the knowledge-write scope. The source reference is provenance metadata; it is not automatically proof that the alias is correct.
+
+## Search behavior and Chinese-language note
+
+The engine uses PostgreSQL full-text search (`simple` configuration), trigram similarity and substring matching. A local alias table expands exact canonical/alias matches before the chunk query. This is deterministic and cheap, but it is not a neural semantic search engine.
+
+PostgreSQL's built-in `simple` tokenizer does not perform high-quality Chinese word segmentation. For Chinese queries, substring/trigram matching and curated aliases are the dependable baseline. A future optional local tokenizer or local embedding model may improve recall, but must run on the user's own server, be downloaded once, and never send query text outside the server.
+
+## Security and provenance
+
+- Import and read routes enforce domain scopes and visibility envelopes.
+- Every chunk inherits the document's visibility; private content must not leak through public/group retrieval.
+- Original files and chunks are append-only and participate in knowledge storage accounting.
+- Duplicate content is scoped by domain, checksum and visibility.
+- A local import is marked `UNCONFIRMED` by default. Parsing a file does not verify its claims.
+- Search results include source reliability and verification metadata. The LLM must not silently turn unconfirmed material into fact.
+- The query result returns `llm_calls: 0` and `remote_fetches: 0` as explicit execution-contract indicators.
+
+## What still needs to be built
+
+- Local OCR worker for scanned PDFs and images.
+- Local language-aware Chinese segmentation and ranking evaluation.
+- Optional local embedding service/model, isolated from the public network.
+- Batch import/indexing UI and source management panel in Terminal.
+- Corpus integrity checks and backup/restore drills.
+- End-to-end PostgreSQL 16 migration and API tests before merge/deployment.
