@@ -68,6 +68,7 @@ CREATE TABLE life_history_calendar_periods (
     mutability text NOT NULL DEFAULT 'MUTABLE' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
     created_at timestamptz NOT NULL DEFAULT now(),
     CHECK (end_date >= start_date),
+    CHECK (official_status NOT IN ('OFFICIAL_SOURCE','INSTITUTION_SOURCE') OR source_ref IS NOT NULL OR source_url IS NOT NULL),
     UNIQUE(calendar_code, period_kind, title, start_date, end_date)
 );
 CREATE INDEX idx_life_history_calendar_period_dates
@@ -83,8 +84,33 @@ CREATE TABLE life_history_calendar_day_periods (
     partition text NOT NULL DEFAULT 'GROWTH' CHECK (partition IN ('FOUNDATION','GROWTH')),
     visibility text NOT NULL DEFAULT 'PRIVATE' CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
     mutability text NOT NULL DEFAULT 'MUTABLE' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
-    UNIQUE(calendar_day_id, calendar_period_id)
+    UNIQUE(calendar_day_id, calendar_period_id),
+    CHECK (participation_status NOT IN ('PARTICIPATED','USER_CONFIRMED') OR cardinality(evidence_refs) > 0)
 );
+
+CREATE FUNCTION validate_life_history_day_event_link() RETURNS trigger
+LANGUAGE plpgsql AS $
+DECLARE
+    day_owner uuid;
+    event_owner uuid;
+BEGIN
+    SELECT owner_entity_id INTO day_owner
+      FROM life_history_calendar_days WHERE id = NEW.calendar_day_id;
+    SELECT owner_entity_id INTO event_owner
+      FROM timeline_events WHERE id = NEW.timeline_event_id;
+    IF day_owner IS NULL OR event_owner IS NULL THEN
+        RAISE EXCEPTION 'calendar day or timeline event does not exist';
+    END IF;
+    IF NEW.owner_entity_id <> day_owner OR NEW.owner_entity_id <> event_owner THEN
+        RAISE EXCEPTION 'calendar day, event and link must have the same owner';
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER validate_life_history_day_event_link
+BEFORE INSERT OR UPDATE ON life_history_day_event_links
+FOR EACH ROW EXECUTE FUNCTION validate_life_history_day_event_link();
 
 CREATE TRIGGER account_knowledge_storage_life_history_calendar_days
 BEFORE INSERT OR UPDATE OR DELETE ON life_history_calendar_days
