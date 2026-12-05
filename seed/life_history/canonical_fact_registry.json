@@ -981,7 +981,10 @@
       ],
       "summary": "沈心沫0–5岁童年背景中，父母平时在广东佛山务工，春节期间会回家团聚。当前确认的是春节返家这一规律性家庭背景；具体哪几年返家、返家日期、交通方式、停留时长及每次团聚场景尚未确认。",
       "knowledge_holder": "PROJECT",
-      "acquisition_context": "PROJECT_INGESTION"
+      "acquisition_context": "PROJECT_INGESTION",
+      "source_alias_refs": [
+        "FAM-EVT-001"
+      ]
     },
     {
       "fact_id": "FACT-FAMILY-NEWYEAR-VISITS-001",
@@ -1060,7 +1063,10 @@
       ],
       "summary": "沈心沫0–5岁童年背景中，春节期间由父母带着去外公外婆以及其他亲戚家拜年。同行安排已由用户明确：春节拜年由父母带着去；具体亲戚名单、拜年顺序、地点、交通方式及每年具体安排尚未确认。",
       "knowledge_holder": "PROJECT",
-      "acquisition_context": "PROJECT_INGESTION"
+      "acquisition_context": "PROJECT_INGESTION",
+      "source_alias_refs": [
+        "FAM-EVT-001"
+      ]
     },
     {
       "fact_id": "FACT-FAMILY-BANQUETS-001",
@@ -1190,7 +1196,10 @@
       ],
       "summary": "沈心沫0–5岁童年阶段，父系爷爷奶奶偶尔会在暑假带她去外公外婆家。这是已确认的偶发暑期探亲方式；具体哪年、次数、日期、地点、路线、停留时长及每次同行人员以外的参与者尚未确认。",
       "knowledge_holder": "PROJECT",
-      "acquisition_context": "PROJECT_INGESTION"
+      "acquisition_context": "PROJECT_INGESTION",
+      "source_alias_refs": [
+        "FAM-EVT-002"
+      ]
     },
     {
       "fact_id": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
@@ -1247,7 +1256,10 @@
       ],
       "summary": "沈心沫0–5岁童年阶段，外公外婆偶尔会到贾村看望她。这确认了外公外婆也会主动来访，不只是沈心沫前往外公外婆家；具体哪年、次数、日期、来访时长、同行人员和每次活动内容尚未确认。",
       "knowledge_holder": "PROJECT",
-      "acquisition_context": "PROJECT_INGESTION"
+      "acquisition_context": "PROJECT_INGESTION",
+      "source_alias_refs": [
+        "FAM-EVT-003"
+      ]
     }
   ],
   "integrity_rules": [
