@@ -25,7 +25,8 @@ The world model is expected to cover, progressively and source-backed:
 - institutions: government bodies, schools, hospitals, courts, libraries, companies and public services, with jurisdiction and temporal validity;
 - history: civilizations, periods, people, events, causes, consequences, competing interpretations and primary-source references;
 - education: school subjects, curriculum levels, concepts, prerequisites and textbook edition/year;
-- natural and social sciences, humanities, arts, engineering, agriculture, medicine fundamentals, economics, law and computing;\n- everyday life: household cleaning and appliances, food selection/storage/cooking, clothing care, health education, transport, personal finance, emergency response, digital safety and local etiquette;
+- natural and social sciences, humanities, arts, engineering, agriculture, medicine fundamentals, economics, law and computing;
+- everyday life: household cleaning and appliances, food selection/storage/cooking, clothing care, health education, transport, personal finance, emergency response, digital safety and local etiquette;
 - current reality: changing boundaries, policies, statistics, technology and events, each with explicit as-of dates.
 
 The model is a graph, not a flat encyclopedia. A place can be linked to its parent region, neighboring places, river basin, transport links, institutions, historical events and sources. Relations must be explicit and temporally scoped.
@@ -96,7 +97,7 @@ The LLM receives only topic-relevant evidence, a compact source/uncertainty summ
 
 ## Rollout boundary
 
-Migrations 018–023 are development-only. It must be validated against a fresh disposable PostgreSQL 16 database and integration tests before production rollout. No production migration, bootstrap or Terminal deployment is implied by this document.
+Migrations 018–023 are merged into `mainline/db-2026-12-05` and `main`, and validated from zero on PostgreSQL 16 with pgvector together with 024–051. This document does not itself authorize a production rollout or Terminal deployment; deployment and runtime integration are tracked separately.
 
 
 ## API and permission contract

@@ -1,6 +1,6 @@
 # Life history coverage ledger — ages 0–25
 
-Status: GENERIC BLANK TEMPLATE. This file is a reusable evidence-collection template, not biography and not the per-person seed. The current沈心沫 seed has two confirmed age-25 coverage cells; see seed/life_history/shen_xinmo_coverage.json for the actual per-person ledger.
+Status: GENERIC BLANK TEMPLATE. This file is a reusable evidence-collection template, not biography and not the per-person seed. The current沈心沫 seed ledger has 4 USER_CONFIRMED cells (0–2 and 3–5 FAMILY_HOME, plus the two age-25 cells); see seed/life_history/shen_xinmo_coverage.json for the actual per-person ledger.
 
 Rules:
 - Every UNKNOWN cell remains empty until a source is supplied.

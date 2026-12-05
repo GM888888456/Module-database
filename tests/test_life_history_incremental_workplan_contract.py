@@ -53,12 +53,12 @@ def test_workplan_records_latest_continuous_execution_and_blockers():
     assert snapshot["stage_progress"]["B01"] == "IN_PROGRESS"
     assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_ACQUISITION_PENDING")
     assert snapshot["stage_progress"]["B01_15"] == "NOT_STARTED"
-    assert snapshot["validation"]["passed"] == 477
+    assert snapshot["validation"]["passed"] == 481
     assert snapshot["validation"]["failed"] == 0
     assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–051"
     assert snapshot["verified_inventory"]["age_0_5_personal_scene_memories"] == 0
     assert snapshot["verified_inventory"]["age_0_5_unknown_track_cells"] == 54
-    assert plan["database_validation"]["production_migration_status"] == "EXECUTED_ON_MAINLINE"
+    assert plan["database_validation"]["production_migration_status"] == "EXECUTED_ON_MAINLINE_AND_DEPLOYED_051"
     assert any("真实来源资料" in item for item in snapshot["unresolved"])
 
 def test_workplan_records_canonical_fact_mapping_and_evidence_intake_completion():
@@ -95,3 +95,17 @@ def test_workplan_records_b08_b09_b10_contract_delivery():
     assert snapshot["stage_progress"]["B08"] == "STRUCTURE_CREATED_FACTS_PENDING"
     assert snapshot["stage_progress"]["B10"] == "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING"
     assert len(plan["execution_journal"]) >= 4
+
+
+def test_workplan_separates_synthetic_family_scaffold_from_verified_inventory():
+    plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
+    inventory = plan["current_execution_snapshot"]["verified_inventory"]
+    # 54 节点/98 边是明确标记的合成亲属设定，不得作为已核实事实计入库存。
+    assert "family_person_nodes" not in inventory
+    assert "family_relationship_edges" not in inventory
+    assert inventory["synthetic_family_capture_nodes"] == 54
+    assert inventory["synthetic_family_capture_edges"] == 98
+    assert "不是现实家谱核实结果" in inventory["synthetic_family_note"]
+    family_seed = json.loads((LIFE / "family_kinship_and_burial_memory_model.json").read_text(encoding="utf-8"))
+    assert family_seed["completeness"]["real_world_verified_names"] == 0
+    assert family_seed["synthetic_family_expansion"]["status"] == "SYNTHETIC_WORLD_BUILDING_LAYER_ONLY"

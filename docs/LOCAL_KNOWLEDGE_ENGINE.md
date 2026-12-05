@@ -93,11 +93,19 @@ This improves Chinese recall over raw PostgreSQL tokenization, but lexical searc
 - Search results include source reliability and verification metadata. The LLM must not silently turn unconfirmed material into fact.
 - The query result returns `llm_calls: 0` and `remote_fetches: 0` as explicit execution-contract indicators.
 
-## Local semantic retrieval\n\nSemantic retrieval is an optional local-only layer over the lexical index. It uses `BAAI/bge-small-zh-v1.5` (512 dimensions) through the `semantic` extra and PostgreSQL `pgvector`. The model must be provisioned as a local directory on the same server and configured with `AMO_DATA_LOCAL_EMBEDDING_MODEL_PATH`; the runtime loads it with `local_files_only=True` and CPU execution. If the path or package is missing, semantic endpoints fail closed with HTTP 503; they do not download a model or fall back to a hosted API.\n\nApply migration `026_local_semantic_embeddings.sql` on a PostgreSQL instance with the pgvector extension package installed. Existing immutable chunks are indexed in batches with `POST /v1/knowledge/local-semantic-index?domain=...&batch_size=32`. Repeat the request until `indexed` is zero. Search with `GET /v1/knowledge/local-semantic-search?q=...&domain=...`. Vectors live in a separate append-only table so source chunks are never mutated. Both endpoints report zero LLM calls and zero remote fetches.\n\nThe lexical endpoint remains available as a fast complementary path. The semantic model adds vector storage and CPU inference; it is not a generative model and does not compose answers.\n\n## What still needs to be built
+## Local semantic retrieval
+
+Semantic retrieval is an optional local-only layer over the lexical index. It uses `BAAI/bge-small-zh-v1.5` (512 dimensions) through the `semantic` extra and PostgreSQL `pgvector`. The model must be provisioned as a local directory on the same server and configured with `AMO_DATA_LOCAL_EMBEDDING_MODEL_PATH`; the runtime loads it with `local_files_only=True` and CPU execution. If the path or package is missing, semantic endpoints fail closed with HTTP 503; they do not download a model or fall back to a hosted API.
+
+Apply migration `026_local_semantic_embeddings.sql` on a PostgreSQL instance with the pgvector extension package installed. Existing immutable chunks are indexed in batches with `POST /v1/knowledge/local-semantic-index?domain=...&batch_size=32`. Repeat the request until `indexed` is zero. Search with `GET /v1/knowledge/local-semantic-search?q=...&domain=...`. Vectors live in a separate append-only table so source chunks are never mutated. Both endpoints report zero LLM calls and zero remote fetches.
+
+The lexical endpoint remains available as a fast complementary path. The semantic model adds vector storage and CPU inference; it is not a generative model and does not compose answers.
+
+## What still needs to be built
 
 - Local OCR worker for scanned PDFs and images.
 - Local language-aware Chinese segmentation and ranking evaluation.
-- Optional local embedding service/model, isolated from the public network.
+- Provision the BAAI/bge-small-zh-v1.5 model directory on each host and validate offline model loading (code, migration 026 and the semantic endpoints are implemented).
 - Batch import/indexing UI and source management panel in Terminal.
 - Corpus integrity checks and backup/restore drills.
-- End-to-end PostgreSQL 16 migration and API tests before merge/deployment.
+- (Done) End-to-end PostgreSQL 16 migration and API tests passed on the validated 001–051 chain; remaining work is host-level model provisioning and Terminal UI.

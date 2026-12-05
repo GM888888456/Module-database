@@ -5,13 +5,15 @@
 - `shen_xinmo_interests.json`: confirmed interests/skills plus a structured UNKNOWN inventory for other life domains.
 - `shen_xinmo_wedding.json`: complete Chinese wedding ceremony framework and durable wedding-memory capture fields.
 - `shen_xinmo_timeline_0_25.json`: 81 macro periods + 307 in-scope age-month periods + 9,327 daily calendar dates (2001-05-20–2026-12-01) = 9,715 temporal capture positions; 5,526 monthly retrieval prompts across 18 dimensions. The final age-month is partial and ends on the cutoff. The daily index stops at the explicitly requested memory cutoff, not the day before age 26. Empty personal dates remain UNKNOWN.
-- `shen_xinmo_life_texture.json`: expanded life-domain map covering family/village, school, reading, languages, computing, arts, sports, food, routines, aesthetics, social behavior, relationships, marriage, travel, entrepreneurship, housing, pets, games, gifts and festivals. It separates confirmed anchors from unknown capture domains and defines evidence/retrieval rules.\n- `shen_xinmo_family_network.json`: three-generation family, paternal/maternal collateral and village-kinship graph capture model; all unprovided relatives remain UNKNOWN.\n- `shen_xinmo_school_network.json`: semester-level primary/middle/high school and month-level university roster/experience capture model for teachers, classmates, desk mates, close friends and campus life.
+- `shen_xinmo_life_texture.json`: expanded life-domain map covering family/village, school, reading, languages, computing, arts, sports, food, routines, aesthetics, social behavior, relationships, marriage, travel, entrepreneurship, housing, pets, games, gifts and festivals. It separates confirmed anchors from unknown capture domains and defines evidence/retrieval rules.
+- `shen_xinmo_family_network.json`: three-generation family, paternal/maternal collateral and village-kinship graph capture model; all unprovided relatives remain UNKNOWN.
+- `shen_xinmo_school_network.json`: semester-level primary/middle/high school and month-level university roster/experience capture model for teachers, classmates, desk mates, close friends and campus life.
 
-The relationship arc and complete Chinese wedding style are user-confirmed. The age-25 relationship/turning-point coverage cells are marked USER_CONFIRMED with their source reference. Exact dates, venue, names, book titles, hobby details and actual ritual choices remain unresolved. The ceremony sequence is a proposed memory structure, not a claim that every listed rite was performed.
+The relationship arc and complete Chinese wedding style are user-confirmed. The seed coverage ledger marks 4 cells USER_CONFIRMED with their source references: 0–2 and 3–5 FAMILY_HOME, plus the age-25 RELATIONSHIPS and MAJOR_TURNING_POINTS cells. Exact dates, venue, names, book titles, hobby details and actual ritual choices remain unresolved. The ceremony sequence is a proposed memory structure, not a claim that every listed rite was performed.
 
 The life-texture file is a capture and retrieval contract, not a list of experiences that have already happened. Its domain labels and prompts must never be turned into autobiographical facts. Unknown means not yet known, not absent. Stable habits require repeated evidence; skills distinguish exposure, independent ability and proficiency; generated candidates remain unconfirmed.
 
-- `shen_xinmo_experience_ledger.json`: source-backed index of 16 confirmed experience/background records, with time precision, participants, source pointers, unknown details and topic-based retrieval hints. It is a projection/index, not a new independent source of truth.
+- `shen_xinmo_experience_ledger.json`: source-backed index of 23 confirmed experience/background records, with time precision, participants, source pointers, unknown details and topic-based retrieval hints. It is a projection/index, not a new independent source of truth.
 
 - `shen_xinmo_personality.json`: 14 user-confirmed, context-sensitive personality and voice rules. It is immutable Foundation seed data; it is not a fixed phrase script. Real style examples are not fabricated.
 - `shen_xinmo_family_network.json` v2: identity resolution, three-generation kinship slots, village social categories, family-event and kinship-term capture contracts.
@@ -32,8 +34,6 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - Monthly cutoff correction: five age-months after 2026-12-01 are excluded from this historical batch. The final included month is partial; 307 months × 18 dimensions = 5,526 retrieval prompts.
 
 - Continuity model: the timeline seed defines persistent threads, daily state carry-forward, explicit transitions, dependencies and a day-close protocol. Open/blocked/paused items cannot silently disappear; completion/cancellation requires a reason and evidence. This is a recording contract, not invented biography.
-
-- Continuity model: persistent life threads, daily state carry-forward, explicit transitions and dependencies. Open/blocked/paused items cannot silently disappear; completion/cancellation requires a reason and evidence. This is a recording contract, not invented biography.
 
 - Parallel daily activity: one date may contain any number of ordered activity segments. The same unfinished thread may be interrupted, have another independent event inserted, then resume later that day. Segment sequence, optional known timestamps, parent thread and resume links preserve chronology without forcing activities into a single daily task or inventing clock times.
 
@@ -78,7 +78,7 @@ Bootstrap 将其作为 `PUBLIC_CONTEXT_SOURCE` 检索文档写入，验证标记
 
 ## 0–25岁生命史分批执行
 
-当前生命史种子文件中，时间轴约325KB、经历账本约66KB、分阶段采集地图约65KB。继续把所有文件一次性载入并跨文件重写，会增加上下文负载、字段语义漂移、重复记录和补丁冲突风险。
+当前生命史种子文件中，时间轴约326KB、经历账本约106KB、分阶段采集地图约64KB。继续把所有文件一次性载入并跨文件重写，会增加上下文负载、字段语义漂移、重复记录和补丁冲突风险。
 
 新增 `shen_xinmo_memory_workplan.json`，将工作分为11批：事实底座审计、0–5岁、小学、初中、高中、大学、23–24岁、25岁逐日、家庭村庄网络、兴趣与生活质感、全量整合。每次只处理一个批次，最多读取3个主要种子文件；小改动不重写完整大时间轴。每批必须有结构测试，所有写入都先读取最新分支文件SHA。
 

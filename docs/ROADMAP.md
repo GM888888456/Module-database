@@ -55,7 +55,8 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 ## P5 — Operations and integration
 - [x] Initial container build and isolated PostgreSQL/API Compose topology.
 - [x] Liveness and database readiness endpoints.
-- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (48 tests passed on commit adee794).\n- [ ] Add Ruff and Docker image build checks in CI.
+- [x] Run Python compile, pytest and PostgreSQL 16 migrations/integration tests in CI (historical checkpoint: 48 tests on feature/shen-xinmo-life-history commit adee794, 2026-12-05; superseded by the validated 001–051 mainline, current baseline 481).
+- [ ] Add Ruff and Docker image build checks in CI.
 - [ ] Add metrics, structured logs and tracing.
 - [ ] Configure the real AstrBot/Amo container network without changing existing services.
 - [ ] Add secret rotation, encryption, least-privilege deployment and operational runbooks.
@@ -74,13 +75,13 @@ Do not call this production-ready until:
 
 
 ## P4.1 — Life-history and company product knowledge
-- [x] Add migration 012 life-history stage/track/category metadata, age-band coverage ledger and append-only coverage audit (PostgreSQL 16 CI passed; migration is not yet applied in production).
-- [x] Add confirmed沈心沫 profile/education seed, Japanese proficiency and company role, plus 63-cell UNKNOWN coverage checklist with automated contract tests.
+- [x] Add migration 012 life-history stage/track/category metadata, age-band coverage ledger and append-only coverage audit (PostgreSQL 16 CI passed; applied in production as part of the 001–051 chain).
+- [x] Add confirmed沈心沫 profile/education seed, Japanese proficiency and company role, plus a 63-cell coverage ledger (4 USER_CONFIRMED / 59 UNKNOWN) with automated contract tests.
 - [x] Integrate structured life-history fields into API schemas, write routes and retrieval evidence; add stage/track/category/age-month retrieval filters.
-- [x] Add scoped coverage initialize/read/update APIs, provenance gates, immutable history and no-delete protection (43 tests passed on verified checkpoint).
-- [x] Add idempotent, bootstrap-role-only seed loader for confirmed profile facts, relationship graph, retrieval projections and 63 age-band × life-track coverage cells (61 UNKNOWN; two age-25 relationship cells USER_CONFIRMED); verify reruns in PostgreSQL CI.
+- [x] Add scoped coverage initialize/read/update APIs, provenance gates, immutable history and no-delete protection (verified by contract tests; current baseline: 481 passed on the validated 001–051 chain).
+- [x] Add idempotent, bootstrap-role-only seed loader for confirmed profile facts, relationship graph, retrieval projections and 63 age-band × life-track coverage cells (59 UNKNOWN; 4 USER_CONFIRMED cells: 0–2 and 3–5 FAMILY_HOME, plus age-25 RELATIONSHIPS and MAJOR_TURNING_POINTS); verify reruns in PostgreSQL CI.
 - [ ] Add transactional chat-learning workflow for candidate extraction, conflict detection, confirmation and revision lineage.
-- [ ] Create a machine-readable age 0–25 coverage ledger with age-band × life-track states; empty slots remain UNKNOWN, not fabricated memories.
+- [x] Create a machine-readable age 0–25 coverage ledger with age-band × life-track states; empty slots remain UNKNOWN, not fabricated memories (seed/life_history/shen_xinmo_coverage.json, 63 cells; the bootstrap persists all 4 USER_CONFIRMED cells).
 - [ ] Populate only sourced memories; record provenance, time precision, participants, visibility, confidence and verification for every event.
 - [ ] Build structured family, school, friendship, education, work and relationship entity/edge workflows.
 - [x] Add user-confirmed childhood-friends-to-spouses arc, shared-reading milestone, vocational/high-school split, Japan study and age-25 return/marriage as source-backed relationship seed.
@@ -92,7 +93,7 @@ Do not call this production-ready until:
 - [ ] Add natural-voice response tests: no generic assistant/customer-service framing, no canned support language, no invented product capability or unsupported personal action.
 - [ ] Verify Terminal retrieval scopes and prompt assembly so product knowledge is available in private/group contexts only where authorized, without injecting the entire manual on every turn.
 
-These items are not complete merely because this section exists. The 0–25 biography is currently an empty evidence-collection task, not a populated or complete life history.
+These items are not complete merely because this section exists. The 0–25 biography is currently an incomplete evidence-collection task: 23 source-backed experience/background records exist, but most capture positions remain empty. It is not a populated or complete life history.
 
 
 ## P4.1 — Confirmed 0–25 life-history foundation
@@ -102,7 +103,7 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Add a complete Chinese wedding memory framework, clearly separated into confirmed style and PROPOSED ceremony details.
 - [x] Add interest/skill inventory with explicit UNKNOWN categories; do not infer programming proficiency from degree direction.
 - [x] Add migrations 012–013, unknown temporal precision, life-history retrieval filters and scoped coverage APIs.
-- [x] Add an idempotent bootstrap loader; CI verifies 8 entities, 7 facts, 7 relationships, 7 memories and 63 coverage cells.
+- [x] Add an idempotent bootstrap loader; PostgreSQL integration tests verify 9 entities, 11 facts, 8 relationships, 11 memories and 63 coverage cells (4 USER_CONFIRMED / 59 UNKNOWN).
 - [ ] Populate remaining childhood, family/village network, school classes/teachers/classmates/close friends, food, cooking, habits and interests from actual source memories.
 - [ ] Build chat-to-memory extraction, duplicate/conflict detection, user confirmation, append-only revision and transactional coverage updates.
 - [ ] Connect Terminal context assembly and the five plugins to life-history retrieval; do not inject the full biography into every prompt.
@@ -130,7 +131,7 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Consolidate the currently confirmed childhood, shared-reading, education, language, entrepreneurship, product and marriage experiences into a source-linked event ledger.
 - [x] Preserve event-specific time precision, participants, source-seed pointers and unresolved details.
 - [x] Add topic retrieval hints so relevant experiences can be retrieved without injecting the full biography.
-- [ ] Connect the ledger to the canonical PostgreSQL bootstrap/retrieval projection and verify idempotent loading.
+- [x] Connect the ledger to the canonical PostgreSQL bootstrap/retrieval projection and verify idempotent loading (23 ledger events projected into `timeline_events`; rerun is a no-op).
 - [ ] Add an incremental memory-write path that turns newly confirmed chat details into append-only events and coverage updates.
 
 
@@ -139,9 +140,9 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Enforce same-owner/same-domain revisions, source references, PROPOSED-only candidates, stable idempotency keys and one successor per revision.
 - [x] Add Python SDK support, PostgreSQL-backed confirmation-flow tests and request-contract tests.
 - [x] Extend migration ledger to 014 and document revision/retrieval behavior.
-- [ ] Confirm latest CI including PostgreSQL integration and revision endpoint tests.
+- [x] Confirm latest CI including PostgreSQL integration and revision endpoint tests (477 passed / 0 failed / 0 skipped on PR #6 `pull_request` run 47535881434 and post-merge `main` push run 47536433853 for the pre-audit commit; 481 passed after the audit hardening; revision integration tests in tests/test_postgres_integration.py).
 - [ ] Integrate the revision flow into Terminal's memory curation pipeline; corrections must be explicitly distinguished from new unrelated memories.
-- [ ] Run migration 014 and integration tests in a disposable PostgreSQL environment before any production rollout.
+- [x] Run migration 014 (and the full 001–051 chain) plus integration tests in a disposable PostgreSQL environment before any production rollout (validated 2026-12-05; production upgraded to 051).
 
 
 ## P4.6 — Fixed/growth capacity enforcement
@@ -177,7 +178,7 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Add a scope-checked, idempotent promotion endpoint targeting a specific 0–25 period and life track.
 - [x] Promote by creating a new immutable Foundation revision; preserve and supersede the Growth source rather than mutating it.
 - [x] Link the new record to period coverage and append audit history.
-- [x] Validate migrations 001–017 and end-to-end confirmation/promotion in disposable PostgreSQL CI (96 tests passed on commit af57e2aa).
+- [x] Validate migrations 001–017 and end-to-end confirmation/promotion in disposable PostgreSQL CI (historical checkpoint: 96 tests on commit af57e2aa; superseded by the validated 001–051 mainline, current baseline 481).
 - [ ] Wire Terminal memory curation to call verification and promotion only after explicit user confirmation.
 
 
@@ -187,8 +188,8 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Validate migration 018 world profiles, source registry, concept graph, atomic claims, learner interpretations and learning logs on PostgreSQL 16.
 - [x] Validate migrations 019–021: Foundation protection, full-text indexes, visibility and storage accounting reconciliation.
 - [x] Validate migrations 022–023: everyday-life source routes and subject-level textbook acquisition routes.
-- [x] Execute API contract tests for world profiles, source registration, concepts, claims, interpretations, learning logs and visibility-aware search.
-- [x] Execute SDK tests and full existing regression suite (477 tests pass with a disposable PostgreSQL 16 database).
+- [x] Execute static contract/schema tests for world profiles, source registration, concepts, claims, interpretations, learning logs and visibility-aware search (route registration + Pydantic validation + source-level visibility assertions; live HTTP + PostgreSQL integration tests for these endpoints remain to be added).
+- [x] Execute SDK tests and full existing regression suite (481 tests pass with a disposable PostgreSQL 16 database).
 - [ ] Review API permission behavior with actual least-privilege tokens and private/group boundary tests.
 - [ ] Add claim confirmation, conflict-resolution and supersession workflows with append-only audit history.
 - [ ] Add source fetch adapters, licensed document extraction, PDF/object-store references and checksum validation.
@@ -198,7 +199,7 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [ ] Add own-voice synthesis evaluations: evidence fidelity, source attribution, no verbatim copying, fact/inference separation, uncertainty calibration and no invented personal experience.
 - [ ] Add source freshness checks and correction workflows for changing administrative divisions, laws, policies, statistics and current events.
 
-The schema, route handlers, SDK methods and tests are drafted on the world-model branch. No CI run or PostgreSQL 16 execution has yet been observed for this branch, so these implementation checkboxes remain open until executable verification.
+These subsystems are merged into `mainline/db-2026-12-05` and `main`: migrations 018–051 apply from zero on PostgreSQL 16 (pgvector/pgvector:pg16) and the full suite passes (481 passed / 0 failed / 0 skipped after audit hardening). The remaining open checkboxes in this section are the items still unverified at runtime (least-privilege/private-group boundary review, Terminal integration, source-fetch adapters, and own-voice evaluations).
 
 
 ## P4.11 — Runtime knowledge reading and synthesis
@@ -221,12 +222,14 @@ The schema, route handlers, SDK methods and tests are drafted on the world-model
 - [x] Add deterministic chunks with page/section/character locators.
 - [x] Add PostgreSQL FTS/trigram local search with explicit zero-LLM/zero-remote-fetch contract.
 - [x] Add local, source-backed synonym lexicon and permission-scoped management.
-- [x] Add document chunk retrieval for source verification.\n- [x] Add permission-scoped download of original source bytes.
+- [x] Add document chunk retrieval for source verification.
+- [x] Add permission-scoped download of original source bytes.
 - [ ] Add bounded local OCR for scanned PDFs/images.
-- [x] Add local Jieba Chinese tokenizer for import and query segmentation.\n- [ ] Build a Chinese search-quality benchmark corpus and tune ranking.
+- [x] Add local Jieba Chinese tokenizer for import and query segmentation.
+- [ ] Build a Chinese search-quality benchmark corpus and tune ranking.
 - [ ] Evaluate optional self-hosted embedding model without outbound query traffic.
 - [ ] Add Terminal UI for import, search, source preview and index health.
-- [ ] Run migrations and API tests on disposable PostgreSQL 16 before merge/deployment.
+- [x] Run migrations and API tests on disposable PostgreSQL 16 before merge/deployment (001–051 + 481 passed).
 
 
 
@@ -236,11 +239,11 @@ The schema, route handlers, SDK methods and tests are drafted on the world-model
 - [x] Add scoped batch indexing and cosine-neighbour search endpoints with explicit zero-LLM/zero-remote-fetch contracts.
 - [x] Keep semantic dependencies optional; lexical Jieba/FTS/trigram retrieval remains available independently.
 - [ ] Provision the BGE-small-zh-v1.5 model directory on the target host and validate model loading in offline mode.
-- [ ] Apply migration 026 against PostgreSQL 16 with pgvector installed.
+- [x] Apply migration 026 against PostgreSQL 16 with pgvector installed (part of the validated 001–051 chain; image pgvector/pgvector:pg16).
 - [ ] Run semantic retrieval quality benchmarks against paraphrase and concept-level Chinese queries; tune hybrid lexical/vector ranking from measured results.
 - [x] Run the full test suite and migration integration tests before merge/deployment.
 
-Semantic retrieval code is committed, but it is not operational until the model files and pgvector extension are provisioned and the migration is applied.
+Semantic retrieval code and migration 026 are merged and validated on PostgreSQL 16 with pgvector. The layer is not operational on a host until the BAAI/bge-small-zh-v1.5 model directory is provisioned locally via `AMO_DATA_LOCAL_EMBEDDING_MODEL_PATH`; the semantic endpoints fail closed with HTTP 503 otherwise.
 
 ## P4.14 — Mainline DB integration and deployment hardening (2026-12-05)
 
@@ -249,6 +252,11 @@ Semantic retrieval code is committed, but it is not operational until the model 
 - [x] Fix container migration discovery: after `pip install .` the package lives in site-packages and `parents[2]/migrations` resolves outside the image, so `python -m amo_data.migrate` silently applied 0 migrations. Discovery now falls back through `AMO_DATA_MIGRATIONS_DIR`, the source tree, `/app/migrations` and the working directory, and fails loudly when none exists.
 - [x] Provision least-privilege runtime-role privileges after migrations (`python -m amo_data.grant_runtime`): grant business tables/views/sequences, keep `schema_migrations` read-only for the runtime role, and set default privileges for future objects.
 - [x] Wire the privilege provisioning into `docker-compose.yml` and CI so deployment and CI exercise the same path.
-- [x] Validate the whole chain on a disposable PostgreSQL 16 database: migrate from zero (twice), grant, bootstrap twice (second run all zero), 477 tests passing including PostgreSQL integration.
+- [x] Validate the whole chain on a disposable PostgreSQL 16 database: migrate from zero (twice), grant, bootstrap twice (second run all zero), 481 tests passing including PostgreSQL integration.
 - [ ] Add automated backup/restore verification for the deployment host.
 - [ ] Add Ruff and Docker image build checks in CI.
+
+## Suggested follow-ups (not yet executed)
+
+- CI `push` triggers currently cover `main` and `feature/shen-xinmo-world-model-cognition` only; pull requests are triggered for all branches. Consider adding `mainline/db-2026-12-05` (or `mainline/**`) so direct pushes to the integration line also run CI.
+- Add live HTTP + PostgreSQL integration tests for the world/knowledge endpoints (the current tests are static contract/schema coverage).

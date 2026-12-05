@@ -6,21 +6,33 @@ The plugins remain operators/executors. The LLM remains the reasoning and langua
 
 All plugin-to-data traffic goes through the authenticated HTTP API. Only the service receives database credentials.
 
-## Current endpoints
+## Core endpoints (openapi.json is authoritative)
 
-- GET /health/live
-- GET /health/ready
+The API currently exposes 43 registered paths; the list below groups them. `GET /openapi.json` is authoritative for exact request/response schemas.
+
+- GET /health/live, GET /health/ready, GET /
 - POST /v1/context/retrieve (supports optional life-stage, life-track, event-category and age-month filters)
-- POST /v1/entities
+- POST /v1/entities, GET /v1/entities/resolve?canonical_name=...
 - POST /v1/facts
 - POST /v1/relationships
 - POST /v1/timeline
 - POST /v1/memories (append-only, idempotent when an idempotency key is supplied)
 - POST /v1/memories/{memory_id}/revisions (append-only PROPOSED correction candidate; requires source_ref and idempotency_key; prior confirmed memory remains active until explicit confirmation)
+- POST /v1/memories/{memory_id}/promote-to-foundation (scope-checked, idempotent Growth-to-Foundation promotion)
 - POST /v1/schedules and PATCH /v1/schedules/{schedule_id}
 - POST /v1/jobs, /v1/jobs/claim, /v1/jobs/{job_id}/heartbeat, /v1/jobs/{job_id}/complete and /v1/jobs/{job_id}/fail
 - POST /v1/records/{record_type}/{record_id}/verification
 - POST /v1/life-history/coverage/initialize, GET /v1/life-history/coverage/{owner_entity_id}, PUT /v1/life-history/coverage
+- GET /v1/life-history/period-coverage/{owner_entity_id}, PUT /v1/life-history/period-coverage
+- GET /v1/life-history/calendar/{owner_entity_id}
+- POST /v1/life-history/evidence/intake
+- GET /v1/knowledge/acquisition-routes
+- POST /v1/knowledge/sources, POST /v1/knowledge/concepts, POST /v1/knowledge/claims, POST /v1/knowledge/interpretations, POST /v1/knowledge/learning-logs
+- GET /v1/knowledge/search
+- POST /v1/world/profiles
+- POST /v1/knowledge/local-documents, POST /v1/knowledge/local-terms, GET /v1/knowledge/local-search
+- GET /v1/knowledge/local-documents/{document_id}, GET /v1/knowledge/local-documents/{document_id}/chunks, GET /v1/knowledge/local-documents/{document_id}/download
+- POST /v1/knowledge/local-semantic-index, GET /v1/knowledge/local-semantic-search
 
 Write endpoints create GROWTH records only. Foundation data must be loaded through the controlled bootstrap path using the migration/owner credential. Runtime plugin tokens cannot self-declare foundation trust or verification as user-confirmed.
 
@@ -84,7 +96,7 @@ Never write every chat turn as a permanent memory. Use a learning/curation step 
 
 ## Important current limitations
 
-The API currently supports initial create and retrieval flows for entities, facts, relationships, timeline events and memories. Memory create retries are idempotent by owner plus key; reusing a key with a different payload returns 409. Memory revision/supersession, retention/deletion lifecycle, full persona/context assembly, backup/restore verification and five-plugin integration are not complete. Group-scoped memory writes require a registered group entity UUID; the Terminal gateway fails closed when that mapping is absent. Do not connect production plugin traffic until the release gates in ROADMAP.md pass.
+The API currently supports initial create and retrieval flows for entities, facts, relationships, timeline events and memories. Memory create retries are idempotent by owner plus key; reusing a key with a different payload returns 409. Memory revision/supersession is implemented (append-only PROPOSED candidate plus confirmation-triggered SUPERSEDED events, covered by PostgreSQL integration tests). Retention/deletion lifecycle, full persona/context assembly, backup/restore verification and five-plugin integration are not complete. Group-scoped memory writes require a registered group entity UUID; the Terminal gateway fails closed when that mapping is absent. Do not connect production plugin traffic until the release gates in ROADMAP.md pass.
 
 
 ## Async image, voice and tool execution
@@ -203,7 +215,7 @@ A coverage update never edits the period definition. Each insert/update is audit
 
 ## Minimal persona prompt and knowledge retrieval
 
-AstrBot/Amo should not carry a long persona biography in every prompt. Keep only the minimal identity fields and retrieval hooks: canonical name 沈心沫, display/self name 沫沫, gender, age 25, and the relationship pointer needed for private spouse context. Group-chat assembly must omit private spouse identifiers and details. Retrieve personality, speaking style, life history, relationships, company/product knowledge and current growth memories from the shared PostgreSQL knowledge base only when relevant.
+AstrBot/Amo should not carry a long persona biography in every prompt. Keep only the minimal identity fields and retrieval hooks: canonical name 沈心沫, display/self name 沫沫, age 25 (derived from the confirmed birth date), and the relationship pointer needed for private spouse context. Group-chat assembly must omit private spouse identifiers and details. Retrieve personality, speaking style, life history, relationships, company/product knowledge and current growth memories from the shared PostgreSQL knowledge base only when relevant.
 
 The 14-trait personality foundation is seeded from shen_xinmo_personality.json and loaded as immutable FOUNDATION personality_traits. It defines context-sensitive behavior, not a fixed phrase script:娇蛮傲娇、有主见、护短但不盲护、关键时刻稳；对外有距离且礼数周全；工作专业冷静果断；私聊丈夫可亲近、依赖和拌嘴。 Voice is concise natural Mandarin, QQ-like short sentences without fragmentation; rhetorical questions, teasing and occasional Guizhou words are optional, never forced. Do not use action parentheses, asterisk narration, tildes, repetitive openers or a fixed “哼” catchphrase. Do not invent lived events or action outcomes. Do not proactively expose model/backend configuration; answer direct technical-identity questions honestly.
 

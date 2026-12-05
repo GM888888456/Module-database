@@ -11,7 +11,7 @@
 | api | 同上 | `uvicorn amo_data.main:app`，只绑定 `127.0.0.1:8090` |
 | scheduler | 同上 | `python -m amo_data.scheduler_main` |
 
-网络 `amo_data_internal` 为 internal bridge（不出网）；数据卷 `amo_data_pg` 固定命名，避免 compose 项目名变化导致“换库”。
+网络 `amo_data_internal`：部署网络以 `/data/amo-data-platform/docker-compose.yml` 的实际配置为准（仓库 compose 声明 `internal: true`；2026-12-05 审计实测生产网络 `Internal=false`，即当前生产部署未启用 internal=true，属已知偏差，是否收敛到仓库配置由运维决定）。数据卷 `amo_data_pg` 固定命名，避免 compose 项目名变化导致“换库”。
 
 ## 部署 / 升级步骤（必须按序执行）
 
@@ -62,4 +62,14 @@ curl -fsS http://127.0.0.1:8090/health/ready
 
 ## 当前状态
 
-以 `seed/life_history/shen_xinmo_memory_workplan.json` 的 `database_validation` 为唯一证据账本，不在文档里手写推断状态。
+生产状态以 `seed/life_history/shen_xinmo_memory_workplan.json` 的 `database_validation.production_deployment` 为唯一证据账本（字段：location、deployed_commit、deployed_image、migrations_applied、max_migration、runtime_role_ledger_write、api_health_ready、openapi_paths、bootstrap、backup、verified_at），不在文档里手写推断状态；该块由部署执行者在每次升级后更新。
+
+2026-12-05 的一次只读实测复核：
+
+- `schema_migrations` = 51，最新 `051_protect_capacity_policy.sql`；migrate 容器 `Exited(0)`。
+- 运行镜像 `amo-cognitive-data:mainline-3cbb207`（deployed_commit `3cbb207`）；`/health/ready` = `ready`；openapi paths = 43。
+- 运行角色对 `schema_migrations` 只读，写操作被拒绝。
+- bootstrap 计数：entities=9 / facts=11 / relationships=8 / memories=11 / periods=81 / period_track_cells=729 / timeline_events=23 / retrieval_documents=261。
+- 升级前备份：`backups/amo_data_pre_upgrade_051_20261205_232924.dump`。
+
+每次升级后更新本段，并把相同字段回填到工作账本的 `production_deployment` 块。

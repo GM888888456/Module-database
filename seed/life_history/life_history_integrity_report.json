@@ -278,7 +278,7 @@
  "database_and_runtime_state": {
   "runtime_connection": "NOT_CONNECTED",
   "database_verification": "VERIFIED_ON_DISPOSABLE_POSTGRES_16",
-  "verification_evidence": "一次性 PostgreSQL 16 从零应用 001–051，重复执行 applied_this_run=0；grant_runtime 补齐运行角色权限；bootstrap 二次运行全为 0；完整 pytest 477 passed / 0 failed / 0 skipped。",
+  "verification_evidence": "一次性 PostgreSQL 16 从零应用 001–051，重复执行 applied_this_run=0；grant_runtime 按最小权限补齐并验证；bootstrap 二次运行全为 0；完整 pytest 481 passed / 0 failed / 0 skipped。",
   "note": "本仓库为 seed 与契约层；生产部署状态以 workplan.database_validation 为准，不因 Git 提交推断已部署。"
  },
  "integrity_rules": [

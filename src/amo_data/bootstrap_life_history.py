@@ -2343,6 +2343,7 @@ async def bootstrap_life_history(
     public_context_seed: dict[str, Any] | None = None,
     pre_primary_capture_seed: dict[str, Any] | None = None,
     reference_indexes_seed: dict[str, dict[str, Any]] | None = None,
+    coverage_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -2364,6 +2365,7 @@ async def bootstrap_life_history(
         "life_history_reference_indexes": 0,
         "canonical_fact_registry_rows": 0,
         "canonical_fact_source_links": 0,
+        "confirmed_coverage_cells": 0,
     }
     async with conn.transaction():
         subject = seed["subject"]
@@ -2767,23 +2769,33 @@ async def bootstrap_life_history(
                 conn, calendar_seed=calendar_sources_seed,
             )
 
-        confirmed_coverage = [
-            ("23_25", "RELATIONSHIPS"),
-            ("23_25", "MAJOR_TURNING_POINTS"),
+        # 已确认覆盖格以 shen_xinmo_coverage.json 为唯一来源，不在代码里重复维护。
+        # 该文件同时驱动 tests/test_life_history_contract.py；bootstrap 必须把其中
+        # 所有 USER_CONFIRMED 单元格写库，否则 seed 与数据库会长期不一致。
+        coverage_seed = coverage_seed or json.loads(
+            (ROOT / "seed" / "life_history" / "shen_xinmo_coverage.json").read_text(encoding="utf-8")
+        )
+        confirmed_cells = [
+            cell for cell in coverage_seed.get("cells", [])
+            if cell.get("status") == "USER_CONFIRMED"
         ]
-        for age_band, life_track in confirmed_coverage:
-            await conn.execute(
+        for cell in confirmed_cells:
+            review_note = cell.get("review_note") or cell.get("note") or ""
+            evidence_refs = cell.get("evidence_refs") or []
+            result = await conn.execute(
                 """
                 UPDATE life_history_coverage
                 SET coverage_status = 'USER_CONFIRMED',
-                    evidence_refs = ARRAY['conversation:2026-12-05']::text[],
-                    review_note = '25岁回国并与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。',
+                    evidence_refs = $4::text[],
+                    review_note = $5,
                     updated_at = now()
                 WHERE owner_entity_id = $1 AND age_band = $2 AND life_track = $3
                   AND coverage_status = 'UNKNOWN'
                 """,
-                person_id, age_band, life_track,
+                person_id, cell["age_band"], cell["life_track"],
+                evidence_refs, review_note,
             )
+            created["confirmed_coverage_cells"] += int(result.split()[-1])
 
         marriage_memory_id = milestone_memory_ids["REL-005"]
         age_25_period_id = await conn.fetchval(
