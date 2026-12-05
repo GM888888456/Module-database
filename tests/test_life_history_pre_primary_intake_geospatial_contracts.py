@@ -62,5 +62,34 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
         self.assertTrue(any("历史时期地图" in x for x in data["map_provider_policy"]["rules"]))
         self.assertTrue(any("RESTRICTED" in x for x in data["privacy_rules"]))
 
+    def test_historical_administrative_timeline_covers_merger_and_restoration(self):
+        data = self.load("geospatial_place_context_capture.json")
+        years = {item["date"] for item in data["administrative_history_timeline"]}
+        self.assertIn("2007-11", years)
+        self.assertIn("2009", years)
+        self.assertIn("2010-11", years)
+
+    def test_historical_subarea_names_remain_candidates_without_geometry(self):
+        data = self.load("geospatial_place_context_capture.json")
+        names = {"花院子", "寨上", "下坎土"}
+        candidates = {item["canonical_name"]: item for item in data["known_place_candidates"]}
+        self.assertTrue(names.issubset(candidates))
+        for name in names:
+            self.assertIsNone(candidates[name]["geometry"])
+            self.assertIsNone(candidates[name]["place_entity_id"])
+
+    def test_google_maps_links_are_references_not_verification(self):
+        data = self.load("geospatial_place_context_capture.json")
+        self.assertIn("google.com/maps", data["map_reference_urls"]["google_maps_village"])
+        self.assertEqual(data["current_state"]["google_maps_visual_review"], "NOT_PERFORMED_LINKS_ADDED_FOR_MANUAL_REFERENCE")
+
+    def test_historical_township_name_and_current_town_status_are_separated(self):
+        data = self.load("geospatial_place_context_capture.json")
+        dates = {item["date"]: item for item in data["administrative_history_timeline"]}
+        self.assertIn("1992-10", dates)
+        self.assertIn("2011-12-30", dates)
+        self.assertIn("乡", dates["1992-10"]["event"])
+        self.assertIn("设镇", dates["2011-12-30"]["event"])
+
 if __name__ == "__main__":
     unittest.main()
