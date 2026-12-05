@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
-from amo_data.permissions import require_domain_scope
+from amo_data.permissions import check_write_labels, require_domain_scope
 
 
 router = APIRouter(prefix="/v1/life-history/evidence", tags=["life-history-evidence"])
@@ -35,6 +35,26 @@ VERIFICATION = Literal[
     "PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED", "DISPUTED", "UNKNOWN",
     "CONFIRMED_BY_USER", "CONFIRMED_BY_ADMIN", "SUPERSEDED", "REJECTED",
 ]
+SOURCE_INDEPENDENCE = Literal[
+    "INDEPENDENT_ORIGIN", "PARTIALLY_DEPENDENT", "DERIVED_FROM_SAME_SOURCE",
+    "SAME_WITNESS_REPEAT", "UNKNOWN",
+]
+SUBJECT_WITNESS_ROLE = Literal[
+    "PARTICIPANT", "DIRECT_WITNESS", "INDIRECTLY_INFORMED", "NOT_INVOLVED", "UNKNOWN",
+]
+ORIGINAL_WITNESS_STATUS = Literal["RESOLVED", "UNRESOLVED", "UNKNOWN", "NOT_APPLICABLE"]
+SOURCE_LINEAGE_RELATION = Literal[
+    "COPIED_FROM", "QUOTED_FROM", "RETOLD_FROM", "DERIVED_FROM",
+    "SAME_ORIGINAL_WITNESS_AS", "SAME_SOURCE_OBJECT_AS",
+]
+
+
+class SourceLineageInput(BaseModel):
+    related_source_ref: str = Field(min_length=1, max_length=1000)
+    relation_type: SOURCE_LINEAGE_RELATION
+    independence_assessment: SOURCE_INDEPENDENCE = "UNKNOWN"
+    independence_rationale: str = Field(default="", max_length=2000)
+    evidence_refs: list[str] = Field(default_factory=list, max_length=30)
 
 
 class LifeHistoryEvidenceIntakeRequest(BaseModel):
@@ -65,6 +85,14 @@ class LifeHistoryEvidenceIntakeRequest(BaseModel):
     learned_at_precision: Literal["DATETIME", "DAY", "MONTH", "YEAR", "RANGE", "UNKNOWN"] = "UNKNOWN"
     informant_entity_id: UUID | None = None
     informant_role: str = Field(default="", max_length=300)
+    informant_label: str = Field(default="", max_length=300)
+    original_witness_entity_id: UUID | None = None
+    original_witness_label: str = Field(default="", max_length=300)
+    original_witness_status: ORIGINAL_WITNESS_STATUS = "UNKNOWN"
+    subject_witness_role: SUBJECT_WITNESS_ROLE = "UNKNOWN"
+    source_independence: SOURCE_INDEPENDENCE = "UNKNOWN"
+    source_lineage_note: str = Field(default="", max_length=3000)
+    source_lineage: list[SourceLineageInput] = Field(default_factory=list, max_length=30)
     original_event_time_known: bool = False
     acquisition_note: str = Field(default="", max_length=5000)
     source_excerpt: str = Field(default="", max_length=10000)
@@ -85,6 +113,51 @@ class LifeHistoryEvidenceIntakeRequest(BaseModel):
     def validate_evidence_chain(self):
         if (self.event_id is None) == (self.fact_id is None):
             raise ValueError("exactly_one_event_id_or_fact_id_required")
+        if self.source_kind == "PROJECT_EXISTING_RECORD":
+            raise ValueError("project_existing_record_must_preserve_original_provenance")
+        if self.original_witness_status == "RESOLVED" and self.original_witness_entity_id is None:
+            raise ValueError("resolved_original_witness_requires_person_entity")
+        if self.original_witness_status == "UNRESOLVED" and (
+            self.original_witness_entity_id is not None or not self.original_witness_label.strip()
+        ):
+            raise ValueError("unresolved_original_witness_requires_label_only")
+        if self.original_witness_status in {"UNKNOWN", "NOT_APPLICABLE"} and (
+            self.original_witness_entity_id is not None or self.original_witness_label.strip()
+        ):
+            raise ValueError("unknown_original_witness_cannot_have_identity")
+        if self.source_entity_id == self.owner_entity_id and self.source_kind not in {
+            "SUBJECT_RECOLLECTION", "PERSONAL_EXPERIENCE"
+        }:
+            raise ValueError("source_entity_must_differ_from_owner_unless_subject_recollection")
+        if self.source_independence in {
+            "PARTIALLY_DEPENDENT", "DERIVED_FROM_SAME_SOURCE", "SAME_WITNESS_REPEAT"
+        } and not self.source_lineage and not self.source_lineage_note.strip():
+            raise ValueError("dependent_source_requires_lineage_or_rationale")
+        dependency_relations = {
+            "COPIED_FROM", "QUOTED_FROM", "RETOLD_FROM", "DERIVED_FROM",
+            "SAME_ORIGINAL_WITNESS_AS", "SAME_SOURCE_OBJECT_AS",
+        }
+        if self.source_independence == "INDEPENDENT_ORIGIN" and self.source_lineage:
+            raise ValueError("independent_origin_cannot_declare_source_dependency")
+        if self.source_independence == "DERIVED_FROM_SAME_SOURCE" and not any(
+            edge.relation_type in dependency_relations - {"SAME_ORIGINAL_WITNESS_AS"}
+            for edge in self.source_lineage
+        ):
+            raise ValueError("derived_source_requires_derivation_edge")
+        if self.source_independence == "SAME_WITNESS_REPEAT" and not any(
+            edge.relation_type == "SAME_ORIGINAL_WITNESS_AS" for edge in self.source_lineage
+        ):
+            raise ValueError("same_witness_repeat_requires_witness_edge")
+        lineage_keys = [(edge.related_source_ref, edge.relation_type) for edge in self.source_lineage]
+        if len(lineage_keys) != len(set(lineage_keys)):
+            raise ValueError("duplicate_source_lineage_edge")
+        if any(edge.related_source_ref == self.source_ref for edge in self.source_lineage):
+            raise ValueError("source_lineage_cannot_reference_itself")
+        for edge in self.source_lineage:
+            if edge.relation_type == "SAME_ORIGINAL_WITNESS_AS" and edge.independence_assessment == "INDEPENDENT_ORIGIN":
+                raise ValueError("same_witness_edge_cannot_be_independent")
+            if edge.relation_type != "SAME_ORIGINAL_WITNESS_AS" and edge.independence_assessment == "INDEPENDENT_ORIGIN":
+                raise ValueError("derived_lineage_edge_cannot_be_independent")
         for value in (self.accessed_at, self.captured_at, self.learned_at):
             if value is not None and value.utcoffset() is None:
                 raise ValueError("evidence timestamps must include timezone offsets")
@@ -115,8 +188,6 @@ class LifeHistoryEvidenceIntakeRequest(BaseModel):
             raise ValueError("known_learning_precision_requires_learned_at")
         if self.learned_at is not None and self.learned_at_precision == "UNKNOWN":
             raise ValueError("unknown_learning_precision_cannot_have_learned_at")
-        if self.source_entity_id == self.owner_entity_id:
-            raise ValueError("source_entity_must_differ_from_owner")
         if self.source_refs and self.source_ref not in self.source_refs:
             raise ValueError("source_refs_must_include_primary_source_ref")
         return self
@@ -129,6 +200,8 @@ async def intake_life_history_evidence(
 ) -> dict[str, str]:
     """Append one source/acquisition pair and link it to exactly one event or fact."""
     require_domain_scope(principal, "write", "life_history")
+    check_write_labels(principal, "PRIVATE", request.source_verification)
+    check_write_labels(principal, "PRIVATE", request.acquisition_verification)
     if "CONFIRMED_BY_USER" in {request.source_verification, request.acquisition_verification}:
         if not {
             "data:verify:domain:life_history", "data:confirm:user"
@@ -144,6 +217,7 @@ async def intake_life_history_evidence(
     source_created = False
     acquisition_created = False
     link_created = False
+    lineage_created = False
     source_refs = list(dict.fromkeys(request.source_refs or [request.source_ref]))
     source_metadata = dict(request.source_metadata)
     source_metadata.setdefault("intake_api", "life_history_evidence_v1")
@@ -155,20 +229,36 @@ async def intake_life_history_evidence(
                 "SELECT pg_advisory_xact_lock(hashtext($1), hashtext($2))",
                 str(request.owner_entity_id), request.source_ref,
             )
-            owner_exists = await conn.fetchval(
-                "SELECT EXISTS(SELECT 1 FROM entities WHERE id=$1 AND deleted_at IS NULL)",
+            owner_entity_type = await conn.fetchval(
+                "SELECT entity_type FROM entities WHERE id=$1 AND deleted_at IS NULL",
                 request.owner_entity_id,
             )
-            if not owner_exists:
+            if owner_entity_type is None:
                 raise HTTPException(status_code=404, detail="owner_entity_not_found")
-            if request.source_entity_id or request.informant_entity_id:
-                ids = [x for x in (request.source_entity_id, request.informant_entity_id) if x]
+            if owner_entity_type != "PERSON":
+                raise HTTPException(status_code=422, detail="life_history_owner_must_be_person")
+            if request.source_entity_id or request.informant_entity_id or request.original_witness_entity_id:
+                ids = [x for x in (
+                    request.source_entity_id, request.informant_entity_id,
+                    request.original_witness_entity_id,
+                ) if x]
                 count = await conn.fetchval(
                     "SELECT count(*) FROM entities WHERE id=ANY($1::uuid[]) AND deleted_at IS NULL",
                     ids,
                 )
                 if count != len(set(ids)):
                     raise HTTPException(status_code=404, detail="source_or_informant_entity_not_found")
+            if request.source_entity_id and request.source_kind in {
+                "PERSON", "SUBJECT_RECOLLECTION", "FAMILY_ORAL_ACCOUNT",
+                "FRIEND_ORAL_ACCOUNT", "OTHER_PERSON_ACCOUNT", "PERSONAL_EXPERIENCE",
+                "DIRECT_OBSERVATION",
+            }:
+                source_entity_type = await conn.fetchval(
+                    "SELECT entity_type FROM entities WHERE id=$1 AND deleted_at IS NULL",
+                    request.source_entity_id,
+                )
+                if source_entity_type != "PERSON":
+                    raise HTTPException(status_code=422, detail="person_source_kind_requires_person_entity")
 
             if request.event_id:
                 linked = await conn.fetchval(
@@ -244,9 +334,11 @@ async def intake_life_history_evidence(
             existing_acquisition = await conn.fetchrow(
                 """
                 SELECT id,learned_at,learned_at_precision,informant_entity_id,informant_role,
-                       original_event_time_known,acquisition_note,source_excerpt,source_location,
-                       source_refs,verification,confidence,perspective,knowledge_holder,
-                       acquisition_context,knowledge_holder_note
+                       informant_label,original_witness_entity_id,original_witness_label,
+                       original_witness_status,subject_witness_role,source_independence,
+                       source_lineage_note,original_event_time_known,acquisition_note,
+                       source_excerpt,source_location,source_refs,verification,confidence,
+                       perspective,knowledge_holder,acquisition_context,knowledge_holder_note
                 FROM life_history_memory_acquisitions
                 WHERE owner_entity_id=$1 AND source_id=$2 AND acquisition_channel=$3
                   AND source_refs=$4::text[] AND acquisition_note=$5
@@ -255,18 +347,34 @@ async def intake_life_history_evidence(
                   AND learned_at IS NOT DISTINCT FROM $10
                   AND learned_at_precision=$11
                   AND source_excerpt=$12 AND source_location=$13
+                  AND informant_label=$14
+                  AND original_witness_entity_id IS NOT DISTINCT FROM $15
+                  AND original_witness_status=$16 AND original_witness_label=$17
+                  AND subject_witness_role=$18 AND source_independence=$19
+                  AND source_lineage_note=$20
                 """,
                 request.owner_entity_id, source_id, request.acquisition_channel,
                 source_refs, request.acquisition_note, request.perspective,
                 request.knowledge_holder, request.acquisition_context,
                 request.informant_entity_id, request.learned_at,
                 request.learned_at_precision, request.source_excerpt, request.source_location,
+                request.informant_label, request.original_witness_entity_id,
+                request.original_witness_status, request.original_witness_label,
+                request.subject_witness_role, request.source_independence,
+                request.source_lineage_note,
             )
             expected_acquisition = {
                 "learned_at": request.learned_at,
                 "learned_at_precision": request.learned_at_precision,
                 "informant_entity_id": request.informant_entity_id,
                 "informant_role": request.informant_role,
+                "informant_label": request.informant_label,
+                "original_witness_entity_id": request.original_witness_entity_id,
+                "original_witness_label": request.original_witness_label,
+                "original_witness_status": request.original_witness_status,
+                "subject_witness_role": request.subject_witness_role,
+                "source_independence": request.source_independence,
+                "source_lineage_note": request.source_lineage_note,
                 "original_event_time_known": request.original_event_time_known,
                 "acquisition_note": request.acquisition_note,
                 "source_excerpt": request.source_excerpt,
@@ -291,21 +399,57 @@ async def intake_life_history_evidence(
                     """
                     INSERT INTO life_history_memory_acquisitions(
                         id,owner_entity_id,source_id,acquisition_channel,perspective,learned_at,
-                        learned_at_precision,informant_entity_id,informant_role,original_event_time_known,
-                        acquisition_note,source_excerpt,source_location,source_refs,verification,
-                        confidence,partition,visibility,mutability,knowledge_holder,
-                        acquisition_context,knowledge_holder_note
-                    ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,
-                              'GROWTH','PRIVATE','APPEND_ONLY',$17,$18,$19)
+                        learned_at_precision,informant_entity_id,informant_role,informant_label,
+                        original_witness_entity_id,original_witness_label,original_witness_status,
+                        subject_witness_role,source_independence,source_lineage_note,
+                        original_event_time_known,acquisition_note,source_excerpt,source_location,
+                        source_refs,verification,confidence,partition,visibility,mutability,
+                        knowledge_holder,acquisition_context,knowledge_holder_note
+                    ) VALUES (
+                        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,
+                        $17,$18,$19,$20,$21,$22,$23,'GROWTH','PRIVATE','APPEND_ONLY',$24,$25,$26
+                    )
                     """,
                     acquisition_id, request.owner_entity_id, source_id, request.acquisition_channel,
                     request.perspective, request.learned_at, request.learned_at_precision,
-                    request.informant_entity_id, request.informant_role, request.original_event_time_known,
-                    request.acquisition_note, request.source_excerpt, request.source_location,
-                    source_refs, request.acquisition_verification, request.confidence,
+                    request.informant_entity_id, request.informant_role, request.informant_label,
+                    request.original_witness_entity_id, request.original_witness_label,
+                    request.original_witness_status, request.subject_witness_role,
+                    request.source_independence, request.source_lineage_note,
+                    request.original_event_time_known, request.acquisition_note,
+                    request.source_excerpt, request.source_location, source_refs,
+                    request.acquisition_verification, request.confidence,
                     request.knowledge_holder, request.acquisition_context, request.knowledge_holder_note,
                 )
                 acquisition_created = True
+
+            for lineage in request.source_lineage:
+                related_source_rows = await conn.fetch(
+                    """
+                    SELECT id FROM life_history_knowledge_sources
+                    WHERE owner_entity_id=$1 AND source_ref=$2
+                    """,
+                    request.owner_entity_id, lineage.related_source_ref,
+                )
+                if not related_source_rows:
+                    raise HTTPException(status_code=404, detail="lineage_source_not_found")
+                if len(related_source_rows) > 1:
+                    raise HTTPException(status_code=409, detail="lineage_source_ref_is_ambiguous")
+                lineage_row = await conn.fetchrow(
+                    """
+                    INSERT INTO life_history_source_lineage_edges(
+                        owner_entity_id,source_id,related_source_id,relation_type,
+                        independence_assessment,independence_rationale,evidence_refs,
+                        partition,visibility,mutability
+                    ) VALUES ($1,$2,$3,$4,$5,$6,$7,'GROWTH','PRIVATE','APPEND_ONLY')
+                    ON CONFLICT DO NOTHING
+                    RETURNING id
+                    """,
+                    request.owner_entity_id, source_id, related_source_rows[0]["id"],
+                    lineage.relation_type, lineage.independence_assessment,
+                    lineage.independence_rationale, lineage.evidence_refs,
+                )
+                lineage_created = lineage_created or lineage_row is not None
 
             if request.event_id:
                 link_row = await conn.fetchrow(
@@ -336,7 +480,7 @@ async def intake_life_history_evidence(
                 )
                 link_created = link_row is not None
 
-            if source_created or acquisition_created or link_created:
+            if source_created or acquisition_created or link_created or lineage_created:
                 await conn.execute(
                     """
                     INSERT INTO audit_events(principal_id,action,resource_type,resource_id,outcome,request_id,metadata)
@@ -349,6 +493,10 @@ async def intake_life_history_evidence(
                     "acquisition_channel": request.acquisition_channel,
                     "knowledge_holder": request.knowledge_holder,
                     "acquisition_context": request.acquisition_context,
+                    "subject_witness_role": request.subject_witness_role,
+                    "original_witness_status": request.original_witness_status,
+                    "source_independence": request.source_independence,
+                    "source_lineage_edge_count": len(request.source_lineage),
                 }),
             )
 
@@ -357,5 +505,5 @@ async def intake_life_history_evidence(
         "acquisition_id": str(acquisition_id),
         "event_id": str(request.event_id) if request.event_id else "",
         "fact_id": str(request.fact_id) if request.fact_id else "",
-        "status": "created" if source_created or acquisition_created or link_created else "reused",
+        "status": "created" if source_created or acquisition_created or link_created or lineage_created else "reused",
     }
