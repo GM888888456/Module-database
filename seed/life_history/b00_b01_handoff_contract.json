@@ -9,13 +9,14 @@
     "dedup_semantics": "seed/life_history/event_dedup_map.json",
     "stage_projection": "seed/life_history/stages/pre_primary.json",
     "fine_grained_capture": "seed/life_history/stages/pre_primary_capture_matrix.json",
-    "people_and_relationships": "seed/life_history/shen_xinmo_family_network.json"
+    "people_and_relationships": "seed/life_history/shen_xinmo_family_network.json",
+    "family_identity_and_evidence": "seed/life_history/shen_xinmo_family_network.json"
   },
   "identity_contract": {
     "canonical_fact_id": "FACT-EXP-*用于账本事实；FACT-CONTEXT-*用于已确认但不在EXP账本中的背景属性。禁止伪造EXP编号。",
     "source_event_id": "只在原始经历账本中真实存在时填写；上下文属性为null。",
-    "person_id": "人物身份独立于称谓；未解析人物不得创建真实人物ID。",
-    "evidence_id": "每一份来源/证词单独编号；同一事实可以有多条证据。",
+    "person_id": "FAM-PER-*仅为已解析人物；关系槽位不是人物实体。",
+    "evidence_id": "FAM-EVD-*每条独立来源/证词；同一事实可多来源。",
     "edge_id": "人物关系边独立编号；血缘、照料、同住、联系、情感关系不可互相推断。"
   },
   "time_contract": {
@@ -38,7 +39,12 @@
     "用户确认的设定/事实不等于沈心沫本人第一人称回忆；knowledge_holder和acquisition_channel不可省略。",
     "项目网络检索默认knowledge_holder=PROJECT；不得据此生成主体曾经搜索、阅读或亲历的记忆。",
     "冲突证据并存并标记DISPUTED；未知、未发生、已否定是三种不同状态。",
-    "B01空采集单元继续UNKNOWN；不得为填满矩阵而制造人物、场景、感官细节或对话。"
+    "B01空采集单元继续UNKNOWN；不得为填满矩阵而制造人物、场景、感官细节或对话。",
+    "成年阶段人物或关系必须标记stage_projection；不得仅因其是配偶/亲属而投影进B01童年关系图。",
+    "未知亲属槽位不生成person entity；只有身份确认后才分配稳定person_id。",
+    "每条关系边必须引用两端已解析人物和至少一条独立证据；缺任一项不得建边。",
+    "用户提供的人物设定默认knowledge_holder=PROJECT、acquisition_channel=USER_SUPPLIED_ACCOUNT，不冒充沈心沫本人回忆。",
+    "B01童年人物和关系必须具备落在2001-05-20至2007-05-19的有效时间证据；只有成年阶段确认的配偶关系不满足该条件。"
   ],
   "age_partition": {
     "birth_date": "2001-05-20",
@@ -106,7 +112,13 @@
     "known_childhood_scene_memories": 0,
     "capture_cells": 114,
     "prompt_dimensions": 570,
-    "status": "B00_CANONICALIZED_B01_LINKED_NO_UNSUPPORTED_CHILDHOOD_SCENES"
+    "status": "B00_CANONICALIZED_B01_LINKED_NO_UNSUPPORTED_CHILDHOOD_SCENES",
+    "family_person_entities": 2,
+    "family_evidence_records": 5,
+    "family_relationship_edges": 1,
+    "confirmed_pre_primary_person_entities": 0,
+    "confirmed_pre_primary_relationship_edges": 0,
+    "note": "家庭图中的两个人物实体为沈心沫本人和成年阶段配偶墨辞烟；唯一关系边是25岁配偶关系，明确禁止投影到0–5岁。父母、祖辈、旁系亲属、邻居和童年玩伴仍未知，未创建虚构人物。"
   },
   "batch_gate": {
     "B01_may_close_only_when": [
