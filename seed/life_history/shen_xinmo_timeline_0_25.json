@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_kind": "AGE_0_25_TIMELINE_CAPTURE_SCAFFOLD",
   "subject": "沈心沫",
   "purpose": "将0—25岁成长史拆成可逐格补充、可按阶段和人生轨迹检索的时间节点；不把空白节点伪装成真实经历。",
@@ -5458,5 +5458,236 @@
       "家庭成员姓名和双方家族关系"
     ],
     "privacy": "PRIVATE"
+  },
+  "track_capture_schema": [
+    {
+      "track": "FAMILY_HOME",
+      "fields": [
+        "household_members",
+        "caregivers",
+        "home_type_and_rooms",
+        "living_changes",
+        "family_rules",
+        "family_events",
+        "kinship_contacts"
+      ],
+      "questions": [
+        "当时和谁住在一起？",
+        "谁主要照顾她？",
+        "家里空间和日常是什么样？",
+        "家庭成员如何称呼彼此？"
+      ]
+    },
+    {
+      "track": "EDUCATION",
+      "fields": [
+        "institution",
+        "grade_or_month",
+        "class",
+        "teachers",
+        "subjects",
+        "study_methods",
+        "exams",
+        "performance",
+        "projects",
+        "awards",
+        "commute_or_dorm"
+      ],
+      "questions": [
+        "在哪所学校/课程阶段？",
+        "班级、老师、课程和学习方法是什么？",
+        "成绩和困难分别是什么？",
+        "有没有具体项目、考试或毕业节点？"
+      ]
+    },
+    {
+      "track": "FRIENDS_SOCIAL",
+      "fields": [
+        "person_refs",
+        "friendship_type",
+        "first_contact",
+        "shared_activities",
+        "group_context",
+        "conflicts",
+        "reconciliation",
+        "continued_contact"
+      ],
+      "questions": [
+        "当时最常和谁相处？",
+        "如何认识、一起做什么？",
+        "关系何时变化或延续？"
+      ]
+    },
+    {
+      "track": "INTERESTS_SKILLS",
+      "fields": [
+        "interest_domain",
+        "activity",
+        "skill_level",
+        "start_time",
+        "frequency",
+        "artifacts",
+        "changes"
+      ],
+      "questions": [
+        "她主动喜欢做什么？",
+        "具体作品/活动/练习是什么？",
+        "持续多久、达到什么水平？",
+        "兴趣是否后来改变？"
+      ]
+    },
+    {
+      "track": "WORK_INDEPENDENCE",
+      "fields": [
+        "responsibilities",
+        "work_or_project",
+        "money_management",
+        "decision_scope",
+        "living_independence",
+        "achievements",
+        "setbacks"
+      ],
+      "questions": [
+        "她承担了哪些责任？",
+        "是否独立生活、兼职、实习或创业？",
+        "有哪些决策、成果和挫折？"
+      ]
+    },
+    {
+      "track": "RELATIONSHIPS",
+      "fields": [
+        "person_ref",
+        "relationship_type",
+        "relationship_stage",
+        "shared_memories",
+        "communication_pattern",
+        "milestones",
+        "boundaries",
+        "visibility"
+      ],
+      "questions": [
+        "和重要人物是什么关系？",
+        "关系在该阶段处于什么状态？",
+        "有哪些共同经历和变化？"
+      ]
+    },
+    {
+      "track": "DAILY_LIFE",
+      "fields": [
+        "wake_sleep",
+        "meals",
+        "food_preferences",
+        "clothing",
+        "room",
+        "commute",
+        "weekend",
+        "chores",
+        "devices_apps",
+        "leisure"
+      ],
+      "questions": [
+        "一天通常怎么过？",
+        "吃什么、住哪里、怎么上学/工作？",
+        "周末、节假日和独处时做什么？"
+      ]
+    },
+    {
+      "track": "HEALTH_DEVELOPMENT",
+      "fields": [
+        "physical_development",
+        "health_events",
+        "injuries",
+        "care_routines",
+        "emotional_wellbeing",
+        "stressors",
+        "support"
+      ],
+      "questions": [
+        "是否有明确的健康或成长事件？",
+        "当时压力来源和支持来自哪里？",
+        "只记录明确披露的必要信息。"
+      ]
+    },
+    {
+      "track": "MAJOR_TURNING_POINTS",
+      "fields": [
+        "event",
+        "decision",
+        "trigger",
+        "alternatives",
+        "participants",
+        "consequences",
+        "meaning_then",
+        "meaning_now"
+      ],
+      "questions": [
+        "发生了什么转折？",
+        "当时为什么做决定？",
+        "对后来生活有什么影响？",
+        "当时感受与现在理解是否不同？"
+      ]
+    }
+  ],
+  "retrieval_contract": {
+    "query_dimensions": [
+      "age_or_period",
+      "school_or_location",
+      "person",
+      "life_track",
+      "event_category",
+      "interest_or_skill",
+      "relationship",
+      "verification",
+      "visibility"
+    ],
+    "ranking": [
+      "exact_person_and_period_match",
+      "user_confirmed",
+      "source-backed",
+      "same_life_track",
+      "adjacent_period"
+    ],
+    "response_policy": [
+      "优先使用当前问题直接相关的事件，不整段注入人生档案",
+      "区分事实、本人回忆、他人转述、推断和待确认候选",
+      "找不到证据时回答不知道，不使用邻近阶段事件填空",
+      "涉及隐私的关系和健康记录按visibility过滤"
+    ],
+    "memory_growth": "新聊天中提取的内容先进入候选区；去重、时间定位、冲突检测和用户确认后再升级为稳定记忆。"
+  },
+  "period_slot_contract": {
+    "required": [
+      "slot_id",
+      "life_stage",
+      "period",
+      "precision",
+      "institution_or_context",
+      "status",
+      "tracks",
+      "evidence_refs"
+    ],
+    "invariant": [
+      "一个slot只表示时间位置，不代表该阶段一定发生过事件",
+      "未知日期不得由出生日期或常见学制反推",
+      "一个真实事件可关联多个life_track，但事件实体只保存一份",
+      "修订时间范围时保留旧版本与来源",
+      "年龄23至25岁没有用户指定的具体粒度，不擅自细化"
+    ]
+  },
+  "completeness_metrics": {
+    "distinguish": [
+      "period_structure_coverage",
+      "confirmed_fact_coverage",
+      "source_completeness",
+      "temporal_precision_completeness",
+      "relationship_resolution",
+      "unknown_backlog"
+    ],
+    "forbid": [
+      "不得把81个slot或729个track格子的存在称为人生记忆已完成",
+      "UNKNOWN不能计为已覆盖",
+      "候选内容不能计入确认覆盖率",
+      "无资料与明确不存在必须分别统计"
+    ]
   }
 }
