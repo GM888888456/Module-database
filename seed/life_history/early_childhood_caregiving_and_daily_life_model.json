@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "record_kind": "EARLY_CHILDHOOD_CAREGIVING_AND_FAMILY_DAILY_LIFE_MODEL",
+  "subject": "沈心沫",
+  "time_scope": {
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "label": "0—5岁"
+  },
+  "linked_models": [
+    "seed/life_history/family_interaction_event_ledger_model.json",
+    "seed/life_history/family_kinship_and_burial_memory_model.json",
+    "seed/life_history/family_member_contact_familiarity_ledger.json",
+    "seed/life_history/family_residence_and_village_network_ledger.json",
+    "seed/life_history/geospatial_place_context_capture.json"
+  ],
+  "purpose": "将0—5岁家庭照料和日常生活拆成可追溯的照料者、行为、时间、地点、参与方式和证据。当前只录入已确认的照料结构，不把常见育儿活动写成沈心沫真实发生过的记忆。",
+  "confirmed_context": {
+    "primary_caregiver_group": {
+      "person_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER"
+      ],
+      "fact": "0—5岁主要由爷爷奶奶照顾",
+      "evidence_status": "USER_CONFIRMED",
+      "exact_task_split": "UNKNOWN",
+      "co_residence": "UNKNOWN",
+      "care_schedule": "UNKNOWN",
+      "residence_ref": null
+    },
+    "parents": {
+      "person_refs": [
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-MOTHER"
+      ],
+      "fact": "父母在广东佛山务工，过年返家",
+      "evidence_status": "USER_CONFIRMED",
+      "work_period_exact_dates": "UNKNOWN",
+      "communication_during_absence": "UNKNOWN",
+      "non_new_year_return_frequency": "UNKNOWN",
+      "exact_return_dates": "UNKNOWN"
+    },
+    "maternal_grandparents": {
+      "person_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
+      ],
+      "facts": [
+        "暑假偶尔带沈心沫去外公外婆家",
+        "外公外婆偶尔到贾村看望沈心沫"
+      ],
+      "evidence_status": "USER_CONFIRMED",
+      "daily_care_participation": "UNKNOWN",
+      "co_residence": "UNKNOWN",
+      "care_tasks": "UNKNOWN"
+    }
+  },
+  "care_domains": [
+    {
+      "domain_id": "BASIC_DAILY_CARE",
+      "label": "日常起居照料",
+      "topics": [
+        "起床/睡觉",
+        "洗漱清洁",
+        "穿衣换衣",
+        "如厕",
+        "日常生活协助"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "FOOD_AND_NUTRITION",
+      "label": "饮食与喂养",
+      "topics": [
+        "做饭者",
+        "喂饭/自主进食",
+        "偏好与忌口",
+        "零食/饮水",
+        "家庭用餐场景"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "HEALTH_AND_SAFETY",
+      "label": "健康与安全",
+      "topics": [
+        "生病时照料",
+        "就医陪同",
+        "用药（有证据才记）",
+        "跌倒/磕碰处理",
+        "安全边界与看护"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "EMOTIONAL_COMPANIONSHIP",
+      "label": "情绪安抚与陪伴",
+      "topics": [
+        "害怕/哭闹时回应",
+        "分离焦虑",
+        "睡前陪伴",
+        "冲突后的安抚",
+        "亲密表达与家庭语言"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "PLAY_AND_EXPLORATION",
+      "label": "玩耍与探索",
+      "topics": [
+        "室内玩耍",
+        "院坝/屋外活动",
+        "自然环境探索",
+        "玩伴",
+        "玩具与自制玩具"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "LANGUAGE_AND_LEARNING",
+      "label": "语言与早期学习",
+      "topics": [
+        "日常对话",
+        "方言/普通话环境",
+        "讲故事/唱歌",
+        "识字/绘画/游戏",
+        "礼貌与家规学习"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "HOUSEHOLD_PARTICIPATION",
+      "label": "家庭劳动与参与",
+      "topics": [
+        "旁观家务",
+        "简单帮忙",
+        "家庭劳作场景",
+        "赶集/采购同行",
+        "节庆准备"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "SOCIALIZATION",
+      "label": "亲属与邻里交往",
+      "topics": [
+        "串门",
+        "亲戚来访",
+        "同龄玩伴",
+        "长辈互动",
+        "公共场所接触"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "MOBILITY_AND_OUTINGS",
+      "label": "出行与活动半径",
+      "topics": [
+        "家到院落/村组",
+        "到集镇",
+        "探亲",
+        "就医/办事",
+        "跨镇偶发出行"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "PARENT_SEPARATION_AND_REUNION",
+      "label": "父母异地与团聚",
+      "topics": [
+        "父母务工期间照料安排",
+        "是否通话/视频",
+        "春节返家",
+        "返家后的相处",
+        "离家后的反应"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "SLEEP_AND_HOME_ENVIRONMENT",
+      "label": "睡眠与居住环境",
+      "topics": [
+        "睡眠地点",
+        "同住者",
+        "季节性睡眠安排",
+        "房屋/院落空间",
+        "夜间照看者"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    },
+    {
+      "domain_id": "CUSTOMS_AND_FESTIVALS",
+      "label": "节庆与家庭习俗",
+      "topics": [
+        "春节准备",
+        "拜年",
+        "节日饮食",
+        "亲属聚会",
+        "当地礼俗"
+      ],
+      "records": [],
+      "status": "NOT_YET_COLLECTED",
+      "guard": "topics are prompts only; they do not assert any of these activities happened"
+    }
+  ],
+  "caregiver_role_model": {
+    "roles": [
+      "PRIMARY_CAREGIVER",
+      "SECONDARY_CAREGIVER",
+      "OCCASIONAL_CAREGIVER",
+      "EMERGENCY_CAREGIVER",
+      "VISITING_RELATIVE",
+      "REMOTE_PARENT",
+      "OBSERVER",
+      "UNKNOWN"
+    ],
+    "role_assignment": [
+      {
+        "person_ref": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+        "role": "PRIMARY_CAREGIVER_GROUP_MEMBER",
+        "evidence": "USER_CONFIRMED_PRIMARY_CARE"
+      },
+      {
+        "person_ref": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
+        "role": "PRIMARY_CAREGIVER_GROUP_MEMBER",
+        "evidence": "USER_CONFIRMED_PRIMARY_CARE"
+      },
+      {
+        "person_ref": "PERSON-SHEN-XINMO-FATHER",
+        "role": "REMOTE_PARENT_DURING_FOSHAN_WORK_PERIOD_POSSIBLE_NEW_YEAR_RETURN",
+        "evidence": "USER_CONFIRMED_WORK_AND_NEW_YEAR_RETURN"
+      },
+      {
+        "person_ref": "PERSON-SHEN-XINMO-MOTHER",
+        "role": "REMOTE_PARENT_DURING_FOSHAN_WORK_PERIOD_POSSIBLE_NEW_YEAR_RETURN",
+        "evidence": "USER_CONFIRMED_WORK_AND_NEW_YEAR_RETURN"
+      },
+      {
+        "person_ref": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "role": "VISITING_RELATIVE_AND_SUMMER_VISIT_CONTEXT",
+        "evidence": "USER_CONFIRMED_BROAD_EVENTS"
+      },
+      {
+        "person_ref": "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+        "role": "VISITING_RELATIVE_AND_SUMMER_VISIT_CONTEXT",
+        "evidence": "USER_CONFIRMED_BROAD_EVENTS"
+      }
+    ],
+    "no_inference": "Primary caregiver group does not identify which grandparent performed which task; parent working away does not prove absence of all contact."
+  },
+  "care_episode_schema": {
+    "required": [
+      "episode_id",
+      "care_domain",
+      "caregiver_person_ref_or_anonymous_role",
+      "child_person_ref",
+      "action_or_interaction",
+      "time_start",
+      "time_end",
+      "time_precision",
+      "place_ref_or_unknown",
+      "frequency",
+      "subject_role",
+      "knowledge_source",
+      "source_person_ref",
+      "learned_at",
+      "recorded_at",
+      "evidence_refs",
+      "confidence",
+      "privacy_level"
+    ],
+    "optional": [
+      "trigger",
+      "child_response",
+      "caregiver_response",
+      "sensory_context",
+      "dialogue",
+      "parallel_episode_group_id",
+      "parent_event_id",
+      "causal_links",
+      "contradictory_accounts",
+      "memory_quality"
+    ],
+    "subject_roles": [
+      "DIRECT_PARTICIPANT",
+      "RECIPIENT_OF_CARE",
+      "OBSERVER",
+      "HEARD_ABOUT_LATER",
+      "UNKNOWN"
+    ],
+    "sources": [
+      "PERSONAL_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "PARENT_REPORT",
+      "GRANDPARENT_REPORT",
+      "OTHER_RELATIVE_REPORT",
+      "PHOTO_OR_VIDEO",
+      "DOCUMENT",
+      "PUBLIC_SOURCE",
+      "INFERENCE"
+    ],
+    "time_precision": [
+      "EXACT_DATETIME",
+      "DATE",
+      "MONTH",
+      "SEASON",
+      "YEAR",
+      "AGE_RANGE",
+      "RECURRING_UNDATED",
+      "UNKNOWN"
+    ]
+  },
+  "daily_routine_model": {
+    "routines_are_templates_not_events": true,
+    "time_bands": [
+      "EARLY_MORNING",
+      "MORNING",
+      "MIDDAY",
+      "AFTERNOON",
+      "EVENING",
+      "NIGHT",
+      "VARIABLE"
+    ],
+    "routine_nodes": [],
+    "transition_edges": [],
+    "parallel_activity_groups": [],
+    "rule": "日常流程允许多个事件并行、交替、中断和恢复；只有用户或可靠证据确认后，才将模板实例化为真实事件。"
+  },
+  "parent_absence_and_reunion_model": {
+    "phases": [
+      "PARENT_WORKING_AWAY",
+      "CONTACT_DURING_SEPARATION",
+      "PREPARATION_FOR_RETURN",
+      "NEW_YEAR_REUNION",
+      "SHARED_FAMILY_TIME",
+      "PARENT_DEPARTURE",
+      "POST_DEPARTURE_ADJUSTMENT"
+    ],
+    "phase_status": "FRAMEWORK_ONLY",
+    "confirmed_phase_refs": [
+      "PARENT_WORKING_AWAY",
+      "NEW_YEAR_REUNION"
+    ],
+    "unknowns": [
+      "是否通话/视频",
+      "是否寄东西或汇款",
+      "父母是否每年都返家",
+      "春节具体相处内容",
+      "返工日期",
+      "孩子对离别的反应"
+    ],
+    "concurrency": "父母在佛山务工与爷爷奶奶日常照料可在同一时间段并行；事件账本须用parallel_event_group_id表达，不把并行误写成先后。"
+  },
+  "event_decomposition_templates": [
+    {
+      "template_id": "CARE-TPL-NEWYEAR-001",
+      "parent_event_ref": "FAM-EVT-001",
+      "candidate_children": [
+        "父母返家",
+        "春节家庭团聚",
+        "前往外公外婆家拜年",
+        "前往其他亲戚家拜年",
+        "返家/分别"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY",
+      "warning": "只保留为拆分提示；未确认的子事件不能创建为已发生事件。"
+    },
+    {
+      "template_id": "CARE-TPL-SUMMER-001",
+      "parent_event_ref": "FAM-EVT-002",
+      "candidate_children": [
+        "出发前准备",
+        "爷爷奶奶陪同前往外公外婆家",
+        "到访期间活动",
+        "返程"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY",
+      "warning": "是否留宿、交通方式、活动内容和同行者均未知。"
+    },
+    {
+      "template_id": "CARE-TPL-MATERNAL-VISIT-001",
+      "parent_event_ref": "FAM-EVT-003",
+      "candidate_children": [
+        "外公外婆出发来访",
+        "到达贾村",
+        "看望沈心沫",
+        "离开/返程"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY",
+      "warning": "不代表每次来访都发生全部子事件，也不补造路线和日期。"
+    }
+  ],
+  "parallel_event_rules": [
+    "同一时段爷爷奶奶照料、父母在外务工、父母远程联系（若获证）可并行记录。",
+    "同一节日内多户拜访可建父事件和多个子事件，但每个对象、地点和顺序需独立证据。",
+    "一个照料过程可被吃饭、玩耍、亲属来访等事件打断；使用parent_event_id和parallel_event_group_id表达。",
+    "因果关系必须区分明确因果、时间相邻和推测关联。"
+  ],
+  "privacy_and_safety": {
+    "exact_home_address": "RESTRICTED",
+    "health_details": "SENSITIVE",
+    "family_conflict": "SENSITIVE",
+    "child_images": "RESTRICTED",
+    "do_not_generate": "不得生成未经证实的家庭冲突、疾病、惩罚、贫困细节或亲子依恋结论。"
+  },
+  "completeness": {
+    "care_domains": 12,
+    "confirmed_caregiver_group_members": 2,
+    "confirmed_specific_care_tasks": 0,
+    "confirmed_daily_routine_episodes": 0,
+    "instantiated_event_subepisodes": 0,
+    "confirmed_parent_remote_contact_events": 0,
+    "status": "CARE_STRUCTURE_AND_CAPTURE_MODEL_CREATED_ONLY_CONFIRMED_PRIMARY_CARE_CONTEXT_RECORDED"
+  }
+}
