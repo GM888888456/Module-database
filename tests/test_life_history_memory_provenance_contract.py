@@ -45,3 +45,11 @@ def test_event_cycle_insert_guard_is_safe_and_versioned():
     assert "IF TG_OP = 'UPDATE' THEN" in migration
     assert "old_link_id := OLD.id;" in migration
     assert "(old_link_id IS NULL OR c.id <> old_link_id)" in migration
+
+
+def test_event_memory_sources_distinguish_informant_from_source_contributor():
+    route = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert "'informant_id', ma.informant_entity_id" in route
+    assert "'source_contributor_id', ks.source_entity_id" in route
+    assert "'source_contributor_name', source_author.canonical_name" in route
+    assert "LEFT JOIN entities source_author ON source_author.id = ks.source_entity_id" in route
