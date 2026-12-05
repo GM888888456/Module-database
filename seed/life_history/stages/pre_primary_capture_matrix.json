@@ -6395,12 +6395,6 @@
       "note": "春节拜年涉及外公外婆及其他亲戚；具体人员和每次往来未逐一确认。"
     },
     {
-      "source_event_id": "EXP-021",
-      "domain_id": "FESTIVALS_AND_RITUALS",
-      "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
-      "note": "亲戚家酒席为偶发背景，办席原因和类型未知，不分配到特定年龄年。"
-    },
-    {
       "source_event_id": "EXP-017",
       "domain_id": "FAMILY_HOME",
       "status": "CONFIRMED_RECURRING_OR_OCCASIONAL_CONTEXT_UNDATED",
@@ -6532,9 +6526,9 @@
     "confirmed_personal_scene_facts": 0,
     "unknown_cells": 114,
     "dated_childhood_anchors": 1,
-    "unassigned_confirmed_anchors": 7,
+    "unassigned_confirmed_anchors": 6,
     "unknown_dimension_prompts": 720,
-    "note": "采集提示总量按19个领域、六个年龄槽及各领域维度统计。本轮新增照料者日夜分工、生活照料、安抚与疾病照护，父母联系/探访/返家互动，以及爷爷奶奶个体互动、外祖父母来访互动和照料交接等待采集维度。新增维度在六个年龄槽均保持UNKNOWN，不构成已确认经历。"
+    "note": "采集提示总量按19个领域、六个年龄槽及各领域维度统计。已确认的0—5岁家庭背景作为未分配年龄年的锚点保存；年龄未知的童年酒席事实不进入本阶段矩阵。新增维度在六个年龄槽均保持UNKNOWN，不构成已确认经历。"
   },
   "retrieval": {
     "route_by_question": {
