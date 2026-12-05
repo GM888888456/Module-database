@@ -927,7 +927,7 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
                     "life_track": "MAJOR_TURNING_POINTS",
                     "coverage_status": "USER_CONFIRMED",
                     "evidence_refs": ["conversation:2026-12-05"],
-                    "event_ids": [str(event_id)],
+                    "event_ids": [str(marriage_memory_id)],
                     "review_note": "The confirmed age-25 marriage memory supports this life track.",
                 },
             )
