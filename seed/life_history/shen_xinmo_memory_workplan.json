@@ -977,7 +977,7 @@
   },
   "production_migration_status": "EXECUTED_ON_MAINLINE_AND_DEPLOYED_051",
   "terminal_runtime_integration_status": "NOT_EXECUTED",
-  "note": "2026-12-05/06：一次性 PostgreSQL 16 从零验证 001–051（二次 applied_this_run=0）+ 最小权限 grant_runtime + bootstrap 幂等，审计修复后 pytest 481 passed；PR #6（主线，477 tests）与 PR #7（审计修复，481 tests）均已合并 main，main push CI 47539075801 成功；生产部署 /data/amo-data-platform 已升级到 051 并重新部署镜像 amo-cognitive-data:main-f6004f0（deployed commit f6004f0）：迁移 0 新增、校验和 0 失配、运行角色权限 DELETE/TRUNCATE=0、覆盖账本 4 confirmed/59 UNKNOWN、READY 与 43 条路由正常。",
+  "note": "2026-12-06：B12 授权经历深化已合并 main（PR #9，merge 34c0e36，PR CI 47552327784 与 main push CI 47552509841 均 493 passed）并部署到 /data/amo-data-platform（镜像 main-34c0e36）：无新迁移（仍 051），日历 9327→9357（max 2026-12-31），B12 加载 timeline_events+179、因果链 75、CONCURRENT_WITH 255、画像 facts/投影各 279，二次执行全 0；运行角色账本写与审计表删除均被拒绝；API ready、43 路由；覆盖账本 USER_CONFIRMED 严格保持 4。",
   "latest_code_commit": "012e945ce95599ff86cfc061dd2365a5d5a2e8c7",
   "automated_test_execution": "CI_EXECUTED_SUCCESS",
   "validated_for_latest_migrations": true,
@@ -1008,69 +1008,53 @@
   },
   "production_deployment": {
    "location": "/data/amo-data-platform",
-   "deployed_commit": "f6004f04776dc3e7c4fa62057dfff3c8e272ab0c",
-   "deployed_image": "amo-cognitive-data:main-f6004f0",
+   "deployed_commit": "34c0e3685e53717c67ee56ffb7c651bf42c77679",
+   "deployed_image": "amo-cognitive-data:main-34c0e36",
    "migrations_applied": 51,
    "max_migration": "051_protect_capacity_policy.sql",
-   "runtime_role_ledger_write": "DENIED_AS_EXPECTED",
-   "runtime_role_ledger_read": 51,
-   "runtime_role_business_tables": 68,
-   "api_health_ready": true,
-   "openapi_paths": 43,
-   "bootstrap": "ALREADY_BOOTSTRAPPED_IDEMPOTENT_SECOND_RUN_ALL_ZERO",
-   "backup": "backups/amo_data_pre_upgrade_f6004f0_20261205_235640.dump (2,502,441 bytes, sha256 99631b02…5ff13c)",
-   "verified_at": "2026-12-06T00:03:00+08:00",
-   "deployed_repo_git_head": "f6004f0 (clean worktree)",
-   "migrate_rerun": "applied_this_run=0 checksum_mismatch=0 orphaned_ledger=0",
-   "grant_runtime": "statements=8 ledger_granted=True ledger_write_privileges=0",
-   "runtime_role_permissions": {
+   "calendar_days": 9357,
+   "calendar_max_date": "2026-12-31",
+   "timeline_events": 840,
+   "event_causality": 75,
+   "event_relations_concurrent": 255,
+   "facts": 660,
+   "memory_items": 501,
+   "entities": 267,
+   "retrieval_documents": 2122,
+   "coverage_ledger": {
+    "USER_CONFIRMED": 4,
+    "SOURCED": 25,
+    "PARTIAL": 16,
+    "UNKNOWN": 18
+   },
+   "runtime_role": {
     "select": 68,
     "insert": 66,
     "update": 63,
     "delete": 0,
-    "truncate": 0
+    "truncate": 0,
+    "audit_events_delete": "DENIED",
+    "schema_migrations_write": "DENIED"
    },
-   "coverage_ledger": {
-    "USER_CONFIRMED": 4,
-    "UNKNOWN": 59,
-    "newly_confirmed": [
-     "0_2/FAMILY_HOME",
-     "3_5/FAMILY_HOME"
-    ]
-   },
-   "bootstrap_hardening_rerun": {
-    "first_run_confirmed_coverage_cells": 2,
-    "first_run_other_counts": "all zero",
-    "second_run": "all zero"
-   }
+   "api_health_ready": true,
+   "openapi_paths": 43,
+   "backup": "backups/amo_data_pre_b12_34c0e36_20261206_021448.dump (4,706,413 bytes, sha256 3c48c19a…1b821e)",
+   "db_size": "59 MB",
+   "verified_at": "2026-12-06T02:20:00+08:00"
   },
   "authorized_biography_load": {
    "loader": "python -m amo_data.bootstrap_authorized_biography",
-   "first_run_counts": {
-    "people_entities": 144,
-    "place_entities": 110,
-    "facts": 370,
-    "relationships": 340,
-    "timeline_events": 638,
-    "event_people": 1524,
-    "event_time_bounds": 611,
-    "day_event_links": 403,
-    "memories": 490,
-    "retrieval_documents": 1403,
-    "documents": 21,
-    "coverage_cells_updated": 37,
-    "period_coverage_updated": 162,
-    "routines": 27,
-    "missing_calendar_days": 9
-   },
-   "second_run_counts": "all zero",
-   "missing_calendar_days_note": "9 条 2026-12-02～12-06 的近况事件晚于日历边界，未建立自然日链接。"
+   "b11_first_run": "people=144 place=110 facts=370 relationships=340 timeline_events=638 event_people=1524 day_event_links=403 memories=490 retrieval_documents=1403 documents=21 coverage=37 period=162 routines=27",
+   "b12_first_run": "timeline_events=179 causal_links=75 concurrent_relations=255 event_people=364 event_time_bounds=179 day_event_links=179 facts=279 profile_facts=279 profile_documents=279 retrieval_documents=458 coverage=8 period=50",
+   "second_run": "all zero (idempotent)",
+   "calendar_extension": "bootstrap_life_history daily_calendar_days +30 (9327→9357), max=2026-12-31",
+   "missing_calendar_days_note": "B12 轮为 0；B11 轮 2 条为墨辞烟出生前事件（2000-11-05/2000-12-20），早于日历起点，属预期。"
   }
  },
  "current_execution_snapshot": {
   "recorded_at": "2026-12-05T23:22:00+08:00",
   "branch": "mainline/db-2026-12-05",
-  "head": "012e945ce95599ff86cfc061dd2365a5d5a2e8c7",
+  "head": "34c0e3685e53717c67ee56ffb7c651bf42c77679",
   "stage_progress": {
    "B00": "COMPLETED",
    "B01": "IN_PROGRESS",
@@ -1088,7 +1072,7 @@
    "B09": "STRUCTURE_CREATED_FACTS_PENDING",
    "B10": "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING",
    "B11": "COMPLETED_LOADED_VERIFIED",
-   "B12": "COMPLETED_LOADED_VERIFIED"
+   "B12": "COMPLETED_LOADED_VERIFIED_DEPLOYED"
   },
   "completed_subtasks": [
    "完成跨模型家庭事件参与者与接触档案引用审计；外公外婆直接接触仅关联其到访贾村事件，不推断每次春节/暑假均在场。",
@@ -1120,7 +1104,8 @@
    "B12：并行日 179 事件/47 天/35 取舍/75 因果链（含跨分片因果）；知识来源渠道 101 条（课本/视频/朋友/自学/传闻/官方）；生活常识 55、交流 30、饮食 37、兴趣 21、地理 35。",
    "B12：日历扩展到 2026-12-31（9357 天）对齐近期事件；月度网格保持 2026-12-01；修复 monthly cutoff 误改。",
    "B12：定义检索→LLM→润色→落库→发送闭环与润色回答持久化契约（memory_type=ASSISTANT_RESPONSE、GROWTH、TOOL_OBSERVED、幂等、provenance），零迁移。",
-   "B12：loader 写因果链与 CONCURRENT_WITH 并行关系；修复并发关系 owner 校验 bug；二次执行全 0；完整 pytest 493 passed。"
+   "B12：loader 写因果链与 CONCURRENT_WITH 并行关系；修复并发关系 owner 校验 bug；二次执行全 0；完整 pytest 493 passed。",
+   "B12 生产部署：/data/amo-data-platform 升级到 main-34c0e36（无新迁移），日历 9327→9357，B12 加载（并行事件 179/因果链 75/CONCURRENT_WITH 255/画像 279）幂等，二次全 0；API ready、43 路由；覆盖账本 USER_CONFIRMED 保持 4。"
   ],
   "validation": {
    "passed": 481,
@@ -1180,8 +1165,8 @@
    "world/knowledge 端点目前只有静态契约测试，缺少 live HTTP+PG 集成测试。",
    "生产网络 amo_data_internal 实测 Internal=false，与仓库 compose 的 internal:true 声明存在配置漂移，待运维决定是否收敛。",
    "授权生成内容均为虚构设定（FICTIONAL_CANON），不能作为现实取证；如需现实版本须用户逐条确认来源。",
-   "B12 生产加载与检索验证（并行日/知识渠道/地理记录）待本次合并部署后执行。",
-   "Terminal/AstrBot 插件接入检索→LLM→润色回答闭环（独立显式步骤，见 E3）。"
+   "Terminal/AstrBot 插件接入检索→LLM→润色回答闭环（独立显式步骤，见 E3）。",
+   "Terminal/AstrBot 插件接入检索→LLM→润色回答闭环（独立显式步骤，见 E3 报告）。"
   ],
   "next_step": "提交并推送 B12，合并 main 后重建部署镜像并加载授权数据集（含并行日/知识渠道/地理），验证检索与幂等；随后按 E3 报告推进 Terminal 插件接入检索→润色回答闭环。",
   "independent_audit": {
@@ -1389,8 +1374,23 @@
     "skipped": 0,
     "scope": "fresh PostgreSQL 16, biography not loaded"
    },
-   "production_migration": "B12_LOAD_PENDING_AFTER_MERGE",
-   "note": "用户授权深化：并行日/因果链、知识来源渠道、地理、润色回答闭环（1024 项目）；日历对齐 2026-12-31；493 tests passed。"
+   "production_migration": "DEPLOYED_051_B12_IMAGE_main-34c0e36",
+   "note": "用户授权深化：并行日/因果链、知识来源渠道、地理、润色回答闭环（1024 项目）；日历对齐 2026-12-31；493 tests passed。",
+   "production": {
+    "location": "/data/amo-data-platform",
+    "deployed_commit": "34c0e36",
+    "image": "amo-cognitive-data:main-34c0e36",
+    "migrations": 51,
+    "calendar_days": 9357,
+    "timeline_events": 840,
+    "event_causality": 75,
+    "facts": 660,
+    "memory_items": 501,
+    "coverage_confirmed": 4,
+    "api_health": "ready",
+    "openapi_paths": 43,
+    "db_size": "59 MB"
+   }
   }
  ]
 }
