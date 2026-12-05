@@ -1918,13 +1918,14 @@ async def _bootstrap_canonical_fact_registry(
     *,
     owner_id,
     registry_seed: dict[str, Any],
-) -> tuple[int, int, int]:
+ ) -> tuple[int, int, int, int]:
     """Bind stable FACT-* references to canonical timeline events or context facts."""
     if registry_seed.get("subject") != "沈心沫":
         raise RuntimeError("canonical fact registry subject mismatch")
     created_rows = 0
     created_source_links = 0
     created_structured_facts = 0
+    created_acquisitions = 0
     for fact in registry_seed.get("facts", []):
         fact_ref = fact["fact_id"]
         source_refs = [item.strip() for item in (fact.get("source_ref") or "").split(";") if item.strip()]
@@ -2105,6 +2106,7 @@ async def _bootstrap_canonical_fact_registry(
                         acquisition_id, owner_id, source_id, learned_at, learned_precision,
                         acquisition_note, [source_ref],
                     )
+                    created_acquisitions += 1
                 link_id = await conn.fetchval(
                     """
                     INSERT INTO life_history_fact_source_links(
@@ -2118,7 +2120,7 @@ async def _bootstrap_canonical_fact_registry(
                     "Canonical context fact source link",
                 )
                 created_source_links += int(link_id is not None)
-    return created_rows, created_source_links, created_structured_facts
+    return created_rows, created_source_links, created_structured_facts, created_acquisitions
 
 
 async def _bootstrap_public_context_sources(
@@ -2750,6 +2752,7 @@ async def bootstrap_life_history(
         created["canonical_fact_registry_rows"] = canonical_fact_counts[0]
         created["canonical_fact_source_links"] = canonical_fact_counts[1]
         created["facts"] += canonical_fact_counts[2]
+        created["memory_acquisitions"] += canonical_fact_counts[3]
         public_context_seed = public_context_seed or json.loads(
             (ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8")
         )
