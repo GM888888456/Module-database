@@ -48,3 +48,33 @@ def test_monthly_grid_is_additive_and_bootstrapped():
     assert "len(months) != 312" in bootstrap
     assert "len(dimensions) != 18" in bootstrap
     assert "retrieval_points" in bootstrap
+
+
+def test_daily_calendar_covers_every_date_from_birth_through_age_25():
+    from datetime import date, timedelta
+
+    seed = json.loads((ROOT / "seed/life_history/shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8"))
+    calendar = seed["daily_calendar"]
+    start = date.fromisoformat(calendar["coverage_start"])
+    end = date.fromisoformat(calendar["coverage_end"])
+    assert start == date(2001, 5, 20)
+    assert end == date(2026, 5, 19)
+    assert (end - start).days + 1 == 9131
+    assert calendar["day_slots"] == 9131
+    assert len(calendar["daily_capture_channels"]) >= 10
+    assert any("节日" in rule or "假期" in rule for rule in calendar["rules"])
+
+
+def test_daily_calendar_separates_calendar_facts_from_personal_participation():
+    migration = (ROOT / "migrations/028_life_history_daily_calendar.sql").read_text(encoding="utf-8")
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "CREATE TABLE life_history_calendar_days" in migration
+    assert "CREATE TABLE life_history_day_event_links" in migration
+    assert "CREATE TABLE life_history_calendar_periods" in migration
+    assert "CREATE TABLE life_history_calendar_day_periods" in migration
+    assert "participation_status" in migration
+    assert "OFFICIAL_SOURCE" in migration
+    assert "_bootstrap_daily_calendar" in bootstrap
+    assert "date.fromisoformat(birth)" in bootstrap
+    assert "ON CONFLICT(owner_entity_id, calendar_date) DO NOTHING" in bootstrap
+    assert "calendar_periods" not in bootstrap or "no calendar dates are inferred" in bootstrap.lower()
