@@ -30,9 +30,9 @@ CREATE TABLE life_history_day_event_links (
     calendar_day_id uuid NOT NULL REFERENCES life_history_calendar_days(id),
     timeline_event_id uuid NOT NULL REFERENCES timeline_events(id),
     link_role text NOT NULL DEFAULT 'OCCURRED_ON'
-        CHECK (link_role IN ('OCCURRED_ON','STARTED_ON','ENDED_ON','ANNIVERSARY_OF','OBSERVED_ON')),
+        CHECK (link_role IN ('OCCURRED_ON','STARTED_ON','ENDED_ON','DURING','ANNIVERSARY_OF','OBSERVED_ON')),
     time_precision text NOT NULL DEFAULT 'DAY'
-        CHECK (time_precision IN ('DAY','MINUTE','SECOND','UNKNOWN')),
+        CHECK (time_precision IN ('DAY','DATETIME','UNKNOWN')),
     source_ref text NOT NULL,
     partition text NOT NULL DEFAULT 'GROWTH' CHECK (partition IN ('FOUNDATION','GROWTH')),
     visibility text NOT NULL DEFAULT 'PRIVATE' CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
