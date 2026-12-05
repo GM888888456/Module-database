@@ -48,3 +48,14 @@ The database now includes the 300 MB FOUNDATION / 700 MB GROWTH logical allocati
 This remains a **development checkpoint, not a production deployment**. The biography is intentionally incomplete: specific relatives, classmates, teachers, close friends, first shared book, hobbies, food preferences, cooking, daily habits, exact school dates, university course/lab details, company milestones and wedding execution details still require source-backed recollection. The next major integration step is wiring Terminal's chat-to-memory curation and topic-routed retrieval to these APIs. Do not deploy or run migrations against production until the migration plan, database role setup, backups and rollout are explicitly reviewed.
 
 See docs/ARCHITECTURE.md, docs/DATA_MODEL.md, docs/PLUGIN_INTEGRATION.md and docs/ROADMAP.md.
+
+
+## World model and autonomous knowledge cognition
+
+Development branch: `feature/shen-xinmo-world-model-cognition`, based on the life-history expansion branch. Migrations 018–020 add typed world profiles, acquisition routes, source registry, curriculum concepts, atomic claims, learner interpretations and learning logs. Initial acquisition routes cover geography, history, curriculum, core sciences, law, statistics, culture, computing, medicine fundamentals, engineering, philosophy, literature, climate and agriculture.
+
+The API exposes scoped endpoints for acquisition routes, source registration, world profiles, concepts, claims, interpretation revisions, learning logs and local concept/claim search. The Python SDK exposes corresponding methods. Search enforces visibility and excludes proposed, rejected and superseded candidates. World and knowledge records are append-only; corrections use superseding records. Foundation writes are bootstrap-protected and all records are included in the existing 300 MB / 700 MB storage accounting.
+
+The seed contains acquisition guidance only, not an invented world encyclopedia or autobiographical travel history. Acquired sources, claims and concepts are added incrementally with jurisdiction, time applicability and provenance. The LLM must synthesize evidence in its own voice, separate fact from inference and interpretation, preserve uncertainty, and never turn knowledge about a place into a claim of personal experience.
+
+This branch is still a development draft. CI and PostgreSQL 16 migration validation are required before any production migration or Terminal runtime integration.
