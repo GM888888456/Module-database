@@ -93,3 +93,16 @@ def test_empty_capture_slots_preserve_unknown_without_inventing_events():
 def test_holiday_calendar_does_not_prove_personal_participation():
     policy = load_doc()["calendar_and_public_context"]["personal_participation_rule"]
     assert "不能证明沈心沫参加" in policy
+
+
+def test_database_keeps_temporal_relations_out_of_the_causal_graph():
+    migration = (ROOT / "migrations/037_separate_temporal_event_relations.sql").read_text(encoding="utf-8")
+    assert "CREATE TABLE life_history_event_relations" in migration
+    assert "PRECEDES" in migration and "OVERLAPS" in migration
+    assert "temporal precedence graph cannot contain a directed cycle" in migration
+    assert "causal event graph cannot contain a directed cycle" in migration
+    causal_constraint = migration.split("ADD CONSTRAINT life_history_event_causality_relation_type_check", 1)[1]
+    assert "'PRECEDES'" not in causal_constraint.split("));", 1)[0]
+    assert "'OVERLAPS'" not in causal_constraint.split("));", 1)[0]
+    assert "legacy_causality_id" in migration
+    assert "legacy_metadata" in migration
