@@ -227,3 +227,17 @@ The schema, route handlers, SDK methods and tests are drafted on the world-model
 - [ ] Evaluate optional self-hosted embedding model without outbound query traffic.
 - [ ] Add Terminal UI for import, search, source preview and index health.
 - [ ] Run migrations and API tests on disposable PostgreSQL 16 before merge/deployment.
+
+
+
+## P4.13 — Local semantic retrieval
+- [x] Add an optional CPU-only sentence-transformers encoder that loads from a pre-provisioned local directory with network downloads disabled.
+- [x] Add a separate append-only pgvector table so semantic vectors never mutate source chunks.
+- [x] Add scoped batch indexing and cosine-neighbour search endpoints with explicit zero-LLM/zero-remote-fetch contracts.
+- [x] Keep semantic dependencies optional; lexical Jieba/FTS/trigram retrieval remains available independently.
+- [ ] Provision the BGE-small-zh-v1.5 model directory on the target host and validate model loading in offline mode.
+- [ ] Apply migration 026 against PostgreSQL 16 with pgvector installed.
+- [ ] Run semantic retrieval quality benchmarks against paraphrase and concept-level Chinese queries; tune hybrid lexical/vector ranking from measured results.
+- [ ] Run the full test suite and migration integration tests before merge/deployment.
+
+Semantic retrieval code is committed, but it is not operational until the model files and pgvector extension are provisioned and the migration is applied.
