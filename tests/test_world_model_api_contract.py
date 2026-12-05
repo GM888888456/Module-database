@@ -5,6 +5,8 @@ import pytest
 from pydantic import ValidationError
 
 from amo_data.main import app
+from amo_data.auth import Principal
+from amo_data.permissions import resolve_read_visibility
 from amo_data.world_routes import KnowledgeClaimCreate, WorldProfileCreate
 
 
@@ -82,3 +84,62 @@ def test_world_model_migrations_are_ordered_and_budgeted():
     migration = (ROOT / "migrations/018_world_model_knowledge_cognition.sql").read_text(encoding="utf-8")
     assert "account_knowledge_storage" in migration
     assert "partition text NOT NULL DEFAULT 'GROWTH'" in migration
+
+
+
+def test_knowledge_retrieval_keeps_evidence_world_and_interpretation_layers_separate():
+    source = (ROOT / "src/amo_data/world_routes.py").read_text(encoding="utf-8")
+    search = source[source.index('@router.get("/knowledge/search")'):]
+    for record_type in (
+        "'CONCEPT' AS record_type",
+        "'CLAIM' AS record_type",
+        "'SOURCE' AS record_type",
+        "'WORLD_PROFILE' AS record_type",
+        "'INTERPRETATION' AS record_type",
+        "'ACQUISITION_ROUTE' AS record_type",
+    ):
+        assert record_type in search
+    assert "verification = ANY($3::text[])" in search
+    assert "SOURCE_METADATA_UNVERIFIED" in search
+    assert "evidence_claim_ids" in search
+
+
+def test_acquisition_route_reads_apply_the_callers_visibility_envelope():
+    source = (ROOT / "src/amo_data/world_routes.py").read_text(encoding="utf-8")
+    route = source[source.index('@router.get("/knowledge/acquisition-routes")'):
+                   source.index('@router.post("/knowledge/sources")')]
+    assert "resolve_read_visibility" in route
+    assert "visibility = ANY($2::text[])" in route
+
+
+def test_group_scope_never_reads_private_or_relationship_knowledge():
+    principal = Principal(
+        id="00000000-0000-0000-0000-000000000001",
+        code="test",
+        principal_type="SERVICE",
+        scopes=frozenset({
+            "data:read:private",
+            "data:read:relationship",
+            "data:read:group",
+        }),
+    )
+    group_visibility = set(resolve_read_visibility(principal, scope_type="GROUP"))
+    private_visibility = set(resolve_read_visibility(principal, scope_type="PRIVATE"))
+    assert group_visibility == {"GROUP", "PUBLIC"}
+    assert "PRIVATE" in private_visibility
+    assert "RELATIONSHIP" in private_visibility
+    assert "GROUP" not in private_visibility
+
+
+def test_learning_protocol_requires_reading_and_own_voice_teach_back():
+    protocol = (ROOT / "docs/KNOWLEDGE_LEARNING_PROTOCOL.md").read_text(encoding="utf-8")
+    for requirement in (
+        "Read sources rather than copy them",
+        "Demonstrate understanding before answering",
+        "Explain simply",
+        "Give an example",
+        "Check a boundary",
+        "Never claim",
+        "UNRESOLVED",
+    ):
+        assert requirement in protocol
