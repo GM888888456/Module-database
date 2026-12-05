@@ -405,99 +405,6 @@
       }
     },
     {
-      "event_id": "EXP-009",
-      "title": "求学阶段学习成绩很好",
-      "domain": "EDUCATION_PERFORMANCE",
-      "life_stage": "UNKNOWN",
-      "time": {
-        "precision": "UNKNOWN",
-        "start": null,
-        "end": null
-      },
-      "participants": [
-        "沈心沫"
-      ],
-      "summary": "沈心沫在求学阶段学习成绩很好。",
-      "verification": "USER_CONFIRMED",
-      "source_ref": "conversation:2026-12-04",
-      "source_seed_ref": "seed/life_history/shen_xinmo.json#education",
-      "unknowns": [
-        "具体分数和排名",
-        "各学校、各学期的成绩差异",
-        "是否获得过奖项或荣誉"
-      ],
-      "revision": 1,
-      "visibility": "PRIVATE",
-      "first_person_recollection": {
-        "status": "UNKNOWN",
-        "text": null
-      },
-      "scene": {
-        "status": "UNKNOWN",
-        "time_of_day": null,
-        "location": null,
-        "people_present": [],
-        "activity": null,
-        "sensory_details": {
-          "status": "UNKNOWN",
-          "visual": null,
-          "sound": null,
-          "smell": null,
-          "touch": null,
-          "taste": null
-        }
-      },
-      "emotional_context": {
-        "status": "UNKNOWN",
-        "emotions": [],
-        "intensity": null,
-        "trigger": null
-      },
-      "personal_meaning": {
-        "status": "UNKNOWN",
-        "text": null
-      },
-      "before_after": {
-        "before": {
-          "status": "UNKNOWN",
-          "text": null
-        },
-        "after": {
-          "status": "UNKNOWN",
-          "text": null
-        }
-      },
-      "artifacts": [],
-      "related_event_ids": [],
-      "knowledge_acquisition": {
-        "recorded_in_project_at": "2026-12-05",
-        "source_conversation_date": "2026-12-04",
-        "channel": "CHAT_MESSAGE",
-        "informant": "墨辞烟",
-        "perspective": "SECOND_HAND",
-        "is_subject_first_person_recollection": false,
-        "source_ref": "conversation:2026-12-04",
-        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
-        "asserted_as": "USER_SUPPLIED_CANON",
-        "informant_role": "SPOUSE",
-        "informant_witness_status": "UNKNOWN"
-      },
-      "people_roles": [
-        {
-          "name": "沈心沫",
-          "role": "SUBJECT",
-          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
-          "verification": "USER_CONFIRMED",
-          "source_ref": "conversation:2026-12-04"
-        }
-      ],
-      "causality": {
-        "status": "NOT_ESTABLISHED",
-        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
-        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
-      }
-    },
-    {
       "event_id": "EXP-005",
       "title": "日语达到熟练程度",
       "domain": "LANGUAGE_LEARNING",
@@ -888,10 +795,780 @@
         "status": "NOT_ESTABLISHED",
         "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
         "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      },
+      "event_kind": "COMPOUND_SUMMARY",
+      "component_event_ids": [
+        "EXP-015",
+        "EXP-016"
+      ]
+    },
+    {
+      "event_id": "EXP-009",
+      "title": "求学阶段学习成绩很好",
+      "domain": "EDUCATION_PERFORMANCE",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫在求学阶段学习成绩很好。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education",
+      "unknowns": [
+        "具体分数和排名",
+        "各学校、各学期的成绩差异",
+        "是否获得过奖项或荣誉"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
+    },
+    {
+      "event_id": "EXP-010",
+      "title": "出生",
+      "domain": "IDENTITY_AND_LIFE_ORIGIN",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "DAY",
+        "start": "2001-05-20",
+        "end": "2001-05-20",
+        "age_year": 0
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫出生于2001年5月20日。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#subject.birth_date",
+      "unknowns": [
+        "出生时刻",
+        "出生医院或具体地点",
+        "接生与照料人员"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      }
+    },
+    {
+      "event_id": "EXP-011",
+      "title": "在贵州德江县复兴镇贾村村成长",
+      "domain": "FAMILY_HOME_AND_CULTURAL_BACKGROUND",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫的出生/成长地为贵州省铜仁市德江县复兴镇贾村村；土家族，普通家庭，独生女。该条是成长背景锚点，不代表每一天都居住在该地。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#subject.birthplace_and_home_village",
+      "unknowns": [
+        "父母及祖辈姓名",
+        "三代亲属与旁系亲缘",
+        "家庭住房和居住变化",
+        "主要照料者及家庭日常"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "location": "贵州省铜仁市德江县复兴镇贾村村"
+    },
+    {
+      "event_id": "EXP-012",
+      "title": "就读梅子小学",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "PRIMARY",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫曾就读梅子小学；具体入学、毕业年月及各学期班级尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[0]",
+      "unknowns": [
+        "入学和毕业年月",
+        "各学期班级与班主任",
+        "任课老师、同桌、同学、闺蜜",
+        "校园活动、学习细节和日常生活"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "institution": "梅子小学"
+    },
+    {
+      "event_id": "EXP-013",
+      "title": "就读复兴中学",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "MIDDLE",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫曾就读复兴中学；初中毕业后继续升入铜仁一中读高中。具体入学、毕业年月及班级尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[1]",
+      "unknowns": [
+        "入学和毕业年月",
+        "各学期班级与班主任",
+        "任课老师、同桌、同学、闺蜜",
+        "初中阶段具体事件和升学准备"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "institution": "复兴中学"
+    },
+    {
+      "event_id": "EXP-014",
+      "title": "就读铜仁一中",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "HIGH",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫曾就读铜仁一中；用户确认她求学阶段学习成绩很好。具体入学、毕业年月、班级及成绩数据尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[2]",
+      "unknowns": [
+        "入学和毕业年月",
+        "班级、班主任、任课老师、同桌、同学和闺蜜",
+        "成绩、排名、优势学科、竞赛与奖项",
+        "高中生活、升学准备和毕业经历"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "institution": "铜仁一中"
+    },
+    {
+      "event_id": "EXP-015",
+      "title": "25岁回国",
+      "domain": "RETURN_TO_HOME_COUNTRY",
+      "life_stage": "EARLY_ADULT",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null,
+        "age_year": 25
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫在25岁时回国；具体日期、出发地、抵达地点和回国原因尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-005",
+      "unknowns": [
+        "回国具体日期",
+        "出发城市与抵达城市",
+        "回国原因与决定过程",
+        "同行者、抵达场景及后续安排"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      }
+    },
+    {
+      "event_id": "EXP-016",
+      "title": "与墨辞烟结婚并举行完整中式婚礼",
+      "domain": "MARRIAGE",
+      "life_stage": "EARLY_ADULT",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null,
+        "age_year": 25
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "summary": "沈心沫在25岁时与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。具体登记日期、婚礼日期地点、宾客和实际仪式执行情况尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-005",
+      "unknowns": [
+        "结婚登记日期和地点",
+        "婚礼日期与地点",
+        "双方家庭成员及宾客名单",
+        "实际举行的仪式、流程、服饰、宴席与影像记录"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "SPOUSE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
       }
     }
   ],
-  "event_count": 9,
+  "event_count": 16,
   "integrity_rules": [
     "本索引仅汇总现有已确认种子，不得将未知细节补写为事实。",
     "时间精度UNKNOWN表示时间尚未定位；不得按生日、常见学制或年龄倒推具体年份。",
@@ -906,7 +1583,11 @@
     "用户提供的世界设定或人生信息不等于沈心沫本人亲历叙述；除非另有本人回忆证据，first_person_recollection保持UNKNOWN。",
     "人物参与角色必须与source_ref绑定；参与者不等于见证者，见证者不等于信息提供者。",
     "事件关系图允许记录共同背景和教育顺序；因果字段在证据不足时必须为NOT_ESTABLISHED。",
-    "事件的先后关系、同时发生、组织归属、人物关系和因果关系使用不同relation类型。"
+    "事件的先后关系、同时发生、组织归属、人物关系和因果关系使用不同relation类型。",
+    "教育经历的学校名称已确认，但入学/毕业日期、班级和人物名册未知；学校出现在事件索引不代表日期已定位。",
+    "合并摘要事件必须通过component_event_ids指向拆分事件；检索时优先展示原子事件，摘要只用于概览，避免重复计数。",
+    "出生日期可使用DAY精度；学校阶段和成长背景不得按常见学制推算日期。",
+    "25岁回国与25岁结婚拆为两个独立事件；用户确认的先后顺序不构成因果关系。"
   ],
   "retrieval_hints": {
     "童年": "EXP-001;EXP-002",
@@ -916,7 +1597,14 @@
     "婚姻": "EXP-001;EXP-008",
     "共同阅读": "EXP-002",
     "成绩": "EXP-009",
-    "学习": "EXP-003;EXP-004;EXP-009"
+    "学习": "EXP-003;EXP-004;EXP-009",
+    "出生": "EXP-010",
+    "家乡与家庭背景": "EXP-011",
+    "小学": "EXP-012",
+    "初中": "EXP-013;EXP-003",
+    "高中": "EXP-014;EXP-003",
+    "回国": "EXP-015",
+    "结婚与婚礼": "EXP-016;EXP-008"
   },
   "event_relation_graph": {
     "purpose": "连接已确认经历，同时严格区分时间先后、共同背景、组织归属和因果关系。",
@@ -975,6 +1663,94 @@
         "verification": "USER_CONFIRMED",
         "source_ref": "conversation:2026-12-05",
         "note": "童年相识与25岁结婚属于同一关系历程的早期与后期锚点；中间发展过程未知。"
+      },
+      {
+        "from": "EXP-010",
+        "to": "EXP-011",
+        "relation": "BIOGRAPHICAL_ORIGIN_CONTEXT",
+        "direction": "DIRECTED",
+        "temporal_order": "BIRTH_PRECEDES_GROWING_UP_CONTEXT",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "note": "出生与成长背景的生命史关联，不将出生地推导为全程居住地。"
+      },
+      {
+        "from": "EXP-011",
+        "to": "EXP-012",
+        "relation": "LIFE_CONTEXT",
+        "direction": "DIRECTED",
+        "temporal_order": "ORDER_NOT_DATED",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "note": "家乡成长背景与小学经历相关联；具体居住及入学时间未知。"
+      },
+      {
+        "from": "EXP-012",
+        "to": "EXP-013",
+        "relation": "EDUCATION_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "AFTER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "note": "教育经历顺序已确认，具体入学和毕业日期未知。"
+      },
+      {
+        "from": "EXP-013",
+        "to": "EXP-014",
+        "relation": "EDUCATION_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "AFTER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "note": "初中后继续高中；不推断分流的原因。"
+      },
+      {
+        "from": "EXP-014",
+        "to": "EXP-004",
+        "relation": "EDUCATION_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "AFTER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "note": "高中后进入御茶水女子大学的教育阶段顺序；具体年份未知。"
+      },
+      {
+        "from": "EXP-008",
+        "to": "EXP-015",
+        "relation": "COMPOUND_SUMMARY_COMPONENT",
+        "direction": "DIRECTED",
+        "temporal_order": "SAME_AGE_25_ARC",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "EXP-008是回国与结婚的合并摘要；EXP-015拆分为独立回国节点。"
+      },
+      {
+        "from": "EXP-008",
+        "to": "EXP-016",
+        "relation": "COMPOUND_SUMMARY_COMPONENT",
+        "direction": "DIRECTED",
+        "temporal_order": "SAME_AGE_25_ARC",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "EXP-008是回国与结婚的合并摘要；EXP-016拆分为独立婚姻节点。"
+      },
+      {
+        "from": "EXP-015",
+        "to": "EXP-016",
+        "relation": "EVENT_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "RETURN_BEFORE_MARRIAGE",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "用户描述的事件顺序为先回国、后结婚；不推断回国是结婚的原因。"
       }
     ],
     "prohibited_inference": [
@@ -1010,7 +1786,7 @@
       "LLM推断只能作为候选，不得作为事实来源",
       "来源冲突并存并保留，不覆盖原始说法"
     ],
-    "current_scope": "本文件现有9条经历均来自用户聊天明确陈述；它们不是沈心沫本人第一人称回忆记录。",
+    "current_scope": "当前16条已确认经历/背景锚点均来自用户聊天提供；它们不是沈心沫本人第一人称回忆记录。",
     "source_policy": [
       "当前9条经历的直接来源是墨辞烟提供的聊天信息；在沈心沫视角下属于SECOND_HAND来源，不得伪装成SUBJECT_FIRST_PERSON。",
       "墨辞烟作为信息提供者不自动等于事件见证者；informant_witness_status保持UNKNOWN，除非用户明确说明亲历或见证。",
