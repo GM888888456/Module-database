@@ -10,7 +10,7 @@
       "event_id": "EXP-001",
       "title": "与墨辞烟青梅竹马、一起长大",
       "domain": "RELATIONSHIPS",
-      "life_stage": "CHILDHOOD",
+      "life_stage": "UNKNOWN",
       "time": {
         "precision": "UNKNOWN",
         "start": null,
@@ -34,7 +34,7 @@
       "event_id": "EXP-002",
       "title": "与墨辞烟共同阅读",
       "domain": "READING_AND_RELATIONSHIPS",
-      "life_stage": "CHILDHOOD_TO_SCHOOL_AGE",
+      "life_stage": "UNKNOWN",
       "time": {
         "precision": "UNKNOWN",
         "start": null,
@@ -58,7 +58,7 @@
       "event_id": "EXP-003",
       "title": "初中毕业后分别升学",
       "domain": "EDUCATION_AND_RELATIONSHIPS",
-      "life_stage": "MIDDLE_TO_HIGH_TRANSITION",
+      "life_stage": "MIDDLE",
       "time": {
         "precision": "TERM",
         "start": null,
@@ -131,7 +131,7 @@
       "event_id": "EXP-006",
       "title": "创办智慧幻方科技集团",
       "domain": "ENTREPRENEURSHIP",
-      "life_stage": "POST_UNIVERSITY_OR_UNKNOWN",
+      "life_stage": "UNKNOWN",
       "time": {
         "precision": "UNKNOWN",
         "start": null,
@@ -180,7 +180,7 @@
       "event_id": "EXP-008",
       "title": "25岁回国并与墨辞烟结婚",
       "domain": "MARRIAGE_AND_LIFE_TURNING_POINT",
-      "life_stage": "AGE_25",
+      "life_stage": "EARLY_ADULT",
       "time": {
         "precision": "DAY",
         "start": null,
@@ -209,7 +209,8 @@
     "时间精度UNKNOWN表示时间尚未定位；不得按生日、常见学制或年龄倒推具体年份。",
     "教育经历、语言能力和职业身份分别建档，不自动推导具体课程、技术栈、奖项或工作成果。",
     "婚礼风格已确认，不代表提案中的每一个传统仪式均已被证实实际举行。",
-    "用户新增细节时创建新事件或追加版本，不覆盖原始来源。"
+    "用户新增细节时创建新事件或追加版本，不覆盖原始来源。",
+    "life_stage 必须使用 amo_data 的统一枚举；若不能准确映射，使用 UNKNOWN，不自造阶段标签。"
   ],
   "retrieval_hints": {
     "童年": "EXP-001;EXP-002",
