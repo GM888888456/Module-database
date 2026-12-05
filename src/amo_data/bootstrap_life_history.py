@@ -1913,6 +1913,212 @@ async def _bootstrap_life_history_reference_indexes(
 
 
 
+async def _bootstrap_canonical_fact_registry(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    registry_seed: dict[str, Any],
+) -> tuple[int, int]:
+    """Bind stable FACT-* references to canonical timeline events or context facts."""
+    if registry_seed.get("subject") != "沈心沫":
+        raise RuntimeError("canonical fact registry subject mismatch")
+    created_rows = 0
+    created_source_links = 0
+    for fact in registry_seed.get("facts", []):
+        fact_ref = fact["fact_id"]
+        source_refs = split_refs(fact.get("source_ref"))
+        if not source_refs:
+            raise RuntimeError(f"canonical fact has no source reference: {fact_ref}")
+        event_ref = fact.get("source_event_id")
+        timeline_event_id = None
+        fact_id = None
+        if event_ref:
+            event_row = await conn.fetchrow(
+                """
+                SELECT id FROM timeline_events
+                WHERE owner_entity_id=$1 AND details->>'seed_event_id'=$2
+                """,
+                owner_id, event_ref,
+            )
+            if event_row is None:
+                raise RuntimeError(f"canonical fact event target is missing: {fact_ref}")
+            timeline_event_id = event_row["id"]
+        else:
+            # Context-only canonical facts have no event; give each one a stable
+            # structured facts row rather than collapsing distinct attributes.
+            fact_id = uuid5(NAMESPACE_URL, f"amo:canonical-context-fact:{owner_id}:{fact_ref}")
+            value = {
+                "canonical_fact_ref": fact_ref,
+                "title": fact.get("title", ""),
+                "summary": fact.get("summary", ""),
+                "classification": fact.get("classification", ""),
+                "fact_nature": fact.get("fact_nature", ""),
+                "source_seed_ref": fact.get("source_seed_ref"),
+                "source_refs": source_refs,
+                "knowledge_holder": fact.get("knowledge_holder", "UNKNOWN"),
+                "acquisition_context": fact.get("acquisition_context", "UNKNOWN"),
+                "fact_payload": fact,
+            }
+            existing_fact = await conn.fetchrow(
+                "SELECT id,object_value,verification,partition,source_ref FROM facts WHERE id=$1",
+                fact_id,
+            )
+            if existing_fact:
+                if (
+                    _load_jsonb(existing_fact["object_value"]) != value
+                    or existing_fact["verification"] != "CONFIRMED_BY_USER"
+                    or existing_fact["partition"] != "GROWTH"
+                    or existing_fact["source_ref"] != source_refs[0]
+                ):
+                    raise RuntimeError(f"canonical context fact drift requires reviewed revision: {fact_ref}")
+            else:
+                await conn.execute(
+                    """
+                    INSERT INTO facts(
+                        id,subject_id,predicate,object_value,domain,partition,visibility,
+                        mutability,verification,source_type,source_ref
+                    ) VALUES ($1,$2,'canonical_context_fact',$3::jsonb,$4,'GROWTH',
+                              'PRIVATE','APPEND_ONLY','CONFIRMED_BY_USER',
+                              'CANONICAL_FACT_REGISTRY',$5)
+                    """,
+                    fact_id, owner_id, _dump(value), fact["domain"], source_refs[0],
+                )
+
+        payload = fact
+        verification = "CONFIRMED_BY_USER" if fact.get("verification") == "USER_CONFIRMED" else fact.get("verification", "UNKNOWN")
+        existing_ref = await conn.fetchrow(
+            """
+            SELECT id,source_event_ref,timeline_event_id,fact_id,fact_payload,
+                   source_refs,verification,knowledge_holder,acquisition_context,
+                   partition,visibility,mutability
+            FROM life_history_canonical_fact_registry
+            WHERE owner_entity_id=$1 AND canonical_fact_ref=$2
+            """,
+            owner_id, fact_ref,
+        )
+        expected = {
+            "source_event_ref": event_ref,
+            "timeline_event_id": timeline_event_id,
+            "fact_id": fact_id,
+            "fact_payload": payload,
+            "source_refs": source_refs,
+            "verification": verification,
+            "knowledge_holder": fact.get("knowledge_holder", "UNKNOWN"),
+            "acquisition_context": fact.get("acquisition_context", "UNKNOWN"),
+            "partition": "GROWTH",
+            "visibility": "PRIVATE",
+            "mutability": "APPEND_ONLY",
+        }
+        if existing_ref:
+            actual = dict(existing_ref)
+            actual["fact_payload"] = _load_jsonb(actual["fact_payload"])
+            actual["source_refs"] = list(actual["source_refs"] or [])
+            if any(actual[key] != value for key, value in expected.items()):
+                raise RuntimeError(f"canonical fact identity drift requires reviewed revision: {fact_ref}")
+        else:
+            registry_id = uuid5(NAMESPACE_URL, f"amo:canonical-fact-registry:{owner_id}:{fact_ref}")
+            await conn.execute(
+                """
+                INSERT INTO life_history_canonical_fact_registry(
+                    id,owner_entity_id,canonical_fact_ref,source_event_ref,timeline_event_id,
+                    fact_id,fact_payload,source_refs,verification,knowledge_holder,
+                    acquisition_context,partition,visibility,mutability
+                ) VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,
+                          'GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                registry_id, owner_id, fact_ref, event_ref, timeline_event_id,
+                fact_id, _dump(payload), source_refs, verification,
+                fact.get("knowledge_holder", "UNKNOWN"),
+                fact.get("acquisition_context", "UNKNOWN"),
+            )
+            created_rows += 1
+
+        if fact_id is not None:
+            for source_ref in source_refs:
+                source_row = await conn.fetchrow(
+                    """
+                    SELECT id FROM life_history_knowledge_sources
+                    WHERE owner_entity_id=$1 AND source_ref=$2
+                    """,
+                    owner_id, source_ref,
+                )
+                if source_row is None:
+                    raise RuntimeError(f"canonical context fact source is missing: {fact_ref}:{source_ref}")
+                source_id = source_row["id"]
+                date_text = source_ref.removeprefix("conversation:")
+                try:
+                    source_date = date.fromisoformat(date_text)
+                    learned_at = datetime.combine(source_date, time.min, tzinfo=timezone.utc)
+                    learned_precision = "DAY"
+                except ValueError:
+                    learned_at = None
+                    learned_precision = "UNKNOWN"
+                acquisition_note = (
+                    f"项目从{date_text}用户聊天记录获知规范背景事实{fact_ref}：{fact['title']}；"
+                    "提供者是否亲历或见证未知。"
+                )
+                acquisition_id = uuid5(
+                    NAMESPACE_URL,
+                    f"amo:canonical-context-acquisition:{owner_id}:{fact_ref}:{source_ref}",
+                )
+                existing_acquisition = await conn.fetchrow(
+                    """
+                    SELECT id,acquisition_channel,perspective,learned_at,learned_at_precision,
+                           acquisition_note,source_refs,verification,knowledge_holder,
+                           acquisition_context
+                    FROM life_history_memory_acquisitions
+                    WHERE owner_entity_id=$1 AND source_id=$2
+                      AND acquisition_channel IN ('CHAT_MESSAGE','USER_SUPPLIED_ACCOUNT')
+                      AND source_refs=$3::text[] AND acquisition_note=$4
+                    """,
+                    owner_id, source_id, [source_ref], acquisition_note,
+                )
+                if existing_acquisition:
+                    acquisition_id = existing_acquisition["id"]
+                    if (
+                        existing_acquisition["perspective"] != "SECOND_HAND"
+                        or existing_acquisition["learned_at"] != learned_at
+                        or existing_acquisition["learned_at_precision"] != learned_precision
+                        or existing_acquisition["verification"] != "CONFIRMED_BY_USER"
+                        or existing_acquisition["knowledge_holder"] != "PROJECT"
+                        or existing_acquisition["acquisition_context"] != "PROJECT_INGESTION"
+                    ):
+                        raise RuntimeError(f"canonical context acquisition drift: {fact_ref}:{source_ref}")
+                else:
+                    await conn.execute(
+                        """
+                        INSERT INTO life_history_memory_acquisitions(
+                            id,owner_entity_id,source_id,acquisition_channel,perspective,
+                            learned_at,learned_at_precision,informant_role,
+                            original_event_time_known,acquisition_note,source_excerpt,
+                            source_location,source_refs,verification,confidence,
+                            partition,visibility,mutability,knowledge_holder,
+                            acquisition_context,knowledge_holder_note
+                        ) VALUES ($1,$2,$3,'USER_SUPPLIED_ACCOUNT','SECOND_HAND',$4,$5,
+                                  'PROJECT_SOURCE_CONTRIBUTOR',false,$6,'','',$7,
+                                  'CONFIRMED_BY_USER',NULL,'GROWTH','PRIVATE','APPEND_ONLY',
+                                  'PROJECT','PROJECT_INGESTION',
+                                  '项目从用户对话获知规范背景事实；不表示沈心沫本人当时知道该信息。')
+                        """,
+                        acquisition_id, owner_id, source_id, learned_at, learned_precision,
+                        acquisition_note, [source_ref],
+                    )
+                link_id = await conn.fetchval(
+                    """
+                    INSERT INTO life_history_fact_source_links(
+                        owner_entity_id,fact_id,acquisition_id,support_role,claim_scope,
+                        notes,partition,visibility,mutability
+                    ) VALUES ($1,$2,$3,'SUPPORTS',$4,$5,'GROWTH','PRIVATE','APPEND_ONLY')
+                    ON CONFLICT(fact_id,acquisition_id,support_role) DO NOTHING
+                    RETURNING id
+                    """,
+                    owner_id, fact_id, acquisition_id, fact_ref,
+                    "Canonical context fact source link",
+                )
+                created_source_links += int(link_id is not None)
+    return created_rows, created_source_links
+
+
 async def _bootstrap_public_context_sources(
     conn: asyncpg.Connection,
     *,
