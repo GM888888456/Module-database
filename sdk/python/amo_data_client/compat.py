@@ -224,7 +224,19 @@ class KnowledgeLink:
             for item in items:
                 title = str(item.get("title") or "").strip()
                 body = str(item.get("body") or "").strip()
-                line = (title + ": " + body).strip(": ")
+                verification = str(item.get("verification") or "UNCONFIRMED")
+                status_label = {
+                    "CONFIRMED_BY_USER": "[已确认]",
+                    "CONFIRMED_BY_ADMIN": "[管理员确认]",
+                    "OBSERVED": "[来源观察]",
+                    "UNCONFIRMED": "[待核验]",
+                    "INFERRED": "[推断]",
+                    "PROPOSED": "[提议]",
+                }.get(verification, "[待核验]")
+                source_ref = str(item.get("source_ref") or "").strip()
+                line = (status_label + " " + title + ": " + body).strip(": ")
+                if source_ref:
+                    line += "（来源：" + source_ref[:80] + "）"
                 if not line:
                     continue
                 remaining = max(0, int(budget_chars) - used)
