@@ -11,15 +11,23 @@ def test_canonical_registry_preserves_all_source_records_and_provenance():
     registry = json.loads((LIFE / "canonical_fact_registry.json").read_text(encoding="utf-8"))
     source_ids = {event["event_id"] for event in ledger["events"]}
     facts = registry["facts"]
-    assert len(facts) == len(source_ids) == 16
-    assert {fact["source_event_id"] for fact in facts} == source_ids
-    for fact in facts:
+    event_facts = [fact for fact in facts if fact["source_event_id"] is not None]
+    context_facts = [fact for fact in facts if fact["source_event_id"] is None]
+    assert len(facts) == 19
+    assert len(event_facts) == len(source_ids) == 16
+    assert len(context_facts) == 3
+    assert {fact["source_event_id"] for fact in event_facts} == source_ids
+    for fact in event_facts:
         source = next(event for event in ledger["events"] if event["event_id"] == fact["source_event_id"])
         assert fact["source_ref"] == source["source_ref"]
         assert fact["source_seed_ref"] == source["source_seed_ref"]
         assert fact["verification"] == source["verification"]
         assert fact["time"] == source["time"]
         assert fact["fact_id"].startswith("FACT-")
+    assert {fact["fact_id"] for fact in context_facts} == {
+        "FACT-CONTEXT-001", "FACT-CONTEXT-002", "FACT-CONTEXT-003"
+    }
+    assert all(fact["knowledge_holder"] == "PROJECT" for fact in context_facts)
 
 
 def test_registry_separates_events_attributes_stages_and_composites():
