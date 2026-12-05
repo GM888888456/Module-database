@@ -68,3 +68,10 @@ def test_memory_source_projection_preserves_retrieval_method_and_limitations():
     assert "'source_date', ks.source_date" in route
     assert "'accessed_at', ks.accessed_at" in route
     assert "'content_hash', ks.content_hash" in route
+
+
+def test_daily_event_route_exposes_anchor_and_compound_record_identity():
+    route = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert "'confirmed_anchor_ids', COALESCE(e.details->'confirmed_anchor_ids'" in route
+    assert "'event_kind', e.details->>'event_kind'" in route
+    assert "'component_event_ids', COALESCE(e.details->'component_event_ids'" in route
