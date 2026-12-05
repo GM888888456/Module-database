@@ -786,6 +786,10 @@ async def _bootstrap_daily_calendar(
     if calendar_config.get("day_slots") != expected_days:
         raise RuntimeError("daily calendar day_slots does not match its inclusive date range")
     source_ref = "seed:shen_xinmo_daily_calendar:v2"
+    before_count = await conn.fetchval(
+        "SELECT count(*) FROM life_history_calendar_days WHERE owner_entity_id = $1",
+        owner_id,
+    )
     rows = []
     current = birth_date
     day_order = 0
@@ -849,7 +853,7 @@ async def _bootstrap_daily_calendar(
             "daily calendar index drift detected; an existing index may contain dates beyond "
             "the revised memory cutoff. Review and migrate those rows explicitly before rerunning."
         )
-    return len(rows)
+    return max(0, persisted["total"] - int(before_count or 0))
 
 
 async def _bootstrap_calendar_sources(
@@ -1685,7 +1689,8 @@ async def _bootstrap_public_context_sources(
             """
             SELECT id, source_id, acquisition_channel, perspective, learned_at,
                    learned_at_precision, acquisition_note, source_excerpt,
-                   source_location, source_refs, verification
+                   source_location, source_refs, verification, knowledge_holder,
+                   acquisition_context, knowledge_holder_note
             FROM life_history_memory_acquisitions
             WHERE id = $1
             """,
@@ -1702,6 +1707,9 @@ async def _bootstrap_public_context_sources(
                 or existing_acquisition["source_location"] != source_location
                 or list(existing_acquisition["source_refs"] or []) != acquisition_refs
                 or existing_acquisition["verification"] != "OBSERVED"
+                or existing_acquisition["knowledge_holder"] != "PROJECT"
+                or existing_acquisition["acquisition_context"] != "PROJECT_INGESTION"
+                or existing_acquisition["knowledge_holder_note"] != "项目通过网页检索并打开页面获得公开信息；不表示沈心沫本人曾搜索、阅读或知道该信息。"
             ):
                 raise RuntimeError(f"public knowledge acquisition drift requires reviewed revision: {source_key}")
         else:
@@ -1712,14 +1720,17 @@ async def _bootstrap_public_context_sources(
                     learned_at, learned_at_precision, informant_entity_id, informant_role,
                     original_event_time_known, acquisition_note, source_excerpt,
                     source_location, source_refs, verification, confidence,
-                    partition, visibility, mutability
+                    partition, visibility, mutability, knowledge_holder,
+                    acquisition_context, knowledge_holder_note
                 ) VALUES (
                     $1,$2,$3,'WEB_SEARCH','PUBLIC_INFORMATION',$4,'DAY',NULL,'',
-                    false,$5,$6,$7,$8,'OBSERVED',NULL,'GROWTH','PRIVATE','APPEND_ONLY'
+                    false,$5,$6,$7,$8,'OBSERVED',NULL,'GROWTH','PRIVATE','APPEND_ONLY',
+                    'PROJECT','PROJECT_INGESTION',$9
                 )
                 """,
                 acquisition_id, owner_id, source_id, accessed_at, acquisition_note,
                 claims_excerpt, source_location, acquisition_refs,
+                "项目通过网页检索并打开页面获得公开信息；不表示沈心沫本人曾搜索、阅读或知道该信息。",
             )
             created_acquisitions += 1
 
@@ -1790,7 +1801,9 @@ async def bootstrap_life_history(
         "personality_traits": 0,
         "timeline_events": 0, "event_people": 0, "event_time_bounds": 0,
         "knowledge_sources": 0, "memory_acquisitions": 0,
-        "event_source_links": 0, "event_relations": 0,
+        "event_source_links": 0, "event_relations": 0, "day_event_links": 0,
+        "monthly_periods": 0, "retrieval_points": 0, "daily_calendar_days": 0,
+        "calendar_sources": 0,
     }
     async with conn.transaction():
         subject = seed["subject"]
