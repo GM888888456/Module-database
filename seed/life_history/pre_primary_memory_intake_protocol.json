@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "record_kind": "PRE_PRIMARY_MEMORY_INTAKE_AND_PROVENANCE_PROTOCOL",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "B01_PRE_PRIMARY",
+    "birth_date": "2001-05-20",
+    "age_window_end": "2007-05-19",
+    "coverage": "0–5岁"
+  },
+  "purpose": "将后续聊天回忆、本人回忆、他人讲述、文档影像和公开资料安全导入既有证据融合、事件编排、实体图及检索体系；本协议本身不新增个人经历。",
+  "authority_refs": {
+    "canonical_facts": "seed/life_history/canonical_fact_registry.json",
+    "evidence": "seed/life_history/multi_source_evidence_fusion.json",
+    "events": "seed/life_history/temporal_event_orchestration_graph.json",
+    "entities": "seed/life_history/unified_entity_identity_relationship_graph.json",
+    "retrieval": "seed/life_history/memory_retrieval_recall_engine.json",
+    "capture_matrix": "seed/life_history/stages/pre_primary_capture_matrix.json",
+    "geospatial": "seed/life_history/geospatial_place_context_capture.json"
+  },
+  "intake_channels": [
+    "USER_CURRENT_CHAT",
+    "SUBJECT_SELF_RECOLLECTION",
+    "FAMILY_TOLD",
+    "FRIEND_TOLD",
+    "OTHER_PERSON_TOLD",
+    "PHOTO_REVIEW",
+    "VIDEO_REVIEW",
+    "AUDIO_REVIEW",
+    "DIARY_OR_LETTER",
+    "SCHOOL_OR_OFFICIAL_DOCUMENT",
+    "PUBLIC_RECORD",
+    "WEB_SEARCH",
+    "BOOK_OR_ARCHIVE",
+    "PROJECT_EXISTING_RECORD",
+    "INFERENCE"
+  ],
+  "knowledge_perspectives": [
+    "SUBJECT_PERSONALLY_REMEMBERS",
+    "SUBJECT_DIRECTLY_WITNESSED",
+    "SUBJECT_PARTICIPATED",
+    "SUBJECT_LEARNED_LATER",
+    "PROJECT_RETRIEVED",
+    "PROJECT_INFERRED",
+    "UNKNOWN"
+  ],
+  "required_separation": [
+    "event_time",
+    "acquired_time",
+    "recorded_time",
+    "knowledge_holder",
+    "acquisition_channel",
+    "informant_or_source",
+    "original_witness",
+    "subject_witness_role",
+    "source_ref",
+    "source_independence",
+    "verification_status",
+    "visibility"
+  ],
+  "non_inductive_interview_rules": [
+    "先开放式询问，不在问题中预设人物、地点、行为、情绪或结局。",
+    "先记录用户原话，再拆分原子主张；不得用模型润色后的叙事替代原始表述。",
+    "允许不知道、记不清、不确定、可能、听说过等回答；不强迫补齐时间线。",
+    "追问只用于澄清用户已主动提及的线索，不用地域习俗、民族文化或常见童年模式暗示个人经历。",
+    "将记得的画面、后来听说的故事、根据照片推测的内容分开。",
+    "不得把模型提出的候选答案写成用户确认；用户明确确认前只保留为问题或候选。"
+  ],
+  "atomic_claim_pipeline": [
+    "保存原始输入及其来源定位，不覆盖原件。",
+    "拆分人物身份、关系、参与、行为、原话、时间、地点、重复频率、主观体验和因果解释等原子主张。",
+    "每条主张分别标注知识持有人、获知渠道、信息提供者、原始见证者及主体是否亲历。",
+    "分别解析事件发生时间、信息获得时间和项目录入时间；未知精度保持UNKNOWN。",
+    "先创建候选事件/实体匹配，再经证据审查决定是否关联或合并。",
+    "证据确认后追加事件、关系或地点访问边；规范事实变更须经过审查并保留版本。"
+  ],
+  "source_independence": {
+    "levels": [
+      "INDEPENDENT_ORIGIN",
+      "PARTIALLY_DEPENDENT",
+      "DERIVED_FROM_SAME_SOURCE",
+      "SAME_WITNESS_REPEAT",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "同一人多次讲述不自动视为多个独立来源。",
+      "多人转述同一上游讲述者只算一个来源链。",
+      "网页转载、聚合站复制和搜索摘要不能当作独立印证。",
+      "照片的不同裁剪、压缩或转发版本仍追溯到同一原件。",
+      "无法判断来源独立性时标记UNKNOWN，不累加证据权重。"
+    ]
+  },
+  "event_reconstruction": {
+    "candidate_matching": [
+      "人物或匿名参与者",
+      "时间范围与精度",
+      "地点及地理层级",
+      "可观察行为/原话",
+      "上下文和独特细节",
+      "来源链及矛盾点"
+    ],
+    "output_buckets": [
+      "CONFIRMED_FACTS",
+      "SUPPORTED_DETAILS",
+      "UNRESOLVED_DETAILS",
+      "CONFLICTING_ACCOUNTS",
+      "INFERENCES"
+    ],
+    "temporal_rules": [
+      "时间先后不等于因果。",
+      "并行、交替、嵌套、重复、中断和恢复分别建模。",
+      "时间未知时不强制排序。",
+      "重复模式必须有观察窗口、频率和例外证据。",
+      "因果边需要机制证据并保留替代解释与反证。"
+    ],
+    "conflict_rules": [
+      "冲突版本并存，不以多数票覆盖。",
+      "用户纠正追加为新证据并建立修订关系，不静默覆盖旧记录。",
+      "证据不足时降低验证状态，不通过叙事流畅度补齐空白。"
+    ]
+  },
+  "media_evidence_rules": [
+    "照片只证明可见画面内容；除非有独立证据，不证明拍摄日期、画外人物、关系、活动前因后果或主体身份。",
+    "视频只证明可观察片段，不自动证明片段前后事件、地点身份或持续习惯。",
+    "OCR、语音转写、翻译、摘要均为派生材料，必须保留原始文件引用和处理版本。",
+    "EXIF等元数据可作为时间/设备线索，但需检查时区、设备时钟和文件转存影响。"
+  ],
+  "privacy_and_batch_rules": {
+    "visibility_levels": [
+      "PUBLIC",
+      "PROJECT_INTERNAL",
+      "PRIVATE",
+      "SENSITIVE",
+      "RESTRICTED"
+    ],
+    "rules": [
+      "第三方未成年人和家庭成员信息最小必要采集。",
+      "证件号码、精确住址、联系方式和账户凭据不进入普通记忆卡。",
+      "批量导入先暂存和校验，全部校验通过后再提交；失败整批回滚。",
+      "原始证据不可变；删除/撤回通过访问控制和派生索引失效处理，不伪造原件从未存在。",
+      "缺少资料不构成事件不存在的证据。",
+      "空采集槽保持UNKNOWN；不得自动填入默认童年故事。"
+    ]
+  },
+  "ingest_record_minimum_fields": [
+    "intake_id",
+    "raw_source_ref",
+    "raw_excerpt_or_pointer",
+    "claim_id",
+    "claim_type",
+    "claim_text_verbatim",
+    "event_time",
+    "acquired_time",
+    "recorded_time",
+    "knowledge_holder",
+    "acquisition_channel",
+    "informant_or_source",
+    "original_witness",
+    "subject_witness_role",
+    "source_independence",
+    "verification_status",
+    "confidence_dimensions",
+    "visibility",
+    "candidate_event_ref",
+    "entity_refs",
+    "place_refs",
+    "review_status",
+    "reviewed_by",
+    "reviewed_at"
+  ],
+  "acceptance_checks": [
+    "每条主张可回溯原始来源。",
+    "主体知识与项目知识不可混淆。",
+    "信息提供者与原始见证者不可混淆。",
+    "每个时间字段独立，未知精度不被强制补齐。",
+    "事件候选匹配不自动合并。",
+    "时间边与因果边独立。",
+    "冲突和反证保留。",
+    "图片/视频不越权证明画外事实。",
+    "隐私等级在检索前执行过滤。",
+    "规范事实更新有审查记录和版本轨迹。"
+  ],
+  "current_state": {
+    "intake_records": 0,
+    "atomic_claims": 0,
+    "verified_childhood_events": 0,
+    "unresolved_questions": 0,
+    "status": "PROTOCOL_ONLY_NO_NEW_PERSONAL_MEMORY"
+  }
+}
