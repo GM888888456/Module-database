@@ -1471,6 +1471,8 @@ async def _bootstrap_experience_ledger(
         target_key = edge["from"] if reverse else edge["to"]
         source_event_id = event_ids[source_key]
         target_event_id = event_ids[target_key]
+        if directionality == "UNDIRECTED" and str(source_event_id) > str(target_event_id):
+            source_event_id, target_event_id = target_event_id, source_event_id
         refs = split_refs(edge.get("source_ref"))
         explanation = (
             f"{edge.get('note', '')} 原始关系类型={edge['relation']}；"
