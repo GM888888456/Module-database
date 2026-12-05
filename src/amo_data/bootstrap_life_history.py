@@ -1628,9 +1628,10 @@ async def _bootstrap_pre_primary_capture_matrix(
                 or cell.get("status") != "UNKNOWN"
                 or cell.get("facts")
                 or cell.get("source_refs")
+                or cell.get("evidence_records")
                 or cell.get("time_precision") != "UNKNOWN"
                 or any(
-                    dimension.get("status") != "UNKNOWN" or dimension.get("fact_refs")
+                    dimension.get("status") != "UNKNOWN" or dimension.get("fact_refs") or dimension.get("evidence_refs")
                     for dimension in cell.get("dimensions", [])
                 )
             ):
