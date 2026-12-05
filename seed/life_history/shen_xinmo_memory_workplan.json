@@ -499,9 +499,12 @@
       "geospatial_verified_road_geometries": 0,
       "geospatial_verified_hydrography_features": 0,
       "geospatial_google_maps_reference": "LINKS_ADDED_NOT_VISUALLY_VERIFIED",
-      "geospatial_validation": "STATIC_SCHEMA_REVIEWED_LAYER_SCALE_AND_HISTORICAL_WARNINGS_ADDED_TESTS_ADDED_NOT_EXECUTED",
+      "geospatial_validation": "STATIC_SCHEMA_REVIEWED_LAYER_SCALE_AND_HISTORICAL_WARNINGS_ADDED_18_TESTS_ADDED_NOT_EXECUTED",
       "pre_primary_intake_contract_test_count": 18,
-      "geospatial_scope_update": "V2_LAYERS_ADMIN_TRANSPORT_TERRAIN_HYDROGRAPHY_SCHOOLS_NEIGHBOR_CANDIDATES"
+      "geospatial_scope_update": "V2_LAYERS_ADMIN_TRANSPORT_TERRAIN_HYDROGRAPHY_SCHOOLS_NEIGHBOR_CANDIDATES",
+      "geospatial_township_scale_features": 4,
+      "geospatial_official_township_context_refs": 1,
+      "geospatial_latest_commit": "8450484586d3a2defed1abdcfcf742e10b8ad016"
     },
     {
       "id": "B02_PRIMARY",
