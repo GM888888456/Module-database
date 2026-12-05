@@ -28,3 +28,27 @@ def test_storage_accounting_covers_all_canonical_knowledge_partitions():
     assert "partition reassignment is forbidden" in sql
     assert "knowledge storage events are append-only" in sql
     assert "knowledge storage events are written only by the accounting trigger" in sql
+
+
+def test_provenance_conflict_and_audit_tables_are_included_in_storage_accounting():
+    migration = (ROOT / "migrations/040_complete_knowledge_storage_accounting.sql").read_text(encoding="utf-8")
+    for table in (
+        "knowledge_conflicts",
+        "timeline_event_participants",
+        "record_verification_events",
+        "life_history_period_coverage_history",
+    ):
+        assert f"account_knowledge_storage_{table}" in migration
+        assert f"'{table}'" in migration
+    assert "raw_record_id := to_jsonb(NEW)->>'id'" in migration
+    assert "raw_record_id := to_jsonb(OLD)->>'id'" in migration
+    assert "MIGRATION_SNAPSHOT" in migration
+    assert "record_id uuid" in (ROOT / "migrations/015_knowledge_storage_budget.sql").read_text(encoding="utf-8")
+
+
+def test_schedule_verification_and_history_partition_sync_precede_accounting():
+    migration = (ROOT / "migrations/041_preserve_schedule_verification_partition_routing.sql").read_text(encoding="utf-8")
+    assert "IF NEW.source_type = 'SCHEDULE' THEN" in migration
+    assert "FROM schedules WHERE id = NEW.source_id" in migration
+    assert "FROM retrieval_documents" in migration
+    assert "CREATE TRIGGER a_sync_period_coverage_history_partition" in migration
