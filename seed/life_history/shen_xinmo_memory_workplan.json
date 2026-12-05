@@ -34,7 +34,7 @@
       "university": 48
     },
     "confirmed_experience_ledger_records": 16,
-    "note": "16条经历账本记录映射为规范事实，并增加3条FACT-CONTEXT原子背景事实；共19条规范事实。该数字是索引记录数，不等于19件独立事件。B00→B01交接契约已建立；结构测试已添加但本批尚未执行。",
+    "note": "16条经历账本记录映射为规范事实，并增加3条FACT-CONTEXT原子背景事实；共19条规范事实。该数字是索引记录数，不等于19件独立事件；其中16条是经历账本记录，3条是背景属性。B00→B01交接契约已建立；结构测试已添加但本批尚未执行。",
     "canonical_fact_registry_records": 19,
     "event_dedup_groups": 5
   },
