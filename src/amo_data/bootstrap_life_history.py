@@ -1918,12 +1918,13 @@ async def _bootstrap_canonical_fact_registry(
     *,
     owner_id,
     registry_seed: dict[str, Any],
-) -> tuple[int, int]:
+) -> tuple[int, int, int]:
     """Bind stable FACT-* references to canonical timeline events or context facts."""
     if registry_seed.get("subject") != "沈心沫":
         raise RuntimeError("canonical fact registry subject mismatch")
     created_rows = 0
     created_source_links = 0
+    created_structured_facts = 0
     for fact in registry_seed.get("facts", []):
         fact_ref = fact["fact_id"]
         source_refs = split_refs(fact.get("source_ref"))
@@ -1983,6 +1984,7 @@ async def _bootstrap_canonical_fact_registry(
                     """,
                     fact_id, owner_id, _dump(value), fact["domain"], source_refs[0],
                 )
+                created_structured_facts += 1
 
         payload = fact
         verification = "CONFIRMED_BY_USER" if fact.get("verification") == "USER_CONFIRMED" else fact.get("verification", "UNKNOWN")
@@ -2116,7 +2118,7 @@ async def _bootstrap_canonical_fact_registry(
                     "Canonical context fact source link",
                 )
                 created_source_links += int(link_id is not None)
-    return created_rows, created_source_links
+    return created_rows, created_source_links, created_structured_facts
 
 
 async def _bootstrap_public_context_sources(
@@ -2747,6 +2749,7 @@ async def bootstrap_life_history(
         )
         created["canonical_fact_registry_rows"] = canonical_fact_counts[0]
         created["canonical_fact_source_links"] = canonical_fact_counts[1]
+        created["facts"] += canonical_fact_counts[2]
         public_context_seed = public_context_seed or json.loads(
             (ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8")
         )
