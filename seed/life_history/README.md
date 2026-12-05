@@ -32,3 +32,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - Monthly cutoff correction: five age-months after 2026-12-01 are excluded from this historical batch. The final included month is partial; 307 months × 18 dimensions = 5,526 retrieval prompts.
 
 - Continuity model: the timeline seed defines persistent threads, daily state carry-forward, explicit transitions, dependencies and a day-close protocol. Open/blocked/paused items cannot silently disappear; completion/cancellation requires a reason and evidence. This is a recording contract, not invented biography.
+
+- Continuity model: persistent life threads, daily state carry-forward, explicit transitions and dependencies. Open/blocked/paused items cannot silently disappear; completion/cancellation requires a reason and evidence. This is a recording contract, not invented biography.
