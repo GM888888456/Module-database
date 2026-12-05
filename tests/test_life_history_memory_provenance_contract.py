@@ -53,3 +53,10 @@ def test_event_memory_sources_distinguish_informant_from_source_contributor():
     assert "'source_contributor_id', ks.source_entity_id" in route
     assert "'source_contributor_name', source_author.canonical_name" in route
     assert "LEFT JOIN entities source_author ON source_author.id = ks.source_entity_id" in route
+
+
+def test_project_knowledge_scope_is_part_of_acquisition_schema():
+    migration = (ROOT / "migrations/035_memory_knowledge_holder_scope.sql").read_text(encoding="utf-8")
+    assert "ADD COLUMN knowledge_holder" in migration
+    assert "ADD COLUMN acquisition_context" in migration
+    assert "PROJECT_INGESTION" in migration
