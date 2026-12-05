@@ -189,7 +189,7 @@ The supplied product materials currently describe the reading app's bookshelf/li
 
 Migration 015 enforces the agreed decimal 1 GB knowledge budget: 300 MB FOUNDATION and 700 MB GROWTH. The database accounts for canonical knowledge rows and retrieval projections transactionally, including existing rows at migration time. Capacity checks run in the write transaction, and each change produces an append-only usage event. Runtime API credentials cannot modify the quota policy or move records between partitions.
 
-The budget is based on PostgreSQL logical row sizes. It excludes index/WAL/backup overhead and binary media stored in external object storage; those require separate operational capacity monitoring. The storage counters are not a replacement for database backups or retention policy.
+The counter measures tracked rows with `pg_column_size(to_jsonb(row))`, including full logical text/JSON payloads that may be stored out-of-line by PostgreSQL. It excludes index/WAL/vacuum overhead, operational audit/history tables, backups and external binary media; those require separate capacity monitoring and reserve space. The counters are not a replacement for backups or retention policy.
 
 
 ## Period-level life-history coverage API
