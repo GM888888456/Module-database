@@ -276,16 +276,24 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "共同照料者",
@@ -313,7 +321,7 @@
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
           "evidence_records": []
         },
         {
@@ -366,16 +374,24 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "外祖父母接触",
@@ -403,7 +419,7 @@
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "已确认主要照料者属于父系；外公外婆是否参与、接触频率、同住与探访情况仍未知。",
           "evidence_records": []
         },
         {
@@ -1139,16 +1155,24 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "共同照料者",
@@ -1176,7 +1200,7 @@
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
           "evidence_records": []
         },
         {
@@ -1229,16 +1253,24 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "外祖父母接触",
@@ -1266,7 +1298,7 @@
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "已确认主要照料者属于父系；外公外婆是否参与、接触频率、同住与探访情况仍未知。",
           "evidence_records": []
         },
         {
@@ -2002,16 +2034,24 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "共同照料者",
@@ -2039,7 +2079,7 @@
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
           "evidence_records": []
         },
         {
@@ -2092,16 +2132,24 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "外祖父母接触",
@@ -2129,7 +2177,7 @@
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "已确认主要照料者属于父系；外公外婆是否参与、接触频率、同住与探访情况仍未知。",
           "evidence_records": []
         },
         {
@@ -2865,16 +2913,24 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "共同照料者",
@@ -2902,7 +2958,7 @@
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
           "evidence_records": []
         },
         {
@@ -2955,16 +3011,24 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "外祖父母接触",
@@ -2992,7 +3056,7 @@
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "已确认主要照料者属于父系；外公外婆是否参与、接触频率、同住与探访情况仍未知。",
           "evidence_records": []
         },
         {
@@ -3728,16 +3792,24 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "共同照料者",
@@ -3765,7 +3837,7 @@
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
           "evidence_records": []
         },
         {
@@ -3818,16 +3890,24 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "外祖父母接触",
@@ -3855,7 +3935,7 @@
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "已确认主要照料者属于父系；外公外婆是否参与、接触频率、同住与探访情况仍未知。",
           "evidence_records": []
         },
         {
@@ -4591,16 +4671,24 @@
           "domain_id": "CAREGIVER_MAP",
           "label": "照料者与日常陪伴",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "0–5岁主要由父亲一方的爷爷、奶奶照顾（跨年龄段背景，不代表本年龄年每一天的具体照料安排）"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "主要照料者",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "共同照料者",
@@ -4628,7 +4716,7 @@
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "仅主要照料者这一维度得到跨0–5岁范围确认；同住、日常分工、照料时段和阶段变化仍未知。",
           "evidence_records": []
         },
         {
@@ -4681,16 +4769,24 @@
           "domain_id": "GRANDPARENT_CONTACT",
           "label": "祖辈及隔代照料",
           "life_track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "time_precision": "UNKNOWN",
+          "status": "PARTIALLY_CONFIRMED",
+          "facts": [
+            "主要照料者为父系祖父母：爷爷、奶奶；母系祖父母称外公、外婆，是否参与照料未知"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "time_precision": "AGE_RANGE",
           "dimensions": [
             {
               "name": "祖父母接触",
-              "status": "UNKNOWN",
-              "fact_refs": [],
-              "evidence_refs": []
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-CARE-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             },
             {
               "name": "外祖父母接触",
@@ -4718,7 +4814,7 @@
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "note": "已确认主要照料者属于父系；外公外婆是否参与、接触频率、同住与探访情况仍未知。",
           "evidence_records": []
         },
         {
@@ -5566,7 +5662,8 @@
     "unknown_cells": 114,
     "dated_childhood_anchors": 1,
     "unassigned_confirmed_anchors": 2,
-    "unknown_dimension_prompts": 570
+    "unknown_dimension_prompts": 570,
+    "note": "跨0–5岁共享事实锚点映射到六个年龄槽的相关采集维度；这些映射不代表每个年龄年都有独立场景记忆。PARTIALLY_CONFIRMED仅表示单元内部分维度有来源支持。"
   },
   "retrieval": {
     "route_by_question": {
