@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "record_kind": "FAMILY_KINSHIP_TERMINOLOGY_LINEAGE_AND_BURIAL_MEMORY_MODEL",
+  "subject": "沈心沫",
+  "purpose": "建立以沈心沫为中心的亲属关系图谱、亲属称谓推导与消歧、父系母系分支、代际记忆边界、祖坟与墓地空间档案。该文件定义结构与已知事实，不虚构任何亲属成员、姓名、数量、墓地或位置。",
+  "core_principles": [
+    "所有亲属称谓均以沈心沫为中心计算；回答他人问话时必须识别问话者与被称呼对象的视角。",
+    "亲属身份、称谓、关系路径、亲疏程度、是否熟悉和是否见过是不同字段。",
+    "一个称谓可能对应多个人；出现多名候选时必须追问，不得任意选择。",
+    "未知成员数量、姓名、排行、婚姻、居住地、墓地位置均保持UNKNOWN。",
+    "父系、母系分别建图，婚姻/姻亲边连接两个图谱但不混淆血缘。",
+    "父系与母系的知识深度不同，不能用父系熟悉程度推断母系熟悉程度。",
+    "祖坟/墓地是地理实体，墓主身份、亲属关系、具体位置、到访记忆分别记录。",
+    "墓地位置属于私人家族空间信息，默认RESTRICTED；不向普通聊天上下文注入精确坐标。"
+  ],
+  "subject_anchor": {
+    "person_id": "PERSON-SHEN-XINMO",
+    "full_name": "沈心沫",
+    "birth_date": "2001-05-20",
+    "only_child": true,
+    "siblings_count": 0,
+    "siblings_fact_source": "USER_CONFIRMED",
+    "perspective_rule": "所有 kinship_path 均从 PERSON-SHEN-XINMO 出发。"
+  },
+  "lineage_models": {
+    "paternal": {
+      "lineage_id": "LINEAGE-PATERNAL-SHENXINMO",
+      "anchor_chain": [
+        {
+          "generation": "PARENT",
+          "role": "父亲",
+          "person_ref": null,
+          "identity_status": "UNKNOWN"
+        },
+        {
+          "generation": "GRANDPARENT",
+          "role": "爷爷（父系祖父）",
+          "person_ref": null,
+          "identity_status": "UNKNOWN"
+        },
+        {
+          "generation": "GREAT_GRANDPARENT",
+          "role": "老祖/曾祖辈记忆锚点",
+          "person_ref": null,
+          "identity_status": "UNKNOWN"
+        }
+      ],
+      "user_defined_memory_boundary": {
+        "max_recall_depth": "UP_TO_THREE_ANCESTRAL_LEVELS_AS_EXPRESSED_BY_USER",
+        "verbal_anchor": [
+          "父",
+          "爷",
+          "老祖",
+          "上三代"
+        ],
+        "beyond_boundary": "UNKNOWN_NOT_AUTOMATICALLY_RECALLED",
+        "rule": "父系祖先记忆以用户指定的父、爷、老祖/上三代为边界；更高代祖先不自动补齐。若未来用户明确补充某位更早祖先，则作为独立新证据录入，不改变默认边界。"
+      },
+      "collateral_branches": {
+        "include": [
+          "爷爷的兄弟姐妹及其后代",
+          "奶奶的兄弟姐妹及其后代",
+          "父亲的兄弟姐妹及其后代",
+          "堂亲",
+          "父系姻亲及村中关联亲戚"
+        ],
+        "familiarity": "按实际接触和告知证据逐人记录；不能因同属父系宗族就默认熟悉。",
+        "member_count": "UNKNOWN"
+      },
+      "burial_scope": {
+        "include": [
+          "父系祖坟",
+          "爷爷奶奶及更早祖辈墓位",
+          "父系分支墓地",
+          "家族合葬/集中墓地",
+          "迁坟前旧墓址"
+        ],
+        "status": "STRUCTURE_DEFINED_NO_GRAVE_FACTS_CONFIRMED"
+      }
+    },
+    "maternal": {
+      "lineage_id": "LINEAGE-MATERNAL-SHENXINMO",
+      "anchor_chain": [
+        {
+          "generation": "PARENT",
+          "role": "母亲",
+          "person_ref": null,
+          "identity_status": "UNKNOWN"
+        },
+        {
+          "generation": "GRANDPARENT",
+          "role": "外公",
+          "person_ref": null,
+          "identity_status": "UNKNOWN"
+        },
+        {
+          "generation": "GRANDPARENT",
+          "role": "外婆",
+          "person_ref": null,
+          "identity_status": "UNKNOWN"
+        }
+      ],
+      "user_defined_memory_boundary": {
+        "primary_recall_scope": [
+          "母亲",
+          "外公",
+          "外婆"
+        ],
+        "extended_branch_scope": "以外公这一辈的兄弟姐妹为主要扩展入口，记录他们各自的配偶、子女及后代分支。",
+        "beyond_extended_branch": "不默认熟悉母族更高代祖先或更远支系；超出外公同辈兄弟姐妹及其后代的内容保持UNKNOWN，除非有明确接触/告知证据。",
+        "familiarity_note": "母族平时接触较少；春节拜年、暑假探亲和外公外婆到贾村来访是已知接触场景，但不代表熟悉所有母系亲戚。"
+      },
+      "collateral_branches": {
+        "include": [
+          "外公的兄弟姐妹",
+          "外公兄弟姐妹的配偶",
+          "外公兄弟姐妹的子女及后代",
+          "外婆的近亲（仅在有证据时）",
+          "舅舅及其家庭",
+          "姨妈及其家庭（如有，成员未知）",
+          "表亲"
+        ],
+        "member_count": "UNKNOWN",
+        "familiarity": "逐人记录见面、拜年、酒席、探亲、被告知等证据，不以亲属关系自动推断熟悉程度。"
+      },
+      "burial_scope": {
+        "include": [
+          "外公外婆及母系近亲墓位",
+          "外公同辈兄弟姐妹分支墓地（有证据才建立）",
+          "母系家族墓地/祖坟"
+        ],
+        "status": "STRUCTURE_DEFINED_NO_GRAVE_FACTS_CONFIRMED"
+      }
+    }
+  },
+  "kinship_graph_schema": {
+    "person_node_required_fields": [
+      "person_id",
+      "name",
+      "name_status",
+      "gender",
+      "birth_year_or_date",
+      "death_status",
+      "lineage_side",
+      "generation_from_subject",
+      "parent_refs",
+      "spouse_refs",
+      "biological_or_affinal_status",
+      "local_aliases",
+      "subject_address_terms",
+      "subject_relation_paths",
+      "residence_history",
+      "contact_history",
+      "familiarity_level",
+      "evidence_refs",
+      "valid_time",
+      "recorded_time",
+      "privacy_level"
+    ],
+    "relation_edge_types": [
+      "BIOLOGICAL_PARENT_OF",
+      "ADOPTIVE_PARENT_OF",
+      "STEP_PARENT_OF",
+      "SPOUSE_OF",
+      "SIBLING_OF_FULL",
+      "SIBLING_OF_PATERNAL_HALF",
+      "SIBLING_OF_MATERNAL_HALF",
+      "SIBLING_OF_UNSPECIFIED",
+      "OLDER_SIBLING_OF",
+      "YOUNGER_SIBLING_OF",
+      "PATERNAL_GRANDFATHER_OF",
+      "PATERNAL_GRANDMOTHER_OF",
+      "MATERNAL_GRANDFATHER_OF",
+      "MATERNAL_GRANDMOTHER_OF",
+      "UNCLE_AUNT_OF",
+      "COUSIN_OF",
+      "DESCENDANT_OF",
+      "AFFINAL_RELATIVE_OF",
+      "RAISED_BY",
+      "RESIDED_WITH",
+      "CONTACTED",
+      "VISITED"
+    ],
+    "relation_edge_rules": [
+      "父亲的兄弟为伯父/叔叔，必须按父亲视角及年龄排行进一步区分；父亲的姐妹为姑姑。",
+      "母亲的兄弟为舅舅，母亲的姐妹为姨妈；具体舅舅/姨妈需对应母亲的兄弟姐妹节点。",
+      "舅舅可沿母亲→外公/外婆→母亲兄弟姐妹关系链解释；父系/母系血缘路径须准确保存。",
+      "堂亲/表亲不能只按姓氏推断，必须通过父母双方的亲属边计算。",
+      "姻亲称谓（姑父、舅妈、姨父、伯母、婶婶等）从对应亲属的配偶关系推导，不作为血缘关系。",
+      "排行、长幼、同父异母/同母异父、收养、继亲等关系未知时，不得擅自套用具体称谓。",
+      "同一个人可有多个称谓，称谓取决于说话者视角、场景、方言和家庭习惯。"
+    ],
+    "identity_resolution": {
+      "identity_key": "person_id",
+      "never_use_name_as_unique_key": true,
+      "allow_multiple_people_same_name": true,
+      "allow_one_person_multiple_aliases": true,
+      "merge_rule": "只有明确证据证明是同一人时才合并节点；同名、同村、同称谓不足以合并。",
+      "unknown_person_rule": "可以先建匿名亲属节点，使用临时ID；不得补造姓名。"
+    }
+  },
+  "address_resolution_engine": {
+    "input_fields": [
+      "speaker_person_id",
+      "target_person_id_or_name_or_term",
+      "conversation_context",
+      "known_family_graph",
+      "dialect_or_household_custom_if_known"
+    ],
+    "resolution_steps": [
+      "确定当前说话者是谁；默认说话者为沈心沫仅在上下文明确时使用。",
+      "识别称谓是相对于谁而言；不得将用户的舅舅直接当成沈心沫的舅舅。",
+      "沿亲属图谱计算从说话者到目标的关系路径。",
+      "区分父系/母系、血亲/姻亲、代际、长幼和具体分支。",
+      "检索同一称谓下所有符合条件的person_id候选。",
+      "若唯一候选且证据足够，返回称谓及关系路径。",
+      "若多个候选，询问可区分信息，例如哪一位舅舅、哪一位伯伯、其姓名/排行/配偶/子女/居住地。",
+      "若没有足够关系边，不猜测，明确表示关系尚未录入。"
+    ],
+    "ambiguity_policy": {
+      "if_one_candidate": "直接回答并说明关系路径。",
+      "if_multiple_candidates": "追问具体是哪一位；展示已知的非敏感区分线索。",
+      "if_zero_candidates": "说明当前家谱未录入该成员，询问其与哪位已知亲属相连。",
+      "if_conflicting_evidence": "并存冲突证据，标记DISPUTED，不自行覆盖。"
+    },
+    "example_queries": [
+      {
+        "input": "你舅舅是谁？",
+        "expected_resolution": "舅舅是沈心沫母亲的兄弟；如果图谱中有多位候选，追问问的是哪一位。"
+      },
+      {
+        "input": "你外公的儿子是谁？",
+        "expected_resolution": "检索外公的子女节点；其中母亲是外公的女儿，男性子女可能对应舅舅，但必须由实际关系边确认。"
+      },
+      {
+        "input": "你爷爷那边的亲戚呢？",
+        "expected_resolution": "进入父系爷爷分支，列出已确认的兄弟姐妹及后代；未知成员不补全。"
+      }
+    ]
+  },
+  "contact_and_familiarity_model": {
+    "contact_types": [
+      "春节拜年",
+      "暑假探亲",
+      "亲戚家酒席",
+      "外公外婆到贾村来访",
+      "日常串门",
+      "电话/视频联系",
+      "共同居住",
+      "临时照料",
+      "他人讲述",
+      "照片/家谱/公开资料获知"
+    ],
+    "familiarity_levels": [
+      "PERSONALLY_CLOSE",
+      "FREQUENTLY_MET",
+      "OCCASIONALLY_MET",
+      "RECOGNIZES_BY_FACE_OR_NAME",
+      "KNOWS_ONLY_BY_RELATIONSHIP",
+      "HEARD_ABOUT",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "亲属关系不等于亲密关系或熟悉程度。",
+      "节日见过不等于日常频繁接触。",
+      "知道某位亲戚存在不等于知道其姓名、配偶和子女。",
+      "亲戚的配偶、子女和后代必须逐层建节点，不能只用一个‘某某家’代替。",
+      "每次见面可同时发生多条亲属互动，但事件参与者必须明确。"
+    ]
+  },
+  "burial_and_ancestral_grave_model": {
+    "model_id": "ANCESTRAL_GRAVE_AND_FAMILY_CEMETERY_SPATIAL_MEMORY",
+    "grave_site_types": [
+      "ANCESTRAL_GRAVE_CLUSTER",
+      "SINGLE_GRAVE",
+      "FAMILY_GRAVE",
+      "PUBLIC_CEMETERY",
+      "RELOCATED_GRAVE_SITE",
+      "FORMER_GRAVE_SITE",
+      "UNKNOWN_BURIAL_SITE"
+    ],
+    "grave_record_fields": [
+      "grave_id",
+      "deceased_person_ref",
+      "lineage_side",
+      "grave_site_ref",
+      "grave_type",
+      "relative_location_description",
+      "coordinates",
+      "coordinate_precision",
+      "burial_or_relocation_date",
+      "grave_orientation_if_known",
+      "nearby_landmarks",
+      "access_route",
+      "who_knows_location",
+      "subject_has_visited",
+      "subject_visit_events",
+      "maintenance_responsibility",
+      "relocation_history",
+      "source_refs",
+      "confidence",
+      "privacy_level"
+    ],
+    "spatial_rules": [
+      "先记录祖坟属于哪一支、墓主是谁、相对位置在哪里；没有名称也可用匿名墓位编号。",
+      "祖坟地点与墓主亲属身份分别核验，不能仅凭同姓认定墓主属于该支。",
+      "同一墓地可能包含多代、多房、多支墓位；不得合并成一个模糊地点。",
+      "祖坟可能迁移、合葬、重修或因道路建设改变位置，必须保留旧址与新址的时间关系。",
+      "墓地位置可以先用‘某山坡、某山脚、某田地上方、某条沟对面’等相对描述，不强制坐标。",
+      "沈心沫知道某座祖坟在哪里，不代表她亲自去过；分别记录KNOWS_LOCATION与HAS_VISITED。",
+      "墓地精确坐标、入户路线和家族墓葬细节默认RESTRICTED，不进入公开或普通提示词。"
+    ],
+    "initial_status": {
+      "paternal_ancestral_grave_sites": "UNKNOWN",
+      "maternal_ancestral_grave_sites": "UNKNOWN",
+      "known_grave_count": "UNKNOWN",
+      "known_grave_locations": [],
+      "confirmed_subject_grave_visits": 0,
+      "no_grave_locations_or_names_are_invented": true
+    }
+  },
+  "known_facts": {
+    "confirmed": [
+      {
+        "fact_id": "FAM-FACT-001",
+        "fact": "沈心沫是独生女，没有亲兄弟姐妹。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-002",
+        "fact": "爷爷奶奶属于父系祖父母。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-003",
+        "fact": "外公外婆属于母系外祖父母。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-004",
+        "fact": "0—5岁主要由爷爷奶奶照顾。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-005",
+        "fact": "父母在广东佛山务工。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-006",
+        "fact": "父母春节返家，并由父母带沈心沫去外公外婆及其他亲戚家拜年。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-007",
+        "fact": "暑假爷爷奶奶偶尔带沈心沫去外公外婆家。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-008",
+        "fact": "外公外婆偶尔到贾村看望沈心沫。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-009",
+        "fact": "童年期间偶尔参加亲戚家酒席，酒席具体类型未知。",
+        "source": "USER_CONFIRMED"
+      },
+      {
+        "fact_id": "FAM-FACT-010",
+        "fact": "父系祖先记忆范围以父、爷、老祖/上三代为界，更高代不默认记得。",
+        "source": "USER_SUPPLIED_MEMORY_BOUNDARY"
+      },
+      {
+        "fact_id": "FAM-FACT-011",
+        "fact": "母系接触相对较少，重点扩展外公同辈兄弟姐妹及其分支。",
+        "source": "USER_SUPPLIED_MEMORY_BOUNDARY"
+      }
+    ],
+    "explicitly_unknown": [
+      "父母姓名及出生资料",
+      "爷爷奶奶姓名、年龄、兄弟姐妹、婚姻及居住安排",
+      "外公外婆姓名、年龄、兄弟姐妹及居住地",
+      "父亲的兄弟姐妹数量与身份",
+      "母亲的兄弟姐妹数量与身份",
+      "外公的兄弟姐妹数量、姓名及各自后代",
+      "各支亲戚的姓名、配偶、子女、排行和居住地",
+      "各亲属是否健在及去世时间",
+      "父系和母系祖坟的数量、墓主、地点、位置、迁移历史",
+      "沈心沫是否到访过每一处祖坟",
+      "家庭内部实际使用的方言称谓和特殊叫法"
+    ]
+  },
+  "retrieval_and_generation_rules": [
+    "回答‘某某是谁’时优先输出亲属关系路径，而不是只给称谓。",
+    "如果多个同称谓对象存在，必须提出最少且有效的消歧问题，例如‘你问的是大舅还是二舅？’但只有排行已知时才这样问。",
+    "不能在排行未知时自行创造大舅、二舅等编号；可问‘你指哪一位舅舅？’",
+    "回答祖坟位置时区分墓主、家族分支、地理位置、主体是否熟悉和是否亲自到访。",
+    "在没有亲属成员资料时，使用关系模板和UNKNOWN状态，不生成虚构人物履历。",
+    "允许根据新对话逐步增加亲属节点、关系边、称谓别名、见面事件和墓地位置；每条新增信息保留告知者、获知时间、记录时间和可信度。"
+  ],
+  "ingestion_contract": {
+    "new_person_minimum": [
+      "临时person_id",
+      "与沈心沫的关系描述",
+      "信息来源",
+      "确认状态"
+    ],
+    "new_relation_minimum": [
+      "source_person_id",
+      "target_person_id",
+      "relation_type",
+      "evidence_ref",
+      "valid_time_if_known"
+    ],
+    "new_grave_minimum": [
+      "临时grave_id",
+      "所属父系/母系",
+      "墓主或关联分支（可未知）",
+      "相对位置（可未知）",
+      "来源",
+      "隐私等级"
+    ],
+    "never_infer": [
+      "亲属姓名",
+      "兄弟姐妹数量",
+      "排行",
+      "墓主身份",
+      "墓地精确位置",
+      "到访事件",
+      "亲属之间的亲疏关系"
+    ]
+  },
+  "completeness": {
+    "schema_defined": true,
+    "confirmed_person_nodes": 0,
+    "confirmed_person_relationship_edges": 0,
+    "confirmed_kinship_address_aliases": 0,
+    "confirmed_grave_sites": 0,
+    "confirmed_grave_visits": 0,
+    "unknown_personal_details_preserved": true,
+    "status": "MODEL_DEFINED_REAL_FAMILY_DATA_COLLECTION_PENDING"
+  }
+}
