@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_world_model_migration_has_temporal_and_provenance_fields():
-    sql = (ROOT / "migrations/018_world_model_knowledge.sql").read_text(encoding="utf-8")
+    sql = (ROOT / "migrations/018_world_model_knowledge_cognition.sql").read_text(encoding="utf-8")
     for table in (
         "world_entity_profiles",
         "knowledge_source_routes",
@@ -25,7 +25,7 @@ def test_world_model_migration_has_temporal_and_provenance_fields():
 
 
 def test_acquisition_routes_cover_core_source_classes_and_jurisdictions():
-    sql = (ROOT / "migrations/018_world_model_knowledge.sql").read_text(encoding="utf-8")
+    sql = (ROOT / "migrations/018_world_model_knowledge_cognition.sql").read_text(encoding="utf-8")
     for route in (
         "world.geography",
         "world.history",
