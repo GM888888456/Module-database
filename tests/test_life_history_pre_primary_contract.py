@@ -28,3 +28,35 @@ def test_pre_primary_unknown_tracks_are_not_claimed_as_memories():
     assert all(track["status"] == "UNKNOWN" and track["facts"] == []
                for period in data["periods"] for track in period["tracks"])
     assert data["completeness"]["personal_scene_memories"] == 0
+
+def test_intake_channels_normalize_to_canonical_evidence_provenance():
+    protocol = json.loads((LIFE / "pre_primary_memory_intake_protocol.json").read_text(encoding="utf-8"))
+    evidence = json.loads((LIFE / "multi_source_evidence_fusion.json").read_text(encoding="utf-8"))
+    normalization = protocol["intake_channel_normalization"]
+    mapping = normalization["mapping"]
+    evidence_model = evidence["evidence_record_model"]
+    claim_model = evidence["claim_model"]
+
+    assert set(mapping) == set(protocol["intake_channels"])
+    for item in mapping.values():
+        assert set(item["source_types"]) <= set(evidence_model["source_types"])
+        assert item["claim_origin"] in claim_model["claim_origin"]
+        assert item["subject_witness_role"] in evidence_model["witness_roles"]
+        for channel in item["acquisition_channels"]:
+            assert channel == "PRESERVE_ORIGINAL_PROVENANCE" or channel in evidence_model["acquisition_channels"]
+
+    sentinels = set(normalization["sentinel_values_are_not_persistable"])
+    assert sentinels == {
+        "UNRESOLVED_BY_INTAKE_CHANNEL",
+        "REVIEWER_MUST_BE_IDENTIFIED",
+        "PRESERVE_ORIGINAL_PROVENANCE",
+    }
+    for item in mapping.values():
+        assert item["default_knowledge_holder"] in evidence_model["knowledge_holder"] or item["default_knowledge_holder"] in sentinels
+        assert item["default_knowledge_holder"] not in evidence_model["knowledge_holder"] or item["default_knowledge_holder"] in {"SUBJECT", "PROJECT"}
+
+    assert mapping["USER_CURRENT_CHAT"]["default_knowledge_holder"] == "PROJECT"
+    assert mapping["USER_CURRENT_CHAT"]["acquisition_channels"] == ["USER_SUPPLIED_ACCOUNT"]
+    assert mapping["PROJECT_EXISTING_RECORD"]["acquisition_channels"] == ["PRESERVE_ORIGINAL_PROVENANCE"]
+    assert mapping["SUBJECT_SELF_RECOLLECTION"]["default_knowledge_holder"] == "SUBJECT"
+    assert mapping["FAMILY_TOLD"]["default_knowledge_holder"] == "UNRESOLVED_BY_INTAKE_CHANNEL"
