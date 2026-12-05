@@ -122,7 +122,9 @@
         "tests/test_life_history_pre_primary_matrix_contract.py",
         "seed/life_history/village_social_network_capture.json",
         "tests/test_life_history_village_social_network_capture_contract.py",
-        "tests/test_life_history_village_social_network_crossrefs.py"
+        "tests/test_life_history_village_social_network_crossrefs.py",
+        "seed/life_history/daily_life_timeline_capture.json",
+        "tests/test_life_history_daily_life_timeline_capture_contract.py"
       ],
       "acceptance": [
         "每年一个槽位",
@@ -132,7 +134,12 @@
         "所有confirmed_context_anchors必须唯一引用B00 canonical_fact_registry中的fact_id",
         "复合背景句拆成原子事实，禁止用一个锚点捆绑多个属性",
         "年龄槽位只接纳时间证据足够且落入该区间的事实",
-        "B00/B01双向来源、时间、人物与去重规则一致"
+        "B00/B01双向来源、时间、人物与去重规则一致",
+        "事件、重复习惯、阶段模式、生活条件和变化分别建模，不由单次行为推断长期习惯",
+        "事件发生、信息获知和项目记录时间分离，支持多种时间精度",
+        "主体知识与项目知识、亲历/目击/转述/检索/推断来源分离",
+        "支持并行、交替、嵌套事件，时间先后不自动推断因果",
+        "地域文化和家庭背景不得自动生成个人饮食、作息、语言、游戏等生活记忆"
       ],
       "progress": {
         "periods_created": 6,
@@ -143,7 +150,7 @@
         "personal_scene_memories": 0,
         "test_status": "ADDED_NOT_EXECUTED",
         "database_migration_status": "NOT_RUN",
-        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；青梅竹马与共同阅读两项关系/活动锚点因开始年龄未知，暂不分配到0–5岁。已新增19个生活领域、114个年龄×领域采集单元及570个待核实证据维度；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。114个采集单元与1个路由索引已接入bootstrap代码，但尚未在数据库执行。 家庭关系图升级为schema v3：血缘、照料、同住、联系频率、情感亲疏、村庄社会关系分别建边；关系有效时间与记录时间分离；姓名未知不创建虚构人物实体。规范事实、事件去重、家族网络、兴趣、生活质感、校园网络6份参考索引已接入bootstrap代码，仍待数据库执行验证。 B00→B01独立交接契约已建立；16条EXP账本映射扩展为19条规范事实（额外3条FACT-CONTEXT，不伪造EXP编号），出生/成长地/民族/家庭背景/独生女拆分为5个独立锚点并逐一指向规范注册表；青梅竹马与共同阅读仍未定年；B01只投影规范事实，不成为第二事实源。 家庭图升级schema v4：建立人物实体注册表、独立证据注册表、带有效时间的关系边；目前仅有沈心沫本人和25岁配偶墨辞烟两个已确认实体及一条成年配偶关系边，明确不投影到0–5岁；童年人物/关系边仍为0，未知亲属不创建实体。另有4个未定年背景属性（出生/成长地、土家族、普通家庭、独生女）保留在规范事实注册表，不强行塞入0–5岁具体年度。 已新增独立村庄社会网络采集契约V1：区分同村、邻居、血缘/姻亲、玩伴、照料者、同住者、家庭朋友、同宗及同伴接触；支持多事件并行/交替、事件时间/获知记录时间分离、因果与时间先后分离；目前人物实体、关系边和互动事件均为空，7类槽位保持UNKNOWN。新增对应结构测试但未执行。 新增跨文件测试，校验村庄社会网络时间范围与B01六个年龄年一致、关系类型ID唯一、社会网络人物注册不重复家庭身份注册、UNKNOWN槽位不被提升为不存在；测试已加入但未运行。",
+        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；青梅竹马与共同阅读两项关系/活动锚点因开始年龄未知，暂不分配到0–5岁。已新增19个生活领域、114个年龄×领域采集单元及570个待核实证据维度；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。114个采集单元与1个路由索引已接入bootstrap代码，但尚未在数据库执行。 家庭关系图升级为schema v3：血缘、照料、同住、联系频率、情感亲疏、村庄社会关系分别建边；关系有效时间与记录时间分离；姓名未知不创建虚构人物实体。规范事实、事件去重、家族网络、兴趣、生活质感、校园网络6份参考索引已接入bootstrap代码，仍待数据库执行验证。 B00→B01独立交接契约已建立；16条EXP账本映射扩展为19条规范事实（额外3条FACT-CONTEXT，不伪造EXP编号），出生/成长地/民族/家庭背景/独生女拆分为5个独立锚点并逐一指向规范注册表；青梅竹马与共同阅读仍未定年；B01只投影规范事实，不成为第二事实源。 家庭图升级schema v4：建立人物实体注册表、独立证据注册表、带有效时间的关系边；目前仅有沈心沫本人和25岁配偶墨辞烟两个已确认实体及一条成年配偶关系边，明确不投影到0–5岁；童年人物/关系边仍为0，未知亲属不创建实体。另有4个未定年背景属性（出生/成长地、土家族、普通家庭、独生女）保留在规范事实注册表，不强行塞入0–5岁具体年度。 已新增独立村庄社会网络采集契约V1：区分同村、邻居、血缘/姻亲、玩伴、照料者、同住者、家庭朋友、同宗及同伴接触；支持多事件并行/交替、事件时间/获知记录时间分离、因果与时间先后分离；目前人物实体、关系边和互动事件均为空，7类槽位保持UNKNOWN。新增对应结构测试但未执行。 新增跨文件测试，校验村庄社会网络时间范围与B01六个年龄年一致、关系类型ID唯一、社会网络人物注册不重复家庭身份注册、UNKNOWN槽位不被提升为不存在；测试已加入但未运行。 新增0–5岁生活质感时间线采集契约V1：覆盖饮食、睡眠、语言、家庭互动、游戏、阅读、节庆、走亲访友、家务、个人空间、季节环境、身体活动、照料健康、早期学习、媒介接触和日常流程共16领域；分离单次事件、重复习惯、阶段模式、变化、生活条件和接触/知晓；区分事件时间、获知时间、录入时间以及主体/项目知识；支持并行、交替、嵌套和独立因果边。目前确认生活质感记录仍为0，全部领域默认UNKNOWN，不将地域文化或家庭背景推断为个人经历。新增8项结构与跨文件测试，尚未执行。",
         "historical_chat_audit": "已检索此前对话；只找到出生日期、出生/成长地、土家族、普通家庭、独生女等锚点，没有找到可确认的0–5岁具体事件。旧助手生成的亲属/场景候选草案已排除。",
         "fine_grained_domains": 19,
         "fine_grained_capture_cells": 114,
@@ -211,7 +218,14 @@
         "village_social_contract_test": "ADDED_NOT_EXECUTED",
         "village_social_crossref_test": "ADDED_NOT_EXECUTED",
         "village_social_contract_test_count": 2,
-        "village_social_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED"
+        "village_social_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "daily_life_timeline_schema": "V1_CREATED",
+        "daily_life_timeline_domains": 16,
+        "daily_life_record_kinds": 6,
+        "daily_life_confirmed_records": 0,
+        "daily_life_contract_test": "ADDED_NOT_EXECUTED",
+        "daily_life_contract_test_count": 8,
+        "daily_life_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED"
       }
     },
     {
