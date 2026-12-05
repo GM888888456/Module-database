@@ -331,7 +331,13 @@
     "某条道路/河流/学校属于乡镇背景、村级事实还是主体亲历",
     "贾村村内各村民组/自然聚落/俗称地名的完整名单、相互位置和历史沿革",
     "大顶组、茶园、田家是否属于贾村村及其准确地名层级",
-    "用户熟悉的村内地名与沈心沫本人童年熟悉地点分别有哪些"
+    "用户熟悉的村内地名与沈心沫本人童年熟悉地点分别有哪些",
+    "贾村村及大顶组周边有哪些山、山脊、坡地、沟谷，即使没有地名也要记录其位置和相对关系",
+    "贾村附近有哪些河流、溪沟、山塘、水库、泉眼和灌溉水渠，哪些常年有水、哪些季节性有水",
+    "沈心沫是否记得某座没有名字的山、某条无名小河或溪沟的形状、方向和相对位置",
+    "2001—2007年贾村及周边山川河流、田地、植被和道路的历史状态",
+    "杭瑞高速德江段在2010—2013年的征地、施工、收尾和分段通车节点",
+    "当前地貌与2001—2007年童年地貌之间发生了哪些变化"
   ],
   "privacy_rules": [
     "精确家庭住址、常用路线和未成年人活动地点默认RESTRICTED。",
@@ -347,7 +353,7 @@
     "status": "SUBJECT_VISIT_CONFIRMED_TOWNSHIP_SPATIAL_FAMILIARITY_MODEL_CREATED_SPECIFIC_LANDMARKS_AND_ROUTES_PENDING",
     "historical_admin_events": 6,
     "village_subarea_name_candidates": 3,
-    "geographic_feature_layers": 4,
+    "geographic_feature_layers": 6,
     "transport_corridor_candidates": 2,
     "neighboring_admin_unit_candidates": 14,
     "historical_map_tasks": 6,
@@ -369,7 +375,10 @@
     "confirmed_specific_visit_events": 0,
     "confirmed_lived_place_contexts": 1,
     "user_supplied_local_name_candidates": 3,
-    "local_group_structure_status": "INITIAL_USER_SUPPLIED_NAMES_ADDED_PARENTAGE_AND_GEOMETRY_UNVERIFIED"
+    "local_group_structure_status": "INITIAL_USER_SUPPLIED_NAMES_ADDED_PARENTAGE_AND_GEOMETRY_UNVERIFIED",
+    "infrastructure_timeline_milestones": 4,
+    "verified_village_scale_landform_entities": 0,
+    "local_terrain_model_status": "MODEL_DEFINED_PUBLIC_MILESTONES_PARTIALLY_SOURCED_FEATURE_GEOMETRIES_PENDING"
   },
   "administrative_history_timeline": [
     {
@@ -1357,6 +1366,233 @@
       ],
       "status": "NOT_ACQUIRED",
       "completion_rule": "花院子、寨上、下坎土仅作为待核验名称；不得分配精确坐标或主体居住点。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-007",
+      "title": "贾村及大顶组周边山体、山脊、沟谷和水系精细地形图",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013",
+        "CURRENT"
+      ],
+      "required_artifacts": [
+        "1:10000或1:50000地形图",
+        "DEM高程数据与等高线",
+        "河流溪沟水库水利图层",
+        "可追溯拍摄时间的历史遥感影像",
+        "当地口述地名及无名地貌辨认记录"
+      ],
+      "source_routes": [
+        "国家地理信息公共服务平台",
+        "贵州省自然资源部门测绘资料",
+        "德江县水利部门/水利志",
+        "贾村村委会及村民口述"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "先建立有位置和形态的匿名山体/水体实体，再逐步核对名称；地貌存在与沈心沫本人熟悉度分开标注。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-008",
+      "title": "杭瑞高速德江段分阶段施工与贾村周边道路变化",
+      "target_periods": [
+        "2001-2007",
+        "2007-2010",
+        "2010-2011",
+        "2012-2013",
+        "CURRENT"
+      ],
+      "required_artifacts": [
+        "分段开工及征地拆迁资料",
+        "施工线路图和互通位置图",
+        "分段通车及竣工资料",
+        "2001—2013历史影像对照"
+      ],
+      "source_routes": [
+        "贵州省交通运输厅",
+        "铜仁市交通运输部门",
+        "德江县交通运输部门",
+        "德江县政府工作报告及地方志"
+      ],
+      "status": "PARTIALLY_SOURCED_MILESTONES_ONLY",
+      "completion_rule": "政府报告年份作为阶段锚点；具体村组附近的施工时间、可见范围和通行变化须进一步核实。"
     }
-  ]
+  ],
+  "natural_landform_memory_model": {
+    "model_id": "JIA_CUN_NATURAL_TERRAIN_AND_HYDROGRAPHY",
+    "purpose": "建立贾村及沈心沫童年生活范围内的山体、山脊、坡地、沟谷、河流、溪沟、水塘、水库、田坝等自然地理空间记忆。名称未知不妨碍保存位置、形态、方向和相互关系。",
+    "principle": "先记录可辨认的地貌实体及其空间关系，再补充当地名称；地图地貌事实、主体实际熟悉度和主体亲历事件分别存储。",
+    "feature_types": [
+      "MOUNTAIN_OR_HILL",
+      "RIDGE",
+      "SLOPE",
+      "VALLEY",
+      "BASIN_OR_FLATLAND",
+      "RIVER",
+      "STREAM_OR_GULLY",
+      "SPRING",
+      "POND",
+      "RESERVOIR",
+      "IRRIGATION_CHANNEL",
+      "FLOODPLAIN_OR_RIVERBANK",
+      "FIELD_OR_TERRACE",
+      "FOREST_OR_WOODLAND",
+      "CAVE_OR_ROCK_FORMATION",
+      "OTHER_LANDMARK"
+    ],
+    "unnamed_feature_policy": {
+      "allow_anonymous_entities": true,
+      "temporary_names": [
+        "无名山体-A",
+        "无名山脊-A",
+        "无名溪沟-A",
+        "无名河段-A",
+        "无名水塘-A"
+      ],
+      "required_spatial_attributes": [
+        "approximate_location",
+        "relative_direction",
+        "nearby_features",
+        "visible_from_or_reached_from",
+        "shape_or_profile_if_known",
+        "elevation_or_relative_height_if_known",
+        "seasonal_variation_if_known",
+        "valid_time",
+        "source_refs",
+        "confidence"
+      ],
+      "coordinates": "可选；方向、相对位置、地形轮廓和邻接关系可先于精确坐标入库。",
+      "naming": "后来确认俗名/正式名称时增加别名或名称沿革，不覆盖最初匿名记忆。"
+    },
+    "spatial_relations": [
+      "NORTH_OF",
+      "SOUTH_OF",
+      "EAST_OF",
+      "WEST_OF",
+      "ABOVE",
+      "BELOW",
+      "ACROSS_FROM",
+      "BETWEEN",
+      "BESIDE",
+      "ADJACENT_TO",
+      "VISIBLE_FROM",
+      "OVERLOOKS",
+      "DRAINS_INTO",
+      "FLOWS_THROUGH",
+      "UPSTREAM_OF",
+      "DOWNSTREAM_OF",
+      "CONNECTED_BY_PATH",
+      "SEPARATED_BY_RIDGE",
+      "WITHIN_SAME_VALLEY"
+    ],
+    "memory_dimensions": {
+      "objective_geography": "地图、地形图、遥感影像和官方水利/测绘资料提供的客观地理背景。",
+      "subject_visual_familiarity": "沈心沫是否见过、能否辨认某山体/水体/地貌；允许只记得形状或方位而不知道名称。",
+      "subject_route_familiarity": "是否知道从哪个方向接近、经过什么坡/桥/沟、路线如何变化。",
+      "episodic_visit": "某次亲自到达、经过、玩耍、劳作或使用的事件；必须单独有证据。"
+    },
+    "temporal_layers": [
+      {
+        "period": "2001-05-20/2007-05-19",
+        "label": "0—5岁童年地貌背景",
+        "rule": "优先保存当时可见的山体、水系、田地和聚落边缘；不将当前卫星图上的道路、建筑或植被状态回投。"
+      },
+      {
+        "period": "2007-05-20/2013-05-19",
+        "label": "6—12岁小学阶段地貌与活动范围",
+        "rule": "记录自然地貌持续存在与道路/水利/土地利用变化；按年龄区分熟悉度。"
+      },
+      {
+        "period": "2013-05-20/2026-12-05",
+        "label": "后续变化与当前地貌",
+        "rule": "用于对照山体开挖、道路建设、水库/沟渠变化、植被和土地利用变化，不覆盖童年版本。"
+      }
+    ],
+    "evidence_rules": [
+      "地形图可支持山脊、谷地、河流等地理对象存在及大致位置，但不自动证明沈心沫认识它。",
+      "卫星影像需记录影像拍摄时间，不能用当前影像证明2001—2007年地貌细节。",
+      "水系要区分常年河流、季节性溪沟、山洪沟、灌溉沟和人工渠道；不能仅凭蓝色地图线条判断常年有水。",
+      "当地口述地名与地图标准地名并存；俗名未知时保留匿名实体。",
+      "地貌存在、主体看见、主体到访、主体熟悉路线是四种不同事实。",
+      "河流上下游关系、山脊分水关系和山体相对方向需有地图或可靠口述依据。"
+    ],
+    "current_status": {
+      "verified_village_scale_landform_entities": 0,
+      "verified_village_scale_hydrography_entities": 0,
+      "subject_confirmed_unnamed_landmark_memories": 0,
+      "status": "MODEL_DEFINED_FEATURE_INVENTORY_AND_LOCAL_RECALL_PENDING"
+    }
+  },
+  "infrastructure_temporal_layers": {
+    "model_id": "JIA_CUN_INFRASTRUCTURE_HISTORICAL_LAYERS",
+    "rules": [
+      "道路、桥梁、隧道、通信设施和建设工地均按建设前、施工期、通车/启用后分别记录。",
+      "项目立项、征地拆迁、开工、全面施工、局部通车、全线通车、竣工验收是不同节点，不得混用。",
+      "线路经过贾村的公开地名记载不等于每个村民组都能看见或听见施工。",
+      "主体是否看见施工、是否经过施工路段、是否受交通变化影响必须有单独证据。"
+    ],
+    "infrastructure_events": [
+      {
+        "event_id": "INFRA-G56-DEJIANG-001",
+        "asset": "G56杭瑞高速公路德江段",
+        "milestone": "政府工作报告记载开工建设",
+        "date": "2010",
+        "date_precision": "YEAR",
+        "status": "PUBLIC_RECORD_SUPPORTED",
+        "source_refs": [
+          "https://www.mishuwenku.cn/index.php?a=article&id=16606&time=2025-08-18"
+        ],
+        "interpretation": "德江县2010年政府工作报告记载杭瑞高速德江段开工建设；不代表该年所有路段同步开工或已通车。"
+      },
+      {
+        "event_id": "INFRA-G56-DEJIANG-002",
+        "asset": "G56杭瑞高速公路德江段",
+        "milestone": "全面开工并持续施工",
+        "date": "2011",
+        "date_precision": "YEAR",
+        "status": "PUBLIC_RECORD_SUPPORTED",
+        "source_refs": [
+          "https://www.mishuwenku.cn/index.php?a=article&id=16609&time=2026-09-29"
+        ],
+        "interpretation": "德江县2011年政府工作报告记载杭瑞高速德江段全面开工，并报告征地拆迁和投资进度。"
+      },
+      {
+        "event_id": "INFRA-G56-DEJIANG-003",
+        "asset": "G56杭瑞高速公路德江段",
+        "milestone": "持续建设、累计投资",
+        "date": "2012",
+        "date_precision": "YEAR",
+        "status": "PUBLIC_RECORD_SUPPORTED",
+        "source_refs": [
+          "https://mishuwenku.cn/index.php?a=article&id=16616&time=2026-09-28"
+        ],
+        "interpretation": "2012年政府工作报告记载德江段完成投资；不能将2012误记为首次开工年份。"
+      },
+      {
+        "event_id": "INFRA-G56-DEJIANG-004",
+        "asset": "G56杭瑞高速公路德江段",
+        "milestone": "收尾工程阶段",
+        "date": "2013",
+        "date_precision": "YEAR",
+        "status": "PUBLIC_REPORT_SUPPORTED",
+        "source_refs": [
+          "https://www.fx361.com/page/2013/0921/13167502.shtml"
+        ],
+        "interpretation": "2013年报道仍提到德江段收尾工程；具体各互通、路段开放时间仍待交通部门资料核实。"
+      }
+    ],
+    "separate_corridors": [
+      {
+        "asset": "沿河至德江高速公路（沿德高速）",
+        "construction_start": "2012年底",
+        "opening_date": "2015-12-30",
+        "must_not_merge_with": "G56杭瑞高速德江段",
+        "source_refs": [
+          "https://zh.wikipedia.org/wiki/沿河—榕江高速公路",
+          "https://ccnews.people.com.cn/n1/2016/0108/c141677-28029653.html"
+        ],
+        "status": "SECONDARY_AND_NEWS_SOURCES_REPORTED"
+      }
+    ],
+    "subject_memory_status": "NONE_INFERRED_FROM_PUBLIC_INFRASTRUCTURE_CHRONOLOGY"
+  }
 }
