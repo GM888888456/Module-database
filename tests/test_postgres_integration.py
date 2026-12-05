@@ -496,6 +496,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "coverage_cells": 63,
             "periods": 81,
             "period_track_cells": 729,
+            "personality_traits": 13,
         }
 
         second = await bootstrap_life_history(owner, seed)
@@ -507,6 +508,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "coverage_cells": 0,
             "periods": 0,
             "period_track_cells": 0,
+            "personality_traits": 0,
         }
 
         person_id = await owner.fetchval(
