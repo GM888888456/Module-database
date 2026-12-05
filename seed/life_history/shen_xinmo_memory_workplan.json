@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_INCREMENTAL_EXECUTION_PLAN",
+  "subject": "沈心沫",
+  "coverage": {
+    "birth_date": "2001-05-20",
+    "cutoff_date": "2026-12-01",
+    "age_range": "0–25岁"
+  },
+  "purpose": "将0–25岁生命史工作切分为小批次，避免一次性加载整个时间轴、所有人物关系、迁移和种子文件造成上下文过载、跨文件字段漂移及补丁失败。该计划不增加个人事实。",
+  "execution_policy": {
+    "one_batch_per_run": true,
+    "max_primary_seed_files_per_batch": 3,
+    "read_only_before_write": true,
+    "always_fetch_latest_branch_blob_sha": true,
+    "never_rewrite_large_timeline_for_small_changes": true,
+    "no_parallel_writes_to_same_path": true,
+    "each_batch_must_add_contract_test": true,
+    "validate_json_and_cross_references_before_commit": true,
+    "preserve_unknown_and_conflicts": true,
+    "no_claim_of_pytest_or_database_success_without_execution": true,
+    "branch": "feature/shen-xinmo-world-model-cognition"
+  },
+  "current_verified_state": {
+    "macro_stage_slots": 81,
+    "monthly_slots": 307,
+    "monthly_retrieval_points": 5526,
+    "daily_calendar_days": 9327,
+    "age_25_daily_capture_days": 196,
+    "education_period_slots": {
+      "primary": 12,
+      "middle": 6,
+      "high": 6,
+      "university": 48
+    },
+    "confirmed_experience_ledger_records": 16,
+    "note": "16条是当前索引记录数，不等于16件完全独立且细节完整的真实事件；其中部分为长期属性、阶段性经历或重复锚点。"
+  },
+  "batches": [
+    {
+      "id": "B00_FOUNDATION_AUDIT",
+      "label": "事实底座与重复项审计",
+      "status": "IN_PROGRESS",
+      "scope": [
+        "统一唯一事实来源",
+        "区分事件、长期属性、阶段经历、关系里程碑",
+        "识别EXP事件重复或包含关系",
+        "为每条事实绑定来源和时间精度"
+      ],
+      "primary_files": [
+        "shen_xinmo.json",
+        "shen_xinmo_experience_ledger.json",
+        "shen_xinmo_life_texture.json",
+        "shen_xinmo_relationship.json"
+      ],
+      "deliverables": [
+        "canonical_fact_registry.json",
+        "event_dedup_map.json"
+      ],
+      "acceptance": [
+        "所有事实有稳定ID和来源",
+        "重复事件以别名/包含关系连接，不丢失原始记录",
+        "长期属性不伪装成单次事件",
+        "无法确定发生时间的记录仍为UNKNOWN"
+      ]
+    },
+    {
+      "id": "B01_PRE_PRIMARY",
+      "label": "出生至入学前（0–5岁）",
+      "status": "PENDING",
+      "scope": [
+        "出生与婴幼儿照料",
+        "父母、祖辈和家庭居住",
+        "贾村村居住环境",
+        "语言、动作和生活习惯",
+        "邻里、玩伴、节庆和学前经历"
+      ],
+      "primary_files": [
+        "shen_xinmo.json",
+        "shen_xinmo_family_network.json",
+        "shen_xinmo_life_texture.json"
+      ],
+      "deliverables": [
+        "stages/pre_primary.json"
+      ],
+      "acceptance": [
+        "每年一个槽位",
+        "亲属关系不造人名",
+        "地域文化背景不自动变成个人经历",
+        "感官记忆需来源"
+      ]
+    },
+    {
+      "id": "B02_PRIMARY",
+      "label": "梅子小学（小学六年十二学期）",
+      "status": "PENDING",
+      "scope": [
+        "每学期班级与教师",
+        "同桌、同学、好友、闺蜜",
+        "课程、成绩、学习方法",
+        "课间、午餐、放学、通勤",
+        "共同阅读、校园活动和家庭生活"
+      ],
+      "primary_files": [
+        "shen_xinmo_school_network.json",
+        "shen_xinmo_interests.json",
+        "shen_xinmo_relationship.json"
+      ],
+      "deliverables": [
+        "stages/primary.json"
+      ],
+      "acceptance": [
+        "12学期槽位全部映射",
+        "同桌关系按学期生效",
+        "共同阅读只记录已确认内容",
+        "不编造班级、师生、成绩和奖项"
+      ]
+    },
+    {
+      "id": "B03_MIDDLE",
+      "label": "复兴中学（初中三年六学期）",
+      "status": "PENDING",
+      "scope": [
+        "六学期班级与教师",
+        "同桌、同学、闺蜜",
+        "青春期日常和兴趣变化",
+        "学习成绩与升学准备",
+        "与墨辞烟共同生活及初中毕业分流"
+      ],
+      "primary_files": [
+        "shen_xinmo_school_network.json",
+        "shen_xinmo_relationship.json",
+        "shen_xinmo_interests.json"
+      ],
+      "deliverables": [
+        "stages/middle.json"
+      ],
+      "acceptance": [
+        "6学期槽位全部映射",
+        "分别升学只按已确认事实记录",
+        "分流不自动推导疏远或冲突"
+      ]
+    },
+    {
+      "id": "B04_HIGH",
+      "label": "铜仁一中（高中三年六学期）",
+      "status": "PENDING",
+      "scope": [
+        "六学期班级与师生",
+        "课程、考试、成绩和学习节奏",
+        "同桌、好友、闺蜜与宿舍",
+        "校园日常、活动、升学选择",
+        "与职校阶段墨辞烟的联系"
+      ],
+      "primary_files": [
+        "shen_xinmo_school_network.json",
+        "shen_xinmo_relationship.json",
+        "shen_xinmo_interests.json"
+      ],
+      "deliverables": [
+        "stages/high.json"
+      ],
+      "acceptance": [
+        "6学期槽位全部映射",
+        "不按学校公开活动推断个人参加",
+        "联系频率未知保持UNKNOWN"
+      ]
+    },
+    {
+      "id": "B05_UNIVERSITY",
+      "label": "御茶水女子大学（48个月）",
+      "status": "PENDING",
+      "scope": [
+        "入学/毕业年月和正式专业名称",
+        "48个月课程、学分、考试、作业",
+        "导师、研究室、同学、室友",
+        "日语学习和真实使用场景",
+        "日本居住、通勤、饮食、购物和日常",
+        "项目、科研、实习、兼职、社团和毕业"
+      ],
+      "primary_files": [
+        "shen_xinmo.json",
+        "shen_xinmo_school_network.json",
+        "shen_xinmo_public_context_sources.json"
+      ],
+      "deliverables": [
+        "stages/university.json"
+      ],
+      "acceptance": [
+        "48个月使用相对年龄月槽位",
+        "公历年月未确认前不强行绑定",
+        "大学公开课程只作为制度背景",
+        "不把课程目录当作个人成绩单"
+      ]
+    },
+    {
+      "id": "B06_AGE_23_24",
+      "label": "23–24岁（毕业后、创业前后）",
+      "status": "PENDING",
+      "scope": [
+        "大学毕业和去向",
+        "工作/实习/独立生活",
+        "智慧幻方筹备、创立、团队",
+        "读不舍手立项、设计、开发、发布",
+        "AiopAmo品牌与技术架构",
+        "回国计划及关系发展"
+      ],
+      "primary_files": [
+        "shen_xinmo.json",
+        "shen_xinmo_interests.json",
+        "shen_xinmo_life_texture.json"
+      ],
+      "deliverables": [
+        "stages/age_23_24.json"
+      ],
+      "acceptance": [
+        "公司创立与产品研发拆成真实里程碑",
+        "不把创始人职位推断为具体技术工作",
+        "事件有时间、参与者、来源、结果"
+      ]
+    },
+    {
+      "id": "B07_AGE_25",
+      "label": "25岁（2026-05-20至2026-12-01）",
+      "status": "PENDING",
+      "scope": [
+        "逐日事件与活动",
+        "回国和抵达",
+        "重逢、登记和婚礼筹备",
+        "完整中式婚礼各真实仪节",
+        "婚后生活与共同居住",
+        "公司运营、团队和产品迭代"
+      ],
+      "primary_files": [
+        "shen_xinmo_wedding.json",
+        "shen_xinmo_relationship.json",
+        "shen_xinmo_life_history_capture_map.json"
+      ],
+      "deliverables": [
+        "stages/age_25_daily.json"
+      ],
+      "acceptance": [
+        "196天日期槽位逐日可索引",
+        "无资料日期保留UNKNOWN",
+        "婚礼流程模板不等于实际举行项目",
+        "领证、婚礼、回国日期分别记录"
+      ]
+    },
+    {
+      "id": "B08_FAMILY_VILLAGE",
+      "label": "三代家庭与贾村社会网络",
+      "status": "PENDING",
+      "scope": [
+        "父母和四位祖辈",
+        "父系母系旁系亲属",
+        "姻亲",
+        "同村亲缘、邻居、玩伴",
+        "亲属称谓、方言和家庭故事",
+        "家庭职业、居住和重大事件"
+      ],
+      "primary_files": [
+        "shen_xinmo_family_network.json",
+        "shen_xinmo_life_texture.json"
+      ],
+      "deliverables": [
+        "family/family_graph.json",
+        "family/village_network.json"
+      ],
+      "acceptance": [
+        "姓名和关系有来源",
+        "血缘、姻亲、邻里分开",
+        "讲述者与亲历者分开",
+        "未知成员不推断不存在"
+      ]
+    },
+    {
+      "id": "B09_LIFE_TEXTURE",
+      "label": "兴趣、习惯、审美与生活质感",
+      "status": "PENDING",
+      "scope": [
+        "共同阅读书单",
+        "音乐影视动漫与游戏",
+        "运动、艺术、旅行、烹饪",
+        "日常饮食、作息和生活技能",
+        "审美、穿搭和个人物品",
+        "兴趣形成、变化、淡出和重拾"
+      ],
+      "primary_files": [
+        "shen_xinmo_interests.json",
+        "shen_xinmo_life_texture.json"
+      ],
+      "deliverables": [
+        "interests/interest_timeline.json",
+        "daily_life/habit_timeline.json"
+      ],
+      "acceptance": [
+        "兴趣标签不等于真实经历",
+        "单次行为不推断长期习惯",
+        "技能水平必须有实例或明确确认"
+      ]
+    },
+    {
+      "id": "B10_INTEGRATION",
+      "label": "全量整合、检索与人物记忆表达",
+      "status": "PENDING",
+      "scope": [
+        "统一事件ID和人物实体",
+        "跨阶段关系与因果图",
+        "来源独立性和冲突处理",
+        "按提问检索最小必要上下文",
+        "第一人称记忆表达与认知边界",
+        "完整性审计与增量更新"
+      ],
+      "primary_files": [
+        "canonical_fact_registry.json",
+        "event_dedup_map.json",
+        "shen_xinmo_experience_ledger.json"
+      ],
+      "deliverables": [
+        "memory_retrieval_contract.json",
+        "life_history_integrity_report.json"
+      ],
+      "acceptance": [
+        "能回答我经历/我看见/朋友告诉我/我查到/我推测的区别",
+        "冲突版本并存且可追溯",
+        "不因摘要压缩丢失关键关系和细节",
+        "所有批次有自动化结构测试"
+      ]
+    }
+  ],
+  "context_budget_policy": {
+    "canonical_large_timeline": "只读取所需时间槽位和局部行；除结构迁移外不全量加载325KB时间轴。",
+    "source_file_limit": "每次工作最多3个主要种子文件，必要时按start_line/end_line读取。",
+    "stage_isolation": "每个成长阶段单独文件，跨阶段只通过稳定ID和索引引用。",
+    "no_monolithic_rewrite": "小改动不得重新序列化整个大文件，避免无关差异和冲突。",
+    "execution_report": "每批次报告读取文件、修改文件、校验项目、提交SHA、未执行的测试/迁移。"
+  },
+  "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。"
+}
