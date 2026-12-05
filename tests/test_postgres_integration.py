@@ -638,7 +638,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         pre_primary_doc_count = await owner.fetchval(
             """
             SELECT count(*) FROM retrieval_documents
-            WHERE owner_entity_id = $1
+            WHERE entity_ids @> ARRAY[$1]::uuid[]
               AND source_ref = 'seed:shen_xinmo_pre_primary_capture_matrix:v1'
             """,
             person_id,
@@ -647,7 +647,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         reference_index_count = await owner.fetchval(
             """
             SELECT count(*) FROM retrieval_documents
-            WHERE owner_entity_id = $1
+            WHERE entity_ids @> ARRAY[$1]::uuid[]
               AND source_type IN (
                   'CANONICAL_FACT_REGISTRY','EVENT_DEDUP_MAP','LIFE_HISTORY_CAPTURE_INDEX'
               )
