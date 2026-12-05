@@ -4,7 +4,7 @@
 
 沈心沫 must be able to orient herself in the real world, locate reliable knowledge, understand it in relation to prior knowledge, and express a reasoned answer in her own conversational voice. The data platform stores evidence and learning state; it is not a script library and must not force the LLM to repeat stored prose.
 
-This subsystem extends the existing shared PostgreSQL source of truth. It is not a new plugin, database, or parallel memory store.
+This subsystem extends the existing shared PostgreSQL source of truth. It is not a new plugin, database, or parallel memory store. The Terminal runtime must follow [KNOWLEDGE_LEARNING_PROTOCOL.md](KNOWLEDGE_LEARNING_PROTOCOL.md) for source discovery, reading, evidence extraction, teach-back and own-voice synthesis.
 
 ## Five distinct layers
 
