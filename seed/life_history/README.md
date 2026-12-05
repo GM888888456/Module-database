@@ -49,7 +49,7 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 
 字段语义严格区分：`total_period_slots`只表示宏观阶段；`total_retrieval_points`只表示月度检索提示；`total_capture_positions`才表示三种时间采集位置的合计。不得将旧版312个月、5,616检索点或2027-05-19日历边界混入当前版本。
 
-经验索引的每条记录分别保存事件发生时间（`time`）与项目获知/记录时间（`knowledge_acquisition`）。当前9条已确认经历均来自用户聊天提供的设定/事实，不代表沈心沫本人第一人称回忆。人物参与角色、事件关系和因果关系分别记录；证据不足时因果状态保持`NOT_ESTABLISHED`。共同背景、教育顺序和组织—产品归属不能自动解释为因果。
+经验索引的每条记录分别保存事件发生时间（`time`）与项目获知/记录时间（`knowledge_acquisition`）。当前16条经历/背景记录均来自用户聊天提供的设定/事实，不代表沈心沫本人第一人称回忆。人物参与角色、事件关系和因果关系分别记录；证据不足时因果状态保持`NOT_ESTABLISHED`。共同背景、教育顺序和组织—产品归属不能自动解释为因果。
 
 经验索引当前包含16条来源支持的经历/背景记录：出生、家乡成长背景、学校阶段、青梅竹马与共同阅读、初中毕业升学分流、大学学习、语言能力、学习表现、创业与产品、25岁回国及婚姻等。EXP-008是回国与结婚的合并摘要，EXP-015与EXP-016是两个独立节点；统计事件链时不得把合并摘要重复算作第三个现实事件。学校阶段记录只确认学校经历，不代表已确认具体入学年份、班级或校内人物。
 
@@ -60,3 +60,7 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 25岁阶段另有196个逐日索引，覆盖2026-05-20至2026-12-01，全部初始为UNKNOWN且不绑定虚构事件。逐日索引与原有9,327日全生命史日历是不同层级的采集视图，不重复计算个人事件。
 
 采集优先级：先核实时间和人物身份；再采集用户明确回忆及可用原始材料；然后才用独立公开资料补充。对话转述、本人回忆、直接见证、搜索摘要、阅读原文和模型推断必须保留不同来源标签。未知不等于没有发生，UNKNOWN也不得由模型自行补成故事。
+
+- Experience-ledger bootstrap: `shen_xinmo_experience_ledger.json` is now loaded by the bootstrap into `timeline_events`, event time bounds, event-person roles, non-causal chronology/context links, knowledge-source records, acquisition records and event-source links. Every event remains a Growth/PRIVATE append-only record. User-provided chat information is stored as SECOND_HAND, not as沈心沫的第一人称回忆; the informant's witness status remains UNKNOWN.
+- Bootstrap records exact date bounds only when the seed supplies a date. Age-only milestones retain an age label and null calendar timestamps. Causal strength remains UNKNOWN; chronology/context relations are not treated as causes.
+- `migrations/034_safe_event_causal_cycle_trigger.sql` replaces the earlier cycle trigger body so INSERT does not dereference the unassigned OLD row.
