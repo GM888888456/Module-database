@@ -524,9 +524,17 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1",
             person_id,
         )
+        foundation_memory_count = await owner.fetchval(
+            "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1 AND partition = 'FOUNDATION'",
+            person_id,
+        )
+        growth_memory_count = await owner.fetchval(
+            "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1 AND partition = 'GROWTH'",
+            person_id,
+        )
         proposed_wedding = await owner.fetchrow(
             """
-            SELECT verification, visibility, life_stage, life_track
+            SELECT verification, visibility, life_stage, life_track, partition
             FROM retrieval_documents
             WHERE domain = 'life_history.wedding'
               AND title = '完整中式婚礼仪式流程框架（待核实实际细节）'
@@ -551,9 +559,12 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert coverage_count == 63
         assert timeline_count == 0
         assert memory_count == 7
+        assert foundation_memory_count == 6
+        assert growth_memory_count == 1
         assert spouse_edge_count == 1
         assert proposed_wedding["verification"] == "PROPOSED"
-        assert proposed_wedding["visibility"] == "RELATIONSHIP"
+        assert proposed_wedding["visibility"] == "PRIVATE"
+        assert proposed_wedding["partition"] == "GROWTH"
         assert proposed_wedding["life_stage"] == "POST_25"
         assert proposed_wedding["life_track"] == "RELATIONSHIPS"
         assert retrieval_count >= 20
