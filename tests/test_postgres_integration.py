@@ -1692,3 +1692,152 @@ async def test_concurrent_temporal_and_causal_inserts_cannot_create_cycles():
         await setup.close()
         await conn_a.close()
         await conn_b.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_provenance_and_conflict_audit_rows_are_included_in_storage_budget():
+    import json
+
+    owner = await asyncpg.connect(OWNER_DSN)
+    suffix = uuid4().hex
+    try:
+        subject_id = await owner.fetchval(
+            """
+            INSERT INTO entities(
+                entity_type,canonical_name,partition,visibility,
+                verification,source_type,mutability
+            ) VALUES ('PERSON',$1,'GROWTH','PRIVATE','UNCONFIRMED',
+                      'INTEGRATION_TEST','APPEND_ONLY')
+            RETURNING id
+            """,
+            f"storage-subject-{suffix}",
+        )
+        participant_id = await owner.fetchval(
+            """
+            INSERT INTO entities(
+                entity_type,canonical_name,partition,visibility,
+                verification,source_type,mutability
+            ) VALUES ('PERSON',$1,'GROWTH','PRIVATE','UNCONFIRMED',
+                      'INTEGRATION_TEST','APPEND_ONLY')
+            RETURNING id
+            """,
+            f"storage-participant-{suffix}",
+        )
+        event_id = await owner.fetchval(
+            """
+            INSERT INTO timeline_events(
+                owner_entity_id,title,narrative,domain,precision,
+                partition,visibility,verification,source_type,source_ref
+            ) VALUES ($1,$2,'storage accounting test','life_history.storage','UNKNOWN',
+                      'GROWTH','PRIVATE','UNCONFIRMED','INTEGRATION_TEST',$3)
+            RETURNING id
+            """,
+            subject_id, f"storage-event-{suffix}", f"storage:{suffix}",
+        )
+        principal_id = await owner.fetchval(
+            """
+            INSERT INTO principals(code,display_name,principal_type)
+            VALUES ($1,'Storage Accounting Test','PLUGIN')
+            RETURNING id
+            """,
+            f"storage-accounting-{suffix}",
+        )
+        await owner.execute(
+            """
+            INSERT INTO retrieval_documents(
+                source_type,source_id,domain,title,body,partition,
+                visibility,verification,entity_ids,mutability
+            ) VALUES ('ENTITY',$1,'people','storage subject','storage test record',
+                      'GROWTH','PRIVATE','UNCONFIRMED',ARRAY[$1]::uuid[],'MUTABLE')
+            """,
+            subject_id,
+        )
+
+        before_usage = await owner.fetchval(
+            "SELECT used_bytes FROM knowledge_partition_usage WHERE partition='GROWTH'"
+        )
+        before_event_id = await owner.fetchval(
+            "SELECT coalesce(max(id),0) FROM knowledge_storage_events"
+        )
+
+        await owner.execute(
+            """
+            INSERT INTO knowledge_conflicts(subject_entity_id,domain,predicate,record_refs)
+            VALUES ($1,'integration','storage-conflict',$2::jsonb)
+            """,
+            subject_id, json.dumps({"refs": [f"storage:{suffix}"]}),
+        )
+        await owner.execute(
+            """
+            INSERT INTO timeline_event_participants(event_id,entity_id,participation_role)
+            VALUES ($1,$2,'PARTICIPANT')
+            """,
+            event_id, participant_id,
+        )
+        await owner.execute(
+            """
+            INSERT INTO record_verification_events(
+                source_type,source_id,previous_status,new_status,actor_id,reason,source_ref
+            ) VALUES ('ENTITY',$1,'UNCONFIRMED','CONFIRMED_BY_USER',$2,
+                      'storage accounting integration test',$3)
+            """,
+            subject_id, principal_id, f"storage:{suffix}",
+        )
+
+        period_id = await owner.fetchval(
+            """
+            INSERT INTO life_history_periods(
+                owner_entity_id,slot_id,period_order,life_stage,precision,label,
+                partition,visibility,mutability,source_ref
+            ) VALUES ($1,$2,0,'PRE_PRIMARY','YEAR','storage test period',
+                      'GROWTH','PRIVATE','MUTABLE',$3)
+            RETURNING id
+            """,
+            subject_id, f"storage-period-{suffix}", f"storage:{suffix}",
+        )
+        await owner.execute(
+            """
+            INSERT INTO life_history_period_coverage(
+                period_id,life_track,coverage_status,partition,visibility,mutability
+            ) VALUES ($1,'FAMILY_HOME','UNKNOWN','GROWTH','PRIVATE','MUTABLE')
+            """,
+            period_id,
+        )
+
+        after_usage = await owner.fetchval(
+            "SELECT used_bytes FROM knowledge_partition_usage WHERE partition='GROWTH'"
+        )
+        accounted = await owner.fetch(
+            """
+            SELECT table_name,delta_bytes,record_id
+            FROM knowledge_storage_events
+            WHERE id > $1 AND table_name = ANY($2::text[])
+            ORDER BY table_name
+            """,
+            before_event_id,
+            [
+                "knowledge_conflicts",
+                "timeline_event_participants",
+                "record_verification_events",
+                "life_history_period_coverage_history",
+            ],
+        )
+        assert after_usage > before_usage
+        assert {row["table_name"] for row in accounted} == {
+            "knowledge_conflicts",
+            "timeline_event_participants",
+            "record_verification_events",
+            "life_history_period_coverage_history",
+        }
+        assert all(row["delta_bytes"] > 0 for row in accounted)
+        assert all(
+            row["record_id"] is None
+            for row in accounted
+            if row["table_name"] in {
+                "timeline_event_participants",
+                "life_history_period_coverage_history",
+            }
+        )
+    finally:
+        await owner.close()
