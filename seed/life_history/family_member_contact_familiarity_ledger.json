@@ -113,8 +113,16 @@
       "first_contact_time": "UNKNOWN",
       "last_contact_time": "UNKNOWN",
       "contact_frequency": "UNKNOWN",
-      "contact_modes": [],
-      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE"
+      "contact_modes": [
+        "PARENTAL_WORK_ABROAD_CONTEXT",
+        "NEW_YEAR_RETURN_HOME",
+        "ACCOMPANIED_RELATIVE_VISITS"
+      ],
+      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE",
+      "linked_fact_refs": [
+        "FAM-FACT-005",
+        "FAM-FACT-006"
+      ]
     },
     {
       "person_ref": "PERSON-SHEN-XINMO-MOTHER",
@@ -132,8 +140,16 @@
       "first_contact_time": "UNKNOWN",
       "last_contact_time": "UNKNOWN",
       "contact_frequency": "UNKNOWN",
-      "contact_modes": [],
-      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE"
+      "contact_modes": [
+        "PARENTAL_WORK_ABROAD_CONTEXT",
+        "NEW_YEAR_RETURN_HOME",
+        "ACCOMPANIED_RELATIVE_VISITS"
+      ],
+      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE",
+      "linked_fact_refs": [
+        "FAM-FACT-005",
+        "FAM-FACT-006"
+      ]
     },
     {
       "person_ref": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
@@ -151,8 +167,15 @@
       "first_contact_time": "UNKNOWN",
       "last_contact_time": "UNKNOWN",
       "contact_frequency": "UNKNOWN",
-      "contact_modes": [],
-      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE"
+      "contact_modes": [
+        "PRIMARY_CAREGIVING_CONTEXT",
+        "SUMMER_VISIT_ESCORT"
+      ],
+      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE",
+      "linked_fact_refs": [
+        "FAM-FACT-004",
+        "FAM-FACT-007"
+      ]
     },
     {
       "person_ref": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
@@ -170,8 +193,15 @@
       "first_contact_time": "UNKNOWN",
       "last_contact_time": "UNKNOWN",
       "contact_frequency": "UNKNOWN",
-      "contact_modes": [],
-      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE"
+      "contact_modes": [
+        "PRIMARY_CAREGIVING_CONTEXT",
+        "SUMMER_VISIT_ESCORT"
+      ],
+      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE",
+      "linked_fact_refs": [
+        "FAM-FACT-004",
+        "FAM-FACT-007"
+      ]
     },
     {
       "person_ref": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
@@ -191,8 +221,17 @@
       "first_contact_time": "UNKNOWN",
       "last_contact_time": "UNKNOWN",
       "contact_frequency": "UNKNOWN",
-      "contact_modes": [],
-      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE"
+      "contact_modes": [
+        "NEW_YEAR_VISIT_TARGET",
+        "SUMMER_VISIT_TARGET",
+        "VISIT_TO_JIACUN"
+      ],
+      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE",
+      "linked_fact_refs": [
+        "FAM-FACT-006",
+        "FAM-FACT-007",
+        "FAM-FACT-008"
+      ]
     },
     {
       "person_ref": "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
@@ -212,8 +251,17 @@
       "first_contact_time": "UNKNOWN",
       "last_contact_time": "UNKNOWN",
       "contact_frequency": "UNKNOWN",
-      "contact_modes": [],
-      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE"
+      "contact_modes": [
+        "NEW_YEAR_VISIT_TARGET",
+        "SUMMER_VISIT_TARGET",
+        "VISIT_TO_JIACUN"
+      ],
+      "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE",
+      "linked_fact_refs": [
+        "FAM-FACT-006",
+        "FAM-FACT-007",
+        "FAM-FACT-008"
+      ]
     },
     {
       "person_ref": "PERSON-SHEN-XINMO-FATHER-YOUNGER-BROTHER",
