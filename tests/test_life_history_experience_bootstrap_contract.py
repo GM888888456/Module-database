@@ -111,3 +111,14 @@ def test_reference_indexes_preserve_canonical_facts_dedup_and_capture_contracts(
     assert "event dedup map references an unknown event" in bootstrap
     assert "event dedup map must retain five reviewed relation groups" in bootstrap
     assert "life_history_reference_indexes" in bootstrap
+
+def test_experience_bootstrap_uses_normalized_user_account_channel_with_legacy_reuse():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "acquisition_channel IN ('CHAT_MESSAGE','USER_SUPPLIED_ACCOUNT')" in bootstrap
+    assert "VALUES ($1,$2,$3,'USER_SUPPLIED_ACCOUNT','SECOND_HAND',$4,'DAY'" in bootstrap
+    protocol = json.loads((ROOT / "seed/life_history/pre_primary_memory_intake_protocol.json").read_text(encoding="utf-8"))
+    current_chat = protocol["database_persistence_mapping"]["mapping"]["USER_CURRENT_CHAT"]
+    assert current_chat["source_kind"] == "CHAT"
+    assert current_chat["acquisition_channel"] == "USER_SUPPLIED_ACCOUNT"
+    assert current_chat["knowledge_holder"] == "PROJECT"
+    assert current_chat["acquisition_context"] == "PROJECT_INGESTION"
