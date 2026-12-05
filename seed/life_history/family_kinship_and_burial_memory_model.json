@@ -734,7 +734,9 @@
         "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
         "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER"
       ],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-UNCLE-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -749,7 +751,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-FATHER-YOUNGER-SISTER",
@@ -768,7 +771,9 @@
         "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
         "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER"
       ],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-AUNT-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -783,7 +788,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-UNCLE-SPOUSE",
@@ -816,7 +822,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-AUNT-SPOUSE",
@@ -849,7 +856,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-COUSIN-MALE-1",
@@ -1001,7 +1009,9 @@
       "lineage_side": "PATERNAL",
       "generation_from_subject": "GREAT_AUNT_UNCLE",
       "parent_refs": [],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1016,7 +1026,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-2",
@@ -1032,7 +1043,9 @@
       "lineage_side": "PATERNAL",
       "generation_from_subject": "GREAT_AUNT_UNCLE",
       "parent_refs": [],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PGF-BROTHER-2-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1047,7 +1060,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-SISTER-1",
@@ -1063,7 +1077,9 @@
       "lineage_side": "PATERNAL",
       "generation_from_subject": "GREAT_AUNT_UNCLE",
       "parent_refs": [],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PGF-SISTER-1-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1078,7 +1094,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MOTHER-BROTHER-1",
@@ -1097,7 +1114,9 @@
         "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
         "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
       ],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-UNCLE-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1112,7 +1131,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MOTHER-SISTER-1",
@@ -1131,7 +1151,9 @@
         "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
         "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
       ],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-AUNT-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1146,7 +1168,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-UNCLE-SPOUSE",
@@ -1179,7 +1202,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-AUNT-SPOUSE",
@@ -1212,7 +1236,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-COUSIN-MALE-1",
@@ -1364,7 +1389,9 @@
       "lineage_side": "MATERNAL",
       "generation_from_subject": "GREAT_AUNT_UNCLE",
       "parent_refs": [],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MGF-BROTHER-1-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1379,7 +1406,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-2",
@@ -1395,7 +1423,9 @@
       "lineage_side": "MATERNAL",
       "generation_from_subject": "GREAT_AUNT_UNCLE",
       "parent_refs": [],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MGF-BROTHER-2-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1410,7 +1440,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-SISTER-1",
@@ -1426,7 +1457,9 @@
       "lineage_side": "MATERNAL",
       "generation_from_subject": "GREAT_AUNT_UNCLE",
       "parent_refs": [],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MGF-SISTER-1-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1441,7 +1474,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-BROTHER-1",
@@ -1457,7 +1491,9 @@
       "lineage_side": "AFFINAL_PATERNAL",
       "generation_from_subject": "GREAT_AUNT_UNCLE",
       "parent_refs": [],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PGM-BROTHER-1-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1472,7 +1508,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER-SISTER-1",
@@ -1488,7 +1525,9 @@
       "lineage_side": "AFFINAL_PATERNAL",
       "generation_from_subject": "GREAT_AUNT_UNCLE",
       "parent_refs": [],
-      "spouse_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PGM-SISTER-1-SPOUSE"
+      ],
       "biological_or_affinal_status": "SYNTHETIC_RELATIONSHIP_FOR_CHARACTER_WORLD_BUILDING",
       "local_aliases": [],
       "subject_address_terms": [
@@ -1503,7 +1542,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份与人数未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-SPOUSE",
@@ -1536,7 +1576,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-SON",
@@ -1637,7 +1678,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PGF-BROTHER-2-CHILD-SON",
@@ -1738,7 +1780,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PGF-SISTER-1-CHILD-SON",
@@ -1839,7 +1882,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PGM-BROTHER-1-CHILD-SON",
@@ -1940,7 +1984,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PGM-SISTER-1-CHILD-SON",
@@ -2041,7 +2086,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-SON",
@@ -2142,7 +2188,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MGF-BROTHER-2-CHILD-SON",
@@ -2243,7 +2290,8 @@
         "USER_AUTHORIZED_SYNTHETIC_FAMILY_EXPANSION"
       ],
       "privacy_level": "PRIVATE",
-      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。"
+      "synthetic_generation_note": "仅用于沈心沫人物世界观的合成家族关系；现实亲属身份、人数、婚姻与子女未核实。",
+      "spouse_relationship_status": "SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MGF-SISTER-1-CHILD-SON",
