@@ -47,7 +47,7 @@ INSERT INTO life_history_event_relations(
 )
 SELECT owner_entity_id, cause_event_id, effect_event_id, relation_type,
        CASE WHEN relation_type IN (
-           'CO_OCCURS_WITH','CORRELATED_WITH','CONTRADICTS'
+           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'
        ) THEN 'UNDIRECTED' ELSE 'DIRECTED' END,
        source_refs, verification, confidence, partition, visibility,
        mutability, id, jsonb_build_object('legacy_causal_strength', causal_strength), created_at
@@ -88,6 +88,12 @@ BEGIN
     IF from_owner IS DISTINCT FROM NEW.owner_entity_id
        OR to_owner IS DISTINCT FROM NEW.owner_entity_id THEN
         RAISE EXCEPTION 'temporal event relations must share owner';
+    END IF;
+
+    IF NEW.directionality = 'UNDIRECTED' AND NEW.from_event_id > NEW.to_event_id THEN
+        -- Normalize undirected pairs so reverse duplicates cannot be stored.
+        NEW.from_event_id := (SELECT least(NEW.from_event_id, NEW.to_event_id));
+        NEW.to_event_id := (SELECT greatest(NEW.from_event_id, NEW.to_event_id));
     END IF;
 
     IF NEW.relation_type IN ('BEFORE','PRECEDES') THEN
