@@ -28,7 +28,50 @@
         "初次相识的年龄、日期和地点",
         "童年共同活动的具体内容",
         "最早能清楚回忆的一件事"
-      ]
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
     },
     {
       "event_id": "EXP-002",
@@ -52,7 +95,50 @@
         "第一本共同阅读的书",
         "书目、作者和题材",
         "阅读地点、频率以及讨论内容"
-      ]
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
     },
     {
       "event_id": "EXP-003",
@@ -76,7 +162,50 @@
         "墨辞烟所读职校名称与专业",
         "分别时的具体场景",
         "之后如何保持联系"
-      ]
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
     },
     {
       "event_id": "EXP-004",
@@ -101,7 +230,50 @@
         "入学与毕业年月",
         "导师、研究室、课程和同学",
         "具体项目与实习"
-      ]
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
     },
     {
       "event_id": "EXP-005",
@@ -125,7 +297,50 @@
         "学习方式和持续时间",
         "是否取得语言考试证书",
         "实际使用场景"
-      ]
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
     },
     {
       "event_id": "EXP-006",
@@ -149,7 +364,50 @@
         "创业动机和最初构想",
         "创始团队与早期组织",
         "融资、经营和发展节点"
-      ]
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
     },
     {
       "event_id": "EXP-007",
@@ -174,7 +432,50 @@
         "沈心沫在产品中的具体职责",
         "立项、研发和上线时间",
         "核心功能与版本历史"
-      ]
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
     },
     {
       "event_id": "EXP-008",
@@ -200,7 +501,50 @@
         "重逢场景",
         "登记日期",
         "婚礼日期、地点及实际执行细节"
-      ]
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
     }
   ],
   "event_count": 8,
@@ -210,7 +554,10 @@
     "教育经历、语言能力和职业身份分别建档，不自动推导具体课程、技术栈、奖项或工作成果。",
     "婚礼风格已确认，不代表提案中的每一个传统仪式均已被证实实际举行。",
     "用户新增细节时创建新事件或追加版本，不覆盖原始来源。",
-    "life_stage 必须使用 amo_data 的统一枚举；若不能准确映射，使用 UNKNOWN，不自造阶段标签。"
+    "life_stage 必须使用 amo_data 的统一枚举；若不能准确映射，使用 UNKNOWN，不自造阶段标签。",
+    "事件摘要与第一人称回忆分开保存；没有用户原话或确认时，first_person_recollection 必须保持 UNKNOWN/null。",
+    "场景、感官、情绪、个人意义和事件前后变化必须逐项取证；空字段不由模型补写。",
+    "私密生活经历默认 PRIVATE；任何扩大可见范围的操作必须走独立授权。"
   ],
   "retrieval_hints": {
     "童年": "EXP-001;EXP-002",
