@@ -1,3 +1,4 @@
+import json
 from typing import Annotated
 from uuid import UUID
 
@@ -150,6 +151,7 @@ async def verify_record(
                         WHERE source_type = 'MEMORY' AND source_id = m.id
                         ORDER BY occurred_at DESC LIMIT 1
                     ) v ON true
+                    FOR UPDATE OF m
                     """,
                     record_id,
                 )
@@ -176,7 +178,7 @@ async def verify_record(
                 VALUES ($1,'VERIFY',$2,$3,'ALLOW',$4::jsonb)
                 """,
                 principal.id, source_type, str(record_id),
-                __import__("json").dumps({
+                json.dumps({
                     "new_status": request.new_status,
                     "superseded_ancestor_ids": superseded_ancestors,
                 }),
