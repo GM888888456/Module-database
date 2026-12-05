@@ -514,6 +514,25 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         person_id = await owner.fetchval(
             "SELECT id FROM entities WHERE entity_type = 'PERSON' AND canonical_name = '沈心沫'"
         )
+        company_id = await owner.fetchval(
+            "SELECT id FROM entities WHERE entity_type = 'ORGANIZATION' AND canonical_name = '智慧幻方科技集团'"
+        )
+        brand = await owner.fetchrow(
+            "SELECT id, entity_type, attributes FROM entities WHERE canonical_name = 'AiopAmo'"
+        )
+        brand_relation = await owner.fetchval(
+            "SELECT count(*) FROM relationships WHERE from_entity_id = $1 AND to_entity_id = $2 AND relation_type = 'BRAND_OF'",
+            brand["id"], company_id,
+        )
+        architecture_fact = await owner.fetchval(
+            "SELECT object_value FROM facts WHERE subject_id = $1 AND predicate = 'architecture_reference' AND domain = 'company.architecture'",
+            company_id,
+        )
+        assert brand["entity_type"] == "AI_MODEL_BRAND"
+        assert brand_relation == 1
+        assert architecture_fact["reference"] == "幻方量化"
+        assert architecture_fact["reference_person"] == "梁文锋"
+        assert architecture_fact["is_affiliation_or_partnership"] is False
         coverage_count = await owner.fetchval(
             "SELECT count(*) FROM life_history_coverage WHERE owner_entity_id = $1",
             person_id,
