@@ -29,9 +29,11 @@ def test_experience_events_separate_occurrence_time_from_acquisition_time():
         acquisition = event["knowledge_acquisition"]
         assert "time" in event
         assert acquisition["recorded_in_project_at"] == "2026-12-05"
-        assert acquisition["channel"] == "USER_CHAT"
+        assert acquisition["channel"] == "CHAT_MESSAGE"
         assert acquisition["informant"] == "墨辞烟"
-        assert acquisition["perspective"] == "USER_SUPPLIED_CANON"
+        assert acquisition["perspective"] == "SECOND_HAND"
+        assert acquisition["asserted_as"] == "USER_SUPPLIED_CANON"
+        assert acquisition["informant_witness_status"] == "UNKNOWN"
         assert acquisition["is_subject_first_person_recollection"] is False
         assert acquisition["source_ref"] == event["source_ref"]
         assert event["first_person_recollection"] == {"status": "UNKNOWN", "text": None}
