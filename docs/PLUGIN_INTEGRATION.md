@@ -230,3 +230,10 @@ GET /v1/entities/resolve?canonical_name=沈心沫 resolves one exact private can
 
 
 Temporal precision is enforced at the API boundary: DAY/DATETIME memory or timeline events require an exact timestamp; UNKNOWN precision cannot carry exact timestamps. A 25-year-old life event with no supplied calendar date remains EARLY_ADULT + UNKNOWN. For post-25 daily memories, record DAY only when the actual event date is grounded by the source.
+
+
+## Shared module compatibility shim
+
+The Python SDK includes amo_data_client.compat for the existing module knowledge_link.py entrypoints. It preserves KnowledgeLink, get_link, remember, search, available and stats, but writes and searches through the shared PostgreSQL HTTP API. It does not open a local SQLite database or inspect the Terminal filesystem. Each module is isolated under its own module.<name> domain and writes private, unconfirmed Growth memories with source references and idempotency keys. Group-scoped writes are not inferred from raw group IDs; they remain disabled until a real group entity can be resolved.
+
+Configuration uses AMO_DATA_API_URL, AMO_DATA_API_TOKEN and AMO_DATA_OWNER_ENTITY_ID. Enable module writes with AMO_KNOWLEDGE_MODULES=1 or the plugin setting. Missing configuration fails closed. Module credentials should be limited to that module's read/write domain scopes.
