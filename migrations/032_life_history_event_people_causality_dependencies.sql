@@ -90,17 +90,22 @@ CREATE INDEX idx_life_history_event_causality_cause ON life_history_event_causal
 
 CREATE OR REPLACE FUNCTION validate_life_history_event_link_owners()
 RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE owner_a uuid; owner_b uuid;
+DECLARE owner_a uuid; owner_b uuid; person_exists boolean;
 BEGIN
  IF TG_TABLE_NAME = 'life_history_event_people' THEN
   SELECT owner_entity_id INTO owner_a FROM timeline_events WHERE id=NEW.event_id;
-  SELECT id INTO owner_b FROM entities WHERE id=NEW.person_entity_id AND deleted_at IS NULL;
+  SELECT EXISTS(
+   SELECT 1 FROM entities WHERE id=NEW.person_entity_id AND deleted_at IS NULL
+  ) INTO person_exists;
+  IF owner_a IS DISTINCT FROM NEW.owner_entity_id OR NOT person_exists THEN
+   RAISE EXCEPTION 'event participant link must reference an event owned by the subject and an existing person entity';
+  END IF;
  ELSE
   SELECT owner_entity_id INTO owner_a FROM timeline_events WHERE id=NEW.cause_event_id;
   SELECT owner_entity_id INTO owner_b FROM timeline_events WHERE id=NEW.effect_event_id;
- END IF;
- IF owner_a IS DISTINCT FROM NEW.owner_entity_id OR owner_b IS DISTINCT FROM NEW.owner_entity_id THEN
-  RAISE EXCEPTION 'life history event links must share owner';
+  IF owner_a IS DISTINCT FROM NEW.owner_entity_id OR owner_b IS DISTINCT FROM NEW.owner_entity_id THEN
+   RAISE EXCEPTION 'life history event causality links must share owner';
+  END IF;
  END IF;
  RETURN NEW;
 END; $$;
