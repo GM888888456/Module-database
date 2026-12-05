@@ -1,2164 +1,2164 @@
 {
-  "schema_version": 1,
-  "record_kind": "LIFE_HISTORY_CAPTURE_MAP",
-  "subject": "沈心沫",
-  "purpose": "将0至25岁生命史组织为可逐阶段采集、可追溯、可检索、可持续修订的记忆工程。仅建立采集结构，不生成未确认经历。",
-  "coverage": {
-    "birth_date": "2001-05-20",
-    "cutoff_date": "2026-12-01",
-    "age_25_daily_start": "2026-05-20",
-    "age_25_daily_end": "2026-12-01",
-    "macro_slots": 81,
-    "monthly_slots": 307,
-    "daily_calendar_days": 9327
+ "schema_version": 1,
+ "record_kind": "LIFE_HISTORY_CAPTURE_MAP",
+ "subject": "沈心沫",
+ "purpose": "将0至25岁生命史组织为可逐阶段采集、可追溯、可检索、可持续修订的记忆工程。仅建立采集结构，不生成未确认经历。",
+ "coverage": {
+  "birth_date": "2001-05-20",
+  "cutoff_date": "2026-12-01",
+  "age_25_daily_start": "2026-05-20",
+  "age_25_daily_end": "2026-12-01",
+  "macro_slots": 81,
+  "monthly_slots": 307,
+  "daily_calendar_days": 9357
+ },
+ "stage_specs": [
+  {
+   "stage": "PRE_PRIMARY",
+   "label": "0–5岁：出生至入学前",
+   "granularity": "YEAR",
+   "slot_ids": [
+    "PRE-0",
+    "PRE-1",
+    "PRE-2",
+    "PRE-3",
+    "PRE-4",
+    "PRE-5"
+   ],
+   "expected_slot_count": 6,
+   "confirmed_context": [
+    "2001-05-20出生",
+    "贵州省铜仁市德江县复兴镇贾村村成长",
+    "土家族、普通家庭、独生女"
+   ],
+   "focus": [
+    "出生与取名",
+    "婴幼儿照料和成长环境",
+    "父母及祖辈照料分工",
+    "语言、动作、生活习惯",
+    "住房、村庄环境和邻里",
+    "幼儿园/学前教育（若确有）",
+    "早期玩伴、玩具、故事和节庆"
+   ],
+   "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
   },
-  "stage_specs": [
-    {
-      "stage": "PRE_PRIMARY",
-      "label": "0–5岁：出生至入学前",
-      "granularity": "YEAR",
-      "slot_ids": [
-        "PRE-0",
-        "PRE-1",
-        "PRE-2",
-        "PRE-3",
-        "PRE-4",
-        "PRE-5"
-      ],
-      "expected_slot_count": 6,
-      "confirmed_context": [
-        "2001-05-20出生",
-        "贵州省铜仁市德江县复兴镇贾村村成长",
-        "土家族、普通家庭、独生女"
-      ],
-      "focus": [
-        "出生与取名",
-        "婴幼儿照料和成长环境",
-        "父母及祖辈照料分工",
-        "语言、动作、生活习惯",
-        "住房、村庄环境和邻里",
-        "幼儿园/学前教育（若确有）",
-        "早期玩伴、玩具、故事和节庆"
-      ],
-      "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
-    },
-    {
-      "stage": "PRIMARY",
-      "label": "6–11岁：梅子小学",
-      "granularity": "TERM",
-      "slot_ids": [
-        "PRI-1-T1",
-        "PRI-1-T2",
-        "PRI-2-T1",
-        "PRI-2-T2",
-        "PRI-3-T1",
-        "PRI-3-T2",
-        "PRI-4-T1",
-        "PRI-4-T2",
-        "PRI-5-T1",
-        "PRI-5-T2",
-        "PRI-6-T1",
-        "PRI-6-T2"
-      ],
-      "expected_slot_count": 12,
-      "confirmed_context": [
-        "梅子小学",
-        "与墨辞烟青梅竹马、共同阅读"
-      ],
-      "focus": [
-        "每学期班级、班主任和任课老师",
-        "同桌、同学、好友与闺蜜变化",
-        "阅读、写作、数学等学习过程",
-        "课间游戏、午餐、放学路线",
-        "作业、考试、成绩与老师评价",
-        "学校活动、运动会、文艺活动",
-        "家庭作息、零花钱、兴趣和共同阅读"
-      ],
-      "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
-    },
-    {
-      "stage": "MIDDLE",
-      "label": "12–14岁：复兴中学",
-      "granularity": "TERM",
-      "slot_ids": [
-        "MID-1-T1",
-        "MID-1-T2",
-        "MID-2-T1",
-        "MID-2-T2",
-        "MID-3-T1",
-        "MID-3-T2"
-      ],
-      "expected_slot_count": 6,
-      "confirmed_context": [
-        "复兴中学",
-        "初中毕业后升学分流"
-      ],
-      "focus": [
-        "每学期班级、班主任、任课老师",
-        "同桌、好友、闺蜜和同学群体",
-        "课程难度、成绩变化和学习方法",
-        "青春期生活、个人空间与自我认知",
-        "校园规则、活动、住宿/通勤",
-        "与墨辞烟的共同生活、阅读和相处",
-        "毕业准备、升学选择及分流过程"
-      ],
-      "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
-    },
-    {
-      "stage": "HIGH",
-      "label": "15–17岁：铜仁一中",
-      "granularity": "TERM",
-      "slot_ids": [
-        "HIGH-1-T1",
-        "HIGH-1-T2",
-        "HIGH-2-T1",
-        "HIGH-2-T2",
-        "HIGH-3-T1",
-        "HIGH-3-T2"
-      ],
-      "expected_slot_count": 6,
-      "confirmed_context": [
-        "铜仁一中",
-        "求学阶段成绩很好",
-        "墨辞烟进入职业学校"
-      ],
-      "focus": [
-        "每学期班级、班主任、任课教师",
-        "课程方向和选科（待证）",
-        "成绩、考试、排名和学习节奏",
-        "同桌、好友、闺蜜、宿舍关系",
-        "校园日常、食堂、晚自习、通勤/住宿",
-        "升学目标、志愿、考试和重要选择",
-        "与墨辞烟分属不同学校后的联系变化"
-      ],
-      "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
-    },
-    {
-      "stage": "UNIVERSITY",
-      "label": "18–22岁：御茶水女子大学",
-      "granularity": "MONTH",
-      "slot_ids": [
-        "UNI-M01",
-        "UNI-M02",
-        "UNI-M03",
-        "UNI-M04",
-        "UNI-M05",
-        "UNI-M06",
-        "UNI-M07",
-        "UNI-M08",
-        "UNI-M09",
-        "UNI-M10",
-        "UNI-M11",
-        "UNI-M12",
-        "UNI-M13",
-        "UNI-M14",
-        "UNI-M15",
-        "UNI-M16",
-        "UNI-M17",
-        "UNI-M18",
-        "UNI-M19",
-        "UNI-M20",
-        "UNI-M21",
-        "UNI-M22",
-        "UNI-M23",
-        "UNI-M24",
-        "UNI-M25",
-        "UNI-M26",
-        "UNI-M27",
-        "UNI-M28",
-        "UNI-M29",
-        "UNI-M30",
-        "UNI-M31",
-        "UNI-M32",
-        "UNI-M33",
-        "UNI-M34",
-        "UNI-M35",
-        "UNI-M36",
-        "UNI-M37",
-        "UNI-M38",
-        "UNI-M39",
-        "UNI-M40",
-        "UNI-M41",
-        "UNI-M42",
-        "UNI-M43",
-        "UNI-M44",
-        "UNI-M45",
-        "UNI-M46",
-        "UNI-M47",
-        "UNI-M48"
-      ],
-      "expected_slot_count": 48,
-      "confirmed_context": [
-        "御茶水女子大学",
-        "信息科学/计算机相关方向",
-        "日语熟练"
-      ],
-      "focus": [
-        "准确入学年月、正式专业名称",
-        "每月课程、学分、考试和作业",
-        "导师、研究室、同学、室友和朋友",
-        "日语学习/使用场景和能力变化",
-        "日本居住地、住宿、通勤与生活成本",
-        "社团、项目、科研、实习、兼职",
-        "图书馆、食堂、常去地点和饮食",
-        "节假日、回国/旅行及与家乡联系",
-        "毕业论文、毕业手续和下一阶段选择"
-      ],
-      "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
-    },
-    {
-      "stage": "EARLY_ADULT_23_24",
-      "label": "23–24岁：大学后至25岁前",
-      "granularity": "YEAR_WITH_EVENT_DATES",
-      "slot_ids": [
-        "EARLY-ADULT-23",
-        "EARLY-ADULT-24"
-      ],
-      "expected_slot_count": 2,
-      "confirmed_context": [],
-      "focus": [
-        "毕业、深造或就业状态",
-        "工作经历、创业准备和团队关系",
-        "智慧幻方构思、筹备、注册和启动（逐项核实）",
-        "读不舍手需求、设计、研发、测试和发布（逐项核实）",
-        "生活地点、经济独立和日常安排",
-        "与墨辞烟的关系发展、联系和共同决定",
-        "回国计划的提出、变化和执行条件"
-      ],
-      "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
-    },
-    {
-      "stage": "AGE_25",
-      "label": "25岁：回国、婚姻与创业阶段",
-      "granularity": "DAY",
-      "slot_ids": [
-        "EARLY-ADULT-25"
-      ],
-      "expected_slot_count": 1,
-      "confirmed_context": [
-        "25岁回国",
-        "与墨辞烟结婚并举行完整中式婚礼",
-        "创办智慧幻方科技集团；集团开发读不舍手"
-      ],
-      "focus": [
-        "2026-05-20至2026-12-01逐日记录",
-        "回国日期、路线、同行人和原因",
-        "重逢、关系确认与重要对话（需来源）",
-        "领证、双方家庭沟通和婚礼筹备",
-        "中式婚礼环节、主持礼仪服饰宾客和仪式",
-        "婚后居住、家务分工、财务和共同生活",
-        "智慧幻方创立及经营决策、团队、产品节点",
-        "读不舍手从想法到产品的真实过程",
-        "每天发生的工作、关系、生活和未完事项"
-      ],
-      "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
-    }
+  {
+   "stage": "PRIMARY",
+   "label": "6–11岁：梅子小学",
+   "granularity": "TERM",
+   "slot_ids": [
+    "PRI-1-T1",
+    "PRI-1-T2",
+    "PRI-2-T1",
+    "PRI-2-T2",
+    "PRI-3-T1",
+    "PRI-3-T2",
+    "PRI-4-T1",
+    "PRI-4-T2",
+    "PRI-5-T1",
+    "PRI-5-T2",
+    "PRI-6-T1",
+    "PRI-6-T2"
+   ],
+   "expected_slot_count": 12,
+   "confirmed_context": [
+    "梅子小学",
+    "与墨辞烟青梅竹马、共同阅读"
+   ],
+   "focus": [
+    "每学期班级、班主任和任课老师",
+    "同桌、同学、好友与闺蜜变化",
+    "阅读、写作、数学等学习过程",
+    "课间游戏、午餐、放学路线",
+    "作业、考试、成绩与老师评价",
+    "学校活动、运动会、文艺活动",
+    "家庭作息、零花钱、兴趣和共同阅读"
+   ],
+   "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
+  },
+  {
+   "stage": "MIDDLE",
+   "label": "12–14岁：复兴中学",
+   "granularity": "TERM",
+   "slot_ids": [
+    "MID-1-T1",
+    "MID-1-T2",
+    "MID-2-T1",
+    "MID-2-T2",
+    "MID-3-T1",
+    "MID-3-T2"
+   ],
+   "expected_slot_count": 6,
+   "confirmed_context": [
+    "复兴中学",
+    "初中毕业后升学分流"
+   ],
+   "focus": [
+    "每学期班级、班主任、任课老师",
+    "同桌、好友、闺蜜和同学群体",
+    "课程难度、成绩变化和学习方法",
+    "青春期生活、个人空间与自我认知",
+    "校园规则、活动、住宿/通勤",
+    "与墨辞烟的共同生活、阅读和相处",
+    "毕业准备、升学选择及分流过程"
+   ],
+   "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
+  },
+  {
+   "stage": "HIGH",
+   "label": "15–17岁：铜仁一中",
+   "granularity": "TERM",
+   "slot_ids": [
+    "HIGH-1-T1",
+    "HIGH-1-T2",
+    "HIGH-2-T1",
+    "HIGH-2-T2",
+    "HIGH-3-T1",
+    "HIGH-3-T2"
+   ],
+   "expected_slot_count": 6,
+   "confirmed_context": [
+    "铜仁一中",
+    "求学阶段成绩很好",
+    "墨辞烟进入职业学校"
+   ],
+   "focus": [
+    "每学期班级、班主任、任课教师",
+    "课程方向和选科（待证）",
+    "成绩、考试、排名和学习节奏",
+    "同桌、好友、闺蜜、宿舍关系",
+    "校园日常、食堂、晚自习、通勤/住宿",
+    "升学目标、志愿、考试和重要选择",
+    "与墨辞烟分属不同学校后的联系变化"
+   ],
+   "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
+  },
+  {
+   "stage": "UNIVERSITY",
+   "label": "18–22岁：御茶水女子大学",
+   "granularity": "MONTH",
+   "slot_ids": [
+    "UNI-M01",
+    "UNI-M02",
+    "UNI-M03",
+    "UNI-M04",
+    "UNI-M05",
+    "UNI-M06",
+    "UNI-M07",
+    "UNI-M08",
+    "UNI-M09",
+    "UNI-M10",
+    "UNI-M11",
+    "UNI-M12",
+    "UNI-M13",
+    "UNI-M14",
+    "UNI-M15",
+    "UNI-M16",
+    "UNI-M17",
+    "UNI-M18",
+    "UNI-M19",
+    "UNI-M20",
+    "UNI-M21",
+    "UNI-M22",
+    "UNI-M23",
+    "UNI-M24",
+    "UNI-M25",
+    "UNI-M26",
+    "UNI-M27",
+    "UNI-M28",
+    "UNI-M29",
+    "UNI-M30",
+    "UNI-M31",
+    "UNI-M32",
+    "UNI-M33",
+    "UNI-M34",
+    "UNI-M35",
+    "UNI-M36",
+    "UNI-M37",
+    "UNI-M38",
+    "UNI-M39",
+    "UNI-M40",
+    "UNI-M41",
+    "UNI-M42",
+    "UNI-M43",
+    "UNI-M44",
+    "UNI-M45",
+    "UNI-M46",
+    "UNI-M47",
+    "UNI-M48"
+   ],
+   "expected_slot_count": 48,
+   "confirmed_context": [
+    "御茶水女子大学",
+    "信息科学/计算机相关方向",
+    "日语熟练"
+   ],
+   "focus": [
+    "准确入学年月、正式专业名称",
+    "每月课程、学分、考试和作业",
+    "导师、研究室、同学、室友和朋友",
+    "日语学习/使用场景和能力变化",
+    "日本居住地、住宿、通勤与生活成本",
+    "社团、项目、科研、实习、兼职",
+    "图书馆、食堂、常去地点和饮食",
+    "节假日、回国/旅行及与家乡联系",
+    "毕业论文、毕业手续和下一阶段选择"
+   ],
+   "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
+  },
+  {
+   "stage": "EARLY_ADULT_23_24",
+   "label": "23–24岁：大学后至25岁前",
+   "granularity": "YEAR_WITH_EVENT_DATES",
+   "slot_ids": [
+    "EARLY-ADULT-23",
+    "EARLY-ADULT-24"
+   ],
+   "expected_slot_count": 2,
+   "confirmed_context": [],
+   "focus": [
+    "毕业、深造或就业状态",
+    "工作经历、创业准备和团队关系",
+    "智慧幻方构思、筹备、注册和启动（逐项核实）",
+    "读不舍手需求、设计、研发、测试和发布（逐项核实）",
+    "生活地点、经济独立和日常安排",
+    "与墨辞烟的关系发展、联系和共同决定",
+    "回国计划的提出、变化和执行条件"
+   ],
+   "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
+  },
+  {
+   "stage": "AGE_25",
+   "label": "25岁：回国、婚姻与创业阶段",
+   "granularity": "DAY",
+   "slot_ids": [
+    "EARLY-ADULT-25"
+   ],
+   "expected_slot_count": 1,
+   "confirmed_context": [
+    "25岁回国",
+    "与墨辞烟结婚并举行完整中式婚礼",
+    "创办智慧幻方科技集团；集团开发读不舍手"
+   ],
+   "focus": [
+    "2026-05-20至2026-12-01逐日记录",
+    "回国日期、路线、同行人和原因",
+    "重逢、关系确认与重要对话（需来源）",
+    "领证、双方家庭沟通和婚礼筹备",
+    "中式婚礼环节、主持礼仪服饰宾客和仪式",
+    "婚后居住、家务分工、财务和共同生活",
+    "智慧幻方创立及经营决策、团队、产品节点",
+    "读不舍手从想法到产品的真实过程",
+    "每天发生的工作、关系、生活和未完事项"
+   ],
+   "unknown_policy": "未知保持UNKNOWN；不得按年龄、常见学制或文化背景推算日期、人物、事件、兴趣和习惯。"
+  }
+ ],
+ "track_capture_catalog": {
+  "FAMILY_HOME": {
+   "label": "家庭与居住",
+   "fields": [
+    "同住成员与照料者",
+    "住房空间和居住变化",
+    "家庭规则与生活来源",
+    "父系母系三代及旁系亲缘",
+    "家庭聚会、探亲和节庆"
+   ],
+   "questions": [
+    "住在哪里、和谁一起住？",
+    "谁照顾她，家庭如何分工？",
+    "住房、房间、日用品有哪些可确认细节？",
+    "祖辈、父母、叔伯姑舅、堂表亲分别是谁？",
+    "村内亲缘如何往来，有无搬迁或家庭事件？"
+   ]
+  },
+  "EDUCATION": {
+   "label": "学校与学习",
+   "fields": [
+    "学校院系班级",
+    "学期课程教师",
+    "同桌同学导师",
+    "成绩考试学习方法",
+    "项目竞赛奖项",
+    "通勤住宿校园空间"
+   ],
+   "questions": [
+    "学校、年级、班级或课程是什么？",
+    "班主任、任课老师、导师分别是谁？",
+    "同桌、室友、同学、研究伙伴是谁？",
+    "擅长和吃力的科目、学习方法是什么？",
+    "考试成绩、竞赛、项目和奖项有哪些来源？",
+    "教室、图书馆、食堂、宿舍和通勤路线如何？"
+   ]
+  },
+  "FRIENDS_SOCIAL": {
+   "label": "朋友与社交",
+   "fields": [
+    "人物与关系",
+    "认识时间地点和介绍人",
+    "共同活动与群体",
+    "亲疏变化",
+    "冲突和修复",
+    "离校后联系"
+   ],
+   "questions": [
+    "当时最常来往的人是谁，如何认识？",
+    "好友、闺蜜、同学、邻居和社团伙伴是谁？",
+    "一起做过哪些可定位的事？",
+    "关系何时变化？",
+    "有无冲突、误会、帮助或和解？",
+    "毕业或搬迁后如何联系？"
+   ]
+  },
+  "INTERESTS_SKILLS": {
+   "label": "兴趣爱好与技能",
+   "fields": [
+    "兴趣项目和开始时间",
+    "主动或被动参与",
+    "练习频率和持续时间",
+    "技能水平与作品",
+    "喜欢的作品和作者",
+    "变化、淡出与重拾"
+   ],
+   "questions": [
+    "她主动喜欢做什么？",
+    "何时、何地第一次尝试？",
+    "练习频率和持续时间如何？",
+    "有无作品、证书、演出、比赛或成果？",
+    "喜欢哪些书、作者、音乐、影视或游戏？",
+    "兴趣何时改变、暂停或重新拾起？"
+   ]
+  },
+  "WORK_INDEPENDENCE": {
+   "label": "责任、工作与独立生活",
+   "fields": [
+    "家庭学校职责",
+    "兼职实习工作科研创业",
+    "收入和消费管理",
+    "独立生活能力",
+    "决策和责任",
+    "成就挫折"
+   ],
+   "questions": [
+    "承担过哪些家庭、班级或团队责任？",
+    "有无兼职、实习、工作、科研或创业？",
+    "如何管理零花钱、收入、储蓄和消费？",
+    "何时开始独立处理生活事务？",
+    "做过哪些重要决定？",
+    "困难如何解决，结果如何？"
+   ]
+  },
+  "RELATIONSHIPS": {
+   "label": "重要关系与情感",
+   "fields": [
+    "人物和关系类型",
+    "关系阶段与边界",
+    "共同经历和约定",
+    "沟通和联系模式",
+    "支持矛盾与修复",
+    "关系里程碑"
+   ],
+   "questions": [
+    "与墨辞烟及其他重要人物处于什么关系阶段？",
+    "有哪些可确认的共同记忆、约定或仪式？",
+    "平时如何联系、相处和表达关心？",
+    "是否出现距离变化、误会、支持或修复？",
+    "重要决定由谁提出、谁参与？"
+   ]
+  },
+  "DAILY_LIFE": {
+   "label": "日常生活与生活质感",
+   "fields": [
+    "起床睡觉",
+    "三餐零食和口味",
+    "衣着发型用品",
+    "房间和个人物品",
+    "通勤周末假期",
+    "家务和生活技能",
+    "设备软件和网络习惯"
+   ],
+   "questions": [
+    "普通上学日/工作日从起床到睡觉如何度过？",
+    "常吃什么、在哪里吃、偏好什么味道？",
+    "衣服、鞋、书包、文具和电子设备有什么记忆？",
+    "房间、书桌、收藏和常用物品如何布置？",
+    "周末、寒暑假、法定假日通常做什么？",
+    "如何上学、出行、购物、做家务和安排时间？"
+   ]
+  },
+  "HEALTH_DEVELOPMENT": {
+   "label": "成长、身体与身心状态",
+   "fields": [
+    "成长节点",
+    "健康事件和来源",
+    "运动睡眠照料",
+    "压力情绪与应对",
+    "支持者",
+    "敏感信息授权"
+   ],
+   "questions": [
+    "有哪些有来源的成长节点或身体变化？",
+    "是否有明确健康事件、受伤或照料经历？",
+    "运动、睡眠、饮食习惯如何变化？",
+    "重要阶段的压力来源和应对方式是什么？",
+    "谁提供过帮助？",
+    "敏感健康信息仅在明确授权且必要时保存。"
+   ]
+  },
+  "MAJOR_TURNING_POINTS": {
+   "label": "转折、决定与人生影响",
+   "fields": [
+    "事件和时间范围",
+    "触发因素和背景",
+    "决策者参与者和来源",
+    "替代方案",
+    "即时结果和长期影响",
+    "当时与后来理解"
+   ],
+   "questions": [
+    "发生了什么，时间能定位到哪一级？",
+    "直接原因和背景条件分别是什么？",
+    "谁提出、谁决定、谁参与、谁受到影响？",
+    "当时有哪些替代方案？",
+    "短期结果和长期影响分别是什么？",
+    "当时理解与后来回看是否不同？"
+   ]
+  }
+ },
+ "per_slot_contract": {
+  "required": [
+   "slot_id",
+   "life_stage",
+   "period",
+   "precision",
+   "tracks",
+   "evidence_refs",
+   "status"
   ],
-  "track_capture_catalog": {
-    "FAMILY_HOME": {
-      "label": "家庭与居住",
-      "fields": [
-        "同住成员与照料者",
-        "住房空间和居住变化",
-        "家庭规则与生活来源",
-        "父系母系三代及旁系亲缘",
-        "家庭聚会、探亲和节庆"
-      ],
-      "questions": [
-        "住在哪里、和谁一起住？",
-        "谁照顾她，家庭如何分工？",
-        "住房、房间、日用品有哪些可确认细节？",
-        "祖辈、父母、叔伯姑舅、堂表亲分别是谁？",
-        "村内亲缘如何往来，有无搬迁或家庭事件？"
-      ]
-    },
-    "EDUCATION": {
-      "label": "学校与学习",
-      "fields": [
-        "学校院系班级",
-        "学期课程教师",
-        "同桌同学导师",
-        "成绩考试学习方法",
-        "项目竞赛奖项",
-        "通勤住宿校园空间"
-      ],
-      "questions": [
-        "学校、年级、班级或课程是什么？",
-        "班主任、任课老师、导师分别是谁？",
-        "同桌、室友、同学、研究伙伴是谁？",
-        "擅长和吃力的科目、学习方法是什么？",
-        "考试成绩、竞赛、项目和奖项有哪些来源？",
-        "教室、图书馆、食堂、宿舍和通勤路线如何？"
-      ]
-    },
-    "FRIENDS_SOCIAL": {
-      "label": "朋友与社交",
-      "fields": [
-        "人物与关系",
-        "认识时间地点和介绍人",
-        "共同活动与群体",
-        "亲疏变化",
-        "冲突和修复",
-        "离校后联系"
-      ],
-      "questions": [
-        "当时最常来往的人是谁，如何认识？",
-        "好友、闺蜜、同学、邻居和社团伙伴是谁？",
-        "一起做过哪些可定位的事？",
-        "关系何时变化？",
-        "有无冲突、误会、帮助或和解？",
-        "毕业或搬迁后如何联系？"
-      ]
-    },
-    "INTERESTS_SKILLS": {
-      "label": "兴趣爱好与技能",
-      "fields": [
-        "兴趣项目和开始时间",
-        "主动或被动参与",
-        "练习频率和持续时间",
-        "技能水平与作品",
-        "喜欢的作品和作者",
-        "变化、淡出与重拾"
-      ],
-      "questions": [
-        "她主动喜欢做什么？",
-        "何时、何地第一次尝试？",
-        "练习频率和持续时间如何？",
-        "有无作品、证书、演出、比赛或成果？",
-        "喜欢哪些书、作者、音乐、影视或游戏？",
-        "兴趣何时改变、暂停或重新拾起？"
-      ]
-    },
-    "WORK_INDEPENDENCE": {
-      "label": "责任、工作与独立生活",
-      "fields": [
-        "家庭学校职责",
-        "兼职实习工作科研创业",
-        "收入和消费管理",
-        "独立生活能力",
-        "决策和责任",
-        "成就挫折"
-      ],
-      "questions": [
-        "承担过哪些家庭、班级或团队责任？",
-        "有无兼职、实习、工作、科研或创业？",
-        "如何管理零花钱、收入、储蓄和消费？",
-        "何时开始独立处理生活事务？",
-        "做过哪些重要决定？",
-        "困难如何解决，结果如何？"
-      ]
-    },
-    "RELATIONSHIPS": {
-      "label": "重要关系与情感",
-      "fields": [
-        "人物和关系类型",
-        "关系阶段与边界",
-        "共同经历和约定",
-        "沟通和联系模式",
-        "支持矛盾与修复",
-        "关系里程碑"
-      ],
-      "questions": [
-        "与墨辞烟及其他重要人物处于什么关系阶段？",
-        "有哪些可确认的共同记忆、约定或仪式？",
-        "平时如何联系、相处和表达关心？",
-        "是否出现距离变化、误会、支持或修复？",
-        "重要决定由谁提出、谁参与？"
-      ]
-    },
-    "DAILY_LIFE": {
-      "label": "日常生活与生活质感",
-      "fields": [
-        "起床睡觉",
-        "三餐零食和口味",
-        "衣着发型用品",
-        "房间和个人物品",
-        "通勤周末假期",
-        "家务和生活技能",
-        "设备软件和网络习惯"
-      ],
-      "questions": [
-        "普通上学日/工作日从起床到睡觉如何度过？",
-        "常吃什么、在哪里吃、偏好什么味道？",
-        "衣服、鞋、书包、文具和电子设备有什么记忆？",
-        "房间、书桌、收藏和常用物品如何布置？",
-        "周末、寒暑假、法定假日通常做什么？",
-        "如何上学、出行、购物、做家务和安排时间？"
-      ]
-    },
-    "HEALTH_DEVELOPMENT": {
-      "label": "成长、身体与身心状态",
-      "fields": [
-        "成长节点",
-        "健康事件和来源",
-        "运动睡眠照料",
-        "压力情绪与应对",
-        "支持者",
-        "敏感信息授权"
-      ],
-      "questions": [
-        "有哪些有来源的成长节点或身体变化？",
-        "是否有明确健康事件、受伤或照料经历？",
-        "运动、睡眠、饮食习惯如何变化？",
-        "重要阶段的压力来源和应对方式是什么？",
-        "谁提供过帮助？",
-        "敏感健康信息仅在明确授权且必要时保存。"
-      ]
-    },
-    "MAJOR_TURNING_POINTS": {
-      "label": "转折、决定与人生影响",
-      "fields": [
-        "事件和时间范围",
-        "触发因素和背景",
-        "决策者参与者和来源",
-        "替代方案",
-        "即时结果和长期影响",
-        "当时与后来理解"
-      ],
-      "questions": [
-        "发生了什么，时间能定位到哪一级？",
-        "直接原因和背景条件分别是什么？",
-        "谁提出、谁决定、谁参与、谁受到影响？",
-        "当时有哪些替代方案？",
-        "短期结果和长期影响分别是什么？",
-        "当时理解与后来回看是否不同？"
-      ]
-    }
-  },
-  "per_slot_contract": {
-    "required": [
-      "slot_id",
-      "life_stage",
-      "period",
-      "precision",
-      "tracks",
-      "evidence_refs",
-      "status"
-    ],
-    "track_card_required": [
-      "life_track",
-      "status",
-      "prompts",
-      "known_fact_refs",
-      "event_ids",
-      "person_refs",
-      "source_refs",
-      "unresolved_questions"
-    ],
-    "status_values": [
-      "UNKNOWN",
-      "PARTIAL",
-      "SOURCE_REPORTED",
-      "USER_CONFIRMED",
-      "MULTI_SOURCE_CORROBORATED",
-      "CONTESTED",
-      "SUPERSEDED"
-    ],
-    "rule": "每个宏观时间槽应生成9个轨迹卡片；卡片是采集入口，不是已发生事件。"
-  },
-  "person_capture_contract": {
-    "required": [
-      "canonical_name_or_label",
-      "relation_to_subject",
-      "first_known_time",
-      "last_known_time",
-      "role_in_events",
-      "how_they_met",
-      "source_ref",
-      "verification",
-      "visibility"
-    ],
-    "roles": [
-      "PARENT",
-      "GRANDPARENT",
-      "CAREGIVER",
-      "AUNT_UNCLE",
-      "COUSIN",
-      "NEIGHBOR",
-      "CLASSMATE",
-      "DESKMATE",
-      "TEACHER",
-      "MENTOR",
-      "FRIEND",
-      "BEST_FRIEND",
-      "ROOMMATE",
-      "COLLEAGUE",
-      "COFOUNDER",
-      "SPOUSE",
-      "OTHER"
-    ],
-    "rules": [
-      "先记录称谓再确认姓名，不造人名",
-      "同名人物用关系、学校/村庄和时间消歧",
-      "关系有效时间与首次获知时间分开",
-      "参与、见证、转述和受影响是不同角色"
-    ]
-  },
-  "event_capture_contract": {
-    "required": [
-      "event_id",
-      "title",
-      "occurred_time",
-      "time_precision",
-      "location",
-      "participants",
-      "initiator",
-      "witnesses",
-      "informants",
-      "event_description",
-      "before_state",
-      "trigger",
-      "decisions",
-      "outcomes",
-      "causal_links",
-      "source_refs",
-      "verification"
-    ],
-    "time_fields": [
-      "occurred_time",
-      "learned_at",
-      "recalled_at",
-      "recorded_at"
-    ],
-    "causal_rule": "直接原因、促成因素、阻碍因素、结果、同时发生和单纯先后必须分开；证据不足时NOT_ESTABLISHED。"
-  },
-  "memory_scene_contract": {
-    "optional_fields": [
-      "time_of_day",
-      "weather",
-      "room_or_location",
-      "people_present",
-      "what_she_was_doing",
-      "dialogue_exact_or_paraphrased",
-      "visual_details",
-      "sounds",
-      "smell",
-      "touch",
-      "taste",
-      "objects",
-      "clothing",
-      "emotions_at_the_time",
-      "meaning_at_the_time",
-      "meaning_in_hindsight"
-    ],
-    "rules": [
-      "感官细节必须来自明确回忆、照片、日记或可靠转述",
-      "不能为了故事感补写天气、对话、服饰、食物和心理活动",
-      "原话与转述必须标注，无法确认逐字内容时不得加引号"
-    ]
-  },
-  "source_and_confidence": {
-    "source_channels": [
-      "SUBJECT_FIRST_PERSON",
-      "DIRECT_WITNESS",
-      "TOLD_BY_SUBJECT",
-      "TOLD_BY_OTHER",
-      "USER_CHAT_CANON",
-      "WEB_SEARCH_SNIPPET",
-      "WEB_PAGE_READ",
-      "BOOK_READ",
-      "OFFICIAL_RECORD",
-      "PHOTO_VIDEO_AUDIO",
-      "CHAT_OR_EMAIL",
-      "LLM_INFERENCE",
-      "CROSS_SOURCE_SYNTHESIS"
-    ],
-    "confidence_rule": "来源可靠性与事实可信度分别评分；同一原始内容的转载不构成独立交叉验证。"
-  },
-  "stage_specs_note": "阶段标签用于组织检索，不等于已确认实际入学年龄。小学、初中、高中按学期槽位，大学按48个月相对月份槽位；没有确切入学日期前不得绑定公历年月。",
-  "age_25_daily_capture": {
-    "coverage_start": "2026-05-20",
-    "coverage_end": "2026-12-01",
-    "inclusive": true,
-    "day_count": 196,
-    "granularity": "DAY",
-    "dates": [
-      {
-        "calendar_date": "2026-05-20",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-21",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-22",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-23",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-24",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-25",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-26",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-27",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-28",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-29",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-30",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-05-31",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-01",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-02",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-03",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-04",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-05",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-06",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-07",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-08",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-09",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-10",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-11",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-12",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-13",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-14",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-15",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-16",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-17",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-18",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-19",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-20",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-21",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-22",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-23",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-24",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-25",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-26",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-27",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-28",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-29",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-06-30",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-01",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-02",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-03",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-04",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-05",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-06",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-07",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-08",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-09",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-10",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-11",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-12",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-13",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-14",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-15",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-16",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-17",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-18",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-19",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-20",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-21",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-22",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-23",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-24",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-25",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-26",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-27",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-28",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-29",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-30",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-07-31",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-01",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-02",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-03",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-04",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-05",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-06",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-07",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-08",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-09",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-10",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-11",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-12",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-13",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-14",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-15",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-16",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-17",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-18",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-19",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-20",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-21",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-22",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-23",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-24",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-25",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-26",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-27",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-28",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-29",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-30",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-08-31",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-01",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-02",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-03",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-04",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-05",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-06",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-07",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-08",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-09",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-10",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-11",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-12",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-13",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-14",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-15",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-16",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-17",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-18",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-19",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-20",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-21",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-22",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-23",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-24",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-25",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-26",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-27",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-28",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-29",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-09-30",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-01",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-02",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-03",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-04",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-05",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-06",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-07",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-08",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-09",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-10",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-11",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-12",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-13",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-14",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-15",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-16",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-17",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-18",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-19",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-20",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-21",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-22",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-23",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-24",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-25",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-26",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-27",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-28",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-29",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-30",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-10-31",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-01",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-02",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-03",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-04",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-05",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-06",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-07",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-08",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-09",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-10",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-11",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-12",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-13",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-14",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-15",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-16",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-17",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-18",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-19",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-20",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-21",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-22",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-23",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-24",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-25",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-26",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-27",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-28",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-29",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-11-30",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      },
-      {
-        "calendar_date": "2026-12-01",
-        "age_year": 25,
-        "status": "UNKNOWN",
-        "event_ids": [],
-        "source_refs": [],
-        "note": "日期槽位，不代表当天发生了已知事件。"
-      }
-    ],
-    "track_policy": "每天可关联多个并行事件和活动片段；无资料时保持UNKNOWN，不补写日常。",
-    "daily_questions": [
-      "当天发生了哪些事件？分别何时发生？",
-      "当天与谁见面、联系或共同活动？人物是参与者、见证者还是信息提供者？",
-      "当天学习、工作、创业、家庭和关系有哪些进展？",
-      "饮食、作息、出行和生活细节是否有真实来源？",
-      "有哪些未完成事项、阻塞、暂停和恢复？",
-      "信息何时获知、何时记录、何时回忆？",
-      "哪些是事实、转述、公开资料或推断？"
-    ]
-  },
-  "capture_priority_order": [
-    "先核实时间和人物身份，再补事件细节",
-    "优先补足有用户明确记忆、聊天记录、照片、日记、证件或学校资料支撑的内容",
-    "再补充可独立交叉验证的公开资料，不以搜索摘要充当原文",
-    "每个学期/月/日都检查九条人生轨迹，但允许确实没有重大事件",
-    "先建立人物关系网，再把人物关联到事件和时间段",
-    "对未知、矛盾和无法确认的记忆保留空白与冲突，不做文学性补写"
+  "track_card_required": [
+   "life_track",
+   "status",
+   "prompts",
+   "known_fact_refs",
+   "event_ids",
+   "person_refs",
+   "source_refs",
+   "unresolved_questions"
+  ],
+  "status_values": [
+   "UNKNOWN",
+   "PARTIAL",
+   "SOURCE_REPORTED",
+   "USER_CONFIRMED",
+   "MULTI_SOURCE_CORROBORATED",
+   "CONTESTED",
+   "SUPERSEDED"
+  ],
+  "rule": "每个宏观时间槽应生成9个轨迹卡片；卡片是采集入口，不是已发生事件。"
+ },
+ "person_capture_contract": {
+  "required": [
+   "canonical_name_or_label",
+   "relation_to_subject",
+   "first_known_time",
+   "last_known_time",
+   "role_in_events",
+   "how_they_met",
+   "source_ref",
+   "verification",
+   "visibility"
+  ],
+  "roles": [
+   "PARENT",
+   "GRANDPARENT",
+   "CAREGIVER",
+   "AUNT_UNCLE",
+   "COUSIN",
+   "NEIGHBOR",
+   "CLASSMATE",
+   "DESKMATE",
+   "TEACHER",
+   "MENTOR",
+   "FRIEND",
+   "BEST_FRIEND",
+   "ROOMMATE",
+   "COLLEAGUE",
+   "COFOUNDER",
+   "SPOUSE",
+   "OTHER"
+  ],
+  "rules": [
+   "先记录称谓再确认姓名，不造人名",
+   "同名人物用关系、学校/村庄和时间消歧",
+   "关系有效时间与首次获知时间分开",
+   "参与、见证、转述和受影响是不同角色"
   ]
+ },
+ "event_capture_contract": {
+  "required": [
+   "event_id",
+   "title",
+   "occurred_time",
+   "time_precision",
+   "location",
+   "participants",
+   "initiator",
+   "witnesses",
+   "informants",
+   "event_description",
+   "before_state",
+   "trigger",
+   "decisions",
+   "outcomes",
+   "causal_links",
+   "source_refs",
+   "verification"
+  ],
+  "time_fields": [
+   "occurred_time",
+   "learned_at",
+   "recalled_at",
+   "recorded_at"
+  ],
+  "causal_rule": "直接原因、促成因素、阻碍因素、结果、同时发生和单纯先后必须分开；证据不足时NOT_ESTABLISHED。"
+ },
+ "memory_scene_contract": {
+  "optional_fields": [
+   "time_of_day",
+   "weather",
+   "room_or_location",
+   "people_present",
+   "what_she_was_doing",
+   "dialogue_exact_or_paraphrased",
+   "visual_details",
+   "sounds",
+   "smell",
+   "touch",
+   "taste",
+   "objects",
+   "clothing",
+   "emotions_at_the_time",
+   "meaning_at_the_time",
+   "meaning_in_hindsight"
+  ],
+  "rules": [
+   "感官细节必须来自明确回忆、照片、日记或可靠转述",
+   "不能为了故事感补写天气、对话、服饰、食物和心理活动",
+   "原话与转述必须标注，无法确认逐字内容时不得加引号"
+  ]
+ },
+ "source_and_confidence": {
+  "source_channels": [
+   "SUBJECT_FIRST_PERSON",
+   "DIRECT_WITNESS",
+   "TOLD_BY_SUBJECT",
+   "TOLD_BY_OTHER",
+   "USER_CHAT_CANON",
+   "WEB_SEARCH_SNIPPET",
+   "WEB_PAGE_READ",
+   "BOOK_READ",
+   "OFFICIAL_RECORD",
+   "PHOTO_VIDEO_AUDIO",
+   "CHAT_OR_EMAIL",
+   "LLM_INFERENCE",
+   "CROSS_SOURCE_SYNTHESIS"
+  ],
+  "confidence_rule": "来源可靠性与事实可信度分别评分；同一原始内容的转载不构成独立交叉验证。"
+ },
+ "stage_specs_note": "阶段标签用于组织检索，不等于已确认实际入学年龄。小学、初中、高中按学期槽位，大学按48个月相对月份槽位；没有确切入学日期前不得绑定公历年月。",
+ "age_25_daily_capture": {
+  "coverage_start": "2026-05-20",
+  "coverage_end": "2026-12-01",
+  "inclusive": true,
+  "day_count": 196,
+  "granularity": "DAY",
+  "dates": [
+   {
+    "calendar_date": "2026-05-20",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-21",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-22",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-23",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-24",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-25",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-26",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-27",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-28",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-29",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-30",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-05-31",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-01",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-02",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-03",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-04",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-05",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-06",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-07",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-08",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-09",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-10",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-11",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-12",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-13",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-14",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-15",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-16",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-17",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-18",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-19",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-20",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-21",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-22",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-23",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-24",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-25",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-26",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-27",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-28",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-29",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-06-30",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-01",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-02",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-03",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-04",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-05",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-06",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-07",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-08",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-09",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-10",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-11",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-12",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-13",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-14",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-15",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-16",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-17",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-18",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-19",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-20",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-21",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-22",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-23",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-24",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-25",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-26",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-27",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-28",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-29",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-30",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-07-31",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-01",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-02",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-03",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-04",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-05",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-06",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-07",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-08",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-09",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-10",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-11",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-12",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-13",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-14",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-15",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-16",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-17",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-18",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-19",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-20",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-21",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-22",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-23",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-24",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-25",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-26",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-27",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-28",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-29",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-30",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-08-31",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-01",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-02",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-03",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-04",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-05",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-06",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-07",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-08",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-09",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-10",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-11",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-12",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-13",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-14",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-15",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-16",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-17",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-18",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-19",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-20",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-21",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-22",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-23",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-24",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-25",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-26",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-27",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-28",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-29",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-09-30",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-01",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-02",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-03",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-04",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-05",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-06",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-07",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-08",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-09",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-10",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-11",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-12",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-13",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-14",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-15",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-16",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-17",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-18",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-19",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-20",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-21",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-22",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-23",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-24",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-25",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-26",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-27",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-28",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-29",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-30",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-10-31",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-01",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-02",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-03",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-04",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-05",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-06",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-07",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-08",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-09",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-10",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-11",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-12",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-13",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-14",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-15",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-16",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-17",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-18",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-19",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-20",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-21",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-22",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-23",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-24",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-25",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-26",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-27",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-28",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-29",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-11-30",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   },
+   {
+    "calendar_date": "2026-12-01",
+    "age_year": 25,
+    "status": "UNKNOWN",
+    "event_ids": [],
+    "source_refs": [],
+    "note": "日期槽位，不代表当天发生了已知事件。"
+   }
+  ],
+  "track_policy": "每天可关联多个并行事件和活动片段；无资料时保持UNKNOWN，不补写日常。",
+  "daily_questions": [
+   "当天发生了哪些事件？分别何时发生？",
+   "当天与谁见面、联系或共同活动？人物是参与者、见证者还是信息提供者？",
+   "当天学习、工作、创业、家庭和关系有哪些进展？",
+   "饮食、作息、出行和生活细节是否有真实来源？",
+   "有哪些未完成事项、阻塞、暂停和恢复？",
+   "信息何时获知、何时记录、何时回忆？",
+   "哪些是事实、转述、公开资料或推断？"
+  ]
+ },
+ "capture_priority_order": [
+  "先核实时间和人物身份，再补事件细节",
+  "优先补足有用户明确记忆、聊天记录、照片、日记、证件或学校资料支撑的内容",
+  "再补充可独立交叉验证的公开资料，不以搜索摘要充当原文",
+  "每个学期/月/日都检查九条人生轨迹，但允许确实没有重大事件",
+  "先建立人物关系网，再把人物关联到事件和时间段",
+  "对未知、矛盾和无法确认的记忆保留空白与冲突，不做文学性补写"
+ ]
 }

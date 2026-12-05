@@ -62,10 +62,10 @@ def test_daily_calendar_covers_every_date_from_birth_through_age_25():
     start = date.fromisoformat(calendar["coverage_start"])
     end = date.fromisoformat(calendar["coverage_end"])
     assert start == date(2001, 5, 20)
-    assert end == date(2026, 12, 1)
-    assert (end - start).days + 1 == 9327
-    assert calendar["day_slots"] == 9327
-    assert calendar["memory_cutoff_date"] == "2026-12-01"
+    assert end == date(2026, 12, 31)
+    assert (end - start).days + 1 == 9357
+    assert calendar["day_slots"] == 9357
+    assert calendar["memory_cutoff_date"] == "2026-12-31"
     assert "首尾均包含" in calendar["coverage_rule"]
     assert "不延伸至26周岁生日" in calendar["coverage_rule"]
     assert len(calendar["daily_capture_channels"]) >= 10

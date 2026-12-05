@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "record_kind": "FOOD_PREFERENCE_PROFILE",
+  "subject": "沈心沫",
+  "reality_mode": "FICTIONAL_CANON",
+  "note": "饮食偏好数据集。酸菜鱼为用户确认项（USER_ASSERTED，其余均为授权生成 FICTIONAL_CANON）。who_cooks 用已有实体 ID：墨辞烟=BIO-PER-EXIST-002，奶奶张玉娥=BIO-PER-FAM-004；小吃摊/店售/父母带回记空数组。家乡饮食锚点：德江复兴镇逢农历二、五、八赶场；奶奶会做酸鲊肉、霉豆腐、糍粑（people_family.json）。",
+  "foods": [
+    {
+      "food_id": "BIO-FOOD-001",
+      "name": "酸菜鱼",
+      "preference": "LOVE",
+      "origin_memory": "墨辞烟第一次做给她吃，鱼片切厚了，但汤很鲜。从那天起这碗汤就成了她想念时的第一选择。",
+      "who_cooks": ["BIO-PER-EXIST-002"],
+      "frequency": "每月至少一次",
+      "reality_mode": "USER_ASSERTED"
+    },
+    {
+      "food_id": "BIO-FOOD-002",
+      "name": "酸汤鱼",
+      "preference": "LOVE",
+      "origin_memory": "只有过年或来客，婆婆才打一锅酸汤鱼：泡酸菜做底，鱼是河里现钓的，酸得开胃，她光汤汁都能下两碗饭。",
+      "who_cooks": ["BIO-PER-FAM-004"],
+      "frequency": "一年几次，年末和来客时",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-003",
+      "name": "辣子鸡",
+      "preference": "LIKE",
+      "origin_memory": "跟公去县城，公带她到车站边小馆子点一盘；鸡炸得外酥里嫩，埋在一海碗干辣椒里，她专挑辣椒找鸡吃。",
+      "who_cooks": [],
+      "frequency": "偶尔，去县城时",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-004",
+      "name": "豆腐圆子",
+      "preference": "LIKE",
+      "origin_memory": "赶场天的摊子，豆腐圆子炸得鼓鼓的，破口灌进辣蘸水；婆婆每回赶场给她买一小袋，她书包里一路捂到放学。",
+      "who_cooks": [],
+      "frequency": "赶场天，一小袋",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-005",
+      "name": "恋爱豆腐果",
+      "preference": "LIKE",
+      "origin_memory": "在县城头一回吃：豆腐烤得鼓胀开口，灌进糊辣椒蘸水；名字怪，她爱吃，后来在贵阳也常克摊子上买两个。",
+      "who_cooks": [],
+      "frequency": "偶尔",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-006",
+      "name": "丝娃娃",
+      "preference": "LIKE",
+      "origin_memory": "大学暑假在贵阳吃到：一堆素菜丝卷进薄饼，蘸酸汤一口闷；觉得新鲜又开胃，回德江后再没吃过那么全的一口。",
+      "who_cooks": [],
+      "frequency": "几次而已",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-007",
+      "name": "肠旺面",
+      "preference": "LIKE",
+      "origin_memory": "头一回在贵阳吃到，红油重、血旺嫩；从此记到，后来去铜仁市区办事，专门找粉店点一碗，还要加一个卤蛋。",
+      "who_cooks": [],
+      "frequency": "去市区必吃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-008",
+      "name": "糯米饭",
+      "preference": "LIKE",
+      "origin_memory": "赶场天的糯米饭摊：糯米饭包黄豆面、白糖、花生碎；婆婆常买给她当放学零嘴，黏唧唧的一团，甜得很实在。",
+      "who_cooks": [],
+      "frequency": "赶场天",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-009",
+      "name": "糍粑",
+      "preference": "LOVE",
+      "origin_memory": "过年婆婆蒸糯米、石碓窝打糍粑，她蹲在边上按黏唧唧的米团；糍粑用油一煎，滚层黄豆面，外壳脆得咯吱响。",
+      "who_cooks": ["BIO-PER-FAM-004"],
+      "frequency": "年前后，一年几次",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-010",
+      "name": "酸鲊肉",
+      "preference": "LOVE",
+      "origin_memory": "婆婆的拿手菜：米粉拌辣椒面裹肉封坛，蒸出来肥的透亮、酸香不腻；一筷子能下饭，是土家族年味的代表。",
+      "who_cooks": ["BIO-PER-FAM-004"],
+      "frequency": "一年几次",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-011",
+      "name": "霉豆腐",
+      "preference": "LIKE",
+      "origin_memory": "婆婆年年秋天做一坛，灶房里捂着发；她小时候偷挖一块下饭被婆婆撞见，婆婆嘴上骂，还是给她夹了一筷子。",
+      "who_cooks": ["BIO-PER-FAM-004"],
+      "frequency": "下饭，隔一阵来一筷子",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-012",
+      "name": "洋芋粑",
+      "preference": "LIKE",
+      "origin_memory": "赶场天铁板上烙的洋芋粑，外壳焦脆内里软糯，蘸辣椒面；放学缠着婆婆买一个，烫手也拿不住要马上咬。",
+      "who_cooks": [],
+      "frequency": "赶场天偶尔",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-013",
+      "name": "烤豆腐",
+      "preference": "LIKE",
+      "origin_memory": "赶场或夜市的烤豆腐摊，豆腐烤得鼓起来，刷酱料撒葱花；夏天晚上跟阿墨一人一串，烫得左右手倒着拿。",
+      "who_cooks": [],
+      "frequency": "偶尔",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-014",
+      "name": "冰粉",
+      "preference": "LOVE",
+      "origin_memory": "夏天放学回来，婆婆给冰一碗冰粉：红糖水、山楂条、几粒葡萄干；一碗下去，暑气直接减半，是她夏天的固定盼头。",
+      "who_cooks": ["BIO-PER-FAM-004"],
+      "frequency": "每年夏天",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-015",
+      "name": "米豆腐",
+      "preference": "LIKE",
+      "origin_memory": "黔东北夏天的吃食：米豆腐切条，浸辣酸蘸水，凉凉拌起来；夏天赶场她专门要一碗，吃完浑身冒汗又爽。",
+      "who_cooks": [],
+      "frequency": "夏天",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-016",
+      "name": "折耳根（鱼腥草）",
+      "preference": "NEUTRAL",
+      "origin_memory": "贵州餐桌常客，她始终吃不惯那股腥味；拌进蘸水里能接受，单拼一盘就下不了筷；阿墨爱吃，她只挑他碗里混进来的。",
+      "who_cooks": [],
+      "frequency": "家里做时少量吃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-017",
+      "name": "豆花面",
+      "preference": "NEUTRAL",
+      "origin_memory": "面软豆花嫩，说不上多爱吃也吃得了；感冒没胃口的时候，反而会想喝一碗热的。",
+      "who_cooks": [],
+      "frequency": "偶尔",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-018",
+      "name": "香菜",
+      "preference": "HATE",
+      "origin_memory": "闻到味就鼻子痒；吃面时一片一片全挑出来；阿墨头回给她汤里撒了香菜，被她记仇记到现在。",
+      "who_cooks": [],
+      "frequency": "见到就挑出来，从不主动吃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-019",
+      "name": "过于甜腻的西式甜点",
+      "preference": "DISLIKE",
+      "origin_memory": "蛋糕太甜太腻，咬一口就放弃；同事过生日她只喝茶不碰蛋糕；在日本便利店尝过一次提拉米苏，是碍于情面吃完的。",
+      "who_cooks": [],
+      "frequency": "几乎不吃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-020",
+      "name": "生腌",
+      "preference": "DISLIKE",
+      "origin_memory": "同事带过一回生腌虾，咬一口那股生鲜腥味让她皱到眉尾；从此不碰，宁可不合桌。",
+      "who_cooks": [],
+      "frequency": "不再吃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-021",
+      "name": "榴莲",
+      "preference": "DISLIKE",
+      "origin_memory": "超市开过一个，整条走廊都是味；赶场的同学爱吃，她捂着鼻子绕到街对面等。",
+      "who_cooks": [],
+      "frequency": "不吃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-022",
+      "name": "纳豆",
+      "preference": "DISLIKE",
+      "origin_memory": "留学时室友请客，硬着头皮尝了一口，牵丝的糊嘴感和那股发酵味直接劝退；后来在便利店看见都会绕开。",
+      "who_cooks": [],
+      "frequency": "不吃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-023",
+      "name": "味噌汤",
+      "preference": "NEUTRAL",
+      "origin_memory": "留学四年几乎每天早上都喝，说不上喜欢，但感冒想家的时候，反倒想起那碗热的。",
+      "who_cooks": [],
+      "frequency": "留学期间一周几次",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-024",
+      "name": "饭团",
+      "preference": "NEUTRAL",
+      "origin_memory": "留学时便利店常客，赶课路上抓一个垫肚子；谈不上喜欢，就是方便。",
+      "who_cooks": [],
+      "frequency": "留学期间",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-025",
+      "name": "便利店甜品",
+      "preference": "LIKE",
+      "origin_memory": "留学时便利店的布丁、大福；最后一年课重，加班回来奖励自己一个，坐在宿舍窗边吃。",
+      "who_cooks": [],
+      "frequency": "留学和加班时偶尔",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-026",
+      "name": "拉面（日式）",
+      "preference": "LIKE",
+      "origin_memory": "头回吃日本拉面觉得新鲜，汤头浓、面有咬劲；回国后反而常想；后来阿墨学着做，头一回面煮过头了，她也吃光了。",
+      "who_cooks": [],
+      "frequency": "想吃的时候",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-027",
+      "name": "酸梅粉",
+      "preference": "LIKE",
+      "origin_memory": "赶场天两毛钱一包的酸梅粉，配个小塑料勺；包装里的小卡片才是宝；小时候攒零花钱买，现在馋了让阿墨网上淘。",
+      "who_cooks": [],
+      "frequency": "小时候赶场常买，现在偶尔",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-028",
+      "name": "辣条",
+      "preference": "LIKE",
+      "origin_memory": "罪恶感零食：小时候婆婆藏起来不给买，她缠着撒娇；现在写代码嘴馋了还会来一根，被阿墨抓到就说「就一根」。",
+      "who_cooks": [],
+      "frequency": "偶尔偷吃",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-029",
+      "name": "西瓜",
+      "preference": "LIKE",
+      "origin_memory": "小时候夏天井水拔的西瓜最甜；回国后每年夏天都买，跟阿墨分半个，中间无籽的那块让给他。",
+      "who_cooks": [],
+      "frequency": "每年夏天",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-030",
+      "name": "橘子",
+      "preference": "LIKE",
+      "origin_memory": "冬天家里的果盘总堆着橘子；她喜欢吃的时候把白络剔得干干净净，一瓣一瓣码整齐。",
+      "who_cooks": [],
+      "frequency": "冬天",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-031",
+      "name": "烤红薯",
+      "preference": "LIKE",
+      "origin_memory": "冬天灶膛里煨的红薯，灰一扒拉甜香满灶房；阿墨学了给她带过一回，路上烤糊了半边，她也吃完了。",
+      "who_cooks": ["BIO-PER-FAM-004"],
+      "frequency": "冬天",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-032",
+      "name": "盲公饼",
+      "preference": "NEUTRAL",
+      "origin_memory": "父母从佛山带回的广东特产，干、酥、微甜；她出于礼貌吃一块，阿墨说像啃干粮。",
+      "who_cooks": [],
+      "frequency": "过年一回，咬一嘴",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-033",
+      "name": "糖水位",
+      "preference": "NEUTRAL",
+      "origin_memory": "妈妈从佛山带回来的甜汤吃食，甜甜的、稀稀的；不讨厌，但也说不上喜欢。",
+      "who_cooks": [],
+      "frequency": "少见",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-034",
+      "name": "广东点心（虾饺、叉烧包）",
+      "preference": "NEUTRAL",
+      "origin_memory": "父母带回的茶楼点心：虾饺晶亮，能吃两个；叉烧包太甜，她只咬顶层的皮。",
+      "who_cooks": [],
+      "frequency": "过年一回",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-035",
+      "name": "麻婆豆腐",
+      "preference": "LIKE",
+      "origin_memory": "阿墨练手做的川菜：头回豆腐炒碎了、辣得她直吸气，还嘴硬说好吃；现在是他拿手菜之一，下饭得很。",
+      "who_cooks": ["BIO-PER-EXIST-002"],
+      "frequency": "一个月两回左右",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-036",
+      "name": "辣椒炒肉",
+      "preference": "LIKE",
+      "origin_memory": "阿墨学的湘菜：辣椒炒出虎皮、肉汁收进辣椒里；她说这是家里最下饭的菜，没米饭也能扒半碗。",
+      "who_cooks": ["BIO-PER-EXIST-002"],
+      "frequency": "一周一次上下",
+      "reality_mode": "FICTIONAL_CANON"
+    },
+    {
+      "food_id": "BIO-FOOD-037",
+      "name": "白切鸡",
+      "preference": "LIKE",
+      "origin_memory": "阿墨学的粤菜：煮了浸熟，鸡嫩骨带血，蘸姜葱蓉；她说比赶场白切鸡还嫩，就是斩的时候鸡还是活的，她有点过意不去。",
+      "who_cooks": ["BIO-PER-EXIST-002"],
+      "frequency": "他有空下厨时",
+      "reality_mode": "FICTIONAL_CANON"
+    }
+  ]
+}

@@ -516,7 +516,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "day_event_links": 1,
             "monthly_periods": 307,
             "retrieval_points": 5526,
-            "daily_calendar_days": 9327,
+            "daily_calendar_days": 9357,
             "calendar_sources": 0,
             "confirmed_coverage_cells": 4,
         }
@@ -815,7 +815,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             """,
             person_id,
         )
-        assert calendar_day_count == 9327
+        assert calendar_day_count == 9357
         assert birth_link_date.isoformat() == "2001-05-20"
         project_scope_count = await owner.fetchval(
             """

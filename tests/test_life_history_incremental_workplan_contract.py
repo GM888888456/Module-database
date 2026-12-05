@@ -8,11 +8,11 @@ LIFE = ROOT / "seed/life_history"
 def test_workplan_covers_every_life_stage_without_claiming_new_biographical_facts():
     plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
     ids = [batch["id"] for batch in plan["batches"]]
-    assert len(ids) == len(set(ids)) == 12
+    assert len(ids) == len(set(ids)) == 13
     assert {"B01_PRE_PRIMARY", "B02_PRIMARY", "B03_MIDDLE", "B04_HIGH",
             "B05_UNIVERSITY", "B06_AGE_23_24", "B07_AGE_25",
             "B08_FAMILY_VILLAGE", "B09_LIFE_TEXTURE", "B10_INTEGRATION",
-            "B11_AUTHORIZED_BIOGRAPHY"} <= set(ids)
+            "B11_AUTHORIZED_BIOGRAPHY", "B12_BIOGRAPHY_DEEPENING"} <= set(ids)
     assert plan["coverage"]["birth_date"] == "2001-05-20"
     assert plan["coverage"]["cutoff_date"] == "2026-12-01"
     assert "不增加个人事实" in plan["purpose"]
@@ -39,7 +39,7 @@ def test_workplan_distinguishes_capture_slots_from_confirmed_events():
     assert state["macro_stage_slots"] == 81
     assert state["monthly_slots"] == 307
     assert state["monthly_retrieval_points"] == 5526
-    assert state["daily_calendar_days"] == 9327
+    assert state["daily_calendar_days"] == 9357
     assert state["age_25_daily_capture_days"] == 196
     assert state["confirmed_experience_ledger_records"] == 23
     assert state["canonical_fact_registry_records"] == 26

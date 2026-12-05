@@ -63,6 +63,155 @@
 | `memories_mo.json` | mo | 与他相关记忆（沈心沫视角） |
 | `facts_mo.json` | mo | 墨辞烟及其家庭事实 |
 | `documents_mo.json` | mo | 两人关系叙事文档 |
+| `knowledge_school.json` | knowledge | 各阶段课本知识与掌握程度 |
+| `life_skills.json` | knowledge | 生活常识与技能（灶房/农活/赶场/急救等） |
+| `communication.json` | texture | 交流方式：方言、语气、口头禅、对不同人的说法 |
+| `food.json` | texture | 喜欢/不喜欢的菜与来源记忆 |
+| `interests_detail.json` | texture | 兴趣爱好的形成、变化、淡出与重拾 |
+| `events_parallel.json` | parallel | 多事件并行日：同日多事件、取舍与因果链 |
+
+## 7. 并行日、取舍与因果链（events_parallel.json）
+
+一天可以有多个事件并行；同一天可以先做 A 后做 B，也可能为了 B 放弃 A。
+每个事件增加以下字段（loader 会写入 details 与关系表）：
+
+```json
+{
+  "event_id": "BIO-EVT-PAR-001",
+  "day_key": "2011-07-15",
+  "sequence_in_day": 2,
+  "parallel_group": "BIO-DAY-2011-07-15",
+  "title": "为了和田小满去河边洗澡，放弃了上午写的暑假作业",
+  "time": {"precision": "DAY", "start": "2011-07-15", "end": null},
+  "participants": ["BIO-PER-EXIST-001"],
+  "summary": "...",
+  "details": "...",
+  "tradeoff": {
+    "chose": "BIO-EVT-PAR-002",
+    "gave_up": "BIO-EVT-PAR-001",
+    "reason": "田小满说今天不去以后就没空了",
+    "reality_mode": "FICTIONAL_CANON"
+  },
+  "consequence": {
+    "outcome": "当晚被奶奶发现作业没写，罚站抄写到十一点",
+    "gain": "和田小满的关系更好了，第二天她分了她半包酸梅粉",
+    "reality_mode": "FICTIONAL_CANON"
+  },
+  "causal_links": [
+    {"to_event_id": "BIO-EVT-PAR-003", "relation_type": "LEADS_TO",
+     "causal_strength": "CONTRIBUTORY", "explanation": "因为前天已经贪玩没写作业",
+     "reality_mode": "FICTIONAL_CANON"}
+  ],
+  "reality_mode": "FICTIONAL_CANON"
+}
+```
+
+规则：
+- `day_key` 必须是真实日期（YYYY-MM-DD），且与 `time.start` 一致；loader 会校验。
+- `parallel_group` 相同的 event 视为同一天并行事件；loader 写 `CONCURRENT_WITH` 关系。
+- `sequence_in_day` 表示当天顺序（1 起）；可有空缺（表示中间有事没记录）。
+- `tradeoff.gave_up` / `tradeoff.chose` 引用同文件或任意分片的事件 ID。
+- `consequence.outcome` / `consequence.gain` 是因果链的结果，必须有具体细节。
+- `causal_links` 写入 `life_history_event_causality`；relation_type 只用
+  `DIRECT_CAUSE/CONTRIBUTING_CAUSE/TRIGGERED/ENABLES/PREVENTS/LEADS_TO/RESULTS_IN/
+  CAUSES/CONTRIBUTES_TO/TRIGGERS/MAINTAINS/MEDIATES`，causal_strength 用
+  `NECESSARY/SUFFICIENT/CONTRIBUTORY/POSSIBLE/UNKNOWN`。
+- 因果链要覆盖「放弃 A 做 B → 后果 → 收获」三段式，且后果必须具体（被罚、被夸、
+  关系变化、技能变化、机会变化），不能写「影响深远」这种空话。
+- 每个并行日至少 2 个事件；至少 40% 的并行日包含一次取舍（tradeoff）。
+
+## 8. 课本知识（knowledge_school.json）
+
+```json
+{"knowledge": [{
+  "knowledge_id": "BIO-KNW-001",
+  "stage": "PRIMARY",
+  "subject": "语文",
+  "topic": "拼音与汉字",
+  "textbook": "人教版一年级上册",
+  "what_she_learned": "声母韵母、查字典、常用字",
+  "mastery": "GOOD",
+  "evidence": "三年级作文常被老师当范文读",
+  "difficulty": "多音字常读错",
+  "reality_mode": "FICTIONAL_CANON"
+}]}
+```
+stage 用 PRIMARY/MIDDLE/HIGH/UNIVERSITY；subject 覆盖语文/数学/英语/物理/化学/生物/
+历史/地理/政治/音乐/体育/美术/信息技术/计算机专业课；mastery 用
+STRONG/GOOD/AVERAGE/WEAK/PASSIVE；每阶段至少 12 条，总量 80–120 条。
+大学阶段要写信息科学/计算机方向的具体课程（离散数学、数据结构、算法、操作系统、
+计算机网络、数据库、编译原理、机器学习导论等）与她实际掌握程度。
+
+## 9. 生活常识（life_skills.json）
+
+```json
+{"skills": [{
+  "skill_id": "BIO-SKL-001",
+  "category": "灶房",
+  "skill": "控制柴火灶火候",
+  "learned_from": "奶奶",
+  "learned_at_age": 7,
+  "proficiency": "INDEPENDENT",
+  "details": "会看火色、会用灰埋火封夜火",
+  "evidence": "父母回家第一晚她能自己炒蛋炒饭",
+  "reality_mode": "FICTIONAL_CANON"
+}]}
+```
+category 覆盖灶房/农活/家务/赶场/急救/天气/工具/人情往来/安全；proficiency 用
+EXPOSED/ASSISTED/INDEPENDENT/PROFICIENT/TEACHES_OTHERS；总量 40–60 条，
+每条要有 learned_from、具体细节与证据，不写「会做饭」这种空话。
+
+## 10. 交流方式（communication.json）
+
+```json
+{"communication": [{
+  "comm_id": "BIO-COM-001",
+  "aspect": "方言与普通话",
+  "pattern": "在家说德江方言，学校说普通话，紧张时方言回潮",
+  "examples": ["「你要克哪里？」", "「莫慌，慢慢来」"],
+  "context": "对奶奶/对同学/对墨辞烟",
+  "reality_mode": "FICTIONAL_CANON"
+}]}
+```
+aspect 覆盖方言与普通话/语气与语速/口头禅/称呼/对墨辞烟的说法/对父母电话/对老师/
+对陌生人/情绪表达/道歉与和解/拒绝方式/开玩笑方式/撒娇方式/书面与短信；
+总量 25–40 条，每条给 2–4 个真实例句。
+
+## 11. 饮食偏好（food.json）
+
+```json
+{"foods": [{
+  "food_id": "BIO-FOOD-001",
+  "name": "酸菜鱼",
+  "preference": "LOVE",
+  "origin_memory": "墨辞烟第一次做给她吃，鱼片切厚了，但汤很鲜",
+  "who_cooks": ["BIO-PER-EXIST-002"],
+  "frequency": "每月至少一次",
+  "reality_mode": "USER_ASSERTED"
+}]}
+```
+preference 用 LOVE/LIKE/NEUTRAL/DISLIKE/HATE/ALLERGY；酸菜鱼为 LOVE（用户确认）；
+总量 25–40 条，覆盖她喜欢与不喜欢的菜、零食、水果、赶场小吃、父母带回的佛山菜、
+日本饮食；每条有来源记忆或明确标记。
+
+## 12. 兴趣爱好（interests_detail.json）
+
+```json
+{"interests": [{
+  "interest_id": "BIO-INT-001",
+  "name": "阅读",
+  "state": "ONGOING_INTEREST",
+  "formed_at": "小学三年级",
+  "trigger": "村里小卖部的租书摊",
+  "progression": ["连环画", "故事会", "课外名著", "日语原版"],
+  "current_level": "PROFICIENT_READER",
+  "related_facts": ["FACT-EXP-004"],
+  "reality_mode": "FICTIONAL_CANON"
+}]}
+```
+state 用 PREFERENCE/ONE_TIME_TRIAL/ONGOING_INTEREST/SKILL_PROGRESSION（与 B09 一致）；
+总量 20–35 条，覆盖阅读/音乐/影视/动漫/游戏/运动/手工/绘画/烹饪/自然/收集；
+每条写形成时间、触发事件、变化轨迹，不写「喜欢读书」这种空话。
 
 ### 已存在实体（不要重复创建，用固定 ID + `existing_canonical: true`）
 - `BIO-PER-EXIST-001` 沈心沫；`BIO-PER-EXIST-002` 墨辞烟

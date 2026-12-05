@@ -54,6 +54,12 @@ ALLOWED_LIFE_STAGES = {
 
 ALLOWED_PRECISIONS = {"YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"}
 ALLOWED_CLARITY = {"VAGUE", "PARTIAL", "CLEAR", "PRECISE", "UNKNOWN"}
+CAUSAL_RELATION_TYPES = {
+    "DIRECT_CAUSE", "CONTRIBUTING_CAUSE", "TRIGGERED", "ENABLES", "PREVENTS",
+    "LEADS_TO", "RESULTS_IN", "CAUSES", "CONTRIBUTES_TO", "TRIGGERS",
+    "MAINTAINS", "MEDIATES",
+}
+CAUSAL_STRENGTHS = {"NECESSARY", "SUFFICIENT", "CONTRIBUTORY", "POSSIBLE", "UNKNOWN"}
 
 ALLOWED_EVENT_CATEGORIES = {
     "IDENTITY", "EDUCATION_TRANSITION", "ACADEMIC_EXPERIENCE", "FRIENDSHIP",
@@ -167,6 +173,23 @@ def load_bundle(directory: Path = BUNDLE_DIR) -> dict[str, Any]:
     routines.extend(_read_json(directory / "holidays.json").get("routines", []))
     places: list[dict[str, Any]] = _read_json(directory / "places.json").get("places", [])
 
+    # 画像/质感分片：课本知识、生活常识、交流方式、饮食、兴趣、地理
+    profiles: list[dict[str, Any]] = []
+    for filename, key, profile_type in (
+        ("knowledge_school.json", "knowledge", "SCHOOL_KNOWLEDGE"),
+        ("life_skills.json", "skills", "LIFE_SKILL"),
+        ("communication.json", "communication", "COMMUNICATION"),
+        ("food.json", "foods", "FOOD"),
+        ("interests_detail.json", "interests", "INTEREST"),
+        ("geography.json", "geography", "GEOGRAPHY"),
+    ):
+        path = directory / filename
+        if path.is_file():
+            for item in _read_json(path).get(key, []):
+                item = dict(item)
+                item["profile_type"] = profile_type
+                profiles.append(item)
+
     return {
         "manifest": manifest,
         "decay_model": decay_model,
@@ -178,6 +201,7 @@ def load_bundle(directory: Path = BUNDLE_DIR) -> dict[str, Any]:
         "documents": documents,
         "routines": routines,
         "places": places,
+        "profiles": profiles,
     }
 
 
@@ -234,6 +258,29 @@ def validate_bundle(bundle: dict[str, Any]) -> None:
         place_ref = event.get("place_id")
         if place_ref and not place_ref_ok(place_ref):
             raise BundleError(f"event {event['event_id']} references unknown place {place_ref}")
+        # 并行日：day_key 必须是合法日期且与 time.start 一致
+        day_key = event.get("day_key")
+        if day_key:
+            try:
+                date.fromisoformat(day_key)
+            except ValueError as error:
+                raise BundleError(f"event {event['event_id']} has invalid day_key {day_key!r}") from error
+            start_value = (event.get("time", {}).get("start"))
+            if start_value and str(start_value)[:10] != day_key:
+                raise BundleError(
+                    f"event {event['event_id']} day_key {day_key} != time.start {start_value}"
+                )
+    # 因果链引用的事件必须存在（含节庆惯例生成的 *-EVT 事件）
+    known_event_ids = set(events) | {
+        routine["routine_id"] + "-EVT" for routine in bundle.get("routines", [])
+    }
+    for event in bundle["events"]:
+        for link in event.get("causal_links") or []:
+            target = link.get("to_event_id")
+            if target and target not in known_event_ids:
+                raise BundleError(
+                    f"event {event['event_id']} causal_links references unknown event {target}"
+                )
     for place in places.values():
         parent = place.get("parent_id")
         if parent and parent not in places:
@@ -603,6 +650,11 @@ async def _insert_event(
             "generated_by": "user_authorized_generation",
             "reality_mode": event.get("reality_mode", "FICTIONAL_CANON"),
             "related_event_ids": event.get("related_event_ids", []),
+            "day_key": event.get("day_key"),
+            "sequence_in_day": event.get("sequence_in_day"),
+            "parallel_group": event.get("parallel_group"),
+            "tradeoff": event.get("tradeoff"),
+            "consequence": event.get("consequence"),
         }, ensure_ascii=False),
         MUTABILITY,
         normalize_stage(event.get("life_stage")),
@@ -872,6 +924,151 @@ async def _insert_document(
     return inserted
 
 
+async def _write_event_relations(
+    conn: asyncpg.Connection,
+    events: list[dict[str, Any]],
+    event_map: dict[str, UUID],
+    *,
+    owner_id: UUID,
+    counters: dict[str, int],
+) -> None:
+    """在所有事件落库后，写因果链与同日并行关系（引用可前向/后向）。"""
+    parallel_groups: dict[str, list[str]] = {}
+    for event in events:
+        group = event.get("parallel_group")
+        if group:
+            parallel_groups.setdefault(group, []).append(event["event_id"])
+
+    for event in events:
+        event_id = event_map.get(event["event_id"])
+        if event_id is None:
+            continue
+        for link in event.get("causal_links") or []:
+            target_id = event_map.get(link.get("to_event_id") or "")
+            if target_id is None:
+                counters["dangling_causal_links"] += 1
+                continue
+            relation_type = (link.get("relation_type") or "LEADS_TO").upper()
+            if relation_type not in CAUSAL_RELATION_TYPES:
+                relation_type = "LEADS_TO"
+            strength = (link.get("causal_strength") or "POSSIBLE").upper()
+            if strength not in CAUSAL_STRENGTHS:
+                strength = "POSSIBLE"
+            inserted = await conn.execute(
+                """
+                INSERT INTO life_history_event_causality(
+                    id, owner_entity_id, cause_event_id, effect_event_id, relation_type,
+                    causal_strength, explanation, source_refs, verification, confidence,
+                    partition, visibility, mutability
+                ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+                ON CONFLICT (id) DO NOTHING
+                """,
+                stable_id("causality", f"{event['event_id']}->{link['to_event_id']}:{relation_type}"),
+                owner_id, event_id, target_id, relation_type, strength,
+                link.get("explanation"), [f"seed:authorized_biography:v1#{event['event_id']}"],
+                VERIFICATION, link.get("confidence", 0.8), PARTITION, VISIBILITY, MUTABILITY,
+            )
+            if inserted.endswith("1"):
+                counters["causal_links"] += 1
+
+    seen_pairs: set[tuple[str, str]] = set()
+    for group, members in parallel_groups.items():
+        member_ids = [event_map[m] for m in members if m in event_map]
+        for i, a in enumerate(member_ids):
+            for b in member_ids[i + 1:]:
+                pair = tuple(sorted([str(a), str(b)]))
+                if pair in seen_pairs:
+                    continue
+                seen_pairs.add(pair)
+                inserted = await conn.execute(
+                    """
+                    INSERT INTO life_history_event_relations(
+                        id, owner_entity_id, from_event_id, to_event_id, relation_type,
+                        directionality, source_refs, verification, confidence, partition,
+                        visibility, mutability, explanation
+                    ) VALUES ($1,$2,$3,$4,'CONCURRENT_WITH','UNDIRECTED',$5,$6,$7,$8,$9,$10,$11)
+                    ON CONFLICT (id) DO NOTHING
+                    """,
+                    stable_id("event_relation", f"concurrent:{pair[0]}:{pair[1]}"),
+                    owner_id, a, b,
+                    [f"seed:authorized_biography:v1#parallel:{group}"],
+                    VERIFICATION, 0.9, PARTITION, VISIBILITY, MUTABILITY, "同日并行事件",
+                )
+                if inserted.endswith("1"):
+                    counters["concurrent_relations"] += 1
+
+
+async def _insert_profile(
+    conn: asyncpg.Connection,
+    profile: dict[str, Any],
+    *,
+    owner_id: UUID,
+    counters: dict[str, int],
+) -> None:
+    """把课本知识/生活常识/交流/饮食/兴趣写成事实 + 检索投影。"""
+    profile_type = profile.get("profile_type", "PROFILE")
+    profile_id = profile.get("knowledge_id") or profile.get("skill_id") or profile.get("comm_id") \
+        or profile.get("food_id") or profile.get("interest_id") or profile.get("geo_id") \
+        or profile.get("profile_id")
+    if not profile_id:
+        counters["skipped_profiles"] += 1
+        return
+    title = profile.get("place_name") or profile.get("topic") or profile.get("skill") \
+        or profile.get("aspect") or profile.get("name") or profile_id
+    body_parts = []
+    for key in ("region", "terrain", "climate", "nearby_landmarks", "distance_from_home_km",
+                "travel_notes", "what_she_knows", "knowledge_channel",
+                "what_she_learned", "details", "pattern", "origin_memory", "progression",
+                "evidence", "difficulty", "examples", "trigger", "current_level",
+                "textbook", "source_channel", "who_cooks", "frequency", "formed_at",
+                "learned_from", "learned_at_age", "proficiency", "mastery", "preference",
+                "state", "outcome", "gain"):
+        value = profile.get(key)
+        if value:
+            body_parts.append(f"{key}:{value if not isinstance(value, list) else '、'.join(map(str, value))}")
+    body = f"{title} · {'；'.join(body_parts)}"
+    projection_id = stable_id("profile_projection", profile_id)
+    result = await conn.execute(
+        """
+        INSERT INTO retrieval_documents(
+            id, source_type, source_id, domain, title, body, partition, visibility,
+            verification, source_ref, entity_ids, mutability, life_stage, life_track,
+            event_category, reality_mode, tags
+        ) VALUES ($1,'BIOGRAPHY_PROFILE',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'UNKNOWN',
+                  'MAJOR_TURNING_POINTS','OTHER',$12,$13)
+        ON CONFLICT (source_type, source_id) DO NOTHING
+        """,
+        projection_id, projection_id, f"life_history.profile.{profile_type.lower()}",
+        title, body, PARTITION, VISIBILITY, VERIFICATION,
+        f"seed:authorized_biography:v1#profile:{profile_id}",
+        [owner_id], MUTABILITY, profile.get("reality_mode", "FICTIONAL_CANON"),
+        ["authorized_biography", "profile", profile_type.lower()],
+    )
+    if result.endswith("1"):
+        counters["profile_documents"] += 1
+        counters["retrieval_documents"] += 1
+        # 同时写一条结构化事实，便于按 predicate 检索
+        fact_result = await conn.execute(
+            """
+            INSERT INTO facts(
+                id, subject_id, predicate, object_value, domain, partition, visibility,
+                mutability, verification, confidence, source_type, source_ref, reality_mode
+            ) VALUES ($1,$2,$3,$4::jsonb,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+            ON CONFLICT (id) DO NOTHING
+            """,
+            stable_id("profile_fact", profile_id), owner_id,
+            f"bio_profile:{profile_type.lower()}",
+            json.dumps(profile, ensure_ascii=False),
+            f"life_history.profile.{profile_type.lower()}", PARTITION, VISIBILITY,
+            MUTABILITY, VERIFICATION, 0.9, SOURCE_TYPE,
+            f"seed:authorized_biography:v1#profile:{profile_id}",
+            profile.get("reality_mode", "FICTIONAL_CANON"),
+        )
+        if fact_result.endswith("1"):
+            counters["profile_facts"] += 1
+            counters["facts"] += 1
+
+
 async def apply_bundle(conn: asyncpg.Connection, bundle: dict[str, Any]) -> dict[str, int]:
     """在一个事务里应用整个数据集；返回新增计数。"""
     validate_bundle(bundle)
@@ -882,6 +1079,8 @@ async def apply_bundle(conn: asyncpg.Connection, bundle: dict[str, Any]) -> dict
         "documents": 0, "coverage_cells_updated": 0, "period_coverage_updated": 0,
         "routines": 0, "missing_places": 0, "missing_calendar_days": 0,
         "unknown_participants": 0, "unknown_fact_subjects": 0,
+        "causal_links": 0, "concurrent_relations": 0, "dangling_causal_links": 0,
+        "profile_facts": 0, "profile_documents": 0, "skipped_profiles": 0,
     }
     entity_map: dict[str, UUID] = {}
     place_map: dict[str, UUID] = {}
@@ -1082,6 +1281,7 @@ async def apply_bundle(conn: asyncpg.Connection, bundle: dict[str, Any]) -> dict
         period_lookup = build_period_lookup(periods)
         coverage_events: dict[tuple[str, str], list[UUID]] = {}
         period_events: dict[UUID, dict[str, list[UUID]]] = {}
+        event_map: dict[str, UUID] = {}
         for raw_event in bundle["events"]:
             event = dict(raw_event)
             event["participants"] = [
@@ -1089,12 +1289,13 @@ async def apply_bundle(conn: asyncpg.Connection, bundle: dict[str, Any]) -> dict
             ]
             if raw_event.get("place_id"):
                 event["place_id"] = place_name_map.get(raw_event["place_id"], raw_event["place_id"])
-            await _insert_event(
+            event_uuid = await _insert_event(
                 conn, event, owner_id=owner_id, entity_map=entity_map,
                 place_map=place_map, period_lookup=period_lookup,
                 coverage_events=coverage_events, period_events=period_events,
                 counters=counters,
             )
+            event_map[event["event_id"]] = event_uuid
 
         # 7) 第一人称记忆
         for raw_memory in bundle["memories"]:
@@ -1136,7 +1337,7 @@ async def apply_bundle(conn: asyncpg.Connection, bundle: dict[str, Any]) -> dict
             if event["event_id"] in {item["event_id"] for item in bundle["events"]}:
                 continue
             before = counters["timeline_events"]
-            await _insert_event(
+            routine_uuid = await _insert_event(
                 conn, event, owner_id=owner_id, entity_map=entity_map,
                 place_map=place_map, period_lookup=period_lookup,
                 coverage_events=coverage_events, period_events=period_events,
@@ -1144,6 +1345,16 @@ async def apply_bundle(conn: asyncpg.Connection, bundle: dict[str, Any]) -> dict
             )
             if counters["timeline_events"] > before:
                 counters["routines"] += 1
+                event_map[event["event_id"]] = routine_uuid
+
+        # 9b) 画像/质感：课本知识、生活常识、交流、饮食、兴趣 → 事实 + 检索投影
+        for profile in bundle.get("profiles", []):
+            await _insert_profile(conn, profile, owner_id=owner_id, counters=counters)
+
+        # 9c) 因果链与同日并行关系（事件全部落库后写，引用可前向/后向）
+        await _write_event_relations(
+            conn, bundle["events"], event_map, owner_id=owner_id, counters=counters,
+        )
 
         # 10) 覆盖账本（年龄带 × 轨迹）
         for (band, track), event_ids in sorted(coverage_events.items()):

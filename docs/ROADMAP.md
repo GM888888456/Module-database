@@ -272,5 +272,21 @@ The user (墨辞烟) explicitly authorized generating 沈心沫's complete life 
 - [x] Generate the partner's intertwined life (grandmother's death, the 初二 hand injury, two-finger typing, eight cuisines, recent Jinhua work) from user-provided canon plus authorized server research.
 - [x] Add `python -m amo_data.bootstrap_authorized_biography`: deterministic UUIDs, GROWTH/APPEND_ONLY writes, reality_mode, event participants/time bounds, day links, retrieval projections and one-way coverage updates; the second run returns zero for every collection.
 - [x] Add contract tests and a transactional PostgreSQL integration test; the full suite passes 492 tests on a disposable PostgreSQL 16 database.
-- [ ] Load B11 into the production instance and verify retrieval (pending this change's deployment).
+- [x] Load B11 into the production instance (deployed 2026-12-06, image `amo-cognitive-data:main-8cd0cab`; idempotent second run all-zero).
 
+## P4.16 — Authorized biography deepening, parallel days and polished-answer loop (2026-12-06, B12)
+
+The user asked for a more complete, human-like life record and defined the runtime loop:
+the plugin retrieves from the database, the LLM answers, the **polished** answer is saved
+back to the database, and the same polished text is sent to the user. Project capacity
+framing: **1024 MB total**, base/foundation library targeting 100–300 MB.
+
+- [x] Add per-day parallel events with trade-offs and causal chains (`events_parallel.json`): 179 events across 47 parallel days, 35 trade-off days (74%), 75 causal links; "did B instead of A → concrete consequence → concrete gain", including cross-shard links into existing childhood/school/uni/career events.
+- [x] Add knowledge source channels (`knowledge_school.json` now 101 items): TEXTBOOK 77 / VIDEO 8 / SELF 7 / FRIEND 4 / HEARSAY 3 / OFFICIAL 2 — knowledge from textbooks, videos, friends and self-learning, not just textbooks.
+- [x] Add life skills (`life_skills.json`, 55), communication patterns (`communication.json`, 30, with Dejiang-dialect example lines), food preferences (`food.json`, 37, 酸菜鱼=LOVE/USER_ASSERTED) and interests (`interests_detail.json`, 21).
+- [x] Add geography knowledge (`geography.json`, 35): region/terrain/climate/landmarks/distance for places she has been to, with fuzzy coordinates and knowledge channel, so the LLM can tell her the geography of a place.
+- [x] Define the retrieval → LLM → polish → persist → send contract and the polished-answer persistence convention (`docs/RETRIEVAL_AND_POLISHED_ANSWER.md`): `memory_type='ASSISTANT_RESPONSE'`, GROWTH / UNCONFIRMED / `reality_mode='TOOL_OBSERVED'`, idempotency key, provenance to evidence; zero migration needed.
+- [x] Extend the daily calendar to 2026-12-31 (9,357 days) so B12 events through 2026-12-06 align with the calendar; the monthly retrieval grid keeps its own 2026-12-01 cutoff.
+- [x] Loader writes causal links to `life_history_event_causality` and same-day `CONCURRENT_WITH` relations to `life_history_event_relations`; second run returns zero for every collection.
+- [ ] Load B12 into the production instance and verify retrieval of parallel-day, knowledge-channel and geography records (pending this change's deployment).
+- [ ] Wire the Terminal/AstrBot plugin to the retrieval → LLM → polished-answer loop (separate explicit step; see E3 readiness report).

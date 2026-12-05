@@ -4,7 +4,7 @@
 - `shen_xinmo_relationship.json`: childhood friendship, shared reading, educational divergence, Japan study and age-25 return/marriage timeline.
 - `shen_xinmo_interests.json`: confirmed interests/skills plus a structured UNKNOWN inventory for other life domains.
 - `shen_xinmo_wedding.json`: complete Chinese wedding ceremony framework and durable wedding-memory capture fields.
-- `shen_xinmo_timeline_0_25.json`: 81 macro periods + 307 in-scope age-month periods + 9,327 daily calendar dates (2001-05-20–2026-12-01) = 9,715 temporal capture positions; 5,526 monthly retrieval prompts across 18 dimensions. The final age-month is partial and ends on the cutoff. The daily index stops at the explicitly requested memory cutoff, not the day before age 26. Empty personal dates remain UNKNOWN.
+- `shen_xinmo_timeline_0_25.json`: 81 macro periods + 307 in-scope age-month periods + 9,357 daily calendar dates (2001-05-20–2026-12-31) = 9,745 temporal capture positions; 5,526 monthly retrieval prompts across 18 dimensions. The final age-month is partial and ends on the monthly cutoff (2026-12-01). The daily index was extended to 2026-12-31 in B11 to align the authorized life-history events (through 2026-12-06); the age-25 daily index and monthly grid keep their own cutoffs. Empty personal dates remain UNKNOWN.
 - `shen_xinmo_life_texture.json`: expanded life-domain map covering family/village, school, reading, languages, computing, arts, sports, food, routines, aesthetics, social behavior, relationships, marriage, travel, entrepreneurship, housing, pets, games, gifts and festivals. It separates confirmed anchors from unknown capture domains and defines evidence/retrieval rules.
 - `shen_xinmo_family_network.json`: three-generation family, paternal/maternal collateral and village-kinship graph capture model; all unprovided relatives remain UNKNOWN.
 - `shen_xinmo_school_network.json`: semester-level primary/middle/high school and month-level university roster/experience capture model for teachers, classmates, desk mates, close friends and campus life.
@@ -24,7 +24,7 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - `shen_xinmo_timeline_0_25.json` v3: retains 81 macro periods and adds 307 in-scope relative-age monthly slots through 2026-12-01 plus 5,526 retrieval points across 18 life dimensions per month. The monthly layer is persisted separately so existing immutable period rows are not overwritten.
 - `migrations/027_life_history_monthly_retrieval_grid.sql`: additive monthly-period and retrieval-point tables with partition accounting and Foundation/Growth mutability controls.
 
-- `shen_xinmo_timeline_0_25.json` v4 initially described a 9,496-day calendar through age 26; the reviewed cutoff correction now limits this batch to 9,327 dates from 2001-05-20 through 2026-12-01 inclusive. It does not create personal events for empty dates.
+- `shen_xinmo_timeline_0_25.json` v4 initially described a 9,496-day calendar through age 26; the reviewed cutoff correction limited that batch to 9,327 dates from 2001-05-20 through 2026-12-01 inclusive; B11 later extended the daily index to 9,357 dates through 2026-12-31 to align the authorized biography events. It does not create personal events for empty dates.
 - `migrations/028_life_history_daily_calendar.sql` stores daily date slots, links dated events without duplicating them, and separates source-verified public holidays/school calendars from the subject's actual participation. Calendar periods remain unverified until supported by official or institutional sources.
 
 - `shen_xinmo_calendar_sources.json` registers official Chinese statutory-holiday sources, Japan's Cabinet Office holiday history, and the relevant Guizhou/Japan institutional calendar scopes. The bootstrap stores the source catalog only; holiday and school-break dates remain unimported until each dated record has a verifiable source.
@@ -43,9 +43,9 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 
 - 81个宏观人生阶段槽位（小学前按年、小学/初中/高中按学期、大学按月及其他阶段锚点）。
 - 307个相对年龄月槽位，最后一个月仅覆盖至2026-12-01。
-- 9,327个公历日历日期，2001-05-20至2026-12-01首尾包含。
+- 9,357个公历日历日期，2001-05-20至2026-12-31首尾包含（B11 扩展以对齐授权经历近期事件）。
 - 5,526个月度检索提示（307个月×18维度）。
-- 9,715个时间采集位置（81+307+9,327）。这不是事件数，也不是已完成记忆数。
+- 9,745个时间采集位置（81+307+9,357）。这不是事件数，也不是已完成记忆数。
 
 字段语义严格区分：`total_period_slots`只表示宏观阶段；`total_retrieval_points`只表示月度检索提示；`total_capture_positions`才表示三种时间采集位置的合计。不得将旧版312个月、5,616检索点或2027-05-19日历边界混入当前版本。
 
@@ -57,7 +57,7 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 
 新增 `shen_xinmo_life_history_capture_map.json`，把81个宏观阶段槽位全部映射到七个阶段组：出生至入学前6个年度槽位、小学12个学期、初中6个学期、高中6个学期、大学48个月、23–24岁2个年龄阶段、25岁1个年度锚点。每个阶段有独立的采集重点；每个槽位沿用家庭、教育、社交、兴趣技能、工作独立、关系、日常、身心发展、重大转折9条轨迹。
 
-25岁阶段另有196个逐日索引，覆盖2026-05-20至2026-12-01，全部初始为UNKNOWN且不绑定虚构事件。逐日索引与原有9,327日全生命史日历是不同层级的采集视图，不重复计算个人事件。
+25岁阶段另有196个逐日索引，覆盖2026-05-20至2026-12-01，全部初始为UNKNOWN且不绑定虚构事件。逐日索引与9,357日全生命史日历是不同层级的采集视图，不重复计算个人事件。
 
 采集优先级：先核实时间和人物身份；再采集用户明确回忆及可用原始材料；然后才用独立公开资料补充。对话转述、本人回忆、直接见证、搜索摘要、阅读原文和模型推断必须保留不同来源标签。未知不等于没有发生，UNKNOWN也不得由模型自行补成故事。
 
@@ -108,3 +108,15 @@ Bootstrap 将其作为 `PUBLIC_CONTEXT_SOURCE` 检索文档写入，验证标记
 - 家族：父系沈家上三代+平辈、母系田家（田家坳）、伴侣墨家与母族许家湾；学校：梅子小学/复兴中学/铜仁一中/御茶水女子大学（2019-10 入学，2023-09 毕业）；公司：智慧幻方、读不舍手、AiopAmo。
 - 加载：`python -m amo_data.bootstrap_authorized_biography`（幂等，二跑全 0）；契约测试 `tests/test_authorized_biography_contract.py`，集成测试 `tests/test_authorized_biography_bootstrap.py`。
 - 详见 `authorized_biography/SCHEMA.md`、`manifest.json`、`memory_decay_model.json`。
+
+## B12：授权经历深化（2026-12-06）
+
+在 B11 基础上按用户要求「更完善、像真人」深化，全部仍为 `FICTIONAL_CANON`/`USER_ASSERTED`：
+
+- **并行日与因果链** `events_parallel.json`：179 事件 / 47 个并行日（每天 2–4 事）/ 35 个取舍日（74%）/ 75 条因果链。完整呈现「为做 B 放弃 A → 具体后果 → 具体收获」，含跨分片因果（指向童年/校园/大学/创业已有事件）。
+- **知识来源渠道** `knowledge_school.json`（101 条）：每条标 `source_channel`——TEXTBOOK 77 / VIDEO 8 / SELF 7 / FRIEND 4 / HEARSAY 3 / OFFICIAL 2。知识不只来自课本，也来自刷视频、朋友说、自己学、长辈传闻。
+- **生活质感** `life_skills.json`（55）、`communication.json`（30，含德江方言例句「你要克哪里？」「莫慌，慢慢来」）、`food.json`（37，酸菜鱼=LOVE/USER_ASSERTED）、`interests_detail.json`（21）。
+- **地理知识** `geography.json`（35）：她到过的地方的区域/地形/气候/地标/距家距离/获知渠道，坐标模糊（radius≥1km），让 LLM 能告诉她某地的地理。
+- **润色回答闭环** `docs/RETRIEVAL_AND_POLISHED_ANSWER.md`：插件检索→LLM→润色→落库→发送；润色成品以 `memory_type='ASSISTANT_RESPONSE'`、GROWTH、`reality_mode='TOOL_OBSERVED'`、幂等键落库，落库的==发送的。1024 项目容量框架（总 1024MB，基础库 100–300MB）。
+- **日历对齐**：逐日日历扩展到 2026-12-31（9,357 天）以对齐近期事件；月度检索网格保持 2026-12-01 自有截止。
+- **加载**：`python -m amo_data.bootstrap_authorized_biography` 写因果链（`life_history_event_causality`）与同日并行关系（`CONCURRENT_WITH`）；幂等，二次执行全 0。完整 pytest 493 passed。

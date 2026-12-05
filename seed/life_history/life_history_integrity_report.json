@@ -54,7 +54,7 @@
    "counted_as": "total_retrieval_points，与completeness_metrics一致。"
   },
   "daily_calendar_days": {
-   "value": 9327,
+   "value": 9357,
    "source": "seed/life_history/shen_xinmo_timeline_0_25.json",
    "counted_as": "daily_calendar.day_slots，与completeness_metrics.daily_calendar_days一致。"
   },
@@ -78,7 +78,7 @@
    "counted_as": "七个阶段投影文件；stages/pre_primary_capture_matrix.json是采集矩阵，不计入阶段投影。"
   },
   "total_capture_positions": {
-   "value": 9715,
+   "value": 9745,
    "source": "seed/life_history/shen_xinmo_timeline_0_25.json",
    "counted_as": "total_capture_positions（completeness_metrics）。"
   }
@@ -148,7 +148,7 @@
   "structure": "STRUCTURE_ESTABLISHED",
   "personal_scene_memories": 0,
   "authorized_fictional_scene_memories": 490,
-  "statement": "结构已建立：81宏观槽位、307月槽、5526检索点、9327日历日、196个25岁逐日索引、7个阶段投影、26条规范事实、23条经历账本均已就位；用户于 2026-12-06 授权自主生成 490 条第一人称虚构场景记忆（FICTIONAL_CANON）与 611 条事件，已落库并可检索。现实个人场景记忆为0：这些是授权虚构设定，不是现实取证；其余 UNKNOWN 槽位等待真实来源。",
+  "statement": "结构已建立：81宏观槽位、307月槽、5526检索点、9357日历日、196个25岁逐日索引、7个阶段投影、26条规范事实、23条经历账本均已就位；用户于 2026-12-06 授权自主生成 490 条第一人称虚构场景记忆（FICTIONAL_CANON）与 611 条事件，已落库并可检索。现实个人场景记忆为0：这些是授权虚构设定，不是现实取证；其余 UNKNOWN 槽位等待真实来源。",
   "forbidden_claims": [
    "不得把授权生成的虚构记忆称为现实经历或已完成人生记忆。",
    "UNKNOWN不能计为已覆盖。",
@@ -266,6 +266,17 @@
     "tests/test_authorized_biography_bootstrap.py"
    ],
    "note": "2026-12-06 用户明确授权自主生成；146 人物/110 地点/611 事件/27 惯例/490 第一人称记忆/370 事实/21 文档；全部 FICTIONAL_CANON 或 USER_ASSERTED。"
+  },
+  {
+   "id": "B12_BIOGRAPHY_DEEPENING",
+   "label": "授权经历深化：并行日/因果链、知识来源渠道、地理、润色回答闭环",
+   "status": "COMPLETED_LOADED_VERIFIED",
+   "tests": [
+    "tests/test_authorized_biography_contract.py",
+    "tests/test_authorized_biography_bootstrap.py",
+    "tests/test_polished_answer_persistence_contract.py"
+   ],
+   "note": "2026-12-06：并行日179事件/47天/35取舍/75因果链；知识来源渠道101条；地理35；润色回答契约；日历对齐2026-12-31；493 tests passed。"
   }
  ],
  "b10_acceptance_check": {
@@ -330,6 +341,20 @@
   },
   "reality_mode_policy": "用户直接给出=USER_ASSERTED；授权生成=FICTIONAL_CANON；不冒充现实取证",
   "memory_decay_model": "以贾村村大顶组为原点，7 个距离带保留率 0.95→0.15 单调下降，叠加时间衰减与闪光灯记忆例外",
-  "idempotency": "第二次执行全部计数为 0"
+  "idempotency": "第二次执行全部计数为 0",
+  "events_total": 790,
+  "parallel_events": 179,
+  "parallel_days": 47,
+  "tradeoff_days": 35,
+  "causal_links": 75,
+  "knowledge_items": 101,
+  "life_skills": 55,
+  "communication": 30,
+  "food": 37,
+  "interests": 21,
+  "geography": 35,
+  "profiles_total": 279,
+  "daily_calendar_days": 9357,
+  "polished_answer_contract": "docs/RETRIEVAL_AND_POLISHED_ANSWER.md（memory_type=ASSISTANT_RESPONSE，零迁移）"
  }
 }

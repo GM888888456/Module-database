@@ -146,6 +146,34 @@
   "documents_mo.json": {
    "owner": "mo",
    "kind": "documents"
+  },
+  "geography.json": {
+   "owner": "knowledge",
+   "kind": "geography"
+  },
+  "knowledge_school.json": {
+   "owner": "knowledge",
+   "kind": "knowledge"
+  },
+  "life_skills.json": {
+   "owner": "knowledge",
+   "kind": "knowledge"
+  },
+  "communication.json": {
+   "owner": "texture",
+   "kind": "texture"
+  },
+  "food.json": {
+   "owner": "texture",
+   "kind": "texture"
+  },
+  "interests_detail.json": {
+   "owner": "texture",
+   "kind": "texture"
+  },
+  "events_parallel.json": {
+   "owner": "parallel",
+   "kind": "events"
   }
  },
  "memory_model": "memory_decay_model.json",
@@ -176,7 +204,7 @@
    "what": "中式婚礼"
   }
  },
- "status": "LOADED_VERIFIED_PRODUCTION_PENDING",
+ "status": "GENERATED_VALIDATED_LOADED_VERIFIED",
  "note": "本数据集为授权虚构设定，不是现实人物调查；写库时 reality_mode=FICTIONAL_CANON/USER_ASSERTED。",
  "timeline": {
   "primary": "2007-09 to 2013-06",
@@ -194,12 +222,28 @@
   "people": 146,
   "edges": 353,
   "facts": 370,
-  "events": 611,
+  "events": 790,
   "memories": 490,
   "documents": 21,
   "routines": 27,
   "places": 110,
-  "note": "由 tests/test_authorized_biography_contract.py 重新统计比对。"
+  "note": "loader 落库后另有 profile_facts/profile_documents 各 279、timeline_events 817（含27惯例）、causal_links 75、concurrent_relations 255。",
+  "geography": 35,
+  "event_routines": 27,
+  "memories_first_person": 490,
+  "facts_shard": 370,
+  "relationship_edges": 353,
+  "narrative_documents": 21,
+  "knowledge_items": 101,
+  "life_skills": 55,
+  "communication": 30,
+  "food": 37,
+  "interests": 21,
+  "profiles_total": 279,
+  "parallel_days": 47,
+  "parallel_events": 179,
+  "tradeoff_days": 35,
+  "causal_links": 75
  },
  "verification": {
   "postgres": "一次性 PostgreSQL 16 从零加载：bootstrap_life_history + bootstrap_authorized_biography",
