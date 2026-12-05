@@ -11362,7 +11362,7 @@
   "granularity_model": {
     "monthly_age_axis": "307个相对年龄月，覆盖出生至2026-12-01；最后一个年龄月为部分月份",
     "legacy_stage_axis": "保留既有81个年/学期/月度宏观槽位",
-    "school_axis": "小学12学期、初中6学期、高中6学期、大学48个月独立关联；未确认入学年月前不绑定具体公历日期",
+    "school_axis": "学段、学期和大学月独立建模；不绑定年龄月对应的具体公历年月；未确认入学年月前不绑定具体公历日期。",
     "total_capture_positions": 9715,
     "retrieval_points": 5526,
     "retrieval_points_per_month": 18,
