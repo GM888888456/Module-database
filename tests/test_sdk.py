@@ -333,3 +333,21 @@ async def test_sdk_reads_local_document_chunks_and_creates_local_synonyms():
     assert chunks["items"][0]["page_start"] == 4
     assert term["llm_calls"] == 0
     assert len(requests) == 2
+
+
+
+@pytest.mark.asyncio
+async def test_sdk_downloads_original_local_document_bytes():
+    async def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "GET"
+        assert request.url.path == "/v1/knowledge/local-documents/doc-9/download"
+        return httpx.Response(200, content=b"original source bytes")
+
+    async with AmoDataClient(
+        "http://127.0.0.1:8090",
+        "local-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        content = await client.download_local_document("doc-9")
+
+    assert content == b"original source bytes"
