@@ -183,22 +183,19 @@ These items are not complete merely because this section exists. The 0–25 biog
 
 ## P4.10 — World model and autonomous knowledge cognition
 
-- [x] Define a graph-oriented world model for physical/human geography, institutions, history, culture, infrastructure and current reality.
-- [x] Add append-only world entity profiles with hierarchy, coordinates, jurisdiction, temporal validity, provenance and source links.
-- [x] Add acquisition routes describing source classes, search decomposition and verification rules; seed geography, history, curriculum, sciences, law, statistics, culture, computing, medicine fundamentals, engineering, philosophy, literature, climate and agriculture.
-- [x] Add source registry with publisher, language, jurisdiction, publication/access dates, reliability class, applicability and provenance.
-- [x] Add curriculum concept records with prerequisites, aliases, parent concepts, education level and source links.
-- [x] Add atomic claims with source links, validity ranges, verification, confidence and conflict keys.
-- [x] Separate learner interpretations from source claims; preserve evidence claim IDs, epistemic status, confidence, uncertainty and append-only revision lineage.
-- [x] Add auditable learning logs for question decomposition, search strategy, consulted sources, extracted claims, synthesis and unresolved questions.
-- [x] Add scoped API and Python SDK methods for world profiles, source registration, concepts, claims, interpretations, learning logs, acquisition routes and local search.
-- [x] Add source/claim/concept full-text indexes and visibility-aware local search; proposed/rejected/superseded candidates are excluded by default.
-- [x] Extend the existing storage budget accounting and protect Foundation rows from runtime writes.
-- [ ] Validate migrations 018–023 on a fresh PostgreSQL 16 database and run the full CI suite.
-- [ ] Add conflict-resolution workflows and claim verification endpoints with append-only audit history.
+- [x] Define the graph-oriented world model, acquisition/verification workflow and own-voice expression contract.
+- [ ] Validate migration 018 world profiles, source registry, concept graph, atomic claims, learner interpretations and learning logs on PostgreSQL 16.
+- [ ] Validate migrations 019–021: Foundation protection, full-text indexes, visibility and storage accounting reconciliation.
+- [ ] Validate migrations 022–023: everyday-life source routes and subject-level textbook acquisition routes.
+- [ ] Execute API contract tests for world profiles, source registration, concepts, claims, interpretations, learning logs and visibility-aware search.
+- [ ] Execute SDK tests and full existing regression suite.
+- [ ] Review API permission behavior with actual least-privilege tokens and private/group boundary tests.
+- [ ] Add claim confirmation, conflict-resolution and supersession workflows with append-only audit history.
 - [ ] Add source fetch adapters, licensed document extraction, PDF/object-store references and checksum validation.
 - [ ] Add curriculum concept-map ingestion by country, grade, subject and edition; do not bulk-copy complete textbooks.
 - [ ] Populate real geography/history/world entities incrementally from authoritative sources with time-scoped facts.
 - [ ] Integrate topic-routed world/knowledge retrieval into Terminal context assembly with a strict token budget.
 - [ ] Add own-voice synthesis evaluations: evidence fidelity, source attribution, no verbatim copying, fact/inference separation, uncertainty calibration and no invented personal experience.
 - [ ] Add source freshness checks and correction workflows for changing administrative divisions, laws, policies, statistics and current events.
+
+The schema, route handlers, SDK methods and tests are drafted on the world-model branch. No CI run or PostgreSQL 16 execution has yet been observed for this branch, so these implementation checkboxes remain open until executable verification.
