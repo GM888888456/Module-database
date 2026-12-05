@@ -796,3 +796,97 @@ async def test_memory_revision_waits_for_confirmation_then_supersedes_ancestor()
     finally:
         database.pool = None
         await pool.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN or not OWNER_DSN, reason="PostgreSQL bootstrap/runtime DSNs not configured")
+async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewriting_foundation_periods():
+    import hashlib
+    import httpx
+
+    from amo_data.db import database
+    from amo_data.main import app
+
+    pool = await asyncpg.create_pool(RUNTIME_DSN, min_size=1, max_size=3)
+    database.pool = pool
+    token = f"period-coverage-api:{uuid4()}"
+    try:
+        async with pool.acquire() as conn:
+            owner_id = await conn.fetchval(
+                "SELECT id FROM entities WHERE entity_type = 'PERSON' AND canonical_name = '沈心沫'"
+            )
+            assert owner_id is not None
+            principal_id = await conn.fetchval(
+                """
+                INSERT INTO principals(code, display_name, principal_type)
+                VALUES ($1,'Period Coverage API Test','PLUGIN')
+                RETURNING id
+                """,
+                f"period-coverage-api-{uuid4()}",
+            )
+            await conn.execute(
+                """
+                INSERT INTO api_credentials(principal_id, token_hash, scopes)
+                VALUES ($1,$2,$3)
+                """,
+                principal_id,
+                hashlib.sha256(token.encode("utf-8")).digest(),
+                [
+                    "data:read",
+                    "data:read:private",
+                    "data:read:domain:life_history",
+                    "data:write:timeline",
+                    "data:write:domain:life_history",
+                ],
+            )
+
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(
+            transport=transport,
+            base_url="http://amo.test",
+            headers={"Authorization": f"Bearer {token}"},
+        ) as client:
+            response = await client.get(f"/v1/life-history/period-coverage/{owner_id}")
+            assert response.status_code == 200, response.text
+            payload = response.json()
+            assert payload["period_count"] == 81
+            assert payload["track_cell_count"] == 729
+
+            updated = await client.put(
+                "/v1/life-history/period-coverage",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "slot_id": "PRE-0",
+                    "life_track": "FAMILY_HOME",
+                    "coverage_status": "PARTIAL",
+                    "review_note": "Integration test: one sourced detail is still incomplete.",
+                },
+            )
+            assert updated.status_code == 200, updated.text
+            assert updated.json()["coverage_status"] == "PARTIAL"
+
+            reread = await client.get(f"/v1/life-history/period-coverage/{owner_id}")
+            assert reread.status_code == 200, reread.text
+            first = next(item for item in reread.json()["periods"] if item["slot_id"] == "PRE-0")
+            family_cell = next(item for item in first["tracks"] if item["life_track"] == "FAMILY_HOME")
+            assert family_cell["coverage_status"] == "PARTIAL"
+
+        async with pool.acquire() as conn:
+            with pytest.raises(asyncpg.PostgresError):
+                await conn.execute(
+                    "UPDATE life_history_periods SET label = 'tampered' WHERE owner_entity_id = $1 AND slot_id = 'PRE-0'",
+                    owner_id,
+                )
+            history_count = await conn.fetchval(
+                """
+                SELECT count(*) FROM life_history_period_coverage_history h
+                JOIN life_history_period_coverage c ON c.id = h.coverage_id
+                JOIN life_history_periods p ON p.id = c.period_id
+                WHERE p.owner_entity_id = $1
+                """,
+                owner_id,
+            )
+        assert history_count >= 730
+    finally:
+        database.pool = None
+        await pool.close()
