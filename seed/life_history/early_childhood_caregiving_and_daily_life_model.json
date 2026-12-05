@@ -433,5 +433,1142 @@
     "instantiated_event_subepisodes": 0,
     "confirmed_parent_remote_contact_events": 0,
     "status": "CARE_STRUCTURE_AND_CAPTURE_MODEL_CREATED_ONLY_CONFIRMED_PRIMARY_CARE_CONTEXT_RECORDED"
+  },
+  "capture_matrix": {
+    "matrix_version": "1.0",
+    "unit": "可独立回答或标记UNKNOWN的采集维度",
+    "total_dimensions": 120,
+    "domains": [
+      {
+        "domain_id": "BASIC_DAILY_CARE",
+        "dimensions": [
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q01",
+            "prompt": "起床时间与季节差异",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q02",
+            "prompt": "谁先发现孩子醒来",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q03",
+            "prompt": "洗脸刷牙及当时是否具备自主能力",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q04",
+            "prompt": "洗澡与洗头由谁协助",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q05",
+            "prompt": "换衣服及衣物收纳",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q06",
+            "prompt": "如厕训练与夜间如厕",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q07",
+            "prompt": "白天短暂看护与交接",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q08",
+            "prompt": "睡前流程及最后陪伴者",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q09",
+            "prompt": "临时无人照看时由谁接手",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "BASIC_DAILY_CARE-Q10",
+            "prompt": "照料行为是否随年龄变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "FOOD_AND_NUTRITION",
+        "dimensions": [
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q01",
+            "prompt": "一日几餐及大致时间",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q02",
+            "prompt": "家庭主要做饭者与临时替代者",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q03",
+            "prompt": "喂饭与自主进食的年龄变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q04",
+            "prompt": "常吃主食、蔬菜、肉类及来源",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q05",
+            "prompt": "赶集采购与家中储存方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q06",
+            "prompt": "零食、糖果和饮水习惯",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q07",
+            "prompt": "挑食、忌口及其来源证据",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q08",
+            "prompt": "节庆/酒席饮食与平日区别",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q09",
+            "prompt": "吃饭地点及共同用餐者",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "FOOD_AND_NUTRITION-Q10",
+            "prompt": "饭桌上的称呼、规矩和对话",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "HEALTH_AND_SAFETY",
+        "dimensions": [
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q01",
+            "prompt": "常见小病的照料者",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q02",
+            "prompt": "发热或不适时如何判断",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q03",
+            "prompt": "村卫生室、镇卫生院或其他就医地点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q04",
+            "prompt": "陪诊者与交通方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q05",
+            "prompt": "药物名称仅在证据充分时登记",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q06",
+            "prompt": "跌倒磕碰后的处理过程",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q07",
+            "prompt": "家中及院坝的看护边界",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q08",
+            "prompt": "季节性健康照料差异",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q09",
+            "prompt": "紧急情况由谁联系谁",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HEALTH_AND_SAFETY-Q10",
+            "prompt": "事件后是否留下持续影响（不推断）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "EMOTIONAL_COMPANIONSHIP",
+        "dimensions": [
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q01",
+            "prompt": "哭闹时通常由谁回应",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q02",
+            "prompt": "害怕或受惊时的安抚方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q03",
+            "prompt": "睡前陪伴与哄睡者",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q04",
+            "prompt": "父母离家/返家前后的可观察反应",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q05",
+            "prompt": "与祖辈亲近的具体互动证据",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q06",
+            "prompt": "冲突后如何恢复互动",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q07",
+            "prompt": "家庭常用昵称与亲昵称呼",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q08",
+            "prompt": "拥抱、牵手等身体接触（需有证据）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q09",
+            "prompt": "安慰语言及方言表达",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "EMOTIONAL_COMPANIONSHIP-Q10",
+            "prompt": "区分真实回忆与成年后的解释",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "PLAY_AND_EXPLORATION",
+        "dimensions": [
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q01",
+            "prompt": "常见玩耍地点及空间边界",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q02",
+            "prompt": "独自玩耍与结伴玩耍的情况",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q03",
+            "prompt": "玩伴身份及关系证据",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q04",
+            "prompt": "玩具来源、自制玩具与替代物",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q05",
+            "prompt": "院坝、屋前屋后活动",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q06",
+            "prompt": "田地、山坡、溪沟等自然环境接触",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q07",
+            "prompt": "游戏规则与当地叫法",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q08",
+            "prompt": "季节、天气对玩耍的影响",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q09",
+            "prompt": "看护者是否在场及距离",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PLAY_AND_EXPLORATION-Q10",
+            "prompt": "受伤、争执或游戏中断（有证据才记）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "LANGUAGE_AND_LEARNING",
+        "dimensions": [
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q01",
+            "prompt": "最早可确认的语言环境",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q02",
+            "prompt": "家中各成员对孩子使用的语言/方言",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q03",
+            "prompt": "称谓、礼貌语和日常口头表达",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q04",
+            "prompt": "祖辈讲故事、唱歌或念口诀",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q05",
+            "prompt": "识字、绘画、数数等早期活动",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q06",
+            "prompt": "从谁那里学会某项生活技能",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q07",
+            "prompt": "家规及其解释方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q08",
+            "prompt": "语言变化与年龄阶段",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q09",
+            "prompt": "同伴交流与模仿",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "LANGUAGE_AND_LEARNING-Q10",
+            "prompt": "不把成年后语言能力倒推为幼年掌握",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "HOUSEHOLD_PARTICIPATION",
+        "dimensions": [
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q01",
+            "prompt": "家庭成员日常分工（只记录有证据部分）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q02",
+            "prompt": "孩子旁观家务的场景",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q03",
+            "prompt": "是否参与简单、安全的小任务",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q04",
+            "prompt": "喂养家禽或照看动物（待证）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q05",
+            "prompt": "农忙、收获、晾晒等家庭劳动场景",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q06",
+            "prompt": "挑水、取物、整理等生活活动（待证）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q07",
+            "prompt": "赶集采购同行与停留地点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q08",
+            "prompt": "节庆前家庭准备",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q09",
+            "prompt": "劳动场景中的安全照看",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "HOUSEHOLD_PARTICIPATION-Q10",
+            "prompt": "区分看见、参与和后来听说",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "SOCIALIZATION",
+        "dimensions": [
+          {
+            "dimension_id": "SOCIALIZATION-Q01",
+            "prompt": "父系亲属来访及具体身份",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q02",
+            "prompt": "母系亲属来访及具体身份",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q03",
+            "prompt": "邻里串门与邻里来访分别记录",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q04",
+            "prompt": "同龄玩伴及其家庭关系",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q05",
+            "prompt": "村中公共空间接触",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q06",
+            "prompt": "亲属酒席及活动性质",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q07",
+            "prompt": "拜年对象、同行者与逐户地点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q08",
+            "prompt": "称谓使用与地方习惯",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q09",
+            "prompt": "初见、偶见、熟悉和长期往来分别记录",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SOCIALIZATION-Q10",
+            "prompt": "不能从亲属关系或同村关系推断认识",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "MOBILITY_AND_OUTINGS",
+        "dimensions": [
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q01",
+            "prompt": "家门口、院坝及周边活动范围",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q02",
+            "prompt": "从住所到村组公共空间的路径",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q03",
+            "prompt": "到田地、山坡、溪沟的活动证据",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q04",
+            "prompt": "前往复兴镇的目的与频率",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q05",
+            "prompt": "探亲目的地与同行者",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q06",
+            "prompt": "就医、赶集、办事等出行目的",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q07",
+            "prompt": "步行、车辆或其他交通方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q08",
+            "prompt": "出镇活动的年份与年龄边界",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q09",
+            "prompt": "路线地标与方向感来源",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "MOBILITY_AND_OUTINGS-Q10",
+            "prompt": "地图资料不能替代本人到访证据",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "PARENT_SEPARATION_AND_REUNION",
+        "dimensions": [
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q01",
+            "prompt": "父母在佛山务工的已知时间范围",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q02",
+            "prompt": "父母离家时的照料交接（待确认）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q03",
+            "prompt": "分离期间电话/视频联系是否存在",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q04",
+            "prompt": "是否有书信、包裹或汇款（待确认）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q05",
+            "prompt": "父母春节返家的频率与年份",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q06",
+            "prompt": "返家时同行人员及交通方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q07",
+            "prompt": "返家期间共同生活与活动",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q08",
+            "prompt": "父母再次离开的大致时间",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q09",
+            "prompt": "孩子反应的直接证据来源",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "PARENT_SEPARATION_AND_REUNION-Q10",
+            "prompt": "不从异地务工直接推断情感疏离",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "SLEEP_AND_HOME_ENVIRONMENT",
+        "dimensions": [
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q01",
+            "prompt": "房屋结构与可确认的空间名称",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q02",
+            "prompt": "孩子主要睡眠地点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q03",
+            "prompt": "同屋/同床人员及时间变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q04",
+            "prompt": "季节性寝具和取暖方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q05",
+            "prompt": "夜间照看者及交接",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q06",
+            "prompt": "白天休息地点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q07",
+            "prompt": "房屋内外活动区域",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q08",
+            "prompt": "院坝、厨房、堂屋等空间用途",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q09",
+            "prompt": "家中动物、声音和气味等感官线索",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "SLEEP_AND_HOME_ENVIRONMENT-Q10",
+            "prompt": "没有照片/口述证据时不生成具体房屋布局",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      },
+      {
+        "domain_id": "CUSTOMS_AND_FESTIVALS",
+        "dimensions": [
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q01",
+            "prompt": "春节前准备活动",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q02",
+            "prompt": "除夕及春节当天家庭安排",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q03",
+            "prompt": "拜年顺序与亲属称谓",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q04",
+            "prompt": "节日饮食及其来源",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q05",
+            "prompt": "清明、端午、中秋等是否参与（逐项确认）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q06",
+            "prompt": "当地赶场、庙会或集体活动（待证）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q07",
+            "prompt": "红白喜事参与情况与年龄",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q08",
+            "prompt": "祭祖扫墓是否亲自到场",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q09",
+            "prompt": "节庆期间家庭成员来去变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          },
+          {
+            "dimension_id": "CUSTOMS_AND_FESTIVALS-Q10",
+            "prompt": "区分当地普遍习俗与本家庭实际做法",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "问题提示，不代表事件发生；无证据时保持UNKNOWN"
+          }
+        ]
+      }
+    ],
+    "collection_rule": "逐维度采集；允许回答部分问题；每条答案独立保存来源、时间精度、人物、地点和置信度；不得用常见生活经验补齐个人事实。"
+  },
+  "extended_event_decomposition_templates": [
+    {
+      "template_id": "CARE-TPL-BANQUET-001",
+      "parent_event_type": "RELATIVE_BANQUET",
+      "candidate_children": [
+        "收到酒席消息/邀请",
+        "确认主办亲属身份",
+        "出发与同行",
+        "到达举办地点",
+        "入席与用餐",
+        "与亲属互动",
+        "离席与返程"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY"
+    },
+    {
+      "template_id": "CARE-TPL-ANCESTRAL-001",
+      "parent_event_type": "ANCESTRAL_RITUAL",
+      "candidate_children": [
+        "得知祭扫安排",
+        "确认墓主及所属支系",
+        "前往墓地",
+        "到达墓位",
+        "祭扫行为",
+        "返程或后续聚集"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY"
+    },
+    {
+      "template_id": "CARE-TPL-DAILY-VISIT-001",
+      "parent_event_type": "DAILY_VISIT_OR_GATHERING",
+      "candidate_children": [
+        "发起串门/聚会",
+        "出发",
+        "到访/接待",
+        "共同活动",
+        "离开/送行"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY"
+    },
+    {
+      "template_id": "CARE-TPL-REMOTE-CONTACT-001",
+      "parent_event_type": "REMOTE_CONTACT",
+      "candidate_children": [
+        "联系发起",
+        "接通/接收消息",
+        "交流内容（有证据才记）",
+        "结束联系",
+        "后续回应"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY"
+    },
+    {
+      "template_id": "CARE-TPL-CARE-001",
+      "parent_event_type": "CARE_OR_ACCOMPANIMENT",
+      "candidate_children": [
+        "照料需求出现",
+        "照料者接手",
+        "具体照料行为",
+        "中断/交接/并行活动",
+        "照料结束"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY"
+    },
+    {
+      "template_id": "CARE-TPL-RELOCATION-001",
+      "parent_event_type": "FAMILY_RELOCATION",
+      "candidate_children": [
+        "迁居/迁坟决定被提出",
+        "准备阶段",
+        "实际迁移",
+        "迁入/安置",
+        "迁后适应或后续祭扫"
+      ],
+      "status": "UNINSTANTIATED_PROMPTS_ONLY"
+    }
+  ],
+  "interaction_network_rules": {
+    "residence_network_is_not_contact_network": true,
+    "kinship_network_is_not_familiarity_network": true,
+    "same_village_does_not_prove_neighbor_or_visit": true,
+    "event_participant_requires_evidence": true,
+    "one_household_visit_may_include_multiple_people_but_each_person_link_needs_support": true,
+    "unknown_participants_remain_unlinked": true,
+    "reciprocal_contact_requires_direction_and_separate_evidence": [
+      "沈家去亲戚家",
+      "亲戚来沈家",
+      "双方在第三地点相遇"
+    ],
+    "contact_dimensions": [
+      "见过面",
+      "听说过",
+      "知道姓名",
+      "认得面孔",
+      "能正确称呼",
+      "单独交谈",
+      "共同活动",
+      "持续往来"
+    ],
+    "familiarity_must_not_be_collapsed_into_single_boolean": true
+  },
+  "validation_expectations": {
+    "capture_dimensions_expected": 120,
+    "all_capture_answers_initially_null": true,
+    "all_capture_dimensions_initially_not_collected": true,
+    "event_templates_create_no_event_records": true,
+    "no_new_confirmed_life_events": true,
+    "no_synthetic_relative_auto_linking": true
   }
 }
