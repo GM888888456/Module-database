@@ -18,7 +18,8 @@ def test_pre_primary_capture_cells_default_to_unknown_without_fake_facts():
     data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
     for period in data["periods"]:
         for cell in period["cells"]:
-            assert cell["status"] == "UNKNOWN"\n            assert cell["time_precision"] == "UNKNOWN"
+            assert cell["status"] == "UNKNOWN"
+            assert cell["time_precision"] == "UNKNOWN"
             assert cell["facts"] == []
             assert cell["source_refs"] == []
             assert all(dimension["status"] == "UNKNOWN" for dimension in cell["dimensions"])
