@@ -73,6 +73,7 @@ def test_world_model_migrations_are_ordered_and_budgeted():
     assert "019_world_knowledge_foundation_and_search.sql" in names
     assert "020_knowledge_acquisition_routes_expansion.sql" in names
     assert "021_learning_log_storage_reconciliation.sql" in names
+    assert "022_everyday_life_knowledge_routes.sql" in names
     migration = (ROOT / "migrations/018_world_model_knowledge.sql").read_text(encoding="utf-8")
     assert "account_knowledge_storage" in migration
     assert "partition text NOT NULL DEFAULT 'GROWTH'" in migration
