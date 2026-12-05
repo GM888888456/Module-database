@@ -109,6 +109,12 @@ async def verify_record(
                         occurred_at=existing["occurred_at"],
                     )
 
+            if source_type == "MEMORY":
+                await conn.fetchrow(
+                    "SELECT id FROM memory_items WHERE id = $1 FOR UPDATE",
+                    record_id,
+                )
+
             event = await conn.fetchrow(
                 """
                 INSERT INTO record_verification_events(
@@ -120,6 +126,49 @@ async def verify_record(
                 source_type, record_id, row["current_status"], request.new_status,
                 principal.id, request.reason, request.source_ref,
             )
+            superseded_ancestors = []
+            if source_type == "MEMORY" and request.new_status in {"CONFIRMED_BY_USER", "CONFIRMED_BY_ADMIN"}:
+                ancestors = await conn.fetch(
+                    """
+                    WITH RECURSIVE ancestry(id) AS (
+                        SELECT supersedes_id
+                        FROM memory_items
+                        WHERE id = $1 AND supersedes_id IS NOT NULL
+                        UNION ALL
+                        SELECT parent.supersedes_id
+                        FROM memory_items parent
+                        JOIN ancestry child ON parent.id = child.id
+                        WHERE parent.supersedes_id IS NOT NULL
+                    )
+                    SELECT m.id,
+                           coalesce(v.new_status, m.verification) AS current_status
+                    FROM ancestry a
+                    JOIN memory_items m ON m.id = a.id
+                    LEFT JOIN LATERAL (
+                        SELECT new_status
+                        FROM record_verification_events
+                        WHERE source_type = 'MEMORY' AND source_id = m.id
+                        ORDER BY occurred_at DESC LIMIT 1
+                    ) v ON true
+                    """,
+                    record_id,
+                )
+                for ancestor in ancestors:
+                    if ancestor["current_status"] in {"SUPERSEDED", "REJECTED", "DISPUTED"}:
+                        continue
+                    await conn.execute(
+                        """
+                        INSERT INTO record_verification_events(
+                            source_type, source_id, previous_status, new_status,
+                            actor_id, reason, source_ref
+                        ) VALUES ('MEMORY',$1,$2,'SUPERSEDED',$3,$4,$5)
+                        """,
+                        ancestor["id"], ancestor["current_status"], principal.id,
+                        f"Superseded after confirmation of memory revision {record_id}",
+                        request.source_ref,
+                    )
+                    superseded_ancestors.append(str(ancestor["id"]))
+
             await conn.execute(
                 """
                 INSERT INTO audit_events
@@ -127,7 +176,10 @@ async def verify_record(
                 VALUES ($1,'VERIFY',$2,$3,'ALLOW',$4::jsonb)
                 """,
                 principal.id, source_type, str(record_id),
-                '{"new_status":"' + request.new_status + '"}',
+                __import__("json").dumps({
+                    "new_status": request.new_status,
+                    "superseded_ancestor_ids": superseded_ancestors,
+                }),
             )
 
     return RecordVerificationResponse(
