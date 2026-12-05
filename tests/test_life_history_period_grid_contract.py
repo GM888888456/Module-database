@@ -6,6 +6,7 @@ ROOT = Path(__file__).parents[1]
 
 def test_period_grid_is_81_slots_and_729_track_cells():
     seed = json.loads((ROOT / "seed/life_history/shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8"))
+    assert seed["confirmed_education_sequence"][3] == "御茶水女子大学（信息科学/计算机方向）"
     assert seed["total_period_slots"] == 81
     assert len(seed["slots"]) == 81
     assert len(seed["life_tracks"]) == 9
