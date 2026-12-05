@@ -34,3 +34,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - Continuity model: the timeline seed defines persistent threads, daily state carry-forward, explicit transitions, dependencies and a day-close protocol. Open/blocked/paused items cannot silently disappear; completion/cancellation requires a reason and evidence. This is a recording contract, not invented biography.
 
 - Continuity model: persistent life threads, daily state carry-forward, explicit transitions and dependencies. Open/blocked/paused items cannot silently disappear; completion/cancellation requires a reason and evidence. This is a recording contract, not invented biography.
+
+- Parallel daily activity: one date may contain any number of ordered activity segments. The same unfinished thread may be interrupted, have another independent event inserted, then resume later that day. Segment sequence, optional known timestamps, parent thread and resume links preserve chronology without forcing activities into a single daily task or inventing clock times.
