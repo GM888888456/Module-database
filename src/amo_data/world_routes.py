@@ -436,59 +436,163 @@ async def search_knowledge(
     principal: Annotated[Principal, Depends(require_scope("data:read"))],
     limit: int = 12,
 ) -> dict[str, Any]:
-    if not q.strip():
+    """Search evidence, world profiles and learner synthesis without mixing epistemic layers."""
+    query = q.strip()
+    if not query:
         raise HTTPException(status_code=422, detail="query_required")
     limit = max(1, min(limit, 50))
     require_domain_scope(principal, "read", domain)
     allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+
+    # Unconfirmed/proposed candidates are not factual retrieval results.
+    # Disputed and inferred records remain visible, but retain their epistemic labels.
+    eligible = ("OBSERVED", "INFERRED", "CONFIRMED_BY_USER", "CONFIRMED_BY_ADMIN", "DISPUTED")
+    pattern = "%" + query + "%"
+
     async with database.connection() as conn:
         concepts = await conn.fetch(
             """
             SELECT id, 'CONCEPT' AS record_type, domain, subject, title AS label,
                    definition AS body, aliases, prerequisites, education_level,
-                   parent_concept_id, source_ids, verification, source_ref, created_at
+                   parent_concept_id, source_ids, verification,
+                   CASE WHEN verification = 'DISPUTED' THEN 'DISPUTED'
+                        WHEN verification = 'INFERRED' THEN 'INFERENCE'
+                        ELSE 'EVIDENCE_BACKED' END AS epistemic_status,
+                   source_ref, created_at
             FROM knowledge_concepts
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
               AND visibility = ANY($2::text[])
-              AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
-              AND (to_tsvector('simple', title || ' ' || definition || ' ' || array_to_string(aliases,' '))
-                   @@ plainto_tsquery('simple',$3)
-                   OR title ILIKE $4 OR definition ILIKE $4)
-            ORDER BY created_at DESC LIMIT $5
+              AND verification = ANY($3::text[])
+              AND (
+                  to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(definition,'') || ' ' || array_to_string(aliases,' '))
+                  @@ plainto_tsquery('simple',$4)
+                  OR title ILIKE $5 OR definition ILIKE $5
+              )
+            ORDER BY created_at DESC LIMIT $6
             """,
-            domain, allowed_visibility, q, "%" + q + "%", limit,
+            domain, allowed_visibility, list(eligible), query, pattern, limit,
         )
         claims = await conn.fetch(
             """
             SELECT id, 'CLAIM' AS record_type, domain, concept_id, claim_kind AS label,
                    claim_text AS body, source_ids, valid_from, valid_to,
-                   confidence, conflict_key, verification, source_ref, created_at
+                   confidence, conflict_key, verification,
+                   CASE WHEN verification = 'DISPUTED' THEN 'DISPUTED'
+                        WHEN verification = 'INFERRED' THEN 'INFERENCE'
+                        ELSE 'EVIDENCE_BACKED' END AS epistemic_status,
+                   source_ref, created_at
             FROM knowledge_claims
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
               AND visibility = ANY($2::text[])
-              AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
-              AND (to_tsvector('simple', claim_text) @@ plainto_tsquery('simple',$3)
-                   OR claim_text ILIKE $4)
-            ORDER BY created_at DESC LIMIT $5
+              AND verification = ANY($3::text[])
+              AND (
+                  to_tsvector('simple', claim_text) @@ plainto_tsquery('simple',$4)
+                  OR claim_text ILIKE $5
+              )
+            ORDER BY created_at DESC LIMIT $6
             """,
-            domain, allowed_visibility, q, "%" + q + "%", limit,
+            domain, allowed_visibility, list(eligible), query, pattern, limit,
         )
         sources = await conn.fetch(
             """
             SELECT id, 'SOURCE' AS record_type, domain, source_type AS label,
                    title AS body, publisher, canonical_uri, language_code,
                    jurisdiction, published_at, reliability, applicability,
-                   verification, source_ref, created_at
+                   verification,
+                   CASE WHEN verification = 'DISPUTED' THEN 'DISPUTED'
+                        WHEN verification = 'INFERRED' THEN 'INFERENCE'
+                        ELSE 'SOURCE_METADATA' END AS epistemic_status,
+                   source_ref, created_at
             FROM knowledge_source_registry
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
               AND visibility = ANY($2::text[])
-              AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
-              AND (to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(publisher,'')) @@ plainto_tsquery('simple',$3)
-                   OR title ILIKE $4 OR coalesce(publisher,'') ILIKE $4)
-            ORDER BY created_at DESC LIMIT $5
+              AND verification = ANY($3::text[])
+              AND (
+                  to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(publisher,'')) @@ plainto_tsquery('simple',$4)
+                  OR title ILIKE $5 OR coalesce(publisher,'') ILIKE $5
+              )
+            ORDER BY accessed_at DESC LIMIT $6
             """,
-            domain, allowed_visibility, q, "%" + q + "%", limit,
+            domain, allowed_visibility, list(eligible), query, pattern, limit,
         )
-    items = [dict(row) for row in concepts] + [dict(row) for row in claims] + [dict(row) for row in sources]
-    items.sort(key=lambda item: item["created_at"], reverse=True)
+        world_profiles = await conn.fetch(
+            """
+            SELECT w.id, 'WORLD_PROFILE' AS record_type, 'world.geography' AS domain,
+                   w.entity_kind AS label, e.canonical_name AS body,
+                   w.parent_entity_id, parent.canonical_name AS parent_name,
+                   w.administrative_level, w.country_code, w.latitude, w.longitude,
+                   w.elevation_m, w.timezone, w.attributes, w.source_ids,
+                   w.valid_from, w.valid_to, w.verification,
+                   CASE WHEN w.verification = 'DISPUTED' THEN 'DISPUTED'
+                        WHEN w.verification = 'INFERRED' THEN 'INFERENCE'
+                        ELSE 'EVIDENCE_BACKED' END AS epistemic_status,
+                   w.source_ref, w.created_at
+            FROM world_entity_profiles w
+            JOIN entities e ON e.id = w.entity_id
+            LEFT JOIN entities parent ON parent.id = w.parent_entity_id
+            WHERE ('world.geography' = $1 OR 'world.geography' LIKE $1 || '.%')
+              AND w.visibility = ANY($2::text[])
+              AND w.verification = ANY($3::text[])
+              AND (
+                  to_tsvector('simple', coalesce(e.canonical_name,'') || ' ' ||
+                              coalesce(w.attributes::text,'') || ' ' ||
+                              coalesce(w.entity_kind,''))
+                  @@ plainto_tsquery('simple',$4)
+                  OR e.canonical_name ILIKE $5
+                  OR w.attributes::text ILIKE $5
+              )
+            ORDER BY w.created_at DESC LIMIT $6
+            """,
+            domain, allowed_visibility, list(eligible), query, pattern, limit,
+        )
+        interpretations = await conn.fetch(
+            """
+            SELECT i.id, 'INTERPRETATION' AS record_type, i.domain,
+                   i.epistemic_status AS label, i.interpretation AS body,
+                   i.learner_entity_id, i.concept_id, i.reasoning_summary,
+                   i.evidence_claim_ids, i.confidence, i.uncertainty,
+                   i.revision, i.supersedes_id, i.source_ref, i.created_at
+            FROM knowledge_interpretations i
+            WHERE (i.domain = $1 OR i.domain LIKE $1 || '.%')
+              AND i.visibility = ANY($2::text[])
+              AND i.epistemic_status <> 'UNKNOWN'
+              AND (
+                  to_tsvector('simple', coalesce(i.interpretation,'') || ' ' ||
+                              coalesce(i.reasoning_summary,''))
+                  @@ plainto_tsquery('simple',$3)
+                  OR i.interpretation ILIKE $4
+              )
+            ORDER BY i.created_at DESC LIMIT $5
+            """,
+            domain, allowed_visibility, query, pattern, limit,
+        )
+        routes = await conn.fetch(
+            """
+            SELECT id, 'ACQUISITION_ROUTE' AS record_type, domain,
+                   topic_pattern AS label, source_class, recommended_sources,
+                   search_strategy, verification_rules, jurisdiction,
+                   language_codes, priority, source_ref, created_at
+            FROM knowledge_source_routes
+            WHERE active = true
+              AND visibility = ANY($2::text[])
+              AND (domain = $1 OR domain LIKE $1 || '.%')
+              AND (
+                  topic_pattern ILIKE $3
+                  OR domain ILIKE $3
+                  OR source_class ILIKE $3
+              )
+            ORDER BY priority DESC, created_at DESC LIMIT $4
+            """,
+            domain, allowed_visibility, pattern, limit,
+        )
+
+    items = (
+        [dict(row) for row in concepts]
+        + [dict(row) for row in claims]
+        + [dict(row) for row in sources]
+        + [dict(row) for row in world_profiles]
+        + [dict(row) for row in interpretations]
+        + [dict(row) for row in routes]
+    )
+    items.sort(key=lambda item: item.get("created_at"), reverse=True)
     return {"items": items[:limit], "count": min(len(items), limit)}
