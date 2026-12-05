@@ -172,6 +172,29 @@ async def search_local_documents(
     allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
     pattern = f"%{query}%"
     async with database.connection() as conn:
+        alias_rows = await conn.fetch(
+            """
+            SELECT DISTINCT canonical_term, alias_term, weight
+            FROM knowledge_local_terms
+            WHERE (domain = $1 OR domain LIKE $1 || '.%')
+              AND visibility = ANY($2::text[])
+              AND (
+                  lower(alias_term) = lower($3)
+                  OR lower(canonical_term) = lower($3)
+              )
+            ORDER BY weight DESC
+            LIMIT 24
+            """,
+            domain, allowed_visibility, query,
+        )
+        search_terms = list(dict.fromkeys(
+            [query] + [
+                term
+                for row in alias_rows
+                for term in (row["canonical_term"], row["alias_term"])
+            ]
+        ))
+        patterns = [f"%{term}%" for term in search_terms]
         rows = await conn.fetch(
             """
             SELECT c.id AS chunk_id, d.id AS document_id, c.source_id,
@@ -184,23 +207,27 @@ async def search_local_documents(
                    CASE WHEN c.search_vector @@ plainto_tsquery('simple',$3)
                         THEN ts_rank_cd(c.search_vector, plainto_tsquery('simple',$3))
                         ELSE 0 END
-                   + similarity(c.content, $3) AS local_score
+                   + similarity(c.content, $3)
+                   + CASE WHEN c.content ILIKE ANY($4::text[]) THEN 0.25 ELSE 0 END
+                   AS local_score
             FROM knowledge_document_chunks c
             JOIN knowledge_documents d ON d.id = c.document_id
             JOIN knowledge_source_registry s ON s.id = c.source_id
             WHERE (c.domain = $1 OR c.domain LIKE $1 || '.%')
               AND c.visibility = ANY($2::text[])
               AND d.visibility = ANY($2::text[])
-              AND (c.content ILIKE $4 OR c.search_vector @@ plainto_tsquery('simple',$3))
+              AND (c.content ILIKE ANY($4::text[])
+                   OR c.search_vector @@ plainto_tsquery('simple',$3))
             ORDER BY local_score DESC, d.imported_at DESC, c.chunk_index
             LIMIT $5
             """,
-            domain, allowed_visibility, query, pattern, limit,
+            domain, allowed_visibility, query, patterns, limit,
         )
     return {
         "items": [dict(row) for row in rows],
         "count": len(rows),
-        "retrieval": "LOCAL_POSTGRES_FTS_TRIGRAM",
+        "retrieval": "LOCAL_POSTGRES_FTS_TRIGRAM_LEXICON",
+        "expanded_terms": search_terms,
         "llm_calls": 0,
         "remote_fetches": 0,
     }
@@ -230,3 +257,51 @@ async def get_local_document_metadata(
         raise HTTPException(status_code=404, detail="local_document_not_found")
     require_domain_scope(principal, "read", row["domain"])
     return dict(row)
+
+
+
+@router.get("/local-documents/{document_id}/chunks")
+async def list_local_document_chunks(
+    document_id: UUID,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
+    offset: int = Query(default=0, ge=0, le=1000000),
+    limit: int = Query(default=50, ge=1, le=200),
+) -> dict[str, Any]:
+    """Read source chunks with their original page/section locators."""
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    async with database.connection() as conn:
+        document = await conn.fetchrow(
+            """
+            SELECT id, domain, title, source_id, content_sha256, visibility
+            FROM knowledge_documents
+            WHERE id = $1 AND visibility = ANY($2::text[])
+            """,
+            document_id, allowed_visibility,
+        )
+        if document is None:
+            raise HTTPException(status_code=404, detail="local_document_not_found")
+        require_domain_scope(principal, "read", document["domain"])
+        rows = await conn.fetch(
+            """
+            SELECT id, chunk_index, section_title, page_start, page_end,
+                   character_start, character_end, content, source_ref
+            FROM knowledge_document_chunks
+            WHERE document_id = $1 AND visibility = ANY($2::text[])
+            ORDER BY chunk_index
+            OFFSET $3 LIMIT $4
+            """,
+            document_id, allowed_visibility, offset, limit,
+        )
+        total = await conn.fetchval(
+            "SELECT count(*) FROM knowledge_document_chunks WHERE document_id=$1 AND visibility=ANY($2::text[])",
+            document_id, allowed_visibility,
+        )
+    return {
+        "document": dict(document),
+        "items": [dict(row) for row in rows],
+        "offset": offset,
+        "limit": limit,
+        "total": total,
+        "llm_calls": 0,
+        "remote_fetches": 0,
+    }
