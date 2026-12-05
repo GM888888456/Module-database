@@ -526,5 +526,27 @@
     "不虚构饮食、作息、兴趣、疾病、成长节点或感官记忆。",
     "用户后来补充的回忆必须保留原话、来源时间、知情者/见证者身份和验证状态。",
     "如某个事件只知道发生在童年但不知道具体年龄，保持未分配状态，不能平均或猜测分配。"
-  ]
+  ],
+  "historical_conversation_audit": {
+    "searched_on": "2026-12-05",
+    "source_scope": "此前ChatGPT对话中用户明确提供的沈心沫0–5岁资料",
+    "findings": [
+      {
+        "fact": "用户要求0–5岁按年记录，并希望覆盖家庭、照料者、居住、村庄、邻居玩伴、语言和成长节点。",
+        "source_ref": "conversation:2026-12-04",
+        "status": "USER_REQUIREMENT_NOT_BIOGRAPHICAL_EVENT"
+      },
+      {
+        "fact": "除出生日期、出生/成长地、土家族、普通家庭、独生女外，未找到用户明确提供的具体0–5岁个人事件。",
+        "source_ref": "conversation:2026-12-04",
+        "status": "NO_ADDITIONAL_CONFIRMED_FACTS"
+      },
+      {
+        "fact": "此前助手生成的亲属姓名、童年场景或六年度节点草案曾标记为候选/虚构草案，不得转为用户确认事实。",
+        "source_ref": "prior_assistant_output:2026-12-04",
+        "status": "EXCLUDED_UNVERIFIED_GENERATED_CONTENT"
+      }
+    ],
+    "conclusion": "本轮历史对话检索未发现可安全写入0–5岁个人经历的新事实；继续保留UNKNOWN，不以贵州/土家族一般文化常识补写个人记忆。"
+  }
 }
