@@ -363,8 +363,8 @@
     "place_candidates": 8,
     "verified_village_boundary": false,
     "google_maps_visual_review": "NOT_PERFORMED_LINKS_ADDED_FOR_MANUAL_REFERENCE",
-    "confirmed_subject_visits": 1,
-    "status": "SUBJECT_VISIT_CONFIRMED_TOWNSHIP_SPATIAL_FAMILIARITY_MODEL_CREATED_SPECIFIC_LANDMARKS_AND_ROUTES_PENDING",
+    "confirmed_subject_visits": 0,
+    "status": "GROWTH_PLACE_CONTEXT_CONFIRMED_SPECIFIC_VISIT_EVENTS_NOT_INSTANTIATED",
     "historical_admin_events": 6,
     "village_subarea_name_candidates": 3,
     "geographic_feature_layers": 6,
@@ -378,7 +378,7 @@
     "subject_spatial_familiarity_records": 1,
     "subject_places_with_lived_experience_context": 1,
     "subject_spatial_familiarity_status": "GENERAL_AREA_FAMILIARITY_EXPECTED_SPECIFIC_MENTAL_MAP_DETAILS_PENDING_RECALL",
-    "confirmed_subject_visit_note": "用户明确确认主体去过/成长于贾村村，支持一个村级生活地/访问背景记录；具体访问事件日期、路线、同行人和地标未提供，镇中心设施访问仍未单独确认。",
+    "confirmed_subject_visit_note": "已确认贾村村是主体出生/成长地背景；未建立独立的具体到访事件。具体事件日期、路线、同行人和地标未知；镇中心设施访问未单独确认。",
     "childhood_spatial_model": "TOWNSHIP_CENTRIC_AGE_0_12_RARE_OUT_OF_TOWNSHIP_EXCURSIONS_ALLOWED",
     "town_spatial_reference_model": "CREATED_WITH_SECONDARY_SOURCE_RELATIVE_RELATIONS",
     "town_center_named_anchors": 4,
@@ -392,7 +392,14 @@
     "local_group_structure_status": "INITIAL_USER_SUPPLIED_NAMES_ADDED_PARENTAGE_AND_GEOMETRY_UNVERIFIED",
     "infrastructure_timeline_milestones": 4,
     "verified_village_scale_landform_entities": 0,
-    "local_terrain_model_status": "MODEL_DEFINED_PUBLIC_MILESTONES_PARTIALLY_SOURCED_FEATURE_GEOMETRIES_PENDING"
+    "local_terrain_model_status": "MODEL_DEFINED_PUBLIC_MILESTONES_PARTIALLY_SOURCED_FEATURE_GEOMETRIES_PENDING",
+    "confirmed_growth_place_contexts": 1,
+    "statistics_semantics": {
+      "confirmed_place_entities": "已创建并核实的地点实体节点数量；成长地背景锚点不自动计为完整地理实体。",
+      "confirmed_growth_place_contexts": "有用户确认的出生/成长地背景数量。",
+      "confirmed_subject_visits": "有独立事件证据的具体到访事件数量，不包括仅有成长地背景的记录。",
+      "confirmed_specific_visit_events": "具体日期/时间窗、参与和地点关系明确到足以实例化的到访事件数量。"
+    }
   },
   "administrative_history_timeline": [
     {
