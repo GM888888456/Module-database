@@ -496,14 +496,21 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "coverage_cells": 63,
             "periods": 81,
             "period_track_cells": 729,
+            "capture_templates": 63,
+            "public_context_sources": 4,
             "personality_traits": 14,
             "timeline_events": 16,
             "event_people": 22,
             "event_time_bounds": 16,
-            "knowledge_sources": 2,
-            "memory_acquisitions": 19,
+            "knowledge_sources": 6,
+            "memory_acquisitions": 23,
             "event_source_links": 19,
             "event_relations": 13,
+            "day_event_links": 1,
+            "monthly_periods": 307,
+            "retrieval_points": 5526,
+            "daily_calendar_days": 9327,
+            "calendar_sources": 0,
         }
 
         second = await bootstrap_life_history(owner, seed)
@@ -515,6 +522,8 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "coverage_cells": 0,
             "periods": 0,
             "period_track_cells": 0,
+            "capture_templates": 0,
+            "public_context_sources": 0,
             "personality_traits": 0,
             "timeline_events": 0,
             "event_people": 0,
@@ -523,6 +532,11 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "memory_acquisitions": 0,
             "event_source_links": 0,
             "event_relations": 0,
+            "day_event_links": 0,
+            "monthly_periods": 0,
+            "retrieval_points": 0,
+            "daily_calendar_days": 0,
+            "calendar_sources": 0,
         }
 
         person_id = await owner.fetchval(
@@ -703,7 +717,12 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             person_id,
         )
         assert (event_people_count, time_bound_count, knowledge_source_count) == (22, 16, 2)
-        assert (acquisition_count, event_source_link_count, event_relation_count) == (19, 19, 13)
+        assert (acquisition_count, event_source_link_count, event_relation_count) == (23, 19, 13)
+        day_event_link_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_day_event_links WHERE owner_entity_id = $1",
+            person_id,
+        )
+        assert day_event_link_count == 1
         project_scope_count = await owner.fetchval(
             """
             SELECT count(*) FROM life_history_memory_acquisitions
@@ -712,7 +731,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             """,
             person_id,
         )
-        assert project_scope_count == 19
+        assert project_scope_count == 23
         event_birth = await owner.fetchrow(
             "SELECT precision, start_at, end_at FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-010'",
             person_id,
