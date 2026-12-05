@@ -489,9 +489,9 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
     try:
         first = await bootstrap_life_history(owner, seed)
         assert first == {
-            "entities": 8,
-            "facts": 7,
-            "relationships": 7,
+            "entities": 9,
+            "facts": 8,
+            "relationships": 8,
             "memories": 11,
             "coverage_cells": 63,
             "periods": 81,
