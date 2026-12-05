@@ -42,8 +42,10 @@ def test_banquet_is_childhood_confirmed_but_not_assigned_to_age_zero_to_five():
     assert event["time"]["precision"] == "UNKNOWN"
     assert event["time"]["start"] is None and event["time"]["end"] is None
     assert "童年" in event["time"]["human_time_label"]
+    assert "0–5岁" not in event["summary"]
     assert event["source_seed_ref"].endswith("family_interaction_event_ledger_model.json#FAM-EVT-004")
     assert source["time_precision"] == "UNKNOWN"
+    assert source["participant_person_refs"] == ["PERSON-SHEN-XINMO"]
     assert fact["life_stage"] == "UNKNOWN"
     assert fact["time"]["precision"] == "UNKNOWN"
     assert fact["source_seed_ref"] == event["source_seed_ref"]
