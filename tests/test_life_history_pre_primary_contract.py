@@ -88,3 +88,26 @@ def test_intake_channels_map_to_persistable_database_provenance():
     assert "FAMILY_TOLD','FRIEND_TOLD','OTHER_PERSON_TOLD" in migration
     assert "legacy_compatibility" in protocol["database_persistence_mapping"]
     assert "PRESERVE_ORIGINAL_PROVENANCE" in protocol["database_persistence_mapping"]["non_persistable_placeholders"]
+
+def test_database_provenance_persists_informant_witness_and_source_independence_separately():
+    protocol = json.loads((LIFE / "pre_primary_memory_intake_protocol.json").read_text(encoding="utf-8"))
+    storage = protocol["database_persistence_mapping"]["witness_and_independence_storage"]
+    migration = (ROOT / "migrations/044_persist_witness_and_source_independence_provenance.sql").read_text(encoding="utf-8")
+
+    for field in (
+        "informant_entity_id", "informant_label", "original_witness_entity_id",
+        "original_witness_label", "original_witness_status",
+        "subject_witness_role", "source_independence", "source_lineage_note",
+    ):
+        assert field in storage["fields"]
+        assert field in migration
+
+    assert "original witness must reference an active PERSON entity" in migration
+    assert "original_witness_status = 'RESOLVED'" in migration
+    assert "original_witness_status = 'UNRESOLVED'" in migration
+    assert "original_witness_entity_id IS NOT NULL" in migration
+    assert "informant_entity_id" in migration and "original_witness_entity_id" in migration
+    assert "SAME_WITNESS_REPEAT" in migration
+    assert "INDIRECTLY_INFORMED" in migration
+    assert storage["defaults"]["source_independence"] == "UNKNOWN"
+    assert storage["defaults"]["subject_witness_role"] == "UNKNOWN"
