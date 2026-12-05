@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPORAL_MIGRATION = ROOT / "migrations/037_separate_temporal_event_relations.sql"
-SOURCE_MIGRATION = ROOT / "migrations/038_life_history_source_identity_and_knowledge_scope.sql"
+SOURCE_MIGRATION = ROOT / "migrations/038_life_history_source_identity_and_knowledge_scope.sql"\nCONCURRENCY_MIGRATION = ROOT / "migrations/039_serialize_event_graph_cycle_checks.sql"
 
 
 def test_temporal_relations_are_separate_from_causal_explanations():
@@ -68,3 +68,10 @@ def test_resolved_person_sources_and_informants_must_reference_active_person_ent
     assert "deleted_at IS NULL" in source
     # Unresolved identities remain representable; absence of an entity ID is not fabrication.
     assert "PERSON knowledge source requires a resolved person entity" not in source
+
+
+def test_event_graph_cycle_checks_are_serialized_per_owner():
+    migration = CONCURRENCY_MIGRATION.read_text(encoding="utf-8")
+    assert migration.count("pg_advisory_xact_lock(hashtextextended(NEW.owner_entity_id::text, 0))") == 2
+    assert "validate_life_history_event_relation()" in migration
+    assert "prevent_life_history_event_causal_cycle()" in migration
