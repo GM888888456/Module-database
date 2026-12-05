@@ -12,6 +12,9 @@ def test_storage_allocation_matches_fixed_and_growth_contract():
     assert "knowledge_storage_events" in sql
     assert "SECURITY DEFINER" in sql
     assert "capacity exceeded" in sql
+    assert "pg_column_size(to_jsonb(NEW))" in sql
+    assert "pg_column_size(to_jsonb(OLD))" in sql
+    assert "pg_column_size(to_jsonb(t))" in sql
 
 
 def test_storage_accounting_covers_all_canonical_knowledge_partitions():
