@@ -156,3 +156,8 @@ The timeline scaffold is no longer only a JSON template. Migration 016 creates:
 - `life_history_period_coverage_history`: append-only before/after audit records for every cell creation or update.
 
 The controlled bootstrap imports the grid idempotently. Existing cell progress is never reset on rerun. All 729 cells start UNKNOWN; they are not autobiographical memories. The coarse 63-cell age-band ledger remains as a summary layer. After age 25, actual events are appended at day precision; the system does not generate thousands of empty daily placeholders.
+
+
+### Temporal placement and age-25 mapping
+
+Only memories known to belong to the 0–25 life history enter FOUNDATION. Undated current capabilities or company/product milestones stay in append-only GROWTH until their age/period is sourced; this prevents the storage partition from implying an unconfirmed date. The 25-year-old return/marriage anchor is mapped to EARLY-ADULT-25 at day precision, with only RELATIONSHIPS and MAJOR_TURNING_POINTS marked USER_CONFIRMED. The actual day remains unknown. The other seven tracks for that period and all cells in the other periods remain UNKNOWN unless separately sourced.
