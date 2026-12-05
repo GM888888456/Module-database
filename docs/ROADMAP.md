@@ -151,3 +151,12 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Prevent runtime quota changes and partition reassignment.
 - [ ] Validate migration 015 and capacity-trigger behavior in a disposable PostgreSQL instance.
 - [ ] Add an authenticated storage-usage reporting endpoint and operational alerts before production rollout.
+
+
+## P4.7 — Persisted period-level timeline
+- [x] Preserve the exact 81-period scaffold from birth through age 25.
+- [x] Persist 9 parallel life tracks per period (729 auditable coverage cells).
+- [x] Keep fixed period definitions in FOUNDATION and progress metadata in audited GROWTH.
+- [x] Make bootstrap idempotent without resetting any already populated coverage cell.
+- [ ] Add authenticated read/update APIs for period-level coverage and connect them to Terminal retrieval/curation.
+- [ ] Validate migration 016 and the 81/729 bootstrap in disposable PostgreSQL CI.
