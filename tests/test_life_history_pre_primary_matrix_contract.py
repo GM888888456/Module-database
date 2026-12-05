@@ -5,7 +5,7 @@ ROOT = Path(__file__).parents[1]
 LIFE = ROOT / "seed/life_history"
 
 
-def test_pre_primary_capture_matrix_covers_six_years_and_108_cells():
+def test_pre_primary_capture_matrix_covers_six_years_and_114_cells():
     data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
     assert data["coverage"]["period_count"] == 6
     assert data["coverage"]["domains"] == 19
