@@ -60,3 +60,11 @@ def test_project_knowledge_scope_is_part_of_acquisition_schema():
     assert "ADD COLUMN knowledge_holder" in migration
     assert "ADD COLUMN acquisition_context" in migration
     assert "PROJECT_INGESTION" in migration
+
+
+def test_memory_source_projection_preserves_retrieval_method_and_limitations():
+    route = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert "'source_metadata', ks.source_metadata" in route
+    assert "'source_date', ks.source_date" in route
+    assert "'accessed_at', ks.accessed_at" in route
+    assert "'content_hash', ks.content_hash" in route
