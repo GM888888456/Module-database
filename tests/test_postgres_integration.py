@@ -805,7 +805,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             """,
             person_id,
         )
-        assert project_scope_count == 30
+        assert project_scope_count == 33
         event_birth = await owner.fetchrow(
             "SELECT precision, start_at, end_at, time_label FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-010'",
             person_id,
