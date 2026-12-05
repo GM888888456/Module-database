@@ -45,18 +45,23 @@ BEGIN
           AND c.revoked_at IS NULL
           AND (c.expires_at IS NULL OR c.expires_at > now())
           AND p.enabled
-          AND c.scopes @> ARRAY[
-              'data:write:memory',
-              'data:promote:foundation',
-              'data:confirm:user'
-          ]::text[]
           AND (
-              'data:write:all' = ANY(c.scopes)
-              OR 'data:write:domain:life_history' = ANY(c.scopes)
-              OR EXISTS (
-                  SELECT 1 FROM unnest(c.scopes) AS s(scope)
-                  WHERE left(s.scope, length('data:write:domain:life_history.') )
-                        = 'data:write:domain:life_history.'
+              'admin:*' = ANY(c.scopes)
+              OR (
+                  c.scopes @> ARRAY[
+                      'data:write:memory',
+                      'data:promote:foundation',
+                      'data:confirm:user'
+                  ]::text[]
+                  AND (
+                      'data:write:all' = ANY(c.scopes)
+                      OR 'data:write:domain:life_history' = ANY(c.scopes)
+                      OR EXISTS (
+                          SELECT 1 FROM unnest(c.scopes) AS s(scope)
+                          WHERE left(s.scope, length('data:write:domain:life_history.'))
+                                = 'data:write:domain:life_history.'
+                      )
+                  )
               )
           )
     ) INTO scope_allowed;
