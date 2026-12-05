@@ -36,3 +36,17 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - Continuity model: persistent life threads, daily state carry-forward, explicit transitions and dependencies. Open/blocked/paused items cannot silently disappear; completion/cancellation requires a reason and evidence. This is a recording contract, not invented biography.
 
 - Parallel daily activity: one date may contain any number of ordered activity segments. The same unfinished thread may be interrupted, have another independent event inserted, then resume later that day. Segment sequence, optional known timestamps, parent thread and resume links preserve chronology without forcing activities into a single daily task or inventing clock times.
+
+## 0–25岁时间轴与记忆来源口径（2026-12-05校准）
+
+当前种子数组经实际长度校验后的统计为：
+
+- 81个宏观人生阶段槽位（小学前按年、小学/初中/高中按学期、大学按月及其他阶段锚点）。
+- 307个相对年龄月槽位，最后一个月仅覆盖至2026-12-01。
+- 9,327个公历日历日期，2001-05-20至2026-12-01首尾包含。
+- 5,526个月度检索提示（307个月×18维度）。
+- 9,715个时间采集位置（81+307+9,327）。这不是事件数，也不是已完成记忆数。
+
+字段语义严格区分：`total_period_slots`只表示宏观阶段；`total_retrieval_points`只表示月度检索提示；`total_capture_positions`才表示三种时间采集位置的合计。不得将旧版312个月、5,616检索点或2027-05-19日历边界混入当前版本。
+
+经验索引的每条记录分别保存事件发生时间（`time`）与项目获知/记录时间（`knowledge_acquisition`）。当前9条已确认经历均来自用户聊天提供的设定/事实，不代表沈心沫本人第一人称回忆。人物参与角色、事件关系和因果关系分别记录；证据不足时因果状态保持`NOT_ESTABLISHED`。共同背景、教育顺序和组织—产品归属不能自动解释为因果。
