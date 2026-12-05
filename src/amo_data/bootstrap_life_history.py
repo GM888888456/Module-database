@@ -464,11 +464,116 @@ async def _get_or_create_memory(
     return memory_id, True
 
 
+async def _bootstrap_period_grid(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    timeline_seed: dict[str, Any],
+) -> tuple[int, int]:
+    """Create the 81 immutable Foundation periods and 729 audited Growth coverage cells."""
+    slots = timeline_seed["slots"]
+    tracks = timeline_seed["life_tracks"]
+    if timeline_seed.get("total_period_slots") != 81 or len(slots) != 81:
+        raise RuntimeError("life-history timeline seed must contain exactly 81 periods")
+    if len(tracks) != 9 or len(set(tracks)) != 9:
+        raise RuntimeError("life-history timeline seed must define exactly 9 unique tracks")
+    if any(len(slot.get("tracks", [])) != 9 for slot in slots):
+        raise RuntimeError("every life-history period must contain exactly 9 track cells")
+
+    created_periods = 0
+    created_cells = 0
+    source_ref = "seed:shen_xinmo_timeline_0_25:v1"
+
+    for period_order, slot in enumerate(slots):
+        period_data = slot["period"]
+        expected = {
+            "period_order": period_order,
+            "life_stage": slot["life_stage"],
+            "precision": slot["precision"],
+            "label": period_data["label"],
+            "period_data": period_data,
+            "institution": slot.get("institution"),
+            "capture_note": slot.get("note", ""),
+            "partition": "FOUNDATION",
+            "visibility": "PRIVATE",
+            "mutability": "IMMUTABLE",
+            "source_ref": source_ref,
+        }
+        existing = await conn.fetchrow(
+            """
+            SELECT period_order, life_stage, precision, label, period_data,
+                   institution, capture_note, partition, visibility, mutability, source_ref
+            FROM life_history_periods
+            WHERE owner_entity_id = $1 AND slot_id = $2
+            """,
+            owner_id, slot["slot_id"],
+        )
+        if existing:
+            actual = dict(existing)
+            if isinstance(actual["period_data"], str):
+                actual["period_data"] = json.loads(actual["period_data"])
+            if any(actual[key] != value for key, value in expected.items()):
+                raise RuntimeError(
+                    f"life-history period scaffold drift requires reviewed migration: {slot['slot_id']}"
+                )
+            period_id = await conn.fetchval(
+                "SELECT id FROM life_history_periods WHERE owner_entity_id = $1 AND slot_id = $2",
+                owner_id, slot["slot_id"],
+            )
+        else:
+            period_id = uuid4()
+            await conn.execute(
+                """
+                INSERT INTO life_history_periods(
+                    id, owner_entity_id, slot_id, period_order, life_stage, precision,
+                    label, period_data, institution, capture_note, partition,
+                    visibility, mutability, source_ref
+                ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9,$10,
+                          'FOUNDATION','PRIVATE','IMMUTABLE',$11)
+                """,
+                period_id, owner_id, slot["slot_id"], period_order,
+                slot["life_stage"], slot["precision"], period_data["label"],
+                _dump(period_data), slot.get("institution"), slot.get("note", ""),
+                source_ref,
+            )
+            created_periods += 1
+
+        for track in slot["tracks"]:
+            if track["life_track"] not in tracks:
+                raise RuntimeError(f"unknown life track in {slot['slot_id']}: {track['life_track']}")
+            exists = await conn.fetchval(
+                """
+                SELECT EXISTS(
+                    SELECT 1 FROM life_history_period_coverage
+                    WHERE period_id = $1 AND life_track = $2
+                )
+                """,
+                period_id, track["life_track"],
+            )
+            if exists:
+                continue
+            await conn.execute(
+                """
+                INSERT INTO life_history_period_coverage(
+                    period_id, life_track, coverage_status, evidence_refs,
+                    event_ids, review_note, partition, visibility, mutability
+                ) VALUES ($1,$2,$3,$4,$5,$6,'GROWTH','PRIVATE','MUTABLE')
+                """,
+                period_id, track["life_track"], track["status"],
+                track.get("evidence_refs", []), [],
+                "Capture cell only; UNKNOWN does not imply the event or experience did not occur.",
+            )
+            created_cells += 1
+
+    return created_periods, created_cells
+
+
 async def bootstrap_life_history(
     conn: asyncpg.Connection,
     seed: dict[str, Any],
     relationship_seed: dict[str, Any] | None = None,
     wedding_seed: dict[str, Any] | None = None,
+    timeline_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -477,7 +582,10 @@ async def bootstrap_life_history(
     if not allowed:
         raise PermissionError("bootstrap requires membership in amo_data_bootstrap")
 
-    created = {"entities": 0, "facts": 0, "relationships": 0, "memories": 0, "coverage_cells": 0}
+    created = {
+        "entities": 0, "facts": 0, "relationships": 0, "memories": 0,
+        "coverage_cells": 0, "periods": 0, "period_track_cells": 0,
+    }
     async with conn.transaction():
         subject = seed["subject"]
         person_id, fresh = await _get_or_create_entity(
@@ -692,6 +800,13 @@ async def bootstrap_life_history(
         )
         created["coverage_cells"] = len(rows)
 
+        timeline_seed = timeline_seed or json.loads(
+            (ROOT / "seed" / "life_history" / "shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8")
+        )
+        created["periods"], created["period_track_cells"] = await _bootstrap_period_grid(
+            conn, owner_id=person_id, timeline_seed=timeline_seed,
+        )
+
         confirmed_coverage = [
             ("23_25", "RELATIONSHIPS"),
             ("23_25", "MAJOR_TURNING_POINTS"),
@@ -732,9 +847,10 @@ async def main() -> None:
     seed = json.loads(DEFAULT_SEED.read_text(encoding="utf-8"))
     relationship_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_relationship.json").read_text(encoding="utf-8"))
     wedding_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_wedding.json").read_text(encoding="utf-8"))
+    timeline_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn)
     try:
-        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed)
+        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     finally:
         await conn.close()
