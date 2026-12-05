@@ -253,3 +253,8 @@ KnowledgeLink.search returns a compact source-traced context block. Each result 
 ## Unified AKC domain integration
 
 The canonical ecosystem and domain contract is documented in docs/AKC_ARCHITECTURE.md and seed/ecosystem/amo_knowledge_center_architecture.json. Persona, life_history, relationships, company, healthcare, banking and knowledge.general all use the same PostgreSQL entity/fact/relationship/memory/provenance/retrieval model. Domain-specific scopes isolate access (for example data:read:domain:company, data:read:domain:healthcare and data:read:domain:banking); medical and banking access remains PRIVATE by default and requires explicit, least-privilege authorization. Do not create parallel databases or duplicate canonical facts. Amo runtime carries only retrieval hooks and fetches relevant domain records on demand.
+
+
+The period-coverage read API returns both normalized period columns and the preserved full capture-slot payload. Terminal should use the normalized fields for ordering/filtering and the payload for school/year/month-specific capture prompts. Do not translate a capture placeholder into a fact. A period update changes only one Growth track cell; period definitions and the source capture payload remain immutable.
+
+The Foundation promotion database function is executable only by `amo_data_runtime` (PUBLIC execution is revoked). The API route authenticates the bearer token and checks the principal's write/verification/promotion scopes before invoking it. Do not expose direct promotion SQL to plugins or users; all promotion requests must pass through the authenticated API.
