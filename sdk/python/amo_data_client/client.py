@@ -143,6 +143,51 @@ class AmoDataClient:
             params={"q": query, "domain": domain, "limit": limit},
         )
 
+    async def import_local_document(
+        self,
+        *,
+        domain: str,
+        title: str,
+        file_name: str,
+        content: bytes,
+        content_type: str = "application/octet-stream",
+        visibility: str = "PRIVATE",
+        language_code: str | None = None,
+        jurisdiction: str | None = None,
+        edition: str | None = None,
+    ) -> dict[str, Any]:
+        """Upload bytes to the self-hosted corpus; parsing/indexing are local and model-free."""
+        params: dict[str, Any] = {
+            "domain": domain,
+            "title": title,
+            "file_name": file_name,
+            "visibility": visibility,
+        }
+        for key, value in (
+            ("language_code", language_code),
+            ("jurisdiction", jurisdiction),
+            ("edition", edition),
+        ):
+            if value is not None:
+                params[key] = value
+        return await self._request(
+            "POST",
+            "/v1/knowledge/local-documents",
+            params=params,
+            content=content,
+            headers={"Content-Type": content_type},
+        )
+
+    async def search_local_documents(
+        self, query: str, domain: str, *, limit: int = 8
+    ) -> dict[str, Any]:
+        """Search the local PostgreSQL FTS/Jieba/trigram corpus; zero LLM or remote calls."""
+        return await self._request(
+            "GET",
+            "/v1/knowledge/local-search",
+            params={"q": query, "domain": domain, "limit": limit},
+        )
+
     async def download_local_document(self, document_id: str) -> bytes:
         """Download the exact original bytes from the self-hosted local corpus."""
         response = await self._client.get(
