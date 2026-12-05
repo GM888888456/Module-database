@@ -70,11 +70,11 @@ BEGIN
         RAISE EXCEPTION 'foundation promotion scope required' USING ERRCODE = '42501';
     END IF;
 
-    SELECT id, request_hash, verification, recorded_at
+    SELECT m.id, m.request_hash, m.verification, m.recorded_at
       INTO existing_record
-      FROM memory_items
-     WHERE owner_entity_id = p_owner_entity_id
-       AND idempotency_key = p_idempotency_key;
+      FROM memory_items AS m
+     WHERE m.owner_entity_id = p_owner_entity_id
+       AND m.idempotency_key = p_idempotency_key;
 
     IF FOUND THEN
         IF existing_record.request_hash <> p_request_hash THEN
