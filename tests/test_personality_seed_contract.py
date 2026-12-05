@@ -28,3 +28,9 @@ def test_personality_seed_is_bootstrapped_as_immutable_retrievable_foundation():
     assert 'visibility="PRIVATE"' in source
     assert 'mutability="IMMUTABLE"' in source
     assert 'source_type="PERSONALITY_TRAIT"' in source
+
+
+def test_personality_retrieval_uses_one_private_persona_domain():
+    source = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert 'domain="persona"' in source
+    assert 'visibility="PRIVATE"' in source
