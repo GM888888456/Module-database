@@ -151,23 +151,6 @@
       "note": "亲戚名单、拜年顺序、地点、同行人员及每年具体安排未知。"
     },
     {
-      "anchor_id": "FACT-FAMILY-BANQUETS-001",
-      "kind": "OCCASIONAL_KINSHIP_BANQUETS",
-      "fact": "沈心沫0–5岁童年期间，偶尔会到亲戚家吃席、参加亲戚家举办的酒席。",
-      "time": {
-        "precision": "AGE_RANGE",
-        "start": "2001-05-20",
-        "end": "2007-05-19"
-      },
-      "source_ref": "conversation:2026-12-05",
-      "verification": "USER_CONFIRMED",
-      "period_assignment": "AGE_0_TO_5_RECURRING_CONTEXT",
-      "canonical_fact_ref": "FACT-FAMILY-BANQUETS-001",
-      "source_event_ref": "EXP-021",
-      "recurrence_scope": "OCCASIONAL_NON_PERIODIC",
-      "note": "办席亲戚、办席原因/类型、年份、日期、地点、频率和具体场景未知；不默认某一种酒席类型。"
-    },
-    {
       "anchor_id": "FACT-FAMILY-SUMMER-VISITS-001",
       "kind": "SUMMER_MATERNAL_KINSHIP_VISITS",
       "fact": "0–5岁期间，爷爷奶奶偶尔会在暑假带沈心沫去外公外婆家。",
@@ -217,10 +200,6 @@
     },
     {
       "source_event_id": "EXP-020",
-      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。"
-    },
-    {
-      "source_event_id": "EXP-021",
       "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。"
     },
     {
@@ -712,12 +691,12 @@
     "confirmed_dated_events": 1,
     "confirmed_unperiodized_context_anchors": 4,
     "unknown_track_cells": 54,
-    "known_event_refs": 8,
+    "known_event_refs": 7,
     "personal_scene_memories": 0,
-    "note": "0–5岁阶段家庭背景锚点已增加春节父母返家、父母带去拜年、暑假爷爷奶奶偶尔带去外公外婆家、外公外婆偶尔到贾村看望及亲戚家偶尔酒席；均不拆成未经证实的逐年事件。具体个人场景记忆仍为0。",
+    "note": "0–5岁阶段已确认的家庭背景包括父系祖父母主要照料、父母佛山务工、春节父母返家与带她拜年、暑假偶尔探望外公外婆及外公外婆偶尔来访；均不拆成未经证实的逐年事件。亲戚家酒席只确认发生于童年，年龄范围未知，未纳入本阶段。具体个人场景记忆仍为0。",
     "fine_grained_domains": 19,
     "fine_grained_capture_cells": 114,
-    "confirmed_recurring_context_anchors": 5
+    "confirmed_recurring_context_anchors": 4
   },
   "integrity_rules": [
     "年龄年边界由已确认出生日期计算，不能据此推算入学日期或其他事件日期。",
