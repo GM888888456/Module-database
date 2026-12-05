@@ -410,14 +410,24 @@ async def _get_or_create_memory(
         owner_id, memory_key,
     )
     if row:
-        if (
-            row["request_hash"] != request_hash
-            or row["verification"] != verification
-            or row["partition"] != partition
-            or row["visibility"] != visibility
-            or row["mutability"] != mutability
-        ):
-            raise RuntimeError(f"memory seed drift requires reviewed revision: {memory_key}")
+        mismatches = []
+        if row["request_hash"] != request_hash:
+            mismatches.append(
+                f"request_hash:{str(row['request_hash'])[:12]}!={request_hash[:12]}"
+            )
+        if row["verification"] != verification:
+            mismatches.append(f"verification:{row['verification']}!={verification}")
+        if row["partition"] != partition:
+            mismatches.append(f"partition:{row['partition']}!={partition}")
+        if row["visibility"] != visibility:
+            mismatches.append(f"visibility:{row['visibility']}!={visibility}")
+        if row["mutability"] != mutability:
+            mismatches.append(f"mutability:{row['mutability']}!={mutability}")
+        if mismatches:
+            raise RuntimeError(
+                f"memory seed drift requires reviewed revision: {memory_key} "
+                f"({'; '.join(mismatches)})"
+            )
         memory_id = row["id"]
         await _upsert_retrieval_document(
             conn, source_type="MEMORY", source_id=memory_id, domain=domain,
