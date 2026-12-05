@@ -48,3 +48,17 @@ def test_timeline_event_can_be_explicitly_linked_to_local_calendar_date():
     assert "life_history_calendar_days" in writes
     assert "life_history_day_event_links" in writes
     assert "calendar_date_outside_index_or_not_initialized" in writes
+
+
+def test_daily_calendar_exposes_interleaved_activity_segments_and_carried_threads():
+    routes = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert "AS activities" in routes
+    assert "AS open_threads" in routes
+    assert "'segment_id', a.id" in routes
+    assert "'thread_id', t.id" in routes
+    assert "'sequence_no', s.sequence_no" in routes
+    assert "'resumes_segment_id', a.resumes_segment_id" in routes
+    assert '"activities": decode_json(row["activities"])' in routes
+    assert '"open_threads": decode_json(row["open_threads"])' in routes
+    assert "x.calendar_date <= d.calendar_date" in routes
+    assert "COALESCE(u.status_after, 'UNKNOWN')" in routes
