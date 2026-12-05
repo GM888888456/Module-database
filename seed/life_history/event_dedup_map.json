@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_EVENT_DEDUP_AND_COMPOSITION_MAP",
+  "subject": "沈心沫",
+  "source_ledger": "seed/life_history/shen_xinmo_experience_ledger.json",
+  "policy": "仅在语义确认为同一事实或明确的摘要—子事件关系时建立去重/包含边；主题相近、时间相邻或共同参与者相同均不足以合并。",
+  "groups": [
+    {
+      "group_id": "DG-001-RETURN-MARRIAGE",
+      "relation": "COMPOSITE_CONTAINS",
+      "summary_event_id": "EXP-008",
+      "canonical_event_ids": [
+        "EXP-015",
+        "EXP-016"
+      ],
+      "counting_rule": "EXP-008只作为回国+结婚的聚合摘要，不作为第三个独立事件；EXP-015与EXP-016分别计数。",
+      "evidence": "三条记录均指向同一用户确认的25岁回国及婚姻关系锚点；EXP-015明确回国，EXP-016明确结婚。",
+      "confidence": "HIGH"
+    },
+    {
+      "group_id": "DG-002-EDUCATION-DIVERGENCE",
+      "relation": "RELATED_NOT_DUPLICATE",
+      "event_ids": [
+        "EXP-003",
+        "EXP-013",
+        "EXP-014"
+      ],
+      "counting_rule": "EXP-003是初中毕业后升学分流里程碑；EXP-013和EXP-014分别是初中、高中就读阶段，不互相合并。",
+      "evidence": "事件语义分别为学校阶段与升学转换。",
+      "confidence": "HIGH"
+    },
+    {
+      "group_id": "DG-003-ACADEMIC-PERFORMANCE",
+      "relation": "CROSS_CUTTING_ATTRIBUTE_NOT_DUPLICATE",
+      "attribute_event_id": "EXP-009",
+      "related_stage_ids": [
+        "EXP-012",
+        "EXP-013",
+        "EXP-014",
+        "EXP-004"
+      ],
+      "counting_rule": "EXP-009是跨求学阶段的成绩表现属性，不与各校就读阶段合并；不得复制为每学期具体成绩。",
+      "evidence": "原记录只确认求学阶段成绩很好，没有具体学期、分数或排名。",
+      "confidence": "HIGH"
+    },
+    {
+      "group_id": "DG-004-RELATIONSHIP-READING",
+      "relation": "RELATED_NOT_DUPLICATE",
+      "event_ids": [
+        "EXP-001",
+        "EXP-002"
+      ],
+      "counting_rule": "青梅竹马关系与共同阅读活动相互关联但不是同一事实。",
+      "evidence": "关系持续性与共同活动语义不同。",
+      "confidence": "HIGH"
+    },
+    {
+      "group_id": "DG-005-ORG-PRODUCT",
+      "relation": "ORG_PRODUCT_LINK_NOT_DUPLICATE",
+      "event_ids": [
+        "EXP-006",
+        "EXP-007"
+      ],
+      "counting_rule": "集团创立与产品开发是组织和产品项目两个不同事实；不能推断沈心沫承担具体研发职责。",
+      "evidence": "组织身份与产品归属分别记录，产品个人职责未知。",
+      "confidence": "HIGH"
+    }
+  ],
+  "standalone_event_ids": [
+    "EXP-010"
+  ],
+  "unresolved_duplicate_review": [],
+  "safeguards": [
+    "不删除原始记录。",
+    "不因名称相似自动合并。",
+    "未来出现更精确证据时新增版本/链接，不静默改写既有事实。"
+  ]
+}
