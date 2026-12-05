@@ -436,7 +436,59 @@ async def get_daily_calendar(
                        FROM life_history_day_event_links l
                        JOIN timeline_events e ON e.id = l.timeline_event_id
                        WHERE l.calendar_day_id = d.id
-                   ), '[]'::jsonb) AS events
+                   ), '[]'::jsonb) AS events,
+                   COALESCE((
+                       SELECT jsonb_agg(jsonb_build_object(
+                           'segment_id', a.id,
+                           'thread_id', t.id,
+                           'thread_key', t.thread_key,
+                           'thread_title', t.title,
+                           'thread_status', t.status,
+                           'sequence_no', s.sequence_no,
+                           'segment_kind', a.segment_kind,
+                           'action', a.action,
+                           'started_at', a.started_at,
+                           'ended_at', a.ended_at,
+                           'segment_status', a.segment_status,
+                           'interruption_reason', a.interruption_reason,
+                           'resumes_segment_id', a.resumes_segment_id,
+                           'parallel_group_key', a.parallel_group_key,
+                           'event_id', a.event_id,
+                           'participants', a.participants,
+                           'verification', a.verification,
+                           'source_refs', a.source_refs
+                       ) ORDER BY s.sequence_no)
+                       FROM life_history_daily_activity_stream s
+                       JOIN life_history_activity_segments a ON a.id = s.activity_segment_id
+                       JOIN life_history_threads t ON t.id = a.thread_id
+                       WHERE s.owner_entity_id = d.owner_entity_id
+                         AND s.calendar_date = d.calendar_date
+                   ), '[]'::jsonb) AS activities,
+                   COALESCE((
+                       SELECT jsonb_agg(jsonb_build_object(
+                           'thread_id', t.id,
+                           'thread_key', t.thread_key,
+                           'title', t.title,
+                           'goal', t.goal,
+                           'status', COALESCE(u.status_after, t.status),
+                           'blocking_reason', t.blocking_reason,
+                           'next_action', COALESCE(u.next_action, t.next_action),
+                           'last_update_sequence', u.sequence_no,
+                           'last_progress', u.progress
+                       ) ORDER BY t.started_at NULLS LAST, t.thread_key)
+                       FROM life_history_threads t
+                       LEFT JOIN LATERAL (
+                           SELECT x.status_after, x.next_action, x.sequence_no, x.progress
+                           FROM life_history_thread_updates x
+                           WHERE x.thread_id = t.id
+                             AND x.calendar_date <= d.calendar_date
+                           ORDER BY x.calendar_date DESC, x.sequence_no DESC
+                           LIMIT 1
+                       ) u ON TRUE
+                       WHERE t.owner_entity_id = d.owner_entity_id
+                         AND COALESCE(u.status_after, t.status) IN ('ACTIVE','BLOCKED','PAUSED','UNKNOWN')
+                         AND (t.started_at IS NULL OR t.started_at <= d.calendar_date)
+                   ), '[]'::jsonb) AS open_threads
             FROM life_history_calendar_days d
             WHERE d.owner_entity_id = $1
               AND d.calendar_date BETWEEN $2 AND $3
@@ -463,6 +515,8 @@ async def get_daily_calendar(
                 "personal_memory_status": row["personal_memory_status"],
                 "calendar_periods": decode_json(row["calendar_periods"]),
                 "events": decode_json(row["events"]),
+                "activities": decode_json(row["activities"]),
+                "open_threads": decode_json(row["open_threads"]),
             }
             for row in rows
         ],
