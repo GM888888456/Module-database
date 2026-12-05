@@ -723,6 +723,22 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             person_id,
         )
         assert day_event_link_count == 1
+        calendar_day_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_calendar_days WHERE owner_entity_id = $1",
+            person_id,
+        )
+        birth_link_date = await owner.fetchval(
+            """
+            SELECT d.calendar_date
+            FROM life_history_day_event_links l
+            JOIN life_history_calendar_days d ON d.id = l.calendar_day_id
+            JOIN timeline_events e ON e.id = l.timeline_event_id
+            WHERE l.owner_entity_id = $1 AND e.details->>'seed_event_id' = 'EXP-010'
+            """,
+            person_id,
+        )
+        assert calendar_day_count == 9327
+        assert birth_link_date.isoformat() == "2001-05-20"
         project_scope_count = await owner.fetchval(
             """
             SELECT count(*) FROM life_history_memory_acquisitions
