@@ -900,6 +900,13 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
             base_url="http://amo.test",
             headers={"Authorization": f"Bearer {token}"},
         ) as client:
+            resolved = await client.get(
+                "/v1/entities/resolve",
+                params={"canonical_name": "沈心沫"},
+            )
+            assert resolved.status_code == 200, resolved.text
+            assert resolved.json()["id"] == str(owner_id)
+
             response = await client.get(f"/v1/life-history/period-coverage/{owner_id}")
             assert response.status_code == 200, response.text
             payload = response.json()
