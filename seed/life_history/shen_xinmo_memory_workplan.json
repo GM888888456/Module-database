@@ -817,7 +817,7 @@
   },
   "production_migration_status": "EXECUTED_ON_MAINLINE_AND_DEPLOYED_051",
   "terminal_runtime_integration_status": "NOT_EXECUTED",
-  "note": "2026-12-05：一次性 PostgreSQL 16 从零验证 001–051（二次 applied_this_run=0）+ 最小权限 grant_runtime + bootstrap 幂等，审计修复后 pytest 481 passed；PR #6 已合并到 main（b501f11），main push CI 47536433853 为修复前 477 passed。生产部署 /data/amo-data-platform 已升级到 051，运行角色账本写被拒绝；审计修复（覆盖账本4格、最小权限、迁移歧义fail-loud）正在随修复提交部署。",
+  "note": "2026-12-05/06：一次性 PostgreSQL 16 从零验证 001–051（二次 applied_this_run=0）+ 最小权限 grant_runtime + bootstrap 幂等，审计修复后 pytest 481 passed；PR #6（主线，477 tests）与 PR #7（审计修复，481 tests）均已合并 main，main push CI 47539075801 成功；生产部署 /data/amo-data-platform 已升级到 051 并重新部署镜像 amo-cognitive-data:main-f6004f0（deployed commit f6004f0）：迁移 0 新增、校验和 0 失配、运行角色权限 DELETE/TRUNCATE=0、覆盖账本 4 confirmed/59 UNKNOWN、READY 与 43 条路由正常。",
   "latest_code_commit": "012e945ce95599ff86cfc061dd2365a5d5a2e8c7",
   "automated_test_execution": "CI_EXECUTED_SUCCESS",
   "validated_for_latest_migrations": true,
@@ -848,8 +848,8 @@
   },
   "production_deployment": {
    "location": "/data/amo-data-platform",
-   "deployed_commit": "3cbb207",
-   "deployed_image": "amo-cognitive-data:mainline-3cbb207",
+   "deployed_commit": "f6004f04776dc3e7c4fa62057dfff3c8e272ab0c",
+   "deployed_image": "amo-cognitive-data:main-f6004f0",
    "migrations_applied": 51,
    "max_migration": "051_protect_capacity_policy.sql",
    "runtime_role_ledger_write": "DENIED_AS_EXPECTED",
@@ -858,8 +858,31 @@
    "api_health_ready": true,
    "openapi_paths": 43,
    "bootstrap": "ALREADY_BOOTSTRAPPED_IDEMPOTENT_SECOND_RUN_ALL_ZERO",
-   "backup": "backups/amo_data_pre_upgrade_051_20261205_232924.dump",
-   "verified_at": "2026-12-05T23:34:00+08:00"
+   "backup": "backups/amo_data_pre_upgrade_f6004f0_20261205_235640.dump (2,502,441 bytes, sha256 99631b02…5ff13c)",
+   "verified_at": "2026-12-06T00:03:00+08:00",
+   "deployed_repo_git_head": "f6004f0 (clean worktree)",
+   "migrate_rerun": "applied_this_run=0 checksum_mismatch=0 orphaned_ledger=0",
+   "grant_runtime": "statements=8 ledger_granted=True ledger_write_privileges=0",
+   "runtime_role_permissions": {
+    "select": 68,
+    "insert": 66,
+    "update": 63,
+    "delete": 0,
+    "truncate": 0
+   },
+   "coverage_ledger": {
+    "USER_CONFIRMED": 4,
+    "UNKNOWN": 59,
+    "newly_confirmed": [
+     "0_2/FAMILY_HOME",
+     "3_5/FAMILY_HOME"
+    ]
+   },
+   "bootstrap_hardening_rerun": {
+    "first_run_confirmed_coverage_cells": 2,
+    "first_run_other_counts": "all zero",
+    "second_run": "all zero"
+   }
   }
  },
  "current_execution_snapshot": {
@@ -904,7 +927,8 @@
    "按独立审计收紧运行角色权限：任何表不给 DELETE/TRUNCATE；追加型审计表禁止 UPDATE；api_credentials 只允许 SELECT+UPDATE；principals 只允许 SELECT+INSERT；schema_migrations 只读。",
    "迁移目录发现 fail-loud：AMO_DATA_MIGRATIONS_DIR 无效立即报错；多个候选目录迁移内容指纹不一致时报歧义错误，避免静默部分迁移。",
    "按文档审计修复 12 份文档的过期数字/状态矛盾/字面\\n；合成亲属与已核实事实分栏标注。",
-   "修复后完整验证：fresh PG16 → migrate ×2（applied_this_run=0）→ grant_runtime（8 条语句/ledger_write=0）→ pytest 481 passed；覆盖账本落库 4 格已确认、runtime 删除 audit_events 被拒绝。"
+   "修复后完整验证：fresh PG16 → migrate ×2（applied_this_run=0）→ grant_runtime（8 条语句/ledger_write=0）→ pytest 481 passed；覆盖账本落库 4 格已确认、runtime 删除 audit_events 被拒绝。",
+   "生产二次部署（审计修复后）：/data/amo-data-platform repo git 修复到 f6004f0、镜像 amo-cognitive-data:main-f6004f0、migrate 0 新增 + 最小权限授权（DELETE/TRUNCATE=0）+ bootstrap 首跑新增2个 FAMILY_HOME 确认格/二跑全0 + API READY/43 路由；runtime 删除审计表与自建凭证均被拒绝。"
   ],
   "validation": {
    "passed": 481,
@@ -1090,7 +1114,7 @@
     "synthetic_family_inventory": "54 nodes/98 edges relabeled as synthetic capture scaffold, not verified inventory",
     "docs": "12 documentation files corrected per independent docs audit"
    },
-   "production_migration": "051_APPLIED_HARDENING_REDEPLOY_PENDING",
+   "production_migration": "DEPLOYED_051_WITH_HARDENING_IMAGE_main-f6004f0",
    "note": "三项独立审计（mainline/docs/integration）的 HIGH 项已修复并复验；待推送合并后再做生产镜像重建与 bootstrap 复跑。",
    "ci": {
     "pr_run_id": 47538908557,
@@ -1101,6 +1125,17 @@
     "skipped": 0,
     "status": "SUCCESS",
     "migrations": "001–051"
+   },
+   "production": {
+    "location": "/data/amo-data-platform",
+    "deployed_commit": "f6004f0",
+    "image": "amo-cognitive-data:main-f6004f0",
+    "migrations": 51,
+    "coverage_confirmed": 4,
+    "coverage_unknown": 59,
+    "runtime_delete": 0,
+    "api_health": "ready",
+    "openapi_paths": 43
    }
   }
  ]
