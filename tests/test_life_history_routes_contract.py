@@ -34,3 +34,14 @@ def test_daily_calendar_route_is_private_scoped_and_bounded():
     assert "life_history_calendar_day_periods" in routes
     assert "life_history_day_event_links" in routes
     assert "participation_status" in routes
+
+
+def test_timeline_event_can_be_explicitly_linked_to_local_calendar_date():
+    schemas = (ROOT / "src/amo_data/schemas.py").read_text(encoding="utf-8")
+    writes = (ROOT / "src/amo_data/write_routes.py").read_text(encoding="utf-8")
+    assert "calendar_date: date | None = None" in schemas
+    assert 'self.precision not in {"DAY", "DATETIME"}' in schemas
+    assert "calendar_link_role" in schemas
+    assert "life_history_calendar_days" in writes
+    assert "life_history_day_event_links" in writes
+    assert "calendar_date_outside_index_or_not_initialized" in writes
