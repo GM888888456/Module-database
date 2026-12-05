@@ -62,3 +62,12 @@ def test_daily_calendar_exposes_interleaved_activity_segments_and_carried_thread
     assert '"open_threads": decode_json(row["open_threads"])' in routes
     assert "x.calendar_date <= d.calendar_date" in routes
     assert "COALESCE(u.status_after, 'UNKNOWN')" in routes
+
+
+def test_daily_activity_stream_returns_all_threads_advanced_by_shared_activity():
+    routes = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert "'affected_threads'" in routes
+    assert "life_history_activity_segment_threads bridge" in routes
+    assert "'relation_role', bridge.relation_role" in routes
+    assert "'contribution', bridge.contribution" in routes
+    assert "'resulting_status', bridge.resulting_status" in routes
