@@ -809,7 +809,10 @@
       "unresolved_details": [],
       "summary": "独生女",
       "knowledge_holder": "PROJECT",
-      "acquisition_context": "PROJECT_INGESTION"
+      "acquisition_context": "PROJECT_INGESTION",
+      "source_alias_refs": [
+        "FAM-FACT-001"
+      ]
     },
     {
       "fact_id": "FACT-FAMILY-CARE-001",
@@ -867,7 +870,10 @@
       ],
       "summary": "沈心沫在0–5岁阶段主要由父亲这一方的爷爷和奶奶照顾。母亲这一方的长辈称为外公、外婆；目前只确认爷爷奶奶承担主要照料，外公外婆是否参与照料、接触频率及具体安排尚未确认。是否同住、日常分工和阶段变化也尚未确认。",
       "knowledge_holder": "PROJECT",
-      "acquisition_context": "PROJECT_INGESTION"
+      "acquisition_context": "PROJECT_INGESTION",
+      "source_alias_refs": [
+        "FAM-FACT-004"
+      ]
     },
     {
       "fact_id": "FACT-FAMILY-WORK-001",
@@ -925,7 +931,10 @@
       ],
       "summary": "沈心沫0–5岁童年背景中，父母在广东省佛山市外出务工。具体开始和结束时间、工作单位、职业、是否同时在佛山以及返乡频率均未确认。",
       "knowledge_holder": "PROJECT",
-      "acquisition_context": "PROJECT_INGESTION"
+      "acquisition_context": "PROJECT_INGESTION",
+      "source_alias_refs": [
+        "FAM-FACT-005"
+      ]
     },
     {
       "fact_id": "FACT-FAMILY-NEWYEAR-RETURN-001",
@@ -983,7 +992,8 @@
       "knowledge_holder": "PROJECT",
       "acquisition_context": "PROJECT_INGESTION",
       "source_alias_refs": [
-        "FAM-EVT-001"
+        "FAM-EVT-001",
+        "FAM-FACT-006"
       ]
     },
     {
@@ -1065,7 +1075,8 @@
       "knowledge_holder": "PROJECT",
       "acquisition_context": "PROJECT_INGESTION",
       "source_alias_refs": [
-        "FAM-EVT-001"
+        "FAM-EVT-001",
+        "FAM-FACT-006"
       ]
     },
     {
@@ -1124,7 +1135,8 @@
       "knowledge_holder": "PROJECT",
       "acquisition_context": "PROJECT_INGESTION",
       "source_alias_refs": [
-        "FAM-EVT-004"
+        "FAM-EVT-004",
+        "FAM-FACT-009"
       ]
     },
     {
@@ -1198,7 +1210,8 @@
       "knowledge_holder": "PROJECT",
       "acquisition_context": "PROJECT_INGESTION",
       "source_alias_refs": [
-        "FAM-EVT-002"
+        "FAM-EVT-002",
+        "FAM-FACT-007"
       ]
     },
     {
@@ -1258,7 +1271,8 @@
       "knowledge_holder": "PROJECT",
       "acquisition_context": "PROJECT_INGESTION",
       "source_alias_refs": [
-        "FAM-EVT-003"
+        "FAM-EVT-003",
+        "FAM-FACT-008"
       ]
     }
   ],
