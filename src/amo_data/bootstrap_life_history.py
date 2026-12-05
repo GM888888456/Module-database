@@ -1759,9 +1759,9 @@ async def _bootstrap_life_history_reference_indexes(
     dedup = reference_indexes_seed["event_dedup_map"]
     dedup_ids = set()
     for group in dedup.get("groups", []):
-        for key in ("event_ids", "canonical_event_ids", "related_stage_ids"):
+        for key in ("event_ids", "canonical_event_ids", "related_stage_ids", "related"):
             dedup_ids.update(group.get(key, []))
-        for key in ("summary_event_id", "attribute_event_id"):
+        for key in ("summary_event_id", "attribute_event_id", "summary", "attribute"):
             if group.get(key):
                 dedup_ids.add(group[key])
     dedup_ids.update(dedup.get("standalone_event_ids", []))
