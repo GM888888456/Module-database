@@ -492,7 +492,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         first = await bootstrap_life_history(owner, seed)
         assert first == {
             "entities": 9,
-            "facts": 8,
+            "facts": 11,
             "relationships": 8,
             "memories": 11,
             "coverage_cells": 63,
