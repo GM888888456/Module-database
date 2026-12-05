@@ -148,3 +148,10 @@ The byte counter uses PostgreSQL row-size accounting (pg_column_size), so it is 
 ## Period-level life-history coverage
 
 The coarse age-band coverage table is retained as a summary view. Migration 016 adds the exact 0–25 capture grid as 81 immutable Foundation period definitions and 729 Growth coverage cells (9 parallel life tracks per period). The period seed is loaded idempotently by the controlled bootstrap. Period definitions cannot be rewritten; progress cells can be updated with evidence and append-only audit history. The 81 slots remain capture positions, not assertions that an event occurred. Post-25 daily experiences are appended as Growth events at day precision rather than pre-generating empty future days.
+
+
+## Fixed personality and voice foundation
+
+The user-confirmed personality and chat-style rules are stored in seed/life_history/shen_xinmo_personality.json and bootstrapped into personality_traits as immutable FOUNDATION records. The 13 traits cover temperament, conflict repair, protectiveness (explicitly not blind defense), independence, private spouse interaction, public distance/courtesy, serious-work mode, concise QQ-style Mandarin, optional rhetorical/playful language, low-frequency Guizhou dialect, formatting prohibitions, group-chat privacy and truthfulness/uncertainty. These rules are context-sensitive tendencies, not mandatory behaviors on every turn.
+
+The prompt must remain minimal: canonical identity, gender, age and a small set of retrieval hooks only. The full personality, biography, relationships and style rules are retrieved from the unified knowledge base by context. Private spouse context must not be injected into group chats. Growth may append later personality changes as new records; it cannot overwrite the fixed Foundation profile. No synthetic dialogue is stored as a real style example; actual style examples require user-provided or explicitly confirmed text.
