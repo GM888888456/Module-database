@@ -437,6 +437,19 @@ async def get_daily_calendar(
                            'time_precision', l.time_precision,
                            'verification', e.verification,
                            'source_ref', e.source_ref,
+                           'time_bounds', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'bound_kind', tb.bound_kind,
+                                   'earliest_at', tb.earliest_at,
+                                   'latest_at', tb.latest_at,
+                                   'precision', tb.precision,
+                                   'expression', tb.expression,
+                                   'verification', tb.verification,
+                                   'source_refs', tb.source_refs
+                               ) ORDER BY tb.bound_kind)
+                               FROM life_history_event_time_bounds tb
+                               WHERE tb.event_id = e.id
+                           ), '[]'::jsonb),
                            'people', COALESCE((
                                SELECT jsonb_agg(jsonb_build_object(
                                    'person_id', p.id,
