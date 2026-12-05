@@ -131,5 +131,17 @@
     "verification": "USER_CONFIRMED",
     "source_ref": "conversation:2026-12-05",
     "recorded_at": "2026-12-05"
+  },
+  "academic_and_shared_life": {
+    "confirmed": [
+      "两人青梅竹马、一起长大",
+      "两人一起读书",
+      "墨辞烟初中毕业后读职业学校，沈心沫继续读高中"
+    ],
+    "unknown": [
+      "共同读书的书目和地点",
+      "两人各学段具体班级与老师",
+      "高中及职校期间的联系频率和方式"
+    ]
   }
 }
