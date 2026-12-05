@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 from pathlib import PurePath
+from uuid import UUID
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -48,7 +49,7 @@ async def import_local_document(
     try:
         extracted = await asyncio.to_thread(extract_document, safe_name, raw)
         chunks = await asyncio.to_thread(chunk_document, extracted)
-    except (ValueError, UnicodeError, OSError, Exception) as exc:
+    except Exception as exc:
         if isinstance(exc, HTTPException):
             raise
         raise HTTPException(status_code=422, detail=f"document_parse_failed:{type(exc).__name__}") from exc
@@ -196,7 +197,7 @@ async def search_local_documents(
 
 @router.get("/local-documents/{document_id}")
 async def get_local_document_metadata(
-    document_id: str,
+    document_id: UUID,
     principal: Annotated[Principal, Depends(require_scope("data:read"))],
 ) -> dict[str, Any]:
     async with database.connection() as conn:
@@ -209,7 +210,7 @@ async def get_local_document_metadata(
                    d.imported_at,
                    (SELECT count(*) FROM knowledge_document_chunks c WHERE c.document_id=d.id) AS chunk_count
             FROM knowledge_documents d
-            WHERE d.id = $1::uuid
+            WHERE d.id = $1
               AND d.visibility = ANY($2::text[])
             """,
             document_id, resolve_read_visibility(principal, scope_type="PRIVATE"),
