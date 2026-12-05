@@ -1120,7 +1120,7 @@
         "同行人员、席间活动与场景细节",
         "沈心沫对具体酒席的亲历记忆"
       ],
-      "summary": "沈心沫0–5岁童年期间，偶尔会到某位亲戚家吃席、参加其家举办的酒席。这是非固定日期的亲属社会活动背景；具体亲戚身份、办席原因、地点、年份、频率和沈心沫是否每次都参加尚未确认。",
+      "summary": "沈心沫童年期间偶尔会到亲戚家吃席、参加亲戚家举办的酒席。具体年龄范围、亲戚身份、办席原因、地点、年份和单次场景未知。",
       "knowledge_holder": "PROJECT",
       "acquisition_context": "PROJECT_INGESTION",
       "source_alias_refs": [
@@ -1273,5 +1273,5 @@
     "上下文属性的用户确认不代表主体本人亲历回忆；仍须按knowledge_holder与acquisition_channel标记。",
     "复合背景句必须拆成最小可验证事实，避免一个锚点捆绑多个不同属性。"
   ],
-  "source_ledger_blob_sha": "be09abe3e798dee8aade6e9b030d83727efb245e"
+  "source_ledger_blob_sha": "4a64de947de4c7bdcff7ea6f7f86b50dad5a8ca8"
 }
