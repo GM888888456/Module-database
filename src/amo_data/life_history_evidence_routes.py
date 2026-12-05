@@ -267,7 +267,7 @@ async def intake_life_history_evidence(
             if request.canonical_fact_ref:
                 canonical_target = await conn.fetchrow(
                     """
-                    SELECT timeline_event_id,fact_id
+                    SELECT timeline_event_id,fact_id,fact_payload
                     FROM life_history_canonical_fact_registry
                     WHERE owner_entity_id=$1 AND canonical_fact_ref=$2
                     """,
@@ -275,6 +275,14 @@ async def intake_life_history_evidence(
                 )
                 if canonical_target is None:
                     raise HTTPException(status_code=404, detail="canonical_fact_ref_not_found")
+                canonical_payload = canonical_target["fact_payload"]
+                if isinstance(canonical_payload, str):
+                    canonical_payload = json.loads(canonical_payload)
+                if canonical_payload.get("canonicality") == "NON_CANONICAL_COMPOSITE":
+                    raise HTTPException(
+                        status_code=422,
+                        detail="composite_summary_cannot_receive_independent_evidence_link_components_must_be_linked",
+                    )
                 target_event_id = canonical_target["timeline_event_id"]
                 target_fact_id = canonical_target["fact_id"]
 
