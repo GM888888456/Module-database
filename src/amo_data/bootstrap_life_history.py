@@ -7,6 +7,7 @@ unprovided childhood experiences.
 import asyncio
 import hashlib
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -749,6 +750,87 @@ async def _bootstrap_monthly_retrieval_grid(
     return created_months, created_points
 
 
+async def _bootstrap_daily_calendar(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    timeline_seed: dict[str, Any],
+) -> int:
+    """Create one calendar row per date from birth through the day before age 26."""
+    birth = next(
+        (
+            anchor.get("time", {}).get("date")
+            for anchor in timeline_seed.get("confirmed_anchors", [])
+            if anchor.get("anchor_id") == "BIO-001"
+        ),
+        None,
+    )
+    if not birth:
+        raise RuntimeError("daily calendar requires the confirmed BIO-001 birth date")
+    birth_date = date.fromisoformat(birth)
+    end_date = date(birth_date.year + 26, birth_date.month, birth_date.day) - timedelta(days=1)
+    source_ref = "seed:shen_xinmo_daily_calendar:v1"
+    rows = []
+    current = birth_date
+    day_order = 0
+    while current <= end_date:
+        age_year = current.year - birth_date.year
+        if (current.month, current.day) < (birth_date.month, birth_date.day):
+            age_year -= 1
+        age_month_index = age_year * 12 + current.month - birth_date.month
+        if current.day < birth_date.day:
+            age_month_index -= 1
+        age_month_index = max(0, min(311, age_month_index))
+        context = {
+            "weekday_name": current.strftime("%A"),
+            "lunar_date_status": "UNKNOWN",
+            "china_public_holiday_status": "UNKNOWN",
+            "china_adjusted_workday_status": "UNKNOWN",
+            "china_school_break_status": "UNKNOWN",
+            "japan_university_calendar_status": "UNKNOWN",
+            "personal_activity_status": "UNKNOWN",
+            "calendar_note": "Calendar annotations require a dated source; this row does not imply personal participation.",
+        }
+        rows.append((
+            uuid4(), owner_id, current, day_order, age_year, age_month_index,
+            current.isoweekday(), _dump(context), source_ref,
+        ))
+        current += timedelta(days=1)
+        day_order += 1
+
+    await conn.executemany(
+        """
+        INSERT INTO life_history_calendar_days(
+            id, owner_entity_id, calendar_date, day_order, age_year,
+            age_month_index, day_of_week, calendar_context, source_ref
+        ) VALUES($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9)
+        ON CONFLICT(owner_entity_id, calendar_date) DO NOTHING
+        """,
+        rows,
+    )
+    persisted = await conn.fetchrow(
+        """
+        SELECT count(*)::integer AS total,
+               min(calendar_date) AS first_date,
+               max(calendar_date) AS last_date,
+               count(DISTINCT day_order)::integer AS distinct_orders,
+               count(*) FILTER (WHERE source_ref = $2)::integer AS seeded
+        FROM life_history_calendar_days
+        WHERE owner_entity_id = $1
+        """,
+        owner_id, source_ref,
+    )
+    if (
+        persisted["total"] != len(rows)
+        or persisted["seeded"] != len(rows)
+        or persisted["distinct_orders"] != len(rows)
+        or persisted["first_date"] != birth_date
+        or persisted["last_date"] != end_date
+    ):
+        raise RuntimeError("daily calendar index drift detected; review before changing existing dates")
+    return len(rows)
+
+
 async def bootstrap_life_history(
     conn: asyncpg.Connection,
     seed: dict[str, Any],
@@ -1110,6 +1192,9 @@ async def bootstrap_life_history(
             conn, owner_id=person_id, timeline_seed=timeline_seed,
         )
         created["monthly_periods"], created["retrieval_points"] = await _bootstrap_monthly_retrieval_grid(
+            conn, owner_id=person_id, timeline_seed=timeline_seed,
+        )
+        created["daily_calendar_days"] = await _bootstrap_daily_calendar(
             conn, owner_id=person_id, timeline_seed=timeline_seed,
         )
 
