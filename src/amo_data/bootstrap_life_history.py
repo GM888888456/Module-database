@@ -888,6 +888,7 @@ async def bootstrap_life_history(
             life_track="INTERESTS_SKILLS", event_category="SKILL",
             age_start_month=None, age_end_month=None,
             participants=[], verification=VERIFICATION,
+            partition="GROWTH", visibility="PRIVATE", mutability="APPEND_ONLY",
             source_ref=subject["languages"][0]["source_ref"], importance=75,
         )
         created["memories"] += int(fresh)
@@ -903,6 +904,7 @@ async def bootstrap_life_history(
             life_track="WORK_INDEPENDENCE", event_category="WORK",
             age_start_month=None, age_end_month=None,
             participants=[company_id], verification=VERIFICATION,
+            partition="GROWTH", visibility="PRIVATE", mutability="APPEND_ONLY",
             source_ref=company["source_ref"], importance=90,
         )
         created["memories"] += int(fresh)
@@ -918,6 +920,7 @@ async def bootstrap_life_history(
             life_track="WORK_INDEPENDENCE", event_category="WORK",
             age_start_month=None, age_end_month=None,
             participants=[company_id, product_id], verification=VERIFICATION,
+            partition="GROWTH", visibility="PRIVATE", mutability="APPEND_ONLY",
             source_ref=product["source_ref"], importance=85,
         )
         created["memories"] += int(fresh)
