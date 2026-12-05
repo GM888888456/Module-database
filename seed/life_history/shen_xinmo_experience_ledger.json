@@ -331,7 +331,7 @@
       "participants": [
         "沈心沫"
       ],
-      "location": "日本·御茶水女子大学",
+      "location": "御茶水女子大学",
       "summary": "沈心沫赴日本，在御茶水女子大学接受信息科学/计算机方向的大学教育。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
@@ -414,7 +414,8 @@
         "status": "NOT_ESTABLISHED",
         "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
         "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
-      }
+      },
+      "location_precision": "VENUE"
     },
     {
       "event_id": "EXP-005",
@@ -1123,7 +1124,8 @@
         "rule": "只有来源明确说明因果关系时才建立因果边。",
         "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
       },
-      "location": "贵州省铜仁市德江县复兴镇贾村村"
+      "location": "贵州省铜仁市德江县复兴镇贾村村",
+      "location_precision": "REGION"
     },
     {
       "event_id": "EXP-012",
@@ -1221,7 +1223,9 @@
         "rule": "只有来源明确说明因果关系时才建立因果边。",
         "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
       },
-      "institution": "梅子小学"
+      "institution": "梅子小学",
+      "location": "梅子小学",
+      "location_precision": "VENUE"
     },
     {
       "event_id": "EXP-013",
@@ -1319,7 +1323,9 @@
         "rule": "只有来源明确说明因果关系时才建立因果边。",
         "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
       },
-      "institution": "复兴中学"
+      "institution": "复兴中学",
+      "location": "复兴中学",
+      "location_precision": "VENUE"
     },
     {
       "event_id": "EXP-014",
@@ -1417,7 +1423,9 @@
         "rule": "只有来源明确说明因果关系时才建立因果边。",
         "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
       },
-      "institution": "铜仁一中"
+      "institution": "铜仁一中",
+      "location": "铜仁一中",
+      "location_precision": "VENUE"
     },
     {
       "event_id": "EXP-015",
@@ -1515,7 +1523,9 @@
         "status": "NOT_ESTABLISHED",
         "rule": "只有来源明确说明因果关系时才建立因果边。",
         "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
-      }
+      },
+      "location": "中国",
+      "location_precision": "COUNTRY"
     },
     {
       "event_id": "EXP-016",
@@ -1644,7 +1654,8 @@
     "合并摘要事件必须通过component_event_ids指向拆分事件；检索时优先展示原子事件，摘要只用于概览，避免重复计数。",
     "出生日期可使用DAY精度；学校阶段和成长背景不得按常见学制推算日期。",
     "25岁回国与25岁结婚拆为两个独立事件；用户确认的先后顺序不构成因果关系。",
-    "不得根据“回国并结婚”的并列表述推断回国与婚礼的先后顺序；只有明确日期或明确先后叙述时才建立PRECEDES关系。"
+    "不得根据“回国并结婚”的并列表述推断回国与婚礼的先后顺序；只有明确日期或明确先后叙述时才建立PRECEDES关系。",
+    "事件地点只记录用户确认的学校/家乡/国家级标签；地点精度必须与信息一致，不得把学校名称升级为具体校区地址，也不得把成长地推断成出生医院。"
   ],
   "retrieval_hints": {
     "童年": "EXP-001;EXP-002;EXP-011",
