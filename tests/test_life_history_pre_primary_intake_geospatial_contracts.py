@@ -104,7 +104,7 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
         data = self.load("geospatial_place_context_capture.json")
         layer = next(x for x in data["geographic_feature_layers"]["layers"] if x["layer_id"] == "GEO-LAYER-TOWNSHIP-REGIONAL-CONTEXT")
         self.assertTrue(all(x["geometry"] is None for x in layer["features"]))
-        self.assertTrue(all("不得据此" in x["note"] or "不得" in x["note"] for x in layer["features"]))
+        self.assertTrue(all(("不得" in x["note"]) or ("不能" in x["note"]) for x in layer["features"]))
 
     def test_neighboring_villages_are_candidates_without_boundary_geometry(self):
         data = self.load("geospatial_place_context_capture.json")
