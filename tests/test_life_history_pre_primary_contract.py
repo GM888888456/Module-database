@@ -60,3 +60,31 @@ def test_intake_channels_normalize_to_canonical_evidence_provenance():
     assert mapping["PROJECT_EXISTING_RECORD"]["acquisition_channels"] == ["PRESERVE_ORIGINAL_PROVENANCE"]
     assert mapping["SUBJECT_SELF_RECOLLECTION"]["default_knowledge_holder"] == "SUBJECT"
     assert mapping["FAMILY_TOLD"]["default_knowledge_holder"] == "UNRESOLVED_BY_INTAKE_CHANNEL"
+
+def test_intake_channels_map_to_persistable_database_provenance():
+    protocol = json.loads((LIFE / "pre_primary_memory_intake_protocol.json").read_text(encoding="utf-8"))
+    mapping = protocol["database_persistence_mapping"]["mapping"]
+    migration = (ROOT / "migrations/043_align_memory_acquisition_channels_with_intake_contract.sql").read_text(encoding="utf-8")
+    perspective_migration = (ROOT / "migrations/033_life_history_multi_perspective_memory.sql").read_text(encoding="utf-8")
+    holder_migration = (ROOT / "migrations/035_memory_knowledge_holder_scope.sql").read_text(encoding="utf-8")
+
+    assert set(mapping) == set(protocol["intake_channels"])
+    for item in mapping.values():
+        source_kind = item["source_kind"]
+        acquisition_channel = item["acquisition_channel"]
+        perspective = item["perspective"]
+        if not source_kind.startswith("RESOLVE_") and source_kind != "PRESERVE_ORIGINAL_PROVENANCE":
+            assert f"'{source_kind}'" in migration
+        if not acquisition_channel.startswith("RESOLVE_") and acquisition_channel != "PRESERVE_ORIGINAL_PROVENANCE":
+            assert f"'{acquisition_channel}'" in migration
+        if not perspective.startswith("RESOLVE_") and perspective != "PRESERVE_ORIGINAL_PROVENANCE":
+            assert f"'{perspective}'" in perspective_migration
+
+    for pair in protocol["database_persistence_mapping"]["recipient_resolution"]["allowed_pairs"]:
+        assert f"'{pair['knowledge_holder']}'" in holder_migration
+        assert f"'{pair['acquisition_context']}'" in holder_migration
+
+    assert "informant_entity_id IS NOT NULL" in migration
+    assert "FAMILY_TOLD','FRIEND_TOLD','OTHER_PERSON_TOLD" in migration
+    assert "legacy_compatibility" in protocol["database_persistence_mapping"]
+    assert "PRESERVE_ORIGINAL_PROVENANCE" in protocol["database_persistence_mapping"]["non_persistable_placeholders"]
