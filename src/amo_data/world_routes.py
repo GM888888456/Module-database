@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
-from amo_data.permissions import check_write_labels, require_domain_scope
+from amo_data.permissions import check_write_labels, require_domain_scope, resolve_read_visibility
 
 
 router = APIRouter(prefix="/v1", tags=["world-model-and-learning"])
@@ -428,12 +428,13 @@ async def search_knowledge(
     q: str,
     domain: str,
     limit: int = 12,
-    principal: Annotated[Principal, Depends(require_scope("data:read"))] = None,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
 ) -> dict[str, Any]:
     if not q.strip():
         raise HTTPException(status_code=422, detail="query_required")
     limit = max(1, min(limit, 50))
     require_domain_scope(principal, "read", domain)
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
     async with database.connection() as conn:
         concepts = await conn.fetch(
             """
@@ -441,13 +442,14 @@ async def search_knowledge(
                    definition AS body, verification, source_ref, created_at
             FROM knowledge_concepts
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
+              AND visibility = ANY($2::text[])
               AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
               AND (to_tsvector('simple', title || ' ' || definition || ' ' || array_to_string(aliases,' '))
-                   @@ plainto_tsquery('simple',$2)
-                   OR title ILIKE $3 OR definition ILIKE $3)
-            ORDER BY created_at DESC LIMIT $4
+                   @@ plainto_tsquery('simple',$3)
+                   OR title ILIKE $4 OR definition ILIKE $4)
+            ORDER BY created_at DESC LIMIT $5
             """,
-            domain, q, f"%{q}%", limit,
+            domain, allowed_visibility, q, "%" + q + "%", limit,
         )
         claims = await conn.fetch(
             """
@@ -455,12 +457,13 @@ async def search_knowledge(
                    claim_text AS body, verification, source_ref, created_at
             FROM knowledge_claims
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
+              AND visibility = ANY($2::text[])
               AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
-              AND (to_tsvector('simple', claim_text) @@ plainto_tsquery('simple',$2)
-                   OR claim_text ILIKE $3)
-            ORDER BY created_at DESC LIMIT $4
+              AND (to_tsvector('simple', claim_text) @@ plainto_tsquery('simple',$3)
+                   OR claim_text ILIKE $4)
+            ORDER BY created_at DESC LIMIT $5
             """,
-            domain, q, f"%{q}%", limit,
+            domain, allowed_visibility, q, "%" + q + "%", limit,
         )
     items = [dict(row) for row in concepts] + [dict(row) for row in claims]
     items.sort(key=lambda item: item["created_at"], reverse=True)
