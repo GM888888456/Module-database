@@ -491,7 +491,17 @@
         "geospatial_historical_admin_events": 6,
         "geospatial_subarea_name_candidates": 3,
         "geospatial_google_maps_reference_links": 2
-      }
+      },
+      "geospatial_feature_layers": 4,
+      "geospatial_transport_corridor_candidates": 2,
+      "geospatial_neighboring_admin_unit_candidates": 14,
+      "geospatial_historical_map_tasks": 6,
+      "geospatial_verified_road_geometries": 0,
+      "geospatial_verified_hydrography_features": 0,
+      "geospatial_google_maps_reference": "LINKS_ADDED_NOT_VISUALLY_VERIFIED",
+      "geospatial_validation": "STATIC_SCHEMA_REVIEWED_LAYER_SCALE_AND_HISTORICAL_WARNINGS_ADDED_TESTS_ADDED_NOT_EXECUTED",
+      "pre_primary_intake_contract_test_count": 18,
+      "geospatial_scope_update": "V2_LAYERS_ADMIN_TRANSPORT_TERRAIN_HYDROGRAPHY_SCHOOLS_NEIGHBOR_CANDIDATES"
     },
     {
       "id": "B02_PRIMARY",
