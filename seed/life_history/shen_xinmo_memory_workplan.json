@@ -786,9 +786,11 @@
     },
     "production_migration_status": "NOT_EXECUTED",
     "terminal_runtime_integration_status": "NOT_EXECUTED",
-    "note": "CI历史基线仅验证迁移001–036及349项测试；迁移037–038为本轮新增工程修改，按用户要求不运行测试，等待运维在具备AstrBot/目标环境后统一验证。生产数据库与Terminal运行时均未执行迁移或接入。",
-    "latest_code_commit": "e1f2c51b8a13695c7c0c050e23f8ab570c7685d4",
+    "note": "CI历史基线仅验证迁移001–036及349项测试；迁移037–038及对应数据库语义契约测试为本轮新增/完善内容，按用户要求不运行测试，等待运维在具备AstrBot/目标环境后统一验证。生产数据库与Terminal运行时均未执行迁移或接入。",
+    "latest_code_commit": "0d5c19a2122903b250b282e55617096771ddbae6",
     "automated_test_execution": "NOT_RUN_BY_USER_INSTRUCTION",
-    "validated_for_latest_migrations": false
+    "validated_for_latest_migrations": false,
+    "static_contract_test": "ADDED_NOT_EXECUTED",
+    "static_contract_test_path": "tests/test_life_history_database_semantics_contract.py"
   }
 }
