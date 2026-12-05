@@ -581,3 +581,180 @@ def test_memory_revision_contract_is_append_only_and_source_bound():
     assert "WITH RECURSIVE ancestry" in verification
     assert "superseded_ancestor_ids" in verification
     assert "CONFIRMED_BY_USER" in verification
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN, reason="PostgreSQL runtime DSN not configured")
+async def test_memory_revision_waits_for_confirmation_then_supersedes_ancestor():
+    import hashlib
+    from uuid import uuid4
+
+    import httpx
+
+    from amo_data.db import database
+    from amo_data.main import app
+
+    pool = await asyncpg.create_pool(RUNTIME_DSN, min_size=1, max_size=3)
+    database.pool = pool
+    token = f"memory-revision-integration:{uuid4()}"
+    owner_id = uuid4()
+    source_ref = f"integration:{uuid4()}"
+    try:
+        async with pool.acquire() as conn:
+            principal_id = await conn.fetchval(
+                """
+                INSERT INTO principals(code, display_name, principal_type)
+                VALUES ($1,'Memory Revision Integration','PLUGIN')
+                RETURNING id
+                """,
+                f"memory-revision-{uuid4()}",
+            )
+            await conn.execute(
+                """
+                INSERT INTO api_credentials(principal_id, token_hash, scopes)
+                VALUES ($1,$2,$3)
+                """,
+                principal_id,
+                hashlib.sha256(token.encode("utf-8")).digest(),
+                [
+                    "data:write:memory",
+                    "data:write:domain:life_history.relationships",
+                    "data:verify",
+                    "data:verify:domain:life_history.relationships",
+                    "data:confirm:user",
+                ],
+            )
+            await conn.execute(
+                """
+                INSERT INTO entities(
+                    id, entity_type, canonical_name, partition, visibility,
+                    verification, source_type, mutability
+                ) VALUES ($1,'PERSON',$2,'GROWTH','PRIVATE',
+                          'CONFIRMED_BY_USER','INTEGRATION_TEST','APPEND_ONLY')
+                """,
+                owner_id,
+                f"revision-owner-{uuid4()}",
+            )
+
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(
+            transport=transport,
+            base_url="http://amo.test",
+            headers={"Authorization": f"Bearer {token}"},
+        ) as client:
+            initial = await client.post(
+                "/v1/memories",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "memory_type": "LIFE_EVENT",
+                    "domain": "life_history.relationships",
+                    "title": "Original memory",
+                    "summary": "Original confirmed account",
+                    "content": "Original story detail",
+                    "event_precision": "UNKNOWN",
+                    "verification": "UNCONFIRMED",
+                    "source_ref": source_ref,
+                    "idempotency_key": f"initial:{uuid4()}",
+                    "life_stage": "UNKNOWN",
+                    "life_track": "RELATIONSHIPS",
+                    "event_category": "RELATIONSHIP",
+                },
+            )
+            assert initial.status_code == 200, initial.text
+            initial_id = initial.json()["id"]
+
+            confirmed = await client.post(
+                f"/v1/records/memory/{initial_id}/verification",
+                json={
+                    "new_status": "CONFIRMED_BY_USER",
+                    "reason": "Initial memory confirmed for integration test",
+                    "source_ref": source_ref,
+                },
+            )
+            assert confirmed.status_code == 200, confirmed.text
+
+            revision_payload = {
+                "owner_entity_id": str(owner_id),
+                "memory_type": "LIFE_EVENT",
+                "domain": "life_history.relationships",
+                "title": "Corrected memory",
+                "summary": "Candidate correction awaiting confirmation",
+                "content": "Corrected story detail",
+                "event_precision": "UNKNOWN",
+                "verification": "PROPOSED",
+                "source_ref": source_ref,
+                "idempotency_key": f"revision:{uuid4()}",
+                "life_stage": "UNKNOWN",
+                "life_track": "RELATIONSHIPS",
+                "event_category": "RELATIONSHIP",
+            }
+            candidate = await client.post(
+                f"/v1/memories/{initial_id}/revisions",
+                json=revision_payload,
+            )
+            assert candidate.status_code == 200, candidate.text
+            candidate_id = candidate.json()["id"]
+
+            async with pool.acquire() as conn:
+                old_status = await conn.fetchval(
+                    """
+                    SELECT coalesce((
+                        SELECT new_status FROM record_verification_events
+                        WHERE source_type='MEMORY' AND source_id=$1
+                        ORDER BY occurred_at DESC LIMIT 1
+                    ), verification)
+                    FROM memory_items WHERE id=$1
+                    """,
+                    initial_id,
+                )
+                candidate_status = await conn.fetchval(
+                    "SELECT verification FROM memory_items WHERE id=$1",
+                    candidate_id,
+                )
+            assert old_status == "CONFIRMED_BY_USER"
+            assert candidate_status == "PROPOSED"
+
+            activated = await client.post(
+                f"/v1/records/memory/{candidate_id}/verification",
+                json={
+                    "new_status": "CONFIRMED_BY_USER",
+                    "reason": "Correction explicitly confirmed",
+                    "source_ref": source_ref,
+                },
+            )
+            assert activated.status_code == 200, activated.text
+
+            retry = await client.post(
+                f"/v1/memories/{initial_id}/revisions",
+                json=revision_payload,
+            )
+            assert retry.status_code == 200, retry.text
+            assert retry.json()["id"] == candidate_id
+
+        async with pool.acquire() as conn:
+            old_status = await conn.fetchval(
+                """
+                SELECT new_status FROM record_verification_events
+                WHERE source_type='MEMORY' AND source_id=$1
+                ORDER BY occurred_at DESC LIMIT 1
+                """,
+                initial_id,
+            )
+            new_status = await conn.fetchval(
+                """
+                SELECT new_status FROM record_verification_events
+                WHERE source_type='MEMORY' AND source_id=$1
+                ORDER BY occurred_at DESC LIMIT 1
+                """,
+                candidate_id,
+            )
+            revision_number = await conn.fetchval(
+                "SELECT revision FROM memory_items WHERE id=$1",
+                candidate_id,
+            )
+        assert old_status == "SUPERSEDED"
+        assert new_status == "CONFIRMED_BY_USER"
+        assert revision_number == 2
+    finally:
+        database.pool = None
+        await pool.close()
