@@ -25,11 +25,20 @@ def test_pre_primary_capture_cells_default_to_unknown_without_fake_facts():
             assert all(dimension["status"] == "UNKNOWN" for dimension in cell["dimensions"])
 
 
-def test_childhood_relationship_and_reading_remain_undated():
+def test_childhood_relationship_and_reading_remain_undated_outside_pre_primary():
     data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
-    anchors = {item["source_event_id"]: item for item in data["shared_unassigned_anchors"]}
-    assert "EXP-001" not in anchors
-    assert "EXP-002" not in anchors
+    stage = json.loads((LIFE / "stages/pre_primary.json").read_text(encoding="utf-8"))
+    ledger = json.loads((LIFE / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8"))
+    timeline = json.loads((LIFE / "shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8"))
+    anchors = {item["source_event_id"] for item in data["shared_unassigned_anchors"]}
+    stage_anchors = {item["source_event_id"] for item in stage["unassigned_childhood_anchors"]}
+    events = {item["event_id"]: item for item in ledger["events"]}
+    timeline_anchors = {event_id: anchor for anchor in timeline["confirmed_anchors"] for event_id in anchor.get("experience_event_ids", [])}
+    for event_id in ("EXP-001", "EXP-002"):
+        assert event_id not in anchors and event_id not in stage_anchors
+        assert events[event_id]["life_stage"] == "UNKNOWN"
+        assert events[event_id]["time"]["precision"] == "UNKNOWN"
+        assert timeline_anchors[event_id]["time"]["precision"] in {"CHILDHOOD_UNDATED", "CHILDHOOD_OR_GROWING_UP_UNDATED"}
     assert data["completeness"]["dated_childhood_anchors"] == 1
 
 
@@ -53,7 +62,7 @@ def test_pre_primary_evidence_contract_separates_holder_channel_and_witness():
     assert all(not dimension["evidence_refs"] for period in data["periods"] for cell in period["cells"] for dimension in cell["dimensions"])
 
 
-def test_pre_primary_matrix_has_570_prompts_and_no_false_personal_events():
+def test_pre_primary_matrix_has_720_prompts_and_no_false_personal_events():
     data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
     assert sum(len(cell["dimensions"]) for period in data["periods"] for cell in period["cells"]) == 720
     assert data["completeness"]["confirmed_personal_scene_facts"] == 0
