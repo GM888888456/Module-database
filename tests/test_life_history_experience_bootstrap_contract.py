@@ -15,6 +15,7 @@ def test_experience_ledger_is_loaded_into_timeline_and_provenance_tables():
         "life_history_knowledge_sources",
         "life_history_memory_acquisitions",
         "life_history_event_source_links",
+        "life_history_day_event_links",
     ):
         assert table in bootstrap
     assert "acquisition_cache[f\"{event_key}|{source_ref}\"]" in bootstrap
@@ -42,3 +43,18 @@ def test_project_ingestion_is_not_misrepresented_as_subject_learning():
     assert '"PROJECT", "PROJECT_INGESTION"' in bootstrap
     assert "'knowledge_holder', ma.knowledge_holder" in route
     assert "'acquisition_context', ma.acquisition_context" in route
+
+
+def test_daily_calendar_is_bootstrapped_before_exact_date_event_links():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    calendar_pos = bootstrap.index('created["daily_calendar_days"] = await _bootstrap_daily_calendar')
+    ledger_pos = bootstrap.index("event_counts = await _bootstrap_experience_ledger")
+    assert calendar_pos < ledger_pos
+    assert "if precision == \"DAY\" and start_at is not None:" in bootstrap
+    assert "Age-only or stage-only records must never be assigned a guessed calendar day." in bootstrap
+
+
+def test_public_web_research_is_project_knowledge_not_subject_learning():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "'PROJECT','PROJECT_INGESTION',$9" in bootstrap
+    assert "项目通过网页检索并打开页面获得公开信息；不表示沈心沫本人曾搜索、阅读或知道该信息。" in bootstrap
