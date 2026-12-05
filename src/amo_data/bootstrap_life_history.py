@@ -442,8 +442,8 @@ async def _get_or_create_memory(
             idempotency_key, request_hash, life_stage, life_track, event_category,
             age_start_month, age_end_month
         ) VALUES (
-            $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'GROWTH','RELATIONSHIP',
-            $12,$13,$14,'APPEND_ONLY',$15,$16,$17,$18,$19,$20,$21
+            $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,
+            $18,$19,$20,$21,$22,$23,$24
         )
         """,
         memory_id, owner_id, memory_type, domain, title, summary, content,
