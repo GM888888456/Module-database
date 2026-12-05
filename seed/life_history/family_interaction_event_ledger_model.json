@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "record_kind": "FAMILY_INTERACTION_EVENT_LEDGER_AND_LINEAGE_LINKAGE_MODEL",
+  "subject": "沈心沫",
+  "purpose": "把亲属关系图谱与真实家庭往来事件连接，记录谁在何时、何地、以何种方式与沈心沫发生联系，以及她何时获知相关信息。只登记已有证据支持的事件；未知参与者、日期、地点和路线不补造。",
+  "linked_models": [
+    "seed/life_history/family_kinship_and_burial_memory_model.json",
+    "seed/life_history/geospatial_place_context_capture.json"
+  ],
+  "principles": [
+    "亲属关系是稳定关系事实，拜年、探亲、来访、酒席、祭祖是有时间范围的事件，两者分开存储并通过person_id关联。",
+    "一次家庭活动可以有多个并行子事件，例如同一天拜访多户亲戚；不得把整段春节压成一个无差别事件。",
+    "事件发生时间、沈心沫参与时间、沈心沫获知时间、数据记录时间分别保存。",
+    "本人亲历、亲眼观察、亲属告知、朋友告知、公开资料和推断必须标注不同来源视角。",
+    "地图或公开资料能证明地点存在，不自动证明沈心沫去过；亲属关系能证明称谓，不自动证明双方熟悉。",
+    "同一事件的不同回忆可以并存；发生冲突时标记DISPUTED并保留各自来源，不覆盖旧记录。",
+    "UNKNOWN表示尚未掌握，不表示事件没有发生；空参与者列表不得解释为无人参与。"
+  ],
+  "event_schema": {
+    "required_fields": [
+      "event_id",
+      "event_type",
+      "title_or_description",
+      "time_start",
+      "time_end",
+      "time_precision",
+      "place_ref",
+      "participant_person_refs",
+      "subject_role",
+      "event_status",
+      "knowledge_source",
+      "source_person_ref",
+      "learned_at",
+      "recorded_at",
+      "evidence_refs",
+      "confidence",
+      "privacy_level"
+    ],
+    "optional_fields": [
+      "parent_event_id",
+      "parallel_event_group_id",
+      "route_refs",
+      "related_family_branch_refs",
+      "related_grave_refs",
+      "causal_links",
+      "sensory_details",
+      "dialogue_or_custom",
+      "recurrence_pattern",
+      "uncertainty_notes"
+    ],
+    "time_precision": [
+      "EXACT_DATETIME",
+      "DATE",
+      "MONTH",
+      "SEASON",
+      "YEAR",
+      "AGE_RANGE",
+      "UNKNOWN"
+    ],
+    "subject_roles": [
+      "PARTICIPANT",
+      "ACCOMPANIED_BY",
+      "HOSTED",
+      "VISITED",
+      "OBSERVER",
+      "HEARD_ABOUT_LATER",
+      "NOT_INVOLVED_OR_UNKNOWN"
+    ],
+    "knowledge_sources": [
+      "PERSONAL_PARTICIPATION",
+      "DIRECT_OBSERVATION",
+      "TOLD_BY_RELATIVE",
+      "TOLD_BY_FRIEND",
+      "PHOTO_OR_VIDEO",
+      "DOCUMENT_OR_ARCHIVE",
+      "PUBLIC_WEB_SOURCE",
+      "PROJECT_RESEARCH",
+      "INFERENCE"
+    ],
+    "statuses": [
+      "CONFIRMED",
+      "PARTIALLY_CONFIRMED",
+      "REPORTED_UNVERIFIED",
+      "DISPUTED",
+      "UNKNOWN"
+    ]
+  },
+  "event_types": [
+    {
+      "type": "NEW_YEAR_VISIT",
+      "label": "春节拜年",
+      "capture": [
+        "年份/春节日期范围",
+        "同行者",
+        "拜访对象",
+        "每一户的地点",
+        "先后顺序（有证据才记录）",
+        "停留和互动（有证据才记录）"
+      ]
+    },
+    {
+      "type": "SUMMER_MATERNAL_VISIT",
+      "label": "暑假去外公外婆家",
+      "capture": [
+        "年份或年龄段",
+        "带行者",
+        "目的地",
+        "是否留宿",
+        "遇到的其他亲属",
+        "活动内容"
+      ]
+    },
+    {
+      "type": "MATERNAL_GRANDPARENTS_VISIT_HOME",
+      "label": "外公外婆到贾村看望",
+      "capture": [
+        "来访时间",
+        "来访者",
+        "接待者",
+        "停留时长",
+        "共同活动",
+        "是否带来其他亲属"
+      ]
+    },
+    {
+      "type": "RELATIVE_BANQUET",
+      "label": "亲戚家酒席",
+      "capture": [
+        "酒席类型（未知则空）",
+        "主办亲属",
+        "举办地点",
+        "参加者",
+        "沈心沫年龄/年份",
+        "是否与节日或婚丧喜庆有关"
+      ]
+    },
+    {
+      "type": "ANCESTRAL_RITUAL",
+      "label": "祭祖/扫墓",
+      "capture": [
+        "墓主",
+        "家族分支",
+        "墓地实体",
+        "参与者",
+        "祭扫日期或节令",
+        "沈心沫是否亲自到场",
+        "获知来源"
+      ]
+    },
+    {
+      "type": "DAILY_VISIT_OR_GATHERING",
+      "label": "日常串门或家庭聚会",
+      "capture": [
+        "来访双方",
+        "地点",
+        "频率",
+        "活动内容",
+        "是否为固定习惯"
+      ]
+    },
+    {
+      "type": "REMOTE_CONTACT",
+      "label": "电话/视频/其他远程联系",
+      "capture": [
+        "联系双方",
+        "媒介",
+        "大致频率",
+        "内容主题（有证据才记）"
+      ]
+    },
+    {
+      "type": "CARE_OR_ACCOMPANIMENT",
+      "label": "照料、接送或陪伴",
+      "capture": [
+        "照料者",
+        "被照料者",
+        "起止时间",
+        "地点",
+        "具体行为",
+        "是否长期或临时"
+      ]
+    },
+    {
+      "type": "FAMILY_RELOCATION",
+      "label": "家庭成员迁居/迁坟",
+      "capture": [
+        "迁出地",
+        "迁入地",
+        "涉及人物或墓位",
+        "发生时间",
+        "原因（有证据才记）"
+      ]
+    }
+  ],
+  "known_event_records": [
+    {
+      "event_id": "FAM-EVT-001",
+      "event_type": "NEW_YEAR_VISIT",
+      "description": "春节期间父母返家，并带沈心沫去外公外婆及其他亲戚家拜年。",
+      "time_start": null,
+      "time_end": null,
+      "time_precision": "AGE_RANGE",
+      "time_window": "0—5岁阶段；具体年份和日期未知",
+      "place_ref": null,
+      "participant_person_refs": [],
+      "subject_role": "PARTICIPANT",
+      "event_status": "CONFIRMED",
+      "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
+      "source_person_ref": null,
+      "learned_at": null,
+      "recorded_at": "2026-12-05",
+      "evidence_refs": [
+        "FAM-FACT-006"
+      ],
+      "confidence": "USER_CONFIRMED",
+      "privacy_level": "PRIVATE",
+      "unknowns": [
+        "具体拜年对象",
+        "亲戚姓名及人数",
+        "每次拜访地点",
+        "同行人员是否每次相同",
+        "拜访顺序",
+        "停留时长",
+        "每年是否都发生"
+      ]
+    },
+    {
+      "event_id": "FAM-EVT-002",
+      "event_type": "SUMMER_MATERNAL_VISIT",
+      "description": "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家。",
+      "time_start": null,
+      "time_end": null,
+      "time_precision": "AGE_RANGE",
+      "time_window": "0—5岁阶段；具体年份和日期未知",
+      "place_ref": null,
+      "participant_person_refs": [],
+      "subject_role": "ACCOMPANIED_BY",
+      "event_status": "CONFIRMED",
+      "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
+      "source_person_ref": null,
+      "learned_at": null,
+      "recorded_at": "2026-12-05",
+      "evidence_refs": [
+        "FAM-FACT-007"
+      ],
+      "confidence": "USER_CONFIRMED",
+      "privacy_level": "PRIVATE",
+      "unknowns": [
+        "具体年份",
+        "去访次数",
+        "每次停留时长",
+        "是否留宿",
+        "同行者是否固定",
+        "当时见到的其他亲属"
+      ]
+    },
+    {
+      "event_id": "FAM-EVT-003",
+      "event_type": "MATERNAL_GRANDPARENTS_VISIT_HOME",
+      "description": "外公外婆偶尔到贾村看望沈心沫。",
+      "time_start": null,
+      "time_end": null,
+      "time_precision": "AGE_RANGE",
+      "time_window": "0—5岁阶段；具体年份和日期未知",
+      "place_ref": null,
+      "participant_person_refs": [],
+      "subject_role": "HOSTED",
+      "event_status": "CONFIRMED",
+      "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
+      "source_person_ref": null,
+      "learned_at": null,
+      "recorded_at": "2026-12-05",
+      "evidence_refs": [
+        "FAM-FACT-008"
+      ],
+      "confidence": "USER_CONFIRMED",
+      "privacy_level": "PRIVATE",
+      "unknowns": [
+        "具体来访次数",
+        "来访日期",
+        "是否单独前来",
+        "是否留宿",
+        "接待地点细节",
+        "共同活动"
+      ]
+    },
+    {
+      "event_id": "FAM-EVT-004",
+      "event_type": "RELATIVE_BANQUET",
+      "description": "童年期间偶尔参加亲戚家酒席；酒席类型和具体亲属未知。",
+      "time_start": null,
+      "time_end": null,
+      "time_precision": "AGE_RANGE",
+      "time_window": "童年；当前无法确认每次是否都在0—5岁",
+      "place_ref": null,
+      "participant_person_refs": [],
+      "subject_role": "PARTICIPANT",
+      "event_status": "PARTIALLY_CONFIRMED",
+      "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
+      "source_person_ref": null,
+      "learned_at": null,
+      "recorded_at": "2026-12-05",
+      "evidence_refs": [
+        "FAM-FACT-009"
+      ],
+      "confidence": "USER_CONFIRMED_EVENT_TYPE_UNKNOWN",
+      "privacy_level": "PRIVATE",
+      "unknowns": [
+        "具体酒席类型",
+        "举办亲属",
+        "地点",
+        "年份",
+        "参加人员",
+        "是否涉及婚礼/寿宴/乔迁/丧事等"
+      ]
+    }
+  ],
+  "family_branch_linkage": {
+    "branch_ref_policy": "每个事件可关联一个或多个父系/母系具体分支；分支身份未确认前只标记PATERNAL_SIDE_UNRESOLVED或MATERNAL_SIDE_UNRESOLVED，不猜测具体房支。",
+    "participant_policy": "参与者必须引用亲属图谱person_id；身份未录入时可用匿名临时节点，但要标明临时身份和来源。已知事实仅说‘亲戚’时，不得虚构参与者节点数量。",
+    "place_policy": "地点引用地理模型place_id；未定位时保留null，可记录地点类型和文字描述，但不得假造坐标。",
+    "grave_policy": "祭祖事件必须同时关联墓主/家族分支和墓地实体；三者任何一项未知都保留未知，不从姓氏或村落位置推断。"
+  },
+  "timeline_and_causality": {
+    "allow_overlapping_events": true,
+    "allow_parallel_event_groups": true,
+    "allow_nested_events": true,
+    "causal_edge_types": [
+      "TRIGGERED_BY",
+      "FOLLOWED_BY",
+      "OCCURRED_DURING",
+      "ENABLED_BY",
+      "INTERRUPTED_BY",
+      "REPORTED_AFTER"
+    ],
+    "rule": "同一时间可以存在多个家庭事件；事件先后、因果和包含关系分开表达，不能仅按列表顺序推断因果。"
+  },
+  "retrieval_rules": [
+    "回答某年春节去过谁家时，只返回该年份有证据的拜年子事件；没有年份记录则说明仅知道童年春节有拜年活动。",
+    "回答某位亲戚是否见过时，必须查找该person_id关联的实际接触事件，不能由亲属关系直接推断。",
+    "回答是否参加过祭祖时，必须查找ANCESTRAL_RITUAL事件和subject_role；墓地存在或知道墓地位置都不足以证明到访。",
+    "回答亲戚酒席时，不得把未知类型补成婚礼、寿宴或丧宴。",
+    "多个活动并行或交替时，保留各自时间区间和参与者，避免把它们错误串成单线故事。"
+  ],
+  "ingestion_contract": {
+    "minimal_new_event": [
+      "event_type",
+      "大致时间或年龄段",
+      "涉及人物或关系",
+      "地点（可未知）",
+      "沈心沫参与/观察/后来获知的方式",
+      "信息来源"
+    ],
+    "evidence_capture": [
+      "原始说法",
+      "提供者或资料来源",
+      "获知时间",
+      "记录时间",
+      "是否为直接经历",
+      "可信度",
+      "冲突记录"
+    ],
+    "no_invention": [
+      "精确日期",
+      "参与亲戚姓名",
+      "拜年顺序",
+      "酒席类别",
+      "祭祖地点",
+      "到访路线",
+      "活动细节"
+    ]
+  },
+  "completeness": {
+    "event_schema_defined": true,
+    "confirmed_event_records": 4,
+    "exact_dates_known": 0,
+    "named_relative_participants_linked": 0,
+    "verified_event_place_links": 0,
+    "grave_ritual_events_confirmed": 0,
+    "status": "EVENT_FRAMEWORK_DEFINED_FOUR_BROAD_CHILDHOOD_EVENT_FACTS_CAPTURED_DETAILS_PENDING"
+  }
+}
