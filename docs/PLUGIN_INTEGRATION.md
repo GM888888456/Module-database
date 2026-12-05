@@ -16,6 +16,7 @@ All plugin-to-data traffic goes through the authenticated HTTP API. Only the ser
 - POST /v1/relationships
 - POST /v1/timeline
 - POST /v1/memories (append-only, idempotent when an idempotency key is supplied)
+- POST /v1/memories/{memory_id}/revisions (append-only correction; requires source_ref and idempotency_key; previous revision is superseded atomically)
 - POST /v1/schedules and PATCH /v1/schedules/{schedule_id}
 - POST /v1/jobs, /v1/jobs/claim, /v1/jobs/{job_id}/heartbeat, /v1/jobs/{job_id}/complete and /v1/jobs/{job_id}/fail
 - POST /v1/records/{record_type}/{record_id}/verification
