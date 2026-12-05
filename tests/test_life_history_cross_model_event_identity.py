@@ -73,3 +73,23 @@ def test_cross_model_source_aliases_are_preserved_on_canonical_facts():
     assert facts["EXP-022"]["source_alias_refs"] == ["FAM-EVT-002"]
     assert facts["EXP-023"]["source_alias_refs"] == ["FAM-EVT-003"]
     assert facts["EXP-021"]["source_alias_refs"] == ["FAM-EVT-004"]
+
+
+
+def test_family_visit_roles_and_maternal_grandparent_contact_links_are_explicit():
+    family = load("family_interaction_event_ledger_model.json")
+    contact = load("family_member_contact_familiarity_ledger.json")
+    events = {x["event_id"]: x for x in family["known_event_records"]}
+    expected_targets = [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+    ]
+    assert events["FAM-EVT-001"]["visit_target_person_refs"] == expected_targets
+    assert events["FAM-EVT-002"]["visit_target_person_refs"] == expected_targets
+    assert events["FAM-EVT-003"]["visitor_person_refs"] == expected_targets
+    assert events["FAM-EVT-003"]["recipient_person_refs"] == ["PERSON-SHEN-XINMO"]
+    assert events["FAM-EVT-004"]["host_identity_status"] == "UNKNOWN_NO_HOST_PERSON_NODE_CREATED"
+    for person_id in expected_targets:
+        profile = next(x for x in contact["member_contact_profiles"] if x["person_ref"] == person_id)
+        assert profile["linked_event_refs"] == ["FAM-EVT-001", "FAM-EVT-002", "FAM-EVT-003"]
+        assert profile["familiarity_level"] == "UNKNOWN"
