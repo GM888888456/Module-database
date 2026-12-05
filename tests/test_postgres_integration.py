@@ -509,7 +509,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "event_people": 29,
             "event_time_bounds": 23,
             "knowledge_sources": 6,
-            "memory_acquisitions": 30,
+            "memory_acquisitions": 33,
             "event_source_links": 26,
             "event_relations": 13,
             "event_retrieval_documents": 23,
