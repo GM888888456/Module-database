@@ -756,7 +756,7 @@ async def _bootstrap_daily_calendar(
     owner_id,
     timeline_seed: dict[str, Any],
 ) -> int:
-    """Create one calendar row per date from birth through the day before age 26."""
+    """Create one calendar row per date through the seed's explicit inclusive memory cutoff."""
     birth = next(
         (
             anchor.get("time", {}).get("date")
@@ -768,8 +768,20 @@ async def _bootstrap_daily_calendar(
     if not birth:
         raise RuntimeError("daily calendar requires the confirmed BIO-001 birth date")
     birth_date = date.fromisoformat(birth)
-    end_date = date(birth_date.year + 26, birth_date.month, birth_date.day) - timedelta(days=1)
-    source_ref = "seed:shen_xinmo_daily_calendar:v1"
+    calendar_config = timeline_seed.get("daily_calendar", {})
+    configured_start = calendar_config.get("coverage_start")
+    configured_end = calendar_config.get("coverage_end")
+    if configured_start != birth:
+        raise RuntimeError("daily calendar coverage_start must match the confirmed BIO-001 birth date")
+    if not configured_end:
+        raise RuntimeError("daily calendar requires an explicit memory cutoff in daily_calendar.coverage_end")
+    end_date = date.fromisoformat(configured_end)
+    if end_date < birth_date:
+        raise RuntimeError("daily calendar memory cutoff cannot precede birth")
+    expected_days = (end_date - birth_date).days + 1
+    if calendar_config.get("day_slots") != expected_days:
+        raise RuntimeError("daily calendar day_slots does not match its inclusive date range")
+    source_ref = "seed:shen_xinmo_daily_calendar:v2"
     rows = []
     current = birth_date
     day_order = 0
@@ -829,7 +841,10 @@ async def _bootstrap_daily_calendar(
         or persisted["first_date"] != birth_date
         or persisted["last_date"] != end_date
     ):
-        raise RuntimeError("daily calendar index drift detected; review before changing existing dates")
+        raise RuntimeError(
+            "daily calendar index drift detected; an existing index may contain dates beyond "
+            "the revised memory cutoff. Review and migrate those rows explicitly before rerunning."
+        )
     return len(rows)
 
 
