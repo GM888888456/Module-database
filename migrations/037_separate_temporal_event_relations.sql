@@ -45,7 +45,14 @@ INSERT INTO life_history_event_relations(
     directionality, source_refs, verification, confidence, partition,
     visibility, mutability, legacy_causality_id, legacy_metadata, created_at
 )
-SELECT owner_entity_id, cause_event_id, effect_event_id, relation_type,
+SELECT owner_entity_id,
+       CASE WHEN relation_type IN (
+           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'
+       ) THEN least(cause_event_id, effect_event_id) ELSE cause_event_id END,
+       CASE WHEN relation_type IN (
+           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'
+       ) THEN greatest(cause_event_id, effect_event_id) ELSE effect_event_id END,
+       relation_type,
        CASE WHEN relation_type IN (
            'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'
        ) THEN 'UNDIRECTED' ELSE 'DIRECTED' END,
