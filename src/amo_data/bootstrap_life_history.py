@@ -1927,7 +1927,7 @@ async def _bootstrap_canonical_fact_registry(
     created_structured_facts = 0
     for fact in registry_seed.get("facts", []):
         fact_ref = fact["fact_id"]
-        source_refs = split_refs(fact.get("source_ref"))
+        source_refs = [item.strip() for item in (fact.get("source_ref") or "").split(";") if item.strip()]
         if not source_refs:
             raise RuntimeError(f"canonical fact has no source reference: {fact_ref}")
         event_ref = fact.get("source_event_id")
