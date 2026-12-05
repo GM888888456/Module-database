@@ -68,11 +68,11 @@ def test_canonical_fact_registry_tracks_exact_current_ledger_blob():
 def test_cross_model_source_aliases_are_preserved_on_canonical_facts():
     registry = load("canonical_fact_registry.json")
     facts = {x["source_event_id"]: x for x in registry["facts"] if x["source_event_id"]}
-    assert facts["EXP-019"]["source_alias_refs"] == ["FAM-EVT-001"]
-    assert facts["EXP-020"]["source_alias_refs"] == ["FAM-EVT-001"]
-    assert facts["EXP-022"]["source_alias_refs"] == ["FAM-EVT-002"]
-    assert facts["EXP-023"]["source_alias_refs"] == ["FAM-EVT-003"]
-    assert facts["EXP-021"]["source_alias_refs"] == ["FAM-EVT-004"]
+    assert set(facts["EXP-019"]["source_alias_refs"]) == {"FAM-FACT-006", "FAM-EVT-001"}
+    assert set(facts["EXP-020"]["source_alias_refs"]) == {"FAM-FACT-006", "FAM-EVT-001"}
+    assert set(facts["EXP-022"]["source_alias_refs"]) == {"FAM-FACT-007", "FAM-EVT-002"}
+    assert set(facts["EXP-023"]["source_alias_refs"]) == {"FAM-FACT-008", "FAM-EVT-003"}
+    assert set(facts["EXP-021"]["source_alias_refs"]) == {"FAM-FACT-009", "FAM-EVT-004"}
 
 
 
