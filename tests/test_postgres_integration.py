@@ -611,17 +611,17 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert confirmed_period_cells == 2
         assert marriage_period_event_links == 2
         assert timeline_count == 0
-        assert memory_count == 10
+        assert memory_count == 11
         assert personality_count == 14
         assert foundation_memory_count == 6
-        assert growth_memory_count == 4
+        assert growth_memory_count == 5
         assert spouse_edge_count == 1
         assert proposed_wedding["verification"] == "PROPOSED"
         assert proposed_wedding["visibility"] == "PRIVATE"
         assert proposed_wedding["partition"] == "GROWTH"
         assert proposed_wedding["life_stage"] == "EARLY_ADULT"
         assert proposed_wedding["life_track"] == "RELATIONSHIPS"
-        assert retrieval_count >= 23
+        assert retrieval_count >= 24
     finally:
         await owner.close()
 
