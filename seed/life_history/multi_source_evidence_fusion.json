@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_MULTI_SOURCE_EVIDENCE_FUSION_AND_EVENT_RECONSTRUCTION",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "PRE_PRIMARY",
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "canonical_fact_registry_ref": "seed/life_history/canonical_fact_registry.json",
+    "temporal_graph_ref": "seed/life_history/temporal_event_orchestration_graph.json",
+    "age_period_ref": "seed/life_history/stages/pre_primary.json"
+  },
+  "purpose": "为0–5岁记忆建立多来源证据登记、主张拆分、来源独立性判断、同事件候选聚类、冲突保留与审慎还原机制。融合的是证据，不是把不同来源压成一个未经验证的故事；本文件不增加任何个人经历。",
+  "principles": [
+    "原始证据不可变；更正以新版本/新证据追加，不覆盖原始内容。",
+    "一个来源可支持多个原子主张；一个主张也可由多个独立来源支持。",
+    "信息提供者、原始见证者、记录者、知识持有人是不同角色。",
+    "主体回忆、他人转述、公开资料、照片视频、文档、网络检索和推断分别保留。",
+    "多个来源重复同一说法不必然代表多个独立证据；必须追踪来源链和共同上游。",
+    "同事件匹配先产生候选链接，达到明确标准后才允许确认合并。",
+    "不同事件可能相似；同一事件可能被不同来源描述成不同版本，均需保留。",
+    "事实主张拆成可独立验证的原子字段，避免一条证据确认整段复合叙事。",
+    "来源沉默不等于事件未发生；未找到资料不构成否定证据。",
+    "冲突不通过简单多数票解决；保留每个版本、证据质量、来源依赖和适用范围。",
+    "推断内容必须标注INFERENCE，不得写回主体亲历记忆。",
+    "证据融合输出应可追溯到原始证据、来源、时间和处理规则。"
+  ],
+  "evidence_record_model": {
+    "immutable_evidence_fields": [
+      "evidence_id",
+      "source_object_id",
+      "source_type",
+      "source_ref",
+      "source_locator",
+      "content_fingerprint",
+      "captured_excerpt_or_observation",
+      "captured_at",
+      "captured_by",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_id_or_label",
+      "original_witness_id_or_label",
+      "subject_witness_role",
+      "source_created_at",
+      "source_time_precision",
+      "visibility",
+      "privacy_classification",
+      "integrity_status"
+    ],
+    "source_types": [
+      "SUBJECT_RECOLLECTION",
+      "FAMILY_ORAL_ACCOUNT",
+      "FRIEND_ORAL_ACCOUNT",
+      "OTHER_PERSON_ACCOUNT",
+      "PHOTO",
+      "VIDEO",
+      "AUDIO",
+      "LETTER_OR_DIARY",
+      "SCHOOL_OR_OFFICIAL_DOCUMENT",
+      "PUBLIC_RECORD",
+      "WEB_PAGE",
+      "BOOK_OR_PUBLICATION",
+      "THIRD_PARTY_MESSAGE",
+      "PROJECT_EXISTING_RECORD",
+      "INFERENCE_NOTE",
+      "UNKNOWN"
+    ],
+    "knowledge_holder": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "PHOTO_VIDEO_REVIEW",
+      "AUDIO_REVIEW",
+      "DOCUMENT_REVIEW",
+      "PUBLIC_RECORD",
+      "WEB_SEARCH",
+      "READING",
+      "THIRD_PARTY_MESSAGE",
+      "USER_SUPPLIED_ACCOUNT",
+      "INFERENCE"
+    ],
+    "witness_roles": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "integrity_status": [
+      "ORIGINAL",
+      "TRANSCRIBED",
+      "PARTIAL_COPY",
+      "DERIVED_EXCERPT",
+      "UNVERIFIED_COPY",
+      "DAMAGED_OR_INCOMPLETE",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "captured_excerpt_or_observation只保存必要片段或画面可见事实，完整原件由source_ref定位。",
+      "照片/视频的拍摄时间、上传时间、接收时间和事件发生时间分开记录。",
+      "来源创建时间未知时保持UNKNOWN；文件元数据不能自动当作拍摄时间或事件时间。",
+      "转述来源需记录informant及其声称的original_witness；若无法确认，保持UNKNOWN。",
+      "网页检索需保存URL、页面标题、访问时间及可验证段落定位；搜索摘要不能代替原文。",
+      "同一文档的复制件、转述链或转载页面须连接到共同source lineage，不能当作独立佐证。",
+      "对原始内容的摘录、翻译、OCR和摘要是派生材料，必须引用原始source_object_id。"
+    ]
+  },
+  "claim_model": {
+    "claim_id_pattern": "CLM-PRE-{stable_sequence}",
+    "claim_granularity": "一条主张只表达一个可独立验证的对象、属性、行为、关系、时间或状态。",
+    "claim_types": [
+      "PERSON_IDENTITY",
+      "KINSHIP_OR_RELATIONSHIP",
+      "PRESENCE_OR_PARTICIPATION",
+      "OBSERVABLE_ACTION",
+      "DIRECT_QUOTE",
+      "EVENT_TIME",
+      "EVENT_LOCATION",
+      "RECURRING_PATTERN",
+      "STATE_OR_CONDITION",
+      "SKILL_OR_DEVELOPMENT",
+      "SUBJECTIVE_EXPERIENCE",
+      "PUBLIC_CONTEXT",
+      "CAUSAL_EXPLANATION",
+      "OTHER"
+    ],
+    "claim_fields": [
+      "claim_id",
+      "claim_type",
+      "subject_entity_ref_or_anonymous_slot",
+      "predicate",
+      "object_or_value",
+      "qualifiers",
+      "valid_time_claim",
+      "knowledge_holder",
+      "claim_origin",
+      "status",
+      "supporting_evidence_refs",
+      "contradicting_evidence_refs",
+      "scope_limitations",
+      "review_notes"
+    ],
+    "claim_origin": [
+      "SUBJECT_DIRECT_EXPERIENCE",
+      "SUBJECT_LATER_RECOLLECTION",
+      "THIRD_PARTY_TESTIMONY",
+      "DIRECT_OBSERVATION",
+      "DOCUMENTED_RECORD",
+      "PUBLIC_CONTEXT",
+      "PROJECT_INFERENCE",
+      "UNKNOWN"
+    ],
+    "claim_status": [
+      "UNASSESSED",
+      "SUPPORTED",
+      "CORROBORATED",
+      "DISPUTED",
+      "REFUTED",
+      "UNRESOLVED",
+      "NOT_APPLICABLE"
+    ],
+    "rules": [
+      "一段回忆中涉及日期、地点、人物、动作和感受时，应拆为独立主张，逐项评估。",
+      "主观感受主张不能由旁观者动作记录直接替代；旁观者可提供独立观察。",
+      "人物身份、亲属关系、同住、照料、互动和情感亲近分别形成主张。",
+      "时间主张可以有范围和精度；不得因事件本身可信就自动确认其日期。",
+      "公共背景主张不能升级为主体参与主张。"
+    ]
+  },
+  "source_lineage_and_independence": {
+    "fields": [
+      "source_object_id",
+      "parent_source_object_ids",
+      "copied_from",
+      "quoted_from",
+      "retold_from",
+      "same_original_witness_as",
+      "independence_assessment",
+      "independence_rationale"
+    ],
+    "independence_levels": [
+      "INDEPENDENT_ORIGIN",
+      "PARTIALLY_DEPENDENT",
+      "DERIVED_FROM_SAME_SOURCE",
+      "SAME_WITNESS_REPEAT",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "来源数量与独立来源数量分开统计。",
+      "多个家人重复同一位长辈的说法，若均来自同一上游，不视为多份独立目击证据。",
+      "多个网页转载同一公开记录，只算一个源头。",
+      "同一人多次讲述可用于观察叙述稳定性，但不能简单按多份独立证据加权。",
+      "独立性未知时不做独立来源加分。"
+    ]
+  },
+  "event_candidate_resolution": {
+    "candidate_id_pattern": "EVTCAND-PRE-{stable_sequence}",
+    "candidate_fields": [
+      "candidate_id",
+      "candidate_event_kind",
+      "candidate_time_window",
+      "candidate_participant_refs",
+      "candidate_location_refs",
+      "candidate_action_summary",
+      "supporting_claim_refs",
+      "source_evidence_refs",
+      "possible_existing_event_refs",
+      "matching_features",
+      "mismatching_features",
+      "status",
+      "review_decision",
+      "decision_rationale"
+    ],
+    "statuses": [
+      "UNRESOLVED_CANDIDATE",
+      "POSSIBLE_MATCH",
+      "SAME_EVENT_CONFIRMED",
+      "DISTINCT_EVENTS_CONFIRMED",
+      "DISPUTED_MATCH",
+      "INSUFFICIENT_INFORMATION"
+    ],
+    "matching_dimensions": [
+      "participant_identity",
+      "time_compatibility",
+      "location_compatibility",
+      "action_or_activity",
+      "event_context",
+      "unique_details",
+      "source_lineage"
+    ],
+    "decision_rules": [
+      "参与者、时间、地点和行为的相似度只用于生成候选，不足以自动合并。",
+      "确认同一事件至少需要可解释的匹配依据，并检查反向矛盾与来源依赖。",
+      "时间未知不能作为匹配或排斥的强证据。",
+      "若一个来源描述长期习惯，另一个来源描述单次实例，应建立模式—实例关系，不直接合并。",
+      "若证据表明两次相似活动发生在不同日期，应确认为不同事件实例。",
+      "未达到确认门槛时保持POSSIBLE_MATCH或INSUFFICIENT_INFORMATION。"
+    ]
+  },
+  "conflict_model": {
+    "conflict_types": [
+      "TIME_CONFLICT",
+      "IDENTITY_CONFLICT",
+      "PARTICIPANT_CONFLICT",
+      "LOCATION_CONFLICT",
+      "ACTION_CONFLICT",
+      "RELATIONSHIP_CONFLICT",
+      "QUOTE_CONFLICT",
+      "FREQUENCY_CONFLICT",
+      "CAUSAL_INTERPRETATION_CONFLICT",
+      "SOURCE_AUTHENTICITY_CONFLICT",
+      "SCOPE_OR_CONTEXT_CONFLICT",
+      "OTHER"
+    ],
+    "conflict_fields": [
+      "conflict_id",
+      "claim_refs",
+      "evidence_refs",
+      "conflict_type",
+      "version_a",
+      "version_b",
+      "scope_difference",
+      "source_reliability_notes",
+      "source_independence_notes",
+      "resolution_status",
+      "resolution_rationale",
+      "reviewed_at"
+    ],
+    "resolution_status": [
+      "OPEN",
+      "PARTIALLY_RESOLVED",
+      "RESOLVED_WITH_SCOPE",
+      "UNRESOLVED",
+      "SOURCE_INVALIDATED"
+    ],
+    "rules": [
+      "不得用多数票覆盖少数来源；先检查来源独立性、见证位置、时间距离、记录完整性和具体主张范围。",
+      "两种说法可能适用于不同时间段/场景时，优先拆分适用范围而不是强行判冲突。",
+      "冲突未解决时，各版本均保留，整体主张标记DISPUTED或UNRESOLVED。",
+      "某来源被证实伪造或误认时，标记SOURCE_INVALIDATED并保留审计记录，不物理删除。",
+      "反证只针对其实际覆盖范围；没有出现在照片中不等于当时不存在。"
+    ]
+  },
+  "reconstruction_and_confidence": {
+    "confidence_dimensions": [
+      "source_proximity",
+      "source_independence",
+      "temporal_precision",
+      "content_specificity",
+      "internal_consistency",
+      "cross_source_agreement",
+      "contradictory_evidence",
+      "scope_fit"
+    ],
+    "confidence_levels": [
+      "UNASSESSED",
+      "LOW",
+      "MODERATE",
+      "HIGH",
+      "CONTESTED"
+    ],
+    "rules": [
+      "不把不同维度机械相加成一个伪精确百分比。",
+      "来源接近事件、见证位置清楚、时间具体、内容可核验，可提升相应主张的可信度，但必须逐主张评估。",
+      "来源间一致若存在共同上游，不作为独立交叉印证。",
+      "证据强度可以因主张不同而不同：事件发生可能可信，具体日期仍未知。",
+      "事件还原输出必须区分CONFIRMED_FACTS、SUPPORTED_DETAILS、UNRESOLVED_DETAILS、CONFLICTING_ACCOUNTS和INFERENCES。",
+      "推断叙事不得以第一人称写成主体亲历回忆。"
+    ],
+    "reconstruction_output_fields": [
+      "reconstruction_id",
+      "event_id_or_candidate_id",
+      "confirmed_claim_refs",
+      "supported_claim_refs",
+      "unresolved_claim_refs",
+      "conflict_refs",
+      "inference_refs",
+      "narrative_viewpoint",
+      "narrative_text",
+      "omitted_details_and_reasons",
+      "evidence_trace",
+      "review_status"
+    ],
+    "narrative_viewpoints": [
+      "SUBJECT_RECOLLECTION",
+      "WITNESS_ACCOUNT",
+      "PROJECT_EVIDENCE_SUMMARY",
+      "NEUTRAL_RECONSTRUCTION"
+    ],
+    "review_status": [
+      "DRAFT",
+      "EVIDENCE_REVIEWED",
+      "APPROVED_FOR_RETRIEVAL",
+      "REJECTED"
+    ]
+  },
+  "negative_evidence_policy": {
+    "allowed_forms": [
+      "EXPLICIT_DENIAL_BY_KNOWLEDGEABLE_WITNESS",
+      "COMPLETE_RECORD_WITH_EXPECTED_ENTRY_ABSENT",
+      "DIRECTLY_OBSERVED_ABSENCE_WITHIN_DEFINED_SCOPE",
+      "OTHER",
+      "UNKNOWN"
+    ],
+    "required_fields": [
+      "negative_evidence_id",
+      "target_claim_ref",
+      "absence_scope",
+      "observation_window",
+      "source_completeness",
+      "observer_knowledge_basis",
+      "alternative_explanations",
+      "evidence_refs"
+    ],
+    "rules": [
+      "没有找到照片、日记或网页记录通常只是缺少证据，不是事件不存在的证据。",
+      "只有明确说明观察范围、记录完整性和观察者知情基础时，才评估负面证据。",
+      "确认不存在需要明确范围和足够证据，不得由空数组或无记录推断。"
+    ]
+  },
+  "privacy_and_visibility": {
+    "visibility_levels": [
+      "PRIVATE_SUBJECT_ONLY",
+      "PRIVATE_PROJECT",
+      "SHAREABLE_WITH_PERMISSION",
+      "PUBLIC"
+    ],
+    "sensitive_data_rule": "家庭、未成年人、健康、亲密关系及第三方隐私采取最小必要记录；未经授权不扩散。",
+    "third_party_identity_rule": "未确认姓名的人使用匿名槽；不得通过公开资料猜测私人身份。"
+  },
+  "cross_domain_contract": {
+    "refs": [
+      "seed/life_history/canonical_fact_registry.json",
+      "seed/life_history/temporal_event_orchestration_graph.json",
+      "seed/life_history/interpersonal_interaction_episode_capture.json",
+      "seed/life_history/shen_xinmo_family_network.json",
+      "seed/life_history/village_social_network_capture.json",
+      "seed/life_history/daily_life_timeline_capture.json",
+      "seed/life_history/developmental_growth_timeline_capture.json",
+      "seed/life_history/personality_psychological_growth_capture.json",
+      "seed/life_history/stages/pre_primary.json"
+    ],
+    "rules": [
+      "规范事实注册表仍是已确认事实的唯一规范入口；证据融合层只登记证据、主张、候选匹配与冲突。",
+      "编排图负责唯一事件ID和时间/因果关系；证据融合层不得另造已确认事件副本。",
+      "互动、家庭、村庄、日常、发展和心理领域仅引用证据ID/主张ID/事件ID，不复制证据原文。",
+      "每个已确认主张必须至少关联一个证据引用；推断主张必须显式标注INFERENCE。",
+      "新证据支持既有事实时追加关联，不覆盖规范事实原始来源。",
+      "发现来源冲突时通知相关领域记录进入复核，不自动改写事实。"
+    ]
+  },
+  "capture_status": {
+    "evidence_records": [],
+    "atomic_claims": [],
+    "source_lineage_records": [],
+    "event_candidates": [],
+    "conflicts": [],
+    "reconstructions": [],
+    "negative_evidence_records": [],
+    "confirmed_evidence_count": 0,
+    "confirmed_claim_count": 0,
+    "confirmed_event_merges": 0,
+    "open_conflicts": 0,
+    "status": "STRUCTURE_ONLY_NO_NEW_PERSONAL_EVIDENCE",
+    "note": "本轮只建立证据融合结构，没有录入新的个人证据、原子主张、事件候选或还原叙事。"
+  },
+  "retrieval_contract": {
+    "query_dimensions": [
+      "event_or_acquisition_time",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant",
+      "original_witness",
+      "claim_type",
+      "event_candidate",
+      "source_independence",
+      "conflict_type",
+      "confidence_dimension",
+      "visibility"
+    ],
+    "rules": [
+      "先定位原始证据，再读取主张、来源链和事件候选，最后生成带证据轨迹的摘要。",
+      "同一事件候选的多个证据按来源独立性分组展示。",
+      "查询结果明确标注主体知道与项目知道，不把二者混淆。",
+      "对有争议的主张并列呈现不同版本和证据，不生成单一确定叙事。",
+      "允许按人物、事件、来源、时间、领域反向检索。"
+    ]
+  },
+  "integrity_rules": [
+    "不新增或改写个人事实；没有证据时保持空记录。",
+    "不把转述变成亲历，不把项目检索变成主体回忆。",
+    "不把来源数量当作独立证据数量。",
+    "不自动合并相似事件，不自动消解冲突。",
+    "不以缺少资料证明事件不存在。",
+    "所有还原文本必须可追溯到原始证据与主张。",
+    "时间、人物、地点、动作、关系和心理主张分别验证。",
+    "本阶段只覆盖0–5岁；其他年龄段不得误投影进来。"
+  ]
+}
