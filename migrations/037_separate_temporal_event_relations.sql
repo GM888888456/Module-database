@@ -12,7 +12,7 @@ CREATE TABLE life_history_event_relations (
         'REPEATS','INTERRUPTS','RESUMES','CONCURRENT_WITH','CO_OCCURS_WITH',
         'PART_OF','CONTEXT_FOR','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS','UNKNOWN'
     )),
-    directionality text NOT NULL CHECK (directionality IN ('DIRECTED','UNDIRECTED')),
+    directionality text NOT NULL CHECK (directionality IN ('DIRECTED','UNDIRECTED','UNKNOWN')),
     source_refs text[] NOT NULL DEFAULT '{}',
     verification text NOT NULL DEFAULT 'UNKNOWN'
         CHECK (verification IN (
@@ -32,11 +32,11 @@ CREATE TABLE life_history_event_relations (
     created_at timestamptz NOT NULL DEFAULT now(),
     CHECK (from_event_id <> to_event_id),
     CHECK (
-        (relation_type IN ('CO_OCCURS_WITH','CONCURRENT_WITH','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS')
+        (relation_type IN ('CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS')
             AND directionality = 'UNDIRECTED')
         OR (relation_type = 'UNKNOWN' AND directionality = 'UNKNOWN')
         OR
-        (relation_type NOT IN ('CO_OCCURS_WITH','CONCURRENT_WITH','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS','UNKNOWN')
+        (relation_type NOT IN ('CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS','UNKNOWN')
             AND directionality = 'DIRECTED')
     )
 );
@@ -55,14 +55,14 @@ INSERT INTO life_history_event_relations(
 )
 SELECT owner_entity_id,
        CASE WHEN relation_type IN (
-           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'
+           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS'
        ) THEN least(cause_event_id, effect_event_id) ELSE cause_event_id END,
        CASE WHEN relation_type IN (
-           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'
+           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS'
        ) THEN greatest(cause_event_id, effect_event_id) ELSE effect_event_id END,
        relation_type,
        CASE WHEN relation_type IN (
-           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'
+           'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS'
        ) THEN 'UNDIRECTED' ELSE 'DIRECTED' END,
        source_refs, verification, confidence, partition, visibility,
        mutability, id, explanation,
