@@ -1,6 +1,6 @@
 import json
 from typing import Annotated
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -341,13 +341,12 @@ async def promote_memory_to_foundation(
     request: MemoryFoundationPromotionRequest,
     principal: Annotated[Principal, Depends(require_scope("data:write:memory"))],
 ) -> CreatedRecordResponse:
-    """Append an immutable Foundation copy of a user-confirmed Growth memory."""
-    import hashlib
-
+    """Append a verified Growth memory as a new immutable Foundation revision."""
     if "data:promote:foundation" not in principal.scopes or "data:confirm:user" not in principal.scopes:
         raise HTTPException(status_code=403, detail="foundation_promotion_scope_required")
     require_domain_scope(principal, "write", "life_history")
 
+    import hashlib
     canonical = json.dumps({
         "source_memory_id": str(memory_id),
         "owner_entity_id": str(request.owner_entity_id),
@@ -361,188 +360,37 @@ async def promote_memory_to_foundation(
     }, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     request_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
-    async with database.connection() as conn:
-        async with conn.transaction():
-            existing = await conn.fetchrow(
-                """
-                SELECT id, request_hash, verification, recorded_at
-                FROM memory_items
-                WHERE owner_entity_id = $1 AND idempotency_key = $2
-                """,
-                request.owner_entity_id, request.idempotency_key,
-            )
-            if existing:
-                if existing["request_hash"] != request_hash:
-                    raise HTTPException(status_code=409, detail="idempotency_key_payload_mismatch")
-                return CreatedRecordResponse(
-                    id=existing["id"], verification=existing["verification"],
-                    partition="FOUNDATION", created_at=existing["recorded_at"],
+    try:
+        async with database.connection() as conn:
+            async with conn.transaction():
+                row = await conn.fetchrow(
+                    """
+                    SELECT memory_id, verification, recorded_at
+                    FROM promote_confirmed_memory_to_foundation(
+                        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13
+                    )
+                    """,
+                    memory_id, request.owner_entity_id, request.slot_id,
+                    request.life_track, request.source_ref, request.idempotency_key,
+                    request_hash, request.event_start, request.event_end,
+                    request.age_start_month, request.age_end_month,
+                    request.review_note, principal.id,
                 )
-
-            source = await conn.fetchrow(
-                """
-                SELECT m.*, coalesce(v.new_status, m.verification) AS effective_verification
-                FROM memory_items m
-                LEFT JOIN LATERAL (
-                    SELECT new_status
-                    FROM record_verification_events
-                    WHERE source_type = 'MEMORY' AND source_id = m.id
-                    ORDER BY occurred_at DESC LIMIT 1
-                ) v ON true
-                WHERE m.id = $1 AND m.owner_entity_id = $2
-                  AND m.deleted_at IS NULL
-                FOR UPDATE OF m
-                """,
-                memory_id, request.owner_entity_id,
-            )
-            if source is None:
-                raise HTTPException(status_code=404, detail="source_memory_not_found")
-            if source["partition"] != "GROWTH" or source["mutability"] not in {"APPEND_ONLY", "MUTABLE"}:
-                raise HTTPException(status_code=409, detail="source_memory_not_promotable")
-            if source["effective_verification"] not in {"CONFIRMED_BY_USER", "CONFIRMED_BY_ADMIN"}:
-                raise HTTPException(status_code=409, detail="source_memory_not_user_confirmed")
-            if source["visibility"] != "PRIVATE":
-                raise HTTPException(status_code=409, detail="only_private_memories_can_be_promoted")
-            if not (source["domain"] == "life_history" or source["domain"].startswith("life_history.")):
-                raise HTTPException(status_code=403, detail="only_life_history_memories_can_be_promoted")
-
-            period = await conn.fetchrow(
-                """
-                SELECT id, life_stage, precision, period_data, partition
-                FROM life_history_periods
-                WHERE owner_entity_id = $1 AND slot_id = $2
-                """,
-                request.owner_entity_id, request.slot_id,
-            )
-            if period is None:
-                raise HTTPException(status_code=404, detail="life_history_period_not_found")
-            if period["partition"] != "FOUNDATION":
-                raise HTTPException(status_code=409, detail="target_period_is_not_foundation")
-            if source["life_stage"] not in {"UNKNOWN", period["life_stage"]}:
-                raise HTTPException(status_code=409, detail="source_memory_life_stage_conflicts_with_period")
-
-            period_data = period["period_data"]
-            if isinstance(period_data, str):
-                period_data = json.loads(period_data)
-            precision = period["precision"]
-            if precision in {"UNSPECIFIED", "UNKNOWN"}:
-                event_precision = "UNKNOWN"
-            elif precision == "DAY" and request.event_start is None:
-                event_precision = "UNKNOWN"
-            else:
-                event_precision = precision
-
-            event_start = request.event_start if event_precision == "DAY" else None
-            event_end = request.event_end if event_precision == "DAY" else None
-            if event_precision == "DAY" and event_start is None:
-                event_end = None
-
-            age_start = request.age_start_month
-            age_end = request.age_end_month
-            if age_start is None and isinstance(period_data.get("age_year"), int):
-                age_start = period_data["age_year"] * 12
-            if age_end is None and age_start is not None and isinstance(period_data.get("age_year"), int):
-                age_end = age_start + 11
-            if age_start is not None and age_end is not None and age_end < age_start:
-                raise HTTPException(status_code=422, detail="invalid_age_range")
-
-            coverage = await conn.fetchrow(
-                """
-                SELECT id, coverage_status, evidence_refs, event_ids
-                FROM life_history_period_coverage
-                WHERE period_id = $1 AND life_track = $2
-                FOR UPDATE
-                """,
-                period["id"], request.life_track,
-            )
-            if coverage is None:
-                raise HTTPException(status_code=404, detail="life_history_period_track_not_found")
-            if coverage["coverage_status"] == "NOT_APPLICABLE":
-                raise HTTPException(status_code=409, detail="period_track_marked_not_applicable")
-
-            new_id = uuid4()
-            participants = list(dict.fromkeys([request.owner_entity_id, *source["participants"]]))
-            await _ensure_entities_exist(conn, participants)
-            await conn.execute(
-                """
-                INSERT INTO memory_items(
-                    id, owner_entity_id, memory_type, domain, title, summary, content,
-                    event_precision, event_start, event_end, clarity, importance,
-                    emotional_context, participants, partition, visibility, verification,
-                    confidence, source_type, source_ref, created_by, idempotency_key,
-                    request_hash, revision, life_stage, life_track, event_category,
-                    age_start_month, age_end_month, mutability
-                ) VALUES (
-                    $1,$2,$3,'life_history',$4,$5,$6,$7,$8,$9,$10,$11,
-                    $12::jsonb,$13,'FOUNDATION','PRIVATE','CONFIRMED_BY_USER',
-                    $14,'FOUNDATION_PROMOTION',$15,$16,$17,$18,1,$19,$20,$21,$22,$23,'IMMUTABLE'
-                )
-                """,
-                new_id, request.owner_entity_id, source["memory_type"],
-                source["title"], source["summary"], source["content"],
-                event_precision, event_start, event_end, source["clarity"],
-                source["importance"], source["emotional_context"], participants,
-                source["confidence"], request.source_ref, principal.id,
-                request.idempotency_key, request_hash, period["life_stage"],
-                request.life_track, source["event_category"], age_start, age_end,
-            )
-            await conn.execute(
-                """
-                INSERT INTO retrieval_documents(
-                    source_type, source_id, domain, title, body, partition, visibility,
-                    verification, source_ref, entity_ids, valid_from, valid_to,
-                    confidence, mutability, life_stage, life_track, event_category,
-                    age_start_month, age_end_month
-                ) VALUES (
-                    'MEMORY',$1,'life_history',$2,$3,'FOUNDATION','PRIVATE',
-                    'CONFIRMED_BY_USER',$4,$5,$6,$7,$8,'IMMUTABLE',$9,$10,$11,$12,$13
-                )
-                """,
-                new_id, source["title"] or source["memory_type"],
-                " ".join([source["summary"] or "", source["content"]]).strip(),
-                request.source_ref, participants, event_start, event_end,
-                source["confidence"], period["life_stage"], request.life_track,
-                source["event_category"], age_start, age_end,
-            )
-
-            evidence_refs = list(dict.fromkeys([*(coverage["evidence_refs"] or []), request.source_ref]))
-            event_ids = list(dict.fromkeys([*(coverage["event_ids"] or []), new_id]))
-            await conn.execute(
-                """
-                UPDATE life_history_period_coverage
-                SET coverage_status = 'USER_CONFIRMED',
-                    evidence_refs = $2,
-                    event_ids = $3,
-                    review_note = $4,
-                    updated_by = $5,
-                    updated_at = now()
-                WHERE id = $1
-                """,
-                coverage["id"], evidence_refs, event_ids, request.review_note, principal.id,
-            )
-            await conn.execute(
-                """
-                INSERT INTO audit_events(
-                    principal_id, action, resource_type, resource_id,
-                    outcome, request_id, metadata
-                ) VALUES ($1,'PROMOTE','MEMORY',$2,'ALLOW',$3,$4::jsonb)
-                """,
-                principal.id, str(new_id), str(uuid4()),
-                json.dumps({
-                    "source_memory_id": str(memory_id),
-                    "slot_id": request.slot_id,
-                    "life_track": request.life_track,
-                    "partition": "FOUNDATION",
-                    "verification": "CONFIRMED_BY_USER",
-                }),
-            )
-            created_at = await conn.fetchval(
-                "SELECT recorded_at FROM memory_items WHERE id = $1", new_id
-            )
+    except Exception as exc:
+        code = getattr(exc, "sqlstate", None)
+        if code == "42501":
+            raise HTTPException(status_code=403, detail="foundation_promotion_forbidden") from exc
+        if code == "P0002":
+            raise HTTPException(status_code=404, detail="promotion_source_or_target_not_found") from exc
+        if code in {"23505", "23514"}:
+            raise HTTPException(status_code=409, detail="foundation_promotion_conflict") from exc
+        if code == "22023":
+            raise HTTPException(status_code=422, detail="invalid_foundation_promotion_anchor") from exc
+        raise
 
     return CreatedRecordResponse(
-        id=new_id, verification="CONFIRMED_BY_USER",
-        partition="FOUNDATION", created_at=created_at,
+        id=row["memory_id"], verification=row["verification"],
+        partition="FOUNDATION", created_at=row["recorded_at"],
     )
 
 
