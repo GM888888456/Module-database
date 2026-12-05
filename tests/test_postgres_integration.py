@@ -756,12 +756,14 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         assert event_birth["start_at"].date().isoformat() == "2001-05-20"
         assert event_birth["time_label"].startswith("2001-05-20")
         event_return = await owner.fetchrow(
-            "SELECT precision, start_at, time_label FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-015'",
+            "SELECT precision, start_at, time_label, age_start_month, age_end_month FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-015'",
             person_id,
         )
         assert event_return["precision"] == "UNKNOWN"
         assert event_return["start_at"] is None
         assert event_return["time_label"].startswith("25岁")
+        assert event_return["age_start_month"] is None
+        assert event_return["age_end_month"] is None
         assert personality_count == 14
         assert foundation_memory_count == 6
         assert growth_memory_count == 5
