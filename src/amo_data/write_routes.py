@@ -375,7 +375,7 @@ async def revise_memory(
                     WHERE source_type = 'MEMORY' AND source_id = m.id
                     ORDER BY occurred_at DESC LIMIT 1
                 ) v ON true
-                WHERE m.id = $1
+                WHERE m.id = $1 AND m.deleted_at IS NULL
                 FOR UPDATE OF m
                 """,
                 previous_id,
