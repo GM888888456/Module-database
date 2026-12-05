@@ -220,3 +220,248 @@ async def create_knowledge_learning_log(
                 request.source_ref, principal.id,
             )
     return dict(row)
+
+
+class WorldProfileCreate(BaseModel):
+    entity_id: UUID
+    entity_kind: Literal[
+        "CONTINENT", "OCEAN", "COUNTRY", "ADMIN_REGION", "CITY", "SETTLEMENT",
+        "MOUNTAIN", "RIVER", "LAKE", "SEA", "ISLAND", "CLIMATE_ZONE",
+        "LANDMARK", "INSTITUTION", "INFRASTRUCTURE", "OTHER"
+    ]
+    parent_entity_id: UUID | None = None
+    administrative_level: str | None = Field(default=None, max_length=100)
+    country_code: str | None = Field(default=None, max_length=8)
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+    elevation_m: float | None = None
+    timezone: str | None = Field(default=None, max_length=64)
+    valid_from: date | None = None
+    valid_to: date | None = None
+    attributes: dict[str, Any] = Field(default_factory=dict)
+    source_ids: list[UUID] = Field(default_factory=list, max_length=100)
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PUBLIC"
+    source_ref: str = Field(min_length=1, max_length=500)
+    supersedes_id: UUID | None = None
+
+
+class KnowledgeConceptCreate(BaseModel):
+    domain: str = Field(min_length=1, max_length=100)
+    subject: str = Field(min_length=1, max_length=100)
+    concept_key: str = Field(min_length=1, max_length=160)
+    title: str = Field(min_length=1, max_length=300)
+    definition: str = Field(min_length=1, max_length=8000)
+    aliases: list[str] = Field(default_factory=list, max_length=100)
+    prerequisites: list[str] = Field(default_factory=list, max_length=100)
+    education_level: str | None = Field(default=None, max_length=100)
+    parent_concept_id: UUID | None = None
+    source_ids: list[UUID] = Field(default_factory=list, max_length=100)
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PUBLIC"
+    source_ref: str = Field(min_length=1, max_length=500)
+    supersedes_id: UUID | None = None
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
+
+
+class KnowledgeClaimCreate(BaseModel):
+    domain: str = Field(min_length=1, max_length=100)
+    concept_id: UUID | None = None
+    claim_kind: Literal["FACT", "DEFINITION", "DATE", "STATISTIC", "CAUSAL", "INTERPRETATION", "CONTESTED"]
+    claim_text: str = Field(min_length=1, max_length=8000)
+    normalized_key: str | None = Field(default=None, max_length=300)
+    source_ids: list[UUID] = Field(default_factory=list, max_length=100)
+    valid_from: date | None = None
+    valid_to: date | None = None
+    verification: Literal["PROPOSED", "UNCONFIRMED", "OBSERVED", "INFERRED"] = "UNCONFIRMED"
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    conflict_key: str | None = Field(default=None, max_length=300)
+    visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PUBLIC"
+    source_ref: str = Field(min_length=1, max_length=500)
+    supersedes_id: UUID | None = None
+
+
+@router.post("/world/profiles")
+async def create_world_profile(
+    request: WorldProfileCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:knowledge"))],
+) -> dict[str, Any]:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", "world.geography")
+    if request.valid_from and request.valid_to and request.valid_to < request.valid_from:
+        raise HTTPException(status_code=422, detail="world_profile_validity_range_invalid")
+    async with database.connection() as conn:
+        async with conn.transaction():
+            ids = [request.entity_id] + ([request.parent_entity_id] if request.parent_entity_id else [])
+            found = await conn.fetchval("SELECT count(*) FROM entities WHERE id = ANY($1::uuid[])", ids)
+            if found != len(set(ids)):
+                raise HTTPException(status_code=404, detail="world_profile_entity_missing")
+            if request.source_ids:
+                found = await conn.fetchval(
+                    "SELECT count(*) FROM knowledge_source_registry WHERE id = ANY($1::uuid[])",
+                    request.source_ids,
+                )
+                if found != len(set(request.source_ids)):
+                    raise HTTPException(status_code=422, detail="world_profile_source_missing")
+            row = await conn.fetchrow(
+                """
+                INSERT INTO world_entity_profiles(
+                    entity_id, entity_kind, parent_entity_id, administrative_level,
+                    country_code, latitude, longitude, elevation_m, timezone,
+                    valid_from, valid_to, attributes, source_ids, verification,
+                    confidence, visibility, source_ref, supersedes_id, created_by
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,
+                    $15,$16,$17,$18,$19
+                )
+                RETURNING id, entity_id, entity_kind, parent_entity_id,
+                          country_code, verification, created_at
+                """,
+                request.entity_id, request.entity_kind, request.parent_entity_id,
+                request.administrative_level, request.country_code, request.latitude,
+                request.longitude, request.elevation_m, request.timezone,
+                request.valid_from, request.valid_to, json.dumps(request.attributes),
+                request.source_ids, request.verification, request.confidence,
+                request.visibility, request.source_ref, request.supersedes_id,
+                principal.id,
+            )
+    return dict(row)
+
+
+@router.post("/knowledge/concepts")
+async def create_knowledge_concept(
+    request: KnowledgeConceptCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:knowledge"))],
+) -> dict[str, Any]:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", request.domain)
+    async with database.connection() as conn:
+        async with conn.transaction():
+            if request.parent_concept_id and await conn.fetchval(
+                "SELECT 1 FROM knowledge_concepts WHERE id = $1", request.parent_concept_id
+            ) is None:
+                raise HTTPException(status_code=404, detail="parent_concept_not_found")
+            if request.source_ids:
+                count = await conn.fetchval(
+                    "SELECT count(*) FROM knowledge_source_registry WHERE id = ANY($1::uuid[])",
+                    request.source_ids,
+                )
+                if count != len(set(request.source_ids)):
+                    raise HTTPException(status_code=422, detail="concept_source_missing")
+            if request.supersedes_id:
+                previous = await conn.fetchrow(
+                    "SELECT domain, concept_key FROM knowledge_concepts WHERE id = $1 FOR UPDATE",
+                    request.supersedes_id,
+                )
+                if previous is None or previous["domain"] != request.domain or previous["concept_key"] != request.concept_key:
+                    raise HTTPException(status_code=409, detail="concept_revision_scope_mismatch")
+            row = await conn.fetchrow(
+                """
+                INSERT INTO knowledge_concepts(
+                    domain, subject, concept_key, title, definition, aliases,
+                    prerequisites, education_level, parent_concept_id, source_ids,
+                    verification, visibility, source_ref, supersedes_id,
+                    idempotency_key, created_by
+                ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+                RETURNING id, domain, subject, concept_key, title, verification, created_at
+                """,
+                request.domain, request.subject, request.concept_key, request.title,
+                request.definition, request.aliases, request.prerequisites,
+                request.education_level, request.parent_concept_id, request.source_ids,
+                request.verification, request.visibility, request.source_ref,
+                request.supersedes_id, request.idempotency_key, principal.id,
+            )
+    return dict(row)
+
+
+@router.post("/knowledge/claims")
+async def create_knowledge_claim(
+    request: KnowledgeClaimCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:knowledge"))],
+) -> dict[str, Any]:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", request.domain)
+    if request.valid_from and request.valid_to and request.valid_to < request.valid_from:
+        raise HTTPException(status_code=422, detail="claim_validity_range_invalid")
+    async with database.connection() as conn:
+        async with conn.transaction():
+            if request.concept_id and await conn.fetchval(
+                "SELECT 1 FROM knowledge_concepts WHERE id = $1", request.concept_id
+            ) is None:
+                raise HTTPException(status_code=404, detail="claim_concept_not_found")
+            if request.source_ids:
+                count = await conn.fetchval(
+                    "SELECT count(*) FROM knowledge_source_registry WHERE id = ANY($1::uuid[])",
+                    request.source_ids,
+                )
+                if count != len(set(request.source_ids)):
+                    raise HTTPException(status_code=422, detail="claim_source_missing")
+            if request.supersedes_id:
+                previous = await conn.fetchrow(
+                    "SELECT domain, conflict_key FROM knowledge_claims WHERE id = $1 FOR UPDATE",
+                    request.supersedes_id,
+                )
+                if previous is None or previous["domain"] != request.domain:
+                    raise HTTPException(status_code=409, detail="claim_revision_scope_mismatch")
+            row = await conn.fetchrow(
+                """
+                INSERT INTO knowledge_claims(
+                    domain, concept_id, claim_kind, claim_text, normalized_key,
+                    source_ids, valid_from, valid_to, verification, confidence,
+                    conflict_key, visibility, source_ref, supersedes_id, created_by
+                ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+                RETURNING id, domain, concept_id, claim_kind, claim_text,
+                          verification, confidence, conflict_key, created_at
+                """,
+                request.domain, request.concept_id, request.claim_kind,
+                request.claim_text, request.normalized_key, request.source_ids,
+                request.valid_from, request.valid_to, request.verification,
+                request.confidence, request.conflict_key, request.visibility,
+                request.source_ref, request.supersedes_id, principal.id,
+            )
+    return dict(row)
+
+
+@router.get("/knowledge/search")
+async def search_knowledge(
+    q: str,
+    domain: str,
+    limit: int = 12,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))] = None,
+) -> dict[str, Any]:
+    if not q.strip():
+        raise HTTPException(status_code=422, detail="query_required")
+    limit = max(1, min(limit, 50))
+    require_domain_scope(principal, "read", domain)
+    async with database.connection() as conn:
+        concepts = await conn.fetch(
+            """
+            SELECT id, 'CONCEPT' AS record_type, domain, title AS label,
+                   definition AS body, verification, source_ref, created_at
+            FROM knowledge_concepts
+            WHERE (domain = $1 OR domain LIKE $1 || '.%')
+              AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
+              AND (to_tsvector('simple', title || ' ' || definition || ' ' || array_to_string(aliases,' '))
+                   @@ plainto_tsquery('simple',$2)
+                   OR title ILIKE $3 OR definition ILIKE $3)
+            ORDER BY created_at DESC LIMIT $4
+            """,
+            domain, q, f"%{q}%", limit,
+        )
+        claims = await conn.fetch(
+            """
+            SELECT id, 'CLAIM' AS record_type, domain, claim_kind AS label,
+                   claim_text AS body, verification, source_ref, created_at
+            FROM knowledge_claims
+            WHERE (domain = $1 OR domain LIKE $1 || '.%')
+              AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
+              AND (to_tsvector('simple', claim_text) @@ plainto_tsquery('simple',$2)
+                   OR claim_text ILIKE $3)
+            ORDER BY created_at DESC LIMIT $4
+            """,
+            domain, q, f"%{q}%", limit,
+        )
+    items = [dict(row) for row in concepts] + [dict(row) for row in claims]
+    items.sort(key=lambda item: item["created_at"], reverse=True)
+    return {"items": items[:limit], "count": min(len(items), limit)}
