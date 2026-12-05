@@ -801,10 +801,11 @@ async def bootstrap_life_history(
         )
         created["relationships"] += int(fresh)
 
+        milestone_memory_ids = {}
         for milestone in relationship_seed["milestones"]:
             temporal = milestone["time"]
             precision = temporal.get("precision", "UNKNOWN")
-            _, fresh = await _get_or_create_memory(
+            milestone_memory_id, fresh = await _get_or_create_memory(
                 conn, owner_id=person_id, owner_name=subject["canonical_name"],
                 memory_key=f"shen-xinmo:{milestone['id']}",
                 memory_type="LIFE_EVENT", domain="life_history.relationships",
@@ -820,6 +821,7 @@ async def bootstrap_life_history(
                 source_ref=milestone["source_ref"],
                 importance=95 if milestone["id"] in {"REL-001", "REL-005"} else 85,
             )
+            milestone_memory_ids[milestone["id"]] = milestone_memory_id
             created["memories"] += int(fresh)
 
         wedding_source = wedding_seed["provenance"]["source_ref"]
@@ -875,6 +877,51 @@ async def bootstrap_life_history(
         )
         created["relationships"] += int(fresh)
 
+        _, fresh = await _get_or_create_memory(
+            conn, owner_id=person_id, owner_name=subject["canonical_name"],
+            memory_key="shen-xinmo:skill:japanese-fluent",
+            memory_type="SKILL_PROFILE", domain="life_history.skills",
+            title="日语熟练",
+            summary="沈心沫日语熟练。",
+            content=_dump({"proficiency": "熟练", "unknowns": ["开始学习时间", "学习方式和持续时间", "语言考试证书", "具体使用场景"]}),
+            event_precision="UNKNOWN", life_stage="UNKNOWN",
+            life_track="INTERESTS_SKILLS", event_category="SKILL",
+            age_start_month=None, age_end_month=None,
+            participants=[], verification=VERIFICATION,
+            source_ref=subject["languages"][0]["source_ref"], importance=75,
+        )
+        created["memories"] += int(fresh)
+
+        _, fresh = await _get_or_create_memory(
+            conn, owner_id=person_id, owner_name=subject["canonical_name"],
+            memory_key="shen-xinmo:company:founding",
+            memory_type="LIFE_EVENT", domain="life_history.company",
+            title="创办智慧幻方科技集团",
+            summary="沈心沫创办智慧幻方科技集团，并担任创始人、总裁。",
+            content=_dump({"title": company["title"], "unknowns": ["创办时间与地点", "创业动机和最初构想", "创始团队", "融资与发展节点"]}),
+            event_precision="UNKNOWN", life_stage="UNKNOWN",
+            life_track="WORK_INDEPENDENCE", event_category="WORK",
+            age_start_month=None, age_end_month=None,
+            participants=[company_id], verification=VERIFICATION,
+            source_ref=company["source_ref"], importance=90,
+        )
+        created["memories"] += int(fresh)
+
+        _, fresh = await _get_or_create_memory(
+            conn, owner_id=person_id, owner_name=subject["canonical_name"],
+            memory_key="shen-xinmo:product:reading-so-bu-she",
+            memory_type="PRODUCT_MILESTONE", domain="life_history.company",
+            title="智慧幻方开发读不舍手",
+            summary="智慧幻方科技集团开发了阅读软件「读不舍手」。",
+            content=_dump({"product": product["name"], "category": product["category"], "unknowns": ["产品构想提出者", "立项与上线时间", "沈心沫在产品中的具体职责", "版本和功能历史"]}),
+            event_precision="UNKNOWN", life_stage="UNKNOWN",
+            life_track="WORK_INDEPENDENCE", event_category="WORK",
+            age_start_month=None, age_end_month=None,
+            participants=[company_id, product_id], verification=VERIFICATION,
+            source_ref=product["source_ref"], importance=85,
+        )
+        created["memories"] += int(fresh)
+
         bands = ["0_2", "3_5", "6_11", "12_14", "15_17", "18_22", "23_25"]
         tracks = [
             "FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS",
@@ -916,13 +963,41 @@ async def bootstrap_life_history(
                     review_note = '25岁回国并与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。',
                     updated_at = now()
                 WHERE owner_entity_id = $1 AND age_band = $2 AND life_track = $3
-                  AND (
-                    coverage_status <> 'USER_CONFIRMED'
-                    OR evidence_refs <> ARRAY['conversation:2026-12-05']::text[]
-                  )
+                  AND coverage_status = 'UNKNOWN'
                 """,
                 person_id, age_band, life_track,
             )
+
+        marriage_memory_id = milestone_memory_ids["REL-005"]
+        age_25_period_id = await conn.fetchval(
+            """
+            SELECT id FROM life_history_periods
+            WHERE owner_entity_id = $1 AND slot_id = 'EARLY-ADULT-25'
+            """,
+            person_id,
+        )
+        for track_name in ("RELATIONSHIPS", "MAJOR_TURNING_POINTS"):
+            current_period_cell = await conn.fetchrow(
+                """
+                SELECT coverage_status, evidence_refs, event_ids
+                FROM life_history_period_coverage
+                WHERE period_id = $1 AND life_track = $2
+                """,
+                age_25_period_id, track_name,
+            )
+            if current_period_cell and current_period_cell["coverage_status"] == "UNKNOWN":
+                await conn.execute(
+                    """
+                    UPDATE life_history_period_coverage
+                    SET coverage_status = 'USER_CONFIRMED',
+                        evidence_refs = ARRAY['conversation:2026-12-05']::text[],
+                        event_ids = ARRAY[$3]::uuid[],
+                        review_note = '25岁回国并与墨辞烟结婚；准确日期和婚礼细节仍未知。',
+                        updated_at = now()
+                    WHERE period_id = $1 AND life_track = $2
+                    """,
+                    age_25_period_id, track_name, marriage_memory_id,
+                )
 
         await conn.execute(
             """
