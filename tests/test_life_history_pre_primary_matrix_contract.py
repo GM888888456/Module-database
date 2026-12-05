@@ -38,3 +38,22 @@ def test_capture_matrix_preserves_witness_and_privacy_boundaries():
     assert "SELF_RECOLLECTION" in roles and "FAMILY_REPORTED" in roles
     assert any("不伪装成沈心沫自己的记忆" in rule for rule in data["evidence_contract"]["rules"])
     assert any("PRIVATE" in rule for rule in data["evidence_contract"]["rules"])
+
+
+def test_pre_primary_evidence_contract_separates_holder_channel_and_witness():
+    data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
+    contract = data["evidence_contract"]
+    assert "knowledge_holder" in contract["required"]
+    assert "acquisition_channel" in contract["required"]
+    assert "subject_witness_role" in contract["required"]
+    assert {"FRIEND_TOLD", "FAMILY_TOLD", "WEB_SEARCH", "READING", "INFERENCE"} <= set(contract["acquisition_channels"])
+    assert {"SUBJECT", "PROJECT"} == set(contract["knowledge_holder"])
+    assert all(not cell["evidence_records"] for period in data["periods"] for cell in period["cells"])
+    assert all(not dimension["evidence_refs"] for period in data["periods"] for cell in period["cells"] for dimension in cell["dimensions"])
+
+
+def test_pre_primary_matrix_has_570_prompts_and_no_false_personal_events():
+    data = json.loads((LIFE / "stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
+    assert sum(len(cell["dimensions"]) for period in data["periods"] for cell in period["cells"]) == 570
+    assert data["completeness"]["confirmed_personal_scene_facts"] == 0
+    assert data["completeness"]["unknown_cells"] == 114
