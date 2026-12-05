@@ -133,3 +133,40 @@ async def test_plugin_worker_marks_permanent_handler_errors():
     failure_request = requests[-1]
     assert failure_request.url.path.endswith("/fail")
     assert b'"permanent":true' in failure_request.content
+
+
+@pytest.mark.asyncio
+async def test_sdk_appends_memory_revision_with_stable_path_and_payload():
+    async def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "POST"
+        assert request.url.path == "/v1/memories/memory-123/revisions"
+        payload = request.read()
+        assert b'"idempotency_key":"revision-1"' in payload
+        assert b'"source_ref":"conversation:correction"' in payload
+        return httpx.Response(
+            200,
+            json={
+                "id": "memory-456",
+                "verification": "UNCONFIRMED",
+                "partition": "GROWTH",
+                "created_at": "2026-12-05T00:00:00Z",
+            },
+        )
+
+    async with AmoDataClient(
+        "https://data.example.test",
+        "test-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        result = await client.revise_memory(
+            "memory-123",
+            owner_entity_id="owner-1",
+            memory_type="LIFE_EVENT",
+            domain="life_history.relationships",
+            content="Corrected event details",
+            event_precision="UNKNOWN",
+            idempotency_key="revision-1",
+            source_ref="conversation:correction",
+        )
+
+    assert result["id"] == "memory-456"
