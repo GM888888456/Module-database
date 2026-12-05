@@ -75,6 +75,9 @@ def test_daily_calendar_separates_calendar_facts_from_personal_participation():
     assert "CREATE TABLE life_history_calendar_day_periods" in migration
     assert "participation_status" in migration
     assert "OFFICIAL_SOURCE" in migration
+    assert "validate_life_history_day_event_link" in migration
+    assert "calendar day, event and link must have the same owner" in migration
+    assert "cardinality(evidence_refs) > 0" in migration
     assert "_bootstrap_daily_calendar" in bootstrap
     assert "date.fromisoformat(birth)" in bootstrap
     assert "ON CONFLICT(owner_entity_id, calendar_date) DO NOTHING" in bootstrap
