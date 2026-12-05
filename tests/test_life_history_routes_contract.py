@@ -149,3 +149,26 @@ def test_evidence_intake_rejects_naive_timestamps_and_unresolved_subject_claims(
             **base, "knowledge_holder": "SUBJECT", "acquisition_context": "SUBJECT_LEARNING",
             "perspective": "THIRD_PARTY_REPORT",
         })
+
+def test_evidence_intake_requires_actual_holder_and_protected_confirmation():
+    import pytest
+    from pydantic import ValidationError
+    from uuid import uuid4
+    from amo_data.life_history_evidence_routes import LifeHistoryEvidenceIntakeRequest
+
+    base = {
+        "owner_entity_id": uuid4(), "fact_id": uuid4(),
+        "source_ref": "family-interview:2026-12-05", "source_kind": "FAMILY_ORAL_ACCOUNT",
+        "display_name": "Family oral account", "acquisition_channel": "FAMILY_TOLD",
+        "perspective": "THIRD_PARTY_REPORT", "knowledge_holder": "INFORMANT",
+        "acquisition_context": "INFORMANT_REPORT",
+    }
+    with pytest.raises(ValidationError, match="informant_knowledge_requires_informant_entity"):
+        LifeHistoryEvidenceIntakeRequest(**base)
+    valid = LifeHistoryEvidenceIntakeRequest(**{**base, "informant_entity_id": uuid4()})
+    assert valid.knowledge_holder == "INFORMANT"
+
+    source = (ROOT / "src/amo_data/life_history_evidence_routes.py").read_text(encoding="utf-8")
+    assert 'if "CONFIRMED_BY_ADMIN" in' in source
+    assert 'admin_confirmation_scope_required' in source
+    assert "source_entity_must_differ_from_owner" in source
