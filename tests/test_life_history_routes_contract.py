@@ -181,3 +181,12 @@ def test_evidence_intake_deduplicates_acquisitions_without_collapsing_distinct_r
     assert "acquisition_context=$8" in query
     assert "informant_entity_id IS NOT DISTINCT FROM $9" in query
     assert "learned_at IS NOT DISTINCT FROM $10" in query
+
+def test_evidence_intake_retries_do_not_duplicate_audit_records():
+    route = (ROOT / "src/amo_data/life_history_evidence_routes.py").read_text(encoding="utf-8")
+    assert "source_created = False" in route
+    assert "acquisition_created = False" in route
+    assert "link_created = False" in route
+    assert "if source_created or acquisition_created or link_created:" in route
+    assert '"status": "created" if source_created or acquisition_created or link_created else "reused"' in route
+    assert "RETURNING id" in route
