@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "record_kind": "FAMILY_AND_VILLAGE_KINSHIP_CAPTURE_MODEL",
   "subject": "沈心沫",
   "purpose": "建立三代直系、父系/母系旁系、姻亲与村庄社会关系的可审计关系图；空节点是待采集位置，不代表亲属不存在。",
@@ -557,6 +557,240 @@
       "亲属存在不等于曾共同居住；共同居住不等于主要照料。",
       "同村不等于亲戚、邻居或朋友；每种关系都需单独来源。",
       "关系时间未知时不得把当前关系倒推到0–5岁。"
+    ],
+    "identity_resolution_status": "NO_CONFIRMED_RELATIVES_NAMED_OR_RESOLVED",
+    "childhood_person_entities": [],
+    "childhood_relationship_edges": [],
+    "evidence_refs": [
+      "FAM-EVD-003",
+      "FAM-EVD-004",
+      "FAM-EVD-005"
+    ],
+    "rules_v4": [
+      "成年阶段配偶关系不代表0–5岁曾经相识或接触；不得向童年投影。",
+      "目前没有可确认姓名的0–5岁亲属或村庄人物实体。",
+      "人物身份未解析前，只能记录关系槽位和待核实问题，不创建人物实体。",
+      "所有童年关系边必须同时具备已解析人物两端、童年有效时间和证据引用。"
+    ]
+  },
+  "entity_registry_contract": {
+    "entity_id_format": "FAM-PER-*；稳定且不承载姓名/关系语义。",
+    "required": [
+      "entity_id",
+      "canonical_name",
+      "entity_status",
+      "identity_status",
+      "evidence_refs",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "visibility"
+    ],
+    "identity_rules": [
+      "只有身份已确认的人物才能进入person_entities；未知称谓和关系槽不生成实体。",
+      "同名、同称谓不构成同一人证据；合并必须有交叉证据并保留resolution_record。",
+      "人物存在、姓名已知、亲属关系成立、曾在0–5岁接触是四个独立判断。",
+      "仅确认成年阶段配偶身份，不得将配偶实体或关系边投影为0–5岁童年人物。",
+      "亲属槽位的UNKNOWN不代表不存在；只有明确证据才可改为NOT_APPLICABLE或ABSENT_CONFIRMED。"
+    ],
+    "person_entities": [
+      {
+        "entity_id": "FAM-PER-001",
+        "canonical_name": "沈心沫",
+        "entity_status": "CONFIRMED",
+        "identity_status": "USER_CONFIRMED",
+        "role": "SUBJECT",
+        "evidence_refs": [
+          "FAM-EVD-001"
+        ],
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "visibility": "PRIVATE"
+      },
+      {
+        "entity_id": "FAM-PER-002",
+        "canonical_name": "墨辞烟",
+        "entity_status": "CONFIRMED",
+        "identity_status": "USER_CONFIRMED",
+        "role": "SPOUSE",
+        "evidence_refs": [
+          "FAM-EVD-002"
+        ],
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "visibility": "PRIVATE"
+      }
+    ],
+    "unresolved_person_slots": [
+      "FATHER",
+      "MOTHER",
+      "PATERNAL_GRANDFATHER",
+      "PATERNAL_GRANDMOTHER",
+      "MATERNAL_GRANDFATHER",
+      "MATERNAL_GRANDMOTHER",
+      "PATERNAL_AUNTS_UNCLES",
+      "MATERNAL_AUNTS_UNCLES",
+      "PATERNAL_COUSINS",
+      "MATERNAL_COUSINS",
+      "SPOUSE_PARENTS"
+    ],
+    "unresolved_policy": "以上为待核实关系位置，不代表这些亲属一定存在或不存在；不得创建空姓名人物实体。"
+  },
+  "evidence_registry_contract": {
+    "required": [
+      "evidence_id",
+      "claim_ref",
+      "source_ref",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "subject_witness_role",
+      "acquired_at",
+      "event_time_ref",
+      "verification",
+      "confidence",
+      "visibility"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "INFERENCE",
+      "USER_SUPPLIED_ACCOUNT"
+    ],
+    "rules": [
+      "用户提供项目人物设定时，knowledge_holder=PROJECT、acquisition_channel=USER_SUPPLIED_ACCOUNT；不能标记为主体本人回忆。",
+      "同一事实多来源必须有多条evidence记录，不覆盖来源。",
+      "acquired_at记录系统获知时间；event_time_ref指向事实时间，不可混用。",
+      "subject_witness_role=UNKNOWN时，不推断主体是否亲历。",
+      "网页、阅读、公开记录、朋友转述、家人转述各自独立标记。"
+    ],
+    "evidence_records": [
+      {
+        "evidence_id": "FAM-EVD-001",
+        "claim_ref": "FAM-PER-001",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-002",
+        "claim_ref": "FAM-PER-002",
+        "source_ref": "conversation:2026-12-05",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-05",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-003",
+        "claim_ref": "FACT-CONTEXT-003",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-004",
+        "claim_ref": "FACT-CONTEXT-001",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-005",
+        "claim_ref": "FACT-CONTEXT-002",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      }
+    ]
+  },
+  "relationship_instance_registry": {
+    "required": [
+      "edge_id",
+      "from_entity",
+      "to_entity",
+      "relation_type",
+      "valid_time",
+      "recorded_time",
+      "evidence_refs",
+      "verification",
+      "visibility"
+    ],
+    "records": [
+      {
+        "edge_id": "FAM-EDGE-001",
+        "from_entity": "FAM-PER-001",
+        "to_entity": "FAM-PER-002",
+        "relation_type": "SPOUSE",
+        "lineage_side": "AFFINAL",
+        "valid_time": {
+          "precision": "AGE_RANGE",
+          "age_year": 25,
+          "start": null,
+          "end": null
+        },
+        "recorded_time": {
+          "precision": "DAY",
+          "date": "2026-12-05"
+        },
+        "frequency": "UNKNOWN",
+        "contact_context": "UNKNOWN",
+        "evidence_refs": [
+          "FAM-EVD-002"
+        ],
+        "verification": "USER_CONFIRMED",
+        "visibility": "PRIVATE",
+        "stage_projection": "AGE_25_ONLY"
+      }
+    ],
+    "rules": [
+      "SPOUSE边属于25岁关系里程碑，不进入0–5岁人物互动图。",
+      "除已确认的主体与配偶外，未知亲属不生成person entity或relationship edge。",
+      "每条关系边必须有两端实体和至少一条证据；无来源的边禁止入库。"
     ]
   }
 }
