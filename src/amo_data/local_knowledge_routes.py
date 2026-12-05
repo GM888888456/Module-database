@@ -7,6 +7,7 @@ from uuid import UUID
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import BaseModel, Field
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
@@ -15,6 +16,17 @@ from amo_data.permissions import check_write_labels, require_domain_scope, resol
 
 
 router = APIRouter(prefix="/v1/knowledge", tags=["local-knowledge-corpus"])
+
+
+
+class LocalTermCreate(BaseModel):
+    domain: str = Field(min_length=1, max_length=100)
+    canonical_term: str = Field(min_length=1, max_length=200)
+    alias_term: str = Field(min_length=1, max_length=200)
+    language_code: str = Field(default="zh", min_length=2, max_length=20)
+    weight: float = Field(default=1.0, gt=0, le=1)
+    visibility: str = Field(default="PRIVATE", pattern="^(PRIVATE|RELATIONSHIP|GROUP|PUBLIC)$")
+    source_ref: str = Field(min_length=1, max_length=500)
 
 
 @router.post("/local-documents", status_code=201)
@@ -305,3 +317,36 @@ async def list_local_document_chunks(
         "llm_calls": 0,
         "remote_fetches": 0,
     }
+
+
+
+@router.post("/local-terms", status_code=201)
+async def create_local_term(
+    request: LocalTermCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:knowledge"))],
+) -> dict[str, Any]:
+    """Add a sourced local synonym; no remote lookup or model call is performed."""
+    require_domain_scope(principal, "write", request.domain)
+    check_write_labels(principal, request.visibility, "UNCONFIRMED")
+    if request.canonical_term.strip().casefold() == request.alias_term.strip().casefold():
+        raise HTTPException(status_code=422, detail="canonical_and_alias_must_differ")
+    async with database.connection() as conn:
+        try:
+            row = await conn.fetchrow(
+                """
+                INSERT INTO knowledge_local_terms(
+                    domain, canonical_term, alias_term, language_code,
+                    weight, visibility, partition, source_ref
+                ) VALUES ($1,$2,$3,$4,$5,$6,'GROWTH',$7)
+                RETURNING id, domain, canonical_term, alias_term,
+                          language_code, weight, visibility, source_ref, created_at
+                """,
+                request.domain, request.canonical_term.strip(),
+                request.alias_term.strip(), request.language_code,
+                request.weight, request.visibility, request.source_ref,
+            )
+        except Exception as exc:
+            if exc.__class__.__name__ == "UniqueViolationError":
+                raise HTTPException(status_code=409, detail="local_term_already_exists") from exc
+            raise
+    return {**dict(row), "llm_calls": 0, "remote_fetches": 0}
