@@ -71,7 +71,38 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "USER_AND_SPOUSE",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-002",
@@ -138,7 +169,38 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "USER_AND_SPOUSE",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-003",
@@ -205,7 +267,38 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "USER_AND_SPOUSE",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-004",
@@ -273,7 +366,31 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-009",
@@ -339,7 +456,31 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-005",
@@ -406,7 +547,31 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-006",
@@ -473,7 +638,31 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-007",
@@ -541,7 +730,38 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "智慧幻方科技集团",
+          "role": "RELATED_ENTITY",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-008",
@@ -610,7 +830,38 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "USER_CHAT",
+        "informant": "墨辞烟",
+        "perspective": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "USER_AND_SPOUSE",
+          "involvement": "ASSERTED_BY_USER",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     }
   ],
   "event_count": 9,
@@ -623,7 +874,12 @@
     "life_stage 必须使用 amo_data 的统一枚举；若不能准确映射，使用 UNKNOWN，不自造阶段标签。",
     "事件摘要与第一人称回忆分开保存；没有用户原话或确认时，first_person_recollection 必须保持 UNKNOWN/null。",
     "场景、感官、情绪、个人意义和事件前后变化必须逐项取证；空字段不由模型补写。",
-    "私密生活经历默认 PRIVATE；任何扩大可见范围的操作必须走独立授权。"
+    "私密生活经历默认 PRIVATE；任何扩大可见范围的操作必须走独立授权。",
+    "每条事件必须区分发生时间time、项目获知/记录时间knowledge_acquisition和本人回忆时间；三者不可互相替代。",
+    "用户提供的世界设定或人生信息不等于沈心沫本人亲历叙述；除非另有本人回忆证据，first_person_recollection保持UNKNOWN。",
+    "人物参与角色必须与source_ref绑定；参与者不等于见证者，见证者不等于信息提供者。",
+    "事件关系图允许记录共同背景和教育顺序；因果字段在证据不足时必须为NOT_ESTABLISHED。",
+    "事件的先后关系、同时发生、组织归属、人物关系和因果关系使用不同relation类型。"
   ],
   "retrieval_hints": {
     "童年": "EXP-001;EXP-002",
@@ -634,5 +890,99 @@
     "共同阅读": "EXP-002",
     "成绩": "EXP-009",
     "学习": "EXP-003;EXP-004;EXP-009"
+  },
+  "event_relation_graph": {
+    "purpose": "连接已确认经历，同时严格区分时间先后、共同背景、组织归属和因果关系。",
+    "edges": [
+      {
+        "from": "EXP-001",
+        "to": "EXP-002",
+        "relation": "SHARED_LIFE_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "UNKNOWN",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "青梅竹马与共同阅读均已确认，但两者具体发生顺序未知。"
+      },
+      {
+        "from": "EXP-001",
+        "to": "EXP-003",
+        "relation": "RELATIONSHIP_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "LATER_MILESTONE_WITHIN_SAME_RELATIONSHIP",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "初中毕业后的升学分流发生在两人共同成长关系背景中；不推断分流导致关系变化。"
+      },
+      {
+        "from": "EXP-003",
+        "to": "EXP-004",
+        "relation": "EDUCATION_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "AFTER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "note": "初中后继续高中，再进入大学的教育阶段顺序；具体年月未确认。"
+      },
+      {
+        "from": "EXP-006",
+        "to": "EXP-007",
+        "relation": "ORGANIZATION_PRODUCT_CONTEXT",
+        "direction": "DIRECTED",
+        "temporal_order": "ORDER_NOT_FULLY_DATED",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "note": "读不舍手是智慧幻方开发的阅读软件；产品立项、研发、上线时间及因果细节未知。"
+      },
+      {
+        "from": "EXP-001",
+        "to": "EXP-008",
+        "relation": "RELATIONSHIP_ARC",
+        "direction": "DIRECTED",
+        "temporal_order": "CHILDHOOD_BEFORE_AGE_25_MARRIAGE",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "童年相识与25岁结婚属于同一关系历程的早期与后期锚点；中间发展过程未知。"
+      }
+    ],
+    "prohibited_inference": [
+      "不能因为事件A先于事件B就说A导致B",
+      "不能把同一人物参与不同事件自动解释为因果",
+      "不能把组织开发产品写成创始人亲自编码或负责全部研发",
+      "不能把关系背景写成具体恋爱、冲突、分离或重逢场景"
+    ]
+  },
+  "memory_provenance_contract": {
+    "event_time_vs_knowledge_time": {
+      "event_time": "事件在沈心沫人生中实际发生的时间；使用time字段，允许UNKNOWN、范围或粗粒度。",
+      "knowledge_time": "项目何时从某个来源获知/记录该信息；使用knowledge_acquisition字段，不得用来填充事件发生日期。",
+      "recalled_time": "本人后来回忆事件的时间；只有存在本人回忆来源时才填写，本轮所有条目均未声称有本人第一人称回忆。"
+    },
+    "perspective_values": [
+      "SUBJECT_FIRST_PERSON",
+      "DIRECT_WITNESS",
+      "TOLD_BY_SUBJECT",
+      "TOLD_BY_OTHER",
+      "USER_SUPPLIED_CANON",
+      "PUBLIC_DOCUMENT",
+      "WEB_SEARCH_RESULT",
+      "READ_FULL_SOURCE",
+      "INFERENCE",
+      "CROSS_SOURCE_SYNTHESIS",
+      "UNKNOWN"
+    ],
+    "source_independence_rules": [
+      "同一内容的转载、摘要和引用链不算多个独立来源",
+      "搜索结果摘要不等同于打开并阅读原文",
+      "他人转述不能升级为沈心沫亲历",
+      "LLM推断只能作为候选，不得作为事实来源",
+      "来源冲突并存并保留，不覆盖原始说法"
+    ],
+    "current_scope": "本文件现有9条经历均来自用户聊天明确陈述；它们不是沈心沫本人第一人称回忆记录。"
   }
 }
