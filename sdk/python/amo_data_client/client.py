@@ -191,6 +191,19 @@ class AmoDataClient:
     async def get_local_document_metadata(self, document_id: str) -> dict[str, Any]:
         return await self._request("GET", f"/v1/knowledge/local-documents/{document_id}")
 
+    async def download_local_document(self, document_id: str) -> bytes:
+        """Download the exact original bytes from the self-hosted local corpus."""
+        response = await self._client.get(
+            f"/v1/knowledge/local-documents/{document_id}/download"
+        )
+        if response.is_error:
+            try:
+                detail = response.json()
+            except ValueError:
+                detail = response.text[:1000]
+            raise AmoDataError(response.status_code, detail)
+        return response.content
+
     async def get_local_document_chunks(
         self, document_id: str, *, offset: int = 0, limit: int = 50
     ) -> dict[str, Any]:
