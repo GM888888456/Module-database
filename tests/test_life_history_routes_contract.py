@@ -189,8 +189,8 @@ def test_evidence_intake_retries_do_not_duplicate_audit_records():
     assert "source_created = False" in route
     assert "acquisition_created = False" in route
     assert "link_created = False" in route
-    assert "if source_created or acquisition_created or link_created:" in route
-    assert '"status": "created" if source_created or acquisition_created or link_created else "reused"' in route
+    assert "if source_created or acquisition_created or link_created or lineage_created:" in route
+    assert '"status": "created" if source_created or acquisition_created or link_created or lineage_created else "reused"' in route
     assert "RETURNING id" in route
 
 def test_evidence_intake_requires_consistent_learning_time_precision():
