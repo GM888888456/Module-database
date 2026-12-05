@@ -57,7 +57,9 @@
       "deliverables": [
         "canonical_fact_registry.json",
         "event_dedup_map.json",
-        "tests/test_life_history_canonical_fact_registry.py"
+        "tests/test_life_history_canonical_fact_registry.py",
+        "b00_b01_handoff_contract.json",
+        "tests/test_life_history_b00_b01_handoff_contract.py"
       ],
       "acceptance": [
         "所有事实有稳定ID和来源",
@@ -85,7 +87,14 @@
         "preserved_unknowns": true,
         "source_provenance_preserved": true,
         "test_status": "ADDED_NOT_EXECUTED",
-        "database_migration_status": "NOT_RUN"
+        "database_migration_status": "NOT_RUN",
+        "handoff_contract": "CREATED_AND_LINKED_TO_B01",
+        "canonical_registry_records": 19,
+        "context_only_fact_ids": [
+          "FACT-CONTEXT-001",
+          "FACT-CONTEXT-002",
+          "FACT-CONTEXT-003"
+        ]
       }
     },
     {
@@ -114,7 +123,11 @@
         "每年一个槽位",
         "亲属关系不造人名",
         "地域文化背景不自动变成个人经历",
-        "感官记忆需来源"
+        "感官记忆需来源",
+        "所有confirmed_context_anchors必须唯一引用B00 canonical_fact_registry中的fact_id",
+        "复合背景句拆成原子事实，禁止用一个锚点捆绑多个属性",
+        "年龄槽位只接纳时间证据足够且落入该区间的事实",
+        "B00/B01双向来源、时间、人物与去重规则一致"
       ],
       "progress": {
         "periods_created": 6,
@@ -125,7 +138,7 @@
         "personal_scene_memories": 0,
         "test_status": "ADDED_NOT_EXECUTED",
         "database_migration_status": "NOT_RUN",
-        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；青梅竹马与共同阅读两项关系/活动锚点因开始年龄未知，暂不分配到0–5岁。已新增19个生活领域、114个年龄×领域采集单元及570个待核实证据维度；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。114个采集单元与1个路由索引已接入bootstrap代码，但尚未在数据库执行。 家庭关系图升级为schema v3：血缘、照料、同住、联系频率、情感亲疏、村庄社会关系分别建边；关系有效时间与记录时间分离；姓名未知不创建虚构人物实体。规范事实、事件去重、家族网络、兴趣、生活质感、校园网络6份参考索引已接入bootstrap代码，仍待数据库执行验证。",
+        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；青梅竹马与共同阅读两项关系/活动锚点因开始年龄未知，暂不分配到0–5岁。已新增19个生活领域、114个年龄×领域采集单元及570个待核实证据维度；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。114个采集单元与1个路由索引已接入bootstrap代码，但尚未在数据库执行。 家庭关系图升级为schema v3：血缘、照料、同住、联系频率、情感亲疏、村庄社会关系分别建边；关系有效时间与记录时间分离；姓名未知不创建虚构人物实体。规范事实、事件去重、家族网络、兴趣、生活质感、校园网络6份参考索引已接入bootstrap代码，仍待数据库执行验证。 B00→B01独立交接契约已建立；16条EXP账本映射扩展为19条规范事实（额外3条FACT-CONTEXT，不伪造EXP编号），出生/成长地/民族/家庭背景/独生女拆分为5个独立锚点并逐一指向规范注册表；青梅竹马与共同阅读仍未定年；B01只投影规范事实，不成为第二事实源。",
         "historical_chat_audit": "已检索此前对话；只找到出生日期、出生/成长地、土家族、普通家庭、独生女等锚点，没有找到可确认的0–5岁具体事件。旧助手生成的亲属/场景候选草案已排除。",
         "fine_grained_domains": 19,
         "fine_grained_capture_cells": 114,
@@ -167,7 +180,12 @@
           "EMOTIONAL_CLOSENESS",
           "VILLAGE_SOCIAL_TIES"
         ],
-        "life_history_reference_indexes": 6
+        "life_history_reference_indexes": 6,
+        "handoff_contract": "CREATED",
+        "handoff_test": "ADDED_NOT_EXECUTED",
+        "canonical_anchor_count": 5,
+        "canonical_registry_fact_count": 19,
+        "handoff_status": "B00_CANONICALIZED_B01_LINKED"
       }
     },
     {
