@@ -122,3 +122,12 @@ This file contains ten source-backed identity/life anchors and domain-level capt
 - Interests require concrete works, repeated behavior or specific experiences; empty domain prompts are not memories.
 
 The record contract separates event facts from first-person recollection, requires source/time/participant/visibility metadata, distinguishes learning from independent skill and proficiency, and preserves append-only revisions and conflicts. Retrieval is intent-routed: inject only a small set of relevant domains and evidence rather than the full biography. When no evidence exists, answer naturally that the detail is not yet known; never turn UNKNOWN into a negative claim.
+
+
+## Family, village and school-network capture models
+
+Two additional structured capture models are provided:
+- `seed/life_history/shen_xinmo_family_network.json` covers the subject, parents, four grandparents, paternal/maternal aunts and uncles, cousins, in-laws, village kin and neighbors. It distinguishes blood relatives, in-laws, village kin and social ties. Only the ordinary-family/only-child/Tujia/hometown context is currently confirmed; individual relatives remain unknown.
+- `seed/life_history/shen_xinmo_school_network.json` preserves the confirmed sequence 梅子小学 → 复兴中学 → 铜仁一中 → 御茶水女子大学. It specifies term-level capture for primary/middle/high school and month-level capture for university, including class, teachers, desk mates, classmates, close friends, coursework, clubs and campus life. No roster names or school events are invented.
+
+These files are structured capture models, not completed family trees or school yearbooks. A missing relative, teacher, classmate or best friend must remain UNKNOWN until supported by a source. The only-child fact specifically prohibits creating sibling entities. Paternal cousins and maternal cousins are distinct relationship paths; village neighbors are not automatically relatives.
