@@ -21,7 +21,7 @@ Chinese segmentation uses the bundled Jieba dictionary locally; it does not down
 - Text: TXT, Markdown, CSV, JSON, XML.
 - Documents: PDF (text layer), DOCX, EPUB.
 - Web archive: HTML/HTM.
-- Maximum uploaded file size: 25 MiB.
+- Maximum uploaded file size: 25 MiB; DOCX/EPUB expanded archive size is capped at 100 MiB and archive entries at 5,000; PDF pages are capped at 10,000.
 - Chunk target: 1,800 characters with 180 characters of overlap.
 - PDF page numbers and EPUB section filenames are retained where available.
 - Scanned/image-only PDFs are not OCR'd yet. They fail explicitly rather than silently storing an empty index. A later local OCR worker can be added without changing the retrieval API.
@@ -44,6 +44,13 @@ Search locally:
 curl 'http://127.0.0.1:8000/v1/knowledge/local-search?q=工业革命&domain=education.history&limit=8' \
   -H 'Authorization: Bearer …'
 ```
+
+Download the exact original source bytes:
+
+\`\`\`bash
+curl -L 'http://127.0.0.1:8000/v1/knowledge/local-documents/<document-uuid>/download' \\
+  -H 'Authorization: Bearer …' -o original-source.pdf
+\`\`\`
 
 Read the original indexed chunks:
 
