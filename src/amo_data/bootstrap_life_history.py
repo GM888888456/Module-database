@@ -929,6 +929,19 @@ async def bootstrap_life_history(
                 "source_ref": product["source_ref"],
                 "importance": 85,
             },
+            {
+                "memory_key": "shen-xinmo:education:academic-performance",
+                "memory_type": "LIFE_FACT",
+                "domain": "life_history.education",
+                "title": "求学阶段学习成绩很好",
+                "summary": "沈心沫在求学阶段学习成绩很好。",
+                "content": {"confirmed_fact": "求学阶段学习成绩很好", "unknowns": ["具体分数和排名", "各学校、各学期的成绩差异", "是否获得过奖项或荣誉"]},
+                "life_track": "EDUCATION",
+                "event_category": "ACADEMIC_EXPERIENCE",
+                "participants": [],
+                "source_ref": "conversation:2026-12-04",
+                "importance": 80,
+            },
         ]
         for anchor in confirmed_life_anchors:
             _, fresh = await _get_or_create_memory(
