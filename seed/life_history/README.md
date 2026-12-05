@@ -11,6 +11,6 @@ The relationship arc and complete Chinese wedding style are user-confirmed. The 
 
 The life-texture file is a capture and retrieval contract, not a list of experiences that have already happened. Its domain labels and prompts must never be turned into autobiographical facts. Unknown means not yet known, not absent. Stable habits require repeated evidence; skills distinguish exposure, independent ability and proficiency; generated candidates remain unconfirmed.
 
-- `shen_xinmo_experience_ledger.json`: source-backed index of eight already-confirmed life experiences, with time precision, participants, source pointers, unknown details and topic-based retrieval hints. It is a projection/index, not a new independent source of truth.
+- `shen_xinmo_experience_ledger.json`: source-backed index of nine already-confirmed life experiences, with time precision, participants, source pointers, unknown details and topic-based retrieval hints. It is a projection/index, not a new independent source of truth.
 
 - `shen_xinmo_personality.json`: 14 user-confirmed, context-sensitive personality and voice rules. It is immutable Foundation seed data; it is not a fixed phrase script. Real style examples are not fabricated.
