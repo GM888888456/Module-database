@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "record_kind": "KINSHIP_PATH_RESOLUTION_ENGINE_AND_REGRESSION_CASES",
+  "subject": "沈心沫",
+  "linked_model": "seed/life_history/family_kinship_and_burial_memory_model.json",
+  "purpose": "从关系图谱推导亲属路径和称谓；先返回路径，再按父母系、性别、长幼、血亲/姻亲及家庭习惯选择称谓。",
+  "resolver_contract": {
+    "input": [
+      "speaker_person_id",
+      "target_person_id_or_name_or_term",
+      "conversation_context",
+      "known_family_graph",
+      "dialect_or_household_custom_if_known"
+    ],
+    "output": [
+      "relationship_path_person_ids",
+      "relationship_path_labels",
+      "lineage_side",
+      "consanguinity_or_affinity",
+      "generation_distance",
+      "age_order_status",
+      "candidate_address_terms",
+      "selected_address_term_or_NEEDS_CLARIFICATION",
+      "ambiguity_candidates",
+      "evidence_refs",
+      "confidence"
+    ],
+    "authoritative_relations": [
+      "PARENT_OF",
+      "SPOUSE_OF",
+      "SIBLING_OF_UNSPECIFIED"
+    ],
+    "traversal": "按关系边搜索路径；每一步保留方向和边类型。共享已确认父母可推导兄弟姐妹，但需区分全同胞、半同胞和父母资料不全。",
+    "multi_path": "若同一目标存在血亲与姻亲等多条路径，全部保留并按语境消歧。",
+    "never_infer": [
+      "只凭姓名或姓氏判断亲属",
+      "只凭同村判断见过",
+      "只凭家谱关系判断亲密",
+      "排行未知时编造大伯二叔大舅二舅",
+      "年龄未知时编造兄弟姐妹序称谓"
+    ]
+  },
+  "address_rules": [
+    {
+      "id": "A01",
+      "path": "本人→父亲",
+      "term": "父亲/爸爸"
+    },
+    {
+      "id": "A02",
+      "path": "本人→母亲",
+      "term": "母亲/妈妈"
+    },
+    {
+      "id": "A03",
+      "path": "本人→父亲→父亲的兄弟",
+      "term": "伯父/叔叔",
+      "condition": "先核实该兄弟相对父亲的年龄；未知时只说父亲的兄弟"
+    },
+    {
+      "id": "A04",
+      "path": "本人→父亲→父亲的姐妹",
+      "term": "姑姑；其配偶为姑父"
+    },
+    {
+      "id": "A05",
+      "path": "本人→母亲→母亲的兄弟",
+      "term": "舅舅；其配偶为舅妈"
+    },
+    {
+      "id": "A06",
+      "path": "本人→母亲→母亲的姐妹",
+      "term": "姨妈/姨；其配偶为姨父"
+    },
+    {
+      "id": "A07",
+      "path": "本人→父亲→父亲的兄弟→子女",
+      "term": "堂兄弟/堂姐妹",
+      "condition": "兄弟/姐妹及年龄序称谓须等年龄证据"
+    },
+    {
+      "id": "A08",
+      "path": "本人→父亲→父亲的姐妹→子女",
+      "term": "表兄弟/表姐妹"
+    },
+    {
+      "id": "A09",
+      "path": "本人→母亲→母亲的兄弟姐妹→子女",
+      "term": "表兄弟/表姐妹"
+    },
+    {
+      "id": "A10",
+      "path": "本人→爷爷/奶奶→其兄弟姐妹",
+      "term": "保留描述性路径；祖伯、祖叔、姑奶奶等候选词需当地家庭习惯确认"
+    },
+    {
+      "id": "A11",
+      "path": "本人→外公→其兄弟姐妹",
+      "term": "保留描述性路径；舅公、姨婆等候选词需当地家庭习惯确认"
+    },
+    {
+      "id": "A12",
+      "path": "亲属→配偶",
+      "term": "根据该亲属类别推导姻亲称谓，不得将姻亲当血亲"
+    }
+  ],
+  "ambiguity_policy": {
+    "duplicate_term": "列出所有候选person_id和非敏感区分线索，追问具体哪一位。",
+    "unknown_birth_order": "不生成序数称谓。",
+    "unknown_age": "只输出堂/表亲或同辈亲属，不输出兄/弟、姐/妹。",
+    "unknown_gender": "不生成性别化称谓。",
+    "unknown_regional_custom": "优先输出关系路径，不强制地方口语词。",
+    "unknown_person": "说明未录入，询问其与哪位已知亲属相连。"
+  },
+  "regression_cases": [
+    {
+      "case_id": "KIN-TEST-001",
+      "target": "PERSON-SHEN-XINMO-FATHER",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-FATHER"
+      ],
+      "expected_relation": "父亲",
+      "expected_status": "RESOLVED"
+    },
+    {
+      "case_id": "KIN-TEST-002",
+      "target": "PERSON-SHEN-XINMO-MOTHER",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-MOTHER"
+      ],
+      "expected_relation": "母亲",
+      "expected_status": "RESOLVED"
+    },
+    {
+      "case_id": "KIN-TEST-003",
+      "target": "PERSON-SHEN-XINMO-FATHER-YOUNGER-BROTHER",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-FATHER-YOUNGER-BROTHER"
+      ],
+      "expected_relation": "父亲的弟弟；叔叔（合成设定）",
+      "expected_status": "RESOLVED"
+    },
+    {
+      "case_id": "KIN-TEST-004",
+      "target": "PERSON-SHEN-XINMO-FATHER-YOUNGER-SISTER",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-FATHER-YOUNGER-SISTER"
+      ],
+      "expected_relation": "父亲的妹妹；姑姑（合成设定）",
+      "expected_status": "RESOLVED"
+    },
+    {
+      "case_id": "KIN-TEST-005",
+      "target": "PERSON-SHEN-XINMO-PATERNAL-COUSIN-MALE-1",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-FATHER-YOUNGER-BROTHER",
+        "PERSON-SHEN-XINMO-PATERNAL-COUSIN-MALE-1"
+      ],
+      "expected_relation": "叔叔的儿子；堂亲男性，年龄序称谓未知",
+      "expected_status": "PATH_RESOLVED_WITH_SYNTHETIC_OR_TERM_UNCERTAINTY"
+    },
+    {
+      "case_id": "KIN-TEST-006",
+      "target": "PERSON-SHEN-XINMO-PATERNAL-COUSIN-MALE-2",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-FATHER-YOUNGER-SISTER",
+        "PERSON-SHEN-XINMO-PATERNAL-COUSIN-MALE-2"
+      ],
+      "expected_relation": "姑姑的儿子；表亲男性，年龄序称谓未知",
+      "expected_status": "PATH_RESOLVED_WITH_SYNTHETIC_OR_TERM_UNCERTAINTY"
+    },
+    {
+      "case_id": "KIN-TEST-007",
+      "target": "PERSON-SHEN-XINMO-MATERNAL-COUSIN-MALE-1",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-MOTHER",
+        "PERSON-SHEN-XINMO-MOTHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-MATERNAL-COUSIN-MALE-1"
+      ],
+      "expected_relation": "舅舅的儿子；表亲男性，年龄序称谓未知",
+      "expected_status": "PATH_RESOLVED_WITH_SYNTHETIC_OR_TERM_UNCERTAINTY"
+    },
+    {
+      "case_id": "KIN-TEST-008",
+      "target": "PERSON-SHEN-XINMO-MATERNAL-COUSIN-FEMALE-2",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-MOTHER",
+        "PERSON-SHEN-XINMO-MOTHER-SISTER-1",
+        "PERSON-SHEN-XINMO-MATERNAL-COUSIN-FEMALE-2"
+      ],
+      "expected_relation": "姨妈的女儿；表亲女性，年龄序称谓未知",
+      "expected_status": "PATH_RESOLVED_WITH_SYNTHETIC_OR_TERM_UNCERTAINTY"
+    },
+    {
+      "case_id": "KIN-TEST-009",
+      "target": "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-SON",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-PGF-BROTHER-1-CHILD-SON"
+      ],
+      "expected_relation": "爷爷的哥哥的儿子；具体口语称谓待地方习惯确认",
+      "expected_status": "PATH_RESOLVED_WITH_SYNTHETIC_OR_TERM_UNCERTAINTY"
+    },
+    {
+      "case_id": "KIN-TEST-010",
+      "target": "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-DAUGHTER",
+      "expected_path": [
+        "PERSON-SHEN-XINMO",
+        "PERSON-SHEN-XINMO-MOTHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER-BROTHER-1",
+        "PERSON-SHEN-XINMO-MGF-BROTHER-1-CHILD-DAUGHTER"
+      ],
+      "expected_relation": "外公的兄弟的女儿；具体口语称谓待地方习惯确认",
+      "expected_status": "PATH_RESOLVED_WITH_SYNTHETIC_OR_TERM_UNCERTAINTY"
+    }
+  ],
+  "test_invariants": [
+    "每个测试目标和路径节点都必须存在；本人锚点可作为虚拟根节点。",
+    "每对相邻路径节点必须有关系边或可验证的父母/配偶关系引用。",
+    "合成节点必须保留合成设定警示。",
+    "关系路径不得提升接触熟悉度，也不得生成见面记忆。",
+    "同称谓多候选必须触发澄清。"
+  ],
+  "implementation_note": "这是解析器规格与回归测试数据，不代表运行时已实现。生产解析器必须动态读取关系图谱，不能将本文件中的示例路径硬编码成真实事实。"
+}
