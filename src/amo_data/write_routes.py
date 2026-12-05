@@ -388,12 +388,9 @@ async def revise_memory(
                 raise HTTPException(status_code=403, detail="memory_owner_mismatch")
             if old["domain"] != request.domain:
                 raise HTTPException(status_code=409, detail="revision_domain_mismatch")
-            if old["effective_verification"] in {"SUPERSEDED", "REJECTED", "DISPUTED"}:
-                raise HTTPException(status_code=409, detail="memory_revision_not_active")
-
             existing = await conn.fetchrow(
                 """
-                SELECT id, verification, recorded_at, request_hash
+                SELECT id, verification, recorded_at, request_hash, supersedes_id
                 FROM memory_items
                 WHERE owner_entity_id = $1 AND idempotency_key = $2
                 """,
@@ -406,6 +403,8 @@ async def revise_memory(
                     id=existing["id"], verification=existing["verification"],
                     partition="GROWTH", created_at=existing["recorded_at"],
                 )
+            if old["effective_verification"] in {"SUPERSEDED", "REJECTED", "DISPUTED"}:
+                raise HTTPException(status_code=409, detail="memory_revision_not_active")
 
             participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
             await _ensure_entities_exist(conn, participants)
