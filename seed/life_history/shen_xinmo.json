@@ -36,7 +36,19 @@
         "verification": "CONFIRMED_BY_USER",
         "source_ref": "conversation:2026-12-04"
       }
-    ]
+    ],
+    "physical_profile": {
+      "height_cm": {
+        "value": 155,
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      },
+      "weight_kg": {
+        "value": 50,
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      }
+    }
   },
   "education_sequence": [
     {
@@ -121,11 +133,11 @@
       "stage": "UNIVERSITY",
       "institution": "御茶水女子大学",
       "institution_original_name": "お茶の水女子大学",
-      "major_direction": "计算机相关专业",
+      "major_direction": "信息科学/计算机方向",
       "major_official_name": null,
       "sequence_order": 4,
       "verification": "CONFIRMED_BY_USER",
-      "source_ref": "conversation:2026-12-05",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
       "attendance_dates": null,
       "class_and_staff": {
         "seminar_or_lab": {
