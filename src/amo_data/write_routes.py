@@ -331,3 +331,147 @@ async def create_memory(
         id=memory_id, verification=request.verification, partition="GROWTH",
         created_at=row["recorded_at"],
     )
+
+
+
+@router.post("/memories/{memory_id}/revisions", response_model=CreatedRecordResponse)
+async def revise_memory(
+    memory_id: str,
+    request: MemoryCreateRequest,
+    principal: Annotated[Principal, Depends(require_scope("data:write:memory"))],
+) -> CreatedRecordResponse:
+    """Append a corrected memory revision and retire the previous revision atomically."""
+    import hashlib
+    from uuid import UUID
+
+    try:
+        previous_id = UUID(memory_id)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="invalid_memory_id")
+
+    if not request.idempotency_key:
+        raise HTTPException(status_code=422, detail="revision_idempotency_key_required")
+    if not request.source_ref:
+        raise HTTPException(status_code=422, detail="revision_source_ref_required")
+
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", request.domain)
+    canonical = json.dumps(
+        request.model_dump(mode="json", exclude={"idempotency_key"}),
+        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    )
+    request_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    new_id = uuid4()
+    request_id = str(uuid4())
+
+    async with database.connection() as conn:
+        async with conn.transaction():
+            old = await conn.fetchrow(
+                """
+                SELECT m.*, coalesce(v.new_status, m.verification) AS effective_verification
+                FROM memory_items m
+                LEFT JOIN LATERAL (
+                    SELECT new_status FROM record_verification_events
+                    WHERE source_type = 'MEMORY' AND source_id = m.id
+                    ORDER BY occurred_at DESC LIMIT 1
+                ) v ON true
+                WHERE m.id = $1
+                FOR UPDATE OF m
+                """,
+                previous_id,
+            )
+            if old is None:
+                raise HTTPException(status_code=404, detail="memory_not_found")
+            if old["partition"] != "GROWTH":
+                raise HTTPException(status_code=403, detail="foundation_revision_requires_bootstrap")
+            if old["owner_entity_id"] != request.owner_entity_id:
+                raise HTTPException(status_code=403, detail="memory_owner_mismatch")
+            if old["domain"] != request.domain:
+                raise HTTPException(status_code=409, detail="revision_domain_mismatch")
+            if old["effective_verification"] in {"SUPERSEDED", "REJECTED", "DISPUTED"}:
+                raise HTTPException(status_code=409, detail="memory_revision_not_active")
+
+            existing = await conn.fetchrow(
+                """
+                SELECT id, verification, recorded_at, request_hash
+                FROM memory_items
+                WHERE owner_entity_id = $1 AND idempotency_key = $2
+                """,
+                request.owner_entity_id, request.idempotency_key,
+            )
+            if existing:
+                if existing["request_hash"] != request_hash or existing["supersedes_id"] != previous_id:
+                    raise HTTPException(status_code=409, detail="idempotency_key_payload_mismatch")
+                return CreatedRecordResponse(
+                    id=existing["id"], verification=existing["verification"],
+                    partition="GROWTH", created_at=existing["recorded_at"],
+                )
+
+            participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
+            await _ensure_entities_exist(conn, participants)
+            row = await conn.fetchrow(
+                """
+                INSERT INTO memory_items (
+                    id, owner_entity_id, memory_type, domain, title, summary, content,
+                    event_precision, event_start, event_end, clarity, importance,
+                    emotional_context, participants, partition, visibility, verification,
+                    confidence, source_type, source_ref, created_by, idempotency_key,
+                    request_hash, revision, supersedes_id, life_stage, life_track,
+                    event_category, age_start_month, age_end_month, mutability
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,
+                    'GROWTH',$15,$16,$17,'PLUGIN_EVENT',$18,$19,$20,$21,
+                    $22,$23,$24,$25,$26,$27,$28,'APPEND_ONLY'
+                )
+                RETURNING id, recorded_at
+                """,
+                new_id, request.owner_entity_id, request.memory_type, request.domain,
+                request.title, request.summary, request.content, request.event_precision,
+                request.event_start, request.event_end, request.clarity, request.importance,
+                json.dumps(request.emotional_context), participants, request.visibility,
+                request.verification, request.confidence, request.source_ref, principal.id,
+                request.idempotency_key, request_hash, old["revision"] + 1, previous_id,
+                request.life_stage, request.life_track, request.event_category,
+                request.age_start_month, request.age_end_month,
+            )
+            await conn.execute(
+                """
+                INSERT INTO retrieval_documents (
+                    source_type, source_id, domain, title, body, partition, visibility,
+                    verification, source_ref, entity_ids, valid_from, valid_to,
+                    confidence, mutability, life_stage, life_track, event_category,
+                    age_start_month, age_end_month
+                ) VALUES ('MEMORY',$1,$2,$3,$4,'GROWTH',$5,$6,$7,$8,$9,$10,$11,
+                          'APPEND_ONLY',$12,$13,$14,$15,$16)
+                """,
+                new_id, request.domain, request.title or request.memory_type,
+                " ".join([request.summary, request.content]).strip(),
+                request.visibility, request.verification, request.source_ref,
+                participants, request.event_start, request.event_end, request.confidence,
+                request.life_stage, request.life_track, request.event_category,
+                request.age_start_month, request.age_end_month,
+            )
+            await conn.execute(
+                """
+                INSERT INTO record_verification_events(
+                    source_type, source_id, previous_status, new_status,
+                    actor_id, reason, source_ref
+                ) VALUES ('MEMORY',$1,$2,'SUPERSEDED',$3,$4,$5)
+                """,
+                previous_id, old["effective_verification"], principal.id,
+                f"Superseded by memory revision {new_id}", request.source_ref,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, request_id, metadata)
+                VALUES ($1,'REVISE','MEMORY',$2,'ALLOW',$3,$4::jsonb)
+                """,
+                principal.id, str(new_id), request_id,
+                json.dumps({"supersedes_id": str(previous_id), "revision": old["revision"] + 1}),
+            )
+
+    return CreatedRecordResponse(
+        id=row["id"], verification=request.verification, partition="GROWTH",
+        created_at=row["recorded_at"],
+    )
