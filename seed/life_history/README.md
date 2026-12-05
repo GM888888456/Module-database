@@ -24,3 +24,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 
 - `shen_xinmo_timeline_0_25.json` v4 adds a 9,496-day calendar index from the confirmed birth date (2001-05-20) through the day before age 26 (2027-05-19). It does not create personal events for empty dates.
 - `migrations/028_life_history_daily_calendar.sql` stores daily date slots, links dated events without duplicating them, and separates source-verified public holidays/school calendars from the subject's actual participation. Calendar periods remain unverified until supported by official or institutional sources.
+
+- `shen_xinmo_calendar_sources.json` registers official Chinese statutory-holiday sources, Japan's Cabinet Office holiday history, and the relevant Guizhou/Japan institutional calendar scopes. The bootstrap stores the source catalog only; holiday and school-break dates remain unimported until each dated record has a verifiable source.
