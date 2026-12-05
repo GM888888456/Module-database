@@ -630,7 +630,7 @@ async def test_memory_revision_waits_for_confirmation_then_supersedes_ancestor()
                     id, entity_type, canonical_name, partition, visibility,
                     verification, source_type, mutability
                 ) VALUES ($1,'PERSON',$2,'GROWTH','PRIVATE',
-                          'CONFIRMED_BY_USER','INTEGRATION_TEST','APPEND_ONLY')
+                          'UNCONFIRMED','INTEGRATION_TEST','APPEND_ONLY')
                 """,
                 owner_id,
                 f"revision-owner-{uuid4()}",
