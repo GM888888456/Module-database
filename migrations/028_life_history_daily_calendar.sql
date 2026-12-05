@@ -1,5 +1,5 @@
--- Daily-resolution calendar layer for Shen Xinmo's first 25 years.
--- Calendar dates are structural slots, not claims about personal attendance or activities.
+-- Daily-resolution calendar layer for Shen Xinmo's confirmed memory window.
+-- The seed controls the inclusive cutoff; calendar dates are not claims about personal activities.
 CREATE TABLE life_history_calendar_days (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     owner_entity_id uuid NOT NULL REFERENCES entities(id),
