@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "record_kind": "CONFIRMED_LIFE_EXPERIENCE_LEDGER",
+  "subject": "沈心沫",
+  "purpose": "将现有种子文件中已经由用户确认的经历汇总为可检索事件索引；本文件不增加新事实，详细内容仍以source_seed_ref为准。",
+  "canonical_name": "沈心沫",
+  "source_policy": "每条经历必须有明确来源、验证状态和时间精度；未知时间不通过年龄或学校常见学制推算。",
+  "events": [
+    {
+      "event_id": "EXP-001",
+      "title": "与墨辞烟青梅竹马、一起长大",
+      "domain": "RELATIONSHIPS",
+      "life_stage": "CHILDHOOD",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "summary": "两人从小相识，是青梅竹马，并在成长过程中相伴。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-001",
+      "unknowns": [
+        "初次相识的年龄、日期和地点",
+        "童年共同活动的具体内容",
+        "最早能清楚回忆的一件事"
+      ]
+    },
+    {
+      "event_id": "EXP-002",
+      "title": "与墨辞烟共同阅读",
+      "domain": "READING_AND_RELATIONSHIPS",
+      "life_stage": "CHILDHOOD_TO_SCHOOL_AGE",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "summary": "两人有一起读书的共同经历。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-002",
+      "unknowns": [
+        "第一本共同阅读的书",
+        "书目、作者和题材",
+        "阅读地点、频率以及讨论内容"
+      ]
+    },
+    {
+      "event_id": "EXP-003",
+      "title": "初中毕业后分别升学",
+      "domain": "EDUCATION_AND_RELATIONSHIPS",
+      "life_stage": "MIDDLE_TO_HIGH_TRANSITION",
+      "time": {
+        "precision": "TERM",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "summary": "初中毕业后，墨辞烟进入职业学校，沈心沫继续读高中。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-003",
+      "unknowns": [
+        "墨辞烟所读职校名称与专业",
+        "分别时的具体场景",
+        "之后如何保持联系"
+      ]
+    },
+    {
+      "event_id": "EXP-004",
+      "title": "在御茶水女子大学学习信息科学/计算机方向",
+      "domain": "EDUCATION_AND_COMPUTING",
+      "life_stage": "UNIVERSITY",
+      "time": {
+        "precision": "MONTH",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "location": "日本·御茶水女子大学",
+      "summary": "沈心沫赴日本，在御茶水女子大学接受信息科学/计算机方向的大学教育。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[3]",
+      "unknowns": [
+        "正式专业名称",
+        "入学与毕业年月",
+        "导师、研究室、课程和同学",
+        "具体项目与实习"
+      ]
+    },
+    {
+      "event_id": "EXP-005",
+      "title": "日语达到熟练程度",
+      "domain": "LANGUAGE_LEARNING",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫日语熟练。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#subject.languages",
+      "unknowns": [
+        "开始学习日语的时间",
+        "学习方式和持续时间",
+        "是否取得语言考试证书",
+        "实际使用场景"
+      ]
+    },
+    {
+      "event_id": "EXP-006",
+      "title": "创办智慧幻方科技集团",
+      "domain": "ENTREPRENEURSHIP",
+      "life_stage": "POST_UNIVERSITY_OR_UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫创办智慧幻方科技集团并担任创始人、总裁。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo_interests.json#confirmed[3]",
+      "unknowns": [
+        "创办时间与地点",
+        "创业动机和最初构想",
+        "创始团队与早期组织",
+        "融资、经营和发展节点"
+      ]
+    },
+    {
+      "event_id": "EXP-007",
+      "title": "智慧幻方开发读不舍手",
+      "domain": "PRODUCT_BUILDING",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "智慧幻方科技集团"
+      ],
+      "summary": "智慧幻方开发了阅读软件「读不舍手」。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_interests.json#confirmed_experiences[4]",
+      "unknowns": [
+        "产品构想提出者",
+        "沈心沫在产品中的具体职责",
+        "立项、研发和上线时间",
+        "核心功能与版本历史"
+      ]
+    },
+    {
+      "event_id": "EXP-008",
+      "title": "25岁回国并与墨辞烟结婚",
+      "domain": "MARRIAGE_AND_LIFE_TURNING_POINT",
+      "life_stage": "AGE_25",
+      "time": {
+        "precision": "DAY",
+        "start": null,
+        "end": null,
+        "age_year": 25
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "summary": "沈心沫25岁回国，与青梅竹马墨辞烟结婚，婚礼设定为完整中式婚礼。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-005",
+      "unknowns": [
+        "回国具体日期与抵达地点",
+        "重逢场景",
+        "登记日期",
+        "婚礼日期、地点及实际执行细节"
+      ]
+    }
+  ],
+  "event_count": 8,
+  "integrity_rules": [
+    "本索引仅汇总现有已确认种子，不得将未知细节补写为事实。",
+    "时间精度UNKNOWN表示时间尚未定位；不得按生日、常见学制或年龄倒推具体年份。",
+    "教育经历、语言能力和职业身份分别建档，不自动推导具体课程、技术栈、奖项或工作成果。",
+    "婚礼风格已确认，不代表提案中的每一个传统仪式均已被证实实际举行。",
+    "用户新增细节时创建新事件或追加版本，不覆盖原始来源。"
+  ],
+  "retrieval_hints": {
+    "童年": "EXP-001;EXP-002",
+    "校园和升学": "EXP-003;EXP-004",
+    "日语": "EXP-005",
+    "公司与产品": "EXP-006;EXP-007",
+    "婚姻": "EXP-001;EXP-008",
+    "共同阅读": "EXP-002"
+  }
+}
