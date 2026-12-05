@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_kind": "FAMILY_AND_VILLAGE_KINSHIP_CAPTURE_MODEL",
   "subject": "沈心沫",
   "purpose": "建立三代直系、父系/母系旁系、姻亲与村庄社会关系的可审计关系图；空节点是待采集位置，不代表亲属不存在。",
@@ -177,8 +177,248 @@
     "PARTIAL": "只确认家庭结构或部分成员",
     "SOURCED": "有来源但未由用户确认",
     "USER_CONFIRMED": "用户明确确认",
-    "DISPUTED": "关系版本冲突"
+    "DISPUTED": "关系版本冲突",
+    "NOT_APPLICABLE": "仅在有明确事实证明该关系/事件不适用时使用；不能用来表示尚未查明。",
+    "SUPERSEDED": "旧版本被用户后续修正替代，保留历史记录和替代指针。"
   },
   "initial_graph_status": "PARTIAL",
-  "initial_graph_note": "当前只确认普通家庭、独生女、土家族和家乡；父母、四位祖辈、旁系亲属及村庄亲缘网络尚无可确认姓名和具体关系记录。"
+  "initial_graph_note": "当前只确认普通家庭、独生女、土家族和家乡；父母、四位祖辈、旁系亲属及村庄亲缘网络尚无可确认姓名和具体关系记录。 v2增加节点身份解析、三代亲属槽位、村庄关系类别、家庭事件与称谓采集合同；所有未提供姓名和亲缘数量仍为UNKNOWN。",
+  "entity_contract": {
+    "entity_id": "稳定 UUID；同一自然人跨称谓合并前必须人工确认身份",
+    "canonical_name": "未知时为 null，不用关系称谓冒充姓名",
+    "aliases": [
+      "乳名",
+      "学名",
+      "婚后称谓",
+      "方言称呼",
+      "家中排行称呼"
+    ],
+    "identity_resolution": [
+      "姓名相同不代表同一人",
+      "称谓相同不代表同一人",
+      "未确认身份时保留独立候选，不合并节点"
+    ],
+    "privacy_fields": [
+      "出生日期",
+      "联系方式",
+      "住址",
+      "健康",
+      "财务",
+      "家庭冲突"
+    ],
+    "required_provenance": [
+      "verification",
+      "source_ref",
+      "recorded_at",
+      "recorded_by",
+      "revision"
+    ],
+    "visibility_default": "PRIVATE"
+  },
+  "family_slot_catalog": [
+    {
+      "slot_id": "SELF",
+      "relation": "本人",
+      "lineage_side": "SELF",
+      "existence_status": "USER_CONFIRMED",
+      "name_status": "USER_CONFIRMED",
+      "cardinality": "1"
+    },
+    {
+      "slot_id": "FATHER",
+      "relation": "父亲",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "MOTHER",
+      "relation": "母亲",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "PATERNAL_GRANDFATHER",
+      "relation": "祖父",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "PATERNAL_GRANDMOTHER",
+      "relation": "祖母",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "MATERNAL_GRANDFATHER",
+      "relation": "外祖父",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "MATERNAL_GRANDMOTHER",
+      "relation": "外祖母",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "SIBLINGS",
+      "relation": "兄弟姐妹",
+      "lineage_side": "NUCLEAR_FAMILY",
+      "existence_status": "NOT_APPLICABLE",
+      "name_status": "NOT_APPLICABLE",
+      "cardinality": "0",
+      "evidence_ref": "conversation:2026-12-04",
+      "note": "独生女为用户确认事实"
+    },
+    {
+      "slot_id": "PATERNAL_AUNTS_UNCLES",
+      "relation": "伯父叔父姑母",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    },
+    {
+      "slot_id": "MATERNAL_AUNTS_UNCLES",
+      "relation": "舅舅姨妈",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    },
+    {
+      "slot_id": "PATERNAL_COUSINS",
+      "relation": "堂兄弟姐妹",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    },
+    {
+      "slot_id": "MATERNAL_COUSINS",
+      "relation": "表兄弟姐妹",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    },
+    {
+      "slot_id": "SPOUSE",
+      "relation": "丈夫",
+      "lineage_side": "AFFINAL",
+      "existence_status": "USER_CONFIRMED",
+      "name_status": "USER_CONFIRMED",
+      "cardinality": "1",
+      "canonical_name": "墨辞烟"
+    },
+    {
+      "slot_id": "SPOUSE_PARENTS",
+      "relation": "公公婆婆",
+      "lineage_side": "AFFINAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    }
+  ],
+  "village_person_categories": [
+    {
+      "category": "NEIGHBOR",
+      "meaning": "邻居及相邻家庭",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "CHILDHOOD_PLAYMATE",
+      "meaning": "童年玩伴",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "SAME_VILLAGE_KIN",
+      "meaning": "同村亲戚或同宗亲缘",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "FREQUENT_VISITOR",
+      "meaning": "经常串门、互相帮忙的人家",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "FESTIVAL_CONTACT",
+      "meaning": "节庆、赶集、红白事中往来的人",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "SCHOOL_ROUTE_CONTACT",
+      "meaning": "上学路上或同路的熟人",
+      "status": "UNKNOWN"
+    }
+  ],
+  "family_event_record_contract": {
+    "required": [
+      "event_id",
+      "event_type",
+      "time_precision",
+      "time_anchor",
+      "participants",
+      "location_ref",
+      "description",
+      "verification",
+      "source_ref",
+      "visibility"
+    ],
+    "optional": [
+      "first_person_recollection",
+      "sensory_details",
+      "family_role_context",
+      "emotional_context",
+      "before_after",
+      "artifacts",
+      "related_event_ids"
+    ],
+    "event_types": [
+      "BIRTH_AND_CARE",
+      "HOUSEHOLD_CHANGE",
+      "FAMILY_GATHERING",
+      "FESTIVAL",
+      "KINSHIP_VISIT",
+      "HELP_AND_SUPPORT",
+      "DISAGREEMENT_AND_RECONCILIATION",
+      "ELDER_STORY",
+      "WORK_AND_LIVELIHOOD",
+      "MARRIAGE_AND_AFFINITY"
+    ],
+    "rules": [
+      "不得从民族、籍贯或普通家庭推断具体家庭仪式和生活条件",
+      "亲属关系与亲疏程度分开记录",
+      "某次探亲不能推断为固定往来习惯",
+      "家族故事须标记讲述者，不将转述冒充亲历",
+      "无联系、失联、去世、关系疏远必须有明确证据，不可用UNKNOWN替代"
+    ]
+  },
+  "kinship_term_capture": {
+    "fields": [
+      "原始称呼",
+      "普通话对应称谓",
+      "方言/土家语表达",
+      "称呼对象",
+      "使用者",
+      "使用场景",
+      "是否因排行/年龄变化",
+      "source_ref",
+      "verification"
+    ],
+    "status": "UNKNOWN",
+    "note": "贾村地域与土家族身份已确认，但具体方言词汇、亲属称呼和本人使用方式未知。"
+  }
 }
