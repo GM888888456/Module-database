@@ -72,3 +72,21 @@ def test_family_event_ledger_preserves_project_knowledge_and_subject_viewpoint()
         assert event["learned_at"] == "2026-12-05"
         assert event["recorded_at"] == "2026-12-05"
         assert event["source_person_ref"] is None
+
+def test_direct_contact_links_only_reference_events_with_person_as_participant():
+    contacts = json.loads((LIFE / "family_member_contact_familiarity_ledger.json").read_text(encoding="utf-8"))
+    events = json.loads((LIFE / "family_interaction_event_ledger_model.json").read_text(encoding="utf-8"))
+    event_by_id = {item["event_id"]: item for item in events["known_event_records"]}
+
+    for profile in contacts["member_contact_profiles"]:
+        for event_ref in profile["linked_event_refs"]:
+            assert event_ref in event_by_id
+            assert profile["person_ref"] in event_by_id[event_ref]["participant_person_refs"]
+
+    for person_ref in (
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+    ):
+        profile = next(item for item in contacts["member_contact_profiles"] if item["person_ref"] == person_ref)
+        assert profile["linked_event_refs"] == ["FAM-EVT-003"]
+        assert profile["linked_fact_refs"] == ["FAM-FACT-008"]
