@@ -196,6 +196,7 @@ def test_local_document_import_and_search_routes_are_registered():
     assert "/v1/knowledge/local-terms" in paths
     assert "/v1/knowledge/local-documents/{document_id}" in paths
     assert "/v1/knowledge/local-documents/{document_id}/chunks" in paths
+    assert "/v1/knowledge/local-documents/{document_id}/download" in paths
 
 
 def test_local_document_ingestion_is_deterministic_and_does_not_need_an_llm():
@@ -306,3 +307,13 @@ def test_chinese_query_segmentation_runs_locally_without_model_services():
     assert "jieba.cut_for_search" in parser
     assert "HMM=False" in parser
     assert "httpx" not in parser
+
+
+
+def test_original_document_download_enforces_visibility_and_domain():
+    source = (ROOT / "src/amo_data/local_knowledge_routes.py").read_text(encoding="utf-8")
+    endpoint = source[source.index('@router.get("/local-documents/{document_id}/download")'):]
+    assert "original_bytes" in endpoint
+    assert "resolve_read_visibility" in endpoint
+    assert "require_domain_scope" in endpoint
+    assert "Content-Disposition" in endpoint
