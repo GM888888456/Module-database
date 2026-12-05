@@ -59,3 +59,6 @@ The API exposes scoped endpoints for acquisition routes, source registration, wo
 The seed contains acquisition guidance only, not an invented world encyclopedia or autobiographical travel history. Acquired sources, claims and concepts are added incrementally with jurisdiction, time applicability and provenance. The LLM must synthesize evidence in its own voice, separate fact from inference and interpretation, preserve uncertainty, and never turn knowledge about a place into a claim of personal experience.
 
 This branch is still a development draft. CI and PostgreSQL 16 migration validation are required before any production migration or Terminal runtime integration.
+
+
+Runtime reading and own-voice synthesis are specified in `docs/KNOWLEDGE_LEARNING_PROTOCOL.md`. The Terminal orchestrator must follow this protocol when it searches, reads, extracts evidence, reconciles disagreement, performs teach-back and writes a learner interpretation.
