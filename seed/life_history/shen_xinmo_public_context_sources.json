@@ -19,7 +19,7 @@
       "url": "https://www.ocha.ac.jp/reiki/reiki_honbun/x243RG00000001.html",
       "source_date": "2026-04-01施行版（网页含历次附则）",
       "accessed_at": "2026-12-05",
-      "acquisition_channel": "WEB_PAGE_READ",
+      "acquisition_channel": "WEB_SEARCH",
       "perspective": "PUBLIC_INFORMATION",
       "reliability_band": "HIGH",
       "claim_scope": "大学现行制度背景",
@@ -39,7 +39,8 @@
         20,
         53,
         71
-      ]
+      ],
+      "retrieval_method": "SEARCH_RESULT_OPENED_AND_FULL_PAGE_READ"
     },
     {
       "source_id": "PUB-OCHA-INFORMATION-SCIENCE",
@@ -49,7 +50,7 @@
       "url": "https://www.sci.ocha.ac.jp/ug/is/gakkamenu/dept.html",
       "source_date": "2023-02-24更新",
       "accessed_at": "2026-12-05",
-      "acquisition_channel": "WEB_PAGE_READ",
+      "acquisition_channel": "WEB_SEARCH",
       "perspective": "PUBLIC_INFORMATION",
       "reliability_band": "HIGH",
       "claim_scope": "御茶水女子大学信息科学科的公开学科与课程背景",
@@ -74,7 +75,8 @@
         81,
         90,
         91
-      ]
+      ],
+      "retrieval_method": "SEARCH_RESULT_OPENED_AND_FULL_PAGE_READ"
     },
     {
       "source_id": "PUB-TONGREN-FIRST-HIGH-SCHOOL",
@@ -84,7 +86,7 @@
       "url": "https://www.tongren.gov.cn/2023/0517/299994.shtml",
       "source_date": "2023-05-17",
       "accessed_at": "2026-12-05",
-      "acquisition_channel": "WEB_PAGE_READ",
+      "acquisition_channel": "WEB_SEARCH",
       "perspective": "PUBLIC_INFORMATION",
       "reliability_band": "HIGH",
       "claim_scope": "贵州省铜仁第一中学的校史与公开校友活动",
@@ -106,7 +108,8 @@
         35,
         38,
         40
-      ]
+      ],
+      "retrieval_method": "SEARCH_RESULT_OPENED_AND_FULL_PAGE_READ"
     },
     {
       "source_id": "PUB-TONGREN-FIRST-HIGH-SCHOOL-EDUCATION-REPORT",
@@ -116,7 +119,7 @@
       "url": "https://gzjyb.eyesnews.cn/html/2024-12/24/content_72813.htm",
       "source_date": "2024-12-24",
       "accessed_at": "2026-12-05",
-      "acquisition_channel": "WEB_PAGE_READ",
+      "acquisition_channel": "WEB_SEARCH",
       "perspective": "PUBLIC_INFORMATION",
       "reliability_band": "MEDIUM",
       "claim_scope": "铜仁一中近年公开介绍的校园教育活动与育人项目",
@@ -137,7 +140,8 @@
         35,
         38,
         40
-      ]
+      ],
+      "retrieval_method": "SEARCH_RESULT_OPENED_AND_FULL_PAGE_READ"
     }
   ],
   "unresolved_public_research": [
