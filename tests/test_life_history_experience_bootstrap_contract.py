@@ -82,7 +82,7 @@ def test_pre_primary_capture_matrix_has_complete_unknown_evidence_grid():
     assert len(matrix["periods"]) == 6
     assert len(matrix["domain_catalog"]) == 19
     assert len(cells) == matrix["coverage"]["capture_cells"] == 114
-    assert sum(len(cell["dimensions"]) for cell in cells) == 570
+    assert sum(len(cell["dimensions"]) for cell in cells) == 720
     assert matrix["completeness"]["unknown_cells"] == 114
     assert all(cell["status"] == "UNKNOWN" and not cell["facts"] and not cell["source_refs"] for cell in cells)
 
@@ -107,7 +107,7 @@ def test_reference_indexes_preserve_canonical_facts_dedup_and_capture_contracts(
         "shen_xinmo_school_network.json",
     ):
         assert name in bootstrap
-    assert "canonical registry must contain sixteen event facts and three context-only facts" in bootstrap
+    assert "canonical registry must contain twenty-three event facts and three context-only facts" in bootstrap
     assert "event dedup map references an unknown event" in bootstrap
     assert "event dedup map must retain five reviewed relation groups" in bootstrap
     assert "life_history_reference_indexes" in bootstrap
