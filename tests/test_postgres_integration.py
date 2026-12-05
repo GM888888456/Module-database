@@ -16,7 +16,7 @@ async def test_migration_ledger_and_foundation_guards():
     owner = await asyncpg.connect(OWNER_DSN)
     try:
         versions = await runtime.fetchval("SELECT count(*) FROM schema_migrations")
-        assert versions == 13
+        assert versions == 14
 
         growth_id = await runtime.fetchval(
             """
@@ -559,3 +559,19 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert retrieval_count >= 20
     finally:
         await owner.close()
+
+
+def test_memory_revision_contract_is_append_only_and_source_bound():
+    from pathlib import Path
+
+    root = Path(__file__).parents[1]
+    migration = (root / "migrations" / "014_memory_revision_lifecycle.sql").read_text()
+    route = (root / "src" / "amo_data" / "write_routes.py").read_text()
+    assert "'SUPERSEDED'" in migration
+    assert "uq_memory_single_successor" in migration
+    assert '@router.post("/memories/{memory_id}/revisions"' in route
+    assert "revision_source_ref_required" in route
+    assert "memory_owner_mismatch" in route
+    assert "memory_revision_not_active" in route
+    assert "old[\"revision\"] + 1" in route
+    assert "Superseded by memory revision" in route
