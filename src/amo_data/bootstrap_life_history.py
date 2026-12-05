@@ -1198,7 +1198,8 @@ async def _bootstrap_experience_ledger(
             SELECT id, title, narrative, domain, precision, start_at, end_at, time_label,
                    participants, details, life_stage, life_track, event_category,
                    age_start_month, age_end_month, partition, visibility, verification,
-                   source_type, source_ref, clarity
+                   source_type, source_ref, clarity, time_zone, time_source,
+                   time_confidence, location_label, location_precision
             FROM timeline_events
             WHERE owner_entity_id = $1 AND source_type = 'USER_SUPPLIED_CANON'
               AND details->>'seed_event_id' = $2
@@ -1213,6 +1214,11 @@ async def _bootstrap_experience_ledger(
             "start_at": start_at,
             "end_at": end_at,
             "time_label": time_label,
+            "time_zone": None,
+            "time_source": "USER_STATEMENT",
+            "time_confidence": None,
+            "location_label": event.get("location"),
+            "location_precision": event.get("location_precision", "UNKNOWN"),
             "participants": participant_ids,
             "details": details,
             "life_stage": event.get("life_stage", "UNKNOWN"),
@@ -1241,18 +1247,20 @@ async def _bootstrap_experience_ledger(
                 """
                 INSERT INTO timeline_events(
                     id, owner_entity_id, title, narrative, domain, precision,
-                    start_at, end_at, time_label, clarity, partition, visibility,
+                    start_at, end_at, time_label, time_zone, time_source, time_confidence,
+                    location_label, location_precision, clarity, partition, visibility,
                     verification, confidence, source_type, source_ref, participants,
                     details, life_stage, life_track, event_category, age_start_month,
                     age_end_month
                 ) VALUES (
-                    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,NULL,$14,$15,
-                    $16,$17::jsonb,$18,$19,$20,$21,$22
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,NULL,'USER_STATEMENT',NULL,$10,$11,
+                    $12,$13,$14,NULL,$15,$16,$17,$18,$19::jsonb,$20,$21,$22,$23,$24
                 )
                 """,
                 event_id, owner_id, expected_event["title"], expected_event["narrative"],
                 expected_event["domain"], expected_event["precision"],
                 expected_event["start_at"], expected_event["end_at"], expected_event["time_label"],
+                expected_event["location_label"], expected_event["location_precision"],
                 expected_event["clarity"], expected_event["partition"], expected_event["visibility"],
                 expected_event["verification"], expected_event["source_type"],
                 expected_event["source_ref"], expected_event["participants"], _dump(details),
