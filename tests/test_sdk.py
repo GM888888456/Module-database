@@ -273,7 +273,7 @@ async def test_sdk_imports_and_searches_local_documents_without_remote_retrieval
         return httpx.Response(200, json={
             "items": [{"document_id": "doc-1", "content": "重庆位于中国西南地区", "page_start": None}],
             "count": 1,
-            "retrieval": "LOCAL_POSTGRES_FTS_TRIGRAM",
+            "retrieval": "LOCAL_POSTGRES_FTS_TRIGRAM_JIEBA_LEXICON",
             "llm_calls": 0,
             "remote_fetches": 0,
         })
@@ -293,7 +293,7 @@ async def test_sdk_imports_and_searches_local_documents_without_remote_retrieval
         found = await client.search_local_documents("重庆", "world.geography")
 
     assert imported["llm_calls"] == 0
-    assert found["retrieval"] == "LOCAL_POSTGRES_FTS_TRIGRAM"
+    assert found["retrieval"] == "LOCAL_POSTGRES_FTS_TRIGRAM_JIEBA_LEXICON"
     assert found["remote_fetches"] == 0
     assert len(requests) == 2
 
