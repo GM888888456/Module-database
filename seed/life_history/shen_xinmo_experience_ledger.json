@@ -1635,7 +1635,7 @@
     },
     {
       "event_id": "EXP-017",
-      "title": "0–5岁主要由爷爷奶奶照顾",
+      "title": "0–5岁主要由父系祖父母照顾",
       "domain": "FAMILY_CARE_AND_UPBRINGING",
       "life_stage": "EARLY_CHILDHOOD",
       "time": {
@@ -1647,21 +1647,22 @@
       },
       "participants": [
         "沈心沫",
-        "爷爷（身份待解析）",
-        "奶奶（身份待解析）"
+        "爷爷（父系祖父，姓名待确认）",
+        "奶奶（父系祖母，姓名待确认）"
       ],
-      "summary": "沈心沫在0–5岁阶段主要由爷爷和奶奶照顾。具体由哪一位负责哪些日常事务、是否始终同住以及照料安排是否发生变化，尚未确认。",
+      "summary": "沈心沫在0–5岁阶段主要由父亲这一方的爷爷和奶奶照顾。母亲这一方的长辈称为外公、外婆；目前只确认爷爷奶奶承担主要照料，外公外婆是否参与照料、接触频率及具体安排尚未确认。是否同住、日常分工和阶段变化也尚未确认。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05",
       "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-CARE-001",
       "unknowns": [
-        "爷爷奶奶的姓名、身份及称谓对应关系",
+        "爷爷奶奶的姓名及具体身份信息",
         "是否与爷爷奶奶长期同住",
-        "日常照料分工",
+        "爷爷与奶奶各自承担哪些日常照料事务",
         "照料期间是否有阶段性变化",
+        "外公外婆是否参与照料、接触频率及往来情况",
         "具体生活场景与最早记忆"
       ],
-      "revision": 1,
+      "revision": 2,
       "visibility": "PRIVATE",
       "first_person_recollection": {
         "status": "UNKNOWN",
@@ -1731,16 +1732,16 @@
           "source_ref": "conversation:2026-12-05"
         },
         {
-          "name": "爷爷（身份待解析）",
-          "role": "GRANDFATHER_CAREGIVER",
-          "involvement": "CARE_ROLE_CONFIRMED_IDENTITY_UNRESOLVED",
+          "name": "爷爷（父系祖父，姓名待确认）",
+          "role": "PATERNAL_GRANDFATHER_CAREGIVER",
+          "involvement": "PATERNAL_LINEAGE_AND_PRIMARY_CARE_ROLE_CONFIRMED_IDENTITY_UNRESOLVED",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         },
         {
-          "name": "奶奶（身份待解析）",
-          "role": "GRANDMOTHER_CAREGIVER",
-          "involvement": "CARE_ROLE_CONFIRMED_IDENTITY_UNRESOLVED",
+          "name": "奶奶（父系祖母，姓名待确认）",
+          "role": "PATERNAL_GRANDMOTHER_CAREGIVER",
+          "involvement": "PATERNAL_LINEAGE_AND_PRIMARY_CARE_ROLE_CONFIRMED_IDENTITY_UNRESOLVED",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         }
@@ -2109,5 +2110,24 @@
       "EXP-008"
     ],
     "rule": "EXP-008仅为25岁回国与结婚的合并摘要；EXP-015和EXP-016分别表示回国、结婚两个独立节点。统计事件链时应优先使用独立节点，不把摘要再次计为一次新发生事件。"
+  },
+  "family_lineage_terminology": {
+    "subject": "沈心沫",
+    "paternal_grandparents": {
+      "grandfather_term": "爷爷",
+      "grandmother_term": "奶奶",
+      "lineage": "父亲一方",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05"
+    },
+    "maternal_grandparents": {
+      "grandfather_term": "外公",
+      "grandmother_term": "外婆",
+      "lineage": "母亲一方",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05"
+    },
+    "caregiving_fact_ref": "EXP-017",
+    "scope_rule": "只确认0–5岁主要照料者为父系爷爷奶奶；不据此推断外公外婆未参与、是否同住或父母返乡情况。"
   }
 }
