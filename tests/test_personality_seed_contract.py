@@ -9,8 +9,8 @@ def test_personality_and_voice_seed_preserves_user_confirmed_rules():
     assert seed["subject"] == "沈心沫"
     assert seed["partition"] == "FOUNDATION"
     assert seed["mutability"] == "IMMUTABLE"
-    assert seed["trait_count"] == 13
-    assert len(seed["traits"]) == 13
+    assert seed["trait_count"] == 14
+    assert len(seed["traits"]) == 14
     by_key = {item["key"]: item for item in seed["traits"]}
     assert by_key["protectiveness"]["value"]["qualification"] == "护短但不盲护；亲近的人做错事时也能指出问题。"
     assert by_key["private_mode_with_husband"]["value"]["spouse"] == "墨辞烟"
