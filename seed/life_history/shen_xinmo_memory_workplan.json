@@ -762,14 +762,14 @@
   "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。",
   "database_validation": {
     "branch": "feature/shen-xinmo-world-model-cognition",
-    "latest_migration": "036_life_history_participant_identity_integrity.sql",
-    "migration_count": 36,
+    "latest_migration": "038_life_history_source_identity_and_knowledge_scope.sql",
+    "migration_count": 38,
     "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
     "postgres_version": 16,
     "database_image": "pgvector/pgvector:pg16",
     "latest_ci_run_id": 47493002858,
     "latest_ci_commit": "db7ab2690e30517c72b37f468d88b90190166619",
-    "latest_ci_status": "PASSED",
+    "latest_ci_status": "NOT_RUN_BY_REQUEST_FOR_MIGRATIONS_037_038",
     "latest_test_result": {
       "passed": 349,
       "failed": 0,
@@ -786,6 +786,9 @@
     },
     "production_migration_status": "NOT_EXECUTED",
     "terminal_runtime_integration_status": "NOT_EXECUTED",
-    "note": "GitHub Actions在全新PostgreSQL 16 + pgvector环境验证迁移001–036、Python编译和349项测试通过；这不代表生产数据库已迁移或Terminal运行时已接入。"
+    "note": "CI历史基线仅验证迁移001–036及349项测试；迁移037–038为本轮新增工程修改，按用户要求不运行测试，等待运维在具备AstrBot/目标环境后统一验证。生产数据库与Terminal运行时均未执行迁移或接入。",
+    "latest_code_commit": "e1f2c51b8a13695c7c0c050e23f8ab570c7685d4",
+    "automated_test_execution": "NOT_RUN_BY_USER_INSTRUCTION",
+    "validated_for_latest_migrations": false
   }
 }
