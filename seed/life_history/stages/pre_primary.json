@@ -89,7 +89,7 @@
     {
       "anchor_id": "FACT-FAMILY-CARE-001",
       "kind": "CHILDHOOD_CAREGIVER_CONTEXT",
-      "fact": "沈心沫0–5岁主要由爷爷奶奶照顾。",
+      "fact": "沈心沫0–5岁主要由父亲一方的爷爷、奶奶照顾。",
       "time": {
         "precision": "AGE_RANGE",
         "start": "2001-05-20",
@@ -99,7 +99,7 @@
       "verification": "USER_CONFIRMED",
       "period_assignment": "AGE_0_TO_5_CONTEXT",
       "canonical_fact_ref": "FACT-FAMILY-CARE-001",
-      "note": "具体照料分工、同住情况、姓名和阶段变化尚未确认。"
+      "note": "已确认爷爷奶奶属于父系；母亲一方称外公、外婆。外公外婆是否参与照料、是否同住、具体照料分工和阶段变化尚未确认。"
     },
     {
       "anchor_id": "FACT-FAMILY-WORK-001",
