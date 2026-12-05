@@ -1537,6 +1537,12 @@ async def _bootstrap_public_context_sources(
         if not source_key or source_key in seen or not url or not source.get("claims"):
             raise RuntimeError("public context sources require unique IDs, URLs and claims")
         seen.add(source_key)
+        allowed_source_kinds = {"PERSON", "WEBSITE", "WEB_PAGE", "BOOK", "PAPER", "NEWS", "OFFICIAL_RECORD", "PHOTO", "VIDEO", "AUDIO", "CHAT", "EMAIL", "SOCIAL_POST", "DATABASE", "DIRECT_OBSERVATION", "PERSONAL_EXPERIENCE", "OTHER", "UNKNOWN"}
+        allowed_reliability = {"HIGH", "MEDIUM", "LOW", "UNKNOWN", "CONTESTED"}
+        if source.get("source_kind") not in allowed_source_kinds:
+            raise RuntimeError(f"unsupported public context source kind: {source_key}")
+        if source.get("reliability_band") not in allowed_reliability:
+            raise RuntimeError(f"unsupported public context reliability band: {source_key}")
         if source.get("acquisition_channel") != "WEB_PAGE_READ":
             raise RuntimeError(f"public context source must be a read webpage: {source_key}")
         stable_key = f"amo:public-context:{source_key}:v{source_seed.get('schema_version', 1)}"
