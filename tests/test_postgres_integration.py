@@ -1510,3 +1510,96 @@ async def test_temporal_event_relations_are_separate_from_causal_edges():
         assert causal_count == 1
     finally:
         await owner.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_memory_acquisition_knowledge_holder_and_source_identity_guards():
+    owner = await asyncpg.connect(OWNER_DSN)
+    suffix = uuid4().hex
+    try:
+        async def create_entity(kind: str, label: str):
+            return await owner.fetchval(
+                """
+                INSERT INTO entities(
+                    entity_type,canonical_name,partition,visibility,
+                    verification,source_type,mutability
+                ) VALUES ($1,$2,'GROWTH','PRIVATE','UNCONFIRMED',
+                          'INTEGRATION_TEST','APPEND_ONLY')
+                RETURNING id
+                """,
+                kind, f"{label}-{suffix}",
+            )
+
+        subject_id = await create_entity("PERSON", "memory-subject")
+        informant_id = await create_entity("PERSON", "memory-informant")
+        organization_id = await create_entity("ORGANIZATION", "memory-organization")
+
+        source_id = await owner.fetchval(
+            """
+            INSERT INTO life_history_knowledge_sources(
+                owner_entity_id,source_kind,source_entity_id,display_name,
+                verification,partition,visibility,mutability
+            ) VALUES ($1,'PERSON',$2,'integration informant',
+                      'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+            RETURNING id
+            """,
+            subject_id, informant_id,
+        )
+
+        acquisition_id = await owner.fetchval(
+            """
+            INSERT INTO life_history_memory_acquisitions(
+                owner_entity_id,source_id,acquisition_channel,perspective,
+                informant_entity_id,informant_role,knowledge_holder,
+                acquisition_context,verification,partition,visibility,mutability
+            ) VALUES ($1,$2,'TOLD_BY_PERSON','SECOND_HAND',$3,'FRIEND',
+                      'PROJECT','PROJECT_INGESTION','UNCONFIRMED',
+                      'GROWTH','PRIVATE','APPEND_ONLY')
+            RETURNING id
+            """,
+            subject_id, source_id, informant_id,
+        )
+        assert acquisition_id is not None
+
+        with pytest.raises(asyncpg.PostgresError, match="life_history_acquisition_knowledge_scope_check"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_memory_acquisitions(
+                    owner_entity_id,source_id,acquisition_channel,perspective,
+                    informant_entity_id,informant_role,knowledge_holder,
+                    acquisition_context,verification,partition,visibility,mutability
+                ) VALUES ($1,$2,'TOLD_BY_PERSON','SECOND_HAND',$3,'FRIEND',
+                          'PROJECT','SUBJECT_LEARNING','UNCONFIRMED',
+                          'GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, source_id, informant_id,
+            )
+
+        with pytest.raises(asyncpg.PostgresError, match="active PERSON entity"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_memory_acquisitions(
+                    owner_entity_id,source_id,acquisition_channel,perspective,
+                    informant_entity_id,informant_role,knowledge_holder,
+                    acquisition_context,verification,partition,visibility,mutability
+                ) VALUES ($1,$2,'TOLD_BY_PERSON','SECOND_HAND',$3,'ORGANIZATION',
+                          'PROJECT','PROJECT_INGESTION','UNCONFIRMED',
+                          'GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, source_id, organization_id,
+            )
+
+        with pytest.raises(asyncpg.PostgresError, match="PERSON knowledge source"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_knowledge_sources(
+                    owner_entity_id,source_kind,source_entity_id,display_name,
+                    verification,partition,visibility,mutability
+                ) VALUES ($1,'PERSON',$2,'invalid organization source',
+                          'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, organization_id,
+            )
+    finally:
+        await owner.close()
