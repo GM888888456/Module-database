@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_TEMPORAL_EVENT_ORCHESTRATION_GRAPH",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "PRE_PRIMARY",
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "birth_date": "2001-05-20",
+    "age_period_ref": "seed/life_history/stages/pre_primary.json",
+    "canonical_fact_registry_ref": "seed/life_history/canonical_fact_registry.json"
+  },
+  "purpose": "为0–5岁生命史提供多时间尺度、多人物、多事件并行/交替/嵌套及独立因果关系的统一编排层。此文件定义事件关系与检索结构，不复制其他领域事实，也不凭空增加个人经历。",
+  "design_principles": [
+    "事件节点是可引用的编排索引；具体事实仍由其领域唯一事实源保存。",
+    "时间关系、因果关系、参与者关系、状态变化是四类独立图边，不能互相代替。",
+    "同一时段允许多个事件并行；不强制将人生压成单线程流水账。",
+    "事件发生时间、信息获知时间、项目录入时间分别保存。",
+    "未知时间、未知人物、未知地点和未知因果保持UNKNOWN，不以推测填充。",
+    "事件发生先后、同时或相邻本身不构成因果证据。",
+    "同一事件跨多个领域时只保留一个canonical_event_id，其他领域通过引用关联。",
+    "周期性习惯、单次事件、持续状态、阶段性模式和重复事件序列严格区分。"
+  ],
+  "temporal_model": {
+    "calendar_systems": [
+      "GREGORIAN",
+      "CHINESE_LUNAR",
+      "LOCAL_TRADITIONAL_CALENDAR",
+      "UNKNOWN"
+    ],
+    "timezone_policy": "保存原始时区或UNKNOWN；无时区证据时不得默认补写事件所在地时区。",
+    "precision_levels": [
+      "EXACT_DATETIME",
+      "DATE",
+      "DATE_RANGE",
+      "MONTH",
+      "SEASON",
+      "YEAR",
+      "AGE_YEAR",
+      "SCHOOL_TERM",
+      "LIFE_STAGE",
+      "RELATIVE_ORDER_ONLY",
+      "UNKNOWN"
+    ],
+    "interval_semantics": [
+      "POINT",
+      "CLOSED_INTERVAL",
+      "OPEN_START_INTERVAL",
+      "OPEN_END_INTERVAL",
+      "RECURRING_INTERVAL",
+      "STATE_VALIDITY_INTERVAL",
+      "UNKNOWN"
+    ],
+    "required_time_axes": [
+      "event_time",
+      "acquired_time",
+      "recorded_time"
+    ],
+    "event_time_fields": [
+      "start",
+      "end",
+      "precision",
+      "calendar_system",
+      "timezone",
+      "raw_expression",
+      "normalized_expression",
+      "normalization_basis",
+      "uncertainty_note"
+    ],
+    "acquisition_time_fields": [
+      "first_known_at",
+      "latest_confirmed_at",
+      "acquisition_channel",
+      "informant_or_source_ref"
+    ],
+    "recorded_time_fields": [
+      "created_at",
+      "updated_at",
+      "recorded_by",
+      "recording_context"
+    ],
+    "relative_time_rules": [
+      "相对时间表达保留原文，并记录参照事件ID；无参照点时不换算绝对日期。",
+      "先后关系仅在来源明确支持时建立；时间区间重叠时不得强行排序。",
+      "只有年龄范围时允许映射到对应年龄年集合，不得任意分配到单一年槽。",
+      "事件跨年龄年边界时保留一个事件节点，并按区间与年龄槽建立多对多投影。",
+      "农历日期与公历日期转换必须记录历法、转换依据和来源；不确定则保留原始表达。"
+    ],
+    "age_year_windows": [
+      {
+        "age_year": 0,
+        "period_id": "PRE-00",
+        "start": "2001-05-20",
+        "end": "2002-05-19",
+        "boundary_rule": "生日周年区间；含首尾日期"
+      },
+      {
+        "age_year": 1,
+        "period_id": "PRE-01",
+        "start": "2002-05-20",
+        "end": "2003-05-19",
+        "boundary_rule": "生日周年区间；含首尾日期"
+      },
+      {
+        "age_year": 2,
+        "period_id": "PRE-02",
+        "start": "2003-05-20",
+        "end": "2004-05-19",
+        "boundary_rule": "生日周年区间；含首尾日期"
+      },
+      {
+        "age_year": 3,
+        "period_id": "PRE-03",
+        "start": "2004-05-20",
+        "end": "2005-05-19",
+        "boundary_rule": "生日周年区间；含首尾日期"
+      },
+      {
+        "age_year": 4,
+        "period_id": "PRE-04",
+        "start": "2005-05-20",
+        "end": "2006-05-19",
+        "boundary_rule": "生日周年区间；含首尾日期"
+      },
+      {
+        "age_year": 5,
+        "period_id": "PRE-05",
+        "start": "2006-05-20",
+        "end": "2007-05-19",
+        "boundary_rule": "生日周年区间；含首尾日期"
+      }
+    ]
+  },
+  "event_model": {
+    "node_id_pattern": "EVT-PRE-{stable_sequence}",
+    "node_identity_rule": "一个可辨识的实际事件/持续状态/重复模式只分配一个稳定ID；跨领域引用不得另建副本。",
+    "event_kinds": [
+      "SINGLE_EVENT",
+      "ONGOING_EPISODE",
+      "RECURRING_PATTERN",
+      "HABIT",
+      "LIFE_STAGE_PATTERN",
+      "TRANSITION",
+      "STATE",
+      "TASK_OR_ACTIVITY",
+      "EXPOSURE_OR_KNOWLEDGE",
+      "UNKNOWN_EVENT"
+    ],
+    "status_vocabulary": [
+      "UNKNOWN",
+      "UNRESOLVED_CANDIDATE",
+      "SUPPORTED",
+      "CONFIRMED",
+      "DISPUTED",
+      "REFUTED",
+      "NOT_APPLICABLE"
+    ],
+    "required_fields": [
+      "event_id",
+      "event_kind",
+      "status",
+      "event_time",
+      "acquired_time",
+      "recorded_time",
+      "participant_refs",
+      "location_ref",
+      "observable_description",
+      "source_evidence_refs",
+      "domain_refs",
+      "visibility"
+    ],
+    "optional_fields": [
+      "title",
+      "raw_narrative",
+      "subjective_accounts",
+      "observable_actions",
+      "outcomes",
+      "state_changes",
+      "recurrence_ref",
+      "parent_event_refs",
+      "child_event_refs",
+      "parallel_group_id",
+      "alternate_group_id",
+      "cause_edge_refs",
+      "related_event_refs",
+      "notes"
+    ],
+    "participant_model": {
+      "participant_ref_policy": "优先引用家庭网络/村庄社会网络已解析实体；未解析者使用事件局部匿名槽，不创建虚构人物实体。",
+      "roles": [
+        "SUBJECT",
+        "INITIATOR",
+        "RESPONDER",
+        "CAREGIVER",
+        "HELPER",
+        "OBSERVER",
+        "MEDIATOR",
+        "AFFECTED_PARTY",
+        "INFORMANT",
+        "UNKNOWN"
+      ],
+      "role_validity": "参与者角色具有事件级有效时间；同一人在不同事件中可有不同角色。",
+      "participant_fields": [
+        "entity_ref_or_anonymous_slot",
+        "role",
+        "role_validity",
+        "knowledge_holder",
+        "witness_role",
+        "evidence_refs"
+      ]
+    },
+    "location_model": {
+      "location_ref_policy": "引用已有地点实体或地点锚点；未解析地点使用匿名地点槽。",
+      "fields": [
+        "location_ref_or_anonymous_slot",
+        "location_role",
+        "validity_interval",
+        "evidence_refs"
+      ],
+      "rules": [
+        "同一人物在同一时间可处于不同活动场景，但地点关系必须有证据。",
+        "地点存在不证明主体到访。"
+      ]
+    },
+    "state_change_model": {
+      "dimensions": [
+        "relationship_state",
+        "living_condition",
+        "routine_state",
+        "skill_or_development_state",
+        "emotional_or_behavioral_observation",
+        "resource_or_task_state",
+        "other"
+      ],
+      "fields": [
+        "dimension",
+        "before_state",
+        "after_state",
+        "valid_from",
+        "observed_at",
+        "observer_or_source",
+        "evidence_refs",
+        "confidence",
+        "alternative_explanations"
+      ],
+      "rule": "状态变化必须记录观察时间和证据；不得从一次事件直接推断永久状态。"
+    }
+  },
+  "temporal_relation_graph": {
+    "relation_types": [
+      "BEFORE",
+      "AFTER",
+      "MEETS",
+      "OVERLAPS",
+      "STARTS",
+      "STARTED_BY",
+      "FINISHES",
+      "FINISHED_BY",
+      "DURING",
+      "CONTAINS",
+      "EQUALS",
+      "ALTERNATES_WITH",
+      "REPEATS",
+      "INTERRUPTS",
+      "RESUMES",
+      "CONCURRENT_WITH",
+      "UNKNOWN"
+    ],
+    "edge_fields": [
+      "from_event_id",
+      "relation",
+      "to_event_id",
+      "valid_time_basis",
+      "evidence_refs",
+      "confidence",
+      "note"
+    ],
+    "semantics": {
+      "BEFORE": "A的结束早于B开始，且时间证据足够。",
+      "MEETS": "A结束与B开始相接，不推断因果。",
+      "OVERLAPS": "两个事件区间部分重叠。",
+      "DURING": "A发生于B的时间区间内。",
+      "CONTAINS": "A的区间包含B。",
+      "ALTERNATES_WITH": "活动/事件在不同片段交替出现，需记录各片段。",
+      "REPEATS": "多个可辨识实例属于同一重复模式；保留实例与模式的区别。",
+      "INTERRUPTS": "一个事件/条件中断另一持续活动，需独立证据。",
+      "RESUMES": "先前活动在中断后恢复，不等于连续未中断。",
+      "CONCURRENT_WITH": "两个事件被证实同时发生，但无法或无需判断区间重叠细节。"
+    },
+    "constraints": [
+      "时间边不得自动生成CAUSES因果边。",
+      "UNKNOWN时间不得参与确定性排序。",
+      "互相矛盾的时间边必须标记DISPUTED并保留来源。",
+      "并行组只表示同时开展，不代表参与者或地点相同。",
+      "嵌套事件的父子结构不自动表示因果或从属关系。"
+    ]
+  },
+  "causal_relation_graph": {
+    "relation_types": [
+      "CAUSES",
+      "CONTRIBUTES_TO",
+      "ENABLES",
+      "PREVENTS",
+      "TRIGGERS",
+      "MAINTAINS",
+      "MEDIATES",
+      "CORRELATES_WITH",
+      "NO_CAUSAL_CLAIM",
+      "UNKNOWN"
+    ],
+    "edge_fields": [
+      "cause_event_id",
+      "relation",
+      "effect_event_id",
+      "proposed_mechanism",
+      "evidence_refs",
+      "confidence",
+      "temporal_compatibility",
+      "alternative_explanations",
+      "counter_evidence_refs",
+      "review_status"
+    ],
+    "minimum_evidence_policy": [
+      "建立CAUSES/TRIGGERS等因果边必须有支持机制的证据，而非仅时间先后。",
+      "CONTRIBUTES_TO允许多因素共同作用，但需明确不是唯一原因。",
+      "CORRELATES_WITH只表达关联，不得在检索摘要中改写为因果。",
+      "保留替代解释、反证和不确定性；证据不足时使用NO_CAUSAL_CLAIM或UNKNOWN。",
+      "因果方向不明确时不得双向补边。"
+    ]
+  },
+  "recurrence_and_routine_model": {
+    "pattern_fields": [
+      "pattern_id",
+      "pattern_kind",
+      "valid_interval",
+      "frequency_expression",
+      "frequency_precision",
+      "typical_duration",
+      "active_contexts",
+      "participants",
+      "exceptions",
+      "interruptions",
+      "resumption_refs",
+      "evidence_refs",
+      "status"
+    ],
+    "pattern_kinds": [
+      "DAILY_ROUTINE",
+      "WEEKLY_ROUTINE",
+      "SEASONAL_PATTERN",
+      "OCCASIONAL_PATTERN",
+      "REPEATED_EVENT_SERIES",
+      "HABIT",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "重复习惯需要多次观察或可靠转述，不由单次行为推断。",
+      "记录频率原文、观察窗口、样本次数和例外，不将偶发等同固定规律。",
+      "习惯可与多个独立事件并行，且可随阶段变化。",
+      "中断、暂停、恢复分别记录，不将间断误写为连续。",
+      "周期边界不清时保留开放区间或UNKNOWN。"
+    ]
+  },
+  "concurrency_and_workflow_model": {
+    "supported_patterns": [
+      "PARALLEL",
+      "ALTERNATING",
+      "NESTED",
+      "SEQUENTIAL",
+      "INTERRUPTED_THEN_RESUMED",
+      "RECURRING",
+      "OVERLAPPING_LONG_RUNNING",
+      "MULTI_ACTOR_INDEPENDENT"
+    ],
+    "fields": [
+      "group_id",
+      "pattern",
+      "member_event_ids",
+      "participant_scope",
+      "time_window",
+      "ordering_constraints",
+      "evidence_refs",
+      "confidence"
+    ],
+    "rules": [
+      "允许沈心沫参与一个事件时，其他人物同时开展独立事件。",
+      "允许一个长期活动包含多个子活动，且子活动之间并行或交替。",
+      "允许多个事件共用同一人物，但必须检查时间和参与者角色冲突。",
+      "同一人物同一时段出现于两个相距地点时触发冲突审查，不自动删除任一来源。",
+      "只有证据支持时才建立事件依赖；前置条件、资源依赖和因果关系分别记录。",
+      "事件切换、暂停、离场、返回和恢复是不同状态，不压缩为一个连续事件。"
+    ]
+  },
+  "evidence_and_knowledge_contract": {
+    "knowledge_holder": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "USER_SUPPLIED_ACCOUNT",
+      "INFERENCE"
+    ],
+    "witness_roles": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "evidence_fields": [
+      "evidence_id",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "original_witness",
+      "subject_witness_role",
+      "event_time_claim",
+      "acquired_time",
+      "recorded_time",
+      "source_ref",
+      "verification",
+      "confidence",
+      "visibility",
+      "content_hash_or_excerpt_ref"
+    ],
+    "rules": [
+      "主体本人知道的内容与Amo项目检索到的内容分别保存。",
+      "信息提供者不必然是原始事件见证者，二者分开记录。",
+      "朋友/家人转述可以成为项目或主体的知识来源，但不得伪装成亲历回忆。",
+      "网络资料只能支持公共背景事实，除非有直接证据，不证明主体个人参与。",
+      "照片视频仅支持画面可见内容；不能自动证明画外事件、准确日期或人物关系。",
+      "推断必须标记INFERENCE并保留依据、置信度和替代解释。",
+      "来源冲突时并列保存，事件状态改为DISPUTED或UNRESOLVED_CANDIDATE，不覆盖原证据。"
+    ]
+  },
+  "cross_domain_reference_contract": {
+    "allowed_refs": [
+      "seed/life_history/canonical_fact_registry.json",
+      "seed/life_history/shen_xinmo_family_network.json",
+      "seed/life_history/village_social_network_capture.json",
+      "seed/life_history/daily_life_timeline_capture.json",
+      "seed/life_history/developmental_growth_timeline_capture.json",
+      "seed/life_history/personality_psychological_growth_capture.json",
+      "seed/life_history/interpersonal_interaction_episode_capture.json",
+      "seed/life_history/stages/pre_primary.json"
+    ],
+    "link_fields": [
+      "event_id",
+      "domain_ref",
+      "domain_record_id",
+      "link_role",
+      "evidence_refs"
+    ],
+    "rules": [
+      "领域文件保存领域事实；编排图只保存唯一事件ID、时间/关系边和引用。",
+      "同一事件跨领域时复用同一event_id，禁止复制成多份事实记录。",
+      "领域记录尚未创建时允许空domain_record_id和待解析链接状态。",
+      "跨年龄年事件保持一个主节点，可被多个年龄年检索到。",
+      "引用缺失、目标不存在或ID不一致时静态校验失败。"
+    ]
+  },
+  "calendar_and_public_context": {
+    "holiday_link_policy": "可关联官方公历/农历节假日及公共日历，但必须保留具体日历来源、版本和适用地区。",
+    "personal_participation_rule": "节假日存在、家庭所在地或文化背景均不能证明沈心沫参加某项活动。",
+    "fields": [
+      "calendar_event_ref",
+      "calendar_system",
+      "region",
+      "official_source_ref",
+      "calendar_version",
+      "personal_participation_event_id",
+      "participation_evidence_refs"
+    ]
+  },
+  "capture_matrix": {
+    "age_slots": [
+      {
+        "age_year": 0,
+        "period_id": "PRE-00",
+        "status": "UNKNOWN",
+        "event_refs": [],
+        "parallel_groups": [],
+        "recurrence_refs": [],
+        "temporal_edges": [],
+        "causal_edges": []
+      },
+      {
+        "age_year": 1,
+        "period_id": "PRE-01",
+        "status": "UNKNOWN",
+        "event_refs": [],
+        "parallel_groups": [],
+        "recurrence_refs": [],
+        "temporal_edges": [],
+        "causal_edges": []
+      },
+      {
+        "age_year": 2,
+        "period_id": "PRE-02",
+        "status": "UNKNOWN",
+        "event_refs": [],
+        "parallel_groups": [],
+        "recurrence_refs": [],
+        "temporal_edges": [],
+        "causal_edges": []
+      },
+      {
+        "age_year": 3,
+        "period_id": "PRE-03",
+        "status": "UNKNOWN",
+        "event_refs": [],
+        "parallel_groups": [],
+        "recurrence_refs": [],
+        "temporal_edges": [],
+        "causal_edges": []
+      },
+      {
+        "age_year": 4,
+        "period_id": "PRE-04",
+        "status": "UNKNOWN",
+        "event_refs": [],
+        "parallel_groups": [],
+        "recurrence_refs": [],
+        "temporal_edges": [],
+        "causal_edges": []
+      },
+      {
+        "age_year": 5,
+        "period_id": "PRE-05",
+        "status": "UNKNOWN",
+        "event_refs": [],
+        "parallel_groups": [],
+        "recurrence_refs": [],
+        "temporal_edges": [],
+        "causal_edges": []
+      }
+    ],
+    "unresolved_questions": [
+      "事件的准确/约略发生时间及其时间精度是什么？",
+      "当时有哪些人物参与，各自做了什么？",
+      "哪些事情同时发生，哪些交替发生，哪些属于长期持续活动？",
+      "是否存在暂停、中断、恢复、重复或例外？",
+      "事件之间是否有可验证的因果机制，还是仅时间相邻/相关？",
+      "这条信息由谁在何时通过什么方式获知？沈心沫本人是否亲历？",
+      "是否可引用现有领域事件ID，避免重复建立事实？"
+    ]
+  },
+  "current_verified_state": {
+    "event_nodes": [],
+    "temporal_edges": [],
+    "causal_edges": [],
+    "parallel_groups": [],
+    "recurrence_patterns": [],
+    "state_changes": [],
+    "confirmed_event_count": 0,
+    "candidate_event_count": 0,
+    "disputed_event_count": 0,
+    "unknown_age_slots": 6,
+    "status": "STRUCTURE_ONLY_NO_NEW_PERSONAL_EVENTS",
+    "note": "本文件本轮只建立结构和检索槽位；没有新增任何0–5岁个人事件。"
+  },
+  "retrieval_contract": {
+    "query_dimensions": [
+      "event_time",
+      "age_year",
+      "participant",
+      "location",
+      "event_kind",
+      "domain",
+      "temporal_relation",
+      "causal_relation",
+      "recurrence",
+      "parallel_group",
+      "evidence_channel",
+      "knowledge_holder",
+      "verification",
+      "visibility"
+    ],
+    "retrieval_rules": [
+      "先按时间窗口/人物/领域筛选，再组合时间边与因果边；不得仅凭关键词拼接成经历。",
+      "支持按人物视角分别生成同一时间段的事件线，再合并为并行时间轴。",
+      "支持按事件展开前因、后果、同时事件、嵌套子事件和中断恢复。",
+      "查询结果必须展示时间精度、来源渠道、知识持有人和验证状态。",
+      "缺少时间的事件可按人物/主题检索，但不得伪装为有序时间线。"
+    ]
+  },
+  "integrity_rules": [
+    "不得编造亲属、邻居、玩伴、地点、节庆活动、习惯、日期或童年场景。",
+    "UNKNOWN不等于不存在；空数组只表示当前没有已录入记录。",
+    "不从年龄常模、民族文化、地域习俗或成年特征推断个人经历。",
+    "不将时间先后、重叠、共同出现或统计相关自动解释为因果。",
+    "不把同一事件在多个领域的引用计为多个独立事件。",
+    "事件发生、信息获知和项目录入时间必须分别保存。",
+    "冲突证据不得覆盖；保留来源并标记争议。",
+    "任何从0–5岁以外的成年事实不得反向投影到童年。"
+  ]
+}
