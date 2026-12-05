@@ -765,16 +765,16 @@
   "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。",
   "database_validation": {
     "branch": "feature/shen-xinmo-world-model-cognition",
-    "latest_migration": "043_align_memory_acquisition_channels_with_intake_contract.sql",
-    "migration_count": 43,
+    "latest_migration": "046_canonical_fact_registry_identity_map.sql",
+    "migration_count": 46,
     "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
     "postgres_version": 16,
     "database_image": "pgvector/pgvector:pg16",
-    "latest_ci_run_id": 47516079357,
-    "latest_ci_commit": "04db1ddbd87991e18e8c815df7add72632c359f4",
+    "latest_ci_run_id": 47518314640,
+    "latest_ci_commit": "a65418aff3cb333cbb1f40981c4f6c04bb9e71e4",
     "latest_ci_status": "SUCCESS",
     "latest_test_result": {
-      "passed": 383,
+      "passed": 398,
       "failed": 0,
       "warning_count": 1
     },
@@ -795,51 +795,66 @@
       "schedule_verification_partition_reconciliation": true,
       "schedule_verification_parent_partition_routing": true,
       "intake_source_and_acquisition_channel_alignment": true,
-      "normalized_user_supplied_account_bootstrap": true
+      "normalized_user_supplied_account_bootstrap": true,
+      "witness_and_subject_viewpoint_provenance": true,
+      "source_lineage_graph_and_independence_assessment": true,
+      "permissioned_evidence_intake_api": true,
+      "evidence_intake_retry_idempotency": true,
+      "canonical_fact_registry_identity_mapping": true,
+      "canonical_context_fact_source_links": true
     },
     "production_migration_status": "NOT_EXECUTED",
     "terminal_runtime_integration_status": "NOT_EXECUTED",
-    "note": "CI runs 47516079357 (push) and 47516083100 (pull request) on commit 04db1ddbd87991e18e8c815df7add72632c359f4 applied migrations 001–043 on PostgreSQL 16 + pgvector; 383 tests passed, 0 failed, 1 warning. Migration 042 reconciles legacy SCHEDULE verification rows and storage accounting. Migration 043 aligns source/acquisition vocabularies while retaining legacy compatibility. Bootstrap writes USER_SUPPLIED_ACCOUNT for new user-conversation acquisitions while reusing legacy CHAT_MESSAGE rows. CI validates only ephemeral PostgreSQL; production migration and Terminal/AstrBot runtime integration remain NOT_EXECUTED.",
+    "note": "CI runs 47518314640 (push) and 47518316736 (pull request) on commit a65418aff3cb333cbb1f40981c4f6c04bb9e71e4 applied migrations 001–046 on PostgreSQL 16 + pgvector; 398 tests passed, 0 failed, 1 warning. Migrations 044–045 add witness/source-independence provenance and source-lineage graph; migration 046 adds stable canonical FACT-* identity mapping. Evidence intake API integration and bootstrap idempotency passed. CI validates only ephemeral PostgreSQL; production migration and Terminal/AstrBot runtime integration remain NOT_EXECUTED.",
     "latest_code_commit": "4d33e1fc39ab48c4524b6f72b028908bf0d9cf0c",
     "automated_test_execution": "CI_EXECUTED_SUCCESS",
     "validated_for_latest_migrations": true,
     "static_contract_test": "EXECUTED_PASS",
     "static_contract_test_path": "tests/test_life_history_database_semantics_contract.py",
-    "latest_ci_pr_run_id": 47516083100
+    "latest_ci_pr_run_id": 47518316736
   },
   "current_execution_snapshot": {
-    "recorded_at": "2026-12-05T11:47:00Z",
+    "recorded_at": "2026-12-05T12:12:40Z",
     "branch": "feature/shen-xinmo-world-model-cognition",
-    "head": "04db1ddbd87991e18e8c815df7add72632c359f4",
+    "head": "a65418aff3cb333cbb1f40981c4f6c04bb9e71e4",
     "stage_progress": {
       "B00": "COMPLETED",
       "B01": "IN_PROGRESS",
-      "B01_13": "PROVENANCE_CONTRACT_AND_BOOTSTRAP_MAPPING_COMPLETE_REAL_SCENE_INTAKE_PENDING",
-      "B01_14": "CI_PASS_383_0_1",
+      "B01_13": "EVIDENCE_INTAKE_API_AND_CANONICAL_FACT_IDENTITY_COMPLETE_REAL_SCENE_ACQUISITION_PENDING",
+      "B01_14": "CI_PASS_398_0_1",
       "B01_15": "NOT_STARTED",
       "B02_TO_B10": "PENDING"
     },
     "completed_subtasks": [
       "完成跨模型家庭事件参与者与接触档案引用审计；外公外婆直接接触仅关联其到访贾村事件，不推断每次春节/暑假均在场。",
-      "建立15种资料入口到规范证据类型、获知渠道、视角和知识持有者的映射，明确接收链未确认时使用UNKNOWN/UNKNOWN。",
-      "新增迁移043，扩展source_kind和acquisition_channel，保留旧枚举兼容；未解析告知者可保持informant_entity_id为空，旧TOLD_BY_PERSON仍需实体。",
-      "将现有经历账本bootstrap的新写入渠道改为USER_SUPPLIED_ACCOUNT；读取时兼容CHAT_MESSAGE旧记录，避免重跑时重复建档或改写旧来源。",
-      "修复迁移040/041历史SCHEDULE验证记录分区回填缺口；迁移042同步修正字节计量并写入MIGRATION_SNAPSHOT审计记录。",
-      "补充资料入口映射、bootstrap兼容性、分区路由与存储计量测试。"
+      "建立15种资料入口到规范证据类型、获知渠道、视角和知识持有者的映射，并与PostgreSQL source_kind/acquisition_channel对齐，保留旧值兼容。",
+      "新增迁移042修复历史SCHEDULE验证记录分区回填与存储计量；新增迁移043对齐规范资料入口枚举。",
+      "新增迁移044区分告知者与原始见证者，补充主体见证角色和来源独立性字段。",
+      "新增迁移045建立来源谱系图，区分复制、引用、转述、同一见证人重复陈述，避免重复证据被误计为独立来源。",
+      "实现并注册受权限控制的POST /v1/life-history/evidence/intake，支持来源、获知、事件/事实链接、来源谱系、幂等重试和审计记录。",
+      "新增迁移046建立稳定FACT-*身份映射；23条事件事实映射到timeline_events，3条上下文事实映射到独立facts记录。",
+      "bootstrap为3条上下文事实建立PROJECT/PROJECT_INGESTION来源采集记录和事实来源链接；bootstrap二次运行不重复创建。",
+      "补充规范事实身份、证据入口、来源独立性、见证视角、重试幂等和数据库集成测试。"
     ],
     "validation": {
-      "push_run_id": 47516079357,
-      "pull_request_run_id": 47516083100,
-      "passed": 383,
+      "push_run_id": 47518314640,
+      "pull_request_run_id": 47518316736,
+      "passed": 398,
       "failed": 0,
       "warning_count": 1,
-      "migrations_applied_in_ephemeral_ci": "001–043",
+      "migrations_applied_in_ephemeral_ci": "001–046",
       "python_compile": true,
       "postgres_integration": true
     },
     "verified_inventory": {
       "experience_ledger_events": 23,
       "canonical_facts": 26,
+      "canonical_fact_database_mappings": 26,
+      "canonical_event_targets": 23,
+      "canonical_context_fact_targets": 3,
+      "canonical_context_source_links": 3,
+      "canonical_context_acquisitions": 3,
+      "total_bootstrapped_memory_acquisitions": 33,
       "age_0_5_confirmed_dated_events": 1,
       "age_0_5_confirmed_family_context_anchors": 6,
       "age_0_5_confirmed_unperiodized_context_anchors": 4,
@@ -850,13 +865,13 @@
       "family_event_records": 4
     },
     "unresolved": [
-      "B01.13仍需新增真实来源资料与逐条原子主张；现有6条家庭背景事实不能自动拆成逐年场景。",
+      "B01.13仍需新增真实来源资料与逐条原子主张；目前没有新增任何0–5岁具体个人场景记忆。",
       "0–5岁具体年份、亲属真实姓名、拜年顺序、探亲次数/路线、酒席类型和单次场景仍未知。",
-      "尚未建立独立的在线证据采集API；当前bootstrap只导入既有规范账本和来源记录。",
+      "来源谱系与原始见证人信息目前只在字段/入口层可表达，真实人物与独立来源仍需实际证据后录入。",
       "B01.15尚未执行Terminal/AstrBot运行时接入验收。",
       "生产数据库迁移未执行；CI仅验证临时PostgreSQL数据库。"
     ],
-    "next_step": "审计并实现受权限控制、可幂等、保留多来源与知识持有人语义的正式证据采集入口；完成后以现有6条家庭背景事实做不虚构的迁移/回归验证。"
+    "next_step": "继续审计证据入口的来源谱系持久化、canonical FACT映射与bootstrap重复执行边界；随后检查0–5岁阶段资料是否可以按已有事实拆成原子主张，但不制造未获证实的场景。"
   },
   "execution_journal": [
     {
@@ -890,6 +905,21 @@
       },
       "production_migration": "NOT_EXECUTED",
       "note": "Formal evidence intake API remains unimplemented; no new personal scene memories were invented."
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "a65418aff3cb333cbb1f40981c4f6c04bb9e71e4",
+      "result": "EVIDENCE_INTAKE_API_CANONICAL_FACT_IDENTITY_AND_SOURCE_LINEAGE_CI_VERIFIED",
+      "ci": {
+        "push_run_id": 47518314640,
+        "pr_run_id": 47518316736,
+        "passed": 398,
+        "failed": 0,
+        "warnings": 1,
+        "migrations": "001–046"
+      },
+      "production_migration": "NOT_EXECUTED",
+      "note": "Stable canonical FACT-* references now resolve to timeline event or structured context fact targets; 3 context facts have separate source acquisitions and fact-source links."
     }
   ]
 }
