@@ -456,7 +456,20 @@ async def get_daily_calendar(
                            'event_id', a.event_id,
                            'participants', a.participants,
                            'verification', a.verification,
-                           'source_refs', a.source_refs
+                           'source_refs', a.source_refs,
+                           'affected_threads', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'thread_id', linked.id,
+                                   'thread_key', linked.thread_key,
+                                   'title', linked.title,
+                                   'relation_role', bridge.relation_role,
+                                   'contribution', bridge.contribution,
+                                   'resulting_status', bridge.resulting_status
+                               ) ORDER BY linked.thread_key)
+                               FROM life_history_activity_segment_threads bridge
+                               JOIN life_history_threads linked ON linked.id = bridge.thread_id
+                               WHERE bridge.activity_segment_id = a.id
+                           ), '[]'::jsonb)
                        ) ORDER BY s.sequence_no)
                        FROM life_history_daily_activity_stream s
                        JOIN life_history_activity_segments a ON a.id = s.activity_segment_id
