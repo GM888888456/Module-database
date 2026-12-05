@@ -104,10 +104,17 @@ class LifeHistoryEvidenceIntakeRequest(BaseModel):
             raise ValueError("informant_entity_only_valid_for_person_told_channels")
         if self.acquisition_channel == "USER_SUPPLIED_ACCOUNT" and (
             self.knowledge_holder != "PROJECT" or self.acquisition_context != "PROJECT_INGESTION"
+            or self.perspective != "SECOND_HAND"
         ):
-            raise ValueError("user_supplied_account_must_be_project_ingestion")
+            raise ValueError("user_supplied_account_must_be_project_second_hand_ingestion")
+        if self.knowledge_holder == "INFORMANT" and self.informant_entity_id is None:
+            raise ValueError("informant_knowledge_requires_informant_entity")
         if self.knowledge_holder == "SUBJECT" and self.perspective not in {"FIRST_PERSON", "DOCUMENTARY", "UNKNOWN"}:
             raise ValueError("subject_knowledge_requires_first_person_or_documentary_perspective")
+        if self.learned_at_precision == "DATETIME" and self.learned_at is None:
+            raise ValueError("datetime_learning_precision_requires_learned_at")
+        if self.source_entity_id == self.owner_entity_id:
+            raise ValueError("source_entity_must_differ_from_owner")
         if self.source_refs and self.source_ref not in self.source_refs:
             raise ValueError("source_refs_must_include_primary_source_ref")
         return self
@@ -125,6 +132,9 @@ async def intake_life_history_evidence(
             "data:verify:domain:life_history", "data:confirm:user"
         }.issubset(principal.scopes) and "admin:*" not in principal.scopes:
             raise HTTPException(status_code=403, detail="life_history_confirmation_scope_required")
+    if "CONFIRMED_BY_ADMIN" in {request.source_verification, request.acquisition_verification}:
+        if "admin:*" not in principal.scopes:
+            raise HTTPException(status_code=403, detail="admin_confirmation_scope_required")
 
     source_id = uuid4()
     acquisition_id = uuid4()
