@@ -284,31 +284,37 @@
             {
               "name": "主要照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料时段",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料者变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-PARENT_RELATIONSHIP",
@@ -323,31 +329,37 @@
             {
               "name": "父亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "母亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭沟通方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "安抚与鼓励",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "规则与边界",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-GRANDPARENT_CONTACT",
@@ -362,31 +374,37 @@
             {
               "name": "祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "探访往来",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-HOUSEHOLD_STRUCTURE",
@@ -401,31 +419,37 @@
             {
               "name": "同住成员",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭成员变动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "居住起止",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "个人睡眠空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-HOME_AND_VILLAGE_SPACE",
@@ -440,31 +464,37 @@
             {
               "name": "房屋类型与布局",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "院落/周边",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村内常去地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "水源/道路等设施",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "季节环境",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-LANGUAGE_DEVELOPMENT",
@@ -479,31 +509,37 @@
             {
               "name": "家庭语言",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "普通话接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "方言/土家语表达",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属称谓",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "语言变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-MOTOR_MILESTONES",
@@ -518,31 +554,37 @@
             {
               "name": "行走/跑跳",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "精细动作",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "如厕与自理",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他发展节点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-HEALTH_HISTORY",
@@ -557,31 +599,37 @@
             {
               "name": "常见病/就医",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "疫苗与体检",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "过敏/忌口",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "受伤与恢复",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "睡眠与照护",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-TEMPERAMENT",
@@ -596,31 +644,37 @@
             {
               "name": "陌生环境反应",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲近对象",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "害怕/安抚",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "表达需求",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "情绪恢复方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-PLAY_AND_TOYS",
@@ -635,31 +689,37 @@
             {
               "name": "常玩游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "玩具/物件",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "独自玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "陪伴玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自创玩法",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-PEER_CONTACT",
@@ -674,31 +734,37 @@
             {
               "name": "玩伴身份",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "相识地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "往来频率",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "关系变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-READING_AND_STORIES",
@@ -713,31 +779,37 @@
             {
               "name": "绘本/故事",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "讲述者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同阅读",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字过程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "喜爱内容",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-FOOD_AND_TASTE",
@@ -752,31 +824,37 @@
             {
               "name": "日常食物",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "偏好/拒绝",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭餐桌",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "零食与饮品",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-SLEEP_AND_ROUTINE",
@@ -791,31 +869,37 @@
             {
               "name": "起床/入睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "午睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料流程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "洗漱与清洁",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭日常节奏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "需重复性证据才能标记为习惯",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-FESTIVALS_AND_RITUALS",
@@ -830,31 +914,37 @@
             {
               "name": "春节经历",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "生日/家庭纪念",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村庄活动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "婚丧礼俗接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他节庆",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-OUTINGS_AND_TRAVEL",
@@ -869,31 +959,37 @@
             {
               "name": "家庭探亲",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村外出行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自然地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "首次远行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-EARLY_LEARNING",
@@ -908,31 +1004,37 @@
             {
               "name": "托幼/幼儿园",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭启蒙",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字/数数",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "兴趣班",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "入学准备",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不默认上过幼儿园或参加培训",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-FAMILY_WORK_AND_LIVELIHOOD",
@@ -947,31 +1049,37 @@
             {
               "name": "父母职业",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭劳动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "农事/手工接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家务参与",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "经济生活变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-00-MEMORY_ARTIFACTS",
@@ -986,31 +1094,37 @@
             {
               "name": "照片/影像",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "出生/体检记录",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "成长册",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "旧物与地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         }
       ]
     },
@@ -1033,31 +1147,37 @@
             {
               "name": "主要照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料时段",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料者变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-PARENT_RELATIONSHIP",
@@ -1072,31 +1192,37 @@
             {
               "name": "父亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "母亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭沟通方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "安抚与鼓励",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "规则与边界",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-GRANDPARENT_CONTACT",
@@ -1111,31 +1237,37 @@
             {
               "name": "祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "探访往来",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-HOUSEHOLD_STRUCTURE",
@@ -1150,31 +1282,37 @@
             {
               "name": "同住成员",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭成员变动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "居住起止",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "个人睡眠空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-HOME_AND_VILLAGE_SPACE",
@@ -1189,31 +1327,37 @@
             {
               "name": "房屋类型与布局",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "院落/周边",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村内常去地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "水源/道路等设施",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "季节环境",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-LANGUAGE_DEVELOPMENT",
@@ -1228,31 +1372,37 @@
             {
               "name": "家庭语言",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "普通话接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "方言/土家语表达",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属称谓",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "语言变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-MOTOR_MILESTONES",
@@ -1267,31 +1417,37 @@
             {
               "name": "行走/跑跳",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "精细动作",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "如厕与自理",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他发展节点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-HEALTH_HISTORY",
@@ -1306,31 +1462,37 @@
             {
               "name": "常见病/就医",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "疫苗与体检",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "过敏/忌口",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "受伤与恢复",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "睡眠与照护",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-TEMPERAMENT",
@@ -1345,31 +1507,37 @@
             {
               "name": "陌生环境反应",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲近对象",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "害怕/安抚",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "表达需求",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "情绪恢复方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-PLAY_AND_TOYS",
@@ -1384,31 +1552,37 @@
             {
               "name": "常玩游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "玩具/物件",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "独自玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "陪伴玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自创玩法",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-PEER_CONTACT",
@@ -1423,31 +1597,37 @@
             {
               "name": "玩伴身份",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "相识地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "往来频率",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "关系变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-READING_AND_STORIES",
@@ -1462,31 +1642,37 @@
             {
               "name": "绘本/故事",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "讲述者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同阅读",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字过程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "喜爱内容",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-FOOD_AND_TASTE",
@@ -1501,31 +1687,37 @@
             {
               "name": "日常食物",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "偏好/拒绝",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭餐桌",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "零食与饮品",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-SLEEP_AND_ROUTINE",
@@ -1540,31 +1732,37 @@
             {
               "name": "起床/入睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "午睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料流程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "洗漱与清洁",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭日常节奏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "需重复性证据才能标记为习惯",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-FESTIVALS_AND_RITUALS",
@@ -1579,31 +1777,37 @@
             {
               "name": "春节经历",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "生日/家庭纪念",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村庄活动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "婚丧礼俗接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他节庆",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-OUTINGS_AND_TRAVEL",
@@ -1618,31 +1822,37 @@
             {
               "name": "家庭探亲",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村外出行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自然地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "首次远行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-EARLY_LEARNING",
@@ -1657,31 +1867,37 @@
             {
               "name": "托幼/幼儿园",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭启蒙",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字/数数",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "兴趣班",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "入学准备",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不默认上过幼儿园或参加培训",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-FAMILY_WORK_AND_LIVELIHOOD",
@@ -1696,31 +1912,37 @@
             {
               "name": "父母职业",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭劳动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "农事/手工接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家务参与",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "经济生活变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-01-MEMORY_ARTIFACTS",
@@ -1735,31 +1957,37 @@
             {
               "name": "照片/影像",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "出生/体检记录",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "成长册",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "旧物与地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         }
       ]
     },
@@ -1782,31 +2010,37 @@
             {
               "name": "主要照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料时段",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料者变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-PARENT_RELATIONSHIP",
@@ -1821,31 +2055,37 @@
             {
               "name": "父亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "母亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭沟通方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "安抚与鼓励",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "规则与边界",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-GRANDPARENT_CONTACT",
@@ -1860,31 +2100,37 @@
             {
               "name": "祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "探访往来",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-HOUSEHOLD_STRUCTURE",
@@ -1899,31 +2145,37 @@
             {
               "name": "同住成员",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭成员变动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "居住起止",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "个人睡眠空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-HOME_AND_VILLAGE_SPACE",
@@ -1938,31 +2190,37 @@
             {
               "name": "房屋类型与布局",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "院落/周边",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村内常去地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "水源/道路等设施",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "季节环境",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-LANGUAGE_DEVELOPMENT",
@@ -1977,31 +2235,37 @@
             {
               "name": "家庭语言",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "普通话接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "方言/土家语表达",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属称谓",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "语言变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-MOTOR_MILESTONES",
@@ -2016,31 +2280,37 @@
             {
               "name": "行走/跑跳",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "精细动作",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "如厕与自理",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他发展节点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-HEALTH_HISTORY",
@@ -2055,31 +2325,37 @@
             {
               "name": "常见病/就医",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "疫苗与体检",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "过敏/忌口",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "受伤与恢复",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "睡眠与照护",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-TEMPERAMENT",
@@ -2094,31 +2370,37 @@
             {
               "name": "陌生环境反应",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲近对象",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "害怕/安抚",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "表达需求",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "情绪恢复方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-PLAY_AND_TOYS",
@@ -2133,31 +2415,37 @@
             {
               "name": "常玩游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "玩具/物件",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "独自玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "陪伴玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自创玩法",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-PEER_CONTACT",
@@ -2172,31 +2460,37 @@
             {
               "name": "玩伴身份",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "相识地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "往来频率",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "关系变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-READING_AND_STORIES",
@@ -2211,31 +2505,37 @@
             {
               "name": "绘本/故事",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "讲述者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同阅读",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字过程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "喜爱内容",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-FOOD_AND_TASTE",
@@ -2250,31 +2550,37 @@
             {
               "name": "日常食物",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "偏好/拒绝",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭餐桌",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "零食与饮品",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-SLEEP_AND_ROUTINE",
@@ -2289,31 +2595,37 @@
             {
               "name": "起床/入睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "午睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料流程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "洗漱与清洁",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭日常节奏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "需重复性证据才能标记为习惯",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-FESTIVALS_AND_RITUALS",
@@ -2328,31 +2640,37 @@
             {
               "name": "春节经历",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "生日/家庭纪念",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村庄活动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "婚丧礼俗接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他节庆",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-OUTINGS_AND_TRAVEL",
@@ -2367,31 +2685,37 @@
             {
               "name": "家庭探亲",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村外出行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自然地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "首次远行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-EARLY_LEARNING",
@@ -2406,31 +2730,37 @@
             {
               "name": "托幼/幼儿园",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭启蒙",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字/数数",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "兴趣班",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "入学准备",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不默认上过幼儿园或参加培训",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-FAMILY_WORK_AND_LIVELIHOOD",
@@ -2445,31 +2775,37 @@
             {
               "name": "父母职业",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭劳动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "农事/手工接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家务参与",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "经济生活变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-02-MEMORY_ARTIFACTS",
@@ -2484,31 +2820,37 @@
             {
               "name": "照片/影像",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "出生/体检记录",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "成长册",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "旧物与地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         }
       ]
     },
@@ -2531,31 +2873,37 @@
             {
               "name": "主要照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料时段",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料者变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-PARENT_RELATIONSHIP",
@@ -2570,31 +2918,37 @@
             {
               "name": "父亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "母亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭沟通方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "安抚与鼓励",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "规则与边界",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-GRANDPARENT_CONTACT",
@@ -2609,31 +2963,37 @@
             {
               "name": "祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "探访往来",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-HOUSEHOLD_STRUCTURE",
@@ -2648,31 +3008,37 @@
             {
               "name": "同住成员",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭成员变动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "居住起止",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "个人睡眠空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-HOME_AND_VILLAGE_SPACE",
@@ -2687,31 +3053,37 @@
             {
               "name": "房屋类型与布局",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "院落/周边",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村内常去地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "水源/道路等设施",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "季节环境",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-LANGUAGE_DEVELOPMENT",
@@ -2726,31 +3098,37 @@
             {
               "name": "家庭语言",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "普通话接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "方言/土家语表达",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属称谓",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "语言变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-MOTOR_MILESTONES",
@@ -2765,31 +3143,37 @@
             {
               "name": "行走/跑跳",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "精细动作",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "如厕与自理",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他发展节点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-HEALTH_HISTORY",
@@ -2804,31 +3188,37 @@
             {
               "name": "常见病/就医",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "疫苗与体检",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "过敏/忌口",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "受伤与恢复",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "睡眠与照护",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-TEMPERAMENT",
@@ -2843,31 +3233,37 @@
             {
               "name": "陌生环境反应",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲近对象",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "害怕/安抚",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "表达需求",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "情绪恢复方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-PLAY_AND_TOYS",
@@ -2882,31 +3278,37 @@
             {
               "name": "常玩游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "玩具/物件",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "独自玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "陪伴玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自创玩法",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-PEER_CONTACT",
@@ -2921,31 +3323,37 @@
             {
               "name": "玩伴身份",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "相识地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "往来频率",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "关系变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-READING_AND_STORIES",
@@ -2960,31 +3368,37 @@
             {
               "name": "绘本/故事",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "讲述者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同阅读",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字过程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "喜爱内容",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-FOOD_AND_TASTE",
@@ -2999,31 +3413,37 @@
             {
               "name": "日常食物",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "偏好/拒绝",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭餐桌",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "零食与饮品",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-SLEEP_AND_ROUTINE",
@@ -3038,31 +3458,37 @@
             {
               "name": "起床/入睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "午睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料流程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "洗漱与清洁",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭日常节奏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "需重复性证据才能标记为习惯",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-FESTIVALS_AND_RITUALS",
@@ -3077,31 +3503,37 @@
             {
               "name": "春节经历",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "生日/家庭纪念",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村庄活动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "婚丧礼俗接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他节庆",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-OUTINGS_AND_TRAVEL",
@@ -3116,31 +3548,37 @@
             {
               "name": "家庭探亲",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村外出行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自然地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "首次远行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-EARLY_LEARNING",
@@ -3155,31 +3593,37 @@
             {
               "name": "托幼/幼儿园",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭启蒙",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字/数数",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "兴趣班",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "入学准备",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不默认上过幼儿园或参加培训",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-FAMILY_WORK_AND_LIVELIHOOD",
@@ -3194,31 +3638,37 @@
             {
               "name": "父母职业",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭劳动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "农事/手工接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家务参与",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "经济生活变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-03-MEMORY_ARTIFACTS",
@@ -3233,31 +3683,37 @@
             {
               "name": "照片/影像",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "出生/体检记录",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "成长册",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "旧物与地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         }
       ]
     },
@@ -3280,31 +3736,37 @@
             {
               "name": "主要照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料时段",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料者变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-PARENT_RELATIONSHIP",
@@ -3319,31 +3781,37 @@
             {
               "name": "父亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "母亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭沟通方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "安抚与鼓励",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "规则与边界",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-GRANDPARENT_CONTACT",
@@ -3358,31 +3826,37 @@
             {
               "name": "祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "探访往来",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-HOUSEHOLD_STRUCTURE",
@@ -3397,31 +3871,37 @@
             {
               "name": "同住成员",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭成员变动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "居住起止",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "个人睡眠空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-HOME_AND_VILLAGE_SPACE",
@@ -3436,31 +3916,37 @@
             {
               "name": "房屋类型与布局",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "院落/周边",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村内常去地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "水源/道路等设施",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "季节环境",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-LANGUAGE_DEVELOPMENT",
@@ -3475,31 +3961,37 @@
             {
               "name": "家庭语言",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "普通话接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "方言/土家语表达",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属称谓",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "语言变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-MOTOR_MILESTONES",
@@ -3514,31 +4006,37 @@
             {
               "name": "行走/跑跳",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "精细动作",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "如厕与自理",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他发展节点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-HEALTH_HISTORY",
@@ -3553,31 +4051,37 @@
             {
               "name": "常见病/就医",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "疫苗与体检",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "过敏/忌口",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "受伤与恢复",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "睡眠与照护",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-TEMPERAMENT",
@@ -3592,31 +4096,37 @@
             {
               "name": "陌生环境反应",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲近对象",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "害怕/安抚",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "表达需求",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "情绪恢复方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-PLAY_AND_TOYS",
@@ -3631,31 +4141,37 @@
             {
               "name": "常玩游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "玩具/物件",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "独自玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "陪伴玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自创玩法",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-PEER_CONTACT",
@@ -3670,31 +4186,37 @@
             {
               "name": "玩伴身份",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "相识地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "往来频率",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "关系变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-READING_AND_STORIES",
@@ -3709,31 +4231,37 @@
             {
               "name": "绘本/故事",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "讲述者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同阅读",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字过程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "喜爱内容",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-FOOD_AND_TASTE",
@@ -3748,31 +4276,37 @@
             {
               "name": "日常食物",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "偏好/拒绝",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭餐桌",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "零食与饮品",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-SLEEP_AND_ROUTINE",
@@ -3787,31 +4321,37 @@
             {
               "name": "起床/入睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "午睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料流程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "洗漱与清洁",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭日常节奏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "需重复性证据才能标记为习惯",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-FESTIVALS_AND_RITUALS",
@@ -3826,31 +4366,37 @@
             {
               "name": "春节经历",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "生日/家庭纪念",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村庄活动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "婚丧礼俗接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他节庆",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-OUTINGS_AND_TRAVEL",
@@ -3865,31 +4411,37 @@
             {
               "name": "家庭探亲",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村外出行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自然地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "首次远行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-EARLY_LEARNING",
@@ -3904,31 +4456,37 @@
             {
               "name": "托幼/幼儿园",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭启蒙",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字/数数",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "兴趣班",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "入学准备",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不默认上过幼儿园或参加培训",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-FAMILY_WORK_AND_LIVELIHOOD",
@@ -3943,31 +4501,37 @@
             {
               "name": "父母职业",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭劳动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "农事/手工接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家务参与",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "经济生活变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-04-MEMORY_ARTIFACTS",
@@ -3982,31 +4546,37 @@
             {
               "name": "照片/影像",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "出生/体检记录",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "成长册",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "旧物与地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         }
       ]
     },
@@ -4029,31 +4599,37 @@
             {
               "name": "主要照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同照料者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料时段",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料者变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-PARENT_RELATIONSHIP",
@@ -4068,31 +4644,37 @@
             {
               "name": "父亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "母亲互动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭沟通方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "安抚与鼓励",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "规则与边界",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-GRANDPARENT_CONTACT",
@@ -4107,31 +4689,37 @@
             {
               "name": "祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "外祖父母接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "是否同住",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "探访往来",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "祖辈讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-HOUSEHOLD_STRUCTURE",
@@ -4146,31 +4734,37 @@
             {
               "name": "同住成员",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭成员变动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "居住起止",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "个人睡眠空间",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-HOME_AND_VILLAGE_SPACE",
@@ -4185,31 +4779,37 @@
             {
               "name": "房屋类型与布局",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "院落/周边",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村内常去地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "水源/道路等设施",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "季节环境",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-LANGUAGE_DEVELOPMENT",
@@ -4224,31 +4824,37 @@
             {
               "name": "家庭语言",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "普通话接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "方言/土家语表达",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属称谓",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "语言变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-MOTOR_MILESTONES",
@@ -4263,31 +4869,37 @@
             {
               "name": "行走/跑跳",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "精细动作",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "如厕与自理",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他发展节点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-HEALTH_HISTORY",
@@ -4302,31 +4914,37 @@
             {
               "name": "常见病/就医",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "疫苗与体检",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "过敏/忌口",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "受伤与恢复",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "睡眠与照护",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-TEMPERAMENT",
@@ -4341,31 +4959,37 @@
             {
               "name": "陌生环境反应",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲近对象",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "害怕/安抚",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "表达需求",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "情绪恢复方式",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-PLAY_AND_TOYS",
@@ -4380,31 +5004,37 @@
             {
               "name": "常玩游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "玩具/物件",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "独自玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "陪伴玩耍",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自创玩法",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-PEER_CONTACT",
@@ -4419,31 +5049,37 @@
             {
               "name": "玩伴身份",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "相识地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同游戏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "往来频率",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "关系变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-READING_AND_STORIES",
@@ -4458,31 +5094,37 @@
             {
               "name": "绘本/故事",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "讲述者",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "共同阅读",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字过程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "喜爱内容",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-FOOD_AND_TASTE",
@@ -4497,31 +5139,37 @@
             {
               "name": "日常食物",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "偏好/拒绝",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭餐桌",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "零食与饮品",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自主进食",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-SLEEP_AND_ROUTINE",
@@ -4536,31 +5184,37 @@
             {
               "name": "起床/入睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "午睡",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "照料流程",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "洗漱与清洁",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭日常节奏",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "需重复性证据才能标记为习惯",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-FESTIVALS_AND_RITUALS",
@@ -4575,31 +5229,37 @@
             {
               "name": "春节经历",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "生日/家庭纪念",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村庄活动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "婚丧礼俗接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "其他节庆",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-OUTINGS_AND_TRAVEL",
@@ -4614,31 +5274,37 @@
             {
               "name": "家庭探亲",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "赶集/办事同行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "村外出行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "自然地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "首次远行",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-EARLY_LEARNING",
@@ -4653,31 +5319,37 @@
             {
               "name": "托幼/幼儿园",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭启蒙",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "识字/数数",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "兴趣班",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "入学准备",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不默认上过幼儿园或参加培训",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-FAMILY_WORK_AND_LIVELIHOOD",
@@ -4692,31 +5364,37 @@
             {
               "name": "父母职业",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家庭劳动",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "农事/手工接触",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "家务参与",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "经济生活变化",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         },
         {
           "cell_id": "PRE-05-MEMORY_ARTIFACTS",
@@ -4731,31 +5409,37 @@
             {
               "name": "照片/影像",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "出生/体检记录",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "成长册",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "亲属讲述",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             },
             {
               "name": "旧物与地点",
               "status": "UNKNOWN",
-              "fact_refs": []
+              "fact_refs": [],
+              "evidence_refs": []
             }
           ],
           "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
-          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。",
+          "evidence_records": []
         }
       ]
     }
@@ -4776,14 +5460,18 @@
   ],
   "evidence_contract": {
     "required": [
+      "evidence_id",
       "fact_id",
       "statement",
-      "time_precision",
-      "time_anchor",
-      "participants",
+      "event_time",
+      "acquisition_time",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "subject_witness_role",
       "source_ref",
       "verification",
-      "narrator_role",
+      "confidence",
       "visibility"
     ],
     "narrator_roles": [
@@ -4809,8 +5497,69 @@
       "公域资料只能解释背景，不证明个人参加或经历。",
       "只知道发生在童年但无法确定年龄时，放入shared_unassigned_anchors，不强行分配年龄。",
       "涉及健康、家庭住址和亲属隐私时采用最小必要记录及PRIVATE可见范围。",
-      "每条事实可同时关联多个维度，但只保留一个canonical fact_id，禁止复制制造重复事件。"
-    ]
+      "每条事实可同时关联多个维度，但只保留一个canonical fact_id，禁止复制制造重复事件。",
+      "事件发生时间与信息获得时间必须分开；后来听说的童年故事不能伪装成当时记忆。",
+      "朋友告知、家人转述、本人网络搜索、本人阅读、项目网络检索分别使用独立获知渠道。",
+      "项目检索到的网页资料默认knowledge_holder=PROJECT，不得推断沈心沫本人曾搜索或阅读。",
+      "信息提供者、原事件见证者、沈心沫本人参与身份分别记录，不能由一个字段代替。",
+      "同一事实可以有多条独立证据；证据之间不得覆盖或合并来源，冲突并存并标记DISPUTED。",
+      "推断只能作为INFERENCE候选，不能升级为亲历事实；必须保留推断依据和不确定性。",
+      "照片/视频、聊天记录、纸质档案分别记录材料形成时间与项目获得时间。",
+      "未获证据支持的单元保持空evidence_records和UNKNOWN，不创建空壳个人事件。"
+    ],
+    "knowledge_holder": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "INFERENCE"
+    ],
+    "subject_witness_roles": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "confidence_levels": [
+      "HIGH",
+      "MEDIUM",
+      "LOW",
+      "UNASSESSED"
+    ],
+    "temporal_precision": [
+      "SECOND",
+      "MINUTE",
+      "HOUR",
+      "DAY",
+      "MONTH",
+      "YEAR",
+      "AGE_RANGE",
+      "SCHOOL_TERM",
+      "APPROXIMATE_RANGE",
+      "UNKNOWN"
+    ],
+    "evidence_record_semantics": {
+      "event_time": "被描述的事情何时发生；不确定时保留精度和边界为空。",
+      "acquisition_time": "主体或项目何时获得这条信息，与事件发生时间分离。",
+      "knowledge_holder": "SUBJECT表示沈心沫本人获得信息；PROJECT表示Amo项目从用户/资料摄入，不得写成她本人知道。",
+      "acquisition_channel": "记录信息如何获得；网络搜索、阅读、朋友告知、家人转述与本人亲历不得混写。",
+      "informant_or_source": "记录具体告知者或资料来源；未知可空，但必须保留UNKNOWN状态。",
+      "subject_witness_role": "沈心沫对原事件的参与/见证身份，与信息由谁提供分开记录。",
+      "source_ref": "可追溯到对话、文件、网页、照片或记录的稳定引用。",
+      "confidence": "对证据支持力度的评估，不等同于模型对故事合理性的感觉。"
+    }
   },
   "completeness": {
     "confirmed_personal_scene_facts": 0,
@@ -4828,7 +5577,7 @@
       "小时候有没有上幼儿园/学什么": "EARLY_LEARNING,READING_AND_STORIES",
       "小时候生过病吗": "HEALTH_HISTORY"
     },
-    "minimum_context_rule": "只取目标年龄段、相关维度、相邻事件及其来源；不把108个采集单元整体注入聊天提示词。"
+    "minimum_context_rule": "只取目标年龄段、相关维度、相邻事件及其来源；不把114个采集单元整体注入聊天提示词。"
   },
   "integrity_rules": [
     "114个格子是采集索引，不是108件经历。",
