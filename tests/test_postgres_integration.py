@@ -574,4 +574,8 @@ def test_memory_revision_contract_is_append_only_and_source_bound():
     assert "memory_owner_mismatch" in route
     assert "memory_revision_not_active" in route
     assert "old[\"revision\"] + 1" in route
-    assert "Superseded by memory revision" in route
+    assert "revision_must_start_proposed" in route
+    verification = (root / "src" / "amo_data" / "verification_routes.py").read_text()
+    assert "WITH RECURSIVE ancestry" in verification
+    assert "superseded_ancestor_ids" in verification
+    assert "CONFIRMED_BY_USER" in verification
