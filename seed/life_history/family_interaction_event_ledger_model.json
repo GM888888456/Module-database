@@ -34,7 +34,12 @@
       "recorded_at",
       "evidence_refs",
       "confidence",
-      "privacy_level"
+      "privacy_level",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "original_witness",
+      "subject_witness_role"
     ],
     "optional_fields": [
       "parent_event_id",
@@ -90,7 +95,42 @@
       "visitor_person_refs": "到访者；只有事件记录明确支持时才填。",
       "recipient_person_refs": "接受看望/探访的人；与到访者分开记录。",
       "host_person_refs": "明确身份的接待者；身份未知时保持空并记录unknowns。"
-    }
+    },
+    "knowledge_holder_values": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "PHOTO_VIDEO_REVIEW",
+      "AUDIO_REVIEW",
+      "DOCUMENT_REVIEW",
+      "PUBLIC_RECORD",
+      "WEB_SEARCH",
+      "READING",
+      "THIRD_PARTY_MESSAGE",
+      "USER_SUPPLIED_ACCOUNT",
+      "INFERENCE"
+    ],
+    "subject_witness_roles": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "provenance_rules": [
+      "knowledge_holder描述谁持有这条信息；USER_SUPPLIED_ACCOUNT进入项目时默认PROJECT，不自动代表SUBJECT本人知道。",
+      "acquisition_channel描述项目/主体通过何种渠道获得信息；knowledge_source保留该模型原有来源类别，两者不得互相替代。",
+      "informant_or_source记录提供者或资料来源的可读标签；source_person_ref仅在来源者已解析为人物实体时填写。",
+      "original_witness记录原始事件见证者；无法确认时写UNKNOWN，不把信息提供者自动视为见证者。",
+      "subject_witness_role记录沈心沫对原始事件的角色；没有证据时必须UNKNOWN，不得从用户叙述推断为亲历。",
+      "learned_at为项目或主体获得该信息的日期，与事件发生时间分开；未知时保持null并解释原因。"
+    ]
   },
   "event_types": [
     {
@@ -218,7 +258,7 @@
       "event_status": "CONFIRMED",
       "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
       "source_person_ref": null,
-      "learned_at": null,
+      "learned_at": "2026-12-05",
       "recorded_at": "2026-12-05",
       "evidence_refs": [
         "FAM-FACT-006"
@@ -252,7 +292,12 @@
       ],
       "unresolved_family_branch_descriptors": [
         "其他亲戚的具体父系/母系支系未知"
-      ]
+      ],
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "项目用户在对话中提供的沈心沫童年生活史信息",
+      "original_witness": "UNKNOWN",
+      "subject_witness_role": "UNKNOWN"
     },
     {
       "event_id": "FAM-EVT-002",
@@ -272,7 +317,7 @@
       "event_status": "CONFIRMED",
       "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
       "source_person_ref": null,
-      "learned_at": null,
+      "learned_at": "2026-12-05",
       "recorded_at": "2026-12-05",
       "evidence_refs": [
         "FAM-FACT-007"
@@ -299,7 +344,12 @@
       "visit_target_person_refs": [
         "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
         "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
-      ]
+      ],
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "项目用户在对话中提供的沈心沫童年生活史信息",
+      "original_witness": "UNKNOWN",
+      "subject_witness_role": "UNKNOWN"
     },
     {
       "event_id": "FAM-EVT-003",
@@ -319,7 +369,7 @@
       "event_status": "CONFIRMED",
       "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
       "source_person_ref": null,
-      "learned_at": null,
+      "learned_at": "2026-12-05",
       "recorded_at": "2026-12-05",
       "evidence_refs": [
         "FAM-FACT-008"
@@ -348,7 +398,12 @@
       ],
       "recipient_person_refs": [
         "PERSON-SHEN-XINMO"
-      ]
+      ],
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "项目用户在对话中提供的沈心沫童年生活史信息",
+      "original_witness": "UNKNOWN",
+      "subject_witness_role": "UNKNOWN"
     },
     {
       "event_id": "FAM-EVT-004",
@@ -366,7 +421,7 @@
       "event_status": "PARTIALLY_CONFIRMED",
       "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
       "source_person_ref": null,
-      "learned_at": null,
+      "learned_at": "2026-12-05",
       "recorded_at": "2026-12-05",
       "evidence_refs": [
         "FAM-FACT-009"
@@ -387,7 +442,12 @@
       ],
       "canonical_mapping_type": "SAME_FACT_ALIAS",
       "host_person_refs": [],
-      "host_identity_status": "UNKNOWN_NO_HOST_PERSON_NODE_CREATED"
+      "host_identity_status": "UNKNOWN_NO_HOST_PERSON_NODE_CREATED",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "项目用户在对话中提供的沈心沫童年生活史信息",
+      "original_witness": "UNKNOWN",
+      "subject_witness_role": "UNKNOWN"
     }
   ],
   "family_branch_linkage": {
@@ -461,5 +521,16 @@
     "target_model": "seed/life_history/shen_xinmo_experience_ledger.json",
     "rule": "family event ledger records are source-level family interaction records; canonical_experience_event_refs point to the canonical experience ledger. Composite source records may map to multiple atomic events, but source records are not counted again as independent life experiences.",
     "age_scope_rule": "FAM-EVT-004 / EXP-021 is childhood-only with unknown age range and must not be assigned to PRE_PRIMARY."
+  },
+  "provenance_contract": {
+    "default_for_user_supplied_life_history": {
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "original_witness": "UNKNOWN",
+      "subject_witness_role": "UNKNOWN",
+      "rule": "除非另有证据，不把项目用户提供的生活史背景当作沈心沫本人第一人称回忆或见证。"
+    },
+    "recorded_at": "资料写入模型的时间；不代替learned_at或事件发生时间。",
+    "source_person_ref": "仅引用已解析的来源人物实体；用户来源身份未建实体时可为null，informant_or_source仍需保留来源说明。"
   }
 }
