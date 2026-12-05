@@ -37,5 +37,6 @@ def test_workplan_distinguishes_capture_slots_from_confirmed_events():
     assert state["monthly_retrieval_points"] == 5526
     assert state["daily_calendar_days"] == 9327
     assert state["age_25_daily_capture_days"] == 196
-    assert "不等于16件" in state["note"]
+    assert "不等于19件独立事件" in state["note"]
+    assert "16条经历账本记录" in state["note"]
     assert "不以填满所有槽位" in plan["completion_definition"]
