@@ -15,6 +15,9 @@ def test_foundation_promotion_is_scope_checked_and_append_only():
     assert "supersedes_id" in migration
     assert "'SUPERSEDED'" in migration
     assert "UPDATE life_history_period_coverage" in migration
+    assert "REVOKE ALL ON FUNCTION promote_confirmed_memory_to_foundation" in migration
+    assert "TO amo_data_runtime" in migration
+    assert "TO PUBLIC" not in migration
     assert "promote_confirmed_memory_to_foundation" in route
     assert "data:promote:foundation" in route
 
