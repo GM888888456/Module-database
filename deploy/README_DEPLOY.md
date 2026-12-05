@@ -40,6 +40,12 @@ docker run --rm --network amo-data-platform_amo_data_internal \
   -e PYTHONPATH=/w/src \
   -e AMO_DATA_MIGRATION_DATABASE_URL="postgresql://amo_data:${POSTGRES_PASSWORD}@postgres:5432/amo_data" \
   amo-cognitive-data:<tag> python -m amo_data.bootstrap_life_history
+# 5b) 用户授权的虚构人生经历数据集（家族/家乡/校园/公司/墨辞烟交织；见 seed/life_history/authorized_biography/SCHEMA.md）
+docker run --rm --network amo-data-platform_amo_data_internal \
+  -v /data/amo-data-platform/repo:/w -w /w \
+  -e PYTHONPATH=/w/src \
+  -e AMO_DATA_MIGRATION_DATABASE_URL="postgresql://amo_data:${POSTGRES_PASSWORD}@postgres:5432/amo_data" \
+  amo-cognitive-data:<tag> python -m amo_data.bootstrap_authorized_biography
 
 # 6) 启动 API / scheduler 并做健康检查
 docker compose up -d api scheduler

@@ -1,0 +1,2495 @@
+{
+ "memories": [
+  {
+   "memory_id": "BIO-MEM-MO-001",
+   "event_id": "BIO-EVT-MO-009",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "河边那条小鱼",
+   "summary": "五岁多那年春天，我在河边洗猪草，他把一条小鱼放进我盆里。",
+   "content": "我记得那天我蹲在漫水桥下面的石板上洗红苕藤，盆里突然跳进来一条小鱼，我吓得叫了一声。他就在旁边打水漂，跑过来一把把鱼捞起来，手心被鱼尾巴拍得啪啪响。他把鱼又放回我盆里，什么也没说。我把我奶奶给的那半个米粑递给他，他没接，我就自己啃了。后来我们蹲在河边看那条鱼，看了很久，回家都挨了骂。那是我记得最早的一件事。",
+   "precision": "DAY",
+   "start": "2006-04-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 92,
+   "emotions": [
+    "好奇",
+    "开心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-002",
+   "event_id": "BIO-EVT-MO-008",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.family",
+   "title": "他讲起被送去外婆家的半个月",
+   "summary": "他说妹妹出生那天他被送去许家湾，第一次知道什么叫「怕被丢下」。",
+   "content": "这是他后来跟我讲的，讲的时候还笑，说那时候才四岁多。他说外婆给他缝了件蓝布棉袄，穿上像个桶，可他每天傍晚都跑到村口去等。等了十天，爷爷来的时候他抱着爷爷的腿哭得直抽气。他说那不是外婆家不好，是「屋里多了个妹妹，我怕他们不要我了」。他说这话的时候我在剥蒜，手指停了一下。",
+   "precision": "DAY",
+   "start": "2005-09-18",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 70,
+   "emotions": [
+    "委屈"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-017",
+    "BIO-PER-MO-024",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-003",
+   "event_id": "BIO-EVT-MO-014",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "一年级报名",
+   "summary": "一年级报名那天他坐在我后桌，耳朵一直是红的。",
+   "content": "那天我穿了我妈从广东寄回来的花衬衫，他穿一件新做的蓝布褂子，书包是红的。老师念我名字的时候我站起来答到，回头看见他低着头，耳朵尖红红的。排座位他排在我后面，我用铅笔在本子背面画了个小人回头给他看，他抿着嘴笑了一下，又赶紧装没事。他书包里塞着他奶奶煮的鸡蛋，一上午都没舍得吃。",
+   "precision": "DAY",
+   "start": "2007-09-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "紧张",
+    "好笑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-004",
+   "event_id": "BIO-EVT-MO-015",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "半块橡皮",
+   "summary": "开学第三天，他本子涂成黑团，我把橡皮切一半给他。",
+   "content": "他拼音写得一塌糊涂，本子上全是黑疙瘩，看得我着急。我从文具盒里拿白橡皮，用削笔刀切成两半，把大的一半推给他。他不要，我又推过去，说「你用嘛，莫哭了」。他没哭，但是鼻子红了。那块橡皮他用到小学毕业，最后只剩指甲盖大。后来他说他弄丢了，在我家院坝里找了一个下午。",
+   "precision": "DAY",
+   "start": "2007-09-03",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "心软"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-005",
+   "event_id": "BIO-EVT-MO-016",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "搪瓷碗里的蛋炒饭",
+   "summary": "放学他饿得走不动，我把奶奶留的蛋炒饭分他一半。",
+   "content": "那天我奶奶去赶场回来晚了，他家的灶是冷的，他在路上蹲着不说话。我拉他到我家院坝，从灶房端出那个掉了瓷的搪瓷碗，饭上盖着两个荷包蛋。我分了一半给他，两个人蹲在门槛上，一个碗两双筷子。风把院坝的苞谷壳吹得到处转。后来我奶奶问我怎么吃得那么快，我说我饿，其实我是不想让他看出我也在省。",
+   "precision": "DAY",
+   "start": "2007-11-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 85,
+   "emotions": [
+    "饿",
+    "暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-006",
+   "event_id": "BIO-EVT-MO-017",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "凝冻里摔了七跤",
+   "summary": "2008 年凝冻，山路上全是冰，他摔了七跤。",
+   "content": "那年电线都结冰，压断了好几根，学校停电点蜡烛上课。山路上一层冰壳子，他穿的布鞋一点都不防滑，走三步摔一步。我拿竹竿在前面探路，让他踩我踩过的地方，他还是摔。摔到第七跤他坐在冰上不肯走了，说屁股疼。我拉他，他耍赖，最后我们拿稻草搓了绳子绑在鞋上，像两只笨鸭子一样慢慢挪到学校。",
+   "precision": "DAY",
+   "start": "2008-01-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "冷",
+    "好笑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-007",
+   "event_id": "BIO-EVT-MO-018",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "默哀三分钟，他哭得停不下来",
+   "summary": "汶川地震默哀那天，他站在我旁边哭，我悄悄勾住他的小指。",
+   "content": "操场上站满了人，喇叭里放哀乐，校长讲汶川的事。全体低头的时候我听见他吸鼻子的声音，越吸越响。他低着头，眼泪砸在鞋面上。我不知道怎么安慰，就把手伸过去勾住他的小指。三分钟结束，他手背上全是我掐出来的月牙印。他后来说，他那时候也不知道自己哭什么，就是觉得「好多娃娃没了」。",
+   "precision": "DAY",
+   "start": "2008-05-19",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 75,
+   "emotions": [
+    "难过"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-008",
+   "event_id": "BIO-EVT-MO-019",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "光着一只脚跑来我家",
+   "summary": "暑假他被他爸用竹条抽，光着一只脚跑到我家院坝。",
+   "content": "他跑进来的时候一只拖鞋没了，小腿上一道道红印子，蹲在墙根喘气。我端了盆凉水出来给他敷，一边敷一边骂他爸是疯子。他低着头不说话，后来我奶奶在灶房叹了口气，多添了一碗饭。那天他吃到很晚，我爸送他回去，他一路没说话。回来我爸说，他站在自家院坝门口不敢进去。",
+   "precision": "DAY",
+   "start": "2008-07-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 88,
+   "emotions": [
+    "怕",
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-009",
+   "event_id": "BIO-EVT-MO-025",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.health",
+   "title": "他守了我一夜",
+   "summary": "我发高烧那晚，他坐床边给我换了一夜凉毛巾。",
+   "content": "我烧到三十九度多，脸红得像火，说胡话喊奶奶。我爸妈不在家，我奶奶去请赤脚医生了，屋里就他一个。他烧了水，把毛巾拧干搭我额头上，换了七八回。我迷迷糊糊的，只记得有人一直在我额头上放凉凉的东西。第二天早上我奶奶把他拍醒，煮了两个荷包蛋。他眼睛熬得通红，还说「没事」。",
+   "precision": "DAY",
+   "start": "2010-06-03",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "感动",
+    "迷糊"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-010",
+   "event_id": "BIO-EVT-MO-026",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "黄葛树下的等",
+   "summary": "三年级开始走读，他每天在黄葛树下等我一起上学。",
+   "content": "我穿雨靴走得稳，他穿胶鞋老是滑。下雨天我就把竹竿给他一头，两个人一前一后走。那条路哪个弯有狗、哪段有野果，他闭着眼都知道。他饭盒里永远是红苕和糟辣椒，有时候我给他换半盒咸菜。我们走了好多年那条路，后来我去县城读书，一个人走不惯了。",
+   "precision": "TERM",
+   "start": "2009-09-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "日复一日"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-011",
+   "event_id": "BIO-EVT-MO-027",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "考试抄我卷子被敲桌子",
+   "summary": "期末考数学他伸着脖子抄我答案，被老师敲桌子。",
+   "content": "他抄得太明显了，脖子伸得像鹅，我在前面都不敢抬头。老师走过来指节敲他桌子，说「墨辞烟你自己写」，他脸涨得通红。考完我把草稿纸撕下来给他，上面写着解题步骤，我说「你下次问我嘛，别看了」。那张纸他夹在课本里夹了很久，后来被我翻出来，边角都毛了。",
+   "precision": "DAY",
+   "start": "2011-01-13",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "窘"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-012",
+   "event_id": "BIO-EVT-MO-029",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "他为我打了一架",
+   "summary": "四年级有人骂我「没人要」，他冲上去把人按在地上打。",
+   "content": "那男生在教室里说我爸妈把我丢给奶奶，是没人要的。我还没反应过来，他已经冲过去把人推倒，两个人滚了一身粉笔灰。老师叫家长，他奶奶来了，给他道了歉又骂了他几句。回家路上他奶奶没凶他，只说「你护人没错，下手莫太重」。这件事他自己从来没跟我说，是后来同学讲的。",
+   "precision": "DAY",
+   "start": "2011-10-19",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "意外",
+    "暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-013",
+   "event_id": "BIO-EVT-MO-030",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "压岁钱那顿打",
+   "summary": "大年初一他因为压岁钱比他妹妹少，顶了他爸一句就被按在长凳上抽。",
+   "content": "他讲这件事的时候很平静，平静得让我害怕。他说他爸给妹妹五十，给他二十，他说了句「凭啥子」，就被按在长凳上抽了十几下。他妈拉不住，他爷爷把烟杆往桌上一顿才停。那顿年饭谁都没吃好。他说完还笑了一下，说「那年我十岁」。我那天晚上回家，看我爸给我夹菜，突然就有点想哭。",
+   "precision": "DAY",
+   "start": "2012-01-23",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 74,
+   "emotions": [
+    "恨"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-014",
+   "event_id": "BIO-EVT-MO-031",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "跟着爷爷上坟山",
+   "summary": "清明他第一次跟着爷爷挂青，回来跟我讲哪座坟是谁，讲了半天没讲清。",
+   "content": "他说爷爷背着背篓，里面是白纸剪的挂青、米酒、刀头肉和香。山路上全是露水，裤脚湿到膝盖。爷爷一座坟一座坟讲这是谁、那是谁，他记不住，光顾着压纸、点香。回来他跟我讲了三遍，自己都笑，说「反正我们家坟头多，我认不得」。他磕头磕得膝盖全是黄泥，那天他吃了我家一碗酸汤面。",
+   "precision": "DAY",
+   "start": "2012-04-04",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "郑重",
+    "迷糊"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-015",
+   "event_id": "BIO-EVT-MO-032",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "他牵着我把水过了",
+   "summary": "暴雨后跳石被淹，他先试水再牵我过去，我指甲掐进他手背。",
+   "content": "河水黄得发浑，跳石只露出一小块顶。他拿竹竿先试，卷起裤腿蹚过去，水到大腿。回来牵我的时候，他说「你踩我踩过的地方，莫看水」。我抓得特别紧，指甲都掐进他手背。到对岸两人湿了半身，我骂他不要命，他说「要得嘛，我不是把你带过来了」。后来我骂他他就笑，我气得一脚踢在水上，溅了他一身。",
+   "precision": "DAY",
+   "start": "2012-06-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "怕",
+    "信他"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-016",
+   "event_id": "BIO-EVT-MO-035",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "灶房灰上写的名字",
+   "summary": "寒假在灶房烤火，他用火钳在灰上写自己的名字。",
+   "content": "火塘边搁着几个红苕，柴火噼啪响。他写「辞」字总是把左边写成「古」，我拿火钳拨开灰，一笔一划重写，说「你这个辞，左边是舌」。他憨笑，说「反正认得是我」。红苕烤熟了掰开一人一半，烫得直甩手。灰上那两个「辞烟」被火烤得发白，第二天起来还在，他自己舍不得擦。",
+   "precision": "DAY",
+   "start": "2013-01-26",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "暖",
+    "闲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-017",
+   "event_id": "BIO-EVT-MO-037",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "坡顶上的云",
+   "summary": "小学毕业那个暑假，我们在坡上放牛，说好初中也要一起。",
+   "content": "他把牛赶到坡上就不管了，两个人坐在石头上掰苞谷。我说我想考铜仁一中，他说那他也去。我说你成绩要跟上，他翻个身说「我尽量嘛」。太阳落山，山那边的云烧得通红，牛在坡上慢慢走。下山的时候他在前面，牛在中间，我在后面赶，三个影子拖得很长。后来那句话只成了一半。",
+   "precision": "DAY",
+   "start": "2013-08-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 72,
+   "emotions": [
+    "向往"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-018",
+   "event_id": "BIO-EVT-MO-038",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "隔着一堵墙",
+   "summary": "初一开学他在三班我在一班，中间隔着一堵墙。",
+   "content": "分班榜贴出来，我在一班第一个，他在三班。我不太高兴，说怎么不同班。他说「隔一堵墙嘛，下课我过来」。他第一天找不到厕所，绕了两圈，还是我带他去的。后来每个课间他都过来站在我们班门口，也不说话，就靠墙站着，等我出来。",
+   "precision": "DAY",
+   "start": "2013-09-02",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "别扭"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-019",
+   "event_id": "BIO-EVT-MO-041",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "藏在我家灶房的柴堆后面",
+   "summary": "寒假他爸拿皮带抽他，他跑到我家躲，我把他藏在柴堆后面。",
+   "content": "他背上全是一条条红痕，缩在柴堆后面发抖。我给他端了碗热饭，他端着不吭声。我爸后来知道了，去跟他爸说「娃娃打不得」。那晚他睡在我家堂屋的长椅上，天没亮就回去喂鸡了。第二天下雨，他背上贴了膏药，衣服一股药味，我问疼不疼，他说不疼。",
+   "precision": "DAY",
+   "start": "2014-01-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "怕",
+    "护"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-020",
+   "event_id": "BIO-EVT-MO-042",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "每天补半小时课",
+   "summary": "初一下学期我每天放学给他讲数学，讲到天黑。",
+   "content": "我们把课桌拼在一起，我拿草稿纸画线段、列方程，讲一遍他不懂就再讲一遍。讲到天黑，教学楼的灯一盏盏关。有几次我讲急了用笔敲他脑门，说「你脑子是苞谷糊糊做的？」他就嘿嘿笑。期末他数学考了六十八，我把卷子看了三遍，比自己考满分还高兴。",
+   "precision": "TERM",
+   "start": "2014-03-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "耐心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-021",
+   "event_id": "BIO-EVT-MO-044",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "爷爷来送腊肉",
+   "summary": "初二他住校，他爷爷每周三走十里路给他送腊肉和糟辣椒。",
+   "content": "这是他自己讲的。他说星期三中午他爷爷会出现在校门口，背篓里是炒好的腊肉和一瓶糟辣椒，说「你奶奶让带来的，她咳得走不动」。他说他接过背篓的时候鼻子一酸，才发现爷爷的背已经驼了。我听完没说话。我奶奶也给我送过菜，可我从来只觉得理所当然。",
+   "precision": "DAY",
+   "start": "2014-09-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-022",
+   "event_id": "BIO-EVT-MO-045",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.family",
+   "title": "医院走廊那三夜",
+   "summary": "他奶奶病重住院，他在县医院走廊的塑料椅上睡了三夜。",
+   "content": "他跟我说，病房在四楼，走廊里都是加床。他奶奶插着氧气管，说话费劲，拉着他的手说「烟儿你要听话」。他在塑料椅上睡了三夜，夜里冷，就把校服盖在身上。他说那几天他一直盼着他妈能从广东赶回来，等他妈回来了，他奶奶却没撑几天。他讲这段的时候停了很久。",
+   "precision": "DAY",
+   "start": "2014-10-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 78,
+   "emotions": [
+    "怕",
+    "无力"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008"
+   ],
+   "decay_band": "10-40KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-023",
+   "event_id": "BIO-EVT-MO-046",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "他拿着斧头在院里乱砍",
+   "summary": "他奶奶去世那晚，他拎着斧头在院坝里见什么砍什么。",
+   "content": "这件事是寨上的人讲的，也跟我奶奶说过。说后半夜他奶奶走了，满屋人哭，他没哭，转身去柴房拎了把砍柴的斧头，在院坝里先砍倒晒衣的竹竿，又去砍李子树，树皮砍出好几道白口子。他爷爷和伯祖母去抱他，被他甩开，最后是姨婆从背后抱住他，他才蹲在地上把斧头扔了，哭得整条寨子都听见。我后来问他，他只说「记不得了」。",
+   "precision": "DAY",
+   "start": "2014-11-26",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 95,
+   "emotions": [
+    "崩塌",
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-022"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-024",
+   "event_id": "BIO-EVT-MO-047",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.family",
+   "title": "他跪在灵前",
+   "summary": "他奶奶丧事办三天，他披麻戴孝跪在灵前，膝盖磨破了。",
+   "content": "他说那三天他一直在磕头，来一个人磕一个，膝盖磨破了也不觉得疼。他说他第一次看见他爸哭，在灵前哭得像个孩子。出殡那天他走在最前面撒纸钱，坟坑挖好，第一捧土砸在棺盖上，他突然就不哭了。他说从那天起，家里就没有人给他留饭了。他说这句话的时候，我握着方向盘，没敢看他。",
+   "precision": "DAY",
+   "start": "2014-11-27",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 76,
+   "emotions": [
+    "空"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-022",
+    "BIO-PER-MO-006"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-025",
+   "event_id": "BIO-EVT-MO-048",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.relationship",
+   "title": "他消息回得越来越慢",
+   "summary": "奶奶去世后，他开始逃学，QQ 消息隔两天才回一句。",
+   "content": "那阵子我给他发消息，他总隔两天才回，有时候只回一个「嗯」。我问他怎么了，他说「没事」。周末我回家，去寨上找他，他爷爷说他一大早就出去了。后来我才知道他在镇上网吧。我那时候生气，觉得他不上进。现在想想，那是他唯一能不去想事情的地方。",
+   "precision": "RANGE",
+   "start": "2014-12-10",
+   "end": "2015-04-16",
+   "clarity": "PARTIAL",
+   "importance": 70,
+   "emotions": [
+    "担心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-011"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-026",
+   "event_id": "BIO-EVT-MO-049",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "柴房门口的冷",
+   "summary": "他爸从广东回来把他按在地上打，他跑到我家，我把他塞进柴房。",
+   "content": "柴房里又冷又霉，我抱了两床旧棉絮给他。他在里面缩着发抖，我在门口坐着，冷得脚都没知觉。柴堆缝隙里能看见月光。我爸去跟他爸说了话，回来脸色不好看，说「那个人喝多了，讲不通」。我一夜没进去，天亮他才出来，嘴唇都冻紫了。",
+   "precision": "DAY",
+   "start": "2015-01-30",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "怕",
+    "陪他"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-027",
+   "event_id": "BIO-EVT-MO-050",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "大年初一的冷菜",
+   "summary": "那年春节他父母初一就走了，他和爷爷守着一桌冷菜。",
+   "content": "他来我家拜年的时候，袖子短了一截，人瘦。我家一屋子亲戚，吵吵闹闹，他站在门口一会儿就说要回去。我妈留他吃饭，他说「爷爷一个人在家」。我送他到路口，他回头笑了一下，说「新年快乐」。那天晚上我躺在床上想，他家的年是怎么过的。",
+   "precision": "DAY",
+   "start": "2015-02-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "酸",
+    "冷清"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-028",
+   "event_id": "BIO-EVT-MO-001",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.health",
+   "title": "那只被吊起来的手",
+   "summary": "2015 年 4 月，他逃学被他爸吊在梁上打了一下午，右手就这么废了。",
+   "content": "这件事我是后来一点一点拼起来的：先去我家找我，我奶奶说他没来；后来听寨上的人说，他被他爸从镇上拖回来，吊在堂屋梁上打了一下午；再后来三姨来我家，红着眼睛说他手断了。我跑到镇卫生院，又跑到县医院，看见他躺在走廊加床上，右手肿得发亮。我捧着那罐酸菜站在床边，一句话都说不出来。他别过脸，说「你咋来了」。那一刻我恨他爸，也恨自己那天没跟着他。",
+   "precision": "DATETIME",
+   "start": "2015-04-17",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 100,
+   "emotions": [
+    "痛",
+    "恨",
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-004",
+    "BIO-PER-MO-036",
+    "BIO-PER-MO-009",
+    "BIO-PER-MO-011"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-029",
+   "event_id": "BIO-EVT-MO-054",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.health",
+   "title": "四楼病房里的那罐酸菜",
+   "summary": "我跟我奶奶坐班车到德江县城看他，带了一罐酸菜腊肉。",
+   "content": "那罐子是我奶奶腌的，罐口拿塑料布扎着。我捧着它找到四楼病房，他在床上靠着，右手吊在胸前。他看见我，先别过脸，又转回来，说「你咋来了」。我把罐子往床头柜上一放，说「给你下饭，医院的饭难吃」。我奶奶在走廊跟他妈说了很久的话，走的时候塞给他一百块钱。回来的班车上我一句话没说。",
+   "precision": "DAY",
+   "start": "2015-04-19",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 88,
+   "emotions": [
+    "心疼",
+    "别扭"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "10-40KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-030",
+   "event_id": "BIO-EVT-MO-055",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.health",
+   "title": "他说「以后只能这样了」",
+   "summary": "拆石膏那天，他给我看那只伸不直的手，说医生讲以后只能这样。",
+   "content": "他说石膏拆下来，手腕比胳膊细了一圈，皮肤发白起皱。医生让他五指张开，他试了几次，只有拇指和食指能自主动。医生说骨头长歪了，现在做手术也晚了。他说他坐在长椅上，用左手一根一根掰右手的手指。他给我看的时候，右手一直揣在兜里，只露出一点指节。",
+   "precision": "DAY",
+   "start": "2015-05-25",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 80,
+   "emotions": [
+    "空",
+    "认命"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-036"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-031",
+   "event_id": "BIO-EVT-MO-056",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "两指打出来的第一段话",
+   "summary": "他用右手拇指和食指练打字，练到能给我发一整段话。",
+   "content": "暑假他天天泡在网吧练打字，指头磨出泡，泡破了贴创可贴。我从我舅舅家借来一本旧电脑教材给他。一开始他发过来的字错得不成句，我说「你慢点，看得懂」。开学前他第一次给我发了一整段话，我看了三遍。他说他打到一分钟二十几个字，语气得意得不行。",
+   "precision": "RANGE",
+   "start": "2015-06-08",
+   "end": "2015-08-20",
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "倔"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-032",
+   "event_id": "BIO-EVT-MO-057",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "院坝里那块缺键帽的键盘",
+   "summary": "整个暑假他每天傍晚搬板凳到我家院坝，拿旧键盘练字。",
+   "content": "键盘是我表哥淘汰的，缺了两个键帽。他把键盘搁在院坝边的大石头上，手指磕磕碰碰。我搬个板凳在旁边写作业，偶尔抬头看他打出来的字，笑他「这个字又打错了」。天黑了就搬进屋，灯泡下继续。他手背上的石膏印还没褪，蚊子咬得满是包。后来那个键盘一直放在我家，他没拿走。",
+   "precision": "RANGE",
+   "start": "2015-07-10",
+   "end": "2015-08-25",
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "平静"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-033",
+   "event_id": "BIO-EVT-MO-060",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "走廊声控灯",
+   "summary": "初三她备考铜仁一中，他在走廊台阶上等她，把声控灯踩亮。",
+   "content": "教室熄灯后走廊还亮着，我靠着墙背英语。他坐在台阶上等我，右手揣在袖子里。我背完一段回头，他说「你背完了」。那时候他还没决定去哪，我也不知道他要去贵阳。走廊的声控灯一盏盏灭，我们踩着重重的脚步把它们震亮，一层一层走下去。",
+   "precision": "TERM",
+   "start": "2015-11-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "不舍"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-034",
+   "event_id": "BIO-EVT-MO-063",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "毕业照上藏起来的手",
+   "summary": "初三毕业照，他站在最后一排，把右手藏在身后。",
+   "content": "摄影师喊看镜头，他下意识把右手往身后藏。我回头看了一眼，什么也没说。拍完大家签同学录，我写「贵阳冷，多穿点」，他写「你好好考」。照片洗出来两张一人一张，他把自己那张带去了贵阳。我一直以为他丢了，很多年后在他电脑书里翻出来，角都卷了。",
+   "precision": "DAY",
+   "start": "2016-03-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "忍着"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-035",
+   "event_id": "BIO-EVT-MO-065",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "两张志愿表",
+   "summary": "填志愿那天他在走廊填贵阳，我在教室填铜仁一中，隔着窗我看见了。",
+   "content": "志愿表是薄薄的油印纸，我坐在教室里，笔尖顿了顿才写下「铜仁一中」。他站在走廊靠墙，我透过窗户看见他低头写字。后来有男生笑他「你去女子学院」，他把表一折说「你管我」。填完在楼梯口碰见，谁也没问对方填了什么。那天回家我一路都在想，我们是不是就这样了。",
+   "precision": "DAY",
+   "start": "2016-05-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "别扭"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-036",
+   "event_id": "BIO-EVT-MO-002",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "梧桐树下的分手",
+   "summary": "2016 年 6 月 20 日毕业离校，她往铜仁走，他往贵阳走。",
+   "content": "那天教室里桌子摞到走廊上，地上全是撕碎的卷子。我把用了两年的钢笔塞给他，说「你拿去，写字慢就慢慢写」。他从口袋里摸出一个小木牌，刻着歪歪扭扭的「沫」字，边上还划破了手。我们在校门口的梧桐树下站了很久，谁都没说「等我」。我上了我爸叫来的面包车，他背着蛇皮袋往镇上的汽车站走。车开出去一百多米我才回头，他已经拐过弯了。",
+   "precision": "DAY",
+   "start": "2016-06-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 96,
+   "emotions": [
+    "不舍",
+    "空"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-037",
+   "event_id": "BIO-EVT-MO-067",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "两页歪歪扭扭的信",
+   "summary": "毕业第二天他跑来我家，把小木牌和两页信纸塞给我就跑了。",
+   "content": "信纸是从作业本上撕的，字用左手写的，歪歪扭扭写满两页：说贵阳的学校有计算机，说他手虽然废了但能打字，说让我好好读高中，说「你不要忘了我」。我追到院坝门口喊他，他头也不回，走到路口才抬手挥了一下。那封信我看了很多遍，纸都软了。后来我带去日本，夹在一本专业课书里。",
+   "precision": "DAY",
+   "start": "2016-06-21",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "酸",
+    "郑重"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-038",
+   "event_id": "BIO-EVT-MO-068",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "橘子味的冰棍",
+   "summary": "开学前最后一个赶场天，我们在镇上吃粉、买冰棍。",
+   "content": "我带他去买粉，老板娘认得我们，说「两个娃儿又一起来」。他买了个二手鼠标，我买了双白球鞋。吃完粉两人蹲在街边啃冰棍，冰棍化得快，滴在手上。我说「到贵阳记得吃饭」，他说「晓得」。回家路上谁都没提下次见面是什么时候。那天的冰棍是橘子味的，我记了很多年。",
+   "precision": "DAY",
+   "start": "2016-08-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 60,
+   "emotions": [
+    "舍不得"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-039",
+   "event_id": "BIO-EVT-MO-069",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "铜仁一中的第一个晚上",
+   "summary": "我到铜仁一中报到那晚，给他发消息打了半天，只发了「我到了」。",
+   "content": "宿舍楼刷着白漆，操场是塑胶的，比复兴中学大得多。我爸给我铺床、买暖水瓶，走的时候塞给我两百块。我站在阳台上往下看，操场上全是新生。晚上我想给他发消息，打了删、删了打，最后只发了三个字。他回得很快，说「好好读」。我盯着那三个字看了很久。",
+   "precision": "DAY",
+   "start": "2016-08-28",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "空落"
+   ],
+   "participants": [],
+   "decay_band": "40-150KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-040",
+   "event_id": "BIO-EVT-MO-070",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.relationship",
+   "title": "爷爷站在站台上",
+   "summary": "他第一次坐绿皮火车去贵阳，爷爷送到站台，车开远了人还站着。",
+   "content": "这是他在火车上给我发消息说的，后来也讲过一次。他说铜仁站不大，绿皮火车哐当哐当，他把脸贴在窗上看山往后退。爷爷塞给他一个布包，里面是两千块钱和几个煮鸡蛋。车开了，爷爷站在站台上没走，越变越小。他说他摸了摸兜里那支钢笔和小木牌的绳头，没哭。我听完半天没说话。",
+   "precision": "DAY",
+   "start": "2016-09-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-041",
+   "event_id": "BIO-EVT-MO-071",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "「院草」这个外号",
+   "summary": "他去女子学院报到，被同乡叫「院草」，气得跟她抱怨了半天。",
+   "content": "他发消息说，报到那天校门口拉着红横幅，他背着蛇皮袋站在一群女生里特别显眼。宿舍里几个县里来的男生笑他「你来女子学院干啥」，他说「学电脑嘛」。他说他最怕别人问他学校名字。我在电话这头笑得肚子疼，他气得说「你还笑」。现在想起来，那是分开之后我们最轻松的一次聊天。",
+   "precision": "DAY",
+   "start": "2016-09-06",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "好笑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-042",
+   "event_id": "BIO-EVT-MO-072",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.education",
+   "title": "机房里的两指",
+   "summary": "他在机房第一次上机，老师说他手那样打字还挺快。",
+   "content": "他跟我讲的时候语气很平静，说机房在四楼，四十台旧机器，都是单位淘汰的。老师让他们练指法，他右手两指夹键、左手按半边。老师走过来看了说「你这个手，打字还挺快」。他说他第一次觉得自己不是什么都做不了，那晚在机房待到熄灯。我听完，觉得他好像离我远了一点，又好像近了一点。",
+   "precision": "DAY",
+   "start": "2016-10-12",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "认真"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-043",
+   "event_id": "BIO-EVT-MO-073",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "IC 卡电话里的生日歌",
+   "summary": "他十六岁生日，我从宿舍楼下的 IC 卡电话亭给他唱了半首生日歌。",
+   "content": "电话打到他们宿舍管理室，宿管阿姨扯着嗓子喊他名字。他跑下来，喘着气说「你等一下，我卡里钱不多」。我唱了半首生日歌，卡里就没钱了。我说给你寄了东西，你莫嫌丑。三天后他收到那条灰围巾，围巾是我织的，针脚一边松一边紧。他后来说他那天在宿舍里把围巾围了一晚上。",
+   "precision": "DAY",
+   "start": "2016-11-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-044",
+   "event_id": "BIO-EVT-MO-074",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "村口黄葛树下的等",
+   "summary": "寒假他从贵阳回来，我在村口等了半个多小时。",
+   "content": "面包车停在村口，他跳下来，头发剪短了，脸瘦了。我站在黄葛树下围巾围到下巴，看见他的时候反倒有点不知所措。他走近，说「你怎么在这」。我说「路过」。两人一起往寨上走，他说机房、说老师、说宿舍的男生，我说高中、说物理。走到岔路口他说「我先回去看爷爷」。我站在原地看他走远，觉得他长高了，又好像缩了。",
+   "precision": "DAY",
+   "start": "2017-01-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "熟",
+    "陌生"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-045",
+   "event_id": "BIO-EVT-MO-075",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.education",
+   "title": "旧教材上的代码",
+   "summary": "他自学写代码，把一本旧教材抄了三个月，写出个算平均分的小程序。",
+   "content": "他说书是从图书馆借的，页边有别人写的笔记。他把代码一段段抄在本子上，再敲进电脑跑，一个分号能找半小时。三个月后他写出了第一个能算平均分的小程序，截了图发给我。图很糊，我看了半天看不懂，说像外星文。他很得意，说「你以后就懂了」。",
+   "precision": "MONTH",
+   "start": "2017-03-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "较劲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-046",
+   "event_id": "BIO-EVT-MO-076",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "贴在堂屋墙上的奖状",
+   "summary": "他拿了个校技能赛三等奖，奖状让他爷爷贴在了堂屋墙上。",
+   "content": "他发照片给我看，红纸奖状，打印的字。他说他让村口小卖部老板念给爷爷听，爷爷在电话里说「好，好，我孙娃有出息」。他说那是爷爷第一次把他的东西贴墙上。我看着他发来的照片，墙上还有一张他小学的奖状，边角卷了。",
+   "precision": "DAY",
+   "start": "2017-05-19",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 54,
+   "emotions": [
+    "自豪"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-047",
+   "event_id": "BIO-EVT-MO-077",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "电脑城的第一块键盘",
+   "summary": "他暑假在贵阳电脑城装机，用第一个月工钱买了块二手机械键盘。",
+   "content": "他说电脑城在老火车站附近，铺子里堆满机箱和显示器，夏天机箱烫手。有个客户嫌他手慢，老板替他说了句话。一个月挣一千五，给爷爷寄了八百，剩下买了块二手机械键盘。他说那是他买过最不后悔的东西。我那时候不懂一块键盘有什么好高兴的。",
+   "precision": "MONTH",
+   "start": "2017-07-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "长本事"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-048",
+   "event_id": "BIO-EVT-MO-078",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "诺基亚打到发烫",
+   "summary": "暑假最后一晚，我们在院坝用我的诺基亚打电话，聊到手机发烫。",
+   "content": "院坝里凉快，蚊子多，我点了一盘蚊香。手机屏幕小，通话计时要钱，我妈出来说了句「打好久咯」我才挂。他跟我讲他要学数据库，我问那是啥子，他说「就是记住很多事的东西」。我笑了半天，说那你不就是个人形数据库。他愣了一下，也笑了。",
+   "precision": "DAY",
+   "start": "2017-08-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "闲",
+    "亲近"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-049",
+   "event_id": "BIO-EVT-MO-080",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.career",
+   "title": "第一单：给粉店做网页",
+   "summary": "他接的第一单是给镇上粉店做网页，收了三百块。",
+   "content": "是我舅舅介绍的。他在宿舍用免费模板改了一个星期，配色土气，但能扫码看菜单。老板不会用，他手把手教。三百块到手，他给自己买了件冲锋衣，剩下的给妹妹买了双球鞋。他把网页链接发给我，我打开看，字都是歪的，但我还是夸了他一句。",
+   "precision": "DAY",
+   "start": "2017-12-03",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-050",
+   "event_id": "BIO-EVT-MO-081",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "他拎不动的年货",
+   "summary": "腊月赶场买年货，他拎着两袋米和一刀肉，右手拎不住就换左手。",
+   "content": "街上挂满红对联，卖糖葫芦的吆喝。他非要一个人拎全部东西，右手拎不住就换左手，脸涨得通红。我伸手要接，他不让，说「我拎得起」。回家的路上我偷偷帮他分担了一袋，他没发觉。到我家门口，他把一个揣热的烤红苕塞给我，转身就走。我拿着那个红苕，手心烫得发疼。",
+   "precision": "DAY",
+   "start": "2018-01-27",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "逞强"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-051",
+   "event_id": "BIO-EVT-MO-082",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.health",
+   "title": "他连夜从贵阳赶回来",
+   "summary": "他爷爷在坡上摔了，他接到小卖部的电话连夜赶回寨上。",
+   "content": "他说他接到电话就往车站跑，坐夜车回德江，再转面包车。爷爷躺在床上，翻身都要人扶。他给爷爷擦身、端尿、做饭，用左手笨手笨脚地切菜。爷爷说「你回去读书，我死不了」。他留了三天，走前把水缸挑满、柴劈好。他说那次他发现爷爷真的老了。",
+   "precision": "DAY",
+   "start": "2018-03-18",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-052",
+   "event_id": "BIO-EVT-MO-083",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "东莞流水线上的一个月",
+   "summary": "他暑假去东莞电子厂做了一个月流水线，发工资给爷爷打了两千。",
+   "content": "他说车间常年二十六度，空气里是锡烟味，一站十一个小时。他手慢，被调到包装岗。宿舍八个人，夜里有人打呼。发工资四千二，他给爷爷打了两千。他说从那以后他再也不羡慕出去打工的人。我听完，忽然理解了他为什么总说「读书好」。",
+   "precision": "RANGE",
+   "start": "2018-07-08",
+   "end": "2018-08-15",
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "累"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-053",
+   "event_id": "BIO-EVT-MO-084",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "四十字/分的截图",
+   "summary": "他练到一分钟四十个字，把测速截图设成了手机壁纸。",
+   "content": "他说他每天睡前练二十分钟，把常用字练成肌肉记忆。达标那天他截图发给我，图上显示四十二字/分。我回了句「比我快」。他说那张截图他设成了手机壁纸，用了很久。我后来在日本用电脑打字，总会想起他两只手指夹着键盘的样子。",
+   "precision": "DAY",
+   "start": "2018-08-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "满足"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-054",
+   "event_id": "BIO-EVT-MO-085",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.education",
+   "title": "那个「太简单」的毕业设计",
+   "summary": "他的毕业设计是个记事的数据库，老师说太简单，他不改。",
+   "content": "题目是他自己定的：人物表、事件表、关系表，能按时间查，能标「重要的人」。老师看了说太简单，他不改，做了三个月。答辩那天演示到一半程序崩了，他脸都白了，重启后再跑了一遍，老师给了七十八分，说「想法有点意思」。他后来跟我说，那个系统是他后来做认知库最早的草稿。",
+   "precision": "MONTH",
+   "start": "2018-10-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "执拗"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-055",
+   "event_id": "BIO-EVT-MO-086",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "他说「你去嘛」",
+   "summary": "我告诉他我想去日本读书，他回了三个字「你去嘛」。",
+   "content": "那天晚上很冷，他在宿舍楼下给我回消息，发得很慢。我发了一长段，说御茶水、说信息科学、说四年。他看了很久，回了三个字「你去嘛」。我问「你不会不高兴？」他说「我高兴」。后来我才知道，他那天把手机扣在膝盖上，坐了很久。他从来没拦过我，一次都没有。",
+   "precision": "DAY",
+   "start": "2018-11-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 88,
+   "emotions": [
+    "为她高兴",
+    "失落"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-056",
+   "event_id": "BIO-EVT-MO-087",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "劈柴的寒假",
+   "summary": "2019 年寒假见面，我们话很少，他一直在劈柴。",
+   "content": "我坐在门槛上看他劈柴，他手上有伤，劈得慢，一根柴要劈三下。我几次想开口说日本的事，最后都没说。他劈完一垛，站起来拍拍手，说「明年我就不在贵阳了」。我说「我也不在铜仁了」。两个人都笑了一下。那天的太阳很淡，院子里全是松木的味道。",
+   "precision": "DAY",
+   "start": "2019-01-26",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "沉"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-057",
+   "event_id": "BIO-EVT-MO-088",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.friendship",
+   "title": "他人生第一次喝酒",
+   "summary": "答辩通过那晚，他和幺爸喝了两瓶啤酒，吐了一地。",
+   "content": "这是他幺爸后来跟我说的，说他喝了半瓶就脸红，喝到第二瓶开始哭，说了很多话：说他奶奶、说他爸、说他的手、说我要去日本。幺爸拍着他的背说「你比我强」。第二天他在出租屋的地板上醒过来，头痛得要命。他后来绝口不提这顿酒，我猜是觉得丢人。",
+   "precision": "DAY",
+   "start": "2019-03-22",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 54,
+   "emotions": [
+    "醉"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-011"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-058",
+   "event_id": "BIO-EVT-MO-089",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "村口那两根烟",
+   "summary": "我飞东京那天，他没能来送，只在村口站着抽了两根烟。",
+   "content": "我先去贵阳，再飞上海转东京。他说好来送，最后没来，他刚在电脑城上班，请假扣钱，来回车费也够他半个月饭钱。那天早上我坐的面包车路过村口，他站在黄葛树下，我摇下车窗，两人看了一眼。车走了。后来他跟我说他那天抽了两根烟。我在车上哭了一路，不敢让他看见。",
+   "precision": "DAY",
+   "start": "2019-10-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-059",
+   "event_id": "BIO-EVT-MO-090",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "被拒了七八次",
+   "summary": "他毕业后在贵阳跑了十几家公司，因为学历和手被拒了好几次。",
+   "content": "他说招聘的人问他「能加班吗」「手影响写代码吗」，他说不影响。有一家做安防的公司愿意要，一个月三千包住。他跟表弟挤在出租屋，吃酸菜鱼辣得直喝水。他说被拒的感觉跟小时候被他爸打有点像，都是没法还手。我那时候在日本，只能隔着屏幕说「会好的」。",
+   "precision": "MONTH",
+   "start": "2019-05-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "焦"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-031"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-060",
+   "event_id": "BIO-EVT-MO-091",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.education",
+   "title": "一个人领毕业证",
+   "summary": "他职校毕业那天没人来，自己领了毕业证，在校门口吃了一碗粉。",
+   "content": "他跟我说，爷爷在寨上来不了，父亲一句都没问，母亲打电话说「恭喜」。他穿着借来的白衬衫去领证，照片拍得拘谨。走出校门在路边粉店要了碗牛肉粉，加了双份肉。吃完把毕业证夹在电脑书里，坐了当晚的火车回铜仁。他说那天他特别想他奶奶。我听完，觉得自己在日本的那些辛苦都不算什么。",
+   "precision": "DAY",
+   "start": "2019-06-25",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "孤单"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-061",
+   "event_id": "BIO-EVT-MO-092",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "他把机箱线理得很整齐",
+   "summary": "他在电脑城当装机学徒，熟客点名找他，因为他装完会把线理整齐。",
+   "content": "他说夏天机箱烫手，一天拆装七八台，装一台提二十块。熟客开始点名找他，老板给他涨到三千五。他租了个城中村的单间，月租六百，窗户对着别人的墙。桌上贴着一张纸，写着「四十字/分」。他说那时候他每个月最开心的是发工资那天。",
+   "precision": "MONTH",
+   "start": "2019-07-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 52,
+   "emotions": [
+    "踏实"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-062",
+   "event_id": "BIO-EVT-MO-093",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "屏幕卡住的四十分钟",
+   "summary": "到东京安顿好后第一次视频，画面卡，我们说了四十分钟废话。",
+   "content": "他把手机支在矿泉水瓶上，我这边是榻榻米和白墙，窗外有电车声。他问我吃得好不好，我说便利店的饭团便宜。我把手机转过去给他看窗外，他说「那边的楼好高」。视频卡住的时候，他就盯着定格的画面看。他说第一句话是「你瘦了」，其实屏幕糊得根本看不清。挂断后我一个人坐了很久。",
+   "precision": "DAY",
+   "start": "2019-05-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "想念",
+    "新奇"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "40-150KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-063",
+   "event_id": "BIO-EVT-MO-094",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "扣在海关的腊肉",
+   "summary": "他托镇上邮政所寄来腊肉和糟辣椒，腊肉被扣了，只剩糟辣椒。",
+   "content": "他填单子的时候一笔一笔写我的地址，英文字母写得格外慢。邮政所的人说肉制品可能过不了海关，他还是寄了。包裹走了一个月，到的时候腊肉被扣了，只剩糟辣椒和干辣椒面。我拍照发给他，说「够了，够我吃一年」。那瓶糟辣椒我吃了很久，舍不得吃完。",
+   "precision": "DAY",
+   "start": "2019-12-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "惦记"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-064",
+   "event_id": "BIO-EVT-MO-095",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.daily_life",
+   "title": "封村那两个月的电话",
+   "summary": "2020 年疫情封村，他困在贵阳，天天给村口小卖部打电话找爷爷。",
+   "content": "他说出租屋楼下拉着红布条，路口有人守。他每天让村口小卖部老板把手机递给爷爷，爷爷说「莫回来，路上危险」，又说「我一个人好得很，就是没人说话」。他挂了电话在窗边站着，对面是别人的墙。那两个月他学会了做饭，先从蛋炒饭开始。他说这句话的时候，语气很轻。",
+   "precision": "RANGE",
+   "start": "2020-02-10",
+   "end": "2020-03-20",
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "担心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-065",
+   "event_id": "BIO-EVT-MO-096",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "视频里睡着的脸",
+   "summary": "我们开着视频各做各的事，她写着写着睡着了，他看了很久。",
+   "content": "那阵子我们每天开着视频，我写程序，他修机器，偶尔抬头说一句。有一次我写着写着趴在桌上睡着了，脸贴在桌面上。第二天我问他为什么不挂，他说「挂了怕你醒来看不见人」。这句话说得特别土，但我记了很久。那几年我们就是靠这样的视频熬过来的。",
+   "precision": "MONTH",
+   "start": "2020-04-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "陪伴"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-066",
+   "event_id": "BIO-EVT-MO-097",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "背工具箱爬六楼",
+   "summary": "他换去做网络维护，背着二十斤的工具箱爬楼，年底只加了两百。",
+   "content": "客户多是网吧、小宾馆、小公司，他去拉线、修路由、装监控。右手拎不动就用肩膀扛。有一次在网吧通宵排查断网，天亮才找出是交换机坏了。老板说他闷头干，年底给他加了两百。他说那几年攒下的钱都给爷爷看病了。",
+   "precision": "MONTH",
+   "start": "2020-08-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "累"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-067",
+   "event_id": "BIO-EVT-MO-098",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.health",
+   "title": "他开始怕接家里的电话",
+   "summary": "爷爷第一次住院，他连夜赶回德江，之后每年都怕接到家里电话。",
+   "content": "他说夜里两点接到他妈的电话，第二天一早坐大巴回德江。医院走廊里他靠着墙睡，白天给爷爷打饭、擦身。爷爷催他回去上班，他不走。第五天爷爷能下床了，他把身上剩的三千块塞给他妈，坐夜车回贵阳。他说从那以后他每次看到家里的来电都要先深吸一口气。我听完，把手机攥得很紧。",
+   "precision": "DAY",
+   "start": "2021-01-12",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 70,
+   "emotions": [
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008"
+   ],
+   "decay_band": "10-40KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-068",
+   "event_id": "BIO-EVT-MO-099",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "熬夜是从那时开始的",
+   "summary": "他开始在网上接私活，第一单给养殖场做进销存，熬了三个通宵。",
+   "content": "他说第一单五百块，客户嫌慢扣了一百，他没吵，改完交付。后来熟客介绍熟客，一个月外快能有两三千。晚上下班接活，凌晨一两点睡，就是从那时候开始的。右手的疼也跟着来了，抽屉里常年放红花油。他说熬夜这习惯是接私活养出来的，改不掉了。",
+   "precision": "MONTH",
+   "start": "2021-04-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "熬"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-069",
+   "event_id": "BIO-EVT-MO-100",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.family",
+   "title": "他爸也会老",
+   "summary": "他爸在工地摔断肋骨回家，父子俩一句话没说。",
+   "content": "他跟我讲，他爸被老乡送回来，脸色灰，走路扶着腰。他熬了粥放在桌上就回自己屋，他爸吃完把碗洗了。两人在堂屋碰见，他爸张了张嘴，最后问「你那个电脑，能挣钱不」，他说「能」。他说那是几年里他们说得最长的一句。讲这段的时候他笑了一下，说「他也会老」。我听着，心里说不出是什么滋味。",
+   "precision": "DAY",
+   "start": "2022-01-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "别扭"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-070",
+   "event_id": "BIO-EVT-MO-101",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "第一次酸菜鱼做砸了",
+   "summary": "他第一次做酸菜鱼，鱼片散成渣、酸菜太咸、汤发苦。",
+   "content": "他在出租屋的小电磁炉上折腾了两个小时，鱼片得厚薄不匀，下锅就散，酸菜是超市买的袋装，咸得发苦。他一边吃一边在笔记本上记：鱼要片薄、酸菜要先洗、汤要大火冲白。那本笔记后来记了二十多页，全是失败。他跟我说的时候一直在笑，说「我连鱼鳞都刮不干净」。",
+   "precision": "DAY",
+   "start": "2022-04-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "挫",
+    "较劲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-071",
+   "event_id": "BIO-EVT-MO-102",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.daily_life",
+   "title": "八大菜系一道一道练",
+   "summary": "他把八大菜系拆成一道一道菜练，两年里两百多个视频、二十多页笔记。",
+   "content": "他说手机里存了两百多个做菜视频，笔记本按菜系分类记。他学会用左手颠锅，右手只管扶。做坏的就自己吃掉，做好的拍照发给我。他瘦不下来，一半是吃出来的。他常说「等你回来，我天天做给你吃」。我那时候在日本吃便利店饭团，看他发来的照片，气得想打他。",
+   "precision": "RANGE",
+   "start": "2022-09-01",
+   "end": "2023-12-31",
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "沉迷"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-072",
+   "event_id": "BIO-EVT-MO-103",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "爷爷说「你奶奶要是还在」",
+   "summary": "2023 年春节他做了一桌十二个菜，爷爷吃了两碗饭。",
+   "content": "他发照片给我，一桌子菜，酸菜鱼在最中间。他说他从早上忙到下午，妹妹打下手被油溅了手。爷爷坐在灶门口添柴，说「你奶奶要是还在，看到你做饭，要笑死」。他说他听到这话躲到柴房站了一会儿。那天晚上他喝了两杯酒，说「我奶奶要是能吃一口我做的鱼就好了」。",
+   "precision": "DAY",
+   "start": "2023-01-21",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 74,
+   "emotions": [
+    "暖",
+    "想念"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017",
+    "BIO-PER-MO-008"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-073",
+   "event_id": "BIO-EVT-MO-104",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "「好看」两个字",
+   "summary": "我发毕业照给他，他那天加班到十一点，回消息说「好看」。",
+   "content": "照片里我站在校门口，头发剪短了。他隔了两个小时才回，说「好看」，又加了一句「等我攒够钱」。我看着那两行字，在宿舍里坐了很久。我回了个「嗯」。其实我想说的是「我不要你攒钱，我要你早点来」，但那时候说这些没用。",
+   "precision": "DAY",
+   "start": "2023-09-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "高兴",
+    "急"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-074",
+   "event_id": "BIO-EVT-MO-105",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "他要来给我打工",
+   "summary": "我说要做读不舍手，他说「你缺人我就来」。",
+   "content": "视频里我讲得很兴奋，白板上画着架构。他问了几个技术问题：数据怎么存、并发怎么办。我说「你还懂这个」，他说「我天天干这个」。挂了之后他在本子上写了两个名字：读不舍手、AiopAmo。他后来跟我说，他那时候完全不知道这两个词会变成什么，只知道是我要做的事。",
+   "precision": "MONTH",
+   "start": "2023-10-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "支持"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-075",
+   "event_id": "BIO-EVT-MO-106",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "一碗面和一个春节",
+   "summary": "2024 年春节他一个人过年，煮了一碗面站在院坝看别人家放烟花。",
+   "content": "他发消息说「新年快乐」，配了一张照片：一碗挂面，卧了一个鸡蛋，背景是看电视的堂屋。我这边正是东京的除夕夜，街上很安静。我问他一个人怎么过，他说「煮了面，看了会儿烟花」。我让他来东京，他笑了，说「等我攒够机票」。那张照片我一直没删。",
+   "precision": "DAY",
+   "start": "2024-02-09",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "孤单"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-076",
+   "event_id": "BIO-EVT-MO-107",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.project",
+   "title": "他把十年塞进一个数据库",
+   "summary": "他开始做 Amo，把聊天记录、照片、日记一点点塞进数据库。",
+   "content": "他说项目是在出租屋的折叠桌上开始的，一台旧笔记本、两块外接硬盘。先建人物表，把我、他爷爷、奶奶、妹妹、舅舅们一个个录进去，再建事件表，从河边认识那天开始写。他说他记得的细节比想象的多，也比以为的少。系统叫 Amo。他说这个名字没告诉我，是我自己猜到的。",
+   "precision": "MONTH",
+   "start": "2024-06-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 80,
+   "emotions": [
+    "执拗",
+    "温柔"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-077",
+   "event_id": "BIO-EVT-MO-108",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "「能记住你的东西」",
+   "summary": "他生日那晚视频，他喝了一点酒，说「我在写一个能记住你的东西」。",
+   "content": "他把摄像头转过去给我看屏幕，密密麻麻的表，一列一列的名字和日期。他说「以后就算我记性不好，它记得」。我笑着说「你是不是傻」，他说「嗯」。挂了视频我躺在被子里哭了，说不上为什么。第二天我给他发消息说「你那个东西做好了给我看看」，他回了三个字「要得嘛」。",
+   "precision": "DAY",
+   "start": "2024-11-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "心动"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-078",
+   "event_id": "BIO-EVT-MO-109",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.family",
+   "title": "七格药盒",
+   "summary": "爷爷开始忘事，他每月回寨上把药按早中晚分进七格药盒。",
+   "content": "他说爷爷有三种药，早中晚不一样，他买了个七格药盒，一周分一次，写上「早」「中」「晚」。爷爷嫌麻烦，说「我吃了一辈子药，还用你分」，他还是分。那阵他每次回去都给爷爷炒一次回锅肉，肥的多，爷爷爱吃。他说那个药盒是他最舍不得扔的东西。",
+   "precision": "MONTH",
+   "start": "2025-03-12",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-079",
+   "event_id": "BIO-EVT-MO-110",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "三块显示器的卧室",
+   "summary": "他回铜仁租了间房，把卧室改成工作间，三块显示器、一台服务器。",
+   "content": "他说白天跑客户，晚上写代码，接的项目零零碎碎，够吃饭。他开始系统写「岁月史书」：事件、时间、地点、人物、记忆强度，像给人生建索引。他说回到铜仁，离我近一点，离寨上近一点。我那时候已经在准备回国的事，但我们谁都没先说破。",
+   "precision": "MONTH",
+   "start": "2025-06-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 52,
+   "emotions": [
+    "专注"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "40-150KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-080",
+   "event_id": "BIO-EVT-MO-111",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "为了项目的钱，他要去金华",
+   "summary": "项目烧钱，他决定去浙江金华打工一年，包吃住。",
+   "content": "他把账本摊在桌上：服务器、硬盘、API 调用、房租、爷爷的药。他说铜仁接活一个月四千，金华进厂加加班能拿七千。我那时候还没回国，他在电话里跟我说，我说「你别去」，他说「很快就回来」。走之前他把三个显示器装进箱子，硬盘用衣服裹了三层。",
+   "precision": "MONTH",
+   "start": "2025-10-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "不舍"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-081",
+   "event_id": "BIO-EVT-MO-112",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "屏幕上举起来的营业执照",
+   "summary": "智慧幻方注册成功，她把营业执照举到镜头前，他说「你做的都对」。",
+   "content": "镜头晃得厉害，只看得清「智慧幻方」四个字。我兴奋地念经营范围，他在另一头一边听一边点头，手里还在改代码。我问他觉得怎么样，他说「你做的都对」。我骂他敷衍，他说「我是真心的」。挂了之后他跟我说，他把那张截图存进了 Amo 的资料库。",
+   "precision": "DAY",
+   "start": "2026-07-08",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "高兴"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-082",
+   "event_id": "BIO-EVT-MO-113",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "隔着屏幕磕头",
+   "summary": "2026 年大年初一，妹妹举着手机在院里转，他隔着屏幕给爷爷磕头。",
+   "content": "妹妹先拍爷爷，再拍灶房里的年饭，院子里挂着红灯笼。他在铜仁的出租屋，桌上摆着自己做的两个菜。他对着屏幕给爷爷磕了个头，爷爷笑得眼睛都没了，说「莫磕了莫磕了，磕头折寿」。视频那头鞭炮响，他这边窗户外面也在响。他说那天他把视频看了三遍。",
+   "precision": "DAY",
+   "start": "2026-02-17",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "暖",
+    "酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-083",
+   "event_id": "BIO-EVT-MO-114",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "「我五月回来，不走了」",
+   "summary": "我在视频里说五月回国不走了，他手里的杯子掉在地上。",
+   "content": "他愣了半天才说「真的？」，声音都变了。我把摄像头转开，说公司国内部分要落地，我也想回来。那天晚上他没睡着，在笔记本上列了一张表：接机、住处、见爷爷、见父母、登记。列到一半他趴在桌上笑了很久。这些是他后来告诉我的，我听着，眼睛一直在发热。",
+   "precision": "DAY",
+   "start": "2026-02-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 90,
+   "emotions": [
+    "狂喜"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-084",
+   "event_id": "BIO-EVT-REL-001",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "到达口的三小时",
+   "summary": "2026 年 5 月 28 日，我在铜仁机场到达口看见他，他的右手揣在兜里。",
+   "content": "航班晚点，他在到达口等了三个小时，穿了件新买的深蓝衬衫，头发理得太短。我推着行李出来，第一眼看到的是他抬起来的那只手，手背上有道旧疤。我们隔着几米站住，谁都没动。我松开行李车走过去抱住他，脸埋在他胸口，什么也说不出来。他过了很久才抬手拍我的背，说「走，回家」。出机场时我拉着他的右手，把三根蜷着的手指一根根掰开，又慢慢合上。他说「还是这样」。我说「还是这样」。",
+   "precision": "DAY",
+   "start": "2026-05-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 100,
+   "emotions": [
+    "激动",
+    "酸楚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "40-150KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-085",
+   "event_id": "BIO-EVT-MO-115",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "灶房里的哭声",
+   "summary": "重逢当晚他在灶房烧水，蹲在灶门口哭了，我在门外没进去。",
+   "content": "灶膛的火光映在他脸上，他一边添柴一边抹眼睛，袖子湿了一片。我说要进去，他哑着嗓子说「你等一下」。过了几分钟他才出来，眼睛红得厉害，说「火烟熏的」。我没拆穿，递给他一条毛巾。那天夜里我们在堂屋坐到很晚，把三年里没说完的话慢慢说。院坝的虫叫了一整夜。",
+   "precision": "DAY",
+   "start": "2026-05-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "释放"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-086",
+   "event_id": "BIO-EVT-MO-116",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "旅馆阳台上的一夜",
+   "summary": "领证前一晚他住在德江县城的小旅馆，把证件摸了十遍，一夜没睡好。",
+   "content": "他给我发消息问「明天几点到」，问了三遍。我说你睡不睡，他说睡得着。凌晨两点他还在阳台上抽烟，看县城的灯。第二天早上他眼睛是肿的，我说你像没睡，他说「有点热」。那间旅馆八十块一晚，床单有肥皂味，他把证件摊了一床。",
+   "precision": "DAY",
+   "start": "2026-06-17",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "紧张",
+    "期待"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "10-40KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-087",
+   "event_id": "BIO-EVT-REL-002",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "红本子和钢印",
+   "summary": "2026 年 6 月 18 日，我们在德江县婚姻登记处领了证。",
+   "content": "登记处八点半开门，我们七点四十就到，前面已经排了两对。他穿那件深蓝衬衫，我穿浅色裙子。工作人员让签字，他右手握笔别扭，用左手签的，字写得慢，一笔一画。拍照时摄影师让他笑，他咧开嘴，眼睛眯成缝。钢印「咚」地压下去，工作人员说「恭喜」。出门我在台阶上把两个红本子举起来对着太阳看，他在旁边站着，一直看我。中午我们在县城吃了一碗粉，他说晚上回去给爷爷打电话。",
+   "precision": "DAY",
+   "start": "2026-06-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 100,
+   "emotions": [
+    "踏实",
+    "恍惚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "10-40KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-088",
+   "event_id": "BIO-EVT-MO-117",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "他第一次把右手摊开",
+   "summary": "领证那晚他坐在门槛上，把右手摊在膝盖上，让我摸那道勒痕。",
+   "content": "指根那里有一道陈年的白疤，手腕内侧一条斜的勒痕，摸上去是凸的。他说「骨头长歪了，医生说不痛就不动手术」。我拿手指顺着那道疤摸，他手缩了一下又停住。他说「以后有人问，你就说我打字慢」。我没接话，把他的手合起来握在我两只手中间。院坝里的虫叫得很响。",
+   "precision": "DAY",
+   "start": "2026-06-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-089",
+   "event_id": "BIO-EVT-MO-118",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "爷爷说「你莫嫌他」",
+   "summary": "婚后第二天回寨上给爷爷敬茶，爷爷把红包塞给我，说「烟娃命苦，你莫嫌他」。",
+   "content": "堂屋的桌子擦得发亮，爷爷穿了件干净的中山装坐在主位。我端着茶跪下去，说「爷爷喝茶」。爷爷接茶的手在抖，喝完把红包塞到我手里，说「烟娃命苦，你莫嫌他」。我摇头，说不出话。他在旁边站着，眼圈红了，被他妹妹推了一把才跪下也给爷爷磕头。那杯茶很烫。",
+   "precision": "DAY",
+   "start": "2026-06-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "郑重",
+    "酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-090",
+   "event_id": "BIO-EVT-MO-119",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "我爸说「这个小伙子实诚」",
+   "summary": "他提着两瓶酒来我家吃饭，我爸喝了酒才说「你对我女儿好就行」。",
+   "content": "他紧张得把酒瓶提了一路，手心出汗。饭桌上我妈一个劲给他夹菜，我爸话少，喝了两杯才说那句话。他站起来敬酒，右手端不稳，用左手扶了一下。我爸看了一眼他的手，什么也没说，把酒喝了。饭后他抢着洗碗，被我妈拦下来，说「第一次正式上门不兴洗碗」。晚上我爸跟我说，这个小伙子实诚。",
+   "precision": "DAY",
+   "start": "2026-06-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "被接纳"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-091",
+   "event_id": "BIO-EVT-MO-121",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "西装像站岗的",
+   "summary": "拍婚纱照他穿西装浑身不自在，摄影师让他看我的眼睛，他才笑出来。",
+   "content": "化妆化了一个多小时，他穿西装像个站岗的，手不知道往哪放，右手总往身后藏。摄影师喊「看老婆」，他转头看我，愣了一下，笑了。那组照片拍得最好，摄影师都说不用修。我穿秀禾服那张，他在旁边站着，眼睛一直没离开我。",
+   "precision": "DAY",
+   "start": "2026-08-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "笨拙",
+    "幸福"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "40-150KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-092",
+   "event_id": "BIO-EVT-MO-122",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "外婆说「你多疼他」",
+   "summary": "去许家湾认亲，外婆拉着我的手说「我们家烟儿从小没爹妈疼，你多疼他」。",
+   "content": "外公在院坝摆了三桌，杀了一只鸡。外婆给我夹了一碗菜，说那句话的时候我鼻子一酸。三姨在旁边抹眼泪，大舅喝多了拍着他的肩膀说「你小子有福气」。小舅从浙江打视频来，隔着屏幕敬酒。我那天喝了两杯米酒，脸红到脖子。那顿饭吃到下午三点。",
+   "precision": "DAY",
+   "start": "2026-09-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "被接纳"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-023",
+    "BIO-PER-MO-024",
+    "BIO-PER-MO-036",
+    "BIO-PER-MO-028",
+    "BIO-PER-MO-032"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-093",
+   "event_id": "BIO-EVT-MO-123",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "红纸上的名字",
+   "summary": "婚礼前一夜我们写请帖到半夜，他左手一笔一画写宾客的名字。",
+   "content": "红纸裁成一条一条，他负责写名字，我装信封。左手写字慢，一个名字要写一分钟。写到「许长庚」的「庚」字，他停了停，说「我外公的名字我写来过」。我笑他。写到后半夜桌上起了露水，他把请帖收进纸箱，忽然说「明天别紧张」，我说「是你别紧张」。",
+   "precision": "DAY",
+   "start": "2026-10-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "静"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "1-3KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-094",
+   "event_id": "BIO-EVT-REL-003",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "掀盖头的时候他眼睛是红的",
+   "summary": "2026 年 10 月 2 日，我们在复兴镇办中式婚礼，四十桌流水席。",
+   "content": "接亲队伍一早从寨上出发，他在沈家门口塞了十几个红包才进得来。我穿秀禾服，盖着红盖头，由我爸背出门。到寨上院坝，跨火盆、迈马鞍，拜天地、拜高堂。爷爷坐主位，穿中山装，受礼的时候一直流泪。敬茶时他跪下去，声音发抖喊「爷爷喝茶」。掀盖头他手抖了三次才掀开，我看见他眼睛是红的。散席后我们坐在灶房吃剩菜，我脱了红鞋光着脚，他把我的脚搁在他膝盖上暖着。他爸在散席时过来拍了拍他的肩膀，说「好好过」，他没叫爸，也没躲开。",
+   "precision": "DAY",
+   "start": "2026-10-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 100,
+   "emotions": [
+    "喜庆",
+    "酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-036",
+    "BIO-PER-MO-024",
+    "BIO-PER-MO-028",
+    "BIO-PER-MO-032",
+    "BIO-PER-MO-017",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "3-10KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-095",
+   "event_id": "BIO-EVT-MO-124",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "回门那天的米酒",
+   "summary": "婚后第三天回门，他给我爸妈各买了一身衣服，被灌了半斤米酒。",
+   "content": "沈家院坝摆了两桌，我爸这次话多了，讲了很多我小时候的事，他听得直笑。喝到一半他去院子里透气，我跟出去问他怎么了，他说「你爸说你小时候也怕黑」。我说现在也怕，他伸手把我揽过去，说「那以后我在」。他喝多了脸红，说话倒比平时清楚。",
+   "precision": "DAY",
+   "start": "2026-10-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 60,
+   "emotions": [
+    "暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "0-1KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-096",
+   "event_id": "BIO-EVT-MO-125",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "他说「这是我自己的事」",
+   "summary": "婚礼后不到一个月，他决定去金华打工，把项目的钱挣出来。",
+   "content": "他把账本摊在桌上：服务器、硬盘、API 调用、房租、爷爷的药。我说不缺这点钱，他说「这是我自己的事」。我们拌了几句嘴，最后我没再拦。走的前一晚我给他收拾行李，塞了两盒膏药、三双袜子、一包腊肉。他坐在床边看我收，说「一年就回来」。",
+   "precision": "DAY",
+   "start": "2026-10-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "拗"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "40-150KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-097",
+   "event_id": "BIO-EVT-MO-126",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.migration",
+   "title": "他发来「到了，有地方住」",
+   "summary": "他坐了一天一夜火车到金华，表哥张勇在出站口等他。",
+   "content": "他发消息说「到了，有地方住」，是夜里十一点。我一直等到那条消息才睡。表哥张勇在五金厂做数控，出租屋十来平，两张床。第一晚他们吃了泡面和啤酒，表哥说「这边累是累，钱实在」。他拍了一张窗外的路灯照片发给我，什么也没说。",
+   "precision": "DAY",
+   "start": "2026-11-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "陌生"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-039"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-098",
+   "event_id": "BIO-EVT-MO-127",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "「厂里灯太白」",
+   "summary": "他被中介坑了四天，没钱吃饭去卖血被拒，视频里只说「厂里灯太白」。",
+   "content": "他后来才告诉我，中介收了三百块介绍费，说「明天安排」，明天推后天。他身上带的钱越来越少，最惨那天只吃了一个馒头。他去血站问，人家说不要，蹲在厂区门口给表哥打电话，表哥转了两百块。那几天他瘦了四斤。视频里我问他脸色怎么那么差，他说「厂里灯太白」。我不信，但我没拆穿。",
+   "precision": "RANGE",
+   "start": "2026-11-19",
+   "end": "2026-11-22",
+   "clarity": "PARTIAL",
+   "importance": 76,
+   "emotions": [
+    "窘",
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-099",
+   "event_id": "BIO-EVT-MO-128",
+   "memory_type": "SEMANTIC",
+   "domain": "life_history.career",
+   "title": "打螺丝的右手",
+   "summary": "他进厂打螺丝，手慢被线长问「你行不行」，他说行。",
+   "content": "他说工位在流水线中段，他右手拧螺丝速度上不去，线长站在后面看了一会，问「你行不行」，他说行。中午吃饭半小时，他趴在桌上眯十分钟。晚上回出租屋右手腕肿了，贴膏药，贴完继续改代码到一点。他说打螺丝的时候脑子里还在想数据库。",
+   "precision": "DAY",
+   "start": "2026-11-23",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "忍"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-100",
+   "event_id": "BIO-EVT-MO-129",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "举着餐盘的视频",
+   "summary": "他换到有食堂的单位，视频里举着餐盘给我看「今天有肉」。",
+   "content": "食堂是大棚搭的，白菜、金针菇、土豆轮着来，汤是锅里涮一下的水。他跟说那汤是「刷锅水」。视频里他举着餐盘，说「今天有肉」，肉是两片回锅肉。我笑他可怜，他说「有食堂就不错了」。他每天十一点吃饭，晚上加班到七点半、九点半是常事。",
+   "precision": "DAY",
+   "start": "2026-11-24",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "苦中作乐"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-101",
+   "event_id": "BIO-EVT-MO-130",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.health",
+   "title": "烧到三十八度九还说没事",
+   "summary": "他重感冒发烧，请假躺在出租屋，声音哑得厉害。",
+   "content": "他缩在被子里，脸烧得红，床头放着一杯凉了的水和一板感冒药。我让他去买点粥，他说懒得动。我急了，隔着电话骂他。他笑，说「你骂人的声音好听」。那天夜里他退烧了，第二天早上照常七点半起床去上班。他跟我说三十八度九，我说你疯了，他说「没事」。",
+   "precision": "DAY",
+   "start": "2026-11-26",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-102",
+   "event_id": "BIO-EVT-MO-131",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.career",
+   "title": "连上七天班",
+   "summary": "他连上七天没休，加班到九点半，回宿舍还要写两个小时代码。",
+   "content": "那几天他消息回得越来越慢，常常晚上十一点才回一句「刚下班」。我让他别写了，他说「写完这一段」。有天下班路上他拍了一张路灯的照片发给我，什么也没说。我看着那张照片很久，回了一句「早点睡」。他把那张照片叫做「金华的晚上」。",
+   "precision": "RANGE",
+   "start": "2026-11-28",
+   "end": "2026-12-05",
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "累"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-103",
+   "event_id": "BIO-EVT-MO-132",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.health",
+   "title": "一屏凌晨的消息",
+   "summary": "2026 年 12 月 3 日他失眠整夜，发了一屏消息，最后一句是「我有点撑不住」。",
+   "content": "宿舍的人都打呼了，他睁着眼看天花板，一条条发：今天食堂的菜、线长说的话、项目中一个 bug。最后发了一句「我有点撑不住」。早上七点半他照常起床，眼睛是肿的。我醒来看到一屏消息，看了一遍又一遍。他不是会说这种话的人。我回了一句「我在」，他过了很久才回「嗯」。",
+   "precision": "DAY",
+   "start": "2026-12-03",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "孤独",
+    "脆"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-104",
+   "event_id": "BIO-EVT-MO-133",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.health",
+   "title": "爷爷进监护室那天",
+   "summary": "2026 年 12 月 4 日，爷爷住进德江医院监护室，他在车间外站了一下午。",
+   "content": "他打电话给我，声音在抖，说「我爷爷进监护室了，我马上回来」，可他在一千多公里外。他给妹妹打、给二叔打，打到晚上九点多，家里说稳住了。他还是打开购票软件看票，看了很久没买。那天晚上我们通了很久的电话，他一直在说「我该回去的」。我说你回去也帮不上，他说「至少能在门口坐着」。",
+   "precision": "DAY",
+   "start": "2026-12-04",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "怕",
+    "无力"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-017"
+   ],
+   "decay_band": "10-40KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-105",
+   "event_id": "BIO-EVT-MO-134",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "「明年就可以一直陪你了」",
+   "summary": "2026 年 12 月 5 日深夜，他说「如果顺利，做完了明年就可以一直陪你了」。",
+   "content": "他刚下班，宿舍只开了一盏灯。他把镜头转向屏幕，上面是数据库表、一条条记忆，还有我的名字。他说完那句话顿了顿，又说「你别嫌我烦」。我说不嫌。他说「那我再做一会儿」。视频挂断后他发来一句「晚安」，是凌晨十二点十四分。他说话的語氣特别轻，像怕说重了就不算数。",
+   "precision": "DATETIME",
+   "start": "2026-12-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 88,
+   "emotions": [
+    "依赖",
+    "笃定"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-106",
+   "event_id": "BIO-EVT-MO-135",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "说好七点半叫他",
+   "summary": "凌晨十二点多他发来「睡着了？」，我们约好第二天七点半我叫他起床。",
+   "content": "他说「明天好像不加班」「我七点半起床哦」，又说「你叫我」。我说好。他说「晚安，憨憨」。我把闹钟定到了七点二十五，躺着没睡着，想起很多年前他在村口黄葛树下等我的样子。第二天七点半我打过去，他接得很快，声音哑哑的，说「早」。我说「早，起来吃饭」。他嗯了一声，背景里是宿舍的动静。",
+   "precision": "DATETIME",
+   "start": "2026-12-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "黏",
+    "安心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-107",
+   "event_id": "BIO-EVT-MO-136",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "一天到晚要照片",
+   "summary": "他刚下夜班就发消息要照片，说「我自己老婆我不看看谁」。",
+   "content": "他一天到晚要照片，早上要、中午要、晚上还要。有时我在开会没回，他就一条一条地发「忙完没有」「发一张嘛」。我说你手机里都存不下了，他说「存得下，硬盘大得很」。他把我发的照片都存进那个系统，还标了日期和地点。有一次我问他存这些干什么，他说「以后老了看」。我笑他，说我们还没老呢。",
+   "precision": "DATETIME",
+   "start": "2026-11-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "黏",
+    "想念"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-MO-108",
+   "event_id": "BIO-EVT-MO-137",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "每天十点的那通视频",
+   "summary": "异地以后我们约好每天十点视频，他常加完班一路小跑回宿舍。",
+   "content": "十点成了我们一天里最重要的时候。他有时加班到九点半，跑回宿舍洗把脸就开视频，头发还是湿的。我这边是白天，坐在办公桌前。两个人各说各的一天，说完也不挂，开着视频各干各的。有一次他连着三天没赶上，第四天视频一接起来，他先说「对不起」。我说有什么对不起的，他说「让你等了」。",
+   "precision": "DAY",
+   "start": "2026-11-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "安心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "reality_mode": "FICTIONAL_CANON"
+  }
+ ]
+}

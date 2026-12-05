@@ -1,0 +1,2166 @@
+{
+ "edges": [
+  {
+   "from": "BIO-PER-FAM-007",
+   "to": "BIO-PER-FAM-011",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父；爷爷口述，老木匠"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-007",
+   "to": "BIO-PER-FAM-003",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父；爷爷口述，老木匠"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-007",
+   "to": "BIO-PER-FAM-013",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父；爷爷口述，老木匠"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-008",
+   "to": "BIO-PER-FAM-011",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖母；织锦、唱哭嫁歌"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-008",
+   "to": "BIO-PER-FAM-003",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖母；织锦、唱哭嫁歌"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-008",
+   "to": "BIO-PER-FAM-013",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖母；织锦、唱哭嫁歌"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-009",
+   "to": "BIO-PER-FAM-054",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾叔祖父"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-010",
+   "to": "BIO-PER-FAM-054",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾叔祖母"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-011",
+   "to": "BIO-PER-FAM-055",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大爷爷；分家、修谱由他主持"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-012",
+   "to": "BIO-PER-FAM-055",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-FAM-016",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "爷爷；四个子女，父亲排行第三"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-FAM-018",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "爷爷；四个子女，父亲排行第三"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-FAM-001",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "爷爷；四个子女，父亲排行第三"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-FAM-020",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "爷爷；四个子女，父亲排行第三"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-004",
+   "to": "BIO-PER-FAM-016",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "奶奶；四个子女"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-004",
+   "to": "BIO-PER-FAM-018",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "奶奶；四个子女"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-004",
+   "to": "BIO-PER-FAM-001",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "奶奶；四个子女"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-004",
+   "to": "BIO-PER-FAM-020",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "奶奶；四个子女"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-001",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "父亲；常年在广东佛山，一年回一次"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-002",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "母亲；常年在广东佛山，电话比父亲勤"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-016",
+   "to": "BIO-PER-FAM-022",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-016",
+   "to": "BIO-PER-FAM-025",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-016",
+   "to": "BIO-PER-FAM-028",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-017",
+   "to": "BIO-PER-FAM-022",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯母"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-017",
+   "to": "BIO-PER-FAM-025",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯母"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-017",
+   "to": "BIO-PER-FAM-028",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯母"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-018",
+   "to": "BIO-PER-FAM-029",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姑；孩子随父姓赵"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-018",
+   "to": "BIO-PER-FAM-030",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姑；孩子随父姓赵"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-019",
+   "to": "BIO-PER-FAM-029",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姑父"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-019",
+   "to": "BIO-PER-FAM-030",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姑父"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-020",
+   "to": "BIO-PER-FAM-032",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺叔"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-020",
+   "to": "BIO-PER-FAM-033",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺叔"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-021",
+   "to": "BIO-PER-FAM-032",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺婶"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-021",
+   "to": "BIO-PER-FAM-033",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺婶"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-023",
+   "to": "BIO-PER-FAM-024",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂姐夫"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-022",
+   "to": "BIO-PER-FAM-024",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂姐；2017年出嫁"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-025",
+   "to": "BIO-PER-FAM-027",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂哥"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-026",
+   "to": "BIO-PER-FAM-027",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂嫂"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-029",
+   "to": "BIO-PER-FAM-031",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表哥；母亲为外省媳妇，未单独建档"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-FAM-002",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎公；四个子女，母亲排行第二"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-FAM-039",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎公；四个子女，母亲排行第二"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-FAM-041",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎公；四个子女，母亲排行第二"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-FAM-043",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎公；四个子女，母亲排行第二"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-006",
+   "to": "BIO-PER-FAM-002",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎婆；四个子女"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-006",
+   "to": "BIO-PER-FAM-039",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎婆；四个子女"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-006",
+   "to": "BIO-PER-FAM-041",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎婆；四个子女"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-006",
+   "to": "BIO-PER-FAM-043",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎婆；四个子女"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-039",
+   "to": "BIO-PER-FAM-045",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-039",
+   "to": "BIO-PER-FAM-046",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-039",
+   "to": "BIO-PER-FAM-047",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-040",
+   "to": "BIO-PER-FAM-045",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅妈"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-040",
+   "to": "BIO-PER-FAM-046",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅妈"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-040",
+   "to": "BIO-PER-FAM-047",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅妈"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-041",
+   "to": "BIO-PER-FAM-048",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姨；孩子随父姓刘"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-041",
+   "to": "BIO-PER-FAM-049",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姨；孩子随父姓刘"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-042",
+   "to": "BIO-PER-FAM-048",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姨父"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-042",
+   "to": "BIO-PER-FAM-049",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姨父"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-043",
+   "to": "BIO-PER-FAM-050",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺舅；常年在贵阳、广东"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-043",
+   "to": "BIO-PER-FAM-051",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺舅；常年在贵阳、广东"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-044",
+   "to": "BIO-PER-FAM-050",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺舅妈"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-044",
+   "to": "BIO-PER-FAM-051",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺舅妈"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDFATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "父系祖父；当面叫「公」",
+    "term": "公"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-004",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDMOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "父系祖母；当面叫「婆婆」",
+    "term": "婆婆"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDFATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "母系外祖父；当面叫「嘎公」",
+    "term": "嘎公"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-006",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDMOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "母系外祖母；当面叫「嘎婆」",
+    "term": "嘎婆"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-007",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GREAT_GRANDPARENT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父，1996年去世，未见过"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-008",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GREAT_GRANDPARENT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖母，2009年去世，她记得两年"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-009",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GREAT_GRANDPARENT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾叔祖父（旁系祖辈）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-010",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GREAT_GRANDPARENT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾叔祖母（旁系祖辈）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-007",
+   "to": "BIO-PER-FAM-009",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-011",
+   "to": "BIO-PER-FAM-003",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-011",
+   "to": "BIO-PER-FAM-013",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-FAM-013",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-004",
+   "to": "BIO-PER-FAM-015",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-016",
+   "to": "BIO-PER-FAM-018",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-016",
+   "to": "BIO-PER-FAM-001",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-016",
+   "to": "BIO-PER-FAM-020",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-018",
+   "to": "BIO-PER-FAM-001",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-018",
+   "to": "BIO-PER-FAM-020",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-001",
+   "to": "BIO-PER-FAM-020",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-022",
+   "to": "BIO-PER-FAM-025",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-022",
+   "to": "BIO-PER-FAM-028",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-025",
+   "to": "BIO-PER-FAM-028",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-029",
+   "to": "BIO-PER-FAM-030",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-032",
+   "to": "BIO-PER-FAM-033",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-FAM-034",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-FAM-036",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-FAM-038",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-034",
+   "to": "BIO-PER-FAM-036",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-034",
+   "to": "BIO-PER-FAM-038",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-036",
+   "to": "BIO-PER-FAM-038",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-039",
+   "to": "BIO-PER-FAM-041",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-039",
+   "to": "BIO-PER-FAM-002",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-039",
+   "to": "BIO-PER-FAM-043",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-041",
+   "to": "BIO-PER-FAM-002",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-041",
+   "to": "BIO-PER-FAM-043",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-002",
+   "to": "BIO-PER-FAM-043",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-045",
+   "to": "BIO-PER-FAM-046",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-046",
+   "to": "BIO-PER-FAM-047",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-048",
+   "to": "BIO-PER-FAM-049",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-050",
+   "to": "BIO-PER-FAM-051",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同胞兄弟姐妹；按长幼从大到小"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-054",
+   "to": "BIO-PER-FAM-003",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂兄弟（爷爷的堂弟与爷爷）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-055",
+   "to": "BIO-PER-FAM-016",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂兄妹（父亲的堂姐与父亲的大哥）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-022",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂姐；童年最黏的姐姐"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-025",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂哥；带她坐摩托兜村道"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-029",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表哥；大姑的儿子"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-028",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂妹；大伯的小女儿"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-030",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表妹；大姑的女儿"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-032",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂弟；幺叔的儿子"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-033",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂妹；幺叔的女儿"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-045",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表哥；大舅的儿子"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-048",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表姐；大姨的女儿"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-046",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表姐；与心沫同年，只小五个月"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-047",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表弟；大舅的次子"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-049",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表弟；大姨的儿子"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-050",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表弟；幺舅的儿子"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-FAM-051",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表妹；幺舅的女儿"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-022",
+   "to": "BIO-PER-FAM-029",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂姑表亲，逢年过节在奶奶家碰面"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-025",
+   "to": "BIO-PER-FAM-029",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂姑表亲"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-045",
+   "to": "BIO-PER-FAM-048",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "舅表姨表，走田家坳时常见"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-046",
+   "to": "BIO-PER-FAM-048",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "舅表姨表"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-007",
+   "to": "BIO-PER-FAM-008",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父与曾祖母；1949年前后成亲"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-009",
+   "to": "BIO-PER-FAM-010",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾叔祖父与曾叔祖母"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-011",
+   "to": "BIO-PER-FAM-012",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大爷爷与大婆婆；1963年成亲"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-FAM-004",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "爷爷与奶奶；1966年成亲，相伴六十年"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-013",
+   "to": "BIO-PER-FAM-014",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "姑婆与姑公；嫁到杉木坪杨家"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-016",
+   "to": "BIO-PER-FAM-017",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯与伯娘；1990年前后成亲"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-018",
+   "to": "BIO-PER-FAM-019",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姑与姑父；在复兴镇上安家"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-001",
+   "to": "BIO-PER-FAM-002",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "父亲与母亲；1997年成亲，1998年起同去佛山打工"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-020",
+   "to": "BIO-PER-FAM-021",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺叔与幺婶；在德江县城安家"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-022",
+   "to": "BIO-PER-FAM-023",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂姐与堂姐夫；2017年前后成亲"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-025",
+   "to": "BIO-PER-FAM-026",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂哥与堂嫂；2022年成亲"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-FAM-006",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "嘎公与嘎婆；1970年前后成亲，田家坳老屋"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-034",
+   "to": "BIO-PER-FAM-035",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "二嘎公与二嘎婆"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-036",
+   "to": "BIO-PER-FAM-037",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺嘎公与幺嘎婆"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-039",
+   "to": "BIO-PER-FAM-040",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅与大舅妈；1995年前后成亲"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-041",
+   "to": "BIO-PER-FAM-042",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姨与大姨父；嫁到德江县城刘家"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-043",
+   "to": "BIO-PER-FAM-044",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺舅与幺舅妈；2008年前后成亲"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-016",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯（父亲的哥哥）",
+    "term": "大伯"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-020",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺叔（父亲的弟弟）",
+    "term": "幺叔"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-018",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "AUNT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姑（父亲的妹妹）",
+    "term": "大孃"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-039",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅（母亲的哥哥）",
+    "term": "大舅"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-043",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺舅（母亲的弟弟）",
+    "term": "幺舅"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-041",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "AUNT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姨（母亲的妹妹）",
+    "term": "大姨"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-011",
+   "to": "BIO-PER-FAM-001",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大公（父亲的伯父）",
+    "term": "大公"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-013",
+   "to": "BIO-PER-FAM-001",
+   "relation": "AUNT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "姑婆（父亲的姑姑）",
+    "term": "姑婆"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-015",
+   "to": "BIO-PER-FAM-001",
+   "relation": "AUNT_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "姨婆（奶奶的妹妹）",
+    "term": "姨婆"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-034",
+   "to": "BIO-PER-FAM-002",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "二嘎公（母亲的二叔）",
+    "term": "二嘎公"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-036",
+   "to": "BIO-PER-FAM-002",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺嘎公（母亲的幺叔）",
+    "term": "幺嘎公"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-038",
+   "to": "BIO-PER-FAM-002",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "三嘎公（母亲的三叔，2004年矿难去世）",
+    "term": "三嘎公"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-017",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大伯母（大伯之妻）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-019",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姑父（大姑之夫）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-021",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺婶（幺叔之妻）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-012",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大婆婆（大爷爷之妻）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-014",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "姑公（姑婆之夫）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-040",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅妈（大舅之妻）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-042",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大姨父（大姨之夫）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-044",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺舅妈（幺舅之妻）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-035",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "二嘎婆（二嘎公之妻）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-037",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺嘎婆（幺嘎公之妻）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-023",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂姐夫（堂姐之夫）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-026",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂嫂（堂哥之妻）"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-052",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同组邻居，隔三户；临时看护人之一"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-052",
+   "to": "BIO-PER-FAM-004",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "老姐妹，常一起坐在院坝边择菜"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-053",
+   "to": "BIO-PER-FAM-003",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同组邻居，杀年猪互相帮忙"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-053",
+   "to": "BIO-PER-FAM-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同组邻居，农忙换工"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDFATHER_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.98,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "0–12岁主要照料者之一；背她、教她认秤"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-004",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDMOTHER_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "主要照料者；带过三年整，煮饭洗澡背去赶场"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-006",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDMOTHER_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "偶尔来贾村住三五天，把灶房刷净、留一坛酸菜"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-001",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FATHER_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "每年春节回来约二十天；平时每周日晚一个电话"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-002",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "MOTHER_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "三五天一次电话；衣服鞋子从佛山寄回"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-003",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDFATHER_OF",
+   "dimension": "CO_RESIDENCE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同住大顶组老屋，直到她2019年赴日"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-004",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDMOTHER_OF",
+   "dimension": "CO_RESIDENCE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同住老屋，她的床挨着奶奶的床"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-008",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GREAT_GRANDPARENT_OF",
+   "dimension": "EMOTION",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "只记得她塞过一颗冰糖，手心很糙"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-022",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "COUSIN_OF",
+   "dimension": "EMOTION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "童年最黏的堂姐，带她进县城"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-052",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "奶奶下地时把她托给罗婆婆看"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-005",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "GRANDFATHER_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "暑假照看；掏蜂糖、摘李子、背她过河"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-002",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "MOTHER_OF",
+   "dimension": "EMOTION",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "电话里管得最紧的人，也是她最怕又最想的人"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-018",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "AUNT_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "去镇上赶场必去她粉店，总多卧一个荷包蛋"
+   }
+  }
+ ]
+}

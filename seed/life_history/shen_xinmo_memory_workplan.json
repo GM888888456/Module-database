@@ -39,7 +39,18 @@
   "confirmed_experience_ledger_records": 23,
   "note": "23条经历账本记录映射为23条规范事件事实，并增加3条FACT-CONTEXT原子背景事实；共26条规范事实。该数字是索引记录数，不等于26件独立事件；EXP-008为组合摘要，其他长期属性/阶段背景按去重映射处理。B00→B01交接契约已建立；0–5岁逐年个人场景记忆仍为0，未知项保持UNKNOWN。",
   "canonical_fact_registry_records": 26,
-  "event_dedup_groups": 5
+  "event_dedup_groups": 5,
+  "authorized_biography": {
+   "people": 146,
+   "places": 110,
+   "events": 611,
+   "routines": 27,
+   "memories": 490,
+   "facts": 370,
+   "edges": 353,
+   "documents": 21,
+   "note": "用户授权生成；reality_mode=FICTIONAL_CANON/USER_ASSERTED。"
+  }
  },
  "batches": [
   {
@@ -759,6 +770,74 @@
     "所有批次有自动化结构测试"
    ],
    "note": "八视角检索契约、冲突并存与摘要压缩保护规则、完整性报告和结构测试已完成；Terminal/AstrBot运行时接入与真实问答验收尚未执行。"
+  },
+  {
+   "id": "B11_AUTHORIZED_BIOGRAPHY",
+   "label": "用户授权的完整虚构人生经历（家族/家乡/校园/公司/墨辞烟交织）",
+   "status": "COMPLETED_LOADED_VERIFIED",
+   "scope": [
+    "上三代+平辈亲族图谱（父系沈家/母系田家/伴侣墨家与许家湾）",
+    "家乡空间记忆：以大顶组为原点，距离衰减、模糊定位",
+    "小学/初中/高中/大学班级、老师、同学、闺蜜",
+    "春节拜年、清明端午中秋、寒暑假、农忙、赶场等循环惯例",
+    "智慧幻方创立动机、读不舍手与 AiopAmo 大模型决策链",
+    "墨辞烟完整人生与其家族（奶奶去世、初二断手、八大菜系、金华近况）",
+    "第一人称记忆、视角/不确定性与记忆衰减模型"
+   ],
+   "primary_files": [
+    "seed/life_history/authorized_biography/SCHEMA.md",
+    "seed/life_history/authorized_biography/manifest.json",
+    "seed/life_history/authorized_biography/memory_decay_model.json"
+   ],
+   "deliverables": [
+    "seed/life_history/authorized_biography/（29 个分片文件：people/places/events/memories/facts/kinship/documents/holidays）",
+    "src/amo_data/bootstrap_authorized_biography.py",
+    "tests/test_authorized_biography_contract.py",
+    "tests/test_authorized_biography_bootstrap.py"
+   ],
+   "acceptance": [
+    "所有内容标记 USER_ASSERTED 或 FICTIONAL_CANON，不冒充现实取证",
+    "人物/事件/记忆/地点引用闭合，ID 唯一",
+    "距离越远记忆密度与保留率单调下降，地点坐标模糊化",
+    "事件-参与者-时间-地点-来源可检索，第一人称与转述分开",
+    "loader 幂等：二次执行全部计数为 0",
+    "与既有 canon seed（出生日期/学校/公司/155cm/独生女）不冲突"
+   ],
+   "completion_report": {
+    "completed_at": "2026-12-06",
+    "authorization": "用户（墨辞烟）2026-12-06 明确授权自主生成",
+    "dataset_counts": {
+     "people": 146,
+     "places": 110,
+     "events": 611,
+     "event_routines": 27,
+     "memories_first_person": 490,
+     "facts": 370,
+     "relationship_edges": 353,
+     "narrative_documents": 21,
+     "document_characters": 38000
+    },
+    "database_after_load": {
+     "entities": 267,
+     "facts": 381,
+     "relationships": 456,
+     "timeline_events": 661,
+     "memory_items": 501,
+     "retrieval_documents": 1664,
+     "event_people": 1553,
+     "day_event_links": 404,
+     "coverage_cells": {
+      "USER_CONFIRMED": 4,
+      "SOURCED": 20,
+      "PARTIAL": 17,
+      "UNKNOWN": 22
+     },
+     "period_coverage_updated": 162
+    },
+    "idempotency": "第二次执行 19 项计数全部为 0",
+    "reality_mode": "FICTIONAL_CANON（生成）/USER_ASSERTED（用户直接给出）",
+    "bbox_to_note": "个人场景记忆从 0 增加到 490 条，但全部是授权虚构设定，不得当作现实取证；UNKNOWN 槽位仍保留。"
+   }
   }
  ],
  "context_budget_policy": {
@@ -883,6 +962,28 @@
     "first_run_other_counts": "all zero",
     "second_run": "all zero"
    }
+  },
+  "authorized_biography_load": {
+   "loader": "python -m amo_data.bootstrap_authorized_biography",
+   "first_run_counts": {
+    "people_entities": 144,
+    "place_entities": 110,
+    "facts": 370,
+    "relationships": 340,
+    "timeline_events": 638,
+    "event_people": 1524,
+    "event_time_bounds": 611,
+    "day_event_links": 403,
+    "memories": 490,
+    "retrieval_documents": 1403,
+    "documents": 21,
+    "coverage_cells_updated": 37,
+    "period_coverage_updated": 162,
+    "routines": 27,
+    "missing_calendar_days": 9
+   },
+   "second_run_counts": "all zero",
+   "missing_calendar_days_note": "9 条 2026-12-02～12-06 的近况事件晚于日历边界，未建立自然日链接。"
   }
  },
  "current_execution_snapshot": {
@@ -904,7 +1005,8 @@
    "B07": "STRUCTURE_CREATED_FACTS_PENDING",
    "B08": "STRUCTURE_CREATED_FACTS_PENDING",
    "B09": "STRUCTURE_CREATED_FACTS_PENDING",
-   "B10": "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING"
+   "B10": "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING",
+   "B11": "COMPLETED_LOADED_VERIFIED"
   },
   "completed_subtasks": [
    "完成跨模型家庭事件参与者与接触档案引用审计；外公外婆直接接触仅关联其到访贾村事件，不推断每次春节/暑假均在场。",
@@ -928,7 +1030,11 @@
    "迁移目录发现 fail-loud：AMO_DATA_MIGRATIONS_DIR 无效立即报错；多个候选目录迁移内容指纹不一致时报歧义错误，避免静默部分迁移。",
    "按文档审计修复 12 份文档的过期数字/状态矛盾/字面\\n；合成亲属与已核实事实分栏标注。",
    "修复后完整验证：fresh PG16 → migrate ×2（applied_this_run=0）→ grant_runtime（8 条语句/ledger_write=0）→ pytest 481 passed；覆盖账本落库 4 格已确认、runtime 删除 audit_events 被拒绝。",
-   "生产二次部署（审计修复后）：/data/amo-data-platform repo git 修复到 f6004f0、镜像 amo-cognitive-data:main-f6004f0、migrate 0 新增 + 最小权限授权（DELETE/TRUNCATE=0）+ bootstrap 首跑新增2个 FAMILY_HOME 确认格/二跑全0 + API READY/43 路由；runtime 删除审计表与自建凭证均被拒绝。"
+   "生产二次部署（审计修复后）：/data/amo-data-platform repo git 修复到 f6004f0、镜像 amo-cognitive-data:main-f6004f0、migrate 0 新增 + 最小权限授权（DELETE/TRUNCATE=0）+ bootstrap 首跑新增2个 FAMILY_HOME 确认格/二跑全0 + API READY/43 路由；runtime 删除审计表与自建凭证均被拒绝。",
+   "授权生成并落库完整虚构人生经历：146 人物、110 地点、611 事件、27 项循环惯例、490 条第一人称记忆、370 事实、353 关系边、21 篇叙事文档。",
+   "实现 bootstrap_authorized_biography 幂等 loader：确定性 UUID、GROWTH/APPEND_ONLY、reality_mode、自然日链接、覆盖账本单向更新；二次执行全部为 0。",
+   "建立记忆衰减模型：以贾村村大顶组为原点，7 个距离带保留率单调下降，叠加时间衰减与闪光灯记忆例外，地点坐标全部 ±1-5km 模糊化。",
+   "新增契约测试（10 项）与 PostgreSQL 集成测试（事务回滚），全套测试 492 passed。"
   ],
   "validation": {
    "passed": 481,
@@ -983,12 +1089,12 @@
    "0–5岁具体年份、亲属真实姓名、拜年顺序、探亲次数/路线、酒席类型和单次场景仍未知。",
    "来源谱系与原始见证人信息目前只在字段/入口层可表达，真实人物与独立来源仍需实际证据后录入。",
    "B01.15尚未执行Terminal/AstrBot运行时接入验收。",
-   "B02–B07 阶段投影文件已建立结构（槽位映射+已确认锚点），但个人场景记忆仍为 0，等待真实来源资料逐学期/逐月/逐日补充。",
-   "B02–B10 的采集结构均已建立且有自动化结构测试，但个人场景记忆仍为 0，必须等待真实来源资料逐槽补充。",
    "Terminal/AstrBot 运行时接入与真实问答验收（B01.15/B10）尚未执行。",
    "Terminal/AstrBot 运行时接入与真实问答验收（B01.15/B10）尚未执行。",
    "world/knowledge 端点目前只有静态契约测试，缺少 live HTTP+PG 集成测试。",
-   "生产网络 amo_data_internal 实测 Internal=false，与仓库 compose 的 internal:true 声明存在配置漂移，待运维决定是否收敛。"
+   "生产网络 amo_data_internal 实测 Internal=false，与仓库 compose 的 internal:true 声明存在配置漂移，待运维决定是否收敛。",
+   "授权生成内容均为虚构设定（FICTIONAL_CANON），不能作为现实取证；如需现实版本须用户逐条确认来源。",
+   "生产部署尚未加载 B11 数据集（等待本次提交合并后执行 bootstrap）。"
   ],
   "next_step": "提交并推送本轮修复（覆盖账本seed→DB一致性、运行角色最小权限、迁移目录歧义fail-loud、文档真实性），在一次性 PostgreSQL 16 上复跑全量测试；合并到 main 后重建部署镜像并复跑 bootstrap（预期新增 2 个早期 FAMILY_HOME 确认格）。",
   "independent_audit": {
@@ -1137,6 +1243,32 @@
     "api_health": "ready",
     "openapi_paths": 43
    }
+  },
+  {
+   "date": "2026-12-06",
+   "result": "AUTHORIZED_BIOGRAPHY_GENERATED_LOADED_AND_VERIFIED",
+   "dataset": {
+    "people": 146,
+    "places": 110,
+    "events": 611,
+    "memories": 490,
+    "facts": 370,
+    "documents": 21
+   },
+   "database": {
+    "timeline_events": 661,
+    "memory_items": 501,
+    "retrieval_documents": 1664,
+    "coverage_updated": 37
+   },
+   "tests": {
+    "passed": 492,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "fresh PostgreSQL 16 + full suite"
+   },
+   "production_migration": "B11_LOAD_PENDING_AFTER_MERGE",
+   "note": "用户明确授权自主生成虚构人生经历；loader 首跑成功、二跑全 0；全部内容标记 FICTIONAL_CANON/USER_ASSERTED。"
   }
  ]
 }

@@ -126,11 +126,11 @@ def test_report_state_is_structure_established_with_zero_personal_scene_memories
     assert "等待真实来源" in assessment["statement"]
 
 
-def test_report_lists_all_batches_b00_to_b10():
+def test_report_lists_all_batches_b00_to_b11():
     report = _load(REPORT_PATH)
     ids = [b["id"] for b in report["batch_status"]]
-    assert len(ids) == 11
-    assert ids[0] == "B00_FOUNDATION_AUDIT" and ids[-1] == "B10_INTEGRATION"
+    assert len(ids) == 12
+    assert ids[0] == "B00_FOUNDATION_AUDIT" and ids[-1] == "B11_AUTHORIZED_BIOGRAPHY"
     for batch in report["batch_status"]:
         assert batch["status"]
         for test_path in batch["tests"]:

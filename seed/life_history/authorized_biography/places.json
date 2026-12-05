@@ -1,0 +1,1810 @@
+{
+ "schema_version": 1,
+ "record_kind": "PLACE_SPACE_MEMORY_MODEL",
+ "subject": "沈心沫",
+ "owner": "place",
+ "reality_mode": "FICTIONAL_CANON",
+ "purpose": "以家为原点、按 memory_decay_model 的 7 个距离带建模家乡空间记忆；中心清晰、边缘模糊。",
+ "coordinate_policy": {
+  "home_origin": {
+   "lat": 28.045,
+   "lon": 107.905,
+   "fuzz_radius_km": 2.0,
+   "note": "家/大顶组只在 ±2km 模糊区内表达，不指认住宅与门牌；全部地点坐标均为地理常识下的模糊参考。"
+  },
+  "note_about_decay_model_center": "memory_decay_model.memory_center.center_coordinates(28.31,108.21) 是早期占位点，与复兴镇（公开地图乡镇级参考点约 28.089N,107.892E，贾村村在其南面）相距约 35km，若沿用会使『复兴镇=3-10KM』与其他距离带无法自洽。本文件因此把原点定在复兴镇以南约 5km 的贾村村大顶组一带（28.045,107.905），BIO-PLC-001 仍为 center_place_id，distance_band 取值完全沿用 memory_decay_model 的 7 档。",
+  "band_assignment": "distance_band 由各 center 与 BIO-PLC-001 的球面直线距离自动分档（0/1/3/10/40/150/3000km 边界），保证坐标与距离带自洽。"
+ },
+ "distance_band_policy": {
+  "0-1KM": {
+   "retention": 0.95,
+   "count": 31
+  },
+  "1-3KM": {
+   "retention": 0.85,
+   "count": 28
+  },
+  "3-10KM": {
+   "retention": 0.65,
+   "count": 17
+  },
+  "10-40KM": {
+   "retention": 0.45,
+   "count": 9
+  },
+  "40-150KM": {
+   "retention": 0.3,
+   "count": 10
+  },
+  "150-3000KM": {
+   "retention": 0.2,
+   "count": 9
+  },
+  "3000KM+": {
+   "retention": 0.15,
+   "count": 6
+  }
+ },
+ "places": [
+  {
+   "place_id": "BIO-PLC-001",
+   "name": "家（沈家木房与院坝）",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.045,
+    "lon": 107.905,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.99,
+   "sensory": "木房的黑瓦上落着雨点，堂屋里飘出柴火和腊肉的烟味，脚踩在潮石阶上发凉，远处有鸡叫，嘴里还留着酸菜汤的咸味。",
+   "notes": "记忆原点，全数据集的距离都从这片院坝起算。两间正屋加半间偏房的木结构房，院坝是夯土晒谷场。坐标只给 2km 模糊区（沿用 memory_decay_model 的 fuzz_radius=2.0），不指认门牌与住宅位置。家具摆放可重建，院墙高度和瓦片颜色说不准。"
+  },
+  {
+   "place_id": "BIO-PLC-002",
+   "name": "大顶组",
+   "level": "VILLAGE_GROUP",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.046,
+    "lon": 107.907,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.96,
+   "sensory": "坡上人家的炊烟一股一股往上飘，牛铃和狗叫从不同方向传来，空气里有柴火、猪食和潮湿泥土的味道，脚下的土路还带着晨露。",
+   "notes": "二十几户沿缓坡散居的自然村组，组内每户位置她基本都指得出；但正式组界、户数与名称写法（大顶还是大鼎）说不清。坐标取组域重心，约 ±2km 模糊区。"
+  },
+  {
+   "place_id": "BIO-PLC-003",
+   "name": "贾村村",
+   "level": "VILLAGE",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.055,
+    "lon": 107.918,
+    "radius_km": 2.5
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.92,
+   "sensory": "沿沟分布的几个寨子被稻田和坡地隔开，风里混着稻花、猪圈和柏树的味道，广播一响整个村子都听得到。",
+   "notes": "村域含大顶组、花院子、寨上、下坎土、田家坳等居民点（村组名称取自公开地名资料线索）。行政边界她只知道大概，村部与主干道最清楚。坐标取村域范围重心，非村部精确点。"
+  },
+  {
+   "place_id": "BIO-PLC-004",
+   "name": "复兴镇",
+   "level": "TOWN",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.0891,
+    "lon": 107.8916,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.86,
+   "sensory": "逢场天街面上炸油条的油烟、摩托车尾气和猪油味混在一起，喇叭声、喊价声和人声挤成一片。",
+   "notes": "区划为复兴镇（旧称复兴乡/复兴土家族苗族乡），集镇中心在七星社区一带，老街路是邮局等地名锚点。集镇坐标采用公开地图的乡镇级参考点（约 28.089N, 107.892E），非精确点位；她只熟赶场那条主街，背街小巷会认错。"
+  },
+  {
+   "place_id": "BIO-PLC-005",
+   "name": "德江县",
+   "level": "COUNTY",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 28.26,
+    "lon": 108.06,
+    "radius_km": 4.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.62,
+   "sensory": "县城的声音是车流、喇叭和广播叠在一起，空气里是油烟、汽油和人群的汗味，抬头楼比山多。",
+   "notes": "行政区，县城中心取县城一带的模糊点。她只在看病、升学、转车等少数场合进过县城，街道方向常搞混，县界完全不知道，只记得属于铜仁。"
+  },
+  {
+   "place_id": "BIO-PLC-006",
+   "name": "铜仁市",
+   "level": "CITY",
+   "parent_id": "BIO-PLC-007",
+   "center": {
+    "lat": 27.72,
+    "lon": 109.19,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.42,
+   "sensory": "夜里的铜仁到处是灯，车窗上的灯被哈气晕成毛茸茸的一圈，空气里有烧烤和汽车尾气的混合味。",
+   "notes": "地级市，市区（碧江一带）是她读高中和坐火车的城市。只记住车站、学校、几条大街的大致方位，城区结构、河流走向说不上来。坐标为市区模糊中心。"
+  },
+  {
+   "place_id": "BIO-PLC-007",
+   "name": "贵州省",
+   "level": "PROVINCE",
+   "parent_id": "BIO-PLC-008",
+   "center": {
+    "lat": 26.647,
+    "lon": 106.63,
+    "radius_km": 5.0
+   },
+   "precision": "REGION_ONLY",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.25,
+   "sensory": "省的样子来自教室墙上的地图：一片起伏的绿和密密麻麻的地名，她没有真实的视觉、声音或气味记忆。",
+   "notes": "行政层级索引，不是亲历空间；中心取贵阳仅为地图参考。她对贵州省界的印象来自课本和地图，而非行走经验。距离为到贵阳的直线约 200km，故归入 150-3000KM 带。"
+  },
+  {
+   "place_id": "BIO-PLC-008",
+   "name": "中国（国家层级·模糊边界）",
+   "level": "OTHER",
+   "parent_id": null,
+   "center": {
+    "lat": 35.0,
+    "lon": 105.0,
+    "radius_km": 5.0
+   },
+   "precision": "REGION_ONLY",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.12,
+   "sensory": "国家在地图上是一整块颜色，她没有身体性的印象，只记得新闻联播里的地图和解说声。",
+   "notes": "仅为行政层级索引而建，坐标是国土范围的一个模糊参考点，不代表任何亲历地点；不用于叙事定位。"
+  },
+  {
+   "place_id": "BIO-PLC-009",
+   "name": "日本（国家层级·模糊边界）",
+   "level": "OTHER",
+   "parent_id": null,
+   "center": {
+    "lat": 35.68,
+    "lon": 139.69,
+    "radius_km": 5.0
+   },
+   "precision": "REGION_ONLY",
+   "distance_band": "3000KM+",
+   "memory_salience": 0.3,
+   "sensory": "日本对她先是教科书上的假名和磁带里的发音，后来才是站台的风、便利店的关东煮味和电车的报站声。",
+   "notes": "国家层级索引，中心取东京。她对日本的空间认知集中在本州中部走廊（东京—京都方向），其他地区只是地图概念。"
+  },
+  {
+   "place_id": "BIO-PLC-010",
+   "name": "堂屋",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0451,
+    "lon": 107.9051,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.97,
+   "sensory": "神龛前的香灰有点呛，八仙桌被擦得发亮，挂钟的滴答比外面的鸡叫更清楚，赤脚踩在夯土地面上发凉，供过的米酒留下一丝甜。",
+   "notes": "土家族堂屋：正中神龛供祖先，八仙桌靠墙，墙角堆着苞谷和农具。屋内布局可精确重建，但神龛上写的字她记不全。半径 1km 仅表示“在家这个模糊片区内”，不是房屋几何。"
+  },
+  {
+   "place_id": "BIO-PLC-011",
+   "name": "灶房",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0449,
+    "lon": 107.9052,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.95,
+   "sensory": "灶膛柴火噼啪响，酸菜和腊肉的烟熏味糊在房梁上，锅盖一掀白汽扑脸，奶奶的手背被热气烫得发红，嘴里是她刚塞来的一口锅巴。",
+   "notes": "柴火灶、两口铁锅、灶台上方的腊肉钩和酸菜坛是核心记忆物。灶房与猪圈之间的动线她走得最熟。"
+  },
+  {
+   "place_id": "BIO-PLC-012",
+   "name": "火铺（火塘）",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0452,
+    "lon": 107.9048,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.96,
+   "sensory": "冬天火塘里炭火红得发暗，烤洋芋的焦香混着旱烟味，木柴偶尔爆一声，火铺上的棉被烤得发烫，脚趾却还是冰的。",
+   "notes": "冬天一家人围坐的核心空间：火塘上架铁三脚，旁边烤洋芋、烘腊肉，爷爷在这里讲故事。夏天火铺空着，气味记忆会淡。"
+  },
+  {
+   "place_id": "BIO-PLC-013",
+   "name": "猪圈",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0447,
+    "lon": 107.9055,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.9,
+   "sensory": "猪圈里是湿稻草和粪水混着的酸臭，两头年猪哼哼着拱食槽，木栏被拱得咚咚响，她隔着栏杆摸到猪背上一层硬毛。",
+   "notes": "每年开春抓猪崽、腊月杀年猪，是她最清楚的一处“脏地方”；气味的记忆强度超过视觉，猪圈的具体尺寸说不准。"
+  },
+  {
+   "place_id": "BIO-PLC-014",
+   "name": "柴房与柴堆",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0446,
+    "lon": 107.9047,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.9,
+   "sensory": "柴房堆到房梁的干柴有松脂味，抽一根会带下灰尘，柴刀砍在木墩上的声音闷闷的，手心被柴刺扎得发麻。",
+   "notes": "劈柴、码柴是她和爷爷的固定活路；柴堆高度随季节变化（秋后最高，春末见底）。柴房与灶房只隔几步。"
+  },
+  {
+   "place_id": "BIO-PLC-015",
+   "name": "院坝与晒谷坝",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0453,
+    "lon": 107.9049,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.96,
+   "sensory": "晒谷坝上摊开的稻谷被竹耙划出纹路，谷壳的干香混着鸡粪味，风一过谷粒沙沙响，光脚踩上去烫得跳起来。",
+   "notes": "院坝是夯土加部分水泥的晒场，也是杀年猪、打糍粑、摆桌子吃饭的地方。秋收时铺满谷子，平时停着背篓和锄头。"
+  },
+  {
+   "place_id": "BIO-PLC-016",
+   "name": "屋檐石阶与门槛",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.045,
+    "lon": 107.9053,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.93,
+   "sensory": "屋檐水一滴一滴砸在石阶上，青苔滑得发绿，门槛被踩出一道凹槽，木头被雨水泡出一股陈旧味。",
+   "notes": "她坐在门槛上写作业、等父母电话、看雨。石阶有几级清楚，但左右各是哪个屋角记不真切。"
+  },
+  {
+   "place_id": "BIO-PLC-017",
+   "name": "旱厕",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0444,
+    "lon": 107.9051,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.85,
+   "sensory": "旱厕里氨水味冲鼻，木板一踩就晃，苍蝇嗡嗡地撞在塑料布上，她总是捏着鼻子跑进跑出。",
+   "notes": "在猪圈侧后方，气味与蝇虫是主要记忆；夜里去要打手电，这是她童年少数“害怕”的固定地点。"
+  },
+  {
+   "place_id": "BIO-PLC-018",
+   "name": "屋后竹林",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0448,
+    "lon": 107.9043,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.9,
+   "sensory": "风一进竹林就哗哗响，竹叶筛下的光一闪一闪，笋壳的涩味和湿泥味混在一起，竹节上还留着她的刻痕。",
+   "notes": "掰笋、捡笋壳、躲猫猫的地方；竹子被风吹的哗哗声是她辨认“家”的声音之一。竹林范围与边界模糊。"
+  },
+  {
+   "place_id": "BIO-PLC-019",
+   "name": "李子树与丝瓜架",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0456,
+    "lon": 107.9054,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.86,
+   "sensory": "李子熟的时候酸甜味招来一树蜜蜂，丝瓜花黄得晃眼，藤蔓上的绒毛扎手，她仰头看果子时脖子发酸。",
+   "notes": "院坝边的两棵李子和一架丝瓜，是夏天最具体的味觉地标；树还在不在、结几年果说不清。"
+  },
+  {
+   "place_id": "BIO-PLC-020",
+   "name": "小阁楼",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-001",
+   "center": {
+    "lat": 28.0452,
+    "lon": 107.9056,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.75,
+   "sensory": "阁楼的木梯一踩就吱呀，楼上堆着旧棉被和苞谷核，灰尘在光柱里飞，空气里是樟脑和陈年谷子的味。",
+   "notes": "大人的储物空间，她偶尔被允许上去；能记住梯子很陡、上面很暗，具体堆了什么只记得几样。"
+  },
+  {
+   "place_id": "BIO-PLC-021",
+   "name": "爷爷奶奶的菜地",
+   "level": "FIELD",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.047,
+    "lon": 107.907,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.94,
+   "sensory": "菜地翻开的新土有股腥甜，辣椒叶和葱的味道一碰就沾手，奶奶的锄头磕在石头上叮一声，露水把裤脚打湿。",
+   "notes": "屋后坡上一小块分垄菜地，辣椒、茄子、白菜、葱蒜按季节轮换。地块边界和垄数她记得大概，具体亩数不知道。"
+  },
+  {
+   "place_id": "BIO-PLC-022",
+   "name": "菜地篱笆与豆架",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-021",
+   "center": {
+    "lat": 28.0472,
+    "lon": 107.9072,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.85,
+   "sensory": "竹篱笆上爬满豆角藤，紫花被太阳晒得发蔫，豆叶背面有绒毛，掐一根豆角手指沾上涩涩的汁。",
+   "notes": "篱笆把菜地和猪圈、小路分开，是她帮忙插豆架、摘豆角的地方；竹篱后来换过，旧样子记不全。"
+  },
+  {
+   "place_id": "BIO-PLC-023",
+   "name": "屋旁水井",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.0445,
+    "lon": 107.9065,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.95,
+   "sensory": "井口石头被绳子磨得发亮，井水冒上来的凉气扑在脸上，桶绳吱嘎作响，水打到嘴里有一股铁锈似的甜。",
+   "notes": "挑水、淘米、冰西瓜的地方。枯水期井水会浅，她记得井绳放得很长的那些日子。井口形制清晰，周边地面记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-024",
+   "name": "井边洗衣石板",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.0444,
+    "lon": 107.9067,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.93,
+   "sensory": "石板被水冲得发青，肥皂和汗味混在水汽里，棒槌敲衣服的声音在沟边回响，蹲久了膝盖发麻，手被冷水泡得通红。",
+   "notes": "井边一块平石板就是洗衣台，冬天水冷得刺骨。她在这里学会搓衣服，也在这里听大人们说村里的闲话。"
+  },
+  {
+   "place_id": "BIO-PLC-025",
+   "name": "大顶组村组小路",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.046,
+    "lon": 107.906,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.94,
+   "sensory": "土路被牛踩出一坑一坑，雨天是黏脚的黄泥，晴天扬起呛人的灰，路边草丛里有虫叫，草叶割得脚踝发痒。",
+   "notes": "连接组内各户的主路，从家到路口老核桃树这一段她闭着眼都能走；分岔到哪家哪户的方向清楚，路面材质随年份变过（土路→碎石→部分水泥）。"
+  },
+  {
+   "place_id": "BIO-PLC-026",
+   "name": "路口的老核桃树",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.0475,
+    "lon": 107.9085,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.9,
+   "sensory": "核桃叶有股苦香，青皮核桃砸开时汁水染手，树下的石板被坐得发亮，蝉声铺天盖地。",
+   "notes": "组内最显眼的路标与聚集点，等伴上学、歇脚、听老人摆龙门阵都在树下。树龄和具体位置她只记得“路口那里”。"
+  },
+  {
+   "place_id": "BIO-PLC-027",
+   "name": "邻居沈家二伯家",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.048,
+    "lon": 107.906,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.88,
+   "sensory": "二伯家堂屋有旱烟和白酒味，电视声音开得很大，板凳被坐得吱扭响，进门先被塞一把炒瓜子。",
+   "notes": "同姓近邻，两家常互相借东西、换工。院子的具体朝向和屋内摆设只有模糊印象。"
+  },
+  {
+   "place_id": "BIO-PLC-028",
+   "name": "邻居田婶家",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.043,
+    "lon": 107.908,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.87,
+   "sensory": "田婶灶上常年炖着猪食，酸馊味飘到院子口，她家狗一叫就是半天，门槛上晒着红辣椒。",
+   "notes": "母亲不在家时，田婶常过来照看；她记得田婶的大嗓门，家里陈设记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-029",
+   "name": "邻居杨婆婆家",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.047,
+    "lon": 107.91,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.85,
+   "sensory": "杨婆婆家门口总有一股艾草和霉味，屋里暗得看不清人，她说话凑得很近，牙床漏风。",
+   "notes": "独居老人，常给她塞糖或煮鸡蛋。屋里的暗与气味比空间结构更清楚。"
+  },
+  {
+   "place_id": "BIO-PLC-030",
+   "name": "秦家院子（蜂箱与牛圈）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.049,
+    "lon": 107.904,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.8,
+   "sensory": "秦家院角的蜂箱嗡嗡响，蜜和蜂蜡的甜味黏在空气里，牛圈那边又是另一种臊味，牛铃叮当。",
+   "notes": "组里养蜂养牛的一户，她被蜜蜂追过；院子的位置在坡上，具体门朝哪边模糊。"
+  },
+  {
+   "place_id": "BIO-PLC-031",
+   "name": "屋后的苞谷地",
+   "level": "FIELD",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.042,
+    "lon": 107.903,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.9,
+   "sensory": "苞谷叶子刮在胳膊上又痒又疼，天花粉落进领口，掰苞谷时“咔”的一声脆响，嘴里嚼着生苞谷秆的甜水。",
+   "notes": "自家最大的一块坡地，春种秋收。她记得掰苞谷的累和叶子划出的红痕，地块面积和边界说不准。"
+  },
+  {
+   "place_id": "BIO-PLC-032",
+   "name": "屋前的稻田",
+   "level": "FIELD",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.0435,
+    "lon": 107.9045,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.92,
+   "sensory": "稻田灌水后有一股泥腥，青蛙整夜叫，稻花开的味道淡得几乎闻不到，脚陷进田泥里拔出来“啵”一声。",
+   "notes": "水田，插秧、薅秧、割谷都在这片；她最熟的是放水口和田埂的走法，田块归属记不全。"
+  },
+  {
+   "place_id": "BIO-PLC-033",
+   "name": "田埂与水沟",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.0438,
+    "lon": 107.9048,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.88,
+   "sensory": "田埂上的草被踩倒，水沟里流着浑水，螺蛳壳硌脚，沟边有股凉腥味，蚂蟥叮在腿上没感觉。",
+   "notes": "从家到稻田、再到河边水渠的动线都靠田埂；哪条埂通哪里她清楚，修过几次记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-034",
+   "name": "打猪草的坡地",
+   "level": "FIELD",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.04,
+    "lon": 107.909,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.86,
+   "sensory": "坡地的野草有股青涩的汁水味，背篓的竹篾勒肩，镰刀割草的“唰唰”声里夹着远处牛铃，手指被草汁染绿。",
+   "notes": "放学后背起背篓去打猪草的固定坡面，她记得哪片草长得旺，坡的具体范围模糊。"
+  },
+  {
+   "place_id": "BIO-PLC-035",
+   "name": "大顶组小水塘",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.051,
+    "lon": 107.911,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.8,
+   "sensory": "水塘浮着一层绿藻，鸭子在边上扑腾，泥腥味和鸭粪味混着，丢块石头进去，涟漪一圈圈撞到塘埂。",
+   "notes": "洗农具、饮牛的小水塘，夏天有蝌蚪。她记得塘不大，但塘埂高低和进出的路说不清。"
+  },
+  {
+   "place_id": "BIO-PLC-036",
+   "name": "大顶组通组公路",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.048,
+    "lon": 107.912,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.85,
+   "sensory": "通组公路是碎石加水泥的，摩托车过时扬一阵灰，压路机留下的纹路硌脚，太阳晒得路面发烫。",
+   "notes": "后期硬化的通组路，比村组土路宽；她记得修路那几年和水泥未干时被拦着不能走。哪年硬化的记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-037",
+   "name": "屋后山坡（看日落的地方）",
+   "level": "MOUNTAIN",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.042,
+    "lon": 107.899,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.9,
+   "sensory": "坡顶风大得站不稳，能看见对面山脊一层层淡下去，草被风吹得压倒，夕阳烫在脸上，耳朵里只剩风声。",
+   "notes": "从家爬十来分钟的缓坡，是她看日落、喊山、找蕨菜的地方。山顶不是制高点，对面的山名不知道。"
+  },
+  {
+   "place_id": "BIO-PLC-038",
+   "name": "土地庙（大顶组土地公）",
+   "level": "TEMPLE",
+   "parent_id": "BIO-PLC-002",
+   "center": {
+    "lat": 28.0385,
+    "lon": 107.9075,
+    "radius_km": 1.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "0-1KM",
+   "memory_salience": 0.78,
+   "sensory": "土地庙的石缝里插着几炷快燃尽的香，红布褪了色，鞭炮屑被雨泡软，庙前有一小滩酒味。",
+   "notes": "三块石板搭的小庙，过年、清明有人来点香放炮。庙的来历和大人的讲究她只听了一半。"
+  },
+  {
+   "place_id": "BIO-PLC-039",
+   "name": "村小教学点（旧·花院子）",
+   "level": "SCHOOL",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.05,
+    "lon": 107.928,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.8,
+   "sensory": "旧教室黑板上有擦不掉的粉笔灰味，木窗被风刮得哐当，煤炉子呛人，二十几个娃挤在一间屋里的读书声嗡嗡响。",
+   "notes": "一年级前的旧教学点（或学前班/低年级点），只有一间教室和一位老师。后来撤并，具体停用年份说不清。"
+  },
+  {
+   "place_id": "BIO-PLC-040",
+   "name": "花院子（村民组）",
+   "level": "VILLAGE_GROUP",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.0505,
+    "lon": 107.929,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.75,
+   "sensory": "花院子几户人家挨在坡脚，院墙上爬满南瓜藤，鸡在路边刨食，雨天屋檐水连成线往下砸。",
+   "notes": "贾村村原村民组之一（名称取自公开地名资料线索）。她记得走亲戚和上学时经过，户数、边界都不清楚。"
+  },
+  {
+   "place_id": "BIO-PLC-041",
+   "name": "寨上（村民组）",
+   "level": "VILLAGE_GROUP",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.036,
+    "lon": 107.918,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.78,
+   "sensory": "寨上的石板路被踩得光溜，屋后竹林密得透不进光，空气里是湿柴和猪食的味道，狗叫声从半坡传下来。",
+   "notes": "墨辞烟家所在的村民组（名称取自公开地名资料线索）。组内巷道她走过很多次，但正式组名与边界不确定。"
+  },
+  {
+   "place_id": "BIO-PLC-042",
+   "name": "下坎土（村民组）",
+   "level": "VILLAGE_GROUP",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.06,
+    "lon": 107.912,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.72,
+   "sensory": "下坎土在坡下一层台地上，土路边的水沟常年汪着黑水，苞谷秆堆在屋后，风一吹哗啦响。",
+   "notes": "贾村村原村民组之一（名称来自公开地名资料线索）。她去过但不熟，具体位置和范围只有大概印象。"
+  },
+  {
+   "place_id": "BIO-PLC-043",
+   "name": "村委会",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.056,
+    "lon": 107.916,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.7,
+   "sensory": "村委会的院坝是水泥的，喇叭挂在柱子上，放通知时回声很重，屋里是油墨和烟味的混合，墙上贴红纸布告。",
+   "notes": "村部：广播通知、开会、办证明、领东西的地方。院坝和喇叭清楚，办公室内部只记得“挤”和“烟味”。"
+  },
+  {
+   "place_id": "BIO-PLC-044",
+   "name": "村卫生室",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.055,
+    "lon": 107.9145,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.65,
+   "sensory": "卫生室里是碘酒和中药的苦味，玻璃柜里的白药瓶晃眼，医生拨算盘珠子，她打完针屁股疼一路。",
+   "notes": "村医坐诊的小屋，打针、拿药、量体温都在这。她记得打针的疼，医生的样子模糊，屋子的位置只记个大致。"
+  },
+  {
+   "place_id": "BIO-PLC-045",
+   "name": "村小卖部",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.052,
+    "lon": 107.914,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.82,
+   "sensory": "小卖部玻璃罐里的水果糖有股甜腻的香精味，塑料袋一撕“刺啦”一声，冰柜嗡嗡响，柜台上落着一层灰。",
+   "notes": "买盐、买酱油、买冰棍、打电话的地方（后来装了公用电话）。柜台上的糖罐、辣条和冰柜是她最清楚的物件。"
+  },
+  {
+   "place_id": "BIO-PLC-046",
+   "name": "村口石桥",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.038,
+    "lon": 107.915,
+    "radius_km": 1.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.85,
+   "sensory": "石桥栏板被雨水冲得发黑，桥下河水声轰隆，桥面的石板缝里长着草，夏天水汽扑上来是凉的。",
+   "notes": "进村主干道上跨沟的石拱桥，赶场、上学都从这过。发大水时水会漫到桥面，她记得被大人拦着不让过。桥名不知道。"
+  },
+  {
+   "place_id": "BIO-PLC-047",
+   "name": "村口古树（黄葛树）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.039,
+    "lon": 107.9155,
+    "radius_km": 1.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.8,
+   "sensory": "黄葛树的气根垂到地上，树下石凳被坐得温热，鸟在枝上吵，树皮一摸就掉渣，蝉声压过一切。",
+   "notes": "村口地标，树龄说法不一；树下是等车、歇脚、纳凉的地方。树的具体位置就在桥头，是否还在说不准。"
+  },
+  {
+   "place_id": "BIO-PLC-048",
+   "name": "贾村河（河沟）",
+   "level": "RIVER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.033,
+    "lon": 107.912,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.85,
+   "sensory": "河水是石头缝里滤出来的清冽，水声在山谷里放大，石头上滑腻，空气里全是水汽和青苔味。",
+   "notes": "村中主要河沟，上游在更深的山里。她只知道家门口这一段，河的名与上游去向不确定，早年和后来水量变过。"
+  },
+  {
+   "place_id": "BIO-PLC-049",
+   "name": "灌溉水渠",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.032,
+    "lon": 107.913,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.8,
+   "sensory": "水渠里水流得急，渠壁长着滑腻的青苔，放水时哗哗声盖过说话，水花溅在腿上凉得一激灵。",
+   "notes": "从河沟引水灌田的水渠，夏天放水、冬天干涸；谁家先放水会吵架。渠的走向她记得一段，全程说不清。"
+  },
+  {
+   "place_id": "BIO-PLC-050",
+   "name": "河边洗衣/戏水处",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.031,
+    "lon": 107.91,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.83,
+   "sensory": "河湾的水被太阳晒成浅绿，肥皂泡顺水漂走，石头被太阳晒得发烫，脚泡进水里凉得倒吸气。",
+   "notes": "河湾的浅滩，夏天洗衣、洗澡、摸鱼的地方，大人严禁单独去。她记得水潭的深浅和挨过的骂。"
+  },
+  {
+   "place_id": "BIO-PLC-051",
+   "name": "河边梯田（冬水田）",
+   "level": "FIELD",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.03,
+    "lon": 107.914,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.72,
+   "sensory": "梯田一层层顺着河湾上去，田埂像折线，稻子灌浆时有股青味，水面上浮着薄雾。",
+   "notes": "河边的梯田带，冬天有冬水田反光；她跟着大人插过秧，田块归谁家记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-052",
+   "name": "对面的坡地（苞谷地）",
+   "level": "FIELD",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.058,
+    "lon": 107.925,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.7,
+   "sensory": "对面坡上的苞谷一片片被风吹得翻白，坡顶云影掠过，远看像地自己在动，风里有花粉的淡味。",
+   "notes": "河沟对面坡上的旱地，种苞谷、红苕。隔着河看得多、去得少，坡地和山林的分界模糊。"
+  },
+  {
+   "place_id": "BIO-PLC-053",
+   "name": "沈家祖坟山",
+   "level": "MOUNTAIN",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.023,
+    "lon": 107.9,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.82,
+   "sensory": "坟山上是湿土和腐叶的气味，坟头的竹签上挂着白纸，鞭炮响过之后硫磺味很久不散，脚底下的土松软。",
+   "notes": "沈家祖坟所在的坡地，清明、春节挂青。她去过多次，但每座坟是谁的只知道几位长辈；精确方位按隐私政策只给 2km 模糊区。"
+  },
+  {
+   "place_id": "BIO-PLC-054",
+   "name": "清明挂青的山路",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.022,
+    "lon": 107.902,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.75,
+   "sensory": "挂青走的是没修过的羊肠小路，露水把裤腿打湿到膝盖，前面人的背篓一晃一晃，纸灯笼在风里轻响。",
+   "notes": "从家到祖坟山的小路，春天露水重、秋天草深。路线她跟着走，自己单独走会迷。"
+  },
+  {
+   "place_id": "BIO-PLC-055",
+   "name": "上山砍柴的山脊路",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.06,
+    "lon": 107.925,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.8,
+   "sensory": "山脊路上风一直吹，柴砍断的脆响传得很远，背篓绳子勒出肩上的红印，松针扎在脖子里又痒又刺。",
+   "notes": "柴山在山脊背面，越走越远，八岁以后她才被允许跟去。山脊线的走法她记一段，更上面的岔路记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-056",
+   "name": "茶山（贾村茶园）",
+   "level": "FIELD",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.068,
+    "lon": 107.92,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.68,
+   "sensory": "茶山上的嫩叶有股青涩的香，清明前后满坡采茶的人声，手被茶汁染黑，背篓里潮气闷出一股酸甜。",
+   "notes": "坡上的茶园（当地有“茶园”地名，具体指哪片地块待考）。她采过茶、挣过零钱，茶园范围和归属模糊。"
+  },
+  {
+   "place_id": "BIO-PLC-057",
+   "name": "田家坳（外婆家所在村落）",
+   "level": "VILLAGE_GROUP",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.066,
+    "lon": 107.914,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.78,
+   "sensory": "田家坳村口有一条泥路进沟，几户人家的烟囱一起冒烟，外婆家灶上的腊肉味隔着老远就闻到。",
+   "notes": "外婆家所在的小聚落（田姓聚居，与公开地名线索中的“田家”可能相关，但不能确认为同一地）。她熟悉路线与外婆家，聚落的正式范围说不清。"
+  },
+  {
+   "place_id": "BIO-PLC-058",
+   "name": "外婆家的院子与灶房",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-057",
+   "center": {
+    "lat": 28.0665,
+    "lon": 107.9145,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.85,
+   "sensory": "外婆家火塘上挂着熏得发黑的腊肉，柴烟呛得眼睛睁不开，外婆塞过来的糯米饭黏手，嘴里是甜的。",
+   "notes": "外婆家（母系田姓）的堂屋与灶房，她放假常去住；屋里摆设与灶台位置清楚，院墙和邻居家模糊。"
+  },
+  {
+   "place_id": "BIO-PLC-059",
+   "name": "墨辞烟家（寨上的墨家院子）",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-041",
+   "center": {
+    "lat": 28.037,
+    "lon": 107.919,
+    "radius_km": 1.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.89,
+   "sensory": "墨家院坝里的水缸有股铁锈味，他奶奶坐在门槛择菜，屋里电视机声音大，一进门就有股熟悉的柴火气。",
+   "notes": "墨辞烟与爷爷奶奶住的院子，她放学常去写作业、吃饭。院子、堂屋、他奶奶常坐的门槛都清楚；后来奶奶去世、屋内变化，记忆有断层。"
+  },
+  {
+   "place_id": "BIO-PLC-060",
+   "name": "寨上后山的坟地（墨家奶奶）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-041",
+   "center": {
+    "lat": 28.032,
+    "lon": 107.922,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.6,
+   "sensory": "后山坟地很静，只有风穿过柏树的声音，土是湿冷的，纸钱烧过的焦味沉在低处。",
+   "notes": "墨辞烟奶奶（初二时去世）安葬的方向性地点；她随他上过坟，具体墓位按隐私政策模糊化，方位只有大概。"
+  },
+  {
+   "place_id": "BIO-PLC-061",
+   "name": "梅子小学",
+   "level": "SCHOOL",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.06,
+    "lon": 107.912,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.9,
+   "sensory": "教室的黑板擦一拍就扬起粉笔灰，铁皮课桌被刻满字，操场是夯土，一下雨就成泥塘，铁门响得刺耳。",
+   "notes": "2007-09 至 2013-06 就读的小学（校名 USER_ASSERTED）。校舍、操场、铁门、厕所在哪一侧都记得，但学校精确坐标不公开，只给 2km 模糊区；校名“梅子”的来历不知道。"
+  },
+  {
+   "place_id": "BIO-PLC-062",
+   "name": "大顶组到贾村村的土路（上学的近路）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.052,
+    "lon": 107.916,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.85,
+   "sensory": "上学的土路被牛车压出两道槽，石子和泥混着，路边的草叶上全是露水，走快了泥点溅到裤腿。",
+   "notes": "连接大顶组与村部、学校方向的近路，约 1.3km；雨天泥泞、夏天草深。她每天走，哪段有坑、哪家门口有狗都清楚。"
+  },
+  {
+   "place_id": "BIO-PLC-063",
+   "name": "村口候车点（通村面包车）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.043,
+    "lon": 107.92,
+    "radius_km": 1.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.65,
+   "sensory": "候车的公路边有股汽油味，面包车一来就卷起灰，喇叭按得又急又长，人挤上去时车门咣当一响。",
+   "notes": "去镇上、去县城等通村面包车的位置，没有正式站牌；她记得等车时蹲在路边、车几点来全凭运气。位置只记大概。"
+  },
+  {
+   "place_id": "BIO-PLC-064",
+   "name": "河上跳石与漫水桥",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.029,
+    "lon": 107.912,
+    "radius_km": 1.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.75,
+   "sensory": "跳石被水冲得圆滑，踩错一步就是整只脚踩进水里，漫水桥下水流过脚背凉得钻心，石头上的青苔滑得要命。",
+   "notes": "过河的两处通道：一排跳石和一段低矮漫水桥。夏天涨水就不能走，她有过鞋被冲走的经历。"
+  },
+  {
+   "place_id": "BIO-PLC-065",
+   "name": "山坡上的野栗子树与八月瓜",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-003",
+   "center": {
+    "lat": 28.07,
+    "lon": 107.908,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "1-3KM",
+   "memory_salience": 0.6,
+   "sensory": "野栗子的壳扎手，八月瓜裂开时有一股酒的甜香，坡上的藤蔓缠脚，山风一过树影乱晃。",
+   "notes": "半山坡的野果点，秋天和伙伴去捡栗子、找八月瓜。具体是哪面坡、几棵树，她只记得“往高处走”。"
+  },
+  {
+   "place_id": "BIO-PLC-066",
+   "name": "复兴集镇（七星场老街）",
+   "level": "MARKET",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0891,
+    "lon": 107.8916,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.84,
+   "sensory": "集镇上混杂着炸油条、猪油和柴油的味道，摩托车喇叭乱按，老街的青石板被踩得发亮，逢场天说话全靠喊。",
+   "notes": "集镇中心，老街路一带。赶场、上学、看病、坐车都到这里。主街与几个路口清楚，背街与巷子容易混。坐标取集镇模糊中心。"
+  },
+  {
+   "place_id": "BIO-PLC-067",
+   "name": "赶场天的集市",
+   "level": "MARKET",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0895,
+    "lon": 107.891,
+    "radius_km": 2.5
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.85,
+   "sensory": "赶场天背篓挤得转不过身，活鸡在笼里扑腾，辣椒面和花椒呛得打喷嚏，米粉摊的白汽糊住眼镜。",
+   "notes": "逢农历二、五、八赶场（家中惯例，具体日期以当地为准）。菜市、肉摊、牲畜市、山货摊的位置她记得几个，摊位是流动的。"
+  },
+  {
+   "place_id": "BIO-PLC-068",
+   "name": "复兴中学",
+   "level": "SCHOOL",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.087,
+    "lon": 107.895,
+    "radius_km": 2.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.88,
+   "sensory": "中学的铁门锈得发红，操场上的白线被踩得模糊，教室里有橡皮和粉笔灰的味道，下课铃是种老式电铃。",
+   "notes": "2013-09 至 2016-06 就读的初中（校名 USER_ASSERTED）。她走读，每天往返或住校情况按学校实际；教学楼、操场、食堂方位清楚，校园外街巷模糊。"
+  },
+  {
+   "place_id": "BIO-PLC-069",
+   "name": "镇卫生院",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0865,
+    "lon": 107.8905,
+    "radius_km": 2.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.62,
+   "sensory": "卫生院走廊里是消毒水和霉味，长椅上坐满打点滴的人，输液架碰到地的声音很轻，她最怕消毒棉擦上来的凉。",
+   "notes": "镇上打针、看病、开证明的地方。她来过几次（发烧、外伤、体检），科室分布只记得挂号处和注射室。"
+  },
+  {
+   "place_id": "BIO-PLC-070",
+   "name": "镇上的粉店",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0893,
+    "lon": 107.8925,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.8,
+   "sensory": "粉店里羊肉汤的膻香混着胡辣椒的焦味，老板抓一把粉丢进沸水，汤锅咕嘟响，吃完一碗鼻尖全是汗。",
+   "notes": "赶场天必去（或被大人带去）的粉店，羊肉粉、牛肉粉。店名和老板长相模糊，味道与蒸汽的记忆极强。"
+  },
+  {
+   "place_id": "BIO-PLC-071",
+   "name": "镇上的理发店",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0888,
+    "lon": 107.8912,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.55,
+   "sensory": "理发店有一股洗发水和烫发水的刺鼻味，推子嗡嗡贴着后颈，碎头发掉进衣领里扎得慌，镜子边贴满明星照。",
+   "notes": "剪头发的地方，赶场或开学前被带去。她只记得推子的声音和后颈的痒，店的位置在街哪一段说不清。"
+  },
+  {
+   "place_id": "BIO-PLC-072",
+   "name": "镇汽车站与乘车点",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0875,
+    "lon": 107.888,
+    "radius_km": 2.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.6,
+   "sensory": "车站地面有汽油和尘土的味道，面包车一辆辆挤在路口，售票员喊地名喊到嗓子哑，铁皮棚被太阳晒得滚烫。",
+   "notes": "去县城、去铜仁的上车点，早年是路边等车，后来有简易车站。她记得等车、抢座、晕车，站房布局记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-073",
+   "name": "老街的照相馆",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0892,
+    "lon": 107.891,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.5,
+   "sensory": "照相馆里是白衬衫上的浆粉味，背景布有一种潮湿的布味，闪光灯一亮眼睛发花，照片要等好几天才取。",
+   "notes": "拍证件照、毕业照的地方。她记得背景布的蓝色和闪光灯的白，照相馆叫什么、在哪一段街记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-074",
+   "name": "镇上的邮政所（汇款单与包裹）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.09,
+    "lon": 107.892,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.6,
+   "sensory": "邮政所里是纸张和油墨味，柜台玻璃后面堆着包裹，盖章“啪”一声很响，汇款单的绿色格子上有父母的字。",
+   "notes": "父母从佛山寄钱、寄包裹的地方；她跟爷爷来取过汇款、寄过信。柜台、绿色单据的记忆很清楚。"
+  },
+  {
+   "place_id": "BIO-PLC-075",
+   "name": "老场组（旧场址）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0856,
+    "lon": 107.8937,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.45,
+   "sensory": "老场组的老场址只剩几间空铺面，木门歪着，地上有陈年谷壳，风穿过空巷时声音奇怪地空。",
+   "notes": "公开资料称集镇原场址在老场组、后迁现址；她只从大人嘴里听过“老场”，自己印象很淡。不可与现集镇合并成同一个点。"
+  },
+  {
+   "place_id": "BIO-PLC-076",
+   "name": "通镇盘山路",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.075,
+    "lon": 107.897,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.78,
+   "sensory": "盘山路一边是崖一边是坡，弯道里风声呼呼，轮胎压过碎石沙沙响，车上有人晕车，酸味飘满车厢。",
+   "notes": "贾村村到复兴镇的盘山路，步行约一小时、坐面包车十几分钟（体感，非精确）。她走读/赶场都走它，哪几个弯最险记得住，里程碑与路名不知道。"
+  },
+  {
+   "place_id": "BIO-PLC-077",
+   "name": "盘山路的回头弯与垭口",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.08,
+    "lon": 107.899,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.7,
+   "sensory": "垭口风大得能吹跑帽子，云雾从山谷里涌上来，衣服贴在身上又湿又冷，能看见镇子的屋顶在很下面。",
+   "notes": "盘山路的最高处回头弯，能俯瞰集镇；冬天结冰、起雾时最危险。她记得在垭口歇脚、看镇子。"
+  },
+  {
+   "place_id": "BIO-PLC-078",
+   "name": "喻家桥社区",
+   "level": "VILLAGE_GROUP",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.105,
+    "lon": 107.877,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.4,
+   "sensory": "喻家桥那边的田比贾村平，水声小，路边晒着苕粉，偶尔有猪圈味飘过来，人少得安静。",
+   "notes": "复兴镇下辖社区（公开资料称位于乡政府西北约2公里）。她只路过或跟大人去过一两次，印象是“田平、路直”，具体路线不清。"
+  },
+  {
+   "place_id": "BIO-PLC-079",
+   "name": "客店社区（德江—凤冈古道客店）",
+   "level": "VILLAGE_GROUP",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.07,
+    "lon": 107.885,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.4,
+   "sensory": "客店社区的老屋挨着古道的石板，屋檐压得低，屋里暗，有一股久不住人的闷味，门前的石阶被磨圆了。",
+   "notes": "复兴镇南面的社区（公开资料称历史上为德江至凤冈路线经行的客店）。她只听说“客店”这个地名，亲历几乎空白。"
+  },
+  {
+   "place_id": "BIO-PLC-080",
+   "name": "许家湾（墨母族村落）",
+   "level": "VILLAGE_GROUP",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.115,
+    "lon": 107.945,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.18,
+   "sensory": "她只从别人嘴里知道许家湾在哪个方向，想象里那里也有一样的山、一样的坟山和苞谷地，具体样子完全模糊。",
+   "notes": "墨辞烟母亲族（许姓）所在的村子，对她是“他方地点”：只听他说过、可能没去过。方位按复兴镇东北方向的推测给模糊区，村名写法与准确位置均不确定（REGION_ONLY 式使用）。"
+  },
+  {
+   "place_id": "BIO-PLC-081",
+   "name": "镇中学门口的书店与文具店",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-004",
+   "center": {
+    "lat": 28.0872,
+    "lon": 107.8948,
+    "radius_km": 2.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3-10KM",
+   "memory_salience": 0.6,
+   "sensory": "小书店里有新印纸张的甜味，玻璃柜里压着练习册，老板把书翻得哗哗响，她站在门口很久才敢问价。",
+   "notes": "中学门口卖练习册、笔、辅导书的小店，她在这里买过第一本自己挑的书。店名和具体位置只记大概。"
+  },
+  {
+   "place_id": "BIO-PLC-082",
+   "name": "德江县城（青龙街道一带）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.26,
+    "lon": 108.06,
+    "radius_km": 4.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.58,
+   "sensory": "县城街道上是汽油味、油炸味和人声混成一片，红绿灯一亮人潮就涌，她分不清东南西北，只记得几条有招牌的街。",
+   "notes": "县城（行政区中心一带）。她进城的场合有限：看病、升学、转车、少数几次买东西。只形成“点状记忆”，街道方向常混，坐标取县城模糊中心。"
+  },
+  {
+   "place_id": "BIO-PLC-083",
+   "name": "德江县汽车站",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.258,
+    "lon": 108.058,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.6,
+   "sensory": "车站大厅广播声混着喇叭声，塑料座椅被坐得温热，泡面味和汗味在空气里，检票口一开人群就往前挤。",
+   "notes": "去铜仁（高中）、去镇上、去外地的换乘点。她记得候车厅、检票口、站前广场，站内布局与时刻表记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-084",
+   "name": "德江县人民医院",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.262,
+    "lon": 108.063,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.55,
+   "sensory": "医院是消毒水和药味，走廊白得晃眼，排队的人挤在长椅上，电梯门开合的声音让她紧张，挂号单被捏得发皱。",
+   "notes": "较重的病、体检、打疫苗会来的县医院。她记得挂号排队、电梯、白走廊，科室楼层容易混。"
+  },
+  {
+   "place_id": "BIO-PLC-085",
+   "name": "县城老街与百货大楼",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.2595,
+    "lon": 108.0615,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.45,
+   "sensory": "百货大楼的柜台玻璃反着光，楼道里是化妆品和旧楼潮气的混味，电梯里有股铁锈味，人声嗡嗡。",
+   "notes": "县城商业街与百货大楼，买过衣服、文具、年货。她只记得柜台和电梯，楼层与街道方向模糊。"
+  },
+  {
+   "place_id": "BIO-PLC-086",
+   "name": "玉溪河（县城段）",
+   "level": "RIVER",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.256,
+    "lon": 108.055,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.35,
+   "sensory": "县城河边的栏杆被晒得发烫，河水有一股淡淡的腥味，桥上车流不断，她在河边只记得风很大。",
+   "notes": "穿过县城的河（名称按当地常见称法记为玉溪河，属推测，未核实）。她只在坐车路过时看过几眼，河岸步道与桥的位置说不清。"
+  },
+  {
+   "place_id": "BIO-PLC-087",
+   "name": "煎茶镇",
+   "level": "TOWN",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.16,
+    "lon": 107.98,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.4,
+   "sensory": "煎茶镇的街比复兴宽，路边的砂石和煤灰味混着，汽车站不停有人上下车，她只是路过，记不清街名。",
+   "notes": "去县城途中经过的镇（方位按德江—复兴走廊推测，具体是否为必经点不确定）。她多为车上路过，只记得“比复兴大一点”。"
+  },
+  {
+   "place_id": "BIO-PLC-088",
+   "name": "德江到复兴的县道盘山路",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.15,
+    "lon": 108.0,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.5,
+   "sensory": "县道一边靠山一边临谷，客车颠得人撞到窗框，晕车的人吐在塑料袋里，盘山路上的雾让司机一直按喇叭。",
+   "notes": "县城↔复兴镇的公路走廊（约 35km 车程，公开资料为乡镇到县城距离）。她对路程的体感是“很久、很颠”，具体经过的村名说不全。"
+  },
+  {
+   "place_id": "BIO-PLC-089",
+   "name": "县城的新华书店",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-005",
+   "center": {
+    "lat": 28.2605,
+    "lon": 108.0605,
+    "radius_km": 2.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "10-40KM",
+   "memory_salience": 0.5,
+   "sensory": "书店里有新书和油墨的甜味，她站在书架前不敢久留，塑料书皮被翻得响，出门时还闻得到纸味。",
+   "notes": "县城里她最愿意去的店（与“热爱阅读”的既定设定一致），买过教辅和课外书。店在县城哪条街、几层记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-090",
+   "name": "铜仁市区（碧江一带）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 27.72,
+    "lon": 109.19,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.4,
+   "sensory": "铜仁的街上有霓虹灯和车流，晚上灯多得让她不敢乱走，空气里是烧烤和汽车尾气，人说话带着不同口音。",
+   "notes": "地级市市区，高中三年与坐火车的城市。她对市区只有“车站—学校—几条街”的线状记忆，城区整体结构与河流走向不知道。"
+  },
+  {
+   "place_id": "BIO-PLC-091",
+   "name": "铜仁站（火车站）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 27.715,
+    "lon": 109.185,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.45,
+   "sensory": "火车站大厅里广播一遍遍念车次，行李箱轮子在地上滚出嗡嗡声，空气有铁轨和泡面的味，她攥紧车票手心出汗。",
+   "notes": "放假回家、返校坐火车的车站。候车厅、检票口、站前广场清楚；后来去日本也可能从贵阳/重庆等地出发，铜仁站主要是高中阶段记忆。"
+  },
+  {
+   "place_id": "BIO-PLC-092",
+   "name": "铜仁市区的街道与步行街",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 27.718,
+    "lon": 109.19,
+    "radius_km": 4.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.3,
+   "sensory": "步行街的播音和音乐叠在一起，人多到只能跟着走，商铺玻璃亮得晃眼，她只记得几个招牌的颜色。",
+   "notes": "和同学去买东西、吃饭的几条街。店名、路口、方向高度模糊，只留下“亮、挤、贵”的印象。"
+  },
+  {
+   "place_id": "BIO-PLC-093",
+   "name": "铜仁一中",
+   "level": "SCHOOL",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 27.74,
+    "lon": 109.16,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.72,
+   "sensory": "一中校园比镇上中学大得多，教学楼之间的风很大，铃声是电子铃，食堂有消毒水和饭菜混在一起的味道。",
+   "notes": "2016-09 至 2019-06 就读的高中（校名 USER_ASSERTED）。她住校，教室、宿舍、食堂、操场的位置清楚；校区精确坐标不公开。"
+  },
+  {
+   "place_id": "BIO-PLC-094",
+   "name": "铜仁市区的旅馆（开学前一晚）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 27.719,
+    "lon": 109.188,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.28,
+   "sensory": "旅馆房间有潮味和洗衣粉味，走廊的灯一直嗡嗡响，窗外车声不断，她一夜没睡好。",
+   "notes": "开学报到前一晚和爷爷/家人住的廉价旅馆，记忆只有气味、噪音与紧张感；位置与名字完全记不清。"
+  },
+  {
+   "place_id": "BIO-PLC-095",
+   "name": "铜仁到德江的省道与高速（车窗记忆）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 28.0,
+    "lon": 108.6,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.3,
+   "sensory": "车窗外山一层层退，隧道里灯一闪一闪，耳朵因为气压发闷，她只记得偶尔路过的服务区和一瓶矿泉水。",
+   "notes": "往返铜仁—德江—复兴的公路走廊。她对沿途只保留“隧道、山、服务区”的碎片，具体路线与出口不知道。"
+  },
+  {
+   "place_id": "BIO-PLC-096",
+   "name": "梵净山（她记得名字里有“梵”）",
+   "level": "MOUNTAIN",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 27.91,
+    "lon": 108.69,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.2,
+   "sensory": "她记得山上的雾很重，树是深绿的，索道箱在风里轻晃，空气湿冷，其他细节要靠照片才想得起来。",
+   "notes": "学校组织或家人带去的旅行，她只确切记得“雾、冷、索道”，山名记得一半（“有梵字”），是否确为梵净山需核实；细节高度碎片化。"
+  },
+  {
+   "place_id": "BIO-PLC-097",
+   "name": "某个溶洞（疑似九龙洞）",
+   "level": "TRAVEL_SPOT",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 27.75,
+    "lon": 109.35,
+    "radius_km": 5.0
+   },
+   "precision": "REGION_ONLY",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.15,
+   "sensory": "洞里很凉，水从钟乳石尖上滴下来，灯光把石头照成彩色的，她只记得“冷”和“湿”，名字记不清。",
+   "notes": "旅行地高度模糊：只记得洞、彩灯、凉气，疑似铜仁碧江的九龙洞但不确定。按记忆模型要求保留不确定性，不伪造精确地点。"
+  },
+  {
+   "place_id": "BIO-PLC-098",
+   "name": "某条河（春游/漂流，记不清哪条）",
+   "level": "TRAVEL_SPOT",
+   "parent_id": "BIO-PLC-006",
+   "center": {
+    "lat": 27.73,
+    "lon": 109.28,
+    "radius_km": 5.0
+   },
+   "precision": "REGION_ONLY",
+   "distance_band": "40-150KM",
+   "memory_salience": 0.12,
+   "sensory": "河边的风里有水腥味，船开起来水花溅到衣服上，她记不清是哪条河，只记得水是浑黄的。",
+   "notes": "集体春游或跟家人玩水的模糊地点，河名、具体位置均 UNKNOWN，只保留“水腥味、船、湿衣服”三样。"
+  },
+  {
+   "place_id": "BIO-PLC-099",
+   "name": "广东佛山",
+   "level": "CITY",
+   "parent_id": "BIO-PLC-008",
+   "center": {
+    "lat": 23.02,
+    "lon": 113.12,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.2,
+   "sensory": "佛山的夏天像拧不干的热毛巾，街上的空调外机和尾气味混着，她只在视频和照片里“去过”，画面是晃的。",
+   "notes": "父母常年务工的城市（USER_ASSERTED）。她可能只去过一两次或从未去过，大部分印象来自电话、视频、照片与父母转述，属第二手记忆。"
+  },
+  {
+   "place_id": "BIO-PLC-100",
+   "name": "佛山的城中村（父母租住处）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-099",
+   "center": {
+    "lat": 23.03,
+    "lon": 113.1,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.18,
+   "sensory": "父母视频里举着手机走过窄巷，头顶是晾衣杆和电线，楼下小炒的油烟往上飘，她的想象里一直有风扇的嗡声。",
+   "notes": "父母租住的城中村出租屋，她通过视频“看过”无数次，具体楼层、房号、街道完全不知道（也不应生成）。"
+  },
+  {
+   "place_id": "BIO-PLC-101",
+   "name": "父母的电子厂",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-099",
+   "center": {
+    "lat": 23.05,
+    "lon": 113.08,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.15,
+   "sensory": "电子厂是流水线的白光和一股塑料与酒精味，父母说车间噪音大要喊话，她只听声音就想象出那种嗡嗡。",
+   "notes": "父母打工的厂（电子/五金类，具体厂名与产品未提供，不得虚构为确定事实）。她从未进入，仅由父母描述拼成。"
+  },
+  {
+   "place_id": "BIO-PLC-102",
+   "name": "建筑工地（父亲干过活的地方）",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-099",
+   "center": {
+    "lat": 23.0,
+    "lon": 113.15,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.12,
+   "sensory": "建筑工地是水泥灰、钢筋和铁锈味，父亲说爬上脚手架腿会软，她只记得电话里他喘气的声音。",
+   "notes": "父亲在佛山做过的建筑/装修活（canon：建筑/电子厂）。地点本身不固定，可能是多个工地，坐标只代表“佛山某工地”的模糊概念。"
+  },
+  {
+   "place_id": "BIO-PLC-103",
+   "name": "佛山汽车站与火车站",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-099",
+   "center": {
+    "lat": 23.02,
+    "lon": 113.12,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.1,
+   "sensory": "春运的车站人挤到走不动，广播声被人声压住，父母说回来一趟要站十几个小时，她只记住“很远”。",
+   "notes": "父母返乡的出发地，她只知道“要坐很久的车”。具体车站名称、位置不确定。"
+  },
+  {
+   "place_id": "BIO-PLC-104",
+   "name": "贵阳",
+   "level": "CITY",
+   "parent_id": "BIO-PLC-008",
+   "center": {
+    "lat": 26.647,
+    "lon": 106.63,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.12,
+   "sensory": "贵阳对她是“火车要坐很久才到的地方”，从墨辞烟和父母嘴里拼出来，有山、有桥、有很多车，画面全是拼的。",
+   "notes": "省城。她自己未必去过，主要以“墨辞烟去贵阳读书”和他人转述形成模糊认知。memory_decay_model 在 40-150KM 一栏以“贵阳方向”举过例，但按坐标直线约 200km，本文件归入 150-3000KM 带，避免与距离带定义冲突。"
+  },
+  {
+   "place_id": "BIO-PLC-105",
+   "name": "贵阳女子学院（墨辞烟读的职校）",
+   "level": "SCHOOL",
+   "parent_id": "BIO-PLC-104",
+   "center": {
+    "lat": 26.66,
+    "lon": 106.64,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "150-3000KM",
+   "memory_salience": 0.1,
+   "sensory": "她没去过，只知道墨辞烟在那里读职校；听他描述，教室楼很旧，宿舍里有铁床，具体方位完全空白。",
+   "notes": "墨辞烟就读的职业技术类学校（canon 只确认“贵阳女子学院/职业技术类”，校名与地点按 canon，未核实现实对应）。对沈心沫是“他方地点”，仅有转述记忆。"
+  },
+  {
+   "place_id": "BIO-PLC-106",
+   "name": "东京",
+   "level": "CITY",
+   "parent_id": "BIO-PLC-009",
+   "center": {
+    "lat": 35.68,
+    "lon": 139.69,
+    "radius_km": 5.0
+   },
+   "precision": "FUZZY_AREA",
+   "distance_band": "3000KM+",
+   "memory_salience": 0.34,
+   "sensory": "东京的站台风是硬的，线路图密密麻麻，人走路都快，空气里有便利店关东煮的味，她第一次换乘时手心全是汗。",
+   "notes": "2019-04 起留学的城市。空间认知以“学校—住处—换乘站”为主，城区很大，她只熟几条线；坐标取东京模糊中心。"
+  },
+  {
+   "place_id": "BIO-PLC-107",
+   "name": "御茶水女子大学",
+   "level": "COLLEGE",
+   "parent_id": "BIO-PLC-106",
+   "center": {
+    "lat": 35.7178,
+    "lon": 139.7315,
+    "radius_km": 2.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3000KM+",
+   "memory_salience": 0.45,
+   "sensory": "校园里是旧砖墙和树影味，图书馆有纸与空调的凉气，走廊里说话声压得很低，她最喜欢靠窗的座位。",
+   "notes": "2019-04 至 2023-03 就读的大学（校名 USER_ASSERTED，信息科学/计算机方向）。校园内部熟悉度高，但只给 2.5km 模糊区；周边街区方向感一般。"
+  },
+  {
+   "place_id": "BIO-PLC-108",
+   "name": "东京的公寓（她的住处）",
+   "level": "HOME",
+   "parent_id": "BIO-PLC-106",
+   "center": {
+    "lat": 35.7,
+    "lon": 139.72,
+    "radius_km": 2.5
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3000KM+",
+   "memory_salience": 0.4,
+   "sensory": "公寓很小，推拉门一开是榻榻米的草味，楼下自动贩卖机一直在嗡嗡，夜里电车经过窗下会轻轻震。",
+   "notes": "留学期间的租住处，生活细节（榻榻米、推拉门、贩卖机、电车声）清楚；具体街区、房号按隐私政策模糊化，只给 2.5km 区。"
+  },
+  {
+   "place_id": "BIO-PLC-109",
+   "name": "成田/羽田机场",
+   "level": "OTHER",
+   "parent_id": "BIO-PLC-106",
+   "center": {
+    "lat": 35.77,
+    "lon": 140.39,
+    "radius_km": 3.0
+   },
+   "precision": "FUZZY_POINT",
+   "distance_band": "3000KM+",
+   "memory_salience": 0.2,
+   "sensory": "机场是空调、消毒水和免税店的混合味，广播用日语和英语轮流念，行李轮子在大理石上响得格外清楚。",
+   "notes": "往返中日的机场，两个机场的记忆可能混在一起；她只记得安检、免税店、行李轮子的声音，具体从哪个机场走说不清。"
+  },
+  {
+   "place_id": "BIO-PLC-110",
+   "name": "日本某处海边小站（记不清名字）",
+   "level": "TRAVEL_SPOT",
+   "parent_id": "BIO-PLC-009",
+   "center": {
+    "lat": 35.3,
+    "lon": 139.2,
+    "radius_km": 5.0
+   },
+   "precision": "REGION_ONLY",
+   "distance_band": "3000KM+",
+   "memory_salience": 0.1,
+   "sensory": "她只记得那是个海边的小站，风里咸味很重，木椅被晒得暖，电车来的时候整条铁轨都在响——名字完全想不起来了。",
+   "notes": "留学期间的短途旅行地之一，站名、线路、具体位置均 UNKNOWN；只保留“海、咸风、木椅、铁轨响”四个碎片，属合法模糊状态。"
+  }
+ ]
+}

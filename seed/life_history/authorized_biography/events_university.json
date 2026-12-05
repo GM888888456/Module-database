@@ -1,0 +1,3249 @@
+{
+ "events": [
+  {
+   "event_id": "BIO-EVT-UNI-001",
+   "title": "第一次一个人坐飞机到东京",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-01",
+    "end": null,
+    "time_label": "2019年10月1日傍晚"
+   },
+   "place_label": "成田机场到达大厅",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她从贵阳龙洞堡飞上海转机，10月1日傍晚落在成田机场，拖着一个轮子掉了的箱子走进完全听不懂的语言里。",
+   "details": "出发前爷爷把一只腌菜坛子用胶带缠了三圈，她趁他不注意又留在了灶房门口。上海转机时她把登机牌攥出了汗，广播一响就站起来。成田的入境审查官问「滞在目的」，她背了三遍的句子还是说成「留学です、お茶の水女子大学」，对方笑了一下盖了章。取行李时她发现箱轮掉了一个，只好半拖半提着走出到达口，玻璃门外的风比贵州干。",
+   "salience": 0.92,
+   "importance": 88,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "兴奋",
+     "发慌"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在到达大厅站了很久，才敢承认自己真的到了。"
+   },
+   "sensory": {
+    "visual": "到达大厅的灯白得发冷，指示牌上的日文一片片压下来",
+    "sound": "广播里女声循环报航班号，她一个字也抓不住",
+    "touch": "行李箱拉杆硌得手心发红"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-109"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-002",
+   "title": "住进六叠半的宿舍",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-02",
+    "end": null,
+    "time_label": "2019年10月2日"
+   },
+   "place_label": "大学的国际学生宿舍（东京）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "宿舍在校园边上，房间只有六叠半，她第一次知道「一叠」有多大。",
+   "details": "管理员阿姨带她认门，用很慢的日语说垃圾要分几类，她一直点头，其实只听懂「燃える」和「燃えない」。房间里有一张床、一张桌子、一个只能放下半个箱子的壁橱，窗户推开能看见隔壁楼的逃生梯。她把从家里带来的床单铺上，发现尺寸长了一截，就折进去压好。十月的东京还带着潮气，她把窗开了一条缝，让风吹进来。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "陌生",
+     "踏实"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天我把床单折了两折，觉得这间小屋终于有点像我的。"
+   },
+   "sensory": {
+    "sound": "拖鞋擦过走廊地面的声音",
+    "touch": "新榻榻米的草味和凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-003",
+   "title": "第一次在便利店买饭团",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-03",
+    "end": null,
+    "time_label": "2019年10月3日"
+   },
+   "place_label": "宿舍楼下的便利店",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她站在便利店货架前研究了十分钟，最后买了一个鲑鱼饭团和一瓶茶。",
+   "details": "饭团包装上有一串她看不懂的说明，她在店门口学别人的样子，先抽红色的小绳再撕开，结果海苔还是破了。第一口下去米是凉的，她愣了一下才想起日本便利店不加热饭团。收银的店员问她要不要筷子，她没听懂，只说了「大丈夫です」。走出门她在台阶上把那个散了的饭团吃完，觉得有点咸，也有点安心。",
+   "salience": 0.6,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "拘谨",
+     "好奇"
+    ],
+    "intensity": 0.4
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "饭团散了，我蹲在门口吃完，心里想这也不算丢人。"
+   },
+   "sensory": {
+    "taste": "凉米饭和咸鲑鱼",
+    "sound": "自动门开合的叮咚声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-004",
+   "title": "在区役所办住民登记和国民健康保险",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-04",
+    "end": null,
+    "time_label": "2019年10月4日"
+   },
+   "place_label": "文京区役所",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她拿着一叠表格在区役所排了一上午，把在留卡、地址和保险一次办完。",
+   "details": "窗口的工作人员问她住址怎么读，她答不上来，只好把宿舍名写在便签上递过去。填「世带主」那一栏时她犹豫了很久，最后写了自己的名字——那是她第一次在正式文件上作为「一户之主」签字。办完保险，工作人员告诉她看病自己只付三成，她算了算，觉得这个国家把很多事都写在了明面上。",
+   "salience": 0.55,
+   "importance": 50,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "局促",
+     "新鲜"
+    ],
+    "intensity": 0.4
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "签字的时候我手有点抖，写完才发现那三个字写得特别端正。"
+   },
+   "sensory": {
+    "visual": "区役所大厅的号码牌一闪一闪",
+    "smell": "复印机预热时的味道"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-005",
+   "title": "入学式",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-05",
+    "end": null,
+    "time_label": "2019年10月5日"
+   },
+   "place_label": "御茶水女子大学讲堂",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "入学式在讲堂举行，她穿着从县城买的深色套装，坐在留学生那一排。",
+   "details": "校歌响起时她不会唱，只好跟着张嘴。学部长致辞里有一句「女孩子也要有自己的学问」，她听懂了，忽然想起铜仁一中班主任说过类似的话。散场后大家在门口拍照，她请一位日本女生帮忙，对方接过手机连拍了七八张，还提醒她「髪、少し乱れてるよ」。她摸摸头发，笑了。",
+   "salience": 0.85,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "激动",
+     "庄重",
+     "想家"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我穿着不合身的套装站在校门口，觉得自己像偷穿了大人的衣服。"
+   },
+   "sensory": {
+    "visual": "讲堂里深红色的座椅和头顶的吊灯",
+    "sound": "校歌的旋律她一句也不会"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-006",
+   "title": "疫情里的樱花",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-03-28",
+    "end": null,
+    "time_label": "2020年3月28日"
+   },
+   "place_label": "上野公园",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "三月末她一个人去了上野公园，樱花正开到最满，园里却比往年安静得多。",
+   "details": "那年樱花季正赶上自粛，树下没有往年那些蓝色塑料布和酒会，只有零星几个人戴着口罩拍照。她找了个长椅坐下，给奶奶打电话，信号断断续续，奶奶在那头喊「你那边咋个这么吵」，她说「在看花」，奶奶问「啥子花」，她说是樱花。奶奶沉默了一下说「花开就好，人要吃饱」。她挂了电话，把便当盒里的最后一个饭团吃完。",
+   "salience": 0.82,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "惊艳",
+     "孤单",
+     "被安慰"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那年的花开得很满，看花的人却很少。"
+   },
+   "sensory": {
+    "visual": "整条路都是浅粉色，人却比想象中少",
+    "smell": "树下潮湿的泥土味，没有往年那股啤酒味",
+    "touch": "花瓣落在手背上，薄得像纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-005"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-007",
+   "title": "日语分班考试",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-07",
+    "end": null,
+    "time_label": "2019年10月7日"
+   },
+   "place_label": "御茶水女子大学教室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "分班考试考了阅读、听力和小论文，她阅读做得顺，听力几乎全靠猜。",
+   "details": "听力播放时她盯着桌上的木纹，只抓住了「しかし」「つまり」几个词。小论文题目是「あなたの国と日本の違い」，她写了两段就停笔，最后憋出一句「日本的电车很安静，我的家乡的山很吵」。交卷时监考老师看了一眼她的名字，用中文说「加油」，她猛地抬头，鼻子一下就酸了。",
+   "salience": 0.68,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "窘迫",
+     "被戳中"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那句「加油」是普通话，我在东京第一次听见有人这样对我说。"
+   },
+   "sensory": {
+    "sound": "听力播放的磁带声和翻页声",
+    "visual": "答题卡上的圆圈涂得太用力"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-008",
+   "title": "第一堂专业课只听懂三成",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-08",
+    "end": null,
+    "time_label": "2019年10月8日"
+   },
+   "place_label": "御茶水女子大学（情报科学概论教室）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "情报科学概论的老师讲得很快，黑板上全是她从没见过的英文缩写。",
+   "details": "她坐在第三排，笔记抄了四页，回头看时发现一半是错的。旁边一个日本女生把板书借她抄，还在「アルゴリズム」旁边画了个小星星。下课后她去问老师「計算量」是什么，老师用很慢的日语解释了两遍，最后说「你先把日语听课练好，代码可以慢慢来」。她点头，回宿舍把这句话写在了便利贴上。",
+   "salience": 0.7,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "挫败",
+     "不服气"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "便利贴上我写：先把耳朵练出来，再谈别的。"
+   },
+   "sensory": {
+    "visual": "黑板上密密麻麻的英文缩写",
+    "sound": "粉笔敲在黑板上哒哒响"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-009",
+   "title": "买了一辆二手自行车",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-12",
+    "end": null,
+    "time_label": "2019年10月12日"
+   },
+   "place_label": "宿舍附近的自行车店",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她在自行车店花八千日元买了辆带筐的二手车，从此上学省下一半时间。",
+   "details": "老板看她个子小，特意把车座锯低了两厘米，还教她日本的自行车要装灯、不能载人。她骑回宿舍时在路口差点撞上一辆送外卖的摩托，对方急刹车骂了一句，她赶紧鞠躬说对不起。后来她在车筐里放了一把折叠伞和一包纸巾，再也没忘过。",
+   "salience": 0.5,
+   "importance": 45,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "新奇",
+     "小心"
+    ],
+    "intensity": 0.35
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "车座锯低以后，我终于能双脚踩到地了。"
+   },
+   "sensory": {
+    "sound": "车链子哗啦哗啦响",
+    "touch": "车把上的橡胶套有点黏"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-010",
+   "title": "垃圾分类被管理员当场纠正",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-15",
+    "end": null,
+    "time_label": "2019年10月15日"
+   },
+   "place_label": "宿舍垃圾存放点",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她把塑料瓶和包装一起扔进了可燃垃圾袋，被管理员阿姨叫住，重新分了十分钟。",
+   "details": "阿姨戴上手套，把她袋子里的东西一件件拿出来给她看：瓶盖要拆、标签要撕、瓶子要洗。她站在旁边脸发烫，一直说「すみません」。阿姨最后拍拍她的肩说「覚えれば大丈夫」，还送了她一张印着分类图的中文说明。那张纸她贴在冰箱上贴了四年。",
+   "salience": 0.55,
+   "importance": 48,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "窘迫",
+     "感激"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那张垃圾分类的中文纸，我到最后都没舍得扔。"
+   },
+   "sensory": {
+    "visual": "贴纸上的分类图标花花绿绿",
+    "smell": "夏天垃圾房的酸味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-011",
+   "title": "第一次地震避难训练",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-18",
+    "end": null,
+    "time_label": "2019年10月18日"
+   },
+   "place_label": "御茶水女子大学校园",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "全楼拉响警报，她跟着人群躲到桌子底下，又抱着头走到操场集合。",
+   "details": "警报响的瞬间她整个人僵住，脑子里一片空白，是室友拉了她一把。蹲在桌下时她听见有人小声说「震度4」，她不懂那意味着什么。操场上按班级点名，老师一个个念名字，念到她时她举起手，声音发抖。回宿舍的路上她查了「震度」的意思，晚上把避难包放在了床边。",
+   "salience": 0.8,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "恐惧",
+     "警觉"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "警报一响我就想起爷爷说的「山会动」，原来城里的地也会动。"
+   },
+   "sensory": {
+    "sound": "应急广播的蜂鸣声",
+    "touch": "手指抓在桌腿上发凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-012",
+   "title": "第一次在食堂吃定食",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-20",
+    "end": null,
+    "time_label": "2019年10月20日"
+   },
+   "place_label": "大学食堂（生协食堂）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她在生协食堂点了一份日替定食，学着别人先拿托盘，再把餐具放回回收口。",
+   "details": "那天的定食是烤鱼、味噌汤、一小碟腌菜和一碗米饭，她吃不惯味噌汤的咸，却把米饭吃得很干净。对面坐着两个日本女生，其中一个问她「留学生？」，她点头，对方用中文说「我学过一点」，两个人就笑了起来。那顿饭她吃得很慢，把「定食」这个词记在了本子上。",
+   "salience": 0.55,
+   "importance": 48,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "新鲜",
+     "放松"
+    ],
+    "intensity": 0.4
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "味噌汤太咸，但我把那碗饭吃得一粒不剩。"
+   },
+   "sensory": {
+    "taste": "味噌汤的咸和烤鱼的焦香",
+    "sound": "食堂里餐盘碰撞的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-013",
+   "title": "第一次和墨辞烟跨时差视频",
+   "domain": "life_history.relationship",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-25",
+    "end": null,
+    "time_label": "2019年10月25日深夜"
+   },
+   "place_label": "宿舍房间（视频通话）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "东京时间快十一点，贵阳那边才刚下课，他躲在宿舍楼道里给她打视频。",
+   "details": "屏幕里他头发乱着，身后是刷了一半的绿墙和一排鞋。他说「你瘦了」，她说「信号不好别乱讲」，其实两个人都笑了。他给她看手里那本翻烂的计算机基础书，说以后要来日本看她；她说你先把你那破键盘换了。挂了以后她盯着黑屏看了很久，才去洗漱。",
+   "salience": 0.88,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "温暖",
+     "酸",
+     "想家"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他那边楼道灯忽明忽暗，我忽然觉得贵阳离我也没那么远。"
+   },
+   "sensory": {
+    "visual": "手机屏幕里他身后的绿墙",
+    "sound": "楼道里回声很重，他说话像在井里"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-014",
+   "title": "黄金周一个人去浅草",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-11-03",
+    "end": null,
+    "time_label": "2019年11月3日（文化の日）"
+   },
+   "place_label": "浅草寺与雷门（东京）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "文化の日学校放假，她一个人去了浅草，在雷门底下被游客挤得走不动。",
+   "details": "她花了五百日元抽了一张签，签上写着「末吉」，她看不懂后半段，只认识一个「待つ」。她在仲见世买了一根人形烧，烫得在两只手里来回倒，最后咬下去馅是甜的。走到隅田川边，她看见有人遛柴犬，狗被挤得直叫，她笑着拍了一张发给奶奶。",
+   "salience": 0.62,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "热闹里的孤独",
+     "轻松"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "签上那个「待つ」，我猜是让我等一等。"
+   },
+   "sensory": {
+    "visual": "雷门的大红灯笼和攒动的人头",
+    "taste": "人形烧里烫嘴的红豆馅"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-015",
+   "title": "加入中国留学生会",
+   "domain": "life_history.relationship",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-11-10",
+    "end": null,
+    "time_label": "2019年11月10日"
+   },
+   "place_label": "御茶水女子大学留学生会室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "留学生会搞迎新，一屋子人包饺子，她负责擀皮，被东北学姐夸手速快。",
+   "details": "大家用各地方言聊天，她一下听出好几种口音，自己反而不太敢开口。会长问她哪个省的，她说贵州，旁边一个男生说「贵州啊，山路多」，她立刻回「山多怎么了，山多好看」。散场时她帮忙刷锅，学姐塞给她一袋速冻饺子，说一个人别老吃便利店。",
+   "salience": 0.6,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "亲切",
+     "重新有底气"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "听到「贵州」两个字，我心里那口气一下就顺了。"
+   },
+   "sensory": {
+    "smell": "韭菜馅和面粉的味道",
+    "sound": "一屋子方言混在一起"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-016",
+   "title": "办资格外活动许可、面试第一份工",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-11-18",
+    "end": null,
+    "time_label": "2019年11月18日"
+   },
+   "place_label": "东京新宿一带的便利店",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "入境时办的「资格外活动许可」批下来，她拿着简历去便利店面试。",
+   "details": "店长是个五十多岁的男人，问她一周能上几天、日语能不能接客，她说能，声音有点虚。店长让她现场练一句「いらっしゃいませ」，她练了三遍才不再吃字。三天后她接到电话，排班定在每周三、五晚上，时薪九百五十日元。她在挂掉电话后原地跳了一下。",
+   "salience": 0.66,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "雀跃"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那句「いらっしゃいませ」，我在楼道里念了二十遍。"
+   },
+   "sensory": {
+    "sound": "面试时店里的关东煮咕嘟声",
+    "visual": "简历上她写下名字的一格"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-017",
+   "title": "便利店打工第一天",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-01",
+    "end": null,
+    "time_label": "2019年12月1日"
+   },
+   "place_label": "新宿一带的便利店",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "第一天上班她站了五个小时，把收银机、烟柜和关东煮全认了一遍。",
+   "details": "一位老太太要买「ホットの缶コーヒー」，她听成了「ホットのカフェ」，来回拿错两次，老太太也没生气，只是笑着指指货架。夜里十点交接班，店长把她的时薪单和交通费补贴装在信封里递给她。回宿舍的电动车上她算了算，这份工资刚好够房租的一半。",
+   "salience": 0.6,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "手忙脚乱",
+     "踏实"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "信封捏在手里有点硬，那是我在日本挣的第一笔钱。"
+   },
+   "sensory": {
+    "sound": "收银机叮的一声",
+    "touch": "零钱在手里发凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-016"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-018",
+   "title": "第一次在东京想家哭出声",
+   "domain": "life_history.relationship",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-20",
+    "end": null,
+    "time_label": "2019年12月20日深夜"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "那天她给家里打电话，奶奶说灶房的腊肉熏好了，她挂掉电话后突然哭得停不下来。",
+   "details": "她捂着嘴蹲在床边，怕隔壁听见。哭完她去洗了把脸，把衣柜里从家里带来的那条旧毛巾翻出来抱着。第二天她照常上课、打工，只是路过便利店门口的水渠时多站了一会儿。后来她在日记里写：想家不是想一个地方，是想一个声音。",
+   "salience": 0.85,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "想家",
+     "委屈",
+     "无奈"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "奶奶说腊肉熏好了，我说那你给我留一块，挂了就哭了。"
+   },
+   "sensory": {
+    "sound": "隔壁房间的冰箱嗡嗡响",
+    "taste": "眼泪流进嘴角是咸的"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-013"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-019",
+   "title": "日语演讲课上卡住",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-27",
+    "end": null,
+    "time_label": "2019年12月27日"
+   },
+   "place_label": "御茶水女子大学日语教室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "轮到她做三分钟演讲，说到第二段时忘了词，站在台上僵了十几秒。",
+   "details": "她讲的是家乡的米豆腐，本来背得很熟，一紧张把「作り方」和「作りかた」弄混。台下没有笑，老师轻轻提示了一个词，她才接着讲完。下课后老师说「内容很好，下次不要看稿」，她红着眼点头。回宿舍她把稿子重写了一遍，把每个汉字都标上假名。",
+   "salience": 0.62,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "窘迫",
+     "较劲"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那十几秒像一年，我听见自己的心跳比说话声还大。"
+   },
+   "sensory": {
+    "sound": "教室里安静得能听见空调声",
+    "visual": "讲稿被她捏出了折痕"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-020",
+   "title": "第一篇日语期末报告在图书馆通宵",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-22",
+    "end": null,
+    "time_label": "2019年12月22日通宵"
+   },
+   "place_label": "御茶水女子大学图书馆",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "期末报告要写三千字，她改到凌晨三点，图书馆的灯只剩最后一排。",
+   "details": "她把中文想好的句子一句句翻成日语，翻到「因此」时犹豫了半天，最后查了三个例句才定。困得不行时她去自动贩卖机买热咖啡，回来发现邻座的日本男生还在，桌上摊着和她一样厚的书。清晨五点多她写完结论，窗外的天是灰蓝色的。",
+   "salience": 0.7,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "疲惫",
+     "倔",
+     "有成就感"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "天亮的时候我写完最后一句，觉得自己好像能在这里活下去了。"
+   },
+   "sensory": {
+    "visual": "图书馆最后一排的灯",
+    "taste": "自动贩卖机的热咖啡又苦又甜",
+    "sound": "空调出风口的低鸣"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-021",
+   "title": "第一次跑通自己的程序",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-05",
+    "end": null,
+    "time_label": "2019年12月5日"
+   },
+   "place_label": "御茶水女子大学情报处理演習室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她写的第一个 Python 作业在屏幕打出一行结果，她盯着那行字看了半分钟。",
+   "details": "题目是统计一段日文里的假名频率，她调了两个通宵，一直卡在编码上。同组的日本男生提醒她「文字コード」的事，她试着把文件转成 UTF-8，居然就通了。屏幕上的结果和老师给的标准答案差两个数，她一点点查，发现是标点没处理。改完那一刻她在空教室里小声叫了一下。",
+   "salience": 0.85,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "狂喜",
+     "疲惫",
+     "自豪"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "程序终于动了，就一行字，我看了好久。"
+   },
+   "sensory": {
+    "visual": "黑色终端里白色的输出行",
+    "sound": "键盘被她敲得噼里啪啦"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-008"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-022",
+   "title": "深夜班遇上喝醉的客人",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-28",
+    "end": null,
+    "time_label": "2019年12月28日深夜班"
+   },
+   "place_label": "新宿一带的便利店",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "凌晨一点，一个醉汉把钱撒在收银台上，非要她陪他说话。",
+   "details": "她按店长教的退到柜台边，按下对讲机叫后仓的同事，嘴里一直重复「申し訳ありません」。同事出来把人半扶半请了出去，回来时递给她一瓶水，说「这种事一年总会遇到几次」。她把散在台面上的硬币一枚枚捡起来，手指有点抖。那天之后她排班尽量不排后半夜。",
+   "salience": 0.72,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "害怕",
+     "强撑",
+     "后怕"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "硬币在台面上滚的时候，我满脑子都是家里人。"
+   },
+   "sensory": {
+    "sound": "醉汉拍柜台的声音",
+    "smell": "酒气和关东煮的热气混在一起"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-023",
+   "title": "暑期编程集训",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "TERM",
+    "start": "2021-08-20",
+    "end": null,
+    "time_label": "2021年8月下旬"
+   },
+   "place_label": "御茶水女子大学机房",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "暑假她没回国，报了一周的编程集训，每天从上午十点坐到晚上八点。",
+   "details": "集训最后一天要做一个能跑的网页小工具，她和两个日本同学组队，负责后端那一块。演示时网页崩了一次，她当着重启了服务，第二次跑通了，老师在台下点了点头。结束后三个人去吃拉面，聊起将来想做什么，她说「想做让人少走弯路的工具」，说完自己都觉得这话太大。",
+   "salience": 0.62,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "充实",
+     "犹豫"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "说「想做工具」的时候我有点脸红，但那是我第一次把这话说出口。"
+   },
+   "sensory": {
+    "taste": "豚骨拉面的浓汤",
+    "sound": "机房风扇嗡嗡转"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-024",
+   "title": "第一次登富士山",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-08-12",
+    "end": null,
+    "time_label": "2021年8月12日"
+   },
+   "place_label": "富士山（五合目至山顶）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她和留学生会的三个人夜里从五合目往上爬，凌晨四点在八合目冻得直跺脚。",
+   "details": "山上的风把她的雨衣吹得鼓起来，头灯照出去只有一小团白。她走十几步就要停下来喘，同行的人把巧克力分给她。到山顶时太阳刚出来，云海在脚下翻，她冻得说不出话，只记得自己笑了很久。下山时她膝盖疼得厉害，回到东京走路像只企鹅。",
+   "salience": 0.88,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "狼狈",
+     "震撼"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "山顶的日出我没拍好，但那个冷我一辈子记得。"
+   },
+   "sensory": {
+    "visual": "云海被日出染成橘色",
+    "touch": "风像刀一样刮在脸上",
+    "sound": "登山杖戳在火山砾上的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-025",
+   "title": "暑假一个人过",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-08-15",
+    "end": null,
+    "time_label": "2020年8月15日（暑假）"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "暑假宿舍安静下来，日本学生都回家了，她一个人煮了泡面。",
+   "details": "楼下的自动门一整天只开了两次。她把奶奶寄来的辣椒面撒了一点在面里，吃着吃着觉得不够辣，又撒了一点。晚上她给墨辞烟发消息，他隔了两个小时才回，说在贵阳的电脑城帮人装机。她回了个「哦」，又删掉，改成「那你早点睡」。",
+   "salience": 0.6,
+   "importance": 50,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷清",
+     "想念"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那碗泡面我撒了太多辣椒，吃完胃烧了一晚上。"
+   },
+   "sensory": {
+    "taste": "泡面汤里冲鼻的辣椒",
+    "sound": "整栋楼只有她的抽油烟机在响"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-013"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-026",
+   "title": "选专业方向：信息科学与数据",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "TERM",
+    "start": "2020-09-01",
+    "end": null,
+    "time_label": "2020年秋季学期"
+   },
+   "place_label": "御茶水女子大学",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "二年级分方向，她在「媒体」和「数据/计算」之间犹豫了三天，最后选了后者。",
+   "details": "她去找指导老师谈，老师说「你数学不差，别怕」。她其实怕的是自己日语跟不上讨论，但更怕一直做看得见底的事。选完课那天她把课程表贴在桌前，给墨辞烟发了一张，他回「你这课表看着就累」，她回「累就累」。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "笃定",
+     "忐忑"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我把课程表贴起来，是想每天都看见自己选的路。"
+   },
+   "sensory": {
+    "visual": "课程表上密集的格子",
+    "sound": "指导老师办公室里翻资料的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-027",
+   "title": "小组作业第一次起冲突",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-11-20",
+    "end": null,
+    "time_label": "2020年11月20日"
+   },
+   "place_label": "御茶水女子大学小组讨论室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "小组作业她负责数据部分，日本组员觉得她讲得太慢，会议开到一半气氛就僵了。",
+   "details": "她把想法写在白板上，画了三遍图对方才点头。散会后一个叫由纪的女生留下来，用很慢的日语说「あなたの考え、合ってると思う」，还帮她把术语读音标在便签上。她第二天提前半小时到教室，把要说的话背熟了。到第三次会议时，组员开始主动问她「沈さん、どう思う」。",
+   "salience": 0.66,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "委屈",
+     "不服",
+     "被接住"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "由纪那句「我觉得你是对的」，我记了很久。"
+   },
+   "sensory": {
+    "visual": "白板上被反复擦掉又重画的圆",
+    "sound": "马克笔在白板上吱吱响"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-028",
+   "title": "台风夜超市被抢空",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-09-06",
+    "end": null,
+    "time_label": "2020年9月6日台风夜"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "台风登陆前她跑去超市，货架上的水、面包和泡面全空了，只剩几包海苔。",
+   "details": "广播一遍遍提醒不要出门，她抱着两瓶运动饮料和一包海苔往回走，雨斜着打过来，伞骨一下就翻了过去。晚上风把窗户吹得哐哐响，她把浴巾塞在窗缝里，坐在床上听了一夜。第二天早上街上有树倒了，邻居在扫水，她也拿了个扫把下楼。",
+   "salience": 0.72,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "庆幸"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "风把窗户吹得直响，我抱着被子想，这房子不会飞走吧。"
+   },
+   "sensory": {
+    "sound": "风在楼道里嚎",
+    "visual": "超市空空的货架",
+    "touch": "湿衣服贴在背上"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-029",
+   "title": "第一次去秋叶原",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-11-24",
+    "end": null,
+    "time_label": "2019年11月24日"
+   },
+   "place_label": "秋叶原",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她陪室友去秋叶原买电脑配件，自己在二手软件店翻了两个小时。",
+   "details": "店里贴着「動作保証」的标签，她看中一台便宜的二手笔记本，最后没买，只买了根内存条。路过女仆咖啡街时她被发了一张传单，笑着摆手。晚上回宿舍她把内存条装上，电脑开机快了几秒，她把这几秒当成战利品讲给墨辞烟听。",
+   "salience": 0.55,
+   "importance": 48,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "好奇",
+     "省钱的小得意"
+    ],
+    "intensity": 0.4
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那根内存条花了我两千日元，我觉得自己精明得像捡了宝。"
+   },
+   "sensory": {
+    "visual": "秋叶原的霓虹和满墙的电子产品",
+    "sound": "店里的动漫主题曲循环播放"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-030",
+   "title": "大学祭摆摊",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-11-09",
+    "end": null,
+    "time_label": "2019年11月9日大学祭"
+   },
+   "place_label": "御茶水女子大学校园",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "大学祭上留学生会摆摊卖中国小吃，她炸了一下午春卷。",
+   "details": "油锅边上她热得满脸通红，一个日本老奶奶买了两根，吃完回来又买了一包，说「おいしい」。收摊时账上有两万多日元，会长说下次可以加卖酸辣粉。她笑着说出品人得是她，因为辣度得她说了算。那天她第一次觉得，自己会做的不只是读书。",
+   "salience": 0.62,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "骄傲"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "老奶奶说好吃的时候，我比考了第一还高兴。"
+   },
+   "sensory": {
+    "smell": "油锅里的面香和辣油",
+    "sound": "校园里到处是叫卖声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-031",
+   "title": "奖学金面试",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-15",
+    "end": null,
+    "time_label": "2019年12月15日"
+   },
+   "place_label": "御茶水女子大学奖学金面试室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她申请一个民间奖学金，面试官问她「为什么选日本」。",
+   "details": "她本来准备了一套漂亮话，说到一半改了口：因为这里的实验室肯让一个外国女生碰设备，而且学费比欧美便宜。面试官愣了一下，笑着追问她将来想做什么，她说想做「给人用的东西」。出来时她手心全是汗，觉得自己答得又诚实又笨。",
+   "salience": 0.6,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "坦白后的轻松"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我把漂亮话咽回去的时候，心里反而定了。"
+   },
+   "sensory": {
+    "visual": "面试室玻璃桌上倒映的灯光",
+    "sound": "面试官翻材料的沙沙声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-032",
+   "title": "拿到奖学金和学费减免",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-01-05",
+    "end": null,
+    "time_label": "2020年1月5日"
+   },
+   "place_label": "宿舍（收到通知）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "邮件通知她拿到每月四万八千日元的学习奖励费，学费也减免了一半。",
+   "details": "她盯着邮件看了三遍，第一件事是给妈妈打电话，妈妈在佛山的厂里，背景音是缝纫机。妈妈说「那你别打工打太狠，身体要紧」，她说知道了，转头把便利店排班减了一天。那天晚上她一个人去吃了碗拉面，加了个溏心蛋。",
+   "salience": 0.82,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "松一口气",
+     "感激",
+     "愧疚"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "减去那一半学费的时候，我第一个想到的是我爸的腰。"
+   },
+   "sensory": {
+    "taste": "拉面汤上浮着的油花",
+    "sound": "宿舍走廊的暖气声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-031"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-033",
+   "title": "平安夜在便利店上班",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-24",
+    "end": null,
+    "time_label": "2019年12月24日平安夜"
+   },
+   "place_label": "新宿一带的便利店",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "平安夜她排到晚班，店里放了一整晚圣诞歌，她给每个买蛋糕的人说「メリークリスマス」。",
+   "details": "凌晨下班时街上还有成对的人，她骑车路过一家亮着灯的教堂，里面在唱她听不懂的圣歌。回宿舍后她拆开室友留的一块小蛋糕，坐在床上吃完。手机里墨辞烟发来一张照片，是他宿舍窗外的灯，配字「节日快乐，憨憨」。",
+   "salience": 0.58,
+   "importance": 50,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "平静的孤单",
+     "被记挂"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他喊我憨憨的时候，我正咬着塑料叉子，突然就不觉得冷了。"
+   },
+   "sensory": {
+    "sound": "循环播放的圣诞歌",
+    "taste": "便利店蛋糕上的奶油",
+    "visual": "街上成双的影子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-034",
+   "title": "第一次初詣",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-31",
+    "end": null,
+    "time_label": "2019年12月31日"
+   },
+   "place_label": "浅草寺（东京）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "跨年夜她去浅草寺排队参拜，人挤人地等到零点，钟声一响她跟着大家一起鞠躬。",
+   "details": "她投了五日元，合掌时不知道该许什么愿，最后默念「家里人平安，我自己争气」。抽签抽到「吉」，她高兴了半天。回宿舍的地铁上空空的，她靠着车门打了个盹，醒来已经过了新年。",
+   "salience": 0.6,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安静",
+     "有点想家"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "钟响的时候我忽然明白，新年在哪儿过都得自己站着。"
+   },
+   "sensory": {
+    "sound": "除夕的钟声和人群的低声",
+    "visual": "香炉上缭绕的烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-035",
+   "title": "第一次寒假回国",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-01-10",
+    "end": null,
+    "time_label": "2020年1月10日"
+   },
+   "place_label": "成田机场（回国航班）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001"
+   ],
+   "summary": "她攒了半年钱买回国机票，在成田机场给爷爷买了盒点心。",
+   "details": "飞机落地上海时她一路小跑去转机，贵阳的航班延误了三个小时，她在候机厅吃了两碗泡面。到贵阳已是深夜，爸爸从佛山赶回来接她，见面第一句话是「瘦了」，第二句是「你妈让你多穿点」。回德江的面包车上她靠着车窗睡着，醒来时看见山。",
+   "salience": 0.88,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "雀跃",
+     "近乡情怯"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "车窗外的山一出来，我就知道到家了。"
+   },
+   "sensory": {
+    "visual": "深夜高速上偶尔闪过的村镇灯光",
+    "sound": "面包车发动机的嗡嗡声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-109"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-036",
+   "title": "回到大顶组的老屋",
+   "domain": "life_history.family",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-01-11",
+    "end": null,
+    "time_label": "2020年1月11日"
+   },
+   "place_label": "家（大顶组）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她一进院坝就看见爷爷坐在门槛上剥花生，奶奶从灶房出来，手都没擦就抱住了她。",
+   "details": "家里杀了年猪，灶房的梁上挂着一排腊肉。奶奶把她按在火铺边坐下，端来一碗醪糟蛋，糖放得很多。爷爷问她日本冷不冷、吃不吃得惯，她说吃得惯，爷爷不信，说「你那嘴刁」。晚上她睡在自己从小睡的那张床上，被子上有晒过的太阳味。",
+   "salience": 0.85,
+   "importance": 75,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安心",
+     "温暖",
+     "鼻酸"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "奶奶抱我的时候身上有柴火味，我才真正觉得是回家了。"
+   },
+   "sensory": {
+    "smell": "灶房里的腊肉和柴火味",
+    "taste": "醪糟蛋的甜",
+    "touch": "火铺边木凳的温度"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-035"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-037",
+   "title": "在县城见到墨辞烟",
+   "domain": "life_history.relationship",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-01-23",
+    "end": null,
+    "time_label": "2020年1月23日（腊月廿九）"
+   },
+   "place_label": "德江县城",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "他从贵阳回来过年，两个人在县城老街的粉店吃了碗牛肉粉。",
+   "details": "他比初中毕业时高了一截，还是那副吊儿郎当的样子，右手两根手指夹筷子的姿势却没变。他把碗里的牛肉夹给她，她嫌他筷子不干净，又吃了。他说贵阳的电脑城有多吵，说以后想自己做点东西，她说那你做，我帮你看代码。外面下着细雨，粉店的热气把玻璃糊白了。",
+   "salience": 0.92,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "亲切",
+     "心动",
+     "舍不得"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他夹牛肉给我的时候，我忽然觉得这四年好像没分开过。"
+   },
+   "sensory": {
+    "taste": "牛肉粉的酸辣和香菜的冲",
+    "visual": "粉店玻璃上结的白雾",
+    "sound": "老街上的雨声和摩托车"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-036"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-082"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-038",
+   "title": "疫情消息里的春节",
+   "domain": "life_history.family",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-01-25",
+    "end": null,
+    "time_label": "2020年1月25日春节"
+   },
+   "place_label": "家（大顶组）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "春节那天电视里一直在说武汉的事，家里第一次没有走亲戚。",
+   "details": "爷爷把准备好的拜年糖又收回柜子里，说今年不去了。饭桌上大家还是喝了点酒，爸爸说明天可能走不成，厂里在催。她一边刷手机一边心里发紧，学校的邮件还没来。那几天她第一次意识到，「回不去」会是一个具体的麻烦。",
+   "salience": 0.78,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不安",
+     "压抑"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "春晚还在放，可谁都没怎么看，大家一直盯着手机。"
+   },
+   "sensory": {
+    "visual": "电视里春晚的红",
+    "sound": "火铺上柴火噼啪",
+    "smell": "腊肉和消毒水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-037"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-039",
+   "title": "改签回日本的机票",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-02-01",
+    "end": null,
+    "time_label": "2020年2月1日"
+   },
+   "place_label": "家（大顶组，电话改签）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "航班一次次取消，她打了三个小时客服电话才把机票改到三月中旬。",
+   "details": "爸爸在旁边说「要不别去了」，她没接话。妈妈把她的行李重新收拾，往箱子里塞了两包腊肉和一瓶自制辣酱。那天夜里她翻来覆去睡不着，起来查日本的入境政策，屏幕的光照着墙上的奖状。她第一次觉得，读书这件事原来还要跟世界讲条件。",
+   "salience": 0.72,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "焦虑",
+     "不甘"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我盯着改签成功的短信，心里一半是松，一半是怕。"
+   },
+   "sensory": {
+    "visual": "手机屏幕照亮墙上的旧奖状",
+    "sound": "客厅里电视新闻的片头曲"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-038"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-040",
+   "title": "学校通知停课转网课",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-02-27",
+    "end": null,
+    "time_label": "2020年2月27日"
+   },
+   "place_label": "家（大顶组，收到学校邮件）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "summary": "学校发邮件说春季学期前段改线上授课，她盯着「オンライン」那行字看了很久。",
+   "details": "家里网络时好时坏，她跑到院坝边找信号，爷爷问她「你在外头站着做啥」。她说上课，爷爷说「对着手机上课？」她不知道怎么解释。那天她第一次认真算了一笔账：宿舍房租照付，人在老家，机票还不一定能走。",
+   "salience": 0.7,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "茫然",
+     "将信将疑"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爷爷以为我在玩手机，我说这是上课，他笑得直摇头。"
+   },
+   "sensory": {
+    "visual": "院坝边举着手机找信号的自己",
+    "sound": "山上风吹树叶的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-039"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-041",
+   "title": "疫情中回到东京",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-03-15",
+    "end": null,
+    "time_label": "2020年3月15日"
+   },
+   "place_label": "成田/羽田机场（返日）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她戴着两层口罩回到东京，机场里到处是穿防护服的人。",
+   "details": "入境时被量了三次体温，检疫人员用中文问她有没有去过湖北，她摇头。宿舍楼贴了「不要不急の外出自粛」的告示，管理员看见她回来，隔着口罩朝她点头。房间里有一股闷了很久的味道，她开窗通风，把妈妈塞的腊肉挂在了阳台的晾衣杆上。",
+   "salience": 0.78,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "重新落地的孤独"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "把腊肉挂上晾衣杆的时候，我觉得这间屋子又活了。"
+   },
+   "sensory": {
+    "smell": "房间里积了灰的闷味",
+    "visual": "机场里白花花的防护服"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-040"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-109"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-042",
+   "title": "东京进入紧急事态，正式网课",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-04-07",
+    "end": null,
+    "time_label": "2020年4月7日"
+   },
+   "place_label": "宿舍房间（紧急事态宣言）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "紧急事态宣言发布那天，她把课表重新贴在墙上，全部改成线上。",
+   "details": "第一天上网课，老师的声音卡成一段一段，她举手问了三次都没人听见。下课后她对着屏幕发了会儿呆，觉得自己像在对着一面墙说话。她把摄像头关了，因为房间里只有一床被子，连张像样的书桌都没有。",
+   "salience": 0.75,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "失落",
+     "闭塞"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "关掉摄像头以后，我连上课的样子都不想让自己看见。"
+   },
+   "sensory": {
+    "sound": "电脑风扇和电流的杂音",
+    "visual": "屏幕上一个个黑色的方块"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-041"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-043",
+   "title": "Zoom 网课翻车",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-04-20",
+    "end": null,
+    "time_label": "2020年4月20日"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她在课堂展示时断网了两次，第二次回来时老师已经叫了下一个同学。",
+   "details": "她对着黑掉的屏幕坐着，耳机里传来断断续续的日语句子。妈妈在微信上问她吃不吃得上饭，她回「吃了」，其实桌上只有一包饼干。那天下午她给墨辞烟打电话，他正在电脑城给人重装系统，一边敲键盘一边说「你那就叫上课？」，她气得挂了。",
+   "salience": 0.66,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "委屈",
+     "烦躁"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "断网那一刻我特别想摔电脑，但我只有这一台。"
+   },
+   "sensory": {
+    "sound": "耳机里断断续续的声音",
+    "taste": "干饼干的味道"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-042"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-044",
+   "title": "自粛期间每天和他视频",
+   "domain": "life_history.relationship",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "MONTH",
+    "start": "2020-05-10",
+    "end": null,
+    "time_label": "2020年5月（自粛期间）"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "那段时间两个人几乎每天视频，他在电脑城忙，她在家上网课，隔着两个小时的时差。",
+   "details": "他给她看店里的旧机箱和贴纸，她给他看窗外空荡荡的街。有一次她一边煮面一边视频，他忽然说「等你回来，我给你做酸菜鱼」，她说「你先学会再说」。挂电话前他总要说「早点睡」，她总要说「你管我」。那一个月她的手机屏幕使用时间创了新高。",
+   "salience": 0.75,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "依赖",
+     "暖",
+     "闷"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "每天挂电话前我都想说点别的，最后只说了个「嗯」。"
+   },
+   "sensory": {
+    "sound": "视频里电脑城风扇和询问价格的人声",
+    "visual": "窗外没有人的街道"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-043"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-045",
+   "title": "线上期末考和论文",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "MONTH",
+    "start": "2020-06-15",
+    "end": null,
+    "time_label": "2020年6月期末"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "期末所有科目改成线上提交，她连熬了几个通宵，成绩反而比上学期好。",
+   "details": "没有通勤、没有打工，她每天的时间都摊在书桌上。她在期末论文里写了一个关于「信息获取成本」的小题目，老师批注「視点は良い」。她把这句话截图存了下来，因为那是她第一次觉得自己的问题意识被认可。",
+   "salience": 0.66,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "专注",
+     "意外",
+     "欣慰"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "老师写「视点很好」，我截图存了，反复看了好几遍。"
+   },
+   "sensory": {
+    "visual": "批注里红色的日文",
+    "sound": "键盘和窗外偶尔的救护车声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-046",
+   "title": "打工的便利店临时停业",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-07-20",
+    "end": null,
+    "time_label": "2020年7月20日"
+   },
+   "place_label": "新宿一带的便利店",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "店长打电话说店里撑不下去，先关一阵，让她把工服还回去。",
+   "details": "她抱着工服站在店门口，卷帘门已经拉下来了。店长多给了她一个月的排班补偿，说「抱歉啊」。她鞠躬说谢谢，转身走了两条街才觉得眼睛发酸。那天晚上她在记账本上把「收入」一栏划掉，开始算自己还能撑几个月。",
+   "salience": 0.72,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "失落",
+     "慌"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "卷帘门拉下来的时候，我连一句多余的话都说不出来。"
+   },
+   "sensory": {
+    "visual": "拉下来的灰色卷帘门",
+    "sound": "店里冰箱停转后的安静"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-047",
+   "title": "新学期还是网课，见不到同学",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "TERM",
+    "start": "2020-09-01",
+    "end": null,
+    "time_label": "2020年秋季学期"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "开学了，课表又排满，可她还是一个人对着屏幕，连同学的脸都快忘了。",
+   "details": "她开始每天给自己规定下楼走一圈，就为了看见活人。有一次她在便利店门口遇见同班的山田，两个人都戴着口罩，愣了两秒才认出来，隔着两米说了五分钟话。回宿舍后她把这件事写进日记，标题是「今天见到人了」。",
+   "salience": 0.6,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "孤独",
+     "麻木中的一点光"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "隔着两米聊天，我居然觉得那是那学期最热闹的一天。"
+   },
+   "sensory": {
+    "visual": "口罩上方认人的眼睛",
+    "sound": "便利店的自动门叮咚"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-042"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-048",
+   "title": "犹豫要不要回国",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "MONTH",
+    "start": "2020-10-01",
+    "end": null,
+    "time_label": "2020年10月"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "机票、签证、房租、学业，她列了一张表，两边都写满了理由。",
+   "details": "她打电话问妈妈，妈妈说「你自己拿主意，家里不拖你后腿」。她又问墨辞烟，他说「你回来我请你吃粉，但你别为了我回来」。她把那张表折起来压在键盘下面，第二天去学校问了指导老师休学的可能。老师说「再撑一撑，你会感谢现在的自己」，她没全信，但也没办手续。",
+   "salience": 0.7,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "摇摆",
+     "被推了一把"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "两边都写满了理由，最后我把它折起来，选择再撑一撑。"
+   },
+   "sensory": {
+    "visual": "纸上密密麻麻的两栏",
+    "sound": "电话里妈妈的缝纫机声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-047"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-049",
+   "title": "一个人在东京过圣诞",
+   "domain": "life_history.relationship",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2020-12-25",
+    "end": null,
+    "time_label": "2020年12月25日"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "宿舍只剩她一个人，她煮了一锅白菜豆腐，和墨辞烟开着视频吃饭。",
+   "details": "他把手机架在电脑城仓库的纸箱上，一边吃泡面一边陪她。她问他过年回不回德江，他说回，她说那我也回。两个人都知道机票不好买，可那天晚上谁也没提这事。视频最后他把摄像头转向窗外的霓虹，说「这个给你看」。",
+   "salience": 0.62,
+   "importance": 56,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "孤单里的暖",
+     "期盼"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我们隔着屏幕吃各自的饭，我倒觉得像在一张桌上。"
+   },
+   "sensory": {
+    "sound": "锅里白菜豆腐咕嘟的声音",
+    "visual": "视频里电脑城仓库的纸箱"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-044"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-050",
+   "title": "第二次紧急事态宣言",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-01-08",
+    "end": null,
+    "time_label": "2021年1月8日"
+   },
+   "place_label": "宿舍房间（第二次紧急事态）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "东京再次进入紧急事态，她已经能熟练地把生活缩进这间六叠半。",
+   "details": "宣言发布那天她没有第一次那么慌，只是把外卖软件又装回来，把楼下的超市路线在脑子里过了一遍。她给自己买了台二手显示器，把床和桌子之间拉了一块布当「教室背景」。她学会了在镜头前只露出肩膀以上。",
+   "salience": 0.55,
+   "importance": 50,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "习惯",
+     "疲惫"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "第二次的时候我居然有点熟练，这让我更难受。"
+   },
+   "sensory": {
+    "visual": "床边拉起来的那块花布",
+    "sound": "外卖骑手按门铃的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-042"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-051",
+   "title": "东日本大地震十周年默哀",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-03-11",
+    "end": null,
+    "time_label": "2021年3月11日"
+   },
+   "place_label": "御茶水女子大学校园",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "下午两点四十六分，校园广播响起，所有人停下手里的东西低头默哀。",
+   "details": "她站在图书馆门口，跟着低头，忽然想起自己 2019 年经历的那次地震。默哀结束后一个日本同学跟她说，那年她还在上小学，家里的墙裂了。她不知道该怎么接话，只说了一句「今、大丈夫？」，对方笑了笑说「大丈夫」。",
+   "salience": 0.6,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "肃穆",
+     "距离感"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "低头的那一分钟，我觉得自己终于听懂了这座城市的某种沉默。"
+   },
+   "sensory": {
+    "sound": "校园广播里的默哀提示音",
+    "visual": "图书馆门口站成一排的人"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-052",
+   "title": "研究室配属",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-10-01",
+    "end": null,
+    "time_label": "2021年10月1日"
+   },
+   "place_label": "御茶水女子大学研究室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "三年级分研究室，她进了做信息检索与自然语言处理的那间。",
+   "details": "第一次进研究室，桌上堆满了论文，墙上贴着「今日も頑張ろう」的手写纸。导师五十多岁，说话慢，先问她想研究什么，她说「人怎么找到自己想读的东西」。导师点点头，说这个题目很大，先从小处做。她领了钥匙，坐在靠窗的位置，窗外能看见一棵很高的银杏。",
+   "salience": 0.82,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "期待",
+     "归属感"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "拿到研究室钥匙那天，我在门口站了一下才插进去。"
+   },
+   "sensory": {
+    "visual": "窗外那棵很高的银杏",
+    "sound": "研究室里打印机预热的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-026"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-053",
+   "title": "第一次组会发表",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-11-15",
+    "end": null,
+    "time_label": "2021年11月15日"
+   },
+   "place_label": "御茶水女子大学研究室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "组会上她讲自己读的一篇论文，讲到一半被导师问住了。",
+   "details": "导师问「这个方法为什么能work」，她答了表面原因，导师没说话，等了几秒，她忽然意识到自己没讲清楚假设。她红着脸说「我回去再想」。散会后同研究室的博士生递给她一张便签，上面写着三篇该读的文献。那天晚上她读到凌晨一点。",
+   "salience": 0.68,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "窘迫",
+     "被敲醒"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "被问住的那几秒，比我考试挂科还难受，但也最有用。"
+   },
+   "sensory": {
+    "visual": "投影仪上模糊的论文截图",
+    "sound": "研究室里翻纸的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-052"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-054",
+   "title": "没有观众的奥运开幕式",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-07-23",
+    "end": null,
+    "time_label": "2021年7月23日"
+   },
+   "place_label": "东京（看奥运开幕）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "东京奥运开幕那天，她在宿舍看直播，场馆里空得能听见回声。",
+   "details": "窗外没有欢呼声，只有救护车偶尔开过。她一边看一边和墨辞烟发消息，他说「你们那不是办奥运吗，咋没声」，她说「就是没声」。看到点火那一刻她莫名有点激动，给家里打了电话，奶奶问「奥运是啥」，她笑着解释了半天。",
+   "salience": 0.62,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "唏嘘",
+     "莫名自豪"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "空场馆里的火炬亮起来时，我居然有点想哭。"
+   },
+   "sensory": {
+    "visual": "电视里空荡荡的看台",
+    "sound": "场馆里空旷的回声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-055",
+   "title": "第一次参加就职说明会",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-03-10",
+    "end": null,
+    "time_label": "2022年3月10日"
+   },
+   "place_label": "御茶水女子大学就职支援室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "就职支援室办说明会，她穿着借来的西装坐在最后一排。",
+   "details": "来的公司有 IT、金融和制造业，她只对两家做教育技术的有兴趣。说明会后她挤到前面递了简历，对方问她「日本語は業務で使えますか」，她说可以，心里在算自己到底行不行。回研究室的路上她买了个文件夹，把简历一份份装好。",
+   "salience": 0.68,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "忐忑",
+     "被推着走"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "穿上那身西装的时候，我忽然觉得自己要进另一个轨道了。"
+   },
+   "sensory": {
+    "visual": "说明会会场整齐的椅子",
+    "sound": "会场里此起彼伏的敬语"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-056",
+   "title": "第一次企业实习",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "TERM",
+    "start": "2022-08-10",
+    "end": null,
+    "time_label": "2022年8月中旬"
+   },
+   "place_label": "东京都内某 IT 公司",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她在一家做教育系统的公司实习一周，跟着一个小组改了一套老系统的界面。",
+   "details": "带她的前辈姓小野，第一天就让她自己看代码，不懂就问。她问了十几个问题，小野都答了，最后说「你问得挺好」。实习最后一天她做了一次分享，讲自己改的那个页面为什么要那样排版，讲完小野说「你有产品感」。她把这句话记在了手机备忘录里。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "被认可",
+     "野心冒头"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你有产品感」这句话，我后来在创业最难的时候还拿出来看过。"
+   },
+   "sensory": {
+    "visual": "老系统里密密麻麻的表格",
+    "sound": "开放式办公室里此起彼伏的电话铃"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-055"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-057",
+   "title": "研究室中间发表",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-01-14",
+    "end": null,
+    "time_label": "2022年1月14日"
+   },
+   "place_label": "御茶水女子大学研究室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她第一次在全研究室面前讲自己的研究计划，准备了两周。",
+   "details": "幻灯片有二十三页，她讲了二十五分钟，导师只问了两个问题：数据从哪来、怎么评估。她答得比上次稳，同研究室的学姐朝她比了个大拇指。散会后导师说「可以往下走了」，她在走廊里偷偷握了下拳。",
+   "salience": 0.7,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张后的畅快",
+     "被认可"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「可以往下走了」——就这六个字，我等了半年。"
+   },
+   "sensory": {
+    "visual": "投影上自己做的图表",
+    "sound": "研究室里键盘声和低声讨论"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-053"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-058",
+   "title": "第三个没能回家的年",
+   "domain": "life_history.relationship",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-01-31",
+    "end": null,
+    "time_label": "2022年1月31日（除夕）"
+   },
+   "place_label": "宿舍房间",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "summary": "机票又贵又难买，她第三次留在东京过年，和家里视频吃年夜饭。",
+   "details": "屏幕那头一桌子菜，奶奶把手机举得歪歪的，让她看酸菜鱼。她这边的桌上是自己做的两个菜，一个炒糊了。爸爸说「明年一定回来」，她说好。挂掉视频后她把菜端到窗边，对着窗外黑下来的楼吃了很久。",
+   "salience": 0.8,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "想家",
+     "麻木",
+     "自责"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "奶奶举着手机让我看鱼的时候，我闻不到一点味道。"
+   },
+   "sensory": {
+    "visual": "视频里晃动的年夜饭",
+    "taste": "自己炒糊的菜"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-038"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-059",
+   "title": "就职活动正式解禁",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "MONTH",
+    "start": "2022-03-01",
+    "end": null,
+    "time_label": "2022年3月（就活解禁）"
+   },
+   "place_label": "东京都内",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "三月解禁，她投了二十多家公司，每天在说明会和面试之间跑。",
+   "details": "她把公司列表做成了表格，标上「想去」「可以去」「保底」。有一家做阅读服务的初创让她很动心，面试时她讲了二十分钟自己对阅读产品的想法，面试官说「你比我们想得还细」。从大楼出来她在路边站了一会儿，觉得东京第一次变得具体。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "忙碌",
+     "期待"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "走出那栋楼的时候，我第一次觉得东京跟我有关系。"
+   },
+   "sensory": {
+    "visual": "表格里被标成三种颜色的公司",
+    "sound": "面试等候区此起彼伏的咳嗽声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-055"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-060",
+   "title": "大四，开始毕业研究",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-10-01",
+    "end": null,
+    "time_label": "2022年10月1日"
+   },
+   "place_label": "御茶水女子大学研究室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "毕业研究定题，她选了「面向低阅读量人群的推荐与辅助阅读」。",
+   "details": "导师提醒她题目太偏应用，学术贡献不好写，她坚持要试。她开始跑用户访谈，找了中国和日本的各五个人，把访谈录音一段段转成文字。第一次整理完，她发现有个人说「不是不想读，是不知道读什么」，她把这句话加粗贴在电脑边上。",
+   "salience": 0.78,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "笃定",
+     "累",
+     "有方向"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「不是不想读，是不知道读什么」——这句话后来变成了我的产品。"
+   },
+   "sensory": {
+    "visual": "电脑边上加粗的那行字",
+    "sound": "录音里受访者的停顿"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-059"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-061",
+   "title": "二十一岁生日",
+   "domain": "life_history.relationship",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-05-20",
+    "end": null,
+    "time_label": "2022年5月20日"
+   },
+   "place_label": "研究室附近的小饭馆",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "研究室的同学给她过生日，端上来一个小蛋糕，蜡烛是便利店买的。",
+   "details": "她吹蜡烛前被问许了什么愿，她说希望论文顺利，其实心里想的是别的。墨辞烟卡着零点发来一段很长的消息，说他这几个月在学做菜，等她回来做酸菜鱼给她吃。她把手机扣在桌上，笑着听同学起哄，眼睛有点热。",
+   "salience": 0.72,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "被爱",
+     "想念"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他发的那段话我看了三遍，蜡烛烧到了底才回。"
+   },
+   "sensory": {
+    "taste": "便利店蛋糕的奶油",
+    "sound": "小饭馆里同学的生日歌"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-037"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-062",
+   "title": "第一次正式终面",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-06-10",
+    "end": null,
+    "time_label": "2022年6月10日"
+   },
+   "place_label": "新宿的 IT 公司（面试）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "终面在二十八楼，面试官问她「五年后想成为什么样的人」。",
+   "details": "她本来准备说「成为独当一面的工程师」，张口却说了「想做一件自己能负责到底的事」。面试官追问是什么意思，她说就是不想只做别人定好的功能。出来时她觉得答得冒险，在电梯里把脸贴在冰凉的镜面上。三天后她收到了内定邮件。",
+   "salience": 0.75,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "坦白",
+     "期待"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "电梯镜面很凉，我贴着它，心想刚才那句话是不是说错了。"
+   },
+   "sensory": {
+    "visual": "二十八楼窗外的东京",
+    "sound": "电梯下行的提示音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-059"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-063",
+   "title": "拿到内定",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-07-01",
+    "end": null,
+    "time_label": "2022年7月1日"
+   },
+   "place_label": "宿舍房间（收到内定）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "内定通知来的时候她正在煮面，手机响了三声她才擦手去看。",
+   "details": "邮件里写「内定承諾のお願い」，她读了两遍才确认，然后给家里打电话。妈妈在电话那头说「我女儿有出息了」，爸爸接过电话只说了一句「累不累」。她说不累。挂了电话她端着那碗已经坨了的面坐在床上，一口一口吃完。",
+   "salience": 0.85,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "如释重负",
+     "空落",
+     "骄傲"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "面坨了，我还是吃完了，心里空落落的，又很踏实。"
+   },
+   "sensory": {
+    "taste": "坨掉的面条和酱油",
+    "sound": "手机邮件提示音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-062"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-064",
+   "title": "研究室合宿",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "RANGE",
+    "start": "2022-08-11",
+    "end": null,
+    "time_label": "2022年8月11日至13日"
+   },
+   "place_label": "山梨县某民宿（研究室合宿）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "研究室去山梨合宿三天，白天讲研究，晚上烤肉，她被灌了两杯酒。",
+   "details": "合宿第二天每个人要讲自己的进度，她讲到「用户访谈里最打动我的是一句话」时忽然卡住，导师没有催她。晚上烤肉时一个平时很少说话的日本男生主动坐过来，说他小时候也不爱读书，她高兴得又喝了一杯。回房时她在榻榻米上躺了很久才睡。",
+   "salience": 0.62,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "放松",
+     "被理解"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "原来不爱读书的人不分国家，我忽然觉得我的题目没那么小。"
+   },
+   "sensory": {
+    "smell": "烤肉的烟和炭火味",
+    "visual": "民宿窗外的山影"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-060"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-065",
+   "title": "台风打乱了回家计划",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-09-20",
+    "end": null,
+    "time_label": "2022年9月20日"
+   },
+   "place_label": "宿舍（航班取消）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她本来订了九月回家的票，台风过境航班取消，改签又要多花一笔钱。",
+   "details": "她在客服电话里排了四十分钟队，最后决定不回了，把钱留给论文和搬家的开销。给家里打电话时，奶奶说「不回就不回，钱要留着自己用」，她嗯了一声，把脸埋进枕头。那天晚上她在日历上圈出毕业的日子，写了四个字：还差一点。",
+   "salience": 0.7,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "烦",
+     "想家",
+     "咬牙"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「还差一点」——我在日历上写了这四个字，写到一半笔没水了。"
+   },
+   "sensory": {
+    "sound": "窗外台风的雨声",
+    "visual": "日历上被圈住的毕业日"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-058"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-066",
+   "title": "毕业论文中期检查",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-04-10",
+    "end": null,
+    "time_label": "2023年4月10日"
+   },
+   "place_label": "御茶水女子大学研究室",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "中期检查上她被指出实验设计有漏洞，要求重做一组对照。",
+   "details": "她花了十分钟解释，导师只说「你现在的证据撑不住结论」。她回到座位把数据一张张翻，发现确实漏掉了一个变量。那天她重写了实验计划，把要做的事列了满墙的便签纸。晚上墨辞烟打来电话，她说很烦，他说「烦就烦，别憋着」。",
+   "salience": 0.7,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "受挫",
+     "倔",
+     "清醒"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "导师说「撑不住」的时候我脸都热了，回到座位才发现他是对的。"
+   },
+   "sensory": {
+    "visual": "墙上贴满的便签纸",
+    "sound": "研究室里打印机的响动"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-060"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-067",
+   "title": "入社前恳谈会",
+   "domain": "life_history.work",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-02-12",
+    "end": null,
+    "time_label": "2023年2月12日"
+   },
+   "place_label": "新宿的 IT 公司",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "内定者恳谈会上她认识了同批的五个新人，其中一个也是外国人。",
+   "details": "大家交换了联系方式，聊起将来会被分到什么部门。有人说想去做海外业务，有人说想早点当上管理职，她没说话。散场后一个叫森川的男生问她「沈さん、何がしたい？」，她说想做出让人真的会用的东西，他笑说「那可能得自己开公司」。她愣了一下，把这句话记住了。",
+   "salience": 0.62,
+   "importance": 56,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "好奇",
+     "被点了一下"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「那可能得自己开公司」——他是开玩笑，我却当成了提示。"
+   },
+   "sensory": {
+    "sound": "居酒屋里的碰杯声",
+    "visual": "恳谈会上的名牌"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-063"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-068",
+   "title": "毕业实验跑通",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-06-03",
+    "end": null,
+    "time_label": "2023年6月3日通宵"
+   },
+   "place_label": "御茶水女子大学研究室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "补做的那组对照实验终于跑出了结果，她凌晨两点在研究室看见显著性那一行。",
+   "details": "她先是不敢信，把数据来回验了三遍，确认不是自己算错。研究室的灯只剩她这一排，她给导师发了邮件，又觉得太晚撤回了，重新发了一遍仍然很晚。她趴在桌上笑了一会儿，然后开始收拾明天的报告。",
+   "salience": 0.88,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "狂喜",
+     "如释重负",
+     "累到发飘"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "显著性那一行出来的时候，我把椅子往后一推，差点摔倒。"
+   },
+   "sensory": {
+    "visual": "屏幕上那一行统计结果",
+    "sound": "深夜研究室只有服务器风扇在响"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-066"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-069",
+   "title": "提交毕业论文",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-07-10",
+    "end": null,
+    "time_label": "2023年7月10日"
+   },
+   "place_label": "御茶水女子大学（提交论文）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "论文定稿打印装订，她在封面签下名字，交到了教务窗口。",
+   "details": "装订前她检查了七遍页眉页脚，还是发现有一页目录页码错位，又跑回便利店重新打印。交完出来她在校门口站了一会儿，手机里是墨辞烟发来的「交了吗」，她回「交了」。他回了一个鼓掌的表情，她笑了一下，忽然不知道该往哪走。",
+   "salience": 0.85,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "完成感",
+     "空",
+     "想家"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "交完论文我站在校门口，居然没有想象中那么高兴。"
+   },
+   "sensory": {
+    "visual": "装订好的论文封面",
+    "sound": "教务窗口打印机的响动"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-068"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-070",
+   "title": "毕业答辩",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-08-10",
+    "end": null,
+    "time_label": "2023年8月10日"
+   },
+   "place_label": "御茶水女子大学（毕业答辩）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "答辩二十分钟，她讲完最后一页，三位老师沉默了几秒，然后开始提问。",
+   "details": "第一个问题她答得很顺，第二个问题她承认自己没考虑周全，说了「这是我下一步要补的」。老师们交换了一下眼神，主审说「おめでとう」。她鞠躬时眼睛就湿了，出门后同研究室的学姐抱住她说「お疲れさま」。",
+   "salience": 0.9,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "释然",
+     "感激"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「おめでとう」一出来，我四年攒的那口气一下散了。"
+   },
+   "sensory": {
+    "visual": "答辩室里的长桌和矿泉水瓶",
+    "sound": "老师们翻论文的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-069"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-071",
+   "title": "毕业典礼与学位记",
+   "domain": "life_history.education",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-09-20",
+    "end": null,
+    "time_label": "2023年9月20日"
+   },
+   "place_label": "御茶水女子大学（毕业典礼）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "summary": "毕业典礼在同一个讲堂，四年前她坐在留学生排，这次她坐在毕业生中间。",
+   "details": "她穿着租来的和服，头发被同学帮忙盘了起来。校歌唱到这里她已经会了。上台领学位记时她听见自己的名字被念出来，脚步有点飘。典礼结束大家在校园里拍照，九月的太阳很晒，她把一张照片发给爷爷，爷爷回「好看，人好看」。",
+   "salience": 0.92,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "骄傲",
+     "不舍",
+     "想家"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "四年前我坐在这里不会唱校歌，今天我唱完了。"
+   },
+   "sensory": {
+    "visual": "校园里一片和服和九月的太阳",
+    "sound": "礼堂里此起彼伏的掌声",
+    "touch": "学位记的硬壳有点凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-070"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-107"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-072",
+   "title": "搬出住了四年的宿舍",
+   "domain": "life_history.daily_life",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-09-25",
+    "end": null,
+    "time_label": "2023年9月25日"
+   },
+   "place_label": "大学国际学生宿舍（搬出）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "退宿那天她一个人把六叠半的房间擦了一遍，管理员阿姨来验收。",
+   "details": "墙上还留着贴便签的胶印，她用湿布擦了很久。阿姨绕着房间看了一圈，说「きれいですね」，在单子上签了字。她拖着两个箱子下楼，回头看了一眼那扇窗——刚来时她贴过床单、挂过腊肉的那扇窗。楼下风很大，她把外套拉紧。",
+   "salience": 0.82,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "怅然",
+     "往前走的决意"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "门关上的时候我回头看了一眼，房间空得像刚来时一样。"
+   },
+   "sensory": {
+    "visual": "空房间里墙上的胶印",
+    "sound": "行李箱轮子在走廊上的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-071"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-073",
+   "title": "毕业前最后一个春天",
+   "domain": "life_history.travel",
+   "life_stage": "UNIVERSITY",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-03-28",
+    "end": null,
+    "time_label": "2023年3月28日"
+   },
+   "place_label": "上野公园",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "答辩交完的第二天她一个人去了上野，樱花和三年前一样，人比那年多。",
+   "details": "她在同一个角落坐下，给墨辞烟打视频，让他看花。他说「你那年也拍过」，她说「你还记得」。两个人沉默了一会儿，她说我七月交论文、九月毕业，十月就上班了，他说那挺好。风把花瓣吹到她的鞋面上，她这次没有拂掉。",
+   "salience": 0.78,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "平静",
+     "怀旧",
+     "被记得"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说你还记得的时候，我知道有些东西这几年没变。"
+   },
+   "sensory": {
+    "visual": "和四年前一样的樱花路",
+    "sound": "树下人们的笑声",
+    "touch": "花瓣落在鞋面上"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-006",
+    "BIO-EVT-UNI-072"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-074",
+   "title": "收到御茶水女子大学的录取通知",
+   "domain": "life_history.education",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-26",
+    "end": null,
+    "time_label": "2019年6月26日"
+   },
+   "place_label": "家（大顶组）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "高考完的第二十天，她在屋后的坡地帮奶奶摘辣椒，邮递员在村口喊她的名字。",
+   "details": "那天太阳很毒，她手上全是辣椒汁，接到国际邮件时还以为是骗子。拆开看见「合格通知書」几个字，她站在路边看了三遍，才想起给在佛山的爸妈打电话。妈妈在电话那头哭，爸爸只说了一个「好」。她把通知书夹进高中课本，一路走回屋，脚步轻得不像自己的。奶奶问是啥，她说考上了，奶奶说那不晓得是好还是不好。",
+   "salience": 0.92,
+   "importance": 88,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "狂喜",
+     "不敢信",
+     "想哭"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我把通知书夹在课本里，怕风吹皱了。"
+   },
+   "sensory": {
+    "visual": "国际邮件信封上的日文邮票",
+    "sound": "邮递员摩托车在村口熄火的声音",
+    "touch": "手上辣椒汁辣得发烫"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-075"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-002"
+  },
+  {
+   "event_id": "BIO-EVT-UNI-075",
+   "title": "出国前一夜",
+   "domain": "life_history.family",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-09-20",
+    "end": null,
+    "time_label": "2019年9月20日"
+   },
+   "place_label": "家（大顶组）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "出发前一晚，爷爷坐在火铺边给她装腊肉，奶奶把衣服叠了又叠。",
+   "details": "她把两个箱子放在堂屋称了三遍，怕超重。爷爷把一块腊肉用油纸包好塞进去，说外头的东西贵。奶奶一直在旁边说到了要打电话、不习惯就回来。她嘴上说知道，心里发慌。夜里她躺在那张从小睡的床上，听见屋外有虫叫，忽然很舍不得这个院坝。",
+   "salience": 0.88,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "紧张",
+     "被托住"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那晚我没睡好，一直在听屋外的虫叫。"
+   },
+   "sensory": {
+    "smell": "油纸包着的腊肉味",
+    "sound": "屋外的虫叫和爷爷的咳嗽"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-074",
+    "BIO-EVT-UNI-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  }
+ ]
+}

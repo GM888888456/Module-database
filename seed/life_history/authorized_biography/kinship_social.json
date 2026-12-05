@@ -1,0 +1,1001 @@
+{
+ "edges": [
+  {
+   "from": "BIO-PER-SOC-001",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "角色": "校长，教思想品德",
+    "期间": "2007-09~2013-06",
+    "note": "每周一升旗讲话，管敲钟"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-002",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "角色": "小学1-3年级班主任、语文",
+    "期间": "2007-09~2010-06",
+    "note": "教她拼音和写田字格"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-003",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "角色": "小学4-6年级班主任、数学、教导主任",
+    "期间": "2010-09~2013-06",
+    "note": "竹教鞭敲黑板，一道题讲三种解法"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-004",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "角色": "小学4-6年级语文",
+    "期间": "2008-09~2013-06",
+    "note": "第一次把她作文用红笔画波浪线念给全班"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-005",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "角色": "英语启蒙老师",
+    "期间": "2010-09~2013-06",
+    "note": "教字母歌，在她本子上画星星"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-006",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "角色": "体育老师兼敲钟",
+    "期间": "2007-09~2013-06",
+    "note": "每天带全校跑三圈"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-007",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "角色": "音乐走教老师",
+    "期间": "2009-09~2013-06",
+    "note": "每周来两次，背电子琴走山路"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-008",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "校长",
+    "期间": "2013-09~2016-06",
+    "note": "开学典礼和毕业典礼讲话"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-009",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "初中三年班主任、语文",
+    "期间": "2013-09~2016-06",
+    "note": "2015年5月到家里家访"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-010",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "数学",
+    "期间": "2013-09~2016-06",
+    "note": "写板书飞快，粉笔常断"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-011",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "英语",
+    "期间": "2013-09~2016-06",
+    "note": "用录音机放磁带，声音很小"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-012",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "物理教师、教导主任",
+    "期间": "2014-09~2016-06",
+    "note": "她物理第一次不及格，被叫到办公室"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-013",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "化学",
+    "期间": "2015-09~2016-06",
+    "note": "每节课做演示实验"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-014",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "生物",
+    "期间": "2013-09~2016-06",
+    "note": "带学生去水渠边采标本"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-015",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "历史兼地理",
+    "期间": "2013-09~2016-06",
+    "note": "讲历史像说书"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-016",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "角色": "体育，体育中考带训",
+    "期间": "2013-09~2016-06",
+    "note": "2016年春天每天加练800米"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-017",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "校长",
+    "期间": "2016-09~2019-06",
+    "note": "国旗下脱稿讲话"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-018",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "高一(9)班班主任、语文",
+    "期间": "2016-09~2017-07",
+    "note": "让她当语文课代表，用毛笔写作文评语"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-019",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "高二高三理科(3)班班主任、数学",
+    "期间": "2017-09~2019-06",
+    "note": "要求错题本，晚自习巡两遍"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-020",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "英语",
+    "期间": "2016-09~2019-06",
+    "note": "语法讲得极细，早读带念单词"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-021",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "物理",
+    "期间": "2016-09~2019-06",
+    "note": "强调画受力图"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-022",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "化学、化学竞赛辅导",
+    "期间": "2016-09~2019-06",
+    "note": "周末留实验室给学生"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-023",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "生物",
+    "期间": "2016-09~2019-06",
+    "note": "让她当生物课代表，借她大学教材"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-024",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "历史",
+    "期间": "2017-09~2018-06",
+    "note": "理科班历史，会考结课"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-025",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "地理",
+    "期间": "2016-09~2018-06",
+    "note": "会考地理，一笔画地图"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-026",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "政治",
+    "期间": "2016-09~2018-06",
+    "note": "时政三分钟"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-027",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "体育",
+    "期间": "2016-09~2019-06",
+    "note": "校运会带她报1500米"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-028",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "教导主任",
+    "期间": "2016-09~2019-06",
+    "note": "没收过她一次老人机"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-029",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "TEACHER_OF",
+   "dimension": "EDUCATION",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "角色": "日语兴趣小组启蒙老师",
+    "期间": "2017-10~2019-06",
+    "note": "送她《中日交流标准日本语》初级上册，从五十音教起"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-030",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学、复兴中学",
+    "期间": "2007-09~2016-06",
+    "note": "小学同班，初中同班，一起走山路上学"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-030",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "since": "2007-09",
+    "note": "最铁的闺蜜，吵架不过夜"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-031",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "期间": "2007-09~2011-03",
+    "note": "四年级下学期转学去德江县城"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-032",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "期间": "2007-09~2013-06",
+    "note": "小学一年级起同桌，外号王二娃"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-033",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "期间": "2007-09~2013-06",
+    "note": "文娱委员，六一汇演领唱"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-034",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "期间": "2013-09~2016-06",
+    "note": "初中同班"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-034",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "since": "2013-09",
+    "note": "初中闺蜜，课间一起去小卖部"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-035",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "期间": "2013-09~2016-06",
+    "note": "三年争夺年级第一的对手"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-035",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.7,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "since": "2016-03",
+    "note": "冷战后和解，毕业前互换了一本错题本"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-036",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "期间": "2013-09~2016-06",
+    "note": "初二后桌，传纸条事件当事人"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-036",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.65,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "since": "2016-06",
+    "note": "毕业时道歉，后来成了能开玩笑的朋友"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-037",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "期间": "2013-09~2015-12",
+    "note": "初三上学期辍学去佛山打工"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-038",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "期间": "2013-09~2016-06",
+    "note": "常和墨辞烟去网吧，替她挡过一次话"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-039",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "高一(9)班、理科(3)班同班"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-039",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "since": "2016-09",
+    "note": "高中同宿舍闺蜜，早饭常帮她带粉"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-040",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "同班同宿舍"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-040",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "since": "2016-09",
+    "note": "高中闺蜜，能一起骂人也能一起熬夜"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-041",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "隔壁班，化学竞赛同批"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-041",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.65,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "since": "2018-05",
+    "note": "亦敌亦友，吵完又互相借笔记"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-042",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "理科(3)班同班同宿舍"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-043",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "高二高三班长"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-044",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "学习委员，互换笔记"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-045",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "数学课代表，一起抠压轴题"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-046",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "体育生，校运会递过水"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-047",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "期间": "2016-09~2019-06",
+    "note": "同宿舍，松桃人"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-030",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "PROXIMITY",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "范围": "大顶组坡下",
+    "note": "两家隔着三块梯田，喊一声能听见"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-032",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "PROXIMITY",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "范围": "贾村村",
+    "note": "同村，家住村口石桥边"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-033",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "PROXIMITY",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "范围": "贾村村",
+    "note": "同村，隔一个水塘"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-031",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "PROXIMITY",
+   "status": "ACTIVE",
+   "confidence": 0.7,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "范围": "贾村村",
+    "note": "邻组，转学前常一起走山路"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-037",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "PROXIMITY",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "范围": "贾村村",
+    "note": "同村，辍学后帮她给在佛山的父母捎过东西"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-002",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学、复兴中学",
+    "期间": "2007-09~2016-06",
+    "note": "小学同班、初中三年同班，初二调座后同桌；与其个人关系以 kinship_mo 为准"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-002",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "NEIGHBOR_OF",
+   "dimension": "PROXIMITY",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "范围": "大顶组",
+    "note": "同组邻居，两家山墙隔一片竹林"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-030",
+   "to": "BIO-PER-SOC-034",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "note": "初中同班，总一起去小卖部"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-030",
+   "to": "BIO-PER-SOC-033",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "小学同班，一起在六一汇演后台化妆"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-030",
+   "to": "BIO-PER-SOC-031",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "note": "小学同班"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-039",
+   "to": "BIO-PER-SOC-040",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "note": "同班同宿舍"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-039",
+   "to": "BIO-PER-SOC-042",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同宿舍，一起交换小说看"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-040",
+   "to": "BIO-PER-SOC-047",
+   "relation": "FRIEND_OF",
+   "dimension": "FRIENDSHIP",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "同宿舍，冬天合盖一床毯子"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-036",
+   "to": "BIO-PER-SOC-038",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.8,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "复兴中学",
+    "note": "初中同班，一起被罚站"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-046",
+   "to": "BIO-PER-SOC-045",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.75,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "note": "理科(3)班同班"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-032",
+   "to": "BIO-PER-SOC-033",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.7,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "梅子小学",
+    "note": "小学同班"
+   }
+  },
+  {
+   "from": "BIO-PER-SOC-035",
+   "to": "BIO-PER-SOC-041",
+   "relation": "CLASSMATE_OF",
+   "dimension": "PEER",
+   "status": "ACTIVE",
+   "confidence": 0.6,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "学校": "铜仁一中",
+    "note": "高一(9)班同班，高二分科后一个文科一个理科"
+   }
+  }
+ ]
+}

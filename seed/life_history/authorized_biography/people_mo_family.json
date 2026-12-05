@@ -1,0 +1,1030 @@
+{
+ "people": [
+  {
+   "person_id": "BIO-PER-EXIST-002",
+   "name": "墨辞烟",
+   "aliases": [
+    "阿墨",
+    "老墨",
+    "老莫",
+    "辞烟"
+   ],
+   "gender": "MALE",
+   "birth_date": "2000-11-05",
+   "role": "SUBJECT",
+   "generation": "EGO",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "计算机从业者：职校毕业后一直在计算机行业（装机、网络运维、后端开发、接私活）；2026 年在浙江金华有食堂的单位上班/加班，业余高强度开发「Amo／岁月史书」认知数据库",
+   "personality": "闷、轴、认死理、护短、嘴笨心热、怕被丢下、白天硬撑夜里黏人；对沈心沫极软，对父亲十年不叫爸",
+   "appearance": "180cm／80kg，肩宽背厚，脸被太阳晒得黑，眉骨上有一道小时候摔的旧疤；右手五个指头里有三个卷着伸不直，右手常揣在兜里，写字、使筷子都用左手；常年板寸，穿灰黑工装和旧球鞋，笑起来有点憨。",
+   "relationship_to_subject": "本人（沈心沫的丈夫）",
+   "reality_mode": "USER_ASSERTED",
+   "attributes": {
+    "ethnicity": "户口登记汉族；奶奶是土家族，家里过土家年、吃糍粑",
+    "education": "梅子小学（2007-09 至 2013-06）→ 复兴中学（2013-09 至 2016-06，与沈心沫同校同届）→ 贵阳女子学院·职业技术类·计算机应用（2016-09 至 2019-06）",
+    "hand_injury": "2015-04-17 被父亲吊在梁上打了一下午，右手第 4、5 掌骨骨折、肌腱粘连，县医院复位后没养好，从此右手只有拇指和食指能自主用力，五指无法协调。详见 BIO-EVT-MO-001。",
+    "typing": "右手拇指＋食指两指夹键，配合左手，一分钟三十来字；打久了右手腕会肿，抽屉里常年放红花油。",
+    "dialect": "德江话；对沈心沫说带德江腔的普通话，急了会冒「咋个」「要得」「晓得」",
+    "diet": "最爱酸菜鱼、包菜回锅肉；食堂的白菜金针菇也能吃；爱喝奶茶咖啡，烟抽得凶",
+    "habit": "熬夜到凌晨 1:30–2:00，7:30 起床；养了一只猫；电脑是用了 680 天的华硕天选 6，一直想换",
+    "current": "2026 年 11 月起在浙江金华打工（住宿舍），每天和沈心沫视频；爷爷 2026-12-04 住德江县人民医院监护室后好转",
+    "note": "姓名、性别、生日、身高体重、青梅竹马、学历、手伤、厨艺、近况为用户（本人）明确授权声明（USER_ASSERTED）；性格、外貌、方言、生活习惯等细节为授权生成的丰满描写（FICTIONAL_CANON）。"
+   },
+   "existing_canonical": true
+  },
+  {
+   "person_id": "BIO-PER-MO-001",
+   "name": "墨正山",
+   "aliases": [
+    "正山",
+    "山公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1921-06-18",
+   "role": "GREAT_GRANDFATHER",
+   "generation": "GREAT_GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "石匠、农民；会打墓碑、凿石磨，农闲走村串寨",
+   "personality": "沉默、肯下力、认死理，一辈子没跟人红过脸，唯独对儿孙舍得",
+   "appearance": "高瘦、驼背，蓝布对襟褂，手背上全是石灰咬出的白斑；晚年眼睛花了，还摸着凿子修猪槽。",
+   "relationship_to_subject": "丈夫的曾祖父（他没赶上见，只听爷爷讲）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "寨上人叫他「山公」",
+    "illness": "晚年肺气肿，咳了三年",
+    "note": "1998 年冬去世，墨辞烟还没出生；留下一把凿子和一句「墨家人手要稳」的家训，爷爷常拿这话说孙娃。"
+   },
+   "death_date": "1998-02-11"
+  },
+  {
+   "person_id": "BIO-PER-MO-002",
+   "name": "冉桂芝",
+   "aliases": [
+    "桂芝",
+    "山婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1925-10-02",
+   "role": "GREAT_GRANDMOTHER",
+   "generation": "GREAT_GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "农民；纺线织土布、做霉豆腐",
+   "personality": "利索、嘴碎、心软，见不得小娃娃饿肚子",
+   "appearance": "矮小，半裹脚，走路一颠一颠；常年戴一顶黑绒帽，围腰口袋里总揣着两颗水果糖。",
+   "relationship_to_subject": "丈夫的曾祖母（他三岁时去世，只记得白布和锣）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "喊孙辈「崽崽」",
+    "illness": "冬天喘不上气，最后是睡过去没醒",
+    "note": "出殡那天墨辞烟三岁，被爷爷抱在怀里，记得满院白布、锣声和灶上那口没人管的大铁锅。"
+   },
+   "death_date": "2003-12-19"
+  },
+  {
+   "person_id": "BIO-PER-MO-003",
+   "name": "墨正德",
+   "aliases": [
+    "正德",
+    "德公",
+    "老墨头"
+   ],
+   "gender": "MALE",
+   "birth_date": "1946-02-18",
+   "role": "PATERNAL_GRANDFATHER",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "务农；年轻时在德江、务川一带做石匠，后来编背篓、打零工；2026 年八十岁，基本在家",
+   "personality": "倔、护孙、重面子、嘴硬心软，喝两口苞谷烧才肯说软话；孙娃挨打时他敢跟儿子拍桌子",
+   "appearance": "八十岁，瘦高，耳背，左手小指缺了半截（打石头崩的），一年四季戴解放帽；走路腰弯着，手里捏根竹烟杆。",
+   "relationship_to_subject": "丈夫的爷爷（把他从小带到大的人）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话；叫墨辞烟「烟娃」「孙娃」，叫沈心沫「沈家妹崽」",
+    "illness": "老慢支、腰腿痛、耳朵背；2026-12-04 住进德江县人民医院监护室，医生说稳住了，住了几天转普通病房",
+    "habit": "天不亮起床喂鸡扫院坝；抽旱烟；杀年猪时把最好的坐墩肉留给孙娃；会编背篓、扎扫把、修农具",
+    "note": "2026 年 12 月 4 日爷爷进监护室，墨辞烟在金华宿舍打电话问了一晚上，家里说好转、让他别回来；过年想带爷爷和妈妈去凤凰古城、千户苗寨，预算两千，不肯带父亲。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-004",
+   "name": "冉秀云",
+   "aliases": [
+    "秀云",
+    "婆婆",
+    "墨家婆婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1949-07-03",
+   "role": "PATERNAL_GRANDMOTHER",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "农民；一手好酸菜、腌菜、霉豆腐，赶场天背去镇上卖",
+   "personality": "温和、护短、爱唠叨，偷偷往孙娃书包塞钱；对儿子打孩子又气又怕",
+   "appearance": "矮胖，圆脸，头发在脑后挽个髻，系蓝布围腰；笑起来眼睛眯成缝，手上常年有洗菜泡出的白皱。",
+   "relationship_to_subject": "丈夫的奶奶（把他带到初二，2014 年冬天去世）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "喊他「烟儿」，喊沈心沫「沫沫」",
+    "illness": "肺心病，2014 年秋后咳得直不起腰，11 月在德江县人民医院住了十几天，回家第三天夜里走的",
+    "note": "她那一坛酸菜和做鱼的手法，是墨辞烟后来学酸菜鱼最早的底子；她去世后半年，墨辞烟开始逃学、最后断了手。"
+   },
+   "death_date": "2014-11-26"
+  },
+  {
+   "person_id": "BIO-PER-MO-005",
+   "name": "墨正福",
+   "aliases": [
+    "正福",
+    "福公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1951-11-20",
+   "role": "PATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "农民；农闲去邻县小煤窑挖煤",
+   "personality": "胆大、爱唱山歌、酒量好，挣了钱先给侄儿买糖",
+   "appearance": "跟哥哥墨正德像一个模子刻的，脸上有几颗麻点，笑起来声音大。",
+   "relationship_to_subject": "丈夫的伯祖父（早逝，他没赶上见）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "illness": "—",
+    "note": "2003 年 8 月邻县小煤窑塌方，人没抬出来；那年小儿子墨建波才两岁，何金凤一个人守寡把两个儿子带大。"
+   },
+   "death_date": "2003-08-14"
+  },
+  {
+   "person_id": "BIO-PER-MO-006",
+   "name": "何金凤",
+   "aliases": [
+    "金凤",
+    "大奶奶",
+    "伯婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1959-04-09",
+   "role": "PATERNAL_GRANDUNCLE_WIFE",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "务农；做米豆腐、背去镇上卖；守寡带大两个儿子",
+   "personality": "要强、嘴利、心不坏，说话像放鞭炮，骂完人转头给你盛饭",
+   "appearance": "白头，背微驼，背篓不离身；穿藏青布衫，手上戴一只亡夫留下的银戒指。",
+   "relationship_to_subject": "丈夫的伯祖母（守寡带大两个儿子，常来墨家帮忙）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "叫他「烟娃子」",
+    "illness": "风湿，阴雨天膝盖疼",
+    "note": "丈夫 2003 年走后她没改嫁，一个人把墨建平、墨建波拉扯大；小儿子墨建波比墨辞烟还小一岁，她常说「我这个小崽，还得管烟娃叫哥」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-007",
+   "name": "墨建华",
+   "aliases": [
+    "建华",
+    "华子",
+    "老华"
+   ],
+   "gender": "MALE",
+   "birth_date": "1975-06-12",
+   "role": "FATHER",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "1998 年起外出务工：浙江、广东的建筑工地、货运装卸；2026 年在浙江宁波一带工地",
+   "personality": "暴躁、话少、好面子；喝了酒就打人、打完不认错；对外人客气，对家里人硬；偶尔半夜塞钱给儿子",
+   "appearance": "170cm，壮实，方脸，眉心一道竖纹；右手虎口有烟头烫的疤；回家爱穿一件旧皮夹克，脚上是沾水泥的胶鞋。",
+   "relationship_to_subject": "丈夫的父亲（打他的人，也是他十年不叫「爸」的人）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话，喊儿子「烟娃」，急了骂「狗日的」",
+    "illness": "胃病、腰椎间盘突出；右手虎口烟疤是年轻时赌气烫的",
+    "habit": "一年回来一两次，多是过年；打牌、喝酒；和儿子同桌吃饭能一句话不说",
+    "note": "每次回家都要找由头揍儿子（成绩、顶嘴、要钱、逃学）；2015-04-17 把儿子吊在梁上打了一下午，打断右手。沈心沫说他后来在院坝里抽了半包烟，没进屋。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-008",
+   "name": "许秀兰",
+   "aliases": [
+    "秀兰",
+    "兰姐",
+    "墨家媳妇"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1977-09-08",
+   "role": "MOTHER",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组（娘家在复兴镇许家湾）",
+   "occupation": "外出务工（东莞电子厂、浙江制衣厂）；2024 年后回铜仁、德江打零工，主要照顾爷爷",
+   "personality": "软、护子但拦不住丈夫、爱哭、会做甜酒和糟辣椒；心里觉得亏欠儿子，嘴上只会说「你在家要听话」",
+   "appearance": "155cm，瘦，烫过卷发，戴一对金耳环；说话声音轻，笑起来眼角有细纹。",
+   "relationship_to_subject": "丈夫的母亲",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音，喊他「烟儿」",
+    "illness": "贫血、偏头痛",
+    "note": "每次儿子挨打，她拦在中间被推开；事后偷偷给儿子煮鸡蛋、塞五块十块。2026 年爷爷住院，是她在医院守着。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-009",
+   "name": "墨建平",
+   "aliases": [
+    "建平",
+    "平哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "1978-02-25",
+   "role": "PATERNAL_UNCLE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组；现在德江县城租房",
+   "occupation": "泥水匠、贴瓷砖，后来带小工接活",
+   "personality": "圆滑、爱帮忙、话多；嘴上没个把门的，但家里有事真出力",
+   "appearance": "中等个，结实，手上一圈水泥烧的旧伤；爱穿迷彩裤，腰上别着卷尺。",
+   "relationship_to_subject": "丈夫的堂伯（父亲的堂弟）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话，叫他「烟娃」",
+    "illness": "腰伤",
+    "note": "伯祖父墨正福的大儿子，比父亲墨建华小三岁；父亲打儿子那回，是他把梁上绳子解的。后来他常说「你爸那脾气，早晚出事」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-010",
+   "name": "罗红",
+   "aliases": [
+    "罗红",
+    "平嫂"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1980-10-11",
+   "role": "PATERNAL_UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组；现在德江县城",
+   "occupation": "在县城超市理货、卖菜",
+   "personality": "勤快、嘴甜、会算账；见人就笑，心里有杆秤",
+   "appearance": "个子不高，扎马尾，手上戴一次性手套干活；说话快。",
+   "relationship_to_subject": "丈夫的堂伯娘",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "墨建平的妻子，墨辞林他妈；过年会叫墨辞烟到县城家里吃饭。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-011",
+   "name": "墨建波",
+   "aliases": [
+    "建波",
+    "小幺爸",
+    "幺爸"
+   ],
+   "gender": "MALE",
+   "birth_date": "2001-09-20",
+   "role": "PATERNAL_UNCLE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "职校汽修；2026 年在贵阳修车、跑外卖",
+   "personality": "皮、讲义气、嘴碎；小时候跟墨辞烟一起逃学、一起挨揍，长大后反而劝他「别学你爸」",
+   "appearance": "175cm，瘦，少年时染过黄毛；现在理短寸，胳膊上有一小块纹身贴留下的印子。",
+   "relationship_to_subject": "丈夫的幺爸（辈分是叔，年纪比他小一岁）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话，喊墨辞烟「烟哥」，墨辞烟喊他「幺爸」",
+    "note": "伯祖父墨正福的小儿子，比墨辞烟小一个多月；两人同岁，却是叔侄。初二那年跟着墨辞烟去过网吧，被他妈何金凤用竹条抽过。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-012",
+   "name": "墨辞林",
+   "aliases": [
+    "辞林",
+    "林林"
+   ],
+   "gender": "MALE",
+   "birth_date": "2006-03-09",
+   "role": "PATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组；现在德江县城",
+   "occupation": "学生（2026 年在德江读大专）",
+   "personality": "闷、爱打游戏、慢热；跟堂哥话不多，但会偷偷看他电脑屏幕",
+   "appearance": "176cm，偏瘦，戴黑框眼镜，常年连帽衫。",
+   "relationship_to_subject": "丈夫的堂弟（墨建平之子）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "小时候跟墨辞烟在院坝里拿竹竿当枪打仗；2026 年想学计算机，墨辞烟给他寄过一本旧教材。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-013",
+   "name": "墨建民",
+   "aliases": [
+    "建民",
+    "民哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "1980-01-30",
+   "role": "PATERNAL_UNCLE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "在家务农、养猪；农闲跑小货车拉货",
+   "personality": "老实、怕老婆、爱喝两口；话少但心实",
+   "appearance": "168cm，黑壮，手上一股猪食味；常年穿迷彩胶鞋。",
+   "relationship_to_subject": "丈夫的二叔",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "illness": "血压高",
+    "note": "爷爷三个儿子里的老二；家里年猪都是他帮着按的。墨辞烟小时候偷他的烟抽，被他笑着告了状。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-014",
+   "name": "冯小菊",
+   "aliases": [
+    "小菊",
+    "菊嫂"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1982-05-17",
+   "role": "PATERNAL_UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "务农、养猪、赶场卖菜",
+   "personality": "泼辣、会算账、护自家孩子；嘴上不饶人，心里记人情",
+   "appearance": "壮实，大嗓门，系着围裙就能下地；爱在院子里晒酸辣椒。",
+   "relationship_to_subject": "丈夫的二婶",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "墨建民的妻子，墨辞海、墨辞琴的妈；奶奶去世后，家里做饭的事多半是她张罗。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-015",
+   "name": "墨建文",
+   "aliases": [
+    "建文",
+    "文哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "1984-08-05",
+   "role": "PATERNAL_UNCLE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组；现在浙江、贵阳两头跑",
+   "occupation": "早年在广东、浙江进厂，后来跑网约车、做小包工头",
+   "personality": "精明、嘴甜、会来事；爱拍胸脯答应，兑现一半",
+   "appearance": "172cm，偏瘦，头发梳得亮，爱穿夹克皮鞋；笑起来一口白牙。",
+   "relationship_to_subject": "丈夫的三叔",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话混点广式普通话",
+    "note": "爷爷的小儿子，比墨辞烟大十六岁，小时候最会哄老人；他给墨辞烟介绍过去贵阳的活儿，也借过他两千块没还。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-016",
+   "name": "罗秀梅",
+   "aliases": [
+    "秀梅",
+    "梅姐"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1987-03-22",
+   "role": "PATERNAL_UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组；现在德江县城",
+   "occupation": "在县城美容店做脸、做美甲",
+   "personality": "爱打扮、嘴快、见面先夸人；对家里人有点算计但不坏",
+   "appearance": "155cm，皮肤白，染栗色头发，指甲修得长；笑起来很响。",
+   "relationship_to_subject": "丈夫的三婶",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "墨建文的妻子，墨辞江的妈；她跟婆婆冉秀云生前不算亲，但婆婆走后每年清明她都去。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-017",
+   "name": "墨辞雨",
+   "aliases": [
+    "辞雨",
+    "小雨",
+    "雨雨"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2005-09-18",
+   "role": "SISTER",
+   "generation": "EGO",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组；现在铜仁读书",
+   "occupation": "学生（2026 年在铜仁读大专，护理方向）；周末回家给爷爷送饭",
+   "personality": "倔、嘴快、黏哥、护哥；从小被爷爷宠，但对哥最服气",
+   "appearance": "165cm，马尾，圆眼睛，手背上有冻疮留下的印；爱穿白球鞋和宽大卫衣。",
+   "relationship_to_subject": "丈夫的妹妹（比他小四岁十个月）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话；喊他「哥」「烟哥」",
+    "illness": "冬天手脚长冻疮",
+    "note": "小时候是他背着长大的：父母不在家，奶奶做饭，哥哥背她去院坝晒太阳。2026 年她常替哥哥去看爷爷，视频里举着手机让爷爷看哥哥。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-018",
+   "name": "墨辞海",
+   "aliases": [
+    "辞海",
+    "海海"
+   ],
+   "gender": "MALE",
+   "birth_date": "2003-05-12",
+   "role": "PATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "2026 年在浙江、贵阳一带打工（电子厂、快递分拣）",
+   "personality": "憨、实在、认亲；话不多，喝了酒会说「哥你莫装了」",
+   "appearance": "178cm，壮，短寸，脖子上一道晒痕。",
+   "relationship_to_subject": "丈夫的堂弟（二叔之子）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "小时候跟墨辞烟下河摸鱼；2026 年也在浙江打工，两人隔着几十公里，约过一次吃饭没约上。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-019",
+   "name": "墨辞琴",
+   "aliases": [
+    "辞琴",
+    "琴琴"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2007-11-03",
+   "role": "PATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "学生（2026 年在德江读高中）",
+   "personality": "文静、爱笑、学习好；是家里这一辈最会读书的",
+   "appearance": "160cm，齐刘海，戴眼镜；书包上挂着毛绒挂件。",
+   "relationship_to_subject": "丈夫的堂妹（二叔之女）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "她小时候墨辞烟用两指给她打过一篇作文；她说哥的手「比老师写得还正」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-020",
+   "name": "墨辞江",
+   "aliases": [
+    "辞江",
+    "江江"
+   ],
+   "gender": "MALE",
+   "birth_date": "2009-02-14",
+   "role": "PATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组；现在德江县城",
+   "occupation": "学生（2026 年读初中）",
+   "personality": "皮、嘴馋、怕他妈；见人先笑",
+   "appearance": "还在长个，瘦，头发剪得参差；总穿大一号的校服。",
+   "relationship_to_subject": "丈夫的堂弟（三叔之子）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "2015 年墨辞烟手断那阵，他还在穿开裆裤；长大后在视频里问「哥你手还痛不痛」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-021",
+   "name": "墨正英",
+   "aliases": [
+    "正英",
+    "英婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1955-08-30",
+   "role": "PATERNAL_GRAND_AUNT",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县稳坪镇（娘家在贾村村寨上）",
+   "occupation": "务农；会做甜酒、说媒",
+   "personality": "热情、爱管闲事、嗓门大；回娘家一趟能串遍半个寨子",
+   "appearance": "矮胖，头发全白，爱戴银镯子；走路带风。",
+   "relationship_to_subject": "丈夫的姑婆（爷爷的妹妹）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话，爱说「要得嘛」",
+    "note": "嫁到稳坪三十多年，逢年过节回寨上；墨辞烟二十来岁时她张罗着要给他说媒，被爷爷拦了。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-022",
+   "name": "冉秀芳",
+   "aliases": [
+    "秀芳",
+    "芳婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1952-03-15",
+   "role": "PATERNAL_GRAND_AUNT",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村下坎土（娘家在邻村）",
+   "occupation": "务农；会接生、会看小娃娃的惊吓",
+   "personality": "利落、信老规矩、心热；谁家小娃夜哭都抱来找她",
+   "appearance": "瘦，手脚麻利，常年系一条洗得发白的围裙。",
+   "relationship_to_subject": "丈夫的姨婆（奶奶的妹妹）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话，喊小娃「崽崽」",
+    "note": "墨辞烟四五岁时常被她背在背上；奶奶去世后她守了两夜灵，说「我姐走得不甘心，孙娃还没成人」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-023",
+   "name": "许长庚",
+   "aliases": [
+    "长庚",
+    "庚公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1944-10-10",
+   "role": "MATERNAL_GRANDFATHER",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾",
+   "occupation": "农民、篾匠；会编箩筐、背篼、晒席",
+   "personality": "话少、手巧、爱赶场喝苞谷烧；记性差，兄弟几个常常数不清",
+   "appearance": "个子矮，背驼，戴草帽；一双手全是篾条割的口子；蹲在院坝里劈篾条能劈半天。",
+   "relationship_to_subject": "丈夫的外公",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音，喊他「烟娃」",
+    "illness": "腰痛，阴雨天直不起来",
+    "note": "兄弟数人（他一会儿说四个、一会儿说五个），有的早年过继、有的走了；墨辞烟问他到底几个舅公，他摆手说「记不清了，都姓许」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-024",
+   "name": "田玉娥",
+   "aliases": [
+    "玉娥",
+    "娥婆",
+    "外婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1947-05-16",
+   "role": "MATERNAL_GRANDMOTHER",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾",
+   "occupation": "务农；做酸鲊肉、豆豉、甜酒",
+   "personality": "精、护外孙、爱念；嘴上嫌他瘦，转身就多盛一勺饭",
+   "appearance": "矮胖，头发花白，用黑布包着；围腰上永远有油点子，笑起来眼睛弯。",
+   "relationship_to_subject": "丈夫的外婆",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音，喊他「烟儿」",
+    "illness": "腿脚不好，走远路要拄棍",
+    "note": "给他缝过一件蓝布棉袄，棉花填得厚，穿上像个小圆桶；总说「男娃娃要吃饭，吃不胖长不高」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-025",
+   "name": "许长福",
+   "aliases": [
+    "长福",
+    "福公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1940-01-22",
+   "role": "MATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾",
+   "occupation": "农民；年轻时当过生产队会计",
+   "personality": "话少、板正、爱讲老规矩；见不得小辈没大没小",
+   "appearance": "高、瘦、腰板直，常穿中山装，口袋里插一支旧钢笔。",
+   "relationship_to_subject": "丈夫的大外公（外公的哥哥）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音",
+    "note": "许家湾许家这一辈的老大；过年祭祖要他站头一排。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-026",
+   "name": "许长林",
+   "aliases": [
+    "长林",
+    "林公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1948-12-05",
+   "role": "MATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾",
+   "occupation": "农民；会拉二胡、唱花灯",
+   "personality": "乐呵、爱逗小孩、喝多了就唱",
+   "appearance": "中等个，眼睛小，笑起来满脸褶子；脚边常年搁一把包了布的二胡。",
+   "relationship_to_subject": "丈夫的二外公（外公的弟弟）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音",
+    "note": "年节时在院坝里拉二胡，墨辞烟小时候跟着他哼花灯调。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-027",
+   "name": "许长松",
+   "aliases": [
+    "长松",
+    "松公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1952-07-19",
+   "role": "MATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾；在德江县城开过粉店",
+   "occupation": "曾开米粉店，现在在家带孙",
+   "personality": "会做生意、算账精、爱吹牛；对小孩大方",
+   "appearance": "胖，光头，说话嗓门大；围裙往肚子上一系就下粉。",
+   "relationship_to_subject": "丈夫的三外公（外公的弟弟）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音，会吆喝「粉——」",
+    "note": "他家的牛肉粉是墨辞烟小时候进县城最盼的一口；后来店盘出去了。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-028",
+   "name": "许大发",
+   "aliases": [
+    "大发",
+    "大舅"
+   ],
+   "gender": "MALE",
+   "birth_date": "1970-04-02",
+   "role": "MATERNAL_UNCLE",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾；常年在外",
+   "occupation": "建筑工地包工（贵阳、广东）",
+   "personality": "大嗓门、爱张罗、讲义气；喝了酒拍桌子骂人，第二天照样干活",
+   "appearance": "175cm，黑壮，脖子粗，头发短；回家穿夹克，手上戴着金戒指。",
+   "relationship_to_subject": "丈夫的大舅",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音混工地普通话",
+    "illness": "血压高、痛风",
+    "note": "许家老大；墨辞烟去贵阳读书那几年，他在贵阳工地，去看过他两回，塞过钱。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-029",
+   "name": "安小红",
+   "aliases": [
+    "小红",
+    "大舅妈"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1972-08-14",
+   "role": "MATERNAL_UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾",
+   "occupation": "种地、赶场卖菜、喂猪",
+   "personality": "能干、嘴利、护家；对亲戚热心，对占便宜的人不客气",
+   "appearance": "160cm，壮实，头发在脑后盘着，戴金耳环；干活时把袖子一挽就下地。",
+   "relationship_to_subject": "丈夫的大舅妈",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音",
+    "note": "许大发的妻子；墨辞烟小时候去许家湾拜年，她总会煎一盘糍粑。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-030",
+   "name": "许春燕",
+   "aliases": [
+    "春燕",
+    "燕姐"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1994-07-07",
+   "role": "MATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县煎茶镇（娘家许家湾）",
+   "occupation": "嫁到煎茶镇，开店卖童装，带两个孩子",
+   "personality": "热络、爱笑、会说话；见人就问「吃了没」",
+   "appearance": "158cm，微胖，烫卷发，爱穿碎花裙；手机壳上贴着两个娃的照片。",
+   "relationship_to_subject": "丈夫的表姐（大舅之女）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音混德江话",
+    "note": "墨辞烟小时候的棉袄有一半是她穿旧了传下来的；2026 年婚礼上她帮着张罗女方亲戚。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-031",
+   "name": "许志强",
+   "aliases": [
+    "志强",
+    "强娃"
+   ],
+   "gender": "MALE",
+   "birth_date": "1998-12-01",
+   "role": "MATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾；现在贵阳",
+   "occupation": "修车、跑货运",
+   "personality": "憨直、讲义气、爱逞能；跟墨辞烟从小玩到大",
+   "appearance": "173cm，壮，手上有机油洗不掉的印；笑起来缺半颗门牙（骑车摔的）。",
+   "relationship_to_subject": "丈夫的表弟（大舅之子）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音",
+    "note": "2019 年墨辞烟在贵阳找工作时，在他那儿挤过半个月的出租屋；两人一起吃过一锅酸菜鱼，他嫌辣。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-032",
+   "name": "许小勇",
+   "aliases": [
+    "小勇",
+    "小舅"
+   ],
+   "gender": "MALE",
+   "birth_date": "1979-11-15",
+   "role": "MATERNAL_UNCLE",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾；常年在浙江、广东制衣厂",
+   "occupation": "制衣厂车工、后做小组长",
+   "personality": "爱开玩笑、打牌、疼外甥；嘴上一套心里一套，但从不坑家里人",
+   "appearance": "170cm，瘦，头发稀，爱穿polo衫；一笑眼睛眯成线。",
+   "relationship_to_subject": "丈夫的小舅",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音混浙江话",
+    "habit": "抽烟、打牌",
+    "note": "许家最小的儿子；墨辞烟手断后，他从浙江寄回来一瓶药酒，说「擦，莫怕痛」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-033",
+   "name": "田小梅",
+   "aliases": [
+    "小梅",
+    "小舅妈"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1983-06-26",
+   "role": "MATERNAL_UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾；现在德江县城服装店",
+   "occupation": "服装店导购",
+   "personality": "爱美、嘴甜、会来事；对侄儿侄女出手大方",
+   "appearance": "158cm，瘦，化淡妆，头发染成浅棕；说话带笑。",
+   "relationship_to_subject": "丈夫的小舅妈",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "许小勇的妻子，许婷婷、许志远的妈；2026 年婚礼前一天帮沈心沫挑过敬酒服。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-034",
+   "name": "许婷婷",
+   "aliases": [
+    "婷婷"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2002-06-08",
+   "role": "MATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾；现在贵阳读大专",
+   "occupation": "学生（护理方向），2026 年实习",
+   "personality": "活泼、爱拍照、嘴快；跟墨辞烟没大没小",
+   "appearance": "163cm，圆脸，爱做美甲；手机里全是自拍。",
+   "relationship_to_subject": "丈夫的表妹（小舅之女）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "她管墨辞烟叫「烟哥」，2026 年听说他要结婚，第一个在家族群里起哄。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-035",
+   "name": "许志远",
+   "aliases": [
+    "志远",
+    "远远"
+   ],
+   "gender": "MALE",
+   "birth_date": "2008-04-19",
+   "role": "MATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾",
+   "occupation": "学生（2026 年读初中）",
+   "personality": "腼腆、爱看书、怕生",
+   "appearance": "个头猛蹿，瘦高，戴眼镜；校服洗得发白。",
+   "relationship_to_subject": "丈夫的表弟（小舅之子）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "2026 年暑假墨辞烟回许家湾，他缠着问电脑怎么装系统。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-036",
+   "name": "许秀珍",
+   "aliases": [
+    "秀珍",
+    "三姨"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1973-12-30",
+   "role": "MATERNAL_AUNT",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾；现在复兴镇上",
+   "occupation": "村小代课老师，后来在镇上卖小吃（米豆腐、凉粉）",
+   "personality": "泼辣、心细、爱管闲事；最护外甥，敢当面骂姐夫",
+   "appearance": "156cm，手脚麻利，头发剪短，围裙口袋里揣着创可贴和糖。",
+   "relationship_to_subject": "丈夫的三姨（母亲的三姐）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音；喊他「烟儿」",
+    "note": "外公外婆五个孩子里排第三，所以叫三姨。2015 年墨辞烟手断，她从镇上跑到寨上，给他换药、骂了他爸一顿。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-037",
+   "name": "张德发",
+   "aliases": [
+    "德发",
+    "三姨夫"
+   ],
+   "gender": "MALE",
+   "birth_date": "1971-05-24",
+   "role": "MATERNAL_AUNT_HUSBAND",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾",
+   "occupation": "木匠、装修；会打家具",
+   "personality": "闷、实在、手巧；话不多，干活时哼小调",
+   "appearance": "170cm，壮，手指粗，肩上一圈木屑；笑起来憨。",
+   "relationship_to_subject": "丈夫的三姨夫",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "复兴镇口音",
+    "note": "许秀珍的丈夫；墨辞烟家那张吃饭的方桌是他打的，用了十几年。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-038",
+   "name": "张莉",
+   "aliases": [
+    "张莉",
+    "莉莉"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1996-03-25",
+   "role": "MATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇；在县城幼儿园上班",
+   "occupation": "幼儿园老师",
+   "personality": "温柔、耐心、爱干净；跟沈心沫聊得来",
+   "appearance": "160cm，扎低马尾，说话轻声；爱穿浅色针织衫。",
+   "relationship_to_subject": "丈夫的表姐（三姨之女）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "2026 年婚礼上她负责带女方的几个小孩，沈心沫说她是「许家最靠谱的姐姐」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-039",
+   "name": "张勇",
+   "aliases": [
+    "张勇",
+    "勇哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "1999-09-09",
+   "role": "MATERNAL_COUSIN",
+   "generation": "EGO",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾；现在浙江金华",
+   "occupation": "在金华一家五金厂上班，做数控",
+   "personality": "活络、能吃苦、爱交朋友；消息灵通",
+   "appearance": "174cm，板寸，胳膊结实，常穿厂服；手机屏碎了还在用。",
+   "relationship_to_subject": "丈夫的表哥（三姨之子）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话混浙江话",
+    "note": "2026 年 11 月墨辞烟到金华，是他先收留他住了两晚、带他去中介；后来也是他打听到那个有食堂的单位在招人。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-040",
+   "name": "田玉香",
+   "aliases": [
+    "玉香",
+    "香婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1950-11-08",
+   "role": "MATERNAL_GRAND_AUNT",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇许家湾",
+   "occupation": "务农；会刮痧、拔火罐、看小毛病",
+   "personality": "热心、信土方、话多；谁家孩子发烧都先找她",
+   "appearance": "瘦小，包黑头帕，手上有刮痧刮出的茧。",
+   "relationship_to_subject": "丈夫的姨婆（外婆的妹妹）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音",
+    "note": "墨辞烟小时候积食，她拿铜钱蘸菜油给他刮背，刮得一条条红印；他疼得直哭，她说「哭出来就好了」。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-041",
+   "name": "冉光明",
+   "aliases": [
+    "光明",
+    "干爹"
+   ],
+   "gender": "MALE",
+   "birth_date": "1968-07-16",
+   "role": "GODFATHER",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村寨上组",
+   "occupation": "在村口开小卖部，农闲开三轮拉货",
+   "personality": "圆滑、爱开玩笑、心软；嘴上骂「狗日的」，手上照样赊账",
+   "appearance": "168cm，胖，笑起来露出烟熏的黄牙；总穿一件旧夹克，手里捏着记账的小本子。",
+   "relationship_to_subject": "丈夫的干爹（父亲酒桌上的结拜兄弟）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "德江话",
+    "note": "墨辞烟小时候去他小卖部赊过方便面和辣条；初二那年他逃学，是干爹在通组公路上把他拦住送回家的，但没告状。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-MO-042",
+   "name": "许秀芬",
+   "aliases": [
+    "秀芬",
+    "二姨"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1972-06-30",
+   "role": "MATERNAL_AUNT",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "湖南省怀化市（娘家许家湾）；十年回来一次",
+   "occupation": "远嫁后在怀化做小生意、带孩子",
+   "personality": "要强、能忍、报喜不报忧；打电话总说「这边好得很」",
+   "appearance": "160cm，微胖，说一口德江腔改不掉的普通话。",
+   "relationship_to_subject": "丈夫的二姨（母亲的二姐，远嫁湖南）",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect": "许家湾口音混湖南话",
+    "note": "外公外婆的老二，所以叫二姨；嫁得远，墨辞烟只见过她三四回，每次回来都给小辈发红包。"
+   }
+  }
+ ]
+}

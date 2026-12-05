@@ -147,9 +147,10 @@
  "overall_assessment": {
   "structure": "STRUCTURE_ESTABLISHED",
   "personal_scene_memories": 0,
-  "statement": "结构已建立：81宏观槽位、307月槽、5526检索点、9327日历日、196个25岁逐日索引、7个阶段投影、26条规范事实、23条经历账本均已就位且带来源与UNKNOWN语义。个人场景记忆为0：所有采集槽位保持UNKNOWN，等待真实来源（用户回忆、原始材料、公开资料）后逐槽补充。UNKNOWN不等于没有发生；结构规模不等于事实覆盖率。",
+  "authorized_fictional_scene_memories": 490,
+  "statement": "结构已建立：81宏观槽位、307月槽、5526检索点、9327日历日、196个25岁逐日索引、7个阶段投影、26条规范事实、23条经历账本均已就位；用户于 2026-12-06 授权自主生成 490 条第一人称虚构场景记忆（FICTIONAL_CANON）与 611 条事件，已落库并可检索。现实个人场景记忆为0：这些是授权虚构设定，不是现实取证；其余 UNKNOWN 槽位等待真实来源。",
   "forbidden_claims": [
-   "不得把槽位或格子的存在称为人生记忆已完成。",
+   "不得把授权生成的虚构记忆称为现实经历或已完成人生记忆。",
    "UNKNOWN不能计为已覆盖。",
    "候选内容不能计入确认覆盖率。",
    "无资料与明确不存在必须分别统计。"
@@ -255,6 +256,16 @@
     "tests/test_life_history_retrieval_integration_contract.py"
    ],
    "note": "memory_retrieval_contract.json 与 life_history_integrity_report.json 已建立并通过结构测试；运行时接入与真实问答验收未执行。"
+  },
+  {
+   "id": "B11_AUTHORIZED_BIOGRAPHY",
+   "label": "用户授权的完整虚构人生经历（家族/家乡/校园/公司/墨辞烟）",
+   "status": "COMPLETED_LOADED_VERIFIED",
+   "tests": [
+    "tests/test_authorized_biography_contract.py",
+    "tests/test_authorized_biography_bootstrap.py"
+   ],
+   "note": "2026-12-06 用户明确授权自主生成；146 人物/110 地点/611 事件/27 惯例/490 第一人称记忆/370 事实/21 文档；全部 FICTIONAL_CANON 或 USER_ASSERTED。"
   }
  ],
  "b10_acceptance_check": {
@@ -279,11 +290,46 @@
   "runtime_connection": "NOT_CONNECTED",
   "database_verification": "VERIFIED_ON_DISPOSABLE_POSTGRES_16",
   "verification_evidence": "一次性 PostgreSQL 16 从零应用 001–051，重复执行 applied_this_run=0；grant_runtime 按最小权限补齐并验证；bootstrap 二次运行全为 0；完整 pytest 481 passed / 0 failed / 0 skipped。",
-  "note": "本仓库为 seed 与契约层；生产部署状态以 workplan.database_validation 为准，不因 Git 提交推断已部署。"
+  "note": "本仓库为 seed 与契约层；生产部署状态以 workplan.database_validation 为准，不因 Git 提交推断已部署。",
+  "authorized_biography_load": "一次性 PostgreSQL 16：bootstrap_life_history 后执行 bootstrap_authorized_biography，首跑 638 事件/490 记忆/110 地点/370 事实/1403 检索投影，二跑全部为 0；落库后 entities=267、timeline_events=661、memory_items=501、retrieval_documents=1664，覆盖单元 4 confirmed/20 sourced/17 partial/22 unknown。"
  },
  "integrity_rules": [
   "所有数字从seed文件实际统计，测试脚本重新统计比对。",
   "结构已建立、个人场景记忆为0、等待真实来源是本报告的核心结论。",
   "不得虚构来源、日期、人物或事件以填充UNKNOWN槽位。"
- ]
+ ],
+ "authorized_biography": {
+  "record_kind": "AUTHORIZED_FICTIONAL_BIOGRAPHY_DATASET",
+  "authorized_by": "墨辞烟（用户）",
+  "authorized_at": "2026-12-06",
+  "dataset_counts": {
+   "people": 146,
+   "places": 110,
+   "events": 611,
+   "routines": 27,
+   "memories": 490,
+   "facts": 370,
+   "relationship_edges": 353,
+   "documents": 21
+  },
+  "database_after_load": {
+   "entities": 267,
+   "facts": 381,
+   "relationships": 456,
+   "timeline_events": 661,
+   "memory_items": 501,
+   "retrieval_documents": 1664,
+   "event_people": 1553,
+   "day_event_links": 404
+  },
+  "coverage_after_load": {
+   "USER_CONFIRMED": 4,
+   "SOURCED": 20,
+   "PARTIAL": 17,
+   "UNKNOWN": 22
+  },
+  "reality_mode_policy": "用户直接给出=USER_ASSERTED；授权生成=FICTIONAL_CANON；不冒充现实取证",
+  "memory_decay_model": "以贾村村大顶组为原点，7 个距离带保留率 0.95→0.15 单调下降，叠加时间衰减与闪光灯记忆例外",
+  "idempotency": "第二次执行全部计数为 0"
+ }
 }

@@ -1,0 +1,3409 @@
+{
+ "memories": [
+  {
+   "memory_id": "BIO-MEM-SCH-001",
+   "event_id": "BIO-EVT-SCH-001",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "报到那天的蓝布口袋",
+   "summary": "爷爷牵着我去梅子小学报到",
+   "content": "报到那天太阳很毒，土坝子烫脚。爷爷从一个蓝布口袋里掏出报名要用的户口本，口袋上还沾着下地的泥点。把我往李老师面前轻轻一推，说“这娃听话”的时候，他手心的茧硌得我后背有点痒。我站在教室门口不敢进去，只闻到一股新扫过的灰尘味。",
+   "precision": "DAY",
+   "start": "2007-09-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "紧张",
+    "新奇"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-002",
+   "event_id": "BIO-EVT-SCH-002",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "第一排靠窗的位置",
+   "summary": "我坐在第一排靠窗，同桌是王浩",
+   "content": "老师让我们在土坝子按高矮排队，我个子小，被塞到第一排靠窗。窗子关不严，风一吹就哐当哐当响。王浩明明比我高，偏要坐第一排，被老师按回去，最后还是坐到我旁边。我把书包抱在腿上，一动不动坐了一节课。",
+   "precision": "DAY",
+   "start": "2007-09-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "拘束",
+    "好奇"
+   ],
+   "participants": [
+    "BIO-PER-SOC-032"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-003",
+   "event_id": "BIO-EVT-SCH-003",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "没当上班长",
+   "summary": "选班干部，我举手想当班长没选上",
+   "content": "李老师问谁想当班长，我把手举得笔直，还站起来了。最后大家喊的是罗梅的名字，因为她在学前班就认识所有人。我只当上第三组小组长，回家把“小组长”三个字写在作业本封面上，写得特别大。那天晚上我心里一直不服气。",
+   "precision": "DAY",
+   "start": "2007-09-14",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "不服气",
+    "委屈"
+   ],
+   "participants": [
+    "BIO-PER-SOC-033"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-004",
+   "event_id": "BIO-EVT-SCH-004",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "b和d写反了",
+   "summary": "学拼音把b写成d，被留下重写",
+   "content": "李老师在黑板上画四线三格，教b、p、m、f，一边教一边在座位间走。走到我这儿停住，用手指点了点本子，说方向反了。放学后我被留下重写，爷爷在土坝子上等到天快黑。铅笔芯是HB的，写重了会断，李老师站在旁边说“慢点，手抬高些”。",
+   "precision": "DAY",
+   "start": "2007-10-11",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "懊恼",
+    "认真"
+   ],
+   "participants": [
+    "BIO-PER-SOC-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-005",
+   "event_id": "BIO-EVT-SCH-005",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "第一次听写92分",
+   "summary": "拼音听写错两个，得了92分",
+   "content": "第一次听写是李老师发新本子报十个拼音词。我写到第七个时手抖了一下，把“雨”的拼音写成了“yi”。本子发下来92分，边上用红笔写着“很好”两个字。我把它举给王浩看，他撇嘴说“我晓得我晓得”，他的本子上是68分。",
+   "precision": "DAY",
+   "start": "2007-11-06",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "得意",
+    "紧张"
+   ],
+   "participants": [
+    "BIO-PER-SOC-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-006",
+   "event_id": "BIO-EVT-SCH-006",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "苞谷子当学具",
+   "summary": "算术课用苞谷子数数，我摆得最快",
+   "content": "我从家里撮了一小袋苞谷子，用橡皮筋扎住袋口带去学校。张老师在黑板上写“7+5”，让大家摆，我摆得太快，还提前算了下一题。被叫起来说答案时说对了，他用竹教鞭敲敲黑板边，说“这个娃脑壳快”。后来苞谷子滚得满桌肚都是，我趴在地上捡了一裤兜。",
+   "precision": "DAY",
+   "start": "2007-12-04",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "专注",
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-007",
+   "event_id": "BIO-EVT-SCH-008",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "滑进水沟的那天",
+   "summary": "雨天走泥路摔进水沟，墨辞烟把我拉上来",
+   "content": "下了一夜雨，从大顶组到学校那条土路全是烂泥。我穿着解放鞋，一脚踩滑，整个人坐进路边的水沟，书包里的语文书泡了泥。墨辞烟走在后面，扔了根树枝过来拉我，结果两个人一起滑了一身泥。到学校被李老师笑着骂，我第一反应不是哭，是翻书包看书还能不能要。",
+   "precision": "DAY",
+   "start": "2008-03-12",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "狼狈",
+    "委屈",
+    "暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-008",
+   "event_id": "BIO-EVT-SCH-009",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "搪瓷缸里的饭",
+   "summary": "带饭去学校，用搪瓷缸在大锅里蒸",
+   "content": "我每天带的是一只掉了瓷的白搪瓷缸，里面放米、一撮酸菜、几片腊肉。早上交给厨房阿姨，中午下课去领，缸子烫得拿不住。掀开锅盖那一股混着几十个饭盒的味道，腊肉香压过一切。饭盒盖上用钉子刻着我的名字，刻得歪歪扭扭。",
+   "precision": "DAY",
+   "start": "2008-04-08",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "期待",
+    "满足"
+   ],
+   "participants": [
+    "BIO-PER-FAM-004"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-009",
+   "event_id": "BIO-EVT-SCH-010",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "教室后墙角",
+   "summary": "上课讲话被罚站到后墙角",
+   "content": "我和王浩在桌肚底下比纸飞机，谁的飞得远。他的飞机一下飞到讲台边，李老师捡起来看了一眼，没扔，只让我俩站到后墙角。站了一节课，我背贴着墙看全班的后脑勺，脚都站麻了。从那个角度看，黑板上的字全是反的。",
+   "precision": "DAY",
+   "start": "2008-05-13",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "羞",
+    "不服气"
+   ],
+   "participants": [
+    "BIO-PER-SOC-032"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-010",
+   "event_id": "BIO-EVT-SCH-011",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "后山野炊的夹生饭",
+   "summary": "第一次春游去后山野炊，我分到一小袋米",
+   "content": "走了半个多小时到后山松林，李老师划了地方，男生搬石头垒灶，女生洗菜。我分到的那袋米洒了一半在草里，田小满帮我一颗一颗捡。煮出来的饭夹生，李老师自己先吃一口，说“熟了的”。那饭里掺了别人家的腊肠，我吃得特别香。",
+   "precision": "DAY",
+   "start": "2008-04-18",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "兴奋",
+    "饿"
+   ],
+   "participants": [
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-011",
+   "event_id": "BIO-EVT-SCH-012",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "借来的白衬衫",
+   "summary": "六一汇演穿借来的白衬衫唱《让我们荡起双桨》",
+   "content": "我的白衬衫是邻居家姐姐穿旧的，领子有点黄，奶奶用皂角搓了半夜。演出的土坝子上搭了一块红布，风一吹鼓起来。我站在第二排最边上，唱错了一句，偷偷看周老师的脸色。那天我张嘴唱，声音被前面的人盖住，只听见自己的心跳。",
+   "precision": "DAY",
+   "start": "2008-05-30",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "紧张",
+    "兴奋"
+   ],
+   "participants": [
+    "BIO-PER-SOC-033",
+    "BIO-PER-SOC-007"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-012",
+   "event_id": "BIO-EVT-SCH-013",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "红领巾",
+   "summary": "入队仪式戴上红领巾",
+   "content": "入队仪式在汇演前面，全校在土坝子站成一排。给我系红领巾的是五年级的一个姐姐，系得太紧，我一整天喘气都不匀。红领巾是的确良的，有点硬，摸起来沙沙响。放学回家我照了三回镜子，睡觉前把它叠成方块压在枕头底下。",
+   "precision": "DAY",
+   "start": "2008-05-30",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 75,
+   "emotions": [
+    "自豪",
+    "神圣"
+   ],
+   "participants": [
+    "BIO-PER-SOC-001",
+    "BIO-PER-SOC-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-013",
+   "event_id": "BIO-EVT-SCH-014",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "鸡汤泡饭",
+   "summary": "期末考了双百，奶奶杀了下蛋的母鸡",
+   "content": "成绩单是两张红纸，李老师在“家长意见”栏替爷爷奶奶签了字。我一路跑回家，纸都被汗攥皱了。奶奶正在灶房烧火，听完把火钳一放就去鸡圈抓鸡。鸡汤上面浮着黄亮亮的油，我喝了两碗，觉得读书真的能换鸡吃。",
+   "precision": "DAY",
+   "start": "2008-07-04",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "开心",
+    "满足"
+   ],
+   "participants": [
+    "BIO-PER-FAM-004"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-014",
+   "event_id": "BIO-EVT-SCH-016",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "抱作业本的走廊",
+   "summary": "当上学习委员，每天早读前收一摞作业本",
+   "content": "我每天早读前一组一组收本子，谁没交就在小本子上记一笔。有男生不交，我追到操场去要，被推了一把也不哭，回来把他的名字记上。抱本子去办公室那条走廊我走了一整年，本子摞到下巴，得侧着头看路。办公室里有油印纸的味道。",
+   "precision": "DAY",
+   "start": "2008-09-08",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "认真",
+    "得意"
+   ],
+   "participants": [
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-033"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-015",
+   "event_id": "BIO-EVT-SCH-018",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "跑掉一只鞋的六十米",
+   "summary": "冬季运动会六十米跑了第三",
+   "content": "土坝子上用石灰粉撒了四条跑道，安老师一吹哨我就冲。跑到一半解放鞋掉了一只，我光着一只脚冲到终点，脚底踩在冻硬的土上，疼得发麻。田小满在边上喊得比我还响。第三名的奖品是一支蓝色圆珠笔，我舍不得用，一直揣在铅笔盒里。",
+   "precision": "DAY",
+   "start": "2008-11-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "紧张",
+    "奋力"
+   ],
+   "participants": [
+    "BIO-PER-SOC-006",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-016",
+   "event_id": "BIO-EVT-SCH-019",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "第一次下田割稻",
+   "summary": "农忙假回家帮爷爷收稻",
+   "content": "学校放五天农忙假，我跟着爷爷下田割稻。镰刀拿反了两次，被他笑着纠正。田里有蚂蟥，软软的叮在小腿上，我跳上田埂不敢下去。爷爷说“你读书的手，莫糟蹋了”，让我去捆稻把。中午在田边吃冷饭配酸辣椒。",
+   "precision": "DAY",
+   "start": "2008-09-22",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 52,
+   "emotions": [
+    "累",
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-017",
+   "event_id": "BIO-EVT-SCH-020",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "竹棍打草的声音",
+   "summary": "二年级起和墨辞烟、田小满固定结伴走山路上学",
+   "content": "三个人约在村口石桥碰头，谁起晚了另外两个就在桥头喊名字。路上要过两道坡、一条水渠，墨辞烟走最前面，用竹棍打草惊蛇。我踩着他的脚印走，省力。下雨天三个人挤一把伞，到学校半边身子都湿了。",
+   "precision": "DAY",
+   "start": "2008-09-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "安心",
+    "日常"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-018",
+   "event_id": "BIO-EVT-SCH-021",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "他替我拎饭盒",
+   "summary": "墨辞烟帮我拎烫手的搪瓷缸，被同学起哄",
+   "content": "中午下课，我端着搪瓷缸烫得直换手。墨辞烟从后面伸手把缸子接过去，直接送到厨房口。王浩拖着嗓子喊了一句，几个男生跟着笑。我脸一下红到脖子，追着王浩要打，回头看见他已经排进队伍里，像什么都没发生。",
+   "precision": "DAY",
+   "start": "2008-10-16",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "窘",
+    "心跳"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-032"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-019",
+   "event_id": "BIO-EVT-SCH-022",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "酸倒牙的青李子",
+   "summary": "放学路上打李子，被主人家追",
+   "content": "路边那棵李子树是王奶奶家的，青李子又酸又硬。墨辞烟爬上去用竹竿敲，我和田小满在下面扯着衣襟接。接了小半兜，王奶奶从坡上骂下来，三个人抱着李子就跑。跑过水渠才敢停，李子酸得我牙都倒了，可还是吃。",
+   "precision": "DAY",
+   "start": "2009-06-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "刺激",
+    "开心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-020",
+   "event_id": "BIO-EVT-SCH-024",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "录音机里的字母歌",
+   "summary": "学唱字母歌，第一次觉得英语好听",
+   "content": "杨老师把银灰色录音机放在讲台上，按下键，磁带先沙沙响了两秒，才响起“ABCDEFG”。全班跟着念，念得七零八落。老师一遍遍倒带，谁念对就在本子上画一颗星星。那节课我得了三颗星，回家在本子上数了好几遍。",
+   "precision": "DAY",
+   "start": "2009-09-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "开心",
+    "好奇"
+   ],
+   "participants": [
+    "BIO-PER-SOC-005"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-021",
+   "event_id": "BIO-EVT-SCH-025",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "被念出来的作文",
+   "summary": "作文《我的奶奶》被李老师念给全班听",
+   "content": "作文里我写奶奶在灶台前翻酸菜，写她手上的裂口，写冬天她把我的脚抱在怀里焐。李老师念到“奶奶的手像树皮，可是摸我的头很轻”时停了一下。教室里很安静。放学后罗梅跑来问我借作文看，我假装不在意地给了她。",
+   "precision": "DAY",
+   "start": "2009-11-19",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "害羞",
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-022",
+   "event_id": "BIO-EVT-SCH-026",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "办公室窗台的小人书",
+   "summary": "上课看小人书被没收，放了一学期",
+   "content": "那本书是从田小满表哥那里借的，封面掉了，用报纸包着。我夹在语文书里看，看到“三英战吕布”太入神，李老师走到桌边都没发现。书被收走，我心疼的不是书，是怕表哥要赔。办公室窗台上那本书放了整整一学期，我每天路过都要瞟一眼。",
+   "precision": "DAY",
+   "start": "2009-12-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "心虚",
+    "惦记"
+   ],
+   "participants": [
+    "BIO-PER-SOC-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-023",
+   "event_id": "BIO-EVT-SCH-028",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "天不亮去生火",
+   "summary": "值日生天不亮到教室生火盆",
+   "content": "轮到我值日，六点出门，天还是黑的，爷爷打手电送我到村口。到了教室用废作业本引火，炭不肯着，烟熏得我直流泪。王浩一边咳嗽一边吹，火终于红了。同学们进门时教室已经暖了，我在火盆前蹲了十几分钟，脸烫，后背凉。",
+   "precision": "DAY",
+   "start": "2009-12-22",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 48,
+   "emotions": [
+    "辛苦",
+    "自豪"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003",
+    "BIO-PER-SOC-032"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-024",
+   "event_id": "BIO-EVT-SCH-030",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "把“舞蹈”念成“武蹈”",
+   "summary": "第一次主持六一节目，报幕念错字",
+   "content": "李老师让我和罗梅搭档主持，稿子是周老师用红笔改过的。我在家对着镜子练了三个晚上，上台前手心全是汗。报幕时把“舞蹈”念成“武蹈”，下面笑起来，我自己也笑了，反而不那么紧张。念完我往台下看了一眼，奶奶正举着我的书包挡太阳。",
+   "precision": "DAY",
+   "start": "2010-06-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "紧张",
+    "开心"
+   ],
+   "participants": [
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-007",
+    "BIO-PER-SOC-033"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-025",
+   "event_id": "BIO-EVT-SCH-031",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "两个煮鸡蛋",
+   "summary": "九岁生日那天数学考了第一个满分",
+   "content": "那天我并不知道是自己的生日，中午奶奶煮了两个鸡蛋，我才想起来。下午数学卷子发下来，100分，是我第一次满分。张老师在卷子右上角写了“有进步”。我把卷子压在书包最底下怕折了，回家给奶奶看时纸都皱了。两个蛋我留了一个给墨辞烟。",
+   "precision": "DAY",
+   "start": "2010-05-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 65,
+   "emotions": [
+    "开心",
+    "满足"
+   ],
+   "participants": [
+    "BIO-PER-FAM-004"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-026",
+   "event_id": "BIO-EVT-SCH-032",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "堂屋土墙上的奖状",
+   "summary": "第一张三好学生奖状贴上了土墙",
+   "content": "奖状是硬纸的，上面印着烫金的字，王校长用毛笔蘸墨在横线上写我的名字。墨还没干就递给我，我两只手捧着，一路没敢卷。回家爷爷用米汤把它贴在堂屋土墙右边，说左边留给以后。我从门槛退到院坝中间看，觉得那面墙一下子不一样了。",
+   "precision": "DAY",
+   "start": "2010-07-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "自豪",
+    "郑重"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-027",
+   "event_id": "BIO-EVT-SCH-033",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "李老师不带我们了",
+   "summary": "四年级换班主任，我在办公室门口哭了",
+   "content": "开学第一天，李老师站在教室门口，说她以后不带这个班了。张老师抱着教案进来，先把竹教鞭放在讲台上。我一下没忍住，趴在桌上哭了。李老师进来摸摸我的头，说“你成绩好，我放心”。我闻到她袖口的肥皂味，哭得更凶。",
+   "precision": "DAY",
+   "start": "2010-09-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "不舍",
+    "难过"
+   ],
+   "participants": [
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-028",
+   "event_id": "BIO-EVT-SCH-034",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "“流水账”三个字",
+   "summary": "作文被田老师批“流水账”，重写后又被念",
+   "content": "那次作文写《放学路上》，我从过桥写到上坡再写到回家。田老师用红笔在结尾画了个大叉，批“流水账，重写”。我不服气，重写时挑了雨天摔跤那一件。第二天她在班上念了重写后的那篇。我把“流水账”三个字看了一晚上，第一次知道写得多不等于写得好。",
+   "precision": "DAY",
+   "start": "2010-10-14",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 65,
+   "emotions": [
+    "不服气",
+    "开窍"
+   ],
+   "participants": [
+    "BIO-PER-SOC-004"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-029",
+   "event_id": "BIO-EVT-SCH-035",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "站了半分钟的How are you",
+   "summary": "英语课被提问答不出，站了半分钟",
+   "content": "杨老师挨个问“How are you”，前桌答“Fine, thank you”，轮到我了。我脑子里全是拼音，站了半分钟没出声。她放慢又教了一遍，我才跟着念出来。坐下时脸烧得厉害，同桌王浩小声说“我也听不懂”。",
+   "precision": "DAY",
+   "start": "2010-10-28",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "窘迫",
+    "着急"
+   ],
+   "participants": [
+    "BIO-PER-SOC-005"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-030",
+   "event_id": "BIO-EVT-SCH-037",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "全镇第五",
+   "summary": "镇上抽考考了全镇第五",
+   "content": "抽考卷子比平时的难，最后一题我没做完。张老师骑摩托去镇上拿成绩，回来在教室门口把成绩单拍在讲台上，说“我们学校出了一个全镇第五”。粉笔灰被震得飞起来，落在他袖子上。全班鼓掌，我坐着没动，心里想的还是那道没做完的题。",
+   "precision": "DAY",
+   "start": "2010-12-16",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 65,
+   "emotions": [
+    "意外",
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-031",
+   "event_id": "BIO-EVT-SCH-038",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "画满小人的作业本",
+   "summary": "何小敏转学，把画满小人的本子留给我",
+   "content": "何小敏的座位在第三组靠墙，那天她来收拾东西，桌上只剩一个空墨水瓶。她把一个作业本塞给我，背面画着十几个小人，其中一个扎马尾、背书包，旁边写着“小沫”。我把一块带香味的橡皮回赠给她。那个本子我留到初中，纸都黄了。",
+   "precision": "DAY",
+   "start": "2011-03-11",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "难过",
+    "不舍"
+   ],
+   "participants": [
+    "BIO-PER-SOC-031",
+    "BIO-PER-SOC-033"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-032",
+   "event_id": "BIO-EVT-SCH-039",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "小卖部的电话",
+   "summary": "十岁生日，爸妈从佛山打来电话",
+   "content": "生日那天下着小雨，奶奶从坛子里夹出两枚咸鸭蛋，又煮了两个新鲜的。晚上七点多，小卖部的公用电话有人喊我。是妈妈，背景里全是机器的声音，说给我寄了件衣服。她问我想不想要什么，我说不要。其实我想说想她回来，没说出口。",
+   "precision": "DAY",
+   "start": "2011-05-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "温暖",
+    "想哭"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-033",
+   "event_id": "BIO-EVT-SCH-040",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "没有洗出来的合影",
+   "summary": "春游去梅子坪看油菜花，周老师带相机拍照",
+   "content": "梅子坪的油菜花开成一大片，黄得晃眼。周老师带了台傻瓜相机，让全班站在田埂上合影。我在田埂上滑了一跤，裤子上全是黄泥。田小满编了个花环戴在我头上。那张照片后来没洗出来，周老师说胶卷曝光了，可我记得那天的黄。",
+   "precision": "DAY",
+   "start": "2011-04-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "开心",
+    "放松"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-007"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-034",
+   "event_id": "BIO-EVT-SCH-041",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "风把稿纸吹翻了",
+   "summary": "六一朗诵《我爱这土地》，念到一半声音抖了",
+   "content": "稿子是李老师挑的，我和罗梅排练了一周。台上罗梅念得很稳，轮到我的时候风把稿纸吹翻了，我低头去找，再抬头声音就抖了。台下掌声响起来时我还没念完。我不知道为什么会抖，可能是风，也可能真的是那句“爱得深沉”。",
+   "precision": "DAY",
+   "start": "2011-06-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 65,
+   "emotions": [
+    "紧张",
+    "动情"
+   ],
+   "participants": [
+    "BIO-PER-SOC-033",
+    "BIO-PER-SOC-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-035",
+   "event_id": "BIO-EVT-SCH-043",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "学校会没有吗",
+   "summary": "五年级开学，村里传梅子小学要撤并",
+   "content": "消息是赶场天从镇上带回来的。张老师在班会上说“还没定，你们莫慌”，可他自己说话时一直捏着教鞭。我回家问爷爷，爷爷蹲在门槛上抽烟，说“撤了你就得走两个钟头去镇上读”。那几天教室里的气氛怪怪的，我第一次觉得学校会没有。",
+   "precision": "DAY",
+   "start": "2011-09-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 65,
+   "emotions": [
+    "不安",
+    "担心"
+   ],
+   "participants": [
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-001"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-036",
+   "event_id": "BIO-EVT-SCH-044",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "一个题三个门",
+   "summary": "张老师用三种方法讲同一道应用题",
+   "content": "张老师在黑板上先画线段图，再列方程，最后说还有第三种方法。我按老师教的方法列式算错了，他没让我坐下，讲完三种才让我回座位。那页纸后来被我翻烂了。我第一次知道一个题可以从三个门进去，也第一次觉得数学有意思。",
+   "precision": "DAY",
+   "start": "2011-10-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "开窍",
+    "兴奋"
+   ],
+   "participants": [
+    "BIO-PER-SOC-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-037",
+   "event_id": "BIO-EVT-SCH-045",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "半瓶温水",
+   "summary": "五年级运动会八百米第二，墨辞烟在终点递水",
+   "content": "我一路跟跑，最后一百米想超，腿一软没超成。冲过终点时墨辞烟已经在那儿等着，把半瓶矿泉水塞给我，瓶盖是拧开的。水是温的，他大概一直握在手里。田小满跑过来扶我走。我喝完才发现瓶身上有泥。",
+   "precision": "DAY",
+   "start": "2011-11-24",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "累",
+    "心跳"
+   ],
+   "participants": [
+    "BIO-PER-SOC-006",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-038",
+   "event_id": "BIO-EVT-SCH-046",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "山坡上的黄光",
+   "summary": "冬天放学天黑，爷爷打手电在村口等我",
+   "content": "冬天五点半天就黑透，山路没有路灯。爷爷的手电是装两节大电池的那种，光柱昏黄。他站在村口石桥边，看见我的影子就喊一声。有一天下雨，他披着塑料布站在那里，鞋上全是泥。远远看见那点黄光，我就知道可以跑起来了。",
+   "precision": "DAY",
+   "start": "2011-12-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "安心",
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-039",
+   "event_id": "BIO-EVT-SCH-047",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "那支钢笔",
+   "summary": "镇征文《我的家乡》得二等奖，奖品是笔记本和钢笔",
+   "content": "初稿我写了山、水、路，田老师说像导游词，让我写具体的人。第二稿我写了爷爷的手电、奶奶的酸菜坛子、雨天滑倒的水沟，第三稿她只改了几个标点。结果得了镇二等奖，奖品是一个笔记本和一支钢笔。那支钢笔我用到初中，笔尖摔弯过一次，爷爷用钳子给我扳直。",
+   "precision": "DAY",
+   "start": "2011-12-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "自豪",
+    "感动"
+   ],
+   "participants": [
+    "BIO-PER-SOC-004"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-040",
+   "event_id": "BIO-EVT-SCH-050",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "“你能考出去”",
+   "summary": "张老师说她能考出复兴镇",
+   "content": "补课的人都走了，张老师一边收教鞭一边问我以后想去哪所中学。我说不知道。他把粉笔盒盖上，说“你去考复兴中学，考进前几名，以后能去铜仁”。他锁门走了，我站在土坝子上，觉得远处山那边好像真的有个地方。",
+   "precision": "DAY",
+   "start": "2012-10-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 75,
+   "emotions": [
+    "震动",
+    "向往"
+   ],
+   "participants": [
+    "BIO-PER-SOC-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-041",
+   "event_id": "BIO-EVT-SCH-052",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "《手电光》",
+   "summary": "田老师让她上台读自己的作文",
+   "content": "作文写的是爷爷的手电。田老师说这篇不作范文念，让作者自己读。我站上讲台，声音一开始抖，后来稳了。读到“那点黄光在山坡上晃，像有人替我提着一盏灯”时，下面有女生在抹眼睛。我读完赶紧回座位，手心全是汗。",
+   "precision": "DAY",
+   "start": "2012-12-13",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "感动",
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-004"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-042",
+   "event_id": "BIO-EVT-SCH-054",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "最后一支冰棒",
+   "summary": "小学最后一个六一，李老师买冰棒",
+   "content": "土坝子上还是那块红布，表演的是低年级。我们六年级坐在最后一排，什么节目都没出。李老师从镇上买了一塑料袋冰棒，一人一支，说“你们长大了”。冰棒是橘子味的，化得快，我吃得满手甜水，吃到最后剩一根木棍也舍不得扔。",
+   "precision": "DAY",
+   "start": "2013-06-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 65,
+   "emotions": [
+    "怀旧",
+    "不舍"
+   ],
+   "participants": [
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-004",
+    "BIO-PER-SOC-033"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-043",
+   "event_id": "BIO-EVT-SCH-055",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "最后一届",
+   "summary": "镇上通知梅子小学秋天撤并",
+   "content": "通知贴在办公室门口，一张A4纸，盖着红章。王校长在课间把全校叫到土坝子念了一遍，说“你们是梅子小学最后一届，要争气”。有人哭了。我站在队伍里，抬头看那栋两层的砖楼，觉得它比平时矮。“最后一届”这四个字我念了好几遍。",
+   "precision": "DAY",
+   "start": "2013-06-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 75,
+   "emotions": [
+    "失落",
+    "郑重"
+   ],
+   "participants": [
+    "BIO-PER-SOC-001",
+    "BIO-PER-SOC-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-044",
+   "event_id": "BIO-EVT-SCH-056",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "老槐树下的合影",
+   "summary": "毕业照在操场边老槐树下拍",
+   "content": "照相的是镇上照相馆的师傅，扛着三脚架。张老师让大家站成两排，矮的在前，数了数空位说“何小敏那位置留着”。照片洗出来是彩色的，我站在第二排中间，李老师把手搭在我肩上。照片上我笑得有点僵，因为太阳晃眼，也因为知道这是最后一张。",
+   "precision": "DAY",
+   "start": "2013-06-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "不舍",
+    "郑重"
+   ],
+   "participants": [
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-004",
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-033"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-045",
+   "event_id": "BIO-EVT-SCH-057",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "走出校门没回头",
+   "summary": "小学毕业，老师送到校门口",
+   "content": "毕业那天老师在办公室给每人发了一本笔记本，封面印着“梅子小学2013届”。张老师在扉页上给我写“莫怕路远”。李老师专门从家里赶来，塞给我一包酸辣椒，说去镇上住校可以下饭。走出校门我回头看了一眼，李老师还站在土坝子边上。",
+   "precision": "DAY",
+   "start": "2013-06-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "不舍",
+    "难过"
+   ],
+   "participants": [
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-004",
+    "BIO-PER-SOC-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-046",
+   "event_id": "BIO-EVT-SCH-058",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "讲台边的一节课",
+   "summary": "和墨辞烟一起被罚站在讲台边",
+   "content": "张老师的课不许说话，墨辞烟跟后排说了句什么，被点到名站到讲台边。他站得笔直，眼睛却往我这边瞟。我憋不住笑出了声，张老师说“你也站过去”。两个人在讲台边站了一节课，下课后互相瞪了一眼。那一节课我根本不敢看他，怕一看就笑出声。",
+   "precision": "DAY",
+   "start": "2009-02-26",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "想笑",
+    "窘"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-003"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-047",
+   "event_id": "BIO-EVT-SCH-059",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "螃蟹夹手",
+   "summary": "水渠抓螃蟹，手指被夹肿",
+   "content": "水渠水很清，石头底下藏着螃蟹。墨辞烟教我从后面兜，我太急，直接抓正面，被夹住食指。疼得我眼泪都出来了，他掰开蟹钳把螃蟹扔回水里。第二天上学我的食指包着布条，田小满笑我“给螃蟹磕头”。可我还想再去抓。",
+   "precision": "DAY",
+   "start": "2010-04-22",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "疼",
+    "好玩"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-048",
+   "event_id": "BIO-EVT-SCH-060",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "一支有划痕的钢笔",
+   "summary": "毕业前墨辞烟送她一支旧钢笔",
+   "content": "放学走在山路上，他从书包侧兜掏出一支黑色钢笔，笔帽上有一道划痕，说“给你，你考得好”。我问他自己不用吗，他说他字丑，用圆珠笔就行。笔杆是凉的，我握在手里一路没松。走到村口石桥，两个人都没再说话，各回各家。那支笔我用了整个初中。",
+   "precision": "DAY",
+   "start": "2013-06-27",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "心动",
+    "慌"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-049",
+   "event_id": "BIO-EVT-SCH-061",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "红纸名单",
+   "summary": "到复兴中学报到，三个人都分在初一(3)班",
+   "content": "分班名单贴在墙上，红纸黑字，我在第三张纸上找到自己的名字。往下看，墨辞烟和田小满也在(3)班。冯老师站在教室门口点名，点完说“从今天起你们是中学生了”。我摸着新教室的课桌，桌面是新的，没有刻字，我舍不得往上写。",
+   "precision": "DAY",
+   "start": "2013-09-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "兴奋",
+    "紧张"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-050",
+   "event_id": "BIO-EVT-SCH-062",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "放学路上少了一个人",
+   "summary": "定下走读，墨辞烟住校",
+   "content": "开学第二周定下走读，我和田小满每天走四十分钟，墨辞烟住校。放学路上少了他，田小满话多，一路说，我就一路听。傍晚的山路很长，路边的庄稼被风吹得沙沙响。我有时候会回头看一眼学校的方向。",
+   "precision": "DAY",
+   "start": "2013-09-02",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "独立",
+    "有点空"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-051",
+   "event_id": "BIO-EVT-SCH-063",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "走廊上背《春》",
+   "summary": "早自习迟到，被罚站在教室门口背课文",
+   "content": "那天奶奶叫我晚了，我和田小满一路跑，到教学楼时铃声已经响过。冯老师抬手指了指门外，我站在走廊上背《春》，风从楼梯口灌进来。背到“小草偷偷地从土里钻出来”时，田小满在门后冲我做鬼脸。整栋楼的早读声像一片蜂子嗡嗡叫。",
+   "precision": "DAY",
+   "start": "2013-09-12",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "窘",
+    "不服气"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-052",
+   "event_id": "BIO-EVT-SCH-064",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "斜后方的发旋",
+   "summary": "排座时墨辞烟坐她斜后方",
+   "content": "开学排座，我按高矮站到第二排中间。墨辞烟这一年长个子，排到后面，坐我斜后方。我回头搬书时看见他趴在桌上睡觉，被路过的教导主任敲了一下桌子。我坐下来往后看了一眼，他正把脸埋在校服袖子里，只露出发旋。",
+   "precision": "DAY",
+   "start": "2013-09-03",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 52,
+   "emotions": [
+    "平淡",
+    "偷偷在意"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-053",
+   "event_id": "BIO-EVT-SCH-065",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "贴在黑板旁的排名表",
+   "summary": "初中第一次月考年级第十二名",
+   "content": "月考考五科，我数学118、语文109，英语只有71。冯老师把年级排名表贴在黑板旁边，我排第十二。下课后围了一堆人看，我挤进去找自己的名字，又找墨辞烟，他在三十多名。英语71分那一栏像根刺，我看了很久，没敢告诉奶奶。",
+   "precision": "DAY",
+   "start": "2013-10-11",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "不甘",
+    "压力"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-054",
+   "event_id": "BIO-EVT-SCH-066",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "磁带倒回第三遍",
+   "summary": "英语听力一句没听懂",
+   "content": "吴老师放听力磁带，音量小，还带杂音。她放一句停一句让大家跟读，我只听见“am”“is”“are”几个词，剩下的像一串连在一起的声音。老师问我听懂没有，我点头，其实手心在出汗。回家路上我一直在心里念那句“Where are you from”。",
+   "precision": "DAY",
+   "start": "2013-11-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "着急",
+    "自卑"
+   ],
+   "participants": [
+    "BIO-PER-SOC-011"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-055",
+   "event_id": "BIO-EVT-SCH-067",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "奶奶的布鞋",
+   "summary": "期中家长会，奶奶走山路来开会",
+   "content": "家长会开在教室里，家长坐自己孩子的位置。奶奶不识字，把我的名字指给冯老师看。冯老师夸我数学好，英语要补。奶奶回家路上一句话没说，到家从坛子里摸出两个咸蛋，说“老师说你好”。她进教室前在门口蹭了很久的泥。",
+   "precision": "DAY",
+   "start": "2013-11-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "心疼",
+    "暗暗使劲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-056",
+   "event_id": "BIO-EVT-SCH-068",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "水泥跑道",
+   "summary": "初中校运会八百米第五",
+   "content": "操场是水泥地，跑起来打滑。我起跑冲太猛，第三圈掉速，被两个人超过。墨辞烟站在跑道边喊“最后一百米”，我咬牙追回来一个。跑完趴在膝盖上喘，田小满拿我的校服给我扇风。我听见他的声音压过所有人，没敢抬头。",
+   "precision": "DAY",
+   "start": "2013-11-21",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "累",
+    "丢脸"
+   ],
+   "participants": [
+    "BIO-PER-SOC-016",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-057",
+   "event_id": "BIO-EVT-SCH-069",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "天黑前要过完水渠",
+   "summary": "冬天走读，天黑前必须过水渠那段路",
+   "content": "水渠那段路没有人家，两面是坡。奶奶每天在院坝边上望，看不见就着急。我们放学不敢耽搁，书包背着跑，过了水渠才敢慢慢走。天黑了以后水渠的水声变得特别大，像有人在后面跟着。有次田小满蹲下系鞋带，我走了十几米才发现。",
+   "precision": "DAY",
+   "start": "2013-12-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "怕",
+    "着急"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-058",
+   "event_id": "BIO-EVT-SCH-070",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "把数字念给邻居听",
+   "summary": "初一上期末年级第八",
+   "content": "期末五科，我数学满分120，英语82。冯老师在评语里写“进步明显，注意均衡”。我把成绩单带回家，爷爷把数字念给来串门的邻居听。那个寒假我给自己定了每天背十个单词的计划，本子第一页写着“英语”。我把“英语82”看了很多遍。",
+   "precision": "DAY",
+   "start": "2014-01-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "满足",
+    "干劲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-059",
+   "event_id": "BIO-EVT-SCH-072",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "糊味的面",
+   "summary": "春游去镇外河滩野炊",
+   "content": "河滩上全是鹅卵石，男生搬石头垒灶，女生洗菜。杨春燕带了家里的腊肠，切得厚薄不匀。墨辞烟生火生了半天，烟往我这边吹，熏得我眼泪直流。煮出来的面糊了底，冯老师吃了两口说“味道可以”。那锅面糊味很重，可大家抢着吃。",
+   "precision": "DAY",
+   "start": "2014-03-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "开心",
+    "放松"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-034",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-060",
+   "event_id": "BIO-EVT-SCH-073",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "红笔圈起来的90",
+   "summary": "初一下月考升到第六，英语过90",
+   "content": "这次英语90分，是全班第三。吴老师在讲台上念分数时，我坐得笔直。冯老师把排名表贴出来，第六。放学路上我告诉田小满，她说“你以后是不是要去铜仁”。我没接话。90分我在本子上用红笔圈起来，圈了很久。",
+   "precision": "DAY",
+   "start": "2014-04-18",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "得意",
+    "信心"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-061",
+   "event_id": "BIO-EVT-SCH-074",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "水渠边的秘密",
+   "summary": "田小满告诉她喜欢隔壁班男生",
+   "content": "放学在水渠边，田小满突然停下来，说“我跟你说个事，你不准笑”。她说的是隔壁班那个经常在篮球场打球的男生，给过她一瓶汽水。我听完没笑，问了几句，她就红了脸。我们拉勾，说谁讲出去谁是小狗。她平时凶得很，那天脸红的样子我记了很久。",
+   "precision": "DAY",
+   "start": "2014-05-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "好奇",
+    "被信任"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-062",
+   "event_id": "BIO-EVT-SCH-075",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "把米看成了厘米",
+   "summary": "初一期末数学失手，暑假留校补课",
+   "content": "数学最后一道大题我把“厘米”看成了“米”，扣了12分。冯老师没批评，只在卷子上圈出错处。暑假学校组织补课两周，吴老师专门给几个英语弱的学生加课。我每天走读，中午在教室趴着睡，电扇转着，蝉在窗外叫。",
+   "precision": "DAY",
+   "start": "2014-07-04",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "懊恼",
+    "沉住气"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-011"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-063",
+   "event_id": "BIO-EVT-SCH-076",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "新被子装进蛇皮袋",
+   "summary": "决定初二住校，在家练叠被子",
+   "content": "从家到学校走四十分钟，冬天太遭罪。我跟爷爷奶奶商量，爷爷抽了半天烟，说“住就住，钱我出”。暑假我在家练叠被子，奶奶把仅有的一床新被子装进蛇皮袋，又塞了一个塑料桶和一把锁。她说“住校要自己叠，莫让人笑”。",
+   "precision": "DAY",
+   "start": "2014-08-25",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "期待",
+    "不安"
+   ],
+   "participants": [],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-064",
+   "event_id": "BIO-EVT-SCH-077",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "一翻身就响的铁架床",
+   "summary": "初二搬进女生宿舍八人间",
+   "content": "宿舍是旧教室改的，靠墙四张铁架床，中间一条过道。我的床位是进门右手下铺，箱子放在床底。晚上八个人挤在水池边洗脸，热水要自己提。熄灯后有人讲鬼故事，我捂着被子不敢露头。铁架床一动就响，我翻身都要先停一下。",
+   "precision": "DAY",
+   "start": "2014-09-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "新鲜",
+    "想家"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-065",
+   "event_id": "BIO-EVT-SCH-078",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "铁皮小船",
+   "summary": "物理第一课，安老师问铁块为什么沉",
+   "content": "安老师抱着一个装满水的玻璃缸和一艘铁皮小船进教室，把船放上去，船浮着，又把铁块扔进去，铁块沉底。他问为什么，没人答。他在黑板上写“密度”两个字，说“你们从今天起要想为什么”。那艘铁皮船是他自己焊的，焊点很难看，可它真的浮着。",
+   "precision": "DAY",
+   "start": "2014-09-04",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "好奇",
+    "跟不上"
+   ],
+   "participants": [
+    "BIO-PER-SOC-012"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-066",
+   "event_id": "BIO-EVT-SCH-079",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "58分",
+   "summary": "物理第一次不及格，全班倒数第十",
+   "content": "卷子发下来，红笔写的58分，是我上学以来最低的分。安老师没有骂，只写了“公式记住了，题没读懂”。我盯着卷子看了两节课，回家路上把错题抄在硬纸片上。那天晚上宿舍熄灯后，我打手电在被子里又看了一遍。我把卷子折起来，没敢让人看见。",
+   "precision": "DAY",
+   "start": "2014-10-16",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "沮丧",
+    "不服"
+   ],
+   "participants": [
+    "BIO-PER-SOC-012"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-067",
+   "event_id": "BIO-EVT-SCH-080",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "草稿纸上的受力图",
+   "summary": "晚自习后排找墨辞烟讲物理",
+   "content": "我抱着卷子挪到他旁边，他先是笑，后来拿铅笔在草稿纸上画斜面上的方块。一边画一边说“你把它当成要往下滑的东西”。晚自习下了他还没讲完，两个人留在教室里。教室的灯关了一半，他低头画图，睫毛在眼睛下面投了一块阴影，我看了两秒就赶紧看题。",
+   "precision": "DAY",
+   "start": "2014-10-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "安心",
+    "心跳"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-068",
+   "event_id": "BIO-EVT-SCH-081",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "我妈说要给我买鞋",
+   "summary": "第二次月考回到年级第五，物理71分",
+   "content": "71分不算高，但比58分让我晚上睡得着。冯老师在班上念进步名单，念到我时停了一下，说“这个娃会自己想办法”。那天我给爸妈打电话，第一次主动说了成绩。我妈说“你爸听见了，他说要给你买双鞋”，我一下就笑了。",
+   "precision": "DAY",
+   "start": "2014-10-24",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "开心",
+    "踏实"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-069",
+   "event_id": "BIO-EVT-SCH-082",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "擦过的桌肚",
+   "summary": "调座位后和墨辞烟成了同桌",
+   "content": "新座位表写在黑板上，第三组第四排。我抱着书走过去，墨辞烟已经把她的桌肚擦了一遍。坐下后他把自己的物理笔记推过来，说“以后有不懂的直接问”。我一节课没敢大动作，连翻书都放轻。他的桌子靠窗，我在里面，进出要让他起身，他每次都先说“慢点”。",
+   "precision": "DAY",
+   "start": "2014-11-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "紧张",
+    "偷偷高兴"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-070",
+   "event_id": "BIO-EVT-SCH-083",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "跑调的《隐形的翅膀》",
+   "summary": "元旦晚会唱歌跑调",
+   "content": "教室里的桌子围成一圈，杨春燕带了瓜子。有人起哄让我唱歌，我推不掉，唱了半首《隐形的翅膀》，高音上不去，破了音。田小满笑得趴在桌上，墨辞烟没笑，还递给我一颗糖。糖是橘子味的，我含着它，觉得跑调也没那么丢人。",
+   "precision": "DAY",
+   "start": "2014-12-30",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "窘",
+    "开心"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-034",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-071",
+   "event_id": "BIO-EVT-SCH-084",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "一罐猪油",
+   "summary": "冬天宿舍热水不够，手背长冻疮",
+   "content": "宿舍楼下只有一个热水龙头，六点后排队要二十分钟。我常省下热水洗脚，洗脸就用冷水。手背冻得开裂，写字时笔杆硌得疼。田小满从家里带来一罐猪油，让我晚上抹。猪油抹在手上油亮亮的，被子里一股荤味，可确实不那么疼了。",
+   "precision": "DAY",
+   "start": "2014-12-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 48,
+   "emotions": [
+    "难受",
+    "忍耐"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-072",
+   "event_id": "BIO-EVT-SCH-085",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "他身上的烟味",
+   "summary": "发现墨辞烟下午逃课去网吧",
+   "content": "那天下午第一节课，我旁边的位子空着。问了后排，说他和陈军中午翻后墙出去了。晚自习前他回来，校服上有一股烟味。我问他去哪了，他说“没去哪”。他坐回来时我想说什么，最后只把他的笔记推了回去。",
+   "precision": "DAY",
+   "start": "2014-12-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "担心",
+    "生气"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-038"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-073",
+   "event_id": "BIO-EVT-SCH-086",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "“莫带坏别人”",
+   "summary": "初二下开学，他的成绩掉到四十多名",
+   "content": "开学考试他数学只考了68分。冯老师把他叫到办公室，回来时他脸色不好。我问他老师说什么，他说“让我莫带坏别人”。那几天他上课趴着，笔记记得稀稀拉拉。我把他的笔记借来补全，他看见了没说什么。他趴在桌上时后颈晒得比脸黑，我忽然觉得他有点陌生。",
+   "precision": "DAY",
+   "start": "2015-02-25",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "担心",
+    "无力"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-074",
+   "event_id": "BIO-EVT-SCH-087",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "被他摔掉的笔",
+   "summary": "她劝他去上课，他把笔摔了",
+   "content": "晚自习前我在楼梯口堵住他，说“你再这样中考考哪样”。他先是沉默，后来把手里那支圆珠笔往桌上一摔，说“我考哪样关你哪样事”。笔弹到地上滚到讲台底下，我没去捡。我只看他走出教室的背影，眼睛一下就热了。第二天他捡了支新的笔放在我桌上。",
+   "precision": "DAY",
+   "start": "2015-03-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "委屈",
+    "气"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-075",
+   "event_id": "BIO-EVT-SCH-088",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "院墙外的鸡叫",
+   "summary": "听说墨辞烟被他爸吊在房梁上打",
+   "content": "田小满是从她妈那里听来的，说那天下午村里都听见叫声，他爸用麻绳把他吊在房梁上，用竹条抽，抽到后来人不叫了。我听完手是凉的，饭也没吃，跑到他家院墙外站了一会儿。院门关着，里面只有鸡叫，别的什么也听不见。我腿是软的。",
+   "precision": "DAY",
+   "start": "2015-04-18",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 88,
+   "emotions": [
+    "惊惧",
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-076",
+   "event_id": "BIO-EVT-SCH-089",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "石膏上的“早”字",
+   "summary": "去镇卫生院看他，右手打了石膏",
+   "content": "卫生院在镇街东头，病房里三张床，他靠窗那张。右胳膊从手腕到手肘都裹着白石膏，用绷带吊在脖子上。我站在床边问他疼不疼，他说“不疼，就是字写不成了”。石膏上有人用圆珠笔写了“早”字，是他自己写的，歪得厉害。我把练习册放在床头。",
+   "precision": "DAY",
+   "start": "2015-04-19",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "心疼",
+    "手足无措"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-038"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-077",
+   "event_id": "BIO-EVT-SCH-090",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "蓝色的手指",
+   "summary": "开始每天给他抄两份笔记",
+   "content": "复写纸垫在本子下面，抄的时候要用力，字才能透到第二页。语文、数学、物理、英语，一节课一份。抄到第三天手指关节酸得握不住笔，我就换左手扶本子。他坐在旁边看我抄，有时候用左手笨拙地在我的本子上画个很小的勾。抄完一节课，我的小指侧面全是蓝的。",
+   "precision": "DAY",
+   "start": "2015-04-21",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "心甘情愿",
+    "累"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-078",
+   "event_id": "BIO-EVT-SCH-091",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "歪扭的“谢了”",
+   "summary": "石膏拆了，他只能用两根手指夹笔",
+   "content": "拆了石膏的手指细了一圈，关节有点僵。他试着用食指和中指夹笔，写出来的字像小学生。他把草稿纸推给我看，上面歪歪扭扭写着“谢了”两个字，写得很大，占了两行。那两个字丑得很，我把纸折起来夹在语文书里，一直留着。",
+   "precision": "DAY",
+   "start": "2015-05-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "心酸",
+    "暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-079",
+   "event_id": "BIO-EVT-SCH-092",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "院坝里的板凳",
+   "summary": "冯老师骑摩托到贾村村家访",
+   "content": "那天下午摩托声从坡下上来，爷爷正在劈柴。冯老师拎着一袋橘子进门，坐在小板凳上和爷爷说话，先说我成绩稳，再说铜仁一中的事。爷爷一直搓手，说“屋里条件差”。冯老师说“成绩好，钱的事可以想办法”。他走的时候天快黑了，爷爷站在院坝边看摩托灯下山很久。",
+   "precision": "DAY",
+   "start": "2015-05-16",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "被看重",
+    "压力"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-080",
+   "event_id": "BIO-EVT-SCH-093",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "凉凉的团徽",
+   "summary": "五四入团，在镇上礼堂宣誓",
+   "content": "仪式在镇政府礼堂，台上挂着团旗。念誓词的时候我跟着念，念到“为共产主义事业而奋斗”时声音有点不稳。冯老师在台下点头。回来路上周敏走在我旁边，两个人一前一后，谁也没说话。团徽别在胸口，是金属的，凉凉的，我一路用手按着。",
+   "precision": "DAY",
+   "start": "2015-05-04",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "郑重",
+    "自豪"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-035"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-081",
+   "event_id": "BIO-EVT-SCH-094",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "红榜找了两遍",
+   "summary": "初二期末她年级第二，他掉到三十八名",
+   "content": "成绩单贴出来那天，我先找自己的名字，第二。再往下找，找了两遍才在三十八名看见他。他从教室后门进来，看见我站在榜前，笑了一下，说“你厉害”。他没笑到眼睛里。我那天晚上翻来覆去睡不着。",
+   "precision": "DAY",
+   "start": "2015-07-03",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "高兴",
+    "难过"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-082",
+   "event_id": "BIO-EVT-SCH-096",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "三分",
+   "summary": "初三第一次月考第二，和周敏只差三分",
+   "content": "成绩出来那天，周敏从我的桌边过，脚步慢了一下。我低头数自己的错题，三分是数学最后一道大题的步骤分。冯老师把两个人的卷子都看了，说“你们俩的问题不一样”。那天晚上我把步骤重新写了一遍。三分这个数字像一根线横在我和她中间。",
+   "precision": "DAY",
+   "start": "2015-10-09",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "不服气",
+    "清醒"
+   ],
+   "participants": [
+    "BIO-PER-SOC-035",
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-083",
+   "event_id": "BIO-EVT-SCH-097",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "那一句谎话",
+   "summary": "他翻墙去网吧被查，她替他遮掩",
+   "content": "下午第一节课冯老师点名，点到他时停了一下，问同桌他哪去了。我站起来说他早上说头晕，在宿舍躺着。冯老师看了我两秒，问“你确定”。我点头。下课我去宿舍找他，他不在，直到晚饭前才从后墙翻进来，裤脚上全是泥。我撒谎时手心全是汗。",
+   "precision": "DAY",
+   "start": "2015-10-22",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "心虚",
+    "纠结"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-038"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-084",
+   "event_id": "BIO-EVT-SCH-098",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "硬壳错题本",
+   "summary": "和周敏因为一本错题本闹翻",
+   "content": "周敏的错题本是硬壳的，写着“数学”两个字。那天本子找不到了，后排一个男生说看见我课间在她桌边站过。周敏直接走到我面前问，我觉得被冤枉，声音也大了。两人在教室里对着吵，冯老师进来才停。她眼睛红了，我心里也难受，可就是不肯先低头。",
+   "precision": "DAY",
+   "start": "2015-11-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "委屈",
+    "火"
+   ],
+   "participants": [
+    "BIO-PER-SOC-035"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-085",
+   "event_id": "BIO-EVT-SCH-099",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "粘了胶带的单词表",
+   "summary": "英语单词比赛拿了年级第一",
+   "content": "比赛在阶梯教室，一百个单词，二十分钟。我把单词表抄在硬纸片上，走路背、排队背、睡前背。成绩出来我第一，周敏第三。吴老师在班上念成绩时声音都大了些，说“你们看，肯背就有用”。单词表最后被我翻成了两半，用胶带粘回去的。",
+   "precision": "DAY",
+   "start": "2015-11-19",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "痛快",
+    "得意"
+   ],
+   "participants": [
+    "BIO-PER-SOC-011",
+    "BIO-PER-SOC-035"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-086",
+   "event_id": "BIO-EVT-SCH-100",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "操场角落的跳绳",
+   "summary": "体育中考前每天清晨加练",
+   "content": "天没亮操场上的白雾还没散，田老师就吹哨集合。八百米跑两圈，跳绳一分钟三组，实心球在沙坑边扔。我跳绳总绊脚，被他单独留下来练。墨辞烟跳绳也差，两个人在操场角落甩绳子，被田老师说“你们俩是一对活宝”。跳到最后手腕发麻。",
+   "precision": "DAY",
+   "start": "2015-11-26",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "累",
+    "不服输"
+   ],
+   "participants": [
+    "BIO-PER-SOC-016",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-087",
+   "event_id": "BIO-EVT-SCH-101",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "挤在一床被子里的脚",
+   "summary": "跨年夜宿舍里说以后的打算",
+   "content": "学校破例让住校生看元旦晚会，电视搬到食堂，人多得站不下。我们仨提前回宿舍，挤在一张床上吃瓜子。田小满说想去贵阳，杨春燕说想读幼师，我说想考铜仁一中。说到墨辞烟，三个人都不说了。窗外的烟花声很远，我们的脚在一床被子里，都还是凉的。",
+   "precision": "DAY",
+   "start": "2015-12-31",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "温暖",
+    "茫然"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-034"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-088",
+   "event_id": "BIO-EVT-SCH-102",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "裹着袖子的水瓶",
+   "summary": "她发烧上课，他把药放在桌肚里",
+   "content": "第二节课我头昏得抬不起来，趴在桌上。下课时桌肚里多了一板银翘片和一瓶用矿泉水瓶装的热水，瓶身裹着校服袖子防烫。我抬头看旁边，他在假装看窗外。我没说话，把药吃了，水是温的。我知道他是算着时间从开水房拎回来的。",
+   "precision": "DAY",
+   "start": "2015-12-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "感动",
+    "心慌"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-089",
+   "event_id": "BIO-EVT-SCH-104",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "楼梯口的半小时",
+   "summary": "和周敏冷战四个月后和解",
+   "content": "那天放学，周敏在楼梯口拦住我，说“你那个错题本借我看一下”。我愣了一下，把本子递过去。她翻了几页，说“你整理得比我好”。两人就站在楼梯口说了半小时，从错题说到志愿。最后她说“那天是我太急”，我说“我也有问题”。风吹得卷子角翻起来。",
+   "precision": "DAY",
+   "start": "2016-03-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "释然",
+    "暖"
+   ],
+   "participants": [
+    "BIO-PER-SOC-035"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-090",
+   "event_id": "BIO-EVT-SCH-105",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "第一次踩塑胶跑道",
+   "summary": "体育中考在县城考点",
+   "content": "考点在县城一所中学，跑道是塑胶的，我第一次踩上去觉得弹。田老师在围栏外喊，我咬着前面一个女生的背跑，最后一百米超过去。跳绳时手一抖掉了一次，赶紧捡起来继续。跑完才发现自己一直咬着牙，塑胶跑道踩上去软软的。",
+   "precision": "DAY",
+   "start": "2016-04-16",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "专注",
+    "释然"
+   ],
+   "participants": [
+    "BIO-PER-SOC-016",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-091",
+   "event_id": "BIO-EVT-SCH-106",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "志愿表上的歪字",
+   "summary": "填志愿，她写铜仁一中，他写贵阳女子学院",
+   "content": "志愿表是油印的，冯老师一个一个讲怎么填。我第一志愿填铜仁一中。墨辞烟坐在我旁边，写得很慢，字被他的右手拖着走。我瞟了一眼，看见“贵阳女子学院”几个字。我问他“你确定”，他说“我考不上高中”，然后低头继续写。那天教室很吵，又很静。",
+   "precision": "DAY",
+   "start": "2016-05-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "难过",
+    "无力"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-092",
+   "event_id": "BIO-EVT-SCH-107",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "袖子上的名字",
+   "summary": "毕业照和校服上的签名",
+   "content": "拍照那天要求统一穿校服，我的校服洗得发白，袖口短了一截。师傅喊“一、二、三”，我笑了一下。散场时大家互相在校服上签名，墨辞烟用左手在我的袖子上写了名字，写得很大。那个名字我穿了一整个夏天都没洗，后来校服小了才收起来。",
+   "precision": "DAY",
+   "start": "2016-06-16",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "不舍",
+    "慌"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-035"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-093",
+   "event_id": "BIO-EVT-SCH-108",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "考场门口的抱",
+   "summary": "中考在德江县城考了两天",
+   "content": "学校包车送考，一路盘山。旅馆在考点对面，四人一间，床单有肥皂味。第一场语文作文我写了爷爷的手电，收卷时手抖。第二天数学最后一道大题我只写了两问。考完最后一科，我把笔袋收好，忽然不知道该干什么，就在校门口站着。田小满过来，我们抱了一下。",
+   "precision": "DAY",
+   "start": "2016-06-17",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "紧张",
+    "空"
+   ],
+   "participants": [
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-094",
+   "event_id": "BIO-EVT-SCH-109",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "一闪一闪的灯管",
+   "summary": "毕业晚会全班唱《朋友》",
+   "content": "桌子围成一圈，瓜子花生摆在讲台上，灯管坏了一半，教室昏黄。唱到“朋友一生一起走”时，田小满先哭的，后来好几个女生跟着哭。我没哭，只是把手里的瓜子一直剥。墨辞烟坐在我斜对面，一直没唱歌，灯管一闪一闪，我看见他的嘴在动，却听不见他唱。",
+   "precision": "DAY",
+   "start": "2016-06-19",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "难过",
+    "舍不得"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-034",
+    "BIO-PER-SOC-035"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-095",
+   "event_id": "BIO-EVT-SCH-110",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "谁也没挥手",
+   "summary": "毕业那天在校门口分开",
+   "content": "中午我要去赶去铜仁的班车，他要去坐贵阳的车。走到校门口，他说“到了给我发个消息”，我说好。他说“那我走了”，背着一个旧书包往镇东头走。我站了一会儿，转身去车站。走了很远我回头，他也在回头，我们都没挥手。",
+   "precision": "DAY",
+   "start": "2016-06-20",
+   "end": null,
+   "clarity": "PRECISE",
+   "importance": 90,
+   "emotions": [
+    "空",
+    "难过",
+    "心照不宣"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-096",
+   "event_id": "BIO-EVT-SCH-170",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "被念了一半的纸条",
+   "summary": "张恒扔来的纸条被冯老师念了一半",
+   "content": "纸条从后桌飞过来，折成一小块，落在我的练习册上。我还没打开，冯老师已经走到过道里弯腰捡了起来。他展开念“物理作业借我抄，我请你吃冰棍”，念到一半停住，看了张恒一眼。全班笑起来，我低着头，耳朵烫得厉害。那张纸条被冯老师夹进了教案本，我一直不知道后半句写了什么。",
+   "precision": "DAY",
+   "start": "2014-10-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "窘",
+    "气"
+   ],
+   "participants": [
+    "BIO-PER-SOC-036",
+    "BIO-PER-SOC-009"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-097",
+   "event_id": "BIO-EVT-SCH-171",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "小卖部那通电话",
+   "summary": "中考成绩出来，冯老师打电话到小卖部",
+   "content": "小卖部老板跑来喊“冯老师找你”，我跑到小卖部，话筒还是热的。冯老师在电话里说总分多少、全县排多少，说“铜仁一中稳了”。爷爷站在旁边听不见，只盯着我的脸。挂了电话我告诉他，他把手里那根旱烟按灭在门槛上，说“要得要得”。小卖部的风扇在头顶转，我握话筒的手有点抖。",
+   "precision": "DAY",
+   "start": "2016-07-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "激动",
+    "不真实"
+   ],
+   "participants": [
+    "BIO-PER-SOC-009",
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-098",
+   "event_id": "BIO-EVT-SCH-172",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "爷爷摸过的红信封",
+   "summary": "铜仁一中录取通知书寄到镇上邮局",
+   "content": "通知书是大红色的信封，上面印着铜仁一中的校徽。邮局的人说要本人签字，我签了自己的名字，手有点抖。爷爷把信封夹在腋下，骑摩托回来时开得特别慢。到家他把通知书摊在堂屋的桌上，叫奶奶来看，两个人都不识字，只一个字一个字地摸。那个红信封后来被爷爷压在户口本下面。",
+   "precision": "DAY",
+   "start": "2016-07-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "骄傲",
+    "踏实"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-099",
+   "event_id": "BIO-EVT-SCH-173",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "漏了气的旧篮球",
+   "summary": "罗小兵辍学去佛山前把旧篮球留给她",
+   "content": "他走的那天是星期四，下午最后一节课把课桌里的东西收进一个编织袋。临走前把一只旧篮球放在我桌角，球面上用圆珠笔描着“复中”两个字。他说“我到佛山帮你看看你爸妈”，我不知道说什么，只把攒的一小袋水果糖塞给他。第二天他的位子就空了。那只篮球我拿回家放在床底，后来漏了气，也没舍得扔。",
+   "precision": "DAY",
+   "start": "2015-12-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "难过",
+    "说不出的空"
+   ],
+   "participants": [
+    "BIO-PER-SOC-037",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-100",
+   "event_id": "BIO-EVT-SCH-111",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "校门口不敢进",
+   "summary": "爷爷送她到铜仁一中报到",
+   "content": "五点半从大顶组出发，爷爷挑着蛇皮袋，里面是被子、塑料桶、搪瓷缸和一双新球鞋。到德江县城转车，再坐三个半小时到铜仁，我晕车吐了两回。校门口挂着红横幅，人来人往，爷爷把蛇皮袋往肩上又提了提。我抬头看见“铜仁一中”四个字，腿有点软，忽然不敢往里走。",
+   "precision": "DAY",
+   "start": "2016-08-21",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "紧张",
+    "兴奋",
+    "心疼爷爷"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-101",
+   "event_id": "BIO-EVT-SCH-112",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "楼梯口没回头的人",
+   "summary": "住进女生宿舍八人间上铺",
+   "content": "宿舍在操场东边三楼，八人间，四张铁架床，靠墙一排铁皮柜。我分到靠窗上铺，爬上去要踩两格梯子。下铺的女生正在铺床，回头说她叫黎晓雨，家在市里开粉店。爷爷在门口站了一会儿才走，走的时候在楼梯口回头看了一眼，我挥手，他没看见。",
+   "precision": "DAY",
+   "start": "2016-08-21",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "新鲜",
+    "想家"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-102",
+   "event_id": "BIO-EVT-SCH-114",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "鼻梁上掉皮",
+   "summary": "军训一周晒脱了一层皮",
+   "content": "教官是部队来的，喊口令像放炮。我站军姿站到腿抖，白球鞋里全是汗。中午回宿舍，黎晓雨把湿毛巾往脸上一盖就睡着了。最后一天会操，我们连拿了三等奖，教官敬礼时我忽然有点想哭。晚上洗脸，毛巾一擦，鼻梁上掉下一层皮。",
+   "precision": "DAY",
+   "start": "2016-08-25",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "累",
+    "集体感"
+   ],
+   "participants": [
+    "BIO-PER-SOC-027",
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-103",
+   "event_id": "BIO-EVT-SCH-115",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "台阶上的爷爷",
+   "summary": "国庆独自坐班车回德江",
+   "content": "铜仁到德江的班车一天几趟，我提前一天买了票。车上挤，我抱着书包坐靠窗位，过盘山路时吐了一次。到德江汽车站已经下午两点，爷爷坐在站门口的水泥台阶上，脚边放着一个装着鸡蛋的网兜。我在车上一直算还有几公里，看见他时忽然觉得那三个小时不算什么。",
+   "precision": "DAY",
+   "start": "2016-10-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "归心似箭",
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-104",
+   "event_id": "BIO-EVT-SCH-116",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "数了两遍的排名",
+   "summary": "第一次月考年级六百多名",
+   "content": "成绩单贴在年级办公室外的公告栏上，密密麻麻几百个名字。我从上往下找了很久，在很靠后的地方看见自己。数学61分，物理54分。班里同学大多是市里、县城来的，有人第一次月考就考满分。我把卷子塞进抽屉，从红纸最上面数到我那一行，数了两遍。",
+   "precision": "DAY",
+   "start": "2016-10-14",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "懵",
+    "羞",
+    "慌"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-105",
+   "event_id": "BIO-EVT-SCH-117",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "阳台上的外套",
+   "summary": "月考后躲在阳台哭，给家里打电话只说还好",
+   "content": "宿舍十点半熄灯，我端着洗脸盆去阳台，蹲在角落里哭。黎晓雨出来晾衣服，看见了也没问，只把一件外套披在我身上。后来我用小卖部的电话打回家，爷爷问考得怎样，我说“还行”。挂了电话我在宿舍楼下站了一会儿。我不想让他知道。",
+   "precision": "DAY",
+   "start": "2016-10-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "委屈",
+    "孤独"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-106",
+   "event_id": "BIO-EVT-SCH-118",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "床头的硬卡纸",
+   "summary": "给自己定了一张时间表",
+   "content": "时间表写在一张硬卡纸上，贴在床头：五点半起床，五点五十到教室，中午在教室趴二十分钟，晚自习后留二十分钟补数学。严老师看见我一个人留在教室，问了句“你哪个班的”，第二天给我找了两本旧习题集。卡纸被宿舍的潮气弄得卷了边，我用饭粒把它粘在墙上。",
+   "precision": "DAY",
+   "start": "2016-10-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "决心",
+    "咬牙"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-107",
+   "event_id": "BIO-EVT-SCH-120",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "被收走的老人机",
+   "summary": "老人机被教导主任没收",
+   "content": "那部老人机是爷爷买的，只能打电话发短信。我怕家里有事找不到我，就一直揣在兜里。那天早上麻主任站在校门口，一个一个捏学生的口袋，捏到我的。我把手机交出去，登记名字时手有点抖。周末领回来时，手机壳被擦得很干净。",
+   "precision": "DAY",
+   "start": "2016-12-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "心虚",
+    "不安"
+   ],
+   "participants": [
+    "BIO-PER-SOC-028",
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-108",
+   "event_id": "BIO-EVT-SCH-121",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "半首日语歌",
+   "summary": "元旦晚会唱跑调的日语歌",
+   "content": "谭佳负责排节目，起哄让我出个节目。我那时刚看过动画片的碟片，学了半首日语歌，歌词背了两天。唱到一半忘词，干脆哼过去。黎晓雨在下面拍手拍得最响。日语歌词我一句都不知道什么意思，只记得调子，紧张得手一直攥着衣角。",
+   "precision": "DAY",
+   "start": "2016-12-30",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "窘",
+    "开心"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-042"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-109",
+   "event_id": "BIO-EVT-SCH-122",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "92分",
+   "summary": "高一期末进步到年级三百名",
+   "content": "成绩单上数学92分，我自己先看了三遍。龙老师在评语里写“安静、能吃苦，进步大”。我给家里打电话，爷爷听完沉默了一会儿，说“钱够不够”。那个寒假我带回三本习题册，在灶房边烤火边做。数学92分离及格线不远了，可我知道那是一题一题抠出来的。",
+   "precision": "DAY",
+   "start": "2017-01-14",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "欣慰",
+    "干劲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-018"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-110",
+   "event_id": "BIO-EVT-SCH-124",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "床头的单词卡片",
+   "summary": "月考一百八十名，英语拖后腿",
+   "content": "英语120分的卷子我考了94，石老师把卷子单独抽出来，说“听力全错在最后两道，单词量不够”。我回去把课本后面的单词表撕下来揣在兜里，黎晓雨教我把单词写成小卡片贴在床头。晚上翻身能看见，睡不着就背两个。",
+   "precision": "DAY",
+   "start": "2017-03-25",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "着急",
+    "有计划"
+   ],
+   "participants": [
+    "BIO-PER-SOC-020",
+    "BIO-PER-SOC-044"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-111",
+   "event_id": "BIO-EVT-SCH-125",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "锦江的水",
+   "summary": "全班去锦江边远足",
+   "content": "四月天气好，队伍沿着锦江走，江面上有挖沙船。黎晓雨带了一包自家粉店的卤蛋，分给大家。走到一处河滩，我脱了鞋踩水，水凉得脚趾发麻。回程下起小雨，全班挤在公交车里唱歌。锦江的水比贾村河宽多了，我站在河边想，原来铜仁是这个样子。",
+   "precision": "DAY",
+   "start": "2017-04-08",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "放松",
+    "开阔"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040",
+    "BIO-PER-SOC-042"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-112",
+   "event_id": "BIO-EVT-SCH-126",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "折成心形的信",
+   "summary": "隔壁班男生递来表白信，她折回去还给人家",
+   "content": "信是晚自习后塞进我书桌的，折成心形，里面写了两页。我看完脸红，第二天找到递信的人，把信原样还回去，说“我现在只想读书”。黎晓雨知道后笑了一晚上。我把这件事在QQ上跟墨辞烟说了一句，他回了个“哦”。那个“哦”字我看了一遍就关了手机。",
+   "precision": "DAY",
+   "start": "2017-04-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "窘",
+    "心乱"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-113",
+   "event_id": "BIO-EVT-SCH-127",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "被子里的绿光",
+   "summary": "QQ上问他职校学什么，他回“打字”",
+   "content": "宿舍熄灯后我躲在被子里用老人机登QQ，他的头像是默认的，昵称还是初中那个。我问“你们学校学哪样”，过了二十分钟才回：“打电脑，学打字。”我又问右手行不行，他说“两根指头，打得慢”。我盯着绿光屏，打了几个字又删掉，最后只回了一个“哦”。",
+   "precision": "DAY",
+   "start": "2017-05-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "牵挂",
+    "无力"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-114",
+   "event_id": "BIO-EVT-SCH-128",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "红榜第一行",
+   "summary": "校征文拿了一等奖",
+   "content": "龙老师把征文题目写在黑板上，我写了那条泥路、爷爷的手电、雨天滑倒的水沟。写完自己读了一遍，觉得太土，交上去没抱希望。一周后红榜贴出来，我的名字在第一行。龙老师把我叫到办公室，说“你写的东西有真东西”。我站在榜前看了很久。",
+   "precision": "DAY",
+   "start": "2017-05-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "意外",
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-018"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-115",
+   "event_id": "BIO-EVT-SCH-129",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "填“理科”那两个字",
+   "summary": "文理分科，她选了理科",
+   "content": "分科表发下来，我犹豫了三天。文科我语文好，理科我数学好。我想去更远的地方，觉得理科路宽。龙老师在办公室问我，我说想学跟电脑有关的东西，他点点头说“那你物理要下狠功”。我在表上填了“理科”，填完心里像放下了一块石头，又像搬上了一块。",
+   "precision": "DAY",
+   "start": "2017-05-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "决断",
+    "忐忑"
+   ],
+   "participants": [
+    "BIO-PER-SOC-018",
+    "BIO-PER-SOC-019"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-116",
+   "event_id": "BIO-EVT-SCH-131",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "碟片里的日语",
+   "summary": "暑假第一次想学日语",
+   "content": "他家的电视机是老式的，碟片是他从职校同学那里借的，字幕是繁体。看到千寻在隧道口回头那一段，我问他“他们说的什么”，他说不知道。字幕跳得太快，我跟不上，可那些音节一直在脑子里转。回家的路上我一直在想，觉得好听。那天晚上翻来覆去睡不着。",
+   "precision": "DAY",
+   "start": "2017-07-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "好奇",
+    "向往"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-117",
+   "event_id": "BIO-EVT-SCH-132",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "坛子味的钱",
+   "summary": "家里商量学费，她说不用上补习班",
+   "content": "晚上在灶房里，奶奶把攒的钱从坛子里拿出来数，一沓零票。爷爷说镇上有人家孩子上补习班一年要几千。我算了算自己的成绩，说“我自己补，不用去”。爷爷蹲在门槛上抽烟，抽完说“你说了算”。那些钱有一股坛子的味道，我数的时候手很轻。",
+   "precision": "DAY",
+   "start": "2017-08-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "懂事",
+    "心酸"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-118",
+   "event_id": "BIO-EVT-SCH-133",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "西晒的窗",
+   "summary": "高二开学进了理科(3)班",
+   "content": "新教室在四楼，班牌上写着“高二(3)班”。四十六个人，原来高一的同学只剩几个。严老师第一次班会只在黑板上写了三个字“错题本”，然后说“从今天起，你们的错题本要比课本厚”。窗户朝西，下午太阳晒进来，桌子烫手，我拿本子垫着写。",
+   "precision": "DAY",
+   "start": "2017-08-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "重新开始",
+    "压力"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-044",
+    "BIO-PER-SOC-043"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-119",
+   "event_id": "BIO-EVT-SCH-134",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "十几个“粗心”",
+   "summary": "严老师的错题本规矩，她上台讲题卡住",
+   "content": "严老师检查错题本的方式是随机抽人上台讲。第二周抽到我，我讲一道数列题，讲到一半卡住，他让我站到下课。下课后他翻开我的本子，指着一行说“你错因写的是粗心，这不是错因”。那天回宿舍我把错题本从头翻了一遍，发现自己写了十几个“粗心”。",
+   "precision": "DAY",
+   "start": "2017-09-04",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "受挫",
+    "开窍"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-043"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-120",
+   "event_id": "BIO-EVT-SCH-135",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "风扇很响的旧电脑",
+   "summary": "日语兴趣小组第一次活动",
+   "content": "活动课在图书馆二楼的小教室，来了十几个人。令狐老师用一台旧笔记本放《龙猫》片段，暂停，让大家听“となりのトトロ”怎么念。然后发下五十音图，教第一行。那台电脑的风扇很响，可动画片里的音乐一响，我一下就坐直了。五十音图我折成四折揣在口袋里。",
+   "precision": "DAY",
+   "start": "2017-10-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "兴奋",
+    "着迷"
+   ],
+   "participants": [
+    "BIO-PER-SOC-029",
+    "BIO-PER-SOC-042"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-121",
+   "event_id": "BIO-EVT-SCH-136",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "四十六张硬纸片",
+   "summary": "做五十音卡片，睡前背",
+   "content": "硬纸片是从废纸箱上剪的，一共四十六张，用橡皮筋捆着。正面写假名，背面写罗马音和两个例词。我走路背、排队背、睡前背，背错一张就放回最下面。吴霜笑我“你学这个能考大学”，我说“我想看懂动画片”。卡片被手汗浸得有点软。",
+   "precision": "DAY",
+   "start": "2017-10-26",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "着迷",
+    "专注"
+   ],
+   "participants": [
+    "BIO-PER-SOC-029",
+    "BIO-PER-SOC-040"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-122",
+   "event_id": "BIO-EVT-SCH-137",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "贴在第一页的68分",
+   "summary": "高二首次月考九十名",
+   "content": "理科班竞争比高一狠，年级排名出来，我九十名。物理68分，选择错了一半。严老师在班会上说“有的人以为进了理科班就稳了”，没点名，我低着头。那天晚上我把高一的物理笔记翻出来重抄了一遍。68分那张卷子我贴在错题本第一页，每次翻都先看见它。",
+   "precision": "DAY",
+   "start": "2017-10-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "沮丧",
+    "憋劲"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-123",
+   "event_id": "BIO-EVT-SCH-140",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "“很远的地方”",
+   "summary": "宿舍夜谈：以后想去哪",
+   "content": "熄灯后八个人聊天，黎晓雨说想学医，因为她妈胃不好；吴霜说想考出去看海；谭佳说想当记者；杨琴说想回松桃教书。轮到我说“我想学电脑，可能去很远的地方”，她们问多远，我说“还不晓得”。我心里其实有个具体的影子，可我没说出来。",
+   "precision": "DAY",
+   "start": "2017-11-25",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "憧憬",
+    "迷茫"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040",
+    "BIO-PER-SOC-042",
+    "BIO-PER-SOC-047"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-124",
+   "event_id": "BIO-EVT-SCH-141",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "这一次没跑调",
+   "summary": "元旦晚会上唱了半首日语歌",
+   "content": "歌是令狐老师教的，我练了一个月，跟着电脑一句一句学。晚会那天我站在教室前面，手心出汗，开口时声音有点抖，唱到第二段稳了。唱完谭佳带头鼓掌，令狐老师在后排笑着点头。我坐下时心跳得厉害，可我发现自己在笑。",
+   "precision": "DAY",
+   "start": "2017-12-30",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "紧张",
+    "满足"
+   ],
+   "participants": [
+    "BIO-PER-SOC-042",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-029"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-125",
+   "event_id": "BIO-EVT-SCH-144",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "三页歌词",
+   "summary": "跟着歌词学日语，把《Lemon》抄了三页",
+   "content": "那首歌是黎晓雨手机上听到的，循环了一晚上。我让她把歌词发到老人机上，抄在本子上，用令狐老师给的小词典一个词一个词查。有的词查不到，就去问她。抄到第三页，我能跟着唱下来了。本子上写满了拼音和假名，字挤在一起，可我自己看得懂。",
+   "precision": "DAY",
+   "start": "2018-03-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "沉迷",
+    "开心"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-126",
+   "event_id": "BIO-EVT-SCH-145",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "差了四分",
+   "summary": "市化学竞赛二等奖",
+   "content": "考场设在铜仁一中实验室，题目比平时难。我做完还剩十分钟，检查出两个错。成绩出来我二等奖，石静一等奖，只差四分。田老师说“你们两个都够格”。领奖那天我站在石静旁边，两个人谁也没说话。我盯着奖状看了很久，觉得四这个数字有点刺眼。",
+   "precision": "DAY",
+   "start": "2018-04-14",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "不甘",
+    "认可"
+   ],
+   "participants": [
+    "BIO-PER-SOC-022",
+    "BIO-PER-SOC-041"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-127",
+   "event_id": "BIO-EVT-SCH-146",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "实验室门口的争吵",
+   "summary": "和石静因为一分吵起来",
+   "content": "卷子发下来，我91，石静90。她拿着卷子来找我，说我最后一道题的步骤写得不完整，不该给满分。我说标准答案就是这么写的。两个人声音越来越大，田老师出来把两张卷子都拿走了，说“我重新判”。我气得手抖，可心里也知道她不是无理取闹。",
+   "precision": "DAY",
+   "start": "2018-04-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "生气",
+    "委屈"
+   ],
+   "participants": [
+    "BIO-PER-SOC-041",
+    "BIO-PER-SOC-022"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-128",
+   "event_id": "BIO-EVT-SCH-147",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "食堂里的错题本",
+   "summary": "石静先开口，两人换了笔记",
+   "content": "那天中午食堂人多，石静端着盘子站在我对面，问“这里有人没”。我摇头。她坐下，吃了两口，说“我那个竞赛笔记你拿去抄，你的错题本借我”。我愣了一下，把错题本从书包里拿出来。我们俩走路隔了半米，谁也没提那场架，可我知道这事过去了。",
+   "precision": "DAY",
+   "start": "2018-05-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "释然",
+    "惺惺相惜"
+   ],
+   "participants": [
+    "BIO-PER-SOC-041"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-129",
+   "event_id": "BIO-EVT-SCH-148",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "快贴满的墙",
+   "summary": "省作文大赛三等奖",
+   "content": "作文是龙老师推荐的，我改了四稿，写爷爷的手电、雨天滑倒的水沟、村小撤并那天。得奖名单在学校公示栏贴出来，我名字在三等奖里。龙老师说“你要是写得更狠一点，能上一等”。爷爷把奖状拿到堂屋，和小学那些贴在一起，墙快贴满了。",
+   "precision": "DAY",
+   "start": "2018-05-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "自豪",
+    "想家"
+   ],
+   "participants": [
+    "BIO-PER-SOC-018"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-130",
+   "event_id": "BIO-EVT-SCH-151",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "变小的红色数字",
+   "summary": "高三开学，教学楼挂上倒计时牌",
+   "content": "高三楼门口立了一块电子倒计时牌，红色数字一天一天变小。开学典礼上石校长讲话，说“这一年你们要耐得住”。严老师把座位重排，我调到第二排靠过道。书桌上多了一个小本子，专门记每天的任务。那串红色数字我第一次看见时是283，后来它变得越来越像我心跳的次数。",
+   "precision": "DAY",
+   "start": "2018-08-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "紧张",
+    "斗志"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-043"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-131",
+   "event_id": "BIO-EVT-SCH-153",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "怕天黑",
+   "summary": "模考掉到八十名，开始失眠",
+   "content": "模考成绩出来那天我没去吃晚饭。晚上躺下，脑子自动开始过白天错的题，越想越清醒。宿舍里有人打呼噜，我数羊数到两百，还是睡不着。第二天早读直打哈欠，被严老师看见。我开始怕天黑，因为天一黑就知道又要躺很久。",
+   "precision": "DAY",
+   "start": "2018-11-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "焦虑",
+    "疲惫"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-132",
+   "event_id": "BIO-EVT-SCH-154",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "走廊上的两个人",
+   "summary": "凌晨两点醒来，黎晓雨出来陪她",
+   "content": "走廊的灯是声控的，我一走动就亮。我坐在楼梯口，抱着膝盖看窗外的路灯。过一会儿黎晓雨披着外套出来，什么也没问，就坐在我旁边。两个人坐了很久，她说“我妈说睡不着就数数，数呼吸”。走廊很冷，我坐了一会儿脚就麻了，可我不想回去躺着。",
+   "precision": "DAY",
+   "start": "2018-11-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "孤独",
+    "被陪着"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-133",
+   "event_id": "BIO-EVT-SCH-155",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "撕掉的纸条",
+   "summary": "严老师谈话：把目标拆成每天的任务",
+   "content": "办公室里只有他一个人，桌上摊着成绩册。他说“你现在的问题不是不会，是怕”。我没说话。他让我把“考多少名”改成“今天做几道题、背几个词”，写在纸上。我回教室后撕了原来那张写着“前三十”的纸条。撕完忽然觉得轻了一点。",
+   "precision": "DAY",
+   "start": "2018-11-22",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "被理解",
+    "松开一点"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-134",
+   "event_id": "BIO-EVT-SCH-157",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "加了一点糖的白粥",
+   "summary": "发烧三十九度，被拖去校医室",
+   "content": "早上起来头重脚轻，我硬撑着去教室。第二节课眼前发黑，黎晓雨摸我的额头，直接把我架去校医室。校医量了体温，三十九度一，打了一针，让我回宿舍睡。我睡到下午，醒来发现床头放着黎晓雨买的粥，白粥，加了一点糖。我喝着喝着就哭了，也不知道哭什么。",
+   "precision": "DAY",
+   "start": "2018-12-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "虚弱",
+    "被照顾"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-135",
+   "event_id": "BIO-EVT-SCH-160",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "听不见自己的声音",
+   "summary": "高考百日誓师",
+   "content": "操场上站满了高三的学生，红横幅一条接一条。石校长讲话，严老师代表班主任发言。全年级举右手宣誓，我喊得很大声，喊完发现嗓子哑了。散会时我看见黎晓雨眼睛红红的，两个人对着笑了一下。喊到后来听不见自己的声音，只听见几千个人一起喊。",
+   "precision": "DAY",
+   "start": "2019-02-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "热血",
+    "悲壮"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-017",
+    "BIO-PER-SOC-043",
+    "BIO-PER-SOC-039"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-136",
+   "event_id": "BIO-EVT-SCH-162",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "“稳住”",
+   "summary": "三模二十二名",
+   "content": "三模是高考前最后一次大考，我考了二十二名。成绩出来那天严老师在走廊上碰见我，点了点头说“稳住”。我回到教室，把课桌上堆的卷子整理了一遍，只留下最重要的几本。黎晓雨说“你别再熬夜了”。“稳住”两个字我记了很久，比任何鼓励的话都有用。",
+   "precision": "DAY",
+   "start": "2019-05-09",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "平静",
+    "紧张"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-137",
+   "event_id": "BIO-EVT-SCH-163",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "“莫担心钱”",
+   "summary": "填志愿说想去日本学计算机",
+   "content": "严老师把我叫到办公室，桌上摊着一本报考指南。我说想学计算机，想去日本。他沉默了一会儿，问家里知不知道、钱够不够。我说不晓得。那天晚上我给家里打电话，爷爷在电话那头很久没说话，最后说“你想去就去，莫担心钱”。他声音有点抖，我一句话也说不出来。",
+   "precision": "DAY",
+   "start": "2019-05-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "决绝",
+    "愧疚"
+   ],
+   "participants": [
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-018",
+    "BIO-PER-FAM-003"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-138",
+   "event_id": "BIO-EVT-SCH-164",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "作文里的那条路",
+   "summary": "高考第一天，语文作文写“路”",
+   "content": "学校包车送考，考点门口全是家长。进考场前我和黎晓雨抱了一下。语文卷子发下来，我先看作文题，脑子里一下想到那条山路。作文写了八百多字，收笔时还剩十分钟。出考场时太阳很大，我站在树荫下等黎晓雨。写作文的时候我很平静，像在给一个人讲我走过的路。",
+   "precision": "DAY",
+   "start": "2019-06-07",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "专注",
+    "平静"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-019"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-139",
+   "event_id": "BIO-EVT-SCH-165",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "没有撕掉的卷子",
+   "summary": "高考结束那晚，全班在操场上坐着",
+   "content": "考完最后一科英语，我在校门口站了很久。晚上全班在操场上坐着，有人把卷子撕了往天上扔，白花花一片。我把自己那一摞卷子抱在怀里，一张也没撕。严老师来操场转了一圈，说“都早点回去睡”。纸片像雪一样落下来，我坐着没动。",
+   "precision": "DAY",
+   "start": "2019-06-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "空",
+    "解脱"
+   ],
+   "participants": [
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040",
+    "BIO-PER-SOC-042",
+    "BIO-PER-SOC-043",
+    "BIO-PER-SOC-019"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-140",
+   "event_id": "BIO-EVT-SCH-166",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "薄薄的证书",
+   "summary": "毕业典礼领优秀毕业生证书",
+   "content": "礼堂里坐满了人，舞台挂着“2019届毕业典礼”。石校长给优秀毕业生发证书，念到我的名字时，我走上台，鞠躬，接证书。台下黎晓雨举着手机拍。散场后我在校门口和龙老师合影，他说“你写字有底子，别丢了”。证书挺薄，拿在手里却沉，我想到七年前那张三好学生奖状。",
+   "precision": "DAY",
+   "start": "2019-06-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "骄傲",
+    "不舍"
+   ],
+   "participants": [
+    "BIO-PER-SOC-017",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-018"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-141",
+   "event_id": "BIO-EVT-SCH-167",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "615",
+   "summary": "查分：615分，爷爷把分数念给邻居听",
+   "content": "查分是晚上十点开放，我在小卖部的电脑上查，爷爷站在后面。网页卡了很久，分数跳出来：615。我盯着看了两遍。爷爷问多少，我说615。回家路上他碰到人就停下来，说“我孙女考了六百一十五”。奶奶在灶房里擦眼泪，说“我就晓得”。她手里还拿着锅铲，我过去抱她，她身上全是油烟味。",
+   "precision": "DAY",
+   "start": "2019-06-23",
+   "end": null,
+   "clarity": "PRECISE",
+   "importance": 90,
+   "emotions": [
+    "激动",
+    "想哭"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-142",
+   "event_id": "BIO-EVT-SCH-168",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "日文的信封",
+   "summary": "收到御茶水女子大学的录取通知书",
+   "content": "信封上印着日文，小卖部老板不认得，专门送到我家院坝。我拆开，里面是一份合格通知书、入学材料和一封英文说明。爷爷看不懂，只问“是不是考上了”。我点头，他把通知书拿在手里翻来覆去地看，最后说“这个纸好”。上面的日文字我认得磕磕绊绊，可“合格”两个字我看懂了。",
+   "precision": "DAY",
+   "start": "2019-06-26",
+   "end": null,
+   "clarity": "PRECISE",
+   "importance": 88,
+   "emotions": [
+    "激动",
+    "不真实"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-SCH-143",
+   "event_id": "BIO-EVT-SCH-169",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.school",
+   "title": "桥头的黑点",
+   "summary": "离开家那天，爷爷送到村口",
+   "content": "行李箱是镇上买的，轮子在土路上颠。奶奶把一包腊肉和一瓶酸辣椒塞进箱子，又偷偷塞了两百块钱。爷爷挑着空背篼送我到村口石桥，墨辞烟已经在那里等着，帮我把箱子拎上通村面包车。我上车后没敢回头，车开出去一段才从后窗看，爷爷还站在桥头。",
+   "precision": "DAY",
+   "start": "2019-06-28",
+   "end": null,
+   "clarity": "PRECISE",
+   "importance": 92,
+   "emotions": [
+    "舍不得",
+    "坚定"
+   ],
+   "participants": [
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002"
+   ],
+   "life_stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON"
+  }
+ ]
+}

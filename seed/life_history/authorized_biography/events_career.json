@@ -1,0 +1,3282 @@
+{
+ "events": [
+  {
+   "event_id": "BIO-EVT-CAR-001",
+   "title": "入社式",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-10-01",
+    "end": null,
+    "time_label": "2023年10月1日"
+   },
+   "place_label": "新宿的 IT 公司（入社式）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她穿着新买的深色西装站在新宿的会议室里，听人事念新入社员的名字。",
+   "details": "会议室在十二楼，窗外是密密麻麻的楼。她被念到名字时站起来鞠躬，坐下时膝盖撞到桌腿。同批的新人有六个，只有她一个外国人。社长讲话说「这行做得久的人都有一点固执」，她记住了这句话。散场后大家在门口拍合照，她站在最边上，笑得有点僵。",
+   "salience": 0.78,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "正式感"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "西装袖口还有折痕，我站在那里，觉得自己真的成了上班的人。"
+   },
+   "sensory": {
+    "visual": "会议室外密密麻麻的东京楼群",
+    "sound": "人事念名字时平的语调"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-UNI-071"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-002",
+   "title": "新人研修",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "TERM",
+    "start": "2023-10-10",
+    "end": null,
+    "time_label": "2023年10月中旬"
+   },
+   "place_label": "新宿的 IT 公司",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "新人研修两周，学社内工具、写日报、演练接电话。",
+   "details": "带她的组长姓大野，第一句就说「先别急着改东西，先学会读懂」。她每天写日报写到很晚，因为想把用词写准。研修最后一天要做模拟接听，她对着电话说了二十遍「お世話になっております」，说到舌头打结。大野说她敬语太硬，像教科书，她记下了。",
+   "salience": 0.6,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "拘谨",
+     "认真"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "敬语说得太标准也会被说，我那时候才知道语言是活的。"
+   },
+   "sensory": {
+    "sound": "研修室里此起彼伏的电话演练声",
+    "visual": "贴在隔板上的日报模板"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-003",
+   "title": "第一笔正式工资",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-11-25",
+    "end": null,
+    "time_label": "2023年11月25日"
+   },
+   "place_label": "新宿的 IT 公司（发薪日）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "发薪日她看着银行 APP 上的数字，先给家里转了一笔。",
+   "details": "工资税后二十一万多日元，比打工时一个月的收入多了一倍。她给爸妈各转了两万日元，备注写「买点好吃的」，妈妈立刻打电话过来说不要乱花钱。她说不乱，然后就听见妈妈在那头笑。挂了电话她一个人去吃寿司，点了最便宜的一盘。",
+   "salience": 0.82,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "满足",
+     "心酸",
+     "骄傲"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "转完钱我看着剩下那串数字，觉得这四年值了。"
+   },
+   "sensory": {
+    "taste": "最便宜那盘寿司的醋饭",
+    "visual": "银行 APP 上的余额"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-004",
+   "title": "被分到教育系统项目组",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-12-15",
+    "end": null,
+    "time_label": "2023年12月15日"
+   },
+   "place_label": "新宿的 IT 公司",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她被分去做一套学校用的教材管理系统，负责一个模块的改造。",
+   "details": "项目组里有五个日本人，加她一个。开会时她常常听不懂大家在笑什么，就跟着笑。第一周她改了一个查询界面，交上去被退回，理由是没有考虑老师的使用习惯。她跑去问了三个老师，回来重做，第二版通过了。组长说，比之前有人做得用心。",
+   "salience": 0.68,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "拘谨",
+     "被认可"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我跑去问老师的时候，才第一次觉得这个系统是给活人用的。"
+   },
+   "sensory": {
+    "sound": "项目组里键盘声和日语讨论",
+    "visual": "被退回来的那版界面截图"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-005",
+   "title": "公司内部的阅读 App 试作被砍",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-01-20",
+    "end": null,
+    "time_label": "2024年1月20日"
+   },
+   "place_label": "新宿的 IT 公司会议室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她主动提了一个阅读辅助 App 的试作方案，评审会上被否了。",
+   "details": "她准备了十页材料，讲怎么根据阅读难度推荐内容、怎么让人读得下去。评审的意见是：市场太小、和现有业务不搭、没有商业模式。她一条条记下来，没有争。会议结束后她把材料收进包里，在楼梯间站了很久。那天她第一次认真想：如果我觉得对，是不是得自己去做。",
+   "salience": 0.85,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "失望",
+     "不甘",
+     "被点燃"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他们说的每条都对，可我就是不服。"
+   },
+   "sensory": {
+    "visual": "会议室白板上别人画的业务架构图",
+    "sound": "投影仪关机时的风扇声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-004"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-006",
+   "title": "居酒屋里的那句「想做自己的东西」",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-02-20",
+    "end": null,
+    "time_label": "2024年2月20日"
+   },
+   "place_label": "新宿的居酒屋",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "部门聚餐，她喝了两杯梅酒，跟同组的前辈说想自己做点东西。",
+   "details": "前辈三十多岁，听完没笑，说「想清楚就去做，但记得先攒够一年的饭钱」。他说自己年轻时也想过，后来房贷一来就不想了。她问会后悔吗，前辈喝了一口酒说，偶尔吧。散场后她一个人走过新宿的霓虹，觉得那句话像块石头压在胸口。",
+   "salience": 0.7,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "躁动",
+     "被现实提醒"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「先攒够一年的饭钱」——这句话我后来真的照做了。"
+   },
+   "sensory": {
+    "visual": "新宿夜里层层叠叠的霓虹",
+    "taste": "梅酒的甜和烤串的油烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-005"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-007",
+   "title": "写出第一版创业计划",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-03-10",
+    "end": null,
+    "time_label": "2024年3月10日周末"
+   },
+   "place_label": "本乡的咖啡馆",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她周末泡在咖啡馆，把创业想法写成了十二页的计划书。",
+   "details": "第一页写「为什么做阅读」，她写了两小时，改了七遍。她算了一笔账：一个人做不了模型，只能先做应用；应用要有人用，得从一个小切口进。写到商业模式那页她卡住了，最后写「先不做广告，靠订阅」。计划书打印出来只有十二页，她装进透明文件夹，像当年装简历一样。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "心里没底"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "十二页纸，我改了七遍，第一页反而最难写。"
+   },
+   "sensory": {
+    "smell": "咖啡馆的深烘豆味",
+    "visual": "计划书第一页被划掉的句子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-006"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-008",
+   "title": "告诉墨辞烟想辞职",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-03-28",
+    "end": null,
+    "time_label": "2024年3月28日深夜"
+   },
+   "place_label": "东京的公寓（视频通话）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "视频里她说想辞职创业，他沉默了几秒，然后说「那你就去」。",
+   "details": "他那边是贵阳的出租屋，墙上贴着一张发黄的课程表。他说你算过要多少钱没有，她说算过，能撑一年。他问赔了怎么办，她说那就回来打工。他笑了一下说「你这话说得像赌气」。挂电话前他说「我不懂你那些，但你要做就好好做」，她嗯了一声，把手机扣在桌上。",
+   "salience": 0.85,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被支持",
+     "心里发烫"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他没说加油，只说那你就去。这比加油管用。"
+   },
+   "sensory": {
+    "visual": "视频里他墙上那张发黄的课程表",
+    "sound": "贵阳出租屋窗外的车声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-007"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-009",
+   "title": "提交辞职",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-04-20",
+    "end": null,
+    "time_label": "2024年4月20日"
+   },
+   "place_label": "新宿的 IT 公司",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她把辞职信交上去，组长看了很久，问她「想好了吗」。",
+   "details": "辞职信只有三行，写得很客气。组长没有挽留，只说「你在这个组做得不错，走了可惜」。大野把她叫到楼梯间，问她是不是想清楚了，她说想清楚了。大野说，那以后有需要帮忙的地方可以找我。她鞠躬的时候鼻子有点酸，因为这个人只带了她半年。",
+   "salience": 0.8,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "决绝",
+     "不舍"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "交完辞职信，我回到座位，忽然觉得键盘声都变远了。"
+   },
+   "sensory": {
+    "sound": "办公室里此起彼伏的键盘声",
+    "visual": "辞职信被折起来放进信封"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-008"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-010",
+   "title": "退职日",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-04-30",
+    "end": null,
+    "time_label": "2024年4月30日"
+   },
+   "place_label": "新宿的 IT 公司（退职日）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "最后一天她交接完工作，把工牌放进回收箱。",
+   "details": "同事们凑钱送了她一套钢笔，说「写计划书用」。她请组里喝了咖啡，大家站在茶水间聊了十分钟，没有人说煽情的话。走出大楼时她回头看了一眼十二楼的窗户，想起入社式那天也是在这栋楼。她在楼下站了一会儿，然后往车站走，步子比平时快。",
+   "salience": 0.82,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "告别",
+     "轻",
+     "怕"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "工牌放进去的时候我手停了一下，然后才松手。"
+   },
+   "sensory": {
+    "visual": "工牌回收箱上贴着的使用说明",
+    "sound": "大楼门禁滴的一声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-009"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-011",
+   "title": "第一次咨询创业手续",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-05-15",
+    "end": null,
+    "time_label": "2024年5月15日"
+   },
+   "place_label": "东京都内的创业支援机构",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她跑了两家支援机构，问注册公司、签证和税务的事。",
+   "details": "咨询师是个头发花白的男人，把流程写在一张纸上：公司形态、资本金、银行账户、税务署。他问她「你有客户吗」，她摇头；问「有合伙人吗」，她摇头。他没泼冷水，只说「一个人做也能做，但别把身体做垮」。她把那张纸折好夹进计划书，回去的路上一直在算钱。",
+   "salience": 0.65,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被现实敲打",
+     "还是想做"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他问我有没有客户，我摇头的时候心里是空的。"
+   },
+   "sensory": {
+    "visual": "咨询师手写的那张流程纸",
+    "sound": "机构里打印机的响动"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-010"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-012",
+   "title": "注册「智慧幻方合同会社」",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-06-12",
+    "end": null,
+    "time_label": "2024年6月12日"
+   },
+   "place_label": "东京都文京区（司法书士事务所）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "六月十二日，她在司法书士那里签下公司注册文件。",
+   "details": "她挑了个好记的日子，六月十二日。公司形态先注册成合同会社，因为手续简单、成本低。她在「事業目的」那一栏写了很多条，从软件开发到出版、教育、信息服务。司法书士问她公司名怎么念，她说「ちえげんほう」，对方念了两遍才念顺。签完字她去吃了一碗拉面，算是庆祝。",
+   "salience": 0.92,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "激动",
+     "如履薄冰"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "签完字我才知道，原来一个人可以是一间公司。"
+   },
+   "sensory": {
+    "visual": "注册文件上自己的签名和印章",
+    "taste": "庆祝那碗拉面的汤"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-011"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-013",
+   "title": "为什么叫「智慧幻方」",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-06-20",
+    "end": null,
+    "time_label": "2024年6月20日"
+   },
+   "place_label": "东京的公寓",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她跟墨辞烟解释公司名：智慧是方向，幻方是数学里的东西。",
+   "details": "她说幻方是每一行每一列加起来都一样的方阵，看着简单，往里走很深，她喜欢那种「规整里有变化」的感觉。他说听不懂，但是好听。她笑，说其实还有一层：她希望公司像幻方一样，每个位置都重要。挂电话前他说，那你这公司以后得有个厉害的中文名，她说已经想好了，就叫这个。",
+   "salience": 0.72,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "被理解"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我没跟他讲太多，但他一句「好听」，我就说得更起劲了。"
+   },
+   "sensory": {
+    "visual": "纸上画的四阶幻方",
+    "sound": "视频里他那边的电视声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-012"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-014",
+   "title": "第一间办公室",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-07-08",
+    "end": null,
+    "time_label": "2024年7月8日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她在本乡租了共享办公室的三个工位，月租十一万日元。",
+   "details": "办公室在一栋旧楼的四层，隔壁是一家做设计的公司，走廊里总有机油和咖啡混着的味道。她挑了靠窗的位子，把从宿舍带来的那盏台灯放上桌。第一天她一个人坐到晚上十点，什么也没做成，只是把电脑壁纸换成了德江的山。",
+   "salience": 0.78,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "仪式感",
+     "孤独"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那间办公室很小，可我在里面坐着，觉得自己终于有个地方了。"
+   },
+   "sensory": {
+    "smell": "走廊里的机油和咖啡味",
+    "visual": "旧楼四层窗外的一小片天"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-012"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-015",
+   "title": "第一个员工",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-07-20",
+    "end": null,
+    "time_label": "2024年7月20日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她的第一个员工是个日本工程师，比她大五岁，辞了职来跟她干。",
+   "details": "他叫佐藤，之前在游戏公司做后端。面试那天他问她「这间公司只有你一个人？」，她说是。他想了想说，那我可以来吗。她愣了一下，说你确定？他说想试试做一点自己会用的东西。她把工位费、工资和三个月的现金储备算了三遍，才点头。",
+   "salience": 0.88,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "意外",
+     "被信任",
+     "压力"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说「我可以来吗」的时候，我差点没接住这句话。"
+   },
+   "sensory": {
+    "visual": "佐藤放在新工位上的旧机械键盘",
+    "sound": "共享办公室走廊的脚步声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-014"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-016",
+   "title": "第一笔钱",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-08-05",
+    "end": null,
+    "time_label": "2024年8月5日"
+   },
+   "place_label": "东京的银行（转账）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "她把工作一年半攒的四百二十万日元全投进公司，父亲又硬塞来三万块。",
+   "details": "她本来不要家里的钱，父亲在电话里说「我知道不多，你别嫌」，她拿着手机半天没说话。那三万块是父母准备修房子的钱。最后她把钱收下，记在一本账上，写「借父母的」。妈妈在旁边插话，说不用还，她说不还我睡不着。",
+   "salience": 0.86,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "沉重",
+     "被托住",
+     "愧疚"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那三万块我记成借款，不是见外，是怕自己将来不认账。"
+   },
+   "sensory": {
+    "visual": "转账页面上打出来的数字",
+    "sound": "电话里爸爸的呼吸声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-015"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-017",
+   "title": "四年半来第一次回家",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-08-08",
+    "end": null,
+    "time_label": "2024年8月8日"
+   },
+   "place_label": "家（大顶组）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她拖着两个箱子回大顶组，院坝里的狗都不认得她了。",
+   "details": "奶奶在灶房忙了一天，做了一桌子菜，酸菜鱼放在最中间。爷爷问她公司的事，她讲了几句，爷爷听完只说「不要欠人家钱」。爸爸特意请了几天假从佛山回来，瘦了，腰更弯了。那天晚上她在火铺边坐到很晚，觉得自己在外面做的那些事，在这个屋里好像要重新换算一遍才算数。",
+   "salience": 0.9,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "温暖",
+     "心酸",
+     "被掂量"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爷爷说别欠人家钱，那句话比任何商业课都重。"
+   },
+   "sensory": {
+    "smell": "灶房的酸菜鱼和柴火味",
+    "visual": "院坝边不认识她的那只狗"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-016"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-018",
+   "title": "梅子小学的旧图书角",
+   "domain": "life_history.education",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-08-11",
+    "end": null,
+    "time_label": "2024年8月11日"
+   },
+   "place_label": "梅子小学旧教室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她走回梅子小学，旧教室里那个图书角还在，柜子里只有二十来本旧书。",
+   "details": "她是趁暑假回去看小学老师的，路过旧教室就进去了。柜子上的漆掉了，书脊发黄，有几本还是当年她看过的。她抽出一本，扉页上写着「捐赠」，日期是九几年。她站在那儿翻了很久，忽然想起小时候一本书要轮着看，谁先拿到谁说了算。出来时她给这间教室拍了张照。",
+   "salience": 0.9,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "震动",
+     "怀念",
+     "一个念头长出来"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那柜子里一共不到三十本书，可我们那时候觉得那是个宝库。"
+   },
+   "sensory": {
+    "visual": "掉漆的图书柜和发黄的书脊",
+    "smell": "旧纸和粉笔灰",
+    "touch": "书脊上的胶已经脆了"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-061"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-019",
+   "title": "第一个方向失败",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-08-20",
+    "end": null,
+    "time_label": "2024年8月20日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "他们先做了一个翻译工具，做了三周，自己都不愿意用。",
+   "details": "佐藤做后端，她做前端，两个人每天对一遍进度。做到第三周她发现自己一次都没打开过这个东西，佐藤也没有。她把界面关了，说「我们别做了」。佐藤沉默了一会儿说，「我也不想用」。那天下午他们把仓库归档，去楼下吃了咖喱饭，回来重新列问题清单。",
+   "salience": 0.75,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "挫败",
+     "清醒"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "自己都不愿意用的东西，凭什么让别人用。"
+   },
+   "sensory": {
+    "taste": "楼下咖喱饭的辛辣",
+    "visual": "被归档的代码仓库"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-014"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-020",
+   "title": "「读不舍手」立项",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-09-15",
+    "end": null,
+    "time_label": "2024年9月15日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她给产品定了名字：读不舍手。名字是奶奶的话改的。",
+   "details": "小时候她看书看得入迷，奶奶喊吃饭喊不应，就说这娃读书读得舍不得放手。她把这个说法记了很多年，做产品时翻了出来，改成「读不舍手」。佐藤问这四个字什么意思，她解释了半天，他听完说，这个名字有画面。那天他们在白板上画了第一个功能框架。",
+   "salience": 0.88,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "笃定",
+     "被名字打动"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "名字定下来的那一刻，我觉得这件事真的开始了。"
+   },
+   "sensory": {
+    "visual": "白板上歪歪扭扭的功能框",
+    "smell": "共享办公室的咖啡味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-018",
+    "BIO-EVT-CAR-019"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-021",
+   "title": "第一个能用的原型",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-10-02",
+    "end": null,
+    "time_label": "2024年10月2日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "第一个原型能导入电子书、做批注、按阅读难度给提示，丑得没法看。",
+   "details": "她熬了三个通宵把阅读器跑起来，界面上的按钮歪歪扭扭，字体也没调。佐藤说先别管好不好看，能不能用。她拿自己大学时存的公版书试了一遍，批注能存上，进度能同步。那一刻她盯着屏幕笑了很久，因为这是她第一次看见自己想做的东西真的动起来。",
+   "salience": 0.85,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "狂喜",
+     "累到发飘"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "按钮歪着，可它真的能翻页了，我看了好几遍。"
+   },
+   "sensory": {
+    "visual": "丑得没法看的原型界面",
+    "sound": "深夜办公室的空调声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-020"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-022",
+   "title": "第一个远程实习生",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-11-10",
+    "end": null,
+    "time_label": "2024年11月10日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "他们招了个在杭州读书的实习生，隔着时差改界面。",
+   "details": "实习生叫林越，学视觉设计，作品集里有一组给乡村小学做的阅读角海报，她一看就定了。两个人靠共享文档和语音沟通，林越常常在凌晨交稿，她第二天早上看到。第一次视频开会，林越说「我看过你们的产品截图，丑」，她笑说那你来改。",
+   "salience": 0.66,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "欣慰",
+     "有点得意"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "看到那组乡村阅读角的海报，我就知道这人得招进来。"
+   },
+   "sensory": {
+    "visual": "共享文档里凌晨提交的设计稿",
+    "sound": "语音会议里时断时续的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-021"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-023",
+   "title": "团队第一次争吵",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-12-18",
+    "end": null,
+    "time_label": "2024年12月18日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "为了先做阅读器还是先做推荐，她和佐藤在白板前吵了一个下午。",
+   "details": "佐藤说阅读器是地基，做不稳别的都白搭；她说推荐才是差异，不然就是又一个阅读器。吵到最后两个人都累了，佐藤说「你是老板，你定」。她沉默了很久，说地基先做，但推荐模块留接口。晚上她一个人在办公室坐到十一点，觉得自己刚才太凶，第二天给他带了咖啡。",
+   "salience": 0.7,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "急",
+     "后悔",
+     "学会拍板"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说「你是老板你定」的时候，我一点也不觉得爽。"
+   },
+   "sensory": {
+    "visual": "白板上被划掉又重画的两栏",
+    "taste": "第二天早上那杯赔罪的咖啡"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-021"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-024",
+   "title": "改成株式会社",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-01-01",
+    "end": null,
+    "time_label": "2025年1月1日"
+   },
+   "place_label": "东京法务局",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "公司从合同会社改成株式会社，她第一次以「代表取缔役」的身份签字。",
+   "details": "改制的理由是要融资、要招人，合同会社在信用上吃亏。手续办完那天她在法务局门口站了一会儿，觉得手里的文件比上次重。她给墨辞烟发消息说「我是社长啦」，他回「那你要请客」，她回「等我回去请你吃粉」。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "想炫耀",
+     "想他"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「代表取缔役」五个字，我念了好几遍才习惯。"
+   },
+   "sensory": {
+    "visual": "登记簿上公司名的印刷体",
+    "sound": "法务局窗口的叫号声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-012"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-025",
+   "title": "第一批五十个内测用户",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-01-20",
+    "end": null,
+    "time_label": "2025年1月20日"
+   },
+   "place_label": "东京（内测用户群）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "他们在留学生群和读书群里凑了五十个人内测，反馈表收回来三十七份。",
+   "details": "她把反馈一条条抄进表格，发现抱怨集中在三件事：卡、字小、不知道怎么开始读。有个用户写「我用它读完了两年没读完的一本书」，她把这句话截了图。那天晚上她把截图发到只有三个人的工作群，佐藤回了一个「好」，林越发了个哭脸。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "被鼓励"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「读完两年没读完的书」，这句话我到现在都存着。"
+   },
+   "sensory": {
+    "visual": "反馈表里密密麻麻的手写字",
+    "sound": "手机消息提示音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-022"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-026",
+   "title": "内测反馈：翻页会卡",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-02-15",
+    "end": null,
+    "time_label": "2025年2月15日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "内测用户说翻页卡、批注找不到、晚上看眼睛疼，她一条条改。",
+   "details": "她盯着性能分析看了两天，发现是图片预加载写得太笨。改完那一版，翻页顺了，可批注又出了问题。她和佐藤轮着改，林越重做了夜间配色。那两周她每天睡四五个小时，早上照镜子觉得脸都是肿的。改完最后一版，她在办公室地板上躺了一会儿。",
+   "salience": 0.7,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "疲惫",
+     "较劲"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "改到最后我已经不生气了，就想把它弄好。"
+   },
+   "sensory": {
+    "visual": "性能分析里那条红色的耗时",
+    "sound": "连续几天的键盘声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-025"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-027",
+   "title": "「读不舍手」正式上线",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-03-10",
+    "end": null,
+    "time_label": "2025年3月10日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "应用商店审核通过的那天，她刷新页面刷了二十多次。",
+   "details": "上线时间是下午三点十七分，她记得很清楚，因为她把截图存了下来。第一个小时下载量是十一，第二天变成八十多。她给家里打电话，奶奶问「你那个是啥」，她说是个看书的软件，奶奶说「那你好好做」。挂了电话她把脸埋在手里，笑了一会儿，眼睛也湿了。",
+   "salience": 0.92,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "激动",
+     "如释重负",
+     "怕"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "十一个下载，我盯着那个数字看了十分钟。"
+   },
+   "sensory": {
+    "visual": "应用商店页面上自己的产品截图",
+    "sound": "办公室窗外的雨声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-026"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-028",
+   "title": "第一个真正意义上的用户反馈",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-03-25",
+    "end": null,
+    "time_label": "2025年3月25日"
+   },
+   "place_label": "东京（收到用户来信）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "一个北海道的上班族写来长信，说他在通勤电车上读完了两年没读完的一本书。",
+   "details": "信写了八百多字，说以前一上车就刷手机，现在会打开她的应用读两页，读完那本书的时候在车厢里差点哭出来。她读到一半就坐直了。她回了信，只写了三行，删了又写，最后说谢谢你把时间花在这个上面。那封信她打印出来，贴在办公室的墙上。",
+   "salience": 0.9,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被击中",
+     "确信"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他把时间花在我的东西上，我得对得起这个时间。"
+   },
+   "sensory": {
+    "visual": "打印出来贴在墙上的那封信",
+    "sound": "办公室窗外的电车声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-027"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-029",
+   "title": "用户破一万",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-04-12",
+    "end": null,
+    "time_label": "2025年4月12日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "上线一个月，用户破一万，服务器第一次被人挤到报警。",
+   "details": "那天晚上他们在办公室守着，看着曲线往上走。佐藤一边扩容一边骂自己当初没写好，她笑他。凌晨两点，用户数过了一万，三个人在办公室里击掌，然后各自回家睡了十二个小时。第二天她给团队发了一句：别高兴太早。",
+   "salience": 0.78,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "警醒"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "一万这个数很小，可那是我第一次觉得它在长大。"
+   },
+   "sensory": {
+    "visual": "后台曲线陡起来的那一段",
+    "sound": "服务器报警的提示音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-027"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-030",
+   "title": "第一次路演被拒",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-05-05",
+    "end": null,
+    "time_label": "2025年5月5日"
+   },
+   "place_label": "东京都内的投资机构",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她第一次正式路演，讲了十五分钟，投资人问了三个问题就把她送出来了。",
+   "details": "投资人问：用户为什么不会跑、壁垒在哪、为什么是你。她答得不算差，但对方最后说「阅读这个赛道太慢」。她走出大楼时天已经黑了，在便利店买了个饭团，站在路边吃完。回去的路上她想，如果慢是问题，那她就得做出慢也能活的模式。",
+   "salience": 0.74,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "挫败",
+     "冷静下来"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说太慢的时候，我心里回了一句：慢我也要做。"
+   },
+   "sensory": {
+    "visual": "投资机构玻璃门里的灯光",
+    "taste": "路边吃的那个饭团"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-029"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-031",
+   "title": "发工资前夜",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-06-01",
+    "end": null,
+    "time_label": "2025年6月1日"
+   },
+   "place_label": "东京的公寓（算账）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "月底账户上只剩两个月的工资，她一个人坐在桌前算到凌晨。",
+   "details": "她把每一笔支出列出来，砍掉自己的工资，砍掉办公室的第二个工位。算到最后发现还是差一点，她给佐藤发消息说「这个月我的工资先不发」，佐藤回「那我也不发」。她盯着那句话看了很久，回了句「不行，你的要发」。那天晚上她第一次认真考虑回国。",
+   "salience": 0.8,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "焦虑",
+     "硬撑",
+     "感动"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说他也不发的时候，我差点就哭了。"
+   },
+   "sensory": {
+    "visual": "表格里被红笔圈出来的差额",
+    "sound": "夜里暖气的低鸣"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-030"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-032",
+   "title": "第一笔天使投资",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-06-20",
+    "end": null,
+    "time_label": "2025年6月20日"
+   },
+   "place_label": "东京（签约）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "一位日本个人投资人投了两千万日元，占百分之八，没有对赌。",
+   "details": "投资人六十多岁，做实业出身，第一次见面只问了她一个问题：十年后你希望这家公司是什么样。她说了很多，他听完说「你说的是你想做的事，不是公司」。她愣了一下，回去改了三天的商业计划。签约那天他说「我不帮你做决定，只帮你不死」。",
+   "salience": 0.88,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "松一口气",
+     "被点醒"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他问十年后公司是什么样，我才发现我一直只想着产品。"
+   },
+   "sensory": {
+    "visual": "合同上投资人的印章",
+    "sound": "签约室里挂钟的滴答"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-031"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-033",
+   "title": "决定做模型",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-07-10",
+    "end": null,
+    "time_label": "2025年7月10日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她发现推荐、批注、朗读这些功能各自为政，缺一个统一的理解层。",
+   "details": "那段时间她天天在用户反馈里看到「懂我」「不懂我」两种评价。她把问题写在白板上：不是功能不够，是它不理解你在读什么。佐藤说做模型是另一个量级的事，钱、人、算力都差得远。她说我知道，可如果只做壳，早晚被换掉。那天晚上他们在办公室坐到很晚。",
+   "salience": 0.86,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "清醒",
+     "野心",
+     "怕"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "如果只做壳，我做的就不是我想做的那件事。"
+   },
+   "sensory": {
+    "visual": "白板上「它不理解你在读什么」那行字",
+    "sound": "深夜办公室的暖气声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-028"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-034",
+   "title": "做壳还是做模型：团队争论",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-07-25",
+    "end": null,
+    "time_label": "2025年7月25日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "团队为要不要做模型吵了整整两天，有人担心公司被拖死。",
+   "details": "佐藤算了笔账：租算力一个月就要几百万日元，招一个能带模型的人更难。林越说如果不做模型，产品会越来越像别人。她没有立刻拍板，而是让大家各自写一页「最坏的情况是什么」。看完六页纸，她说做，但先做小模型、先做垂直场景。",
+   "salience": 0.78,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "焦灼",
+     "决断"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "最坏的情况写出来以后，我反而没那么怕了。"
+   },
+   "sensory": {
+    "visual": "六张写着最坏情况的纸",
+    "sound": "会议室里长时间的沉默"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-033"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-035",
+   "title": "大模型品牌「AiopAmo」立项",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-08-14",
+    "end": null,
+    "time_label": "2025年8月14日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她给自研模型定了名字：AiopAmo，取「AI + op + Amo」。",
+   "details": "Amo 是墨辞烟在贵阳时给自己写的小工具起的名字，他说那两个字念起来像个人。她把这个名字放进品牌，作为模型里「陪伴」那一层的纪念。佐藤问 Amo 是什么意思，她说是一个人的名字。他没多问，只在白板上写下了 AiopAmo。",
+   "salience": 0.86,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "温柔",
+     "孤注一掷"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "把一个名字放进产品里，是我能想到的最郑重的纪念。"
+   },
+   "sensory": {
+    "visual": "白板上写的 AiopAmo",
+    "sound": "窗外深夜的风声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-034"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-036",
+   "title": "第一笔算力账单",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-09-01",
+    "end": null,
+    "time_label": "2025年9月1日"
+   },
+   "place_label": "东京（算力租赁签约）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "他们租下第一批 GPU，第一个月的账单比她一年的工资还高。",
+   "details": "她签合同时手在抖。账单数字后面有很多个零，她数了两遍。佐藤说这就是入场费，她说这入场费也太贵了。为了省钱，他们把训练安排在夜里跑，白天机器空着就退。她学会看利用率曲线，像看自己的血压。",
+   "salience": 0.74,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "肉疼",
+     "被推着往前走"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "账单上的零我数了两遍，确认不是系统出错。"
+   },
+   "sensory": {
+    "visual": "账单 PDF 上的一长串数字",
+    "sound": "机房里风扇的轰鸣"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-035"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-037",
+   "title": "第一次训练失败",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-09-20",
+    "end": null,
+    "time_label": "2025年9月20日"
+   },
+   "place_label": "东京（训练机房）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "第一次训练跑到第三天就发散，损失曲线一路往上走。",
+   "details": "她盯着监控面板看了一夜，损失值像发疯一样。佐藤查数据，她查代码，最后发现是清洗时把一段重复语料留了太多遍。停掉重来那天她坐在机房外面的台阶上，风很冷。她给墨辞烟发消息说「失败了」，他回「失败就再来，你不是最会这个」。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "挫败",
+     "不甘心"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "损失曲线往上走的时候，我的心也往下沉。"
+   },
+   "sensory": {
+    "sound": "机房风扇的轰鸣",
+    "touch": "台阶上的水泥是凉的"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-036"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-038",
+   "title": "数据和版权问题",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "TERM",
+    "start": "2025-10-10",
+    "end": null,
+    "time_label": "2025年10月"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "训练数据从哪来、能不能用，他们为此开了三次会，最后请了律师。",
+   "details": "律师说公版书可以用，但扫描件来源要留证，用户批注不能直接拿去训练。她听完沉默了很久，因为她最想要的就是用户批注里的「怎么读」。最后他们定了一条规矩：只做授权数据和公版书，用户数据默认不训练。佐藤说这条会让他们慢很多，她说慢就慢。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "为难",
+     "守住底线"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「用户数据默认不训练」这条写进条款的时候，我心里是踏实的。"
+   },
+   "sensory": {
+    "visual": "律师推过来的那本条款",
+    "sound": "会议室里的翻纸声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-037"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-039",
+   "title": "招到第一个模型研究员",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-11-06",
+    "end": null,
+    "time_label": "2025年11月6日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她花三个月挖到一个从大厂出来的研究员，对方只有一个条件：别让他做汇报。",
+   "details": "研究员姓宫崎，四十岁，话很少。面试时她讲了两个小时产品，他只问了一句「你们的用户真的会读长文本吗」。她把用户行为数据调出来给他看，他看了很久说「有意思」。入职那天他带了一箱书来，占了她半个书架。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "如获至宝"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说有意思的时候，我知道这人来对了。"
+   },
+   "sensory": {
+    "visual": "宫崎带来占满半个书架的书",
+    "sound": "共享办公室里少见的安静"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-038"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-040",
+   "title": "AiopAmo-1 内测",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-12-01",
+    "end": null,
+    "time_label": "2025年12月1日"
+   },
+   "place_label": "东京（内测）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "第一版模型接进产品做内测，回答有时惊艳，有时离谱。",
+   "details": "内测用户问「这本书讲了什么」，它能说清楚；问「我为什么读不下去」，它开始胡扯。她把离谱的回答一条条抄下来贴在墙上，戏称为「耻辱墙」。宫崎说模型现在只会复述，不会理解人。她在那面墙前站了很久，说那我们就教它理解人。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "新奇",
+     "清醒",
+     "不服"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "耻辱墙上贴满那天，我反倒觉得有方向了。"
+   },
+   "sensory": {
+    "visual": "墙上贴满的错误回答",
+    "sound": "内测群里不断弹出的消息"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-039"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-041",
+   "title": "第一次产品发布会",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2025-12-20",
+    "end": null,
+    "time_label": "2025年12月20日"
+   },
+   "place_label": "东京（线上发布会）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "线上发布会三十七分钟，她在镜头前讲了产品和模型，手一直放在桌子下面。",
+   "details": "她没有用稿子，讲到「为什么做阅读」时停了两秒，说因为小时候一本书要轮着看。弹幕里有人刷「有被戳到」。发布会结束后数据涨了一波，也有人在论坛上说她「讲情怀」。她看到那条评论，笑了一下说，情怀也是真的。",
+   "salience": 0.82,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "坦然"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "讲奶奶那句话的时候我停了两秒，那两秒我没背稿。"
+   },
+   "sensory": {
+    "visual": "镜头前自己放大的脸",
+    "sound": "耳机里导播的倒数"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-040"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-042",
+   "title": "用户五十万",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-01-15",
+    "end": null,
+    "time_label": "2026年1月15日"
+   },
+   "place_label": "东京文京区本乡的共享办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "用户到五十万那天，她收到一封来自贵州的私信。",
+   "details": "写信的是个县城中学的老师，说班上学生用她的应用读完了整本课外书，问能不能给学校做点优惠。她看完私信，把手机递给佐藤，说「我们做这个，好像真的有点用」。那天晚上她破例请团队吃了烤肉，喝了两杯。",
+   "salience": 0.86,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "满足",
+     "被提醒初心"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "贵州来的那封信，比五十万这个数字重要。"
+   },
+   "sensory": {
+    "smell": "烤肉店的烟",
+    "visual": "私信里那句「读完了整本课外书」"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-041"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-043",
+   "title": "A 轮谈崩",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-02-01",
+    "end": null,
+    "time_label": "2026年2月1日"
+   },
+   "place_label": "东京都内的投资机构",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "一家基金愿意投 A 轮，条件是三年对赌和董事会多数席位。",
+   "details": "条款谈到第三轮，对方说「你要接受资本的速度」。她问如果对赌没完成呢，对方说按条款办。她回去算了一夜，第二天回绝了。佐藤问她后不后悔，她说不后悔，但怕。那段时间她常半夜醒来，算账算到天亮，然后照常去上班。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "绷紧",
+     "不后悔但怕"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "拒绝的那一刻我很清醒，回家路上腿是软的。"
+   },
+   "sensory": {
+    "visual": "条款书上被荧光笔划出的几行",
+    "sound": "深夜自动贩卖机的压缩机声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-032"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-044",
+   "title": "拒绝收购",
+   "domain": "life_history.entrepreneurship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-02-20",
+    "end": null,
+    "time_label": "2026年2月20日"
+   },
+   "place_label": "东京（视频会议）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "一家大公司提出收购，价格是她从来没想过的数字。",
+   "details": "对方开出的条件很体面：团队保留、品牌保留、她做三年顾问。她在会议室里听完，问了一句「三年后呢」，对方笑了笑没答。挂了视频她一个人在办公室坐到天黑。她想起小时候那个只有二十几本书的图书角，觉得有些东西不能卖。",
+   "salience": 0.84,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "诱惑",
+     "清醒",
+     "孤独"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他们没答「三年后」，我心里就有答案了。"
+   },
+   "sensory": {
+    "visual": "视频会议结束后黑掉的屏幕",
+    "sound": "办公室窗外渐起的车流声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-043"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-045",
+   "title": "团队扩到三十人",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-03-01",
+    "end": null,
+    "time_label": "2026年3月1日"
+   },
+   "place_label": "东京文京区本乡的办公室（扩租）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "公司扩租了半层楼，团队到三十人，开会第一次要用麦克风。",
+   "details": "新办公室的白墙是她自己刷的，刷到一半发现颜色不对，又将就了。人多了以后，她开始学着把事分出去，第一次感到「不管也没事」的轻松，也第一次感到「不管就不知道」的慌。她在周会上说，我们不是要做一家很大的公司，是要做一家能一直做下去的公司。",
+   "salience": 0.75,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "忙",
+     "被需要",
+     "学着放手"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "白墙刷歪了，我看了三天，最后决定不管了。"
+   },
+   "sensory": {
+    "smell": "新刷的墙漆味",
+    "sound": "能装下三十人的会议室"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-042"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-046",
+   "title": "第一次单月盈亏平衡",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-03-25",
+    "end": null,
+    "time_label": "2026年3月25日"
+   },
+   "place_label": "东京文京区本乡的办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "订阅收入第一次盖过支出，财务发来报表时她盯了很久。",
+   "details": "数字不算漂亮，只多出一点点，可那是正的。她把报表打印出来，贴在办公室的白板上，旁边写「一个月而已」。团队有人问她要不要庆祝，她说等连续三个月再说。那三个月后来真的连上了，只是没人再提庆祝的事。",
+   "salience": 0.78,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "踏实",
+     "不敢松"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「一个月而已」——我怕一高兴就掉下来。"
+   },
+   "sensory": {
+    "visual": "报表最后那行小小的正数",
+    "sound": "财务室打印机的响动"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-045"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-047",
+   "title": "「读不舍手」2.0",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-04-01",
+    "end": null,
+    "time_label": "2026年4月1日"
+   },
+   "place_label": "东京（线上发布）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "2.0 版本接入 AiopAmo，能根据你读不下去的地方给出不同的读法。",
+   "details": "这个功能做了一年多，最难的是让它别自作聪明。她定了一条原则：模型只给建议，不替读者下结论。上线那天有个用户评论说「它像一个不催我的老师」，她把这句话发在了团队群里。宫崎回了一句「这就是我们要的」。",
+   "salience": 0.84,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "骄傲",
+     "被理解"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「像一个不催我的老师」，这句话比我做的所有发布会都重要。"
+   },
+   "sensory": {
+    "visual": "用户评论里那句话",
+    "sound": "办公室里忽然响起的掌声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-048",
+   "title": "第一次接受日本媒体采访",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-04-10",
+    "end": null,
+    "time_label": "2026年4月10日"
+   },
+   "place_label": "东京（媒体采访）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "一家科技媒体来采访，记者问她「一个中国女生为什么在日本做阅读」。",
+   "details": "她本来准备讲市场，开口却讲了梅子小学的图书角。记者听完说「那这个故事我们可以写」。稿子登出来以后，评论区有人说她被包装成故事，也有人说看完去下载了。她把那篇报道打印出来，和用户来信一起贴在墙上。",
+   "salience": 0.7,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "复杂",
+     "被看见"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "被写成故事我不太舒服，但有人因此去读书，也还行。"
+   },
+   "sensory": {
+    "visual": "报道页面上自己的照片",
+    "sound": "采访时录音笔的指示灯"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-047"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-049",
+   "title": "公司文化宣言",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-04-20",
+    "end": null,
+    "time_label": "2026年4月20日（年度总结会）"
+   },
+   "place_label": "东京文京区本乡的办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "年度总结会上她讲了三条规矩：不打卡、不开无准备的会、不做只对上面负责的事。",
+   "details": "她把这三条写在白板上，让人一条条举手。有人问第四条呢，她想了想说，第四条是「做不下去就说出来」。她说公司参考了一家做量化交易的公司（幻方量化）的架构思路：小团队、自研底层、算力和数据自己攒，但只是架构参考，跟人家没有任何隶属关系。那天大家喝了很多酒。",
+   "salience": 0.78,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "畅快",
+     "郑重"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我把「做不下去就说出来」写上去的时候，屋里安静了一下。"
+   },
+   "sensory": {
+    "visual": "白板上的三条规矩",
+    "sound": "年会上碰杯和笑闹的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-050",
+   "title": "决定回国",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-02-25",
+    "end": null,
+    "time_label": "2026年2月25日"
+   },
+   "place_label": "东京的公寓",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "爷爷身体不好，公司也稳住了，她在二月做了回国的决定。",
+   "details": "那天她跟墨辞烟视频，他说他在金华，进了一个有食堂的单位，问她什么时候回来。她看着屏幕里他瘦下去的脸，忽然说「我五月就回来」。他自己愣了一下，然后说「你别为了我」。她说不是只为你，我也想回去。挂了以后她给团队写了封长邮件，写了删，删了写。",
+   "salience": 0.9,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "决断",
+     "心疼",
+     "不舍"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我也想回去」这句，我说出口才知道是真的。"
+   },
+   "sensory": {
+    "visual": "视频里他瘦下去的脸",
+    "sound": "东京公寓里暖气的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-049"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-051",
+   "title": "和团队谈回国",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-03-20",
+    "end": null,
+    "time_label": "2026年3月20日"
+   },
+   "place_label": "东京文京区本乡的办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她把回国计划摊在桌上，团队第一反应是「公司要散了吗」。",
+   "details": "她说不散：东京保留研发和模型团队，国内设运营和产品，她两头跑。佐藤问她会不会走远，她说会，但不撒手。宫崎只说了一句「模型在这边，你放心」。会议结束后她一个人在办公室坐了很久，觉得这间办公室从没这么空过。",
+   "salience": 0.82,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "忐忑",
+     "被托付"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "宫崎说「模型在这边」，我知道最难的部分有人接住了。"
+   },
+   "sensory": {
+    "visual": "桌上摊开的公司架构图",
+    "sound": "会议室里少见的安静"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-050"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-052",
+   "title": "东京研发 + 国内运营的架构",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-04-05",
+    "end": null,
+    "time_label": "2026年4月5日"
+   },
+   "place_label": "东京文京区本乡的办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "公司拆成东京研发中心与国内运营公司，她开始过两边的时差。",
+   "details": "早上的会在东京时间开，晚上的会在北京时间开，她常常一天开六个会。最忙的时候她在办公室的沙发上睡了三个晚上，醒来分不清今天是哪一天。她给这个架构起名叫「两头锚」，佐藤说这个名字听着像船。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "连轴转",
+     "硬撑"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "两头锚听起来很稳，其实我两头都在晃。"
+   },
+   "sensory": {
+    "visual": "办公室沙发上皱掉的毯子",
+    "sound": "跨时区会议里重叠的说话声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-051"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-053",
+   "title": "春节回家看爷爷",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-02-15",
+    "end": null,
+    "time_label": "2026年2月15日（正月初七）"
+   },
+   "place_label": "家（大顶组）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "春节她回德江，爷爷的腿已经不太利索，走路要扶墙。",
+   "details": "爷爷不让她扶，说自己走得动。吃饭时他问她那个公司现在几个人，她说三十多个，爷爷说「那你要管这么多人吃饭啊」，她笑说不是管饭。临走那天爷爷塞给她一包自己晒的笋干，说带回去吃。她把笋干放进箱子，才发现箱子已经塞不下了。",
+   "salience": 0.85,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "舍不得",
+     "怕"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说「你要管这么多人吃饭」的时候，我才觉得公司是真的重。"
+   },
+   "sensory": {
+    "smell": "老家灶房的笋干味",
+    "visual": "爷爷扶着墙走路的样子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-052"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-054",
+   "title": "国内公司落地杭州",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-04-15",
+    "end": null,
+    "time_label": "2026年4月15日"
+   },
+   "place_label": "杭州（国内办公室）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她在杭州租了办公室，注册了国内公司，把运营和产品团队放在这里。",
+   "details": "选杭州是因为人好招、离上海近、离贵州也不算太远。办公室在一栋创业园里，窗外有河。第一次全员会在一个还没装好投影的会议室开，她用白板手画组织架构，画到一半笔没水了。她笑着说，那就先这样，反正架构也是要改的。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "开始",
+     "乱中有序"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "架构图用白板笔画的，画到一半没水了，我说那就先这样。"
+   },
+   "sensory": {
+    "visual": "白板上没画完的组织架构",
+    "sound": "创业园里装修的电钻声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-052"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-055",
+   "title": "交接日本办公室",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-04-25",
+    "end": null,
+    "time_label": "2026年4月25日"
+   },
+   "place_label": "东京文京区本乡的办公室",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她把东京的日常管理交给佐藤，只保留模型和研发的决策权。",
+   "details": "交接会上她把事项一条条过，过到「每月房租」时停了一下。佐藤说这些我来，她说不是不放心，是舍不得。散会后她把办公室的钥匙复制了一把给佐藤，自己的那把没交。她说这个办公室我先不退。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "信任"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "钥匙我没交，我想留一把，总觉得还会回来坐。"
+   },
+   "sensory": {
+    "visual": "复制出来的那把钥匙",
+    "sound": "交接收尾时收拾东西的窸窣声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-051"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-056",
+   "title": "退掉东京的公寓",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-04-30",
+    "end": null,
+    "time_label": "2026年4月30日"
+   },
+   "place_label": "东京的公寓（退租）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她退了住了快三年的公寓，家具能送的送，剩下的扔。",
+   "details": "退租那天她收拾出一箱大学时的手写笔记，还有一张当年贴的垃圾分类中文纸。她把那张纸抚平，夹进笔记本。房东来检查，说房间很干净，押金退给她。她拖着两个箱子下楼，和五年前从宿舍搬出来时一样，只是这次箱子重了很多。",
+   "salience": 0.82,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "告一段落"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那张垃圾分类的纸我带了五年，最后还是没有扔。"
+   },
+   "sensory": {
+    "visual": "空掉的公寓和墙上的挂钩",
+    "sound": "行李箱轮子在楼道上的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-055"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-108"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-057",
+   "title": "二十五岁生日，在东京的最后一星期",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-05-20",
+    "end": null,
+    "time_label": "2026年5月20日"
+   },
+   "place_label": "东京（25岁生日）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "二十五岁生日那天她在东京，团队给她买了个小蛋糕。",
+   "details": "蛋糕上插着蜡烛，她吹的时候想的是「下个月就不在这儿了」。佐藤送了她一本日本的手帐，说记录用得上。宫崎什么也没送，只说了句「模型我会带好」。她那天没喝多，回家路上一个人走了很久，把走过的路又走了一遍。",
+   "salience": 0.82,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "期待",
+     "一点怕"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "二十五岁的愿望我没说出口，我怕一说出来就太想实现。"
+   },
+   "sensory": {
+    "visual": "蛋糕上摇曳的蜡烛",
+    "sound": "居酒屋里同事们起哄的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-056"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-106"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-058",
+   "title": "回国航班",
+   "domain": "life_history.travel",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-05-27",
+    "end": null,
+    "time_label": "2026年5月27日"
+   },
+   "place_label": "成田机场（回国航班）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她带着两个箱子和一台笔记本上了回国的飞机。",
+   "details": "飞机起飞时她看着窗外的东京越来越小，忽然想起 2019 年落地那天的自己。她在飞机上没睡，把国内公司接下来三个月的计划在纸上列了一遍。空姐送来餐食，她吃了几口就放下了。落地广播响起的时候，她把那页纸折好放进内袋。",
+   "salience": 0.88,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "复杂",
+     "决绝"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "起飞的时候我没哭，看到东京变小反而笑了一下。"
+   },
+   "sensory": {
+    "visual": "舷窗外的东京慢慢缩小",
+    "sound": "飞机引擎持续的轰鸣"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-057"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-109"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-059",
+   "title": "落地铜仁",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-05-28",
+    "end": null,
+    "time_label": "2026年5月28日"
+   },
+   "place_label": "铜仁（到达）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她在铜仁落地，取行李时手一直在抖，因为出口那边有人在等她。",
+   "details": "从上海转机到铜仁，飞机下降时她看见下面的山，一层一层的，绿得发黑。她在洗手间里整理了一下头发，又把外套脱了，觉得热。取行李的时候传送带转了很久，她盯着出口的方向，忽然不知道见到他第一句话该说什么。",
+   "salience": 0.94,
+   "importance": 88,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "近乡情怯",
+     "紧张",
+     "期待"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "行李转了三圈才出来，我心里演练了十句开场白，一句都没用上。"
+   },
+   "sensory": {
+    "visual": "到达口外面攒动的人",
+    "sound": "行李传送带的摩擦声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-001",
+    "BIO-EVT-CAR-058"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-090"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-060",
+   "title": "双方家长见面",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-05",
+    "end": null,
+    "time_label": "2026年6月5日"
+   },
+   "place_label": "德江县城（双方家长见面）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "两家人第一次坐在一起吃饭，她和他坐在靠门的位置，谁都没怎么说话。",
+   "details": "她爸妈从佛山赶回来，他那边来的是爷爷和妈妈。饭桌上长辈们聊彩礼、聊日子、聊以后住哪，两个当事人基本插不上嘴。他爷爷说「娃儿自己愿意就好」，她爸说「我们家不讲究那些，但礼数要有」。她低头喝茶，觉得这一幕像在别人的故事里。",
+   "salience": 0.86,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "局促",
+     "踏实",
+     "恍惚"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我爸说礼数要有的时候，我知道他是认真的。"
+   },
+   "sensory": {
+    "taste": "县城饭店的茶有点苦",
+    "visual": "两家长辈隔着圆桌互相递烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-059"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-082"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-061",
+   "title": "拍结婚登记照",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-16",
+    "end": null,
+    "time_label": "2026年6月16日"
+   },
+   "place_label": "德江县城的照相馆",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "登记照要求红底，他们俩在照相馆里被摄影师指挥了二十分钟。",
+   "details": "她穿了白衬衫，他穿了借来的黑外套，领口有点紧。摄影师说「靠近一点，笑」，两个人笑得很僵。重拍了四次，最后选了一张两个人都没看镜头的。取照片时老板说，你俩挺配。她低头看那张照片，发现他的耳朵是红的。",
+   "salience": 0.82,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "好笑",
+     "害羞",
+     "不真实感"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他耳朵红成那样，我一看照片就想笑。"
+   },
+   "sensory": {
+    "visual": "红底照片上两张发僵的脸",
+    "sound": "照相馆里闪光灯充电的嗡声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002",
+    "BIO-EVT-CAR-060"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-082"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-062",
+   "title": "领证第二天请两家人吃饭",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-19",
+    "end": null,
+    "time_label": "2026年6月19日"
+   },
+   "place_label": "德江县城（家宴）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "领完证的第二天，两家人又聚了一次，这次桌上的气氛松了很多。",
+   "details": "他把结婚证放在桌子中央，长辈们传着看，他爷爷戴着老花镜看了很久，说照片拍得好。她爸喝多了两杯，话也多起来，说女儿从小就有主意。她听着，忽然觉得这么多年他们担心的东西，在这一顿饭里放下了一些。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "温暖",
+     "释然"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我爷爷看结婚证的时候手有点抖，我赶紧给他倒了杯茶。"
+   },
+   "sensory": {
+    "taste": "家宴上那瓶白酒",
+    "sound": "长辈们笑着说话的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002",
+    "BIO-EVT-CAR-061"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-082"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-063",
+   "title": "议彩礼、嫁妆与婚期",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-05",
+    "end": null,
+    "time_label": "2026年7月5日"
+   },
+   "place_label": "德江（家中议婚事）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "两家按老礼数走了一遍：纳采、问名、纳吉、纳征、请期，日子定在国庆。",
+   "details": "长辈们坚持要按老规矩来，她原本想简化，被他爷爷一句话堵回去：「一辈子就这一回，不要省这个。」彩礼最后定得不高，嫁妆里她妈执意添了一床新棉被。请期的时候翻了黄历，定在十月二日，国庆假期，亲戚们好来。她把这些日子记在本子上。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被传统裹住",
+     "安心"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "翻黄历的时候我插不上话，就坐在旁边看他们争。"
+   },
+   "sensory": {
+    "visual": "桌上摊开的黄历和红纸",
+    "taste": "待客的米酒"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-062"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-064",
+   "title": "定婚宴酒店和婚房",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-20",
+    "end": null,
+    "time_label": "2026年7月20日"
+   },
+   "place_label": "寨上墨家（婚宴场地与婚房）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚宴定在寨上院坝摆流水席，婚房是他家老屋收拾出来的一间，铜仁那边还租了一套两居室。",
+   "details": "他们去寨上量了院坝，又看了堂屋和灶房，定下摆四十桌流水席。婚房是他家老屋东边那间，墙重新刷了，家具是新打的，还有一股木头味。她站在那间屋里，忽然想起自己小时候在这寨上跑来跑去，没想到有一天会嫁进来。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "恍惚",
+     "踏实"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "婚房有股新木头的味道，我站在里面觉得像做梦。"
+   },
+   "sensory": {
+    "smell": "新刷的墙和新木头的味道",
+    "visual": "酒店二楼空空的宴会厅"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-063"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-059"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-065",
+   "title": "第一次远程全员会",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-01",
+    "end": null,
+    "time_label": "2026年8月1日"
+   },
+   "place_label": "德江（远程会议）",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她在德江老家开第一次远程全员会，背后是堂屋的木墙。",
+   "details": "网络不好，她抱着电脑在院坝里找信号，最后坐在门槛上开完了会。团队在屏幕那头憋着笑，她索性把摄像头转向院坝，说这就是我老家。会上她讲了下一步国内运营的计划，讲到一半鸡从镜头前走过去，会议室里笑成一片。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "好笑",
+     "坦然",
+     "有点自豪"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "鸡从镜头前走过去的时候，我忽然不想藏了，这就是我。"
+   },
+   "sensory": {
+    "sound": "院坝里鸡叫和远处狗吠",
+    "visual": "门槛上放着的电脑"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-054"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-066",
+   "title": "去金华看他",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-20",
+    "end": null,
+    "time_label": "2026年8月20日"
+   },
+   "place_label": "浙江金华（他打工的单位门口）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她坐高铁到金华，在他单位门口等他下班。",
+   "details": "厂区门口有棵梧桐，她站在树底下，看着穿工服的人一群群出来。他出来的时候没看见她，走了几步才回头，愣在那里。他说你怎么来了，她说来看看你。那天他带她去吃了食堂，食堂的汤被他嫌弃了半天。晚上他宿舍的桌子上摊着写了一半的代码，她看了很久。",
+   "salience": 0.88,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "亲近",
+     "说不出口的愧"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他宿舍桌上那堆写了一半的代码，比什么话都让我难受。"
+   },
+   "sensory": {
+    "visual": "厂区门口那棵梧桐和他愣住的样子",
+    "taste": "食堂被他嫌弃的那碗汤"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-050"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-067",
+   "title": "试秀禾服",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-01",
+    "end": null,
+    "time_label": "2026年9月1日"
+   },
+   "place_label": "铜仁（婚纱店）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "她试了一套秀禾服，凤冠压在头上很沉，镜子里的人有点不像自己。",
+   "details": "她身高一百五十五，试衣间里的衣服都得改。礼服师说她骨架小，穿秀禾服正好。凤冠戴上去的时候她晃了一下，扶着化妆台站稳。她妈在旁边看着，忽然说好看，声音有点哑。她转头看镜子，也看见镜子里的妈妈在擦眼睛。",
+   "salience": 0.82,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "感动",
+     "不真实"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我妈说好看的时候嗓子哑了，我就没敢再看她。"
+   },
+   "sensory": {
+    "visual": "镜子里戴着凤冠的自己",
+    "touch": "凤冠压在头上的沉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-064"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-090"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-068",
+   "title": "婚礼彩排",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-20",
+    "end": null,
+    "time_label": "2026年9月20日"
+   },
+   "place_label": "复兴镇寨上（婚礼彩排）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "彩排那天来了二十多个亲戚，司仪拿着话筒指挥大家站位置。",
+   "details": "她被安排在院坝中间站着，听司仪讲流程，讲到拜堂时她差点笑场。他站在她旁边，手心出汗，她想抽回来又不忍心。彩排完大家去吃饭，长辈们讨论谁来致辞、谁管收礼金。她坐在一边，觉得这场婚礼好像不全是自己的。",
+   "salience": 0.7,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "热闹里的疏离",
+     "好笑"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他手心全是汗，我本来想抽回来，最后没抽。"
+   },
+   "sensory": {
+    "sound": "司仪试话筒的电流声",
+    "visual": "院坝里拉起来的红绸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-067"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-041"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-069",
+   "title": "婚礼前夜",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-01",
+    "end": null,
+    "time_label": "2026年10月1日"
+   },
+   "place_label": "家（大顶组，婚礼前夜）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚礼前一晚她住在大顶组的家里，妈妈和奶奶陪着她。",
+   "details": "屋里摆着第二天要用的东西：秀禾服、凤冠、红盖头、喜糖。她洗完澡坐在床边，妈妈给她梳头，一边梳一边说些零碎的话，说以后脾气收着点，说有事别自己扛。奶奶坐在旁边打盹。她看着镜子，忽然很想哭，又忍住了。",
+   "salience": 0.88,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "不舍",
+     "暖"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我妈给我梳头的时候，我一直在忍，怕一哭就停不下来。"
+   },
+   "sensory": {
+    "visual": "床边摆开的红盖头和喜糖",
+    "sound": "妈妈梳头的细响和奶奶的鼾声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003",
+    "BIO-EVT-CAR-068"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-070",
+   "title": "回门",
+   "domain": "life_history.marriage",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-05",
+    "end": null,
+    "time_label": "2026年10月5日"
+   },
+   "place_label": "家（大顶组，回门）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚后第三天回门，她带着他回自己家，按规矩带了礼。",
+   "details": "她妈做了一桌子菜，她爸把酒拿出来，两人喝了几杯。他有些拘谨，坐在那里手放在膝盖上，被爷爷逗了几句才笑开。她带他去看了自己小时候睡的那间屋、贴过奖状的墙。他站在墙前看了很久，说原来你小时候这么厉害。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安心",
+     "被懂得"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他站在那面奖状墙前面看了很久，我忽然觉得过去被接住了。"
+   },
+   "sensory": {
+    "visual": "贴满旧奖状的墙",
+    "taste": "回门宴上的酒和酸菜鱼"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003",
+    "BIO-EVT-CAR-069"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-071",
+   "title": "婚礼后的一个月",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-20",
+    "end": null,
+    "time_label": "2026年10月20日"
+   },
+   "place_label": "德江—金华（两地）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚礼后他们把铜仁租的两居室收拾出来，他又在为去金华打工的钱发愁。",
+   "details": "铜仁的房子在六楼，没电梯，家具是两个人一件件搬上去的。收拾完没几天，他说项目要用钱，还是得去金华。她没拦，只帮他把行李袋的拉链拉好。那阵子她常在德江和铜仁两头跑，白天去医院看爷爷，晚上回那个还没买沙发的家。",
+   "salience": 0.78,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "清醒",
+     "认了"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那个还没买沙发的家，空得像个仓库。"
+   },
+   "sensory": {
+    "visual": "高铁站广场上他进站的背影",
+    "sound": "盘山路上车轮碾过碎石的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-070"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-082"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-072",
+   "title": "他在金华熬夜写代码",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-01",
+    "end": null,
+    "time_label": "2026年12月1日深夜"
+   },
+   "place_label": "德江（视频通话）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "深夜视频，他在金华的出租屋里，桌上摊着一堆纸，眼睛里全是红血丝。",
+   "details": "他说项目进度卡在一段记忆检索上，已经三天没睡好。她让他早点睡，他说再弄一会儿。两个人都沉默了一会儿，她忽然说「你把那个名字起得挺好」，他说哪个，她说「岁月史书」。他笑了一下，说你也觉得好听啊。那晚他们聊到一点多。",
+   "salience": 0.75,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "被逗笑",
+     "惦记"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他笑的时候眼睛更红了，我看着屏幕，什么也帮不上。"
+   },
+   "sensory": {
+    "visual": "视频里他桌上摊开的纸",
+    "sound": "他键盘敲击的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-071"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-005"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-073",
+   "title": "爷爷住进德江医院",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-04",
+    "end": null,
+    "time_label": "2026年12月4日"
+   },
+   "place_label": "德江县人民医院",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "爷爷在家忽然喘不上气，送到德江县人民医院，进了监护室。",
+   "details": "她从公司视频会里退出来，开车往县医院赶，路上闯了一个黄灯。到的时候爷爷已经插上管子，医生说先观察。她给在金华的他打电话，他那边很吵，他说马上请假。晚上爷爷好转了一些，她坐在走廊的塑料椅上，把电脑打开改了两页文档。",
+   "salience": 0.92,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "害怕",
+     "强撑",
+     "感激"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "走廊的灯是白的，我坐在塑料椅上，手一直抖。"
+   },
+   "sensory": {
+    "visual": "监护室外走廊的白灯",
+    "sound": "监护仪规律的滴滴声",
+    "smell": "医院消毒水的味道"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-053"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-084"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-074",
+   "title": "深夜那通电话",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-05",
+    "end": null,
+    "time_label": "2026年12月5日深夜"
+   },
+   "place_label": "德江（电话）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "凌晨她接到他的电话，说睡不着，说了很久的胡话。",
+   "details": "他那头很安静，能听见窗外的风声。他说爷爷好点了没有，她说好点了。他说他睡不着，脑子里全是代码和她的脸。她说那你闭眼，他说闭上眼更清楚。她坐在医院的陪护椅上，声音压得很低，怕吵醒爷爷。挂了电话天快亮了。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "疲惫",
+     "温柔"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说闭上眼更清楚的时候，我握着手机，一句话都说不出来。"
+   },
+   "sensory": {
+    "sound": "电话里他那边的风声",
+    "visual": "陪护椅上搭着的外套"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-073"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-084"
+  },
+  {
+   "event_id": "BIO-EVT-CAR-075",
+   "title": "年底冲刺",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-06",
+    "end": null,
+    "time_label": "2026年12月6日"
+   },
+   "place_label": "德江（家中）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "十二月她一边守爷爷，一边盯公司年度目标，电脑从不离手。",
+   "details": "早上她先去医院，中午回老屋开视频会，晚上改模型评测报告。团队问她要不要把年度目标往后挪，她说不用，挪了明年更乱。她把年内剩下的事列了一张单子，最上面一行写「陪爷爷复查」，第二行才是「AiopAmo 2.0 评测」。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "绷紧",
+     "清楚什么重要"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "单子最上面那行不是公司的事，我写完看了一眼，没改。"
+   },
+   "sensory": {
+    "visual": "纸上列着的两行待办",
+    "sound": "老屋外偶尔的狗吠"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-073"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_id": "BIO-PLC-001"
+  }
+ ]
+}

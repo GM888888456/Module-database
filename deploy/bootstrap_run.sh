@@ -14,4 +14,7 @@
 #       b.DEFAULT_SEED=b.ROOT/'seed/life_history/shen_xinmo.json'; asyncio.run(b.main())"
 set -eu
 cd "$(dirname "$0")/.."
-exec python3 -m amo_data.bootstrap_life_history
+# 1) 结构化生命史基础数据（11 条记忆 / 23 条事件 / 81 期 / 729 格等）
+python3 -m amo_data.bootstrap_life_history
+# 2) 用户授权的虚构人生经历数据集（家族/家乡/校园/公司/墨辞烟交织；见 seed/life_history/authorized_biography/SCHEMA.md）
+python3 -m amo_data.bootstrap_authorized_biography
