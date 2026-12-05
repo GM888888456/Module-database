@@ -222,3 +222,8 @@ The initial confirmed anchors now include childhood friendship, shared reading, 
 
 
 Domain scopes are hierarchical on dot-delimited names: a grant for data:read:domain:life_history covers life_history and its descendants (for example life_history.relationships and life_history.wedding), but not similarly prefixed names such as life_history2. The same rule applies to write-domain scopes. Personality retrieval uses the single persona domain so Terminal can request it with data:read:domain:persona.
+
+
+## Canonical entity resolution
+
+GET /v1/entities/resolve?canonical_name=沈心沫 resolves one exact private canonical name and returns its entity ID, type and aliases. It requires data:read, data:read:private and data:read:domain:life_history. The Python SDK exposes resolve_entity(canonical_name). This avoids hard-coding a database UUID into Terminal configuration.
