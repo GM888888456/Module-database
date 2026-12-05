@@ -498,6 +498,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "period_track_cells": 729,
             "capture_templates": 63,
             "pre_primary_capture_documents": 115,
+            "life_history_reference_indexes": 6,
             "public_context_sources": 4,
             "personality_traits": 14,
             "timeline_events": 16,
@@ -526,6 +527,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "period_track_cells": 0,
             "capture_templates": 0,
             "pre_primary_capture_documents": 0,
+            "life_history_reference_indexes": 0,
             "public_context_sources": 0,
             "personality_traits": 0,
             "timeline_events": 0,
@@ -642,6 +644,25 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             person_id,
         )
         assert pre_primary_doc_count == 115
+        reference_index_count = await owner.fetchval(
+            """
+            SELECT count(*) FROM retrieval_documents
+            WHERE owner_entity_id = $1
+              AND source_type IN (
+                  'CANONICAL_FACT_REGISTRY','EVENT_DEDUP_MAP','LIFE_HISTORY_CAPTURE_INDEX'
+              )
+              AND source_ref IN (
+                  'seed/life_history/canonical_fact_registry.json',
+                  'seed/life_history/event_dedup_map.json',
+                  'seed/life_history/shen_xinmo_family_network.json',
+                  'seed/life_history/shen_xinmo_interests.json',
+                  'seed/life_history/shen_xinmo_life_texture.json',
+                  'seed/life_history/shen_xinmo_school_network.json'
+              )
+            """,
+            person_id,
+        )
+        assert reference_index_count == 6
         memory_count = await owner.fetchval(
             "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1",
             person_id,
