@@ -14,6 +14,38 @@ from amo_data.permissions import check_write_labels, require_domain_scope, resol
 router = APIRouter(prefix="/v1", tags=["world-model-and-learning"])
 
 
+
+_LINKABLE_VISIBILITY = {
+    "PUBLIC": {"PUBLIC"},
+    "RELATIONSHIP": {"PUBLIC", "RELATIONSHIP"},
+    "GROUP": {"PUBLIC", "GROUP"},
+    "PRIVATE": {"PUBLIC", "PRIVATE", "RELATIONSHIP"},
+}
+
+
+async def _ensure_linked_visibility(
+    conn,
+    table_name: str,
+    record_ids: list[UUID],
+    target_visibility: str,
+    missing_detail: str,
+) -> None:
+    """Prevent a less-restricted record from exposing a more-restricted linked record."""
+    if not record_ids:
+        return
+    if table_name not in {"knowledge_source_registry", "knowledge_claims"}:
+        raise ValueError("unsupported knowledge link table")
+    rows = await conn.fetch(
+        f"SELECT id, visibility FROM {table_name} WHERE id = ANY($1::uuid[])",
+        record_ids,
+    )
+    if len(rows) != len(set(record_ids)):
+        raise HTTPException(status_code=422, detail=missing_detail)
+    allowed = _LINKABLE_VISIBILITY[target_visibility]
+    if any(row["visibility"] not in allowed for row in rows):
+        raise HTTPException(status_code=403, detail="linked_record_visibility_too_restrictive")
+
+
 class KnowledgeSourceCreate(BaseModel):
     domain: str = Field(min_length=1, max_length=100)
     source_type: Literal[
@@ -143,13 +175,10 @@ async def create_knowledge_interpretation(
                 "SELECT 1 FROM knowledge_concepts WHERE id = $1", request.concept_id
             ) is None:
                 raise HTTPException(status_code=404, detail="concept_not_found")
-            if request.evidence_claim_ids:
-                count = await conn.fetchval(
-                    "SELECT count(*) FROM knowledge_claims WHERE id = ANY($1::uuid[])",
-                    request.evidence_claim_ids,
-                )
-                if count != len(set(request.evidence_claim_ids)):
-                    raise HTTPException(status_code=422, detail="interpretation_evidence_claim_missing")
+            await _ensure_linked_visibility(
+                conn, "knowledge_claims", request.evidence_claim_ids,
+                request.visibility, "interpretation_evidence_claim_missing",
+            )
             if request.supersedes_id:
                 previous = await conn.fetchrow(
                     "SELECT learner_entity_id, domain, revision FROM knowledge_interpretations WHERE id = $1 FOR UPDATE",
@@ -192,20 +221,14 @@ async def create_knowledge_learning_log(
         async with conn.transaction():
             if await conn.fetchval("SELECT 1 FROM entities WHERE id = $1", request.learner_entity_id) is None:
                 raise HTTPException(status_code=404, detail="learner_entity_not_found")
-            if request.source_ids:
-                count = await conn.fetchval(
-                    "SELECT count(*) FROM knowledge_source_registry WHERE id = ANY($1::uuid[])",
-                    request.source_ids,
-                )
-                if count != len(set(request.source_ids)):
-                    raise HTTPException(status_code=422, detail="learning_source_missing")
-            if request.extracted_claim_ids:
-                count = await conn.fetchval(
-                    "SELECT count(*) FROM knowledge_claims WHERE id = ANY($1::uuid[])",
-                    request.extracted_claim_ids,
-                )
-                if count != len(set(request.extracted_claim_ids)):
-                    raise HTTPException(status_code=422, detail="learning_claim_missing")
+            await _ensure_linked_visibility(
+                conn, "knowledge_source_registry", request.source_ids,
+                "PRIVATE", "learning_source_missing",
+            )
+            await _ensure_linked_visibility(
+                conn, "knowledge_claims", request.extracted_claim_ids,
+                "PRIVATE", "learning_claim_missing",
+            )
             row = await conn.fetchrow(
                 """
                 INSERT INTO knowledge_learning_logs(
@@ -306,12 +329,10 @@ async def create_world_profile(
             if found != len(set(ids)):
                 raise HTTPException(status_code=404, detail="world_profile_entity_missing")
             if request.source_ids:
-                found = await conn.fetchval(
-                    "SELECT count(*) FROM knowledge_source_registry WHERE id = ANY($1::uuid[])",
-                    request.source_ids,
+                await _ensure_linked_visibility(
+                    conn, "knowledge_source_registry", request.source_ids,
+                    request.visibility, "world_profile_source_missing",
                 )
-                if found != len(set(request.source_ids)):
-                    raise HTTPException(status_code=422, detail="world_profile_source_missing")
             row = await conn.fetchrow(
                 """
                 INSERT INTO world_entity_profiles(
@@ -351,12 +372,10 @@ async def create_knowledge_concept(
             ) is None:
                 raise HTTPException(status_code=404, detail="parent_concept_not_found")
             if request.source_ids:
-                count = await conn.fetchval(
-                    "SELECT count(*) FROM knowledge_source_registry WHERE id = ANY($1::uuid[])",
-                    request.source_ids,
+                await _ensure_linked_visibility(
+                    conn, "knowledge_source_registry", request.source_ids,
+                    request.visibility, "concept_source_missing",
                 )
-                if count != len(set(request.source_ids)):
-                    raise HTTPException(status_code=422, detail="concept_source_missing")
             if request.supersedes_id:
                 previous = await conn.fetchrow(
                     "SELECT domain, concept_key FROM knowledge_concepts WHERE id = $1 FOR UPDATE",
@@ -399,12 +418,10 @@ async def create_knowledge_claim(
             ) is None:
                 raise HTTPException(status_code=404, detail="claim_concept_not_found")
             if request.source_ids:
-                count = await conn.fetchval(
-                    "SELECT count(*) FROM knowledge_source_registry WHERE id = ANY($1::uuid[])",
-                    request.source_ids,
+                await _ensure_linked_visibility(
+                    conn, "knowledge_source_registry", request.source_ids,
+                    request.visibility, "claim_source_missing",
                 )
-                if count != len(set(request.source_ids)):
-                    raise HTTPException(status_code=422, detail="claim_source_missing")
             if request.supersedes_id:
                 previous = await conn.fetchrow(
                     "SELECT domain, conflict_key FROM knowledge_claims WHERE id = $1 FOR UPDATE",
