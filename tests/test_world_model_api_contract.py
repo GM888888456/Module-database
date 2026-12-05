@@ -173,3 +173,15 @@ def test_public_knowledge_cannot_link_private_or_group_evidence():
     assert _LINKABLE_VISIBILITY["GROUP"] == {"PUBLIC", "GROUP"}
     assert _LINKABLE_VISIBILITY["RELATIONSHIP"] == {"PUBLIC", "RELATIONSHIP"}
     assert "GROUP" not in _LINKABLE_VISIBILITY["PRIVATE"]
+
+
+
+def test_source_search_uses_consistent_sql_parameter_positions():
+    source = (ROOT / "src/amo_data/world_routes.py").read_text(encoding="utf-8")
+    start = source.index("sources = await conn.fetch(")
+    end = source.index("world_profiles = await conn.fetch(", start)
+    query = source[start:end]
+    assert "plainto_tsquery('simple',$3)" in query
+    assert "title ILIKE $4 OR coalesce(publisher,'') ILIKE $4" in query
+    assert "LIMIT $5" in query
+    assert "publisher,'') ILIKE $5" not in query
