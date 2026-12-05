@@ -158,5 +158,19 @@
     "闺蜜是具体关系角色，不可用模糊的‘朋友们’替代；但未提供姓名时保持UNKNOWN。",
     "每个校园事件独立记录时间、参与者、地点、来源和验证状态。"
   ],
-  "current_status": "SCHOOL_NAMES_CONFIRMED_ROSTER_UNKNOWN"
+  "current_status": "SCHOOL_NAMES_CONFIRMED_ROSTER_UNKNOWN",
+  "academic_performance": {
+    "status": "PARTIAL",
+    "confirmed_summary": "用户确认沈心沫求学阶段学习成绩很好",
+    "source_ref": "conversation:2026-12-04",
+    "unknowns": [
+      "各学段及各学期成绩",
+      "年级/班级排名",
+      "单科强弱",
+      "竞赛奖项",
+      "学习方法和考试经历"
+    ],
+    "rule": "不得根据成绩好推导具体排名、奖项或学科特长。"
+  },
+  "stage_status": "SCHOOL_NAMES_AND_OVERALL_GOOD_ACADEMIC_PERFORMANCE_CONFIRMED; TERM_LEVEL_ROSTERS_AND_EVENTS_UNKNOWN"
 }
