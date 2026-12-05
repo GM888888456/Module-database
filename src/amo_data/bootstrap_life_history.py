@@ -7,7 +7,7 @@ unprovided childhood experiences.
 import asyncio
 import hashlib
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -893,6 +893,536 @@ async def _bootstrap_calendar_sources(
     return created
 
 
+async def _bootstrap_experience_ledger(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    informant_id,
+    ledger_seed: dict[str, Any],
+) -> dict[str, int]:
+    """Persist source-backed experience records as timeline events and provenance links."""
+    if ledger_seed.get("subject") is None or ledger_seed.get("event_count") != len(ledger_seed.get("events", [])):
+        raise RuntimeError("experience ledger count/subject contract is invalid")
+    if any(event.get("verification") != "USER_CONFIRMED" for event in ledger_seed["events"]):
+        raise RuntimeError("bootstrap accepts only user-confirmed experience ledger records")
+
+    counts = {
+        "timeline_events": 0,
+        "event_people": 0,
+        "event_time_bounds": 0,
+        "knowledge_sources": 0,
+        "memory_acquisitions": 0,
+        "event_source_links": 0,
+        "event_relations": 0,
+    }
+    event_names = sorted({
+        name
+        for event in ledger_seed["events"]
+        for name in event.get("participants", [])
+    })
+    entity_rows = await conn.fetch(
+        """
+        SELECT id, canonical_name, entity_type
+        FROM entities
+        WHERE canonical_name = ANY($1::text[]) AND deleted_at IS NULL
+        """,
+        event_names,
+    )
+    entity_by_name = {row["canonical_name"]: row for row in entity_rows}
+    missing = sorted(set(event_names) - set(entity_by_name))
+    if missing:
+        raise RuntimeError(f"experience ledger references entities not bootstrapped: {missing}")
+
+    source_cache: dict[str, Any] = {}
+    acquisition_cache: dict[str, Any] = {}
+    event_ids: dict[str, Any] = {}
+    event_by_id = {event["event_id"]: event for event in ledger_seed["events"]}
+    relation_edges = ledger_seed.get("event_relation_graph", {}).get("edges", [])
+
+    def split_refs(value: str | None) -> list[str]:
+        return [part.strip() for part in (value or "").split(";") if part.strip()]
+
+    def stage_track(event: dict[str, Any]) -> tuple[str, str, str]:
+        domain = event.get("domain", "").upper()
+        if "IDENTITY" in domain:
+            return "FAMILY_HOME", "IDENTITY", "life_history.identity"
+        if "FAMILY_HOME" in domain or "CULTURAL_BACKGROUND" in domain:
+            return "FAMILY_HOME", "FAMILY", "life_history.family"
+        if "EDUCATION" in domain or event.get("life_stage") in {"PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY"}:
+            return "EDUCATION", "EDUCATION_TRANSITION", "life_history.education"
+        if "RELATIONSHIP" in domain or "MARRIAGE" in domain:
+            return "RELATIONSHIPS", "RELATIONSHIP", "life_history.relationships"
+        if "FRIEND" in domain or "READING" in domain:
+            return "FRIENDS_SOCIAL", "FRIENDSHIP", "life_history.relationships"
+        if "LANGUAGE" in domain or "SKILL" in domain:
+            return "INTERESTS_SKILLS", "SKILL", "life_history.skills"
+        if "ENTREPRENEUR" in domain or "PRODUCT" in domain or "WORK" in domain:
+            return "WORK_INDEPENDENCE", "WORK", "life_history.career"
+        if "RETURN" in domain:
+            return "MAJOR_TURNING_POINTS", "MILESTONE", "life_history.milestones"
+        if "PERFORMANCE" in domain:
+            return "EDUCATION", "ACADEMIC_EXPERIENCE", "life_history.education"
+        return "MAJOR_TURNING_POINTS", "OTHER", "life_history.experiences"
+
+    def time_values(event: dict[str, Any]) -> tuple[str, datetime | None, datetime | None, str, int | None, int | None]:
+        temporal = event.get("time", {})
+        precision = temporal.get("precision", "UNKNOWN")
+        allowed_precision = {"YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"}
+        if precision not in allowed_precision:
+            precision = "UNKNOWN"
+        tz = timezone(timedelta(hours=8))
+        start_at = None
+        end_at = None
+        start_text = temporal.get("start")
+        end_text = temporal.get("end")
+        if start_text:
+            start_at = datetime.combine(date.fromisoformat(start_text), time.min, tzinfo=tz)
+        if end_text:
+            end_at = datetime.combine(date.fromisoformat(end_text), time.max, tzinfo=tz)
+        if precision == "DAY" and start_at is not None and end_at is None:
+            end_at = datetime.combine(date.fromisoformat(start_text), time.max, tzinfo=tz)
+        if temporal.get("age_year") is not None:
+            label = f"{temporal['age_year']}岁（具体日期未知）"
+        elif start_text and end_text and start_text != end_text:
+            label = f"{start_text}至{end_text}"
+        elif start_text:
+            label = f"{start_text}（日期精度；具体时刻未知）"
+        else:
+            label = "时间未知"
+        age_start = temporal.get("age_start_month")
+        age_end = temporal.get("age_end_month")
+        if age_start is None and temporal.get("age_year", 0) > 0:
+            age_start = int(temporal["age_year"]) * 12
+            age_end = age_start + 11
+        return precision, start_at, end_at, label, age_start, age_end
+
+    # Resolve each source conversation once. Reliability remains UNKNOWN; user confirmation
+    # describes the claim's review state, not an objective source-reliability score.
+    for event in ledger_seed["events"]:
+        for source_ref in split_refs(event.get("source_ref")):
+            if source_ref in source_cache:
+                continue
+            date_text = source_ref.removeprefix("conversation:")
+            try:
+                source_date = date.fromisoformat(date_text)
+            except ValueError as exc:
+                raise RuntimeError(f"unsupported experience source reference: {source_ref}") from exc
+            existing_sources = await conn.fetch(
+                """
+                SELECT id, source_kind, source_entity_id, display_name, author_label,
+                       source_date, excerpt_or_summary, source_metadata, reliability_band,
+                       verification, partition, visibility, mutability, source_ref
+                FROM life_history_knowledge_sources
+                WHERE owner_entity_id = $1 AND source_ref = $2
+                """,
+                owner_id, source_ref,
+            )
+            source_metadata = {
+                "source_ref": source_ref,
+                "source_date_precision": "DAY",
+                "source_channel": "CHAT_MESSAGE",
+                "informant_name": "墨辞烟",
+                "informant_role": "SPOUSE_AND_USER_INFORMANT",
+                "verbatim_transcript_stored": False,
+                "witness_status": "UNKNOWN",
+            }
+            expected_source = {
+                "source_kind": "CHAT",
+                "source_entity_id": informant_id,
+                "display_name": f"用户聊天记录 {date_text}",
+                "author_label": "墨辞烟（用户提供者）",
+                "source_date": source_date,
+                "excerpt_or_summary": "用户提供沈心沫人生经历信息；此记录不包含逐字聊天原文。",
+                "source_metadata": source_metadata,
+                "reliability_band": "UNKNOWN",
+                "verification": "CONFIRMED_BY_USER",
+                "partition": "GROWTH",
+                "visibility": "PRIVATE",
+                "mutability": "APPEND_ONLY",
+                "source_ref": source_ref,
+            }
+            if len(existing_sources) > 1:
+                raise RuntimeError(f"duplicate experience knowledge source: {source_ref}")
+            if existing_sources:
+                row = dict(existing_sources[0])
+                row["source_metadata"] = _load_jsonb(row["source_metadata"])
+                if any(row[key] != value for key, value in expected_source.items()):
+                    raise RuntimeError(f"experience knowledge source drift requires reviewed revision: {source_ref}")
+                source_id = row["id"]
+            else:
+                source_id = uuid4()
+                await conn.execute(
+                    """
+                    INSERT INTO life_history_knowledge_sources(
+                        id, owner_entity_id, source_kind, source_entity_id, display_name,
+                        author_label, source_date, excerpt_or_summary, source_metadata,
+                        reliability_band, verification, source_ref, partition, visibility, mutability
+                    ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14,$15)
+                    """,
+                    source_id, owner_id, expected_source["source_kind"],
+                    expected_source["source_entity_id"], expected_source["display_name"],
+                    expected_source["author_label"], expected_source["source_date"],
+                    expected_source["excerpt_or_summary"], _dump(source_metadata),
+                    expected_source["reliability_band"], expected_source["verification"],
+                    source_ref, expected_source["partition"], expected_source["visibility"],
+                    expected_source["mutability"],
+                )
+                counts["knowledge_sources"] += 1
+            source_cache[source_ref] = source_id
+
+            learned_at = datetime.combine(source_date, time.min, tzinfo=timezone.utc)
+            existing_acquisitions = await conn.fetch(
+                """
+                SELECT id, learned_at, learned_at_precision, acquisition_note,
+                       source_excerpt, source_location, source_refs, verification,
+                       confidence, partition, visibility, mutability, informant_role,
+                       original_event_time_known
+                FROM life_history_memory_acquisitions
+                WHERE owner_entity_id = $1 AND source_id = $2
+                  AND acquisition_channel = 'CHAT_MESSAGE'
+                  AND perspective = 'SECOND_HAND'
+                  AND source_refs = $3::text[]
+                """,
+                owner_id, source_id, [source_ref],
+            )
+            expected_acquisition = {
+                "learned_at": learned_at,
+                "learned_at_precision": "DAY",
+                "acquisition_note": "项目从该日期的用户聊天记录获知沈心沫经历；提供者是否亲历或见证未知。",
+                "source_excerpt": "",
+                "source_location": "",
+                "source_refs": [source_ref],
+                "verification": "CONFIRMED_BY_USER",
+                "confidence": None,
+                "partition": "GROWTH",
+                "visibility": "PRIVATE",
+                "mutability": "APPEND_ONLY",
+                "informant_role": "SPOUSE_AND_USER_INFORMANT",
+                "original_event_time_known": False,
+            }
+            if len(existing_acquisitions) > 1:
+                raise RuntimeError(f"duplicate experience memory acquisition: {source_ref}")
+            if existing_acquisitions:
+                row = dict(existing_acquisitions[0])
+                # Original event-time knowledge is source/event-specific; validate immutable
+                # source metadata here and leave the per-event value in the event-source link.
+                for key in ("learned_at", "learned_at_precision", "acquisition_note",
+                            "source_excerpt", "source_location", "source_refs", "verification",
+                            "confidence", "partition", "visibility", "mutability", "informant_role"):
+                    if row[key] != expected_acquisition[key]:
+                        raise RuntimeError(f"experience acquisition drift requires reviewed revision: {source_ref}")
+                acquisition_id = row["id"]
+            else:
+                acquisition_id = uuid4()
+                await conn.execute(
+                    """
+                    INSERT INTO life_history_memory_acquisitions(
+                        id, owner_entity_id, source_id, acquisition_channel, perspective,
+                        learned_at, learned_at_precision, informant_role,
+                        original_event_time_known, acquisition_note, source_excerpt,
+                        source_location, source_refs, verification, confidence,
+                        partition, visibility, mutability
+                    ) VALUES ($1,$2,$3,'CHAT_MESSAGE','SECOND_HAND',$4,'DAY',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+                    """,
+                    acquisition_id, owner_id, source_id, learned_at,
+                    expected_acquisition["informant_role"], False,
+                    expected_acquisition["acquisition_note"], "", "",
+                    [source_ref], "CONFIRMED_BY_USER", None, "GROWTH", "PRIVATE", "APPEND_ONLY",
+                )
+                counts["memory_acquisitions"] += 1
+            acquisition_cache[source_ref] = acquisition_id
+
+    # Create canonical timeline event rows before inserting any inter-event links.
+    for event in ledger_seed["events"]:
+        event_key = event["event_id"]
+        source_refs = split_refs(event.get("source_ref"))
+        if not source_refs:
+            raise RuntimeError(f"experience event has no source: {event_key}")
+        participant_ids = [entity_by_name[name]["id"] for name in event.get("participants", [])]
+        precision, start_at, end_at, time_label, age_start, age_end = time_values(event)
+        life_track, event_category, domain = stage_track(event)
+        details = {
+            "seed_event_id": event_key,
+            "seed_record_kind": "CONFIRMED_LIFE_EXPERIENCE_LEDGER",
+            "time": event.get("time", {}),
+            "unknowns": event.get("unknowns", []),
+            "people_roles": event.get("people_roles", []),
+            "causality": event.get("causality", {"status": "NOT_ESTABLISHED"}),
+            "knowledge_acquisition": event.get("knowledge_acquisition", {}),
+            "event_kind": event.get("event_kind", "EXPERIENCE_RECORD"),
+            "component_event_ids": event.get("component_event_ids", []),
+            "event_relation_edges": [
+                edge for edge in relation_edges
+                if edge.get("from") == event_key or edge.get("to") == event_key
+            ],
+            "source_seed_ref": event.get("source_seed_ref"),
+            "summary": event["summary"],
+        }
+        existing_events = await conn.fetch(
+            """
+            SELECT id, title, narrative, domain, precision, start_at, end_at, time_label,
+                   participants, details, life_stage, life_track, event_category,
+                   age_start_month, age_end_month, partition, visibility, verification,
+                   source_type, source_ref, clarity
+            FROM timeline_events
+            WHERE owner_entity_id = $1 AND source_type = 'USER_SUPPLIED_CANON'
+              AND details->>'seed_event_id' = $2
+            """,
+            owner_id, event_key,
+        )
+        expected_event = {
+            "title": event["title"],
+            "narrative": event["summary"],
+            "domain": domain,
+            "precision": precision,
+            "start_at": start_at,
+            "end_at": end_at,
+            "time_label": time_label,
+            "participants": participant_ids,
+            "details": details,
+            "life_stage": event.get("life_stage", "UNKNOWN"),
+            "life_track": life_track,
+            "event_category": event_category,
+            "age_start_month": age_start,
+            "age_end_month": age_end,
+            "partition": "GROWTH",
+            "visibility": "PRIVATE",
+            "verification": "CONFIRMED_BY_USER",
+            "source_type": "USER_SUPPLIED_CANON",
+            "source_ref": source_refs[0],
+            "clarity": "PARTIAL",
+        }
+        if len(existing_events) > 1:
+            raise RuntimeError(f"duplicate timeline event seed key: {event_key}")
+        if existing_events:
+            row = dict(existing_events[0])
+            row["details"] = _load_jsonb(row["details"])
+            if any(row[key] != value for key, value in expected_event.items()):
+                raise RuntimeError(f"timeline event seed drift requires reviewed revision: {event_key}")
+            event_id = row["id"]
+        else:
+            event_id = uuid4()
+            await conn.execute(
+                """
+                INSERT INTO timeline_events(
+                    id, owner_entity_id, title, narrative, domain, precision,
+                    start_at, end_at, time_label, clarity, partition, visibility,
+                    verification, confidence, source_type, source_ref, participants,
+                    details, life_stage, life_track, event_category, age_start_month,
+                    age_end_month
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,NULL,$14,$15,
+                    $16,$17::jsonb,$18,$19,$20,$21,$22
+                )
+                """,
+                event_id, owner_id, expected_event["title"], expected_event["narrative"],
+                expected_event["domain"], expected_event["precision"],
+                expected_event["start_at"], expected_event["end_at"], expected_event["time_label"],
+                expected_event["clarity"], expected_event["partition"], expected_event["visibility"],
+                expected_event["verification"], expected_event["source_type"],
+                expected_event["source_ref"], expected_event["participants"], _dump(details),
+                expected_event["life_stage"], expected_event["life_track"], expected_event["event_category"],
+                expected_event["age_start_month"], expected_event["age_end_month"],
+            )
+            counts["timeline_events"] += 1
+        event_ids[event_key] = event_id
+
+        time_existing = await conn.fetchrow(
+            """
+            SELECT earliest_at, latest_at, precision, expression, source_refs,
+                   verification, partition, visibility, mutability
+            FROM life_history_event_time_bounds
+            WHERE event_id = $1 AND bound_kind = 'OCCURRED'
+            """,
+            event_id,
+        )
+        temporal = event.get("time", {})
+        time_expression = time_label if precision == "UNKNOWN" or start_at is None else time_label
+        time_expected = {
+            "earliest_at": start_at,
+            "latest_at": end_at,
+            "precision": precision,
+            "expression": time_expression,
+            "source_refs": source_refs,
+            "verification": "CONFIRMED_BY_USER",
+            "partition": "GROWTH",
+            "visibility": "PRIVATE",
+            "mutability": "APPEND_ONLY",
+        }
+        if time_existing:
+            actual = dict(time_existing)
+            if any(actual[key] != value for key, value in time_expected.items()):
+                raise RuntimeError(f"event time-bound drift requires reviewed revision: {event_key}")
+        else:
+            await conn.execute(
+                """
+                INSERT INTO life_history_event_time_bounds(
+                    owner_entity_id, event_id, bound_kind, earliest_at, latest_at,
+                    precision, expression, source_refs, verification, partition,
+                    visibility, mutability
+                ) VALUES ($1,$2,'OCCURRED',$3,$4,$5,$6,$7,$8,$9,$10,$11)
+                """,
+                owner_id, event_id, start_at, end_at, precision, time_expression,
+                source_refs, "CONFIRMED_BY_USER", "GROWTH", "PRIVATE", "APPEND_ONLY",
+            )
+            counts["event_time_bounds"] += 1
+
+        # The timeline event is the canonical event record; the FTS projection is derived.
+        entity_ids = list(dict.fromkeys([owner_id, *participant_ids]))
+        body = (
+            f"{ledger_seed['subject']} · {event['summary']} · 时间：{time_label} · "
+            f"参与者：{'、'.join(event.get('participants', []))} · "
+            f"待补：{'；'.join(event.get('unknowns', []))}"
+        )
+        await _upsert_retrieval_document(
+            conn, source_type="TIMELINE_EVENT", source_id=event_id,
+            domain=domain, title=event["title"], body=body,
+            entity_ids=entity_ids, source_ref=source_refs[0],
+            life_stage=event.get("life_stage", "UNKNOWN"), life_track=life_track,
+            event_category=event_category, age_start_month=age_start,
+            age_end_month=age_end, partition="GROWTH", visibility="PRIVATE",
+            verification="CONFIRMED_BY_USER", mutability="APPEND_ONLY",
+        )
+
+        # Person roles are explicit. Organizations/products remain event participants,
+        # but are not incorrectly inserted into the person-only people table.
+        role_map = {
+            "SUBJECT": ("SUBJECT", "本人"),
+            "CHILDHOOD_FRIEND": ("FRIEND", "青梅竹马/童年朋友"),
+            "SHARED_READING_PARTNER": ("FRIEND", "共同阅读伙伴"),
+            "CO_PARTICIPANT_IN_EDUCATION_DIVERGENCE": ("PARTICIPANT", "共同升学分流相关人物"),
+            "SPOUSE": ("FAMILY_MEMBER", "配偶"),
+            "FOUNDER": ("INITIATOR", "创办者"),
+            "RELATED_PERSON": ("UNKNOWN_ROLE", "相关人物；具体参与角色未知"),
+        }
+        for person in event.get("people_roles", []):
+            name = person["name"]
+            entity = entity_by_name.get(name)
+            if not entity or entity["entity_type"] != "PERSON":
+                continue
+            role, role_label = role_map.get(person["role"], ("UNKNOWN_ROLE", person["role"]))
+            existing_person = await conn.fetchrow(
+                """
+                SELECT role_label, involvement, is_primary, source_refs, verification,
+                       partition, visibility, mutability
+                FROM life_history_event_people
+                WHERE event_id = $1 AND person_entity_id = $2 AND role = $3
+                """,
+                event_id, entity["id"], role,
+            )
+            involvement = "角色来自用户提供的经历记录；是否亲历或见证未知。"
+            person_expected = {
+                "role_label": role_label,
+                "involvement": involvement,
+                "is_primary": role == "SUBJECT",
+                "source_refs": source_refs,
+                "verification": "CONFIRMED_BY_USER",
+                "partition": "GROWTH",
+                "visibility": "PRIVATE",
+                "mutability": "APPEND_ONLY",
+            }
+            if existing_person:
+                actual = dict(existing_person)
+                if any(actual[key] != value for key, value in person_expected.items()):
+                    raise RuntimeError(f"event people link drift requires reviewed revision: {event_key}:{name}")
+            else:
+                await conn.execute(
+                    """
+                    INSERT INTO life_history_event_people(
+                        owner_entity_id, event_id, person_entity_id, role, role_label,
+                        involvement, is_primary, source_refs, verification,
+                        partition, visibility, mutability
+                    ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+                    """,
+                    owner_id, event_id, entity["id"], role, role_label, involvement,
+                    role == "SUBJECT", source_refs, "CONFIRMED_BY_USER",
+                    "GROWTH", "PRIVATE", "APPEND_ONLY",
+                )
+                counts["event_people"] += 1
+
+        for source_ref in source_refs:
+            acquisition_id = acquisition_cache[source_ref]
+            await conn.execute(
+                """
+                INSERT INTO life_history_event_source_links(
+                    owner_entity_id, event_id, acquisition_id, support_role,
+                    claim_scope, notes, partition, visibility, mutability
+                ) VALUES ($1,$2,$3,'SUPPORTS',$4,$5,'GROWTH','PRIVATE','APPEND_ONLY')
+                ON CONFLICT(event_id,acquisition_id,support_role) DO NOTHING
+                """,
+                owner_id, event_id, acquisition_id, event["title"],
+                "聊天来源支持该用户确认版本；不代表沈心沫本人第一人称回忆，提供者见证状态未知。",
+            )
+            counts["event_source_links"] += 1
+
+    # Only chronology/context edges are imported. No causal edge is created unless a
+    # future ledger revision explicitly supplies a supported causal relation.
+    relation_map = {
+        "EDUCATION_SEQUENCE": ("PRECEDES", False),
+        "EVENT_SEQUENCE": ("PRECEDES", False),
+        "RELATIONSHIP_ARC": ("PRECEDES", False),
+        "SHARED_LIFE_CONTEXT": ("CO_OCCURS_WITH", False),
+        "RELATIONSHIP_CONTEXT": ("CO_OCCURS_WITH", False),
+        "BIOGRAPHICAL_ORIGIN_CONTEXT": ("CONTEXT_FOR", False),
+        "LIFE_CONTEXT": ("CONTEXT_FOR", False),
+        "ORGANIZATION_PRODUCT_CONTEXT": ("CONTEXT_FOR", False),
+        "COMPOUND_SUMMARY_COMPONENT": ("PART_OF", True),
+    }
+    for edge in relation_edges:
+        mapped = relation_map.get(edge.get("relation"))
+        if not mapped:
+            continue
+        relation_type, reverse = mapped
+        source_key = edge["to"] if reverse else edge["from"]
+        target_key = edge["from"] if reverse else edge["to"]
+        source_event_id = event_ids[source_key]
+        target_event_id = event_ids[target_key]
+        refs = split_refs(edge.get("source_ref"))
+        explanation = (
+            f"{edge.get('note', '')} 原始关系类型={edge['relation']}；"
+            "此关系不表示直接因果。"
+        )
+        existing_edge = await conn.fetchrow(
+            """
+            SELECT causal_strength, explanation, source_refs, verification,
+                   partition, visibility, mutability
+            FROM life_history_event_causality
+            WHERE owner_entity_id = $1 AND cause_event_id = $2
+              AND effect_event_id = $3 AND relation_type = $4
+            """,
+            owner_id, source_event_id, target_event_id, relation_type,
+        )
+        edge_expected = {
+            "causal_strength": "UNKNOWN",
+            "explanation": explanation,
+            "source_refs": refs,
+            "verification": "CONFIRMED_BY_USER",
+            "partition": "GROWTH",
+            "visibility": "PRIVATE",
+            "mutability": "APPEND_ONLY",
+        }
+        if existing_edge:
+            actual = dict(existing_edge)
+            if any(actual[key] != value for key, value in edge_expected.items()):
+                raise RuntimeError(f"event relation drift requires reviewed revision: {edge['from']}->{edge['to']}")
+        else:
+            await conn.execute(
+                """
+                INSERT INTO life_history_event_causality(
+                    owner_entity_id, cause_event_id, effect_event_id, relation_type,
+                    causal_strength, explanation, source_refs, verification,
+                    confidence, partition, visibility, mutability
+                ) VALUES ($1,$2,$3,$4,'UNKNOWN',$5,$6,'CONFIRMED_BY_USER',NULL,'GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                owner_id, source_event_id, target_event_id, relation_type,
+                explanation, refs,
+            )
+            counts["event_relations"] += 1
+
+    return counts
+
+
+
 async def bootstrap_life_history(
     conn: asyncpg.Connection,
     seed: dict[str, Any],
@@ -901,6 +1431,7 @@ async def bootstrap_life_history(
     timeline_seed: dict[str, Any] | None = None,
     personality_seed: dict[str, Any] | None = None,
     calendar_sources_seed: dict[str, Any] | None = None,
+    experience_ledger_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -913,6 +1444,9 @@ async def bootstrap_life_history(
         "entities": 0, "facts": 0, "relationships": 0, "memories": 0,
         "coverage_cells": 0, "periods": 0, "period_track_cells": 0,
         "personality_traits": 0,
+        "timeline_events": 0, "event_people": 0, "event_time_bounds": 0,
+        "knowledge_sources": 0, "memory_acquisitions": 0,
+        "event_source_links": 0, "event_relations": 0,
     }
     async with conn.transaction():
         subject = seed["subject"]
@@ -1227,6 +1761,16 @@ async def bootstrap_life_history(
             )
             created["memories"] += int(fresh)
 
+        experience_ledger_seed = experience_ledger_seed or json.loads(
+            (ROOT / "seed" / "life_history" / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8")
+        )
+        event_counts = await _bootstrap_experience_ledger(
+            conn, owner_id=person_id, informant_id=spouse_id,
+            ledger_seed=experience_ledger_seed,
+        )
+        for key, value in event_counts.items():
+            created[key] += value
+
         bands = ["0_2", "3_5", "6_11", "12_14", "15_17", "18_22", "23_25"]
         tracks = [
             "FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS",
@@ -1336,9 +1880,10 @@ async def main() -> None:
     timeline_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8"))
     personality_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_personality.json").read_text(encoding="utf-8"))
     calendar_sources_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_calendar_sources.json").read_text(encoding="utf-8"))
+    experience_ledger_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn)
     try:
-        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed)
+        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed, experience_ledger_seed)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     finally:
         await conn.close()
