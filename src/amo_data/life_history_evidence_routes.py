@@ -139,6 +139,9 @@ async def intake_life_history_evidence(
     source_id = uuid4()
     acquisition_id = uuid4()
     request_id = str(uuid4())
+    source_created = False
+    acquisition_created = False
+    link_created = False
     source_refs = list(dict.fromkeys(request.source_refs or [request.source_ref]))
     source_metadata = dict(request.source_metadata)
     source_metadata.setdefault("intake_api", "life_history_evidence_v1")
@@ -234,6 +237,7 @@ async def intake_life_history_evidence(
                     request.excerpt_or_summary, json.dumps(source_metadata, ensure_ascii=False),
                     request.reliability_band, request.source_verification, request.source_ref,
                 )
+                source_created = True
 
             existing_acquisition = await conn.fetchrow(
                 """
@@ -296,35 +300,41 @@ async def intake_life_history_evidence(
                     source_refs, request.acquisition_verification, request.confidence,
                     request.knowledge_holder, request.acquisition_context, request.knowledge_holder_note,
                 )
+                acquisition_created = True
 
             if request.event_id:
-                await conn.execute(
+                link_row = await conn.fetchrow(
                     """
                     INSERT INTO life_history_event_source_links(
                         owner_entity_id,event_id,acquisition_id,support_role,claim_scope,notes,
                         partition,visibility,mutability
                     ) VALUES ($1,$2,$3,$4,$5,$6,'GROWTH','PRIVATE','APPEND_ONLY')
                     ON CONFLICT(event_id,acquisition_id,support_role) DO NOTHING
+                    RETURNING id
                     """,
                     request.owner_entity_id, request.event_id, acquisition_id,
                     request.support_role, request.claim_scope, request.link_notes,
                 )
+                link_created = link_row is not None
             else:
-                await conn.execute(
+                link_row = await conn.fetchrow(
                     """
                     INSERT INTO life_history_fact_source_links(
                         owner_entity_id,fact_id,acquisition_id,support_role,claim_scope,notes,
                         partition,visibility,mutability
                     ) VALUES ($1,$2,$3,$4,$5,$6,'GROWTH','PRIVATE','APPEND_ONLY')
                     ON CONFLICT(fact_id,acquisition_id,support_role) DO NOTHING
+                    RETURNING id
                     """,
                     request.owner_entity_id, request.fact_id, acquisition_id,
                     request.support_role, request.claim_scope, request.link_notes,
                 )
+                link_created = link_row is not None
 
-            await conn.execute(
-                """
-                INSERT INTO audit_events(principal_id,action,resource_type,resource_id,outcome,request_id,metadata)
+            if source_created or acquisition_created or link_created:
+                await conn.execute(
+                    """
+                    INSERT INTO audit_events(principal_id,action,resource_type,resource_id,outcome,request_id,metadata)
                 VALUES ($1,'CREATE','LIFE_HISTORY_EVIDENCE',$2,'ALLOW',$3,$4::jsonb)
                 """,
                 principal.id, str(acquisition_id), request_id,
@@ -342,5 +352,5 @@ async def intake_life_history_evidence(
         "acquisition_id": str(acquisition_id),
         "event_id": str(request.event_id) if request.event_id else "",
         "fact_id": str(request.fact_id) if request.fact_id else "",
-        "status": "created_or_reused",
+        "status": "created" if source_created or acquisition_created or link_created else "reused",
     }
