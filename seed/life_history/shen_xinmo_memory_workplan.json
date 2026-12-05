@@ -190,14 +190,15 @@
         "handoff_status": "B00_CANONICALIZED_B01_LINKED",
         "family_identity_schema": "V4_ENTITY_EVIDENCE_REGISTRY",
         "family_person_entities": 2,
-        "family_evidence_records": 5,
+        "family_evidence_records": 6,
         "family_relationship_edges": 1,
         "confirmed_childhood_person_entities": 0,
         "confirmed_childhood_relationship_edges": 0,
         "family_graph_test": "ADDED_NOT_EXECUTED",
         "unassigned_childhood_source_event_ids": 2,
         "unperiodized_background_fact_refs": 4,
-        "unperiodized_context_only_canonical_facts": 3
+        "unperiodized_context_only_canonical_facts": 3,
+        "family_graph_validation": "STATIC_CROSS_FILE_CHECK_PENDING"
       }
     },
     {
