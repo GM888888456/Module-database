@@ -70,7 +70,7 @@ BEGIN
     END IF;
 
     projected := current_used - old_bytes + new_bytes;
-    IF projected > capacity THEN
+    IF projected > capacity AND projected > current_used THEN
         RAISE EXCEPTION 'knowledge partition % capacity exceeded: projected %, limit %',
             target_partition, projected, capacity
             USING ERRCODE = '54000';
