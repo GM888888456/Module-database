@@ -116,3 +116,11 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [ ] Populate concrete hobbies, food preferences, cooking, daily habits, personality behaviors and lived experiences only from user-confirmed recollections.
 - [ ] Add candidate extraction, confirmation UI/workflow and transactional writes from chat into canonical PostgreSQL.
 - [ ] Add a completeness report separating confirmed event counts from domain coverage and unresolved unknowns.
+
+
+## P4.3 — Family and school social graph capture
+- [x] Add a three-generation family-network scaffold for parents, grandparents, collateral relatives, in-laws, village kin and neighbors.
+- [x] Distinguish paternal/maternal branches, blood relations, in-laws, village kin and non-kin social ties.
+- [x] Add school-network capture for the four confirmed institutions, with term precision through high school and month precision at university.
+- [x] Add capture fields for class teachers, subject teachers, desk mates, classmates, close friends, clubs, coursework and campus experiences.
+- [ ] Populate actual family names, kinship edges, village ties, class rosters, teachers, desk mates and close friends only from user-confirmed sources.
