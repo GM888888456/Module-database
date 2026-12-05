@@ -212,3 +212,18 @@ The schema, route handlers, SDK methods and tests are drafted on the world-model
 - [ ] Add automated answer evaluations for evidence fidelity, independent synthesis, citation fidelity, jurisdiction/time correctness and natural conversational expression.
 - [ ] Add real source-fetch adapters with access date, canonical URL, page/section locators and checksums.
 - [ ] Validate all new and existing tests on a disposable PostgreSQL 16 database before considering merge or production rollout.
+
+
+## P4.12 — Local-first knowledge corpus
+
+- [x] Add local PostgreSQL document and chunk schema with original-file retention, checksum deduplication, provenance and page/section locators.
+- [x] Add deterministic local parsers for TXT, Markdown, HTML, XML, JSON, CSV, DOCX, EPUB and text-based PDF.
+- [x] Add local full-text and trigram indexes; local search does not call an LLM, embedding API or remote search endpoint.
+- [x] Add scoped local import, local search and document metadata APIs with visibility checks and append-only storage accounting.
+- [ ] Add local OCR worker (Tesseract/PaddleOCR) for scanned PDFs and image-based textbooks; no cloud OCR fallback.
+- [ ] Add local language-aware tokenization and optional local embedding model; remote embeddings are prohibited on the default path.
+- [ ] Add batch import/watch-folder tooling, archive validation, malware scanning and file-size/quota handling.
+- [ ] Add retrieval quality tests for Chinese/Japanese/English, exact phrase, synonyms, page locators, duplicate imports and private/group isolation.
+- [ ] Validate migration 024 and all existing migrations on a fresh PostgreSQL 16 instance.
+- [ ] Connect Terminal to call local search first and enforce a compact evidence budget before any optional model synthesis.
+- [ ] Add a deterministic answer path for verified structured facts that do not require natural-language generation.
