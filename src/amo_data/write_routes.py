@@ -366,7 +366,7 @@ async def promote_memory_to_foundation(
             async with conn.transaction():
                 row = await conn.fetchrow(
                     """
-                    SELECT memory_id, verification, recorded_at
+                    SELECT memory_id, promoted_verification AS verification, recorded_at
                     FROM promote_confirmed_memory_to_foundation(
                         $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13
                     )
