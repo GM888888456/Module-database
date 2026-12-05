@@ -65,3 +65,11 @@ def test_bootstrap_persists_confirmed_timeline_anchor_links():
     assert "anchor_ids_by_event" in bootstrap
     assert "confirmed_anchor_ids" in bootstrap
     assert "every confirmed experience must map to a confirmed timeline anchor" in bootstrap
+
+
+def test_event_bootstrap_uses_user_stated_time_source_and_location_precision():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert '"time_source": "USER_STATEMENT"' in bootstrap
+    assert '"location_label": event.get("location")' in bootstrap
+    assert '"location_precision": event.get("location_precision", "UNKNOWN")' in bootstrap
+    assert "'USER_STATEMENT'" in bootstrap
