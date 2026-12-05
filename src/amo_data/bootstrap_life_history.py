@@ -464,6 +464,88 @@ async def _get_or_create_memory(
     return memory_id, True
 
 
+async def _get_or_create_personality_trait(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    trait: dict[str, Any],
+    source_ref: str,
+) -> tuple[Any, bool]:
+    trait_domain = trait["domain"]
+    trait_key = trait["key"]
+    trait_value = trait["value"]
+    expression_rules = trait["rules"]
+    context_conditions = {"contexts": trait["contexts"]}
+    existing = await conn.fetchrow(
+        """
+        SELECT id, trait_value, expression_rules, context_conditions,
+               partition, visibility, verification, mutability, source_ref
+        FROM personality_traits
+        WHERE owner_entity_id = $1 AND trait_domain = $2
+          AND trait_key = $3 AND revision = 1
+        """,
+        owner_id, trait_domain, trait_key,
+    )
+    expected = {
+        "trait_value": trait_value,
+        "expression_rules": expression_rules,
+        "context_conditions": context_conditions,
+        "partition": "FOUNDATION",
+        "visibility": "PRIVATE",
+        "verification": VERIFICATION,
+        "mutability": "IMMUTABLE",
+        "source_ref": source_ref,
+    }
+    if existing:
+        actual = dict(existing)
+        for key in ("trait_value", "expression_rules", "context_conditions"):
+            actual[key] = _load_jsonb(actual[key])
+        if any(actual[key] != value for key, value in expected.items()):
+            raise RuntimeError(
+                f"personality seed drift requires reviewed foundation revision: {trait_domain}:{trait_key}"
+            )
+        trait_id = existing["id"]
+        fresh = False
+    else:
+        trait_id = uuid4()
+        await conn.execute(
+            """
+            INSERT INTO personality_traits(
+                id, owner_entity_id, trait_domain, trait_key, trait_value,
+                expression_rules, context_conditions, mutability, partition,
+                visibility, verification, source_type, source_ref, revision
+            ) VALUES ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7::jsonb,
+                      'IMMUTABLE','FOUNDATION','PRIVATE','CONFIRMED_BY_USER',
+                      'USER_CONFIRMED_SEED',$8,1)
+            """,
+            trait_id, owner_id, trait_domain, trait_key,
+            _dump(trait_value), _dump(expression_rules),
+            _dump(context_conditions), source_ref,
+        )
+        fresh = True
+
+    body = _dump({
+        "trait_value": trait_value,
+        "expression_rules": expression_rules,
+        "context_conditions": context_conditions,
+    })
+    await _upsert_retrieval_document(
+        conn,
+        source_type="PERSONALITY_TRAIT",
+        source_id=trait_id,
+        domain=f"persona.{trait_domain.lower()}",
+        title=trait_key,
+        body=body,
+        entity_ids=[owner_id],
+        source_ref=source_ref,
+        partition="FOUNDATION",
+        visibility="PRIVATE",
+        verification=VERIFICATION,
+        mutability="IMMUTABLE",
+    )
+    return trait_id, fresh
+
+
 async def _bootstrap_period_grid(
     conn: asyncpg.Connection,
     *,
@@ -574,6 +656,7 @@ async def bootstrap_life_history(
     relationship_seed: dict[str, Any] | None = None,
     wedding_seed: dict[str, Any] | None = None,
     timeline_seed: dict[str, Any] | None = None,
+    personality_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -585,6 +668,7 @@ async def bootstrap_life_history(
     created = {
         "entities": 0, "facts": 0, "relationships": 0, "memories": 0,
         "coverage_cells": 0, "periods": 0, "period_track_cells": 0,
+        "personality_traits": 0,
     }
     async with conn.transaction():
         subject = seed["subject"]
@@ -603,6 +687,18 @@ async def bootstrap_life_history(
             source_ref="conversation:2026-12-04",
         )
         created["entities"] += int(fresh)
+
+        personality_seed = personality_seed or json.loads(
+            (ROOT / "seed" / "life_history" / "shen_xinmo_personality.json").read_text(encoding="utf-8")
+        )
+        if personality_seed.get("subject") != subject["canonical_name"]:
+            raise RuntimeError("personality seed subject does not match canonical profile")
+        for trait in personality_seed["traits"]:
+            _, fresh = await _get_or_create_personality_trait(
+                conn, owner_id=person_id, trait=trait,
+                source_ref=personality_seed["source_ref"],
+            )
+            created["personality_traits"] += int(fresh)
 
         fact_specs = [
             ("birth_date", subject["birth_date"]["value"], "life_history.identity", subject["birth_date"]["source_ref"]),
@@ -848,9 +944,10 @@ async def main() -> None:
     relationship_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_relationship.json").read_text(encoding="utf-8"))
     wedding_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_wedding.json").read_text(encoding="utf-8"))
     timeline_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_timeline_0_25.json").read_text(encoding="utf-8"))
+    personality_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_personality.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn)
     try:
-        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed)
+        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     finally:
         await conn.close()
