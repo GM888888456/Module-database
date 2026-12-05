@@ -1,0 +1,165 @@
+-- Separate event chronology/association from causal explanation.
+-- Legacy non-causal relation rows are preserved in the dedicated relation table.
+BEGIN;
+
+CREATE TABLE life_history_event_relations (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    owner_entity_id uuid NOT NULL REFERENCES entities(id),
+    from_event_id uuid NOT NULL REFERENCES timeline_events(id),
+    to_event_id uuid NOT NULL REFERENCES timeline_events(id),
+    relation_type text NOT NULL CHECK (relation_type IN (
+        'BEFORE','PRECEDES','OVERLAPS','CONCURRENT_WITH','CO_OCCURS_WITH',
+        'DURING','CONTAINS','ALTERNATES_WITH','INTERRUPTS','RESUMES',
+        'PART_OF','CONTEXT_FOR','CORRELATED_WITH','CONTRADICTS'
+    )),
+    directionality text NOT NULL CHECK (directionality IN ('DIRECTED','UNDIRECTED')),
+    source_refs text[] NOT NULL DEFAULT '{}',
+    verification text NOT NULL DEFAULT 'UNKNOWN'
+        CHECK (verification IN (
+            'CONFIRMED_BY_USER','CONFIRMED_BY_ADMIN','OBSERVED','PROPOSED',
+            'UNCONFIRMED','INFERRED','DISPUTED','UNKNOWN'
+        )),
+    confidence numeric(4,3) CHECK (confidence IS NULL OR confidence BETWEEN 0 AND 1),
+    partition text NOT NULL DEFAULT 'GROWTH'
+        CHECK (partition IN ('FOUNDATION','GROWTH')),
+    visibility text NOT NULL DEFAULT 'PRIVATE'
+        CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
+    mutability text NOT NULL DEFAULT 'APPEND_ONLY'
+        CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
+    legacy_causality_id uuid UNIQUE,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (from_event_id <> to_event_id),
+    CHECK (
+        (relation_type IN ('CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS')
+            AND directionality = 'UNDIRECTED')
+        OR
+        (relation_type NOT IN ('CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS')
+            AND directionality = 'DIRECTED')
+    ),
+    UNIQUE(owner_entity_id, from_event_id, to_event_id, relation_type)
+);
+
+-- Move legacy temporal/contextual/associative edges without losing their provenance.
+INSERT INTO life_history_event_relations(
+    owner_entity_id, from_event_id, to_event_id, relation_type,
+    directionality, source_refs, verification, confidence, partition,
+    visibility, mutability, legacy_causality_id, created_at
+)
+SELECT owner_entity_id, cause_event_id, effect_event_id, relation_type,
+       CASE WHEN relation_type IN (
+           'CO_OCCURS_WITH','CORRELATED_WITH','CONTRADICTS'
+       ) THEN 'UNDIRECTED' ELSE 'DIRECTED' END,
+       source_refs, verification, confidence, partition, visibility,
+       mutability, id, created_at
+FROM life_history_event_causality
+WHERE relation_type NOT IN (
+    'DIRECT_CAUSE','CONTRIBUTING_CAUSE','TRIGGERED','ENABLES',
+    'PREVENTS','LEADS_TO','RESULTS_IN'
+)
+ON CONFLICT (legacy_causality_id) DO NOTHING;
+
+DELETE FROM life_history_event_causality
+WHERE relation_type NOT IN (
+    'DIRECT_CAUSE','CONTRIBUTING_CAUSE','TRIGGERED','ENABLES',
+    'PREVENTS','LEADS_TO','RESULTS_IN'
+);
+
+ALTER TABLE life_history_event_causality
+    DROP CONSTRAINT IF EXISTS life_history_event_causality_relation_type_check;
+ALTER TABLE life_history_event_causality
+    ADD CONSTRAINT life_history_event_causality_relation_type_check
+    CHECK (relation_type IN (
+        'DIRECT_CAUSE','CONTRIBUTING_CAUSE','TRIGGERED','ENABLES',
+        'PREVENTS','LEADS_TO','RESULTS_IN'
+    ));
+
+CREATE FUNCTION validate_life_history_event_relation()
+RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+    from_owner uuid;
+    to_owner uuid;
+    creates_cycle boolean := false;
+BEGIN
+    SELECT owner_entity_id INTO from_owner
+      FROM timeline_events WHERE id = NEW.from_event_id;
+    SELECT owner_entity_id INTO to_owner
+      FROM timeline_events WHERE id = NEW.to_event_id;
+
+    IF from_owner IS DISTINCT FROM NEW.owner_entity_id
+       OR to_owner IS DISTINCT FROM NEW.owner_entity_id THEN
+        RAISE EXCEPTION 'temporal event relations must share owner';
+    END IF;
+
+    IF NEW.relation_type IN ('BEFORE','PRECEDES') THEN
+        WITH RECURSIVE reachable(event_id) AS (
+            SELECT NEW.to_event_id
+            UNION
+            SELECT r.to_event_id
+              FROM life_history_event_relations r
+              JOIN reachable x ON r.from_event_id = x.event_id
+             WHERE r.owner_entity_id = NEW.owner_entity_id
+               AND r.relation_type IN ('BEFORE','PRECEDES')
+               AND r.directionality = 'DIRECTED'
+               AND (TG_OP <> 'UPDATE' OR r.id <> NEW.id)
+        )
+        SELECT EXISTS(
+            SELECT 1 FROM reachable WHERE event_id = NEW.from_event_id
+        ) INTO creates_cycle;
+
+        IF creates_cycle THEN
+            RAISE EXCEPTION 'temporal precedence graph cannot contain a directed cycle';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER validate_life_history_event_relation
+BEFORE INSERT OR UPDATE ON life_history_event_relations
+FOR EACH ROW EXECUTE FUNCTION validate_life_history_event_relation();
+
+CREATE TRIGGER account_knowledge_storage_life_history_event_relations
+BEFORE INSERT OR UPDATE OR DELETE ON life_history_event_relations
+FOR EACH ROW EXECUTE FUNCTION account_knowledge_storage();
+
+CREATE TRIGGER protect_foundation_life_history_event_relations
+BEFORE UPDATE OR DELETE ON life_history_event_relations
+FOR EACH ROW EXECUTE FUNCTION reject_foundation_mutation();
+
+-- Causality is now restricted to explanatory/mechanistic edges only.
+CREATE OR REPLACE FUNCTION prevent_life_history_event_causal_cycle()
+RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+    creates_cycle boolean;
+    old_link_id uuid := NULL;
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        old_link_id := OLD.id;
+    END IF;
+
+    WITH RECURSIVE reachable(event_id) AS (
+        SELECT NEW.effect_event_id
+        UNION
+        SELECT c.effect_event_id
+          FROM life_history_event_causality c
+          JOIN reachable r ON c.cause_event_id = r.event_id
+         WHERE c.owner_entity_id = NEW.owner_entity_id
+           AND (old_link_id IS NULL OR c.id <> old_link_id)
+    )
+    SELECT EXISTS(
+        SELECT 1 FROM reachable WHERE event_id = NEW.cause_event_id
+    ) INTO creates_cycle;
+
+    IF creates_cycle THEN
+        RAISE EXCEPTION 'causal event graph cannot contain a directed cycle';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+COMMENT ON TABLE life_history_event_causality IS
+'Mechanistic/explanatory causal edges only; chronology and non-causal associations live in life_history_event_relations.';
+COMMENT ON TABLE life_history_event_relations IS
+'Temporal and non-causal relations between events; precedence is acyclic, overlap/co-occurrence is undirected, and association never implies causation.';
+
+COMMIT;
