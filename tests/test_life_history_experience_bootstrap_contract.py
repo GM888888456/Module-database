@@ -122,3 +122,26 @@ def test_experience_bootstrap_uses_normalized_user_account_channel_with_legacy_r
     assert current_chat["acquisition_channel"] == "USER_SUPPLIED_ACCOUNT"
     assert current_chat["knowledge_holder"] == "PROJECT"
     assert current_chat["acquisition_context"] == "PROJECT_INGESTION"
+
+def test_canonical_fact_registry_has_stable_database_targets_and_context_source_links():
+    migration = (ROOT / "migrations/046_canonical_fact_registry_identity_map.sql").read_text(encoding="utf-8")
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "CREATE TABLE life_history_canonical_fact_registry" in migration
+    assert "UNIQUE(owner_entity_id, canonical_fact_ref)" in migration
+    assert "timeline_event_id uuid REFERENCES timeline_events(id)" in migration
+    assert "fact_id uuid REFERENCES facts(id)" in migration
+    assert "canonical fact registry is append-only" in migration
+    assert "async def _bootstrap_canonical_fact_registry" in bootstrap
+    assert "details->>'seed_event_id'=$2" in bootstrap
+    assert "canonical_context_fact" in bootstrap
+    assert "life_history_fact_source_links" in bootstrap
+    assert "canonical_fact_registry_rows" in bootstrap
+    assert "canonical_fact_source_links" in bootstrap
+
+
+def test_evidence_intake_resolves_canonical_fact_refs_before_linking():
+    route = (ROOT / "src/amo_data/life_history_evidence_routes.py").read_text(encoding="utf-8")
+    assert "canonical_fact_ref: str | None" in route
+    assert "life_history_canonical_fact_registry" in route
+    assert "canonical_fact_ref_not_found" in route
+    assert "exactly_one_event_fact_or_canonical_fact_ref_required" in route
