@@ -44,7 +44,8 @@ CREATE TABLE knowledge_document_chunks (
     character_start bigint NOT NULL CHECK (character_start >= 0),
     character_end bigint NOT NULL CHECK (character_end >= character_start),
     content text NOT NULL CHECK (length(content) > 0),
-    search_vector tsvector GENERATED ALWAYS AS (to_tsvector('simple', content)) STORED,
+    search_text text NOT NULL,
+    search_vector tsvector GENERATED ALWAYS AS (to_tsvector('simple', search_text)) STORED,
     visibility text NOT NULL DEFAULT 'PRIVATE'
         CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
     partition text NOT NULL DEFAULT 'GROWTH'
