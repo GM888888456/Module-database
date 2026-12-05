@@ -11468,7 +11468,8 @@
       "next_action",
       "success_criteria",
       "source_refs",
-      "verification"
+      "verification",
+      "concurrency_policy"
     ],
     "required_daily_update_fields": [
       "thread_id",
@@ -11481,7 +11482,11 @@
       "decision_reason",
       "next_action",
       "evidence_refs",
-      "verification"
+      "verification",
+      "sequence_no",
+      "occurred_at",
+      "activity_segment_ids",
+      "parallel_group_key"
     ],
     "daily_record_fields": [
       "date",
@@ -11504,15 +11509,73 @@
       "blocker",
       "participant",
       "dependency",
-      "outcome"
+      "outcome",
+      "sequence_no",
+      "activity_segment_id",
+      "parallel_group_key",
+      "resumes_segment_id",
+      "interruption_reason"
     ],
     "invariants": [
       "每个非终态thread必须出现在每日延续清单，或有明确不适用说明。",
       "完成、取消、放弃必须记录终态原因与证据；不得由时间流逝自动触发。",
       "同一thread同一时点不得存在互相矛盾的当前状态。",
       "依赖事项未完成时，后续事项不得标记为已完成。",
-      "更正历史状态时保留修订记录，不覆盖原始证据。"
+      "更正历史状态时保留修订记录，不覆盖原始证据。",
+      "一个日历日允许任意多条事件和活动片段，不设每日事件数量上限。",
+      "同一事项可在同一天多次中断和恢复；每次活动片段独立编号并关联同一thread_id。",
+      "临时插入的社交/家庭/出行事件独立记录，不覆盖此前尚未完成的事项。",
+      "sequence_no只表达记录顺序，不得在缺乏时间证据时伪造时分秒。",
+      "多条事项可以并行；只有确有时间证据时才校验时间重叠，不得强制串行化。"
     ],
-    "factuality": "这是记录规则，不代表沈心沫已经经历任何示例事项；个人thread和事件仍需用户确认或来源证据。"
+    "factuality": "这是记录规则，不代表沈心沫已经经历任何示例事项；个人thread和事件仍需用户确认或来源证据。 并行事件示例仅为结构示范，不属于沈心沫已发生的个人经历。",
+    "daily_concurrency": {
+      "model": "ORDERED_MULTI_EVENT_STREAM_WITH_PARALLEL_THREADS",
+      "day_cardinality": "UNBOUNDED_EVENTS_AND_ACTIVITY_SEGMENTS",
+      "event_cardinality": "A day may contain zero, one or many events; no one-event-per-day assumption.",
+      "parallelism": "Multiple life threads may be active at once; their activity intervals may overlap when supported by actual times or coarse ordering.",
+      "sequence_semantics": "sequence_no records narrative order when exact timestamps are unavailable; timestamps are stored only when known.",
+      "interruption_semantics": "An interruption ends or pauses an activity segment, not necessarily its parent thread.",
+      "resumption_semantics": "Resuming an unfinished thread creates a new segment linked by resumes_segment_id and keeps the same thread_id.",
+      "temporary_detour": "An inserted social, family, travel or rest event is independent and does not cancel or overwrite the prior unfinished activity.",
+      "same_day_updates": "A thread may have multiple updates and multiple activity segments on the same calendar date.",
+      "overlap": "Overlapping activity intervals are allowed for genuinely concurrent activities; implausible overlaps are flagged for review, not silently normalized.",
+      "day_close": "At day end, carry forward every non-terminal thread independently; do not force all activities into one daily status.",
+      "sample_not_biography": {
+        "date": "EXAMPLE_ONLY",
+        "ordered_segments": [
+          {
+            "sequence_no": 1,
+            "thread": "A",
+            "action": "Continue course project",
+            "segment_status": "INTERRUPTED"
+          },
+          {
+            "sequence_no": 2,
+            "thread": "B",
+            "action": "Meet a friend after an invitation",
+            "segment_status": "COMPLETED"
+          },
+          {
+            "sequence_no": 3,
+            "thread": "A",
+            "action": "Resume course project from prior progress",
+            "segment_status": "PAUSED"
+          },
+          {
+            "sequence_no": 4,
+            "thread": "C",
+            "action": "Handle a household matter",
+            "segment_status": "COMPLETED"
+          }
+        ],
+        "end_of_day": {
+          "A": "ACTIVE_OR_PAUSED_UNTIL_CONFIRMED",
+          "B": "COMPLETED",
+          "C": "COMPLETED"
+        }
+      },
+      "invariant": "An unfinished activity can be interrupted without being completed; a new activity may occur before it resumes."
+    }
   }
 }
