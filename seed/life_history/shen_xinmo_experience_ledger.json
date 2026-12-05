@@ -1870,9 +1870,385 @@
         "rule": "父母务工与祖辈照料暂记为并行家庭背景，不将相关性写成已证实因果。",
         "unresolved_question": "父母务工与家庭照料安排的具体因果、时间先后和决策过程尚未确认。"
       }
+    },
+    {
+      "event_id": "EXP-019",
+      "title": "春节期间父母从佛山返家",
+      "domain": "FAMILY_REUNION_AND_SEASONAL_RETURN",
+      "life_stage": "EARLY_CHILDHOOD",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫",
+        "父亲（姓名待确认）",
+        "母亲（姓名待确认）"
+      ],
+      "summary": "沈心沫0–5岁童年背景中，父母平时在广东佛山务工，春节期间会回家团聚。当前确认的是春节返家这一规律性家庭背景；具体哪几年返家、返家日期、交通方式、停留时长及每次团聚场景尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#EXP-019",
+      "unknowns": [
+        "0–5岁中具体哪些春节父母返家",
+        "每次返家日期、交通方式与停留时长",
+        "春节期间是否全家始终同住及具体安排",
+        "沈心沫对每次返家的记忆和当时认知"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中补充的沈心沫童年生活背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已从用户对话获得该背景；沈心沫当时的认知、记忆和每次具体参与情况尚未逐一确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "CHILD_SUBJECT",
+          "involvement": "春节家庭团聚背景已确认，具体参与场景未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "父亲（姓名待确认）",
+          "role": "FATHER",
+          "involvement": "春节期间返家已确认，具体年份未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "母亲（姓名待确认）",
+          "role": "MOTHER",
+          "involvement": "春节期间返家已确认，具体年份未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "仅记录节庆/亲属往来事实，不自动建立父母务工、祖辈照料、返乡与拜年之间的因果关系。",
+        "unresolved_question": "各年具体活动、人员、日期、地点与先后顺序尚未确认。"
+      },
+      "temporal_pattern": {
+        "kind": "RECURRING_SEASONAL_CONTEXT",
+        "season": "春节/农历新年",
+        "frequency": "规律性节庆背景；具体年度发生记录未逐一确认",
+        "scope": "0–5岁阶段整体",
+        "do_not_expand_to_every_year": true
+      }
+    },
+    {
+      "event_id": "EXP-020",
+      "title": "春节期间到外公外婆及其他亲戚家拜年",
+      "domain": "NEW_YEAR_KINSHIP_VISITS",
+      "life_stage": "EARLY_CHILDHOOD",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫",
+        "外公（姓名待确认）",
+        "外婆（姓名待确认）",
+        "其他亲戚（身份待确认）"
+      ],
+      "summary": "沈心沫0–5岁童年背景中，春节期间会去外公外婆以及其他亲戚家拜年。拜年对象包括母系外公外婆和其他亲戚；具体亲戚名单、拜年顺序、地点、同行人员及每年安排尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#EXP-020",
+      "unknowns": [
+        "外公外婆及其他亲戚的姓名、具体亲属关系",
+        "拜年地点与顺序",
+        "每次同行人员及交通方式",
+        "具体哪几年参与及是否每年都去",
+        "拜年时的互动、礼节、礼物和场景细节"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中补充的沈心沫童年生活背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已从用户对话获得该背景；沈心沫当时的认知、记忆和每次具体参与情况尚未逐一确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "CHILD_SUBJECT",
+          "involvement": "春节拜年活动背景已确认，逐年参与细节未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER",
+          "involvement": "春节拜年对象已确认，其他细节未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER",
+          "involvement": "春节拜年对象已确认，其他细节未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "其他亲戚（身份待确认）",
+          "role": "KIN",
+          "involvement": "春节拜年对象类别已确认，具体身份未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "仅记录节庆/亲属往来事实，不自动建立父母务工、祖辈照料、返乡与拜年之间的因果关系。",
+        "unresolved_question": "各年具体活动、人员、日期、地点与先后顺序尚未确认。"
+      },
+      "temporal_pattern": {
+        "kind": "RECURRING_SEASONAL_CONTEXT",
+        "season": "春节/农历新年",
+        "frequency": "春节期间的亲属拜年往来；具体年度和每次对象未逐一确认",
+        "scope": "0–5岁阶段整体",
+        "do_not_expand_to_every_year": true
+      }
+    },
+    {
+      "event_id": "EXP-021",
+      "title": "童年期间偶尔参加亲戚家酒席",
+      "domain": "KINSHIP_BANQUETS_AND_FAMILY_FEASTS",
+      "life_stage": "EARLY_CHILDHOOD",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫",
+        "亲戚（身份待确认）",
+        "亲属及其他宾客（身份待确认）"
+      ],
+      "summary": "沈心沫0–5岁童年期间，偶尔会到某位亲戚家吃席、参加其家举办的酒席。这是非固定日期的亲属社会活动背景；具体亲戚身份、办席原因、地点、年份、频率和沈心沫是否每次都参加尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#EXP-021",
+      "unknowns": [
+        "办席亲戚的姓名和亲属关系",
+        "酒席的具体原因/类型（不默认是婚礼、寿宴或其他某一种）",
+        "具体年份、日期、地点和频率",
+        "同行人员、席间活动与场景细节",
+        "沈心沫对具体酒席的亲历记忆"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中补充的沈心沫童年生活背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已从用户对话获得该背景；沈心沫当时的认知、记忆和每次具体参与情况尚未逐一确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "CHILD_SUBJECT",
+          "involvement": "童年偶尔参加亲戚家酒席的背景已确认，具体场次未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "亲戚（身份待确认）",
+          "role": "KIN_HOST",
+          "involvement": "曾有亲戚家举办酒席，具体身份及场次未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "亲属及其他宾客（身份待确认）",
+          "role": "GUESTS",
+          "involvement": "具体人员未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "仅记录节庆/亲属往来事实，不自动建立父母务工、祖辈照料、返乡与拜年之间的因果关系。",
+        "unresolved_question": "各年具体活动、人员、日期、地点与先后顺序尚未确认。"
+      },
+      "temporal_pattern": {
+        "kind": "OCCASIONAL_EVENT_CONTEXT",
+        "season": null,
+        "frequency": "偶尔；非固定周期",
+        "scope": "0–5岁阶段整体",
+        "do_not_expand_to_every_year": true
+      }
     }
   ],
-  "event_count": 18,
+  "event_count": 21,
   "integrity_rules": [
     "本索引仅汇总现有已确认种子，不得将未知细节补写为事实。",
     "时间精度UNKNOWN表示时间尚未定位；不得按生日、常见学制或年龄倒推具体年份。",
@@ -1913,7 +2289,16 @@
     "结婚与婚礼": "EXP-016;EXP-008",
     "父母务工": "EXP-018",
     "祖辈照料": "EXP-017",
-    "0–5岁家庭背景": "EXP-017;EXP-018"
+    "0–5岁家庭背景": "EXP-017;EXP-018",
+    "春节返家": "EXP-019",
+    "父母过年回家": "EXP-019",
+    "春节拜年": "EXP-020",
+    "外公外婆": "EXP-020;EXP-017",
+    "亲戚拜年": "EXP-020",
+    "吃席": "EXP-021",
+    "亲戚酒席": "EXP-021",
+    "办酒席": "EXP-021",
+    "0–5岁节庆与亲属往来": "EXP-019;EXP-020;EXP-021"
   },
   "event_relation_graph": {
     "purpose": "连接已确认经历，同时严格区分时间先后、共同背景、组织归属和因果关系。",
@@ -2060,6 +2445,50 @@
         "verification": "USER_CONFIRMED",
         "source_ref": "conversation:2026-12-05",
         "note": "回国与结婚均被确认发生在25岁，但两件事的具体先后顺序尚未确认。"
+      },
+      {
+        "from": "EXP-018",
+        "to": "EXP-019",
+        "relation": "FAMILY_CONTEXT_AND_SEASONAL_RETURN",
+        "direction": "UNDIRECTED",
+        "temporal_order": "OVERLAPPING_AGE_RANGE",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "父母佛山务工与春节返家是并存的家庭背景；不将务工写成返家行为的因果解释。"
+      },
+      {
+        "from": "EXP-019",
+        "to": "EXP-020",
+        "relation": "SHARED_NEW_YEAR_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "SAME_SEASONAL_CONTEXT",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "春节返家与春节拜年均属于春节家庭生活背景；具体年度、先后顺序和是否每年均发生未逐一确认。"
+      },
+      {
+        "from": "EXP-020",
+        "to": "EXP-017",
+        "relation": "MATERNAL_KINSHIP_CONTACT_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "OVERLAPPING_AGE_RANGE",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "春节拜年明确涉及外公外婆及其他亲戚；不据此推断外祖父母承担主要照料。"
+      },
+      {
+        "from": "EXP-021",
+        "to": "EXP-020",
+        "relation": "KINSHIP_SOCIAL_LIFE_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "ORDER_UNKNOWN",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "亲戚家酒席与春节拜年同属亲属往来背景，但酒席并不限定在春节，具体时间未知。"
       }
     ],
     "prohibited_inference": [
@@ -2104,7 +2533,7 @@
     ]
   },
   "count_semantics": {
-    "event_count": 18,
+    "event_count": 21,
     "meaning": "索引记录数量，不等同于互不重叠的现实事件数量。",
     "compound_summary_records": [
       "EXP-008"
