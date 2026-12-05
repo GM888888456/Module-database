@@ -1010,6 +1010,8 @@ async def _bootstrap_experience_ledger(
             label = f"{start_text}（日期精度；具体时刻未知）"
         elif temporal.get("age_year") is not None:
             label = f"{temporal['age_year']}岁（具体日期未知）"
+        elif temporal.get("human_time_label"):
+            label = temporal["human_time_label"]
         else:
             label = "时间未知"
         # Convert an explicitly stated inclusive age-year range to completed-month bounds.
