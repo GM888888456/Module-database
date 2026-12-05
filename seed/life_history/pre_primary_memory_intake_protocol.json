@@ -572,6 +572,53 @@
       "FAMILY_TOLD/FRIEND_TOLD/OTHER_PERSON_TOLD允许告知者身份尚未解析；已解析时保留informant_entity_id，未解析时不创建虚构人物实体。",
       "旧TOLD_BY_PERSON渠道仍按原约束要求已解析informant；新规范渠道不强制虚构informant实体。",
       "项目既有记录沿用原始来源链，不通过新的导入渠道覆盖。"
-    ]
+    ],
+    "witness_and_independence_storage": {
+      "authority_ref": "migrations/044_persist_witness_and_source_independence_provenance.sql",
+      "fields": {
+        "informant_entity_id": "仅当信息提供者已解析为有效PERSON实体时填写；不得与original_witness_entity_id互相代替。",
+        "informant_label": "保存未解析信息提供者的原始称谓/匿名标签；不创建虚构人物实体。",
+        "original_witness_entity_id": "仅当原始事件见证者已解析为有效PERSON实体时填写；与informant_entity_id独立。",
+        "original_witness_label": "原始见证者身份未解析但有可保留描述时填写，例如匿名角色标签。",
+        "original_witness_status": [
+          "RESOLVED",
+          "UNRESOLVED",
+          "UNKNOWN",
+          "NOT_APPLICABLE"
+        ],
+        "subject_witness_role": [
+          "PARTICIPANT",
+          "DIRECT_WITNESS",
+          "INDIRECTLY_INFORMED",
+          "NOT_INVOLVED",
+          "UNKNOWN"
+        ],
+        "source_independence": [
+          "INDEPENDENT_ORIGIN",
+          "PARTIALLY_DEPENDENT",
+          "DERIVED_FROM_SAME_SOURCE",
+          "SAME_WITNESS_REPEAT",
+          "UNKNOWN"
+        ],
+        "source_lineage_note": "记录来源共同上游、转载/转述/派生关系及独立性判断理由；不能确认时保持UNKNOWN。"
+      },
+      "defaults": {
+        "informant_label": "",
+        "original_witness_entity_id": null,
+        "original_witness_label": "",
+        "original_witness_status": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "source_independence": "UNKNOWN",
+        "source_lineage_note": ""
+      },
+      "rules": [
+        "informant_entity_id表示向主体/项目提供信息的人；original_witness_entity_id表示原始事件的见证者，二者可以相同，也可以不同，不得自动复制。",
+        "身份未解析时允许informant_entity_id或original_witness_entity_id为空；通过label和status保留有限描述，不生成全局人物实体。",
+        "original_witness_status=RESOLVED必须有original_witness_entity_id；UNRESOLVED必须有非空original_witness_label；UNKNOWN/NOT_APPLICABLE不得伪造实体ID。",
+        "subject_witness_role必须依据事件证据独立判定；本人回忆、家人转述或照片查看渠道本身都不足以推断其参与身份。",
+        "source_independence没有来源链证据时保持UNKNOWN，不按来源条数推断独立性。",
+        "同一讲述者多次复述、多个转述者来自同一上游、网页转载同一记录，均应记录共同来源依赖而非独立佐证。"
+      ]
+    }
   }
 }
