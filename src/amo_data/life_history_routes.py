@@ -386,7 +386,20 @@ async def get_daily_calendar(
         rows = await conn.fetch(
             """
             SELECT d.calendar_date, d.day_order, d.age_year, d.age_month_index,
-                   d.day_of_week, d.calendar_context, d.personal_memory_status,
+                   d.day_of_week, d.calendar_context,
+                   CASE
+                       WHEN EXISTS (
+                           SELECT 1 FROM life_history_day_event_links l
+                           JOIN timeline_events e ON e.id = l.timeline_event_id
+                           WHERE l.calendar_day_id = d.id
+                             AND e.verification = 'CONFIRMED_BY_USER'
+                       ) THEN 'USER_CONFIRMED'
+                       WHEN EXISTS (
+                           SELECT 1 FROM life_history_day_event_links l
+                           WHERE l.calendar_day_id = d.id
+                       ) THEN 'HAS_CANDIDATE'
+                       ELSE d.personal_memory_status
+                   END AS personal_memory_status,
                    COALESCE((
                        SELECT jsonb_agg(jsonb_build_object(
                            'calendar_code', cp.calendar_code,
