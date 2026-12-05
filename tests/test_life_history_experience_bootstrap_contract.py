@@ -107,6 +107,6 @@ def test_reference_indexes_preserve_canonical_facts_dedup_and_capture_contracts(
         "shen_xinmo_school_network.json",
     ):
         assert name in bootstrap
-    assert "canonical fact registry count differs from experience ledger" in bootstrap
+    assert "canonical registry must contain sixteen event facts and three context-only facts" in bootstrap
     assert "event dedup map references an unknown event" in bootstrap
     assert "life_history_reference_indexes" in bootstrap
