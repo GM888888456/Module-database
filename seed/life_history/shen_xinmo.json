@@ -300,6 +300,13 @@
         "verification": "CONFIRMED_BY_USER",
         "source_ref": "conversation:2026-12-05",
         "details": "共同读过书；书名、类型、阅读场景待补充"
+      },
+      {
+        "item": "求学阶段学习成绩很好",
+        "category": "ACADEMIC_PERFORMANCE",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04",
+        "details": "未确认具体分数、排名、奖项或优势学科"
       }
     ],
     "confirmed_capabilities": [
@@ -325,5 +332,17 @@
     "other_interests_status": "UNKNOWN",
     "skills_status": "PARTIAL",
     "work_history_status": "PARTIAL"
+  },
+  "academic_performance": {
+    "summary": "求学阶段学习成绩很好",
+    "verification": "CONFIRMED_BY_USER",
+    "source_ref": "conversation:2026-12-04",
+    "unknown_details": [
+      "各学段具体成绩",
+      "班级/年级排名",
+      "单科优势",
+      "奖项与竞赛",
+      "成绩变化及学习方法"
+    ]
   }
 }

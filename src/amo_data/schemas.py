@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 from typing import Any, Literal
 
@@ -222,6 +222,8 @@ class TimelineEventCreateRequest(BaseModel):
     precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"]
     start_at: datetime | None = None
     end_at: datetime | None = None
+    calendar_date: date | None = None
+    calendar_link_role: Literal["OCCURRED_ON", "STARTED_ON", "ENDED_ON", "DURING", "ANNIVERSARY_OF", "OBSERVED_ON"] = "OCCURRED_ON"
     time_label: str | None = Field(default=None, max_length=120)
     clarity: Literal["VAGUE", "PARTIAL", "CLEAR", "PRECISE", "UNKNOWN"] = "UNKNOWN"
     participants: list[UUID] = Field(default_factory=list, max_length=100)
@@ -245,6 +247,8 @@ class TimelineEventCreateRequest(BaseModel):
             raise ValueError("age_end_month must be greater than or equal to age_start_month")
         if self.precision == "UNKNOWN" and (self.start_at or self.end_at):
             raise ValueError("UNKNOWN timeline precision cannot include exact timestamps")
+        if self.calendar_date is not None and self.precision not in {"DAY", "DATETIME"}:
+            raise ValueError("calendar_date requires DAY or DATETIME precision")
         if self.precision in {"DAY", "DATETIME"} and self.start_at is None:
             raise ValueError("DAY and DATETIME timeline precision require an exact start_at")
         expected = {

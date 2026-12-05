@@ -8,13 +8,23 @@ from amo_data.config import get_settings
 
 
 MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "migrations"
+# Serializes migration runners connected to the same PostgreSQL database.
+# The lock is session-scoped and is automatically released if the connection dies.
+MIGRATION_ADVISORY_LOCK_KEY = 7_421_036_035
 
 
 async def migrate() -> None:
     settings = get_settings()
     dsn = settings.migration_database_url or settings.database_url
     conn = await asyncpg.connect(dsn)
+    lock_acquired = False
     try:
+        await conn.execute(
+            "SELECT pg_advisory_lock($1)",
+            MIGRATION_ADVISORY_LOCK_KEY,
+        )
+        lock_acquired = True
+
         await conn.execute(
             """
             CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -45,7 +55,14 @@ async def migrate() -> None:
                 )
             print(f"applied {path.name}")
     finally:
-        await conn.close()
+        try:
+            if lock_acquired:
+                await conn.execute(
+                    "SELECT pg_advisory_unlock($1)",
+                    MIGRATION_ADVISORY_LOCK_KEY,
+                )
+        finally:
+            await conn.close()
 
 
 if __name__ == "__main__":

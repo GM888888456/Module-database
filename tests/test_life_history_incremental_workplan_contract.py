@@ -1,0 +1,77 @@
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).parents[1]
+LIFE = ROOT / "seed/life_history"
+
+
+def test_workplan_covers_every_life_stage_without_claiming_new_biographical_facts():
+    plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
+    ids = [batch["id"] for batch in plan["batches"]]
+    assert len(ids) == len(set(ids)) == 11
+    assert {"B01_PRE_PRIMARY", "B02_PRIMARY", "B03_MIDDLE", "B04_HIGH",
+            "B05_UNIVERSITY", "B06_AGE_23_24", "B07_AGE_25",
+            "B08_FAMILY_VILLAGE", "B09_LIFE_TEXTURE", "B10_INTEGRATION"} <= set(ids)
+    assert plan["coverage"]["birth_date"] == "2001-05-20"
+    assert plan["coverage"]["cutoff_date"] == "2026-12-01"
+    assert "不增加个人事实" in plan["purpose"]
+
+
+def test_workplan_limits_context_and_requires_safe_incremental_writes():
+    plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
+    policy = plan["execution_policy"]
+    assert policy["one_batch_per_run"] is False
+    assert policy["continue_until_blocked"] is True
+    assert policy["reassess_remaining_after_each_subtask"] is True
+    assert policy["record_phase_results_and_next_steps"] is True
+    assert policy["max_primary_seed_files_per_batch"] <= 3
+    assert policy["always_fetch_latest_branch_blob_sha"] is True
+    assert policy["never_rewrite_large_timeline_for_small_changes"] is True
+    assert policy["each_batch_must_add_contract_test"] is True
+    assert policy["preserve_unknown_and_conflicts"] is True
+    assert policy["branch"] == "feature/shen-xinmo-world-model-cognition"
+
+
+def test_workplan_distinguishes_capture_slots_from_confirmed_events():
+    plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
+    state = plan["current_verified_state"]
+    assert state["macro_stage_slots"] == 81
+    assert state["monthly_slots"] == 307
+    assert state["monthly_retrieval_points"] == 5526
+    assert state["daily_calendar_days"] == 9327
+    assert state["age_25_daily_capture_days"] == 196
+    assert state["confirmed_experience_ledger_records"] == 23
+    assert state["canonical_fact_registry_records"] == 26
+    assert "不等于26件独立事件" in state["note"]
+    assert "23条经历账本记录" in state["note"]
+    assert "不以填满所有槽位" in plan["completion_definition"]
+
+def test_workplan_records_latest_continuous_execution_and_blockers():
+    plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
+    snapshot = plan["current_execution_snapshot"]
+    assert snapshot["stage_progress"]["B00"] == "COMPLETED"
+    assert snapshot["stage_progress"]["B01"] == "IN_PROGRESS"
+    assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_INTAKE_PENDING")
+    assert snapshot["stage_progress"]["B01_15"] == "NOT_STARTED"
+    assert snapshot["validation"]["passed"] == 398
+    assert snapshot["validation"]["failed"] == 0
+    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–046"
+    assert snapshot["verified_inventory"]["age_0_5_personal_scene_memories"] == 0
+    assert snapshot["verified_inventory"]["age_0_5_unknown_track_cells"] == 54
+    assert plan["database_validation"]["production_migration_status"] == "NOT_EXECUTED"
+    assert any("真实来源资料" in item for item in snapshot["unresolved"])
+
+def test_workplan_records_canonical_fact_mapping_and_evidence_intake_completion():
+    plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
+    snapshot = plan["current_execution_snapshot"]
+    assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_ACQUISITION_PENDING")
+    inventory = snapshot["verified_inventory"]
+    assert inventory["canonical_facts"] == 26
+    assert inventory["canonical_fact_database_mappings"] == 26
+    assert inventory["canonical_event_targets"] == 23
+    assert inventory["canonical_context_fact_targets"] == 3
+    assert inventory["canonical_context_source_links"] == 3
+    assert inventory["canonical_context_acquisitions"] == 3
+    assert inventory["total_bootstrapped_memory_acquisitions"] == 33
+    assert plan["database_validation"]["migration_count"] == 46
+    assert plan["database_validation"]["validated"]["permissioned_evidence_intake_api"] is True

@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "record_kind": "CHILDHOOD_SPATIOTEMPORAL_EVENT_GRAPH_MODEL",
+  "subject": "沈心沫",
+  "purpose": "定义人物—时间—地点—活动—路线—证据的统一时空事件图谱。该文件是结构与校验契约，不包含新增的真实童年事件实例。",
+  "linked_models": [
+    "seed/life_history/childhood_spatial_activity_and_local_environment_model.json",
+    "seed/life_history/early_childhood_caregiving_and_daily_life_model.json",
+    "seed/life_history/family_interaction_event_ledger_model.json",
+    "seed/life_history/family_kinship_and_burial_memory_model.json",
+    "seed/life_history/family_residence_and_village_network_ledger.json",
+    "seed/life_history/family_member_contact_familiarity_ledger.json",
+    "seed/life_history/geospatial_place_context_capture.json"
+  ],
+  "design_principles": [
+    "一个事件是独立实体；人物、地点、时间、路线、证据均通过显式引用关联，不把它们拼成不可拆分的长文本。",
+    "事件发生时间、主体获知时间、系统记录时间必须分开保存。",
+    "地点存在、主体知道地点、主体看见地点、主体到访地点、主体记得路线是不同状态。",
+    "同一地点可有正式名、俗名、旧名、方言称呼和不同年代名称；名称变化不自动创建新地点。",
+    "同一地点可关联多个人、多次事件；同一人物同一时间可参与多个并行或嵌套事件。",
+    "路线允许缺段、断裂、未知中间点；禁止为了连通图谱而补造路径。",
+    "道路、房屋、桥梁、学校、河道、村界等空间对象必须具有有效时间，禁止把当前状态回投到童年。",
+    "缺少资料时用UNKNOWN或NOT_YET_COLLECTED；不得将缺失写成不存在。",
+    "模型结构、合成世界观、用户确认事实、外部公开资料和推断必须保持来源隔离。"
+  ],
+  "identity_and_time_model": {
+    "entity_identity": {
+      "stable_id": "实体永久ID，不因改名、迁址或资料纠错而复用",
+      "entity_version_id": "某一有效时间段内的属性版本ID",
+      "merge_policy": "只有证据确认同一实体时才建立SAME_AS；名称相似或位置接近不足以合并",
+      "split_policy": "发现原记录混合多个实体时，拆分实体并保留SPLIT_FROM审计边"
+    },
+    "time_fields": {
+      "event_time": "事件实际发生时间或区间",
+      "valid_time": "地点、道路、建筑、关系等事实在现实中成立的时间区间",
+      "known_time": "沈心沫本人何时知道该事实；不清楚时UNKNOWN",
+      "learned_at": "信息来源何时向系统/叙述者提供",
+      "recorded_at": "系统何时写入",
+      "corrected_at": "后续纠错发生时间",
+      "precision_values": [
+        "EXACT_DATETIME",
+        "DATE",
+        "MONTH",
+        "SEASON",
+        "YEAR",
+        "AGE_RANGE",
+        "BEFORE_AFTER_ANCHOR",
+        "RECURRING_UNDATED",
+        "UNKNOWN"
+      ],
+      "interval_rule": "允许起止边界分别有精度；不得把模糊年份伪装成精确日期"
+    },
+    "age_calculation": {
+      "birth_date": "2001-05-20",
+      "rule": "年龄由事件时间与出生日期计算；时间区间跨生日时保留年龄区间，不强制压成单岁",
+      "unknown_time": "不得仅凭学校阶段或常见学制自动推定事件年份"
+    },
+    "event_time_object_schema": {
+      "required": [
+        "time_precision",
+        "start",
+        "end",
+        "age_range",
+        "human_time_label",
+        "timezone_or_calendar_context"
+      ],
+      "fields": {
+        "start": "可空；ISO日期/时间，只有来源支持时填写",
+        "end": "可空；ISO日期/时间；若end_exclusive=true则表示不包含该日期",
+        "end_exclusive": "布尔值，区间边界语义必须明确",
+        "age_range": {
+          "min_age_years": "number|null",
+          "max_age_years": "number|null",
+          "max_inclusive": "boolean|null",
+          "birth_anchor_ref": "PERSON-SHEN-XINMO"
+        },
+        "human_time_label": "保留来源原话，如‘童年’、‘暑假期间’；不可用来伪造日期",
+        "timezone_or_calendar_context": "民用公历及当地时区；未知时区不影响纯日期"
+      },
+      "rules": [
+        "event_time必须是结构化对象，不得直接存放自由文本或仅存字符串。",
+        "日期边界未知时start/end为null，并填写human_time_label及unknown_reason。",
+        "AGE_RANGE可仅有年龄范围；只有年龄边界已知时才由出生日期计算日期边界。",
+        "年龄范围按已满周岁解释；0—5岁覆盖2001-05-20至2007-05-19，转换为日期区间时end为2007-05-20且end_exclusive=true。",
+        "‘童年’但未确认具体年龄段时，不得自动转换成0—5岁或0—12岁。",
+        "RECURRING_UNDATED必须另存重复模式和发生次数未知状态，不生成虚构的逐次日期。"
+      ]
+    }
+  },
+  "node_types": {
+    "PERSON": [
+      "subject",
+      "family_member",
+      "friend",
+      "neighbor",
+      "teacher",
+      "service_provider",
+      "unknown_person"
+    ],
+    "PLACE": [
+      "household",
+      "yard",
+      "settlement",
+      "village_group",
+      "village",
+      "township",
+      "school",
+      "shop",
+      "market",
+      "kin_household",
+      "landform",
+      "water_body",
+      "road_segment",
+      "bridge",
+      "public_facility",
+      "grave_site"
+    ],
+    "EVENT": [
+      "activity",
+      "visit",
+      "conversation",
+      "care_episode",
+      "journey",
+      "festival",
+      "school_day",
+      "work_activity",
+      "health_event",
+      "infrastructure_event",
+      "memory_recollection"
+    ],
+    "TIME": [
+      "instant",
+      "interval",
+      "recurrence_pattern",
+      "calendar_day",
+      "holiday_period",
+      "school_term"
+    ],
+    "ROUTE": [
+      "route",
+      "route_segment",
+      "route_fragment",
+      "transport_leg"
+    ],
+    "EVIDENCE": [
+      "user_statement",
+      "subject_recollection",
+      "relative_report",
+      "photo",
+      "video",
+      "document",
+      "map",
+      "remote_sensing",
+      "public_record",
+      "system_inference"
+    ],
+    "KNOWLEDGE_STATE": [
+      "heard_about",
+      "recognized",
+      "seen_from_distance",
+      "visited",
+      "route_familiarity",
+      "forgotten_or_uncertain"
+    ]
+  },
+  "event_instance_schema": {
+    "required_fields": [
+      "event_id",
+      "event_type",
+      "event_status",
+      "event_time",
+      "time_precision",
+      "subject_involvement",
+      "participant_refs",
+      "place_refs",
+      "source_refs",
+      "learned_at",
+      "recorded_at",
+      "confidence",
+      "privacy_level"
+    ],
+    "optional_fields": [
+      "parent_event_ref",
+      "parallel_group_ref",
+      "sequence_group_ref",
+      "route_ref",
+      "trigger_event_refs",
+      "outcome_refs",
+      "interruption_records",
+      "resumption_records",
+      "recurrence_pattern_ref",
+      "sensory_memory",
+      "weather_or_season",
+      "duration_estimate",
+      "narrative_fragment",
+      "uncertainty_notes",
+      "contradiction_refs",
+      "supersedes_event_ref"
+    ],
+    "event_statuses": [
+      "CONFIRMED",
+      "PARTIALLY_CONFIRMED",
+      "REPORTED_UNVERIFIED",
+      "CANDIDATE_ONLY",
+      "DISPUTED",
+      "UNKNOWN",
+      "RETRACTED"
+    ],
+    "subject_involvement_values": [
+      "DIRECT_PARTICIPANT",
+      "ACCOMPANIED_BY",
+      "OBSERVER",
+      "RECIPIENT_OF_CARE",
+      "HOST",
+      "HEARD_ABOUT_LATER",
+      "SAW_PHOTO_OR_VIDEO_LATER",
+      "INFERRED_NOT_ESTABLISHED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "confidence_scale": {
+      "0.0": "无证据或纯候选，不可作为事实输出",
+      "0.1_to_0.39": "弱线索，只能提示待核验",
+      "0.4_to_0.69": "部分支持，必须保留不确定性",
+      "0.7_to_0.89": "较强支持，仍须展示来源",
+      "0.9_to_1.0": "多源一致或直接可靠证据；不得仅因重复转述提高置信度"
+    },
+    "participant_role_fields": [
+      "person_ref",
+      "role",
+      "presence_status",
+      "presence_time",
+      "evidence_refs"
+    ],
+    "place_role_fields": [
+      "place_ref",
+      "role",
+      "arrival_status",
+      "departure_status",
+      "certainty",
+      "evidence_refs"
+    ],
+    "rules": [
+      "允许participant_refs或place_refs中的单项未知，但必须显式标记UNKNOWN并说明原因；不得填入猜测对象。",
+      "事件参与者必须区分实际在场、同行、接待、被提及和事后获知。",
+      "地点必须区分起点、终点、途经、举办地、观察点和仅被谈及地点。",
+      "事件若只确认大致发生过，可保留宽时间窗和宽地点层级。",
+      "事件的重复性不等于每次都发生；周期模式和每次实例分开存储。",
+      "时间、地点、人物引用允许在事实本身确实未知时使用UNKNOWN引用状态；字段存在不代表必须虚构实体ID。",
+      "source_refs必须指向已登记证据记录；原始台账事实ID应先经映射，不得裸用为图谱节点。",
+      "subject_involvement为规范化视角，原始模型角色必须另存legacy_subject_role以避免丢失HOSTED/VISITED等语义。"
+    ],
+    "confidence_model": {
+      "fields": [
+        "evidence_status",
+        "confidence_score",
+        "legacy_confidence_label",
+        "confidence_basis"
+      ],
+      "evidence_status_values": [
+        "USER_CONFIRMED",
+        "MULTI_SOURCE_SUPPORTED",
+        "SINGLE_SOURCE_SUPPORTED",
+        "REPORTED_UNVERIFIED",
+        "INFERENCE_ONLY",
+        "DISPUTED",
+        "UNKNOWN"
+      ],
+      "confidence_score": "0至1数值或null；没有校准规则时保持null，不从文字标签擅自换算",
+      "rules": [
+        "CONFIRMED是事件状态，不代表置信度字段必须是0.95或其他人为数值。",
+        "保留旧模型字符串标签，例如USER_CONFIRMED_EVENT_TYPE_UNKNOWN，写入legacy_confidence_label。",
+        "不同来源的独立性未验证前，不得通过来源数量计算置信度。",
+        "来源可靠性、事件确认状态和数值置信度分开保存。"
+      ]
+    }
+  },
+  "graph_edge_types": {
+    "PERSON_EVENT": [
+      "PARTICIPATED_IN",
+      "ACCOMPANIED",
+      "OBSERVED",
+      "CARED_FOR",
+      "WAS_CARED_FOR",
+      "HOSTED",
+      "WAS_VISITED_BY",
+      "HEARD_ABOUT"
+    ],
+    "EVENT_EVENT": [
+      "PRECEDED",
+      "FOLLOWED",
+      "TRIGGERED",
+      "CAUSED_OR_CONTRIBUTED_TO",
+      "OVERLAPPED_WITH",
+      "INTERRUPTED",
+      "RESUMED_AS",
+      "PART_OF",
+      "REPEATED_INSTANCE_OF",
+      "CONTRADICTS",
+      "CORRECTS"
+    ],
+    "EVENT_PLACE": [
+      "OCCURRED_AT",
+      "STARTED_AT",
+      "ENDED_AT",
+      "PASSED_THROUGH",
+      "OBSERVED_FROM",
+      "INTENDED_DESTINATION",
+      "POSSIBLE_LOCATION_ONLY"
+    ],
+    "EVENT_TIME": [
+      "OCCURRED_DURING",
+      "STARTED_AT_TIME",
+      "ENDED_AT_TIME",
+      "RECURRED_DURING"
+    ],
+    "ROUTE_PLACE": [
+      "STARTS_AT",
+      "ENDS_AT",
+      "CONTAINS_SEGMENT",
+      "PASSES_NEAR",
+      "CROSSES",
+      "USES_HISTORIC_VERSION_OF"
+    ],
+    "PLACE_PLACE": [
+      "INSIDE",
+      "PART_OF_SETTLEMENT",
+      "NEXT_TO",
+      "ABOVE",
+      "BELOW",
+      "NORTH_OF",
+      "SOUTH_OF",
+      "EAST_OF",
+      "WEST_OF",
+      "CONNECTED_BY_PATH",
+      "VISIBLE_FROM",
+      "DRAINS_INTO",
+      "RELOCATED_FROM",
+      "RELOCATED_TO",
+      "SAME_AS",
+      "POSSIBLE_SAME_AS"
+    ],
+    "EVIDENCE_TARGET": [
+      "SUPPORTS",
+      "PARTIALLY_SUPPORTS",
+      "CONTRADICTS",
+      "DERIVED_FROM",
+      "SUPERSEDES"
+    ],
+    "KNOWLEDGE_PLACE": [
+      "KNOWS_NAME_OF",
+      "RECOGNIZES",
+      "HAS_SEEN",
+      "HAS_VISITED",
+      "KNOWS_ROUTE_TO",
+      "RECALLS_ROUTE_FRAGMENT",
+      "HEARD_LOCATION_DESCRIPTION"
+    ]
+  },
+  "place_temporal_versioning": {
+    "required_fields": [
+      "place_ref",
+      "version_id",
+      "valid_from",
+      "valid_to",
+      "time_precision",
+      "attribute_snapshot",
+      "source_refs",
+      "confidence"
+    ],
+    "versioned_attributes": [
+      "official_name",
+      "local_names",
+      "place_type",
+      "administrative_parent",
+      "geometry_or_relative_position",
+      "accessibility",
+      "road_surface",
+      "building_state",
+      "land_use",
+      "water_state",
+      "visibility",
+      "known_landmarks"
+    ],
+    "rules": [
+      "行政区划调整只改变相应行政关系版本，不自动表示自然聚落搬迁。",
+      "同一地点更名保留稳定place_ref，增加名称版本和别名来源。",
+      "迁址、道路改线、桥梁重建等产生新空间版本；旧版本继续保留。",
+      "没有历史证据时valid_from或valid_to允许UNKNOWN。",
+      "当前地图只能支持当前或其影像日期对应的状态，不能证明2001—2013年状态。",
+      "行政层级、自然聚落、村民组、院落和家庭住址必须分别建模。"
+    ]
+  },
+  "route_continuity_model": {
+    "route_schema": [
+      "route_id",
+      "origin_ref",
+      "destination_ref",
+      "segments",
+      "movement_mode",
+      "valid_time",
+      "subject_familiarity",
+      "source_refs",
+      "confidence",
+      "privacy_level"
+    ],
+    "segment_schema": [
+      "segment_id",
+      "sequence_index",
+      "from_ref",
+      "to_ref",
+      "direction",
+      "terrain_change",
+      "surface_type",
+      "landmark_ref",
+      "valid_time",
+      "certainty",
+      "source_refs"
+    ],
+    "segment_states": [
+      "CONFIRMED",
+      "PARTIAL",
+      "UNKNOWN_GAP",
+      "MAP_CANDIDATE",
+      "REPORTED_UNVERIFIED"
+    ],
+    "rules": [
+      "路线段序号可以不连续，以保留记忆断点。",
+      "未知中间段不得自动用最短路、当前导航路或地图连线填补。",
+      "地图候选路线与主体走过路线必须是不同状态。",
+      "同一路线可按年份、季节、交通方式、道路版本分成多个实例。",
+      "路线方向记忆、地貌记忆、实际到访记录分别保存。",
+      "精确儿童活动轨迹默认RESTRICTED。"
+    ]
+  },
+  "concurrent_and_interrupted_events": {
+    "parallel_group": {
+      "purpose": "表达同一时间窗内多个事件并行发生，不强制生成先后顺序",
+      "fields": [
+        "parallel_group_id",
+        "time_window",
+        "member_event_refs",
+        "overlap_type",
+        "certainty"
+      ],
+      "overlap_types": [
+        "FULL_OVERLAP",
+        "PARTIAL_OVERLAP",
+        "SHARED_CONTEXT",
+        "UNKNOWN_OVERLAP"
+      ]
+    },
+    "sequence_group": {
+      "purpose": "表达一组事件的顺序；允许部分顺序未知",
+      "fields": [
+        "sequence_group_id",
+        "member_event_refs",
+        "ordering_constraints",
+        "unknown_order_pairs"
+      ]
+    },
+    "interruption": {
+      "fields": [
+        "event_ref",
+        "interruption_time",
+        "interrupted_by_event_ref",
+        "reason",
+        "certainty",
+        "evidence_refs"
+      ],
+      "rule": "中断原因未知时保持UNKNOWN，不根据常识补原因"
+    },
+    "resumption": {
+      "fields": [
+        "resumed_event_ref",
+        "previous_event_ref",
+        "resumption_time",
+        "continuity_level",
+        "evidence_refs"
+      ],
+      "continuity_levels": [
+        "SAME_ACTIVITY_RESUMED",
+        "RELATED_ACTIVITY_RESUMED",
+        "NEW_ACTIVITY_AFTER_BREAK",
+        "UNKNOWN"
+      ]
+    },
+    "nesting": {
+      "rule": "允许春节返乡包含拜年、走亲戚、家庭聚餐等子事件；子事件有独立时间、地点和参与者，父事件不复制或覆盖子事件事实"
+    }
+  },
+  "knowledge_vs_experience": {
+    "states": [
+      "PLACE_EXISTS_IN_WORLD_MODEL",
+      "SUBJECT_HEARD_NAME",
+      "SUBJECT_KNOWS_APPROXIMATE_LOCATION",
+      "SUBJECT_RECOGNIZES_VISUAL_FEATURE",
+      "SUBJECT_HAS_SEEN",
+      "SUBJECT_HAS_VISITED",
+      "SUBJECT_HAS_USED_ROUTE",
+      "SUBJECT_RECALLS_ROUTE",
+      "PROJECT_ONLY_EXTERNAL_KNOWLEDGE"
+    ],
+    "rules": [
+      "外部地图、公开资料和系统推断不得转换成主体第一人称记忆。",
+      "亲属住址已知不等于沈心沫去过该住址。",
+      "沈心沫去过某地不等于她记得地名或路线。",
+      "知道某地大致方向不等于知道精确坐标。",
+      "照片中出现地点仅支持照片拍摄/呈现线索；除非能确认主体在场，不得建立到访事实。",
+      "本人回忆可能模糊或错误，允许保留原始叙述和后续校正，不静默覆盖。"
+    ]
+  },
+  "provenance_and_conflict_resolution": {
+    "source_types": [
+      "USER_SUPPLIED_LIFE_HISTORY",
+      "SUBJECT_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "PARENT_REPORT",
+      "GRANDPARENT_REPORT",
+      "RELATIVE_REPORT",
+      "FRIEND_REPORT",
+      "TOLD_BY_RELATIVE",
+      "TOLD_BY_FRIEND",
+      "PHOTO_OR_VIDEO",
+      "PERSONAL_DOCUMENT",
+      "DOCUMENT",
+      "DOCUMENT_OR_ARCHIVE",
+      "PUBLIC_RECORD",
+      "PUBLIC_SOURCE",
+      "PUBLIC_WEB_SOURCE",
+      "HISTORICAL_MAP",
+      "CURRENT_MAP",
+      "REMOTE_SENSING",
+      "PROJECT_RESEARCH",
+      "SYSTEM_INFERENCE",
+      "INFERENCE",
+      "PERSONAL_PARTICIPATION"
+    ],
+    "source_record_fields": [
+      "source_id",
+      "source_type",
+      "provider_or_origin",
+      "created_at",
+      "received_at",
+      "content_scope",
+      "directness",
+      "reliability_notes",
+      "privacy_level"
+    ],
+    "conflict_policy": [
+      "保留互相矛盾的原始来源，不以最后写入者自动胜出。",
+      "区分真正矛盾、时间版本不同、地点别名差异和叙述粒度不同。",
+      "同一事件存在多个版本时建立版本/争议关系，不合并成虚假的确定事实。",
+      "对外回答按当前证据强度表达；无法消解时明确说法不一致。",
+      "重复转述同一原始来源不算独立证据，不可累加置信度。"
+    ],
+    "correction_audit_fields": [
+      "change_id",
+      "target_ref",
+      "old_value",
+      "new_value",
+      "reason",
+      "source_refs",
+      "changed_at",
+      "changed_by",
+      "review_status"
+    ]
+  },
+  "privacy_and_retrieval": {
+    "privacy_levels": [
+      "PUBLIC",
+      "INTERNAL",
+      "PERSONAL",
+      "SENSITIVE",
+      "RESTRICTED"
+    ],
+    "default_restrictions": [
+      "家庭精确住址、祖坟坐标、儿童活动轨迹、未成年人身份关联信息默认RESTRICTED。",
+      "普通聊天上下文只注入完成当前回答所需的最小事实。",
+      "检索结果必须携带来源、时间精度、置信度、隐私级别和主体认知状态。",
+      "不因LLM需要连贯叙事而扩大访问权限或补齐空白。"
+    ],
+    "retrieval_facets": [
+      "person",
+      "age_range",
+      "calendar_date",
+      "event_type",
+      "place_hierarchy",
+      "route",
+      "participant_role",
+      "source_type",
+      "knowledge_state",
+      "confidence",
+      "privacy_level"
+    ],
+    "retrieval_modes": [
+      "EXACT_EVENT",
+      "TIME_WINDOW",
+      "PERSON_CENTRIC",
+      "PLACE_CENTRIC",
+      "ROUTE_CENTRIC",
+      "CAUSAL_CHAIN",
+      "PARALLEL_EVENTS",
+      "MEMORY_FRAGMENT",
+      "CONTRADICTION_AUDIT"
+    ],
+    "response_rendering": [
+      "主体亲历：可用第一人称回忆，但保留其记忆精度。",
+      "亲属告知：表达为后来听谁说过，不冒充亲历。",
+      "照片/档案获知：表达为看过照片或资料后知道。",
+      "网络/地图知识：明确属于外部资料，不写成童年回忆。",
+      "推断：只作为系统内部候选，默认不以确定口吻输出。"
+    ]
+  },
+  "initial_event_registry": {
+    "event_instances": [],
+    "route_instances": [],
+    "parallel_groups": [],
+    "sequence_groups": [],
+    "place_versions": [],
+    "evidence_records": []
+  },
+  "integration_contract": {
+    "source_of_truth": "各既有模型仍是其领域事实的来源；本图谱提供统一引用、时空连接和检索视图，不擅自复制并制造第二事实源。",
+    "stable_reference_policy": "跨模型引用必须保存原始模型路径、原始记录ID和解析状态；引用失败时标记BROKEN_REFERENCE，不猜测替代对象。",
+    "migration_policy": "先建立只读映射和校验报告，再进行数据迁移；不得在本模型提交时触发生产数据库迁移。",
+    "deduplication": "同一现实事件通过source_event_refs建立映射；只有确认同一事件才去重，近似事件保留为不同实例。",
+    "unknown_handling": "未知引用可为空并附unknown_reason；不得创建虚构Person或Place节点填空。"
+  },
+  "validation_contract": {
+    "hard_errors": [
+      "任何引用指向不存在的实体ID。",
+      "事件发生时间与其明确参与者年龄范围存在不可解释冲突。",
+      "地点版本有效时间与事件时间明确不相交，却被作为实际发生地点引用。",
+      "同一事件的起点和终点相同但被描述为跨地点移动，且无解释。",
+      "同一稳定实体的两个版本在同一属性上时间重叠且互斥，且无争议标记。",
+      "主体第一人称记忆没有主体回忆或可靠旁证来源。",
+      "将MAP_CANDIDATE路线标记为SUBJECT_CONFIRMED_ROUTE。",
+      "将UNKNOWN或NOT_YET_COLLECTED自动转换为不存在或否定事实。",
+      "人物引用校验未将family_kinship_and_burial_memory_model.subject_anchor.person_id纳入全图有效人物集合。",
+      "将来源枚举或主体角色枚举直接跨模型复制，未经过legacy_vocab_mappings映射。",
+      "将原始事实ID当作证据节点ID使用，却没有source_record_id映射。",
+      "learned_at未知时用recorded_at伪造获知时间。",
+      "event_time不是结构化时间对象，或AGE_RANGE缺少明确的年龄边界语义。",
+      "把‘童年’自动转换成0—5岁或0—12岁而无来源支持。",
+      "把旧模型的字符串confidence标签强制转换为数值分数。",
+      "将CONFIRMED事件状态直接当作高数值置信度。",
+      "将FAM-EVT-004这类年龄段未明确的童年事件自动归入B01。"
+    ],
+    "warnings": [
+      "事件只有年份或年龄区间，回答却输出具体日期。",
+      "事件有地点但缺少地点角色。",
+      "事件参与者在场状态不明确。",
+      "外部资料被用于解释主体记忆但未标记来源。",
+      "路线段存在缺口但展示层绘制成连续精确路线。",
+      "同一来源被多个转述记录重复计为独立证据。",
+      "当前空间版本被引用到历史事件且未提供历史有效性证据。"
+    ],
+    "minimum_regression_cases": [
+      {
+        "case_id": "STG-001",
+        "scenario": "同一地点不同俗名",
+        "expected": "保留一个稳定地点ID，名称别名分别记录来源和有效时间"
+      },
+      {
+        "case_id": "STG-002",
+        "scenario": "同一地点在童年与当前状态不同",
+        "expected": "创建多个有效时间版本，不覆盖旧版本"
+      },
+      {
+        "case_id": "STG-003",
+        "scenario": "地图显示道路但没有主体出行证据",
+        "expected": "只创建地图候选，不创建主体路线记忆"
+      },
+      {
+        "case_id": "STG-004",
+        "scenario": "一次拜年包含多个亲戚家访问",
+        "expected": "父事件与多个子事件嵌套，各自参与者和地点独立"
+      },
+      {
+        "case_id": "STG-005",
+        "scenario": "两个活动同一时间发生",
+        "expected": "允许并行组，不强制排序"
+      },
+      {
+        "case_id": "STG-006",
+        "scenario": "活动中断后继续",
+        "expected": "保留中断与恢复边，不合并时间段"
+      },
+      {
+        "case_id": "STG-007",
+        "scenario": "只记得路线前半段",
+        "expected": "保存部分路段和UNKNOWN_GAP，不自动补路"
+      },
+      {
+        "case_id": "STG-008",
+        "scenario": "本人后来从亲属处听说某事件",
+        "expected": "主体角色为HEARD_ABOUT_LATER，不写成亲历"
+      },
+      {
+        "case_id": "STG-009",
+        "scenario": "照片显示地点但主体是否在场未知",
+        "expected": "只保存照片证据，不创建SUBJECT_VISITED边"
+      },
+      {
+        "case_id": "STG-010",
+        "scenario": "两个亲属对同一事件说法冲突",
+        "expected": "并存来源和争议状态，不按最后写入覆盖"
+      },
+      {
+        "case_id": "STG-011",
+        "scenario": "事件时间跨越生日",
+        "expected": "保留年龄区间或精确计算，不强行归为单一年龄"
+      },
+      {
+        "case_id": "STG-012",
+        "scenario": "未知地点中间段",
+        "expected": "路线保持断裂，图谱连通性不作为补造事实的理由"
+      },
+      {
+        "case_id": "STG-013",
+        "scenario": "祖坟旧址迁至新址",
+        "expected": "旧址和新址分立，以迁移关系连接，坐标仍受隐私控制"
+      },
+      {
+        "case_id": "STG-014",
+        "scenario": "行政村撤并但自然聚落未迁移",
+        "expected": "只更新行政关系版本，不自动更换地点实体"
+      },
+      {
+        "case_id": "STG-015",
+        "scenario": "同一原始来源被多人重复转述",
+        "expected": "证据依赖关系可追溯，不视为多份独立佐证"
+      },
+      {
+        "case_id": "STG-016",
+        "scenario": "关系边指向独立subject_anchor而非person_nodes",
+        "expected": "主体根节点纳入全图ID集合，边不报悬空"
+      },
+      {
+        "case_id": "STG-017",
+        "scenario": "旧模型使用TOLD_BY_RELATIVE或PERSONAL_PARTICIPATION",
+        "expected": "按映射表转换来源类型并保留原始枚举"
+      },
+      {
+        "case_id": "STG-018",
+        "scenario": "旧事件角色为HOSTED或VISITED",
+        "expected": "规范视角转换且保留legacy_subject_role原值"
+      },
+      {
+        "case_id": "STG-019",
+        "scenario": "获知时间未知但记录时间已知",
+        "expected": "learned_at保持UNKNOWN，不用recorded_at补齐"
+      },
+      {
+        "case_id": "STG-020",
+        "scenario": "事件证据引用FAM-FACT记录",
+        "expected": "先建立来源映射记录，不把事实ID误当作图谱实体ID"
+      },
+      {
+        "case_id": "STG-021",
+        "scenario": "成长地已确认但无具体到访事件",
+        "expected": "只计入成长地背景，不计入具体访问事件"
+      },
+      {
+        "case_id": "STG-022",
+        "scenario": "已确认0—5岁但无具体日期的家庭事件",
+        "expected": "保留AGE_RANGE并按出生日期生成有明确左闭右开语义的日期范围"
+      },
+      {
+        "case_id": "STG-023",
+        "scenario": "只知道事件发生在童年，未确认具体年龄段",
+        "expected": "保留human_time_label，年龄上下界未知，不强行归入B01"
+      },
+      {
+        "case_id": "STG-024",
+        "scenario": "旧事件置信度为USER_CONFIRMED_EVENT_TYPE_UNKNOWN",
+        "expected": "保留旧标签与证据状态，数值confidence_score为null"
+      },
+      {
+        "case_id": "STG-025",
+        "scenario": "事件状态CONFIRMED但证据来源单一",
+        "expected": "事件状态与证据置信度分别保存，不自动推导数值分数"
+      }
+    ]
+  },
+  "current_status": {
+    "schema_defined": true,
+    "real_event_instances_added": 0,
+    "real_route_instances_added": 0,
+    "verified_place_versions_added": 0,
+    "evidence_records_added": 0,
+    "regression_cases_specified": 25,
+    "runtime_implementation": "NOT_IMPLEMENTED",
+    "production_database_migration": "NOT_PERFORMED",
+    "status_note": "本提交只新增统一时空事件图谱规范和校验契约，不代表已导入童年事件、完成代码测试或接入生产运行时。"
+  },
+  "external_anchor_nodes": [
+    {
+      "person_id": "PERSON-SHEN-XINMO",
+      "node_type": "SUBJECT_ROOT",
+      "source_model": "seed/life_history/family_kinship_and_burial_memory_model.json",
+      "source_path": "subject_anchor.person_id",
+      "rule": "主体根节点独立于person_nodes保存，但在全图身份解析、边引用校验和人物检索中必须视为有效PERSON节点。"
+    }
+  ],
+  "legacy_vocab_mappings": {
+    "source_types": {
+      "USER_SUPPLIED_LIFE_HISTORY": "USER_SUPPLIED_LIFE_HISTORY",
+      "SUBJECT_RECOLLECTION": "SUBJECT_RECOLLECTION",
+      "PERSONAL_RECOLLECTION": "SUBJECT_RECOLLECTION",
+      "PERSONAL_PARTICIPATION": "PERSONAL_PARTICIPATION",
+      "DIRECT_OBSERVATION": "DIRECT_OBSERVATION",
+      "PARENT_REPORT": "PARENT_REPORT",
+      "GRANDPARENT_REPORT": "GRANDPARENT_REPORT",
+      "RELATIVE_REPORT": "RELATIVE_REPORT",
+      "OTHER_RELATIVE_REPORT": "RELATIVE_REPORT",
+      "TOLD_BY_RELATIVE": "TOLD_BY_RELATIVE",
+      "FRIEND_REPORT": "FRIEND_REPORT",
+      "TOLD_BY_FRIEND": "TOLD_BY_FRIEND",
+      "PHOTO_OR_VIDEO": "PHOTO_OR_VIDEO",
+      "DOCUMENT": "DOCUMENT",
+      "DOCUMENT_OR_ARCHIVE": "DOCUMENT_OR_ARCHIVE",
+      "PERSONAL_DOCUMENT": "PERSONAL_DOCUMENT",
+      "PUBLIC_SOURCE": "PUBLIC_SOURCE",
+      "PUBLIC_WEB_SOURCE": "PUBLIC_WEB_SOURCE",
+      "PUBLIC_RECORD": "PUBLIC_RECORD",
+      "HISTORICAL_MAP": "HISTORICAL_MAP",
+      "CURRENT_MAP": "CURRENT_MAP",
+      "REMOTE_SENSING": "REMOTE_SENSING",
+      "PROJECT_RESEARCH": "PROJECT_RESEARCH",
+      "INFERENCE": "INFERENCE",
+      "SYSTEM_INFERENCE": "SYSTEM_INFERENCE"
+    },
+    "subject_roles": {
+      "PARTICIPANT": "DIRECT_PARTICIPANT",
+      "DIRECT_PARTICIPANT": "DIRECT_PARTICIPANT",
+      "ACCOMPANIED_BY": "ACCOMPANIED_BY",
+      "OBSERVER": "OBSERVER",
+      "RECIPIENT_OF_CARE": "RECIPIENT_OF_CARE",
+      "HOSTED": "HOST",
+      "HOST": "HOST",
+      "VISITED": "DIRECT_PARTICIPANT",
+      "HEARD_ABOUT_LATER": "HEARD_ABOUT_LATER",
+      "SAW_PHOTO_OR_VIDEO_LATER": "SAW_PHOTO_OR_VIDEO_LATER",
+      "NOT_INVOLVED_OR_UNKNOWN": "UNKNOWN",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "time_precision": {
+      "EXACT_DATETIME": "EXACT_DATETIME",
+      "DATE": "DATE",
+      "MONTH": "MONTH",
+      "SEASON": "SEASON",
+      "YEAR": "YEAR",
+      "AGE_RANGE": "AGE_RANGE",
+      "BEFORE_AFTER_ANCHOR": "BEFORE_AFTER_ANCHOR",
+      "RECURRING_UNDATED": "RECURRING_UNDATED",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "confidence_labels": {
+      "USER_CONFIRMED": "USER_CONFIRMED",
+      "USER_CONFIRMED_EVENT_TYPE_UNKNOWN": "USER_CONFIRMED",
+      "UNKNOWN": "UNKNOWN",
+      "DISPUTED": "DISPUTED",
+      "INFERENCE": "INFERENCE_ONLY"
+    },
+    "event_statuses": {
+      "CONFIRMED": "CONFIRMED",
+      "PARTIALLY_CONFIRMED": "PARTIALLY_CONFIRMED",
+      "REPORTED_UNVERIFIED": "REPORTED_UNVERIFIED",
+      "DISPUTED": "DISPUTED",
+      "UNKNOWN": "UNKNOWN",
+      "CANDIDATE_ONLY": "CANDIDATE_ONLY",
+      "RETRACTED": "RETRACTED"
+    }
+  },
+  "registry_note": "此处保持空集合。既有宽泛童年事实继续保存在其原始事件台账中；接入本图谱时应以稳定ID引用或迁移映射，不复制成新的独立事实。",
+  "reference_resolution_rules": [
+    "全图人物ID集合 = family_kinship_and_burial_memory_model.person_nodes[].person_id + subject_anchor.person_id + 本图谱新增且经验证的匿名人物节点ID。",
+    "跨模型引用必须包含source_model_path、source_record_id和resolution_status；不能只靠姓名或显示称谓匹配。",
+    "事件台账中的evidence_refs（如FAM-FACT-006）是事实/证据源记录ID，不可直接假定为已创建的evidence_records节点；导入时需创建映射记录。",
+    "source_person_ref为null表示来源提供者未识别，不等于来源不存在；需保留原始source_type和unknown_reason。",
+    "learned_at未知时使用UNKNOWN及unknown_reason，不允许用recorded_at代填。"
+  ],
+  "legacy_record_adapters": {
+    "family_interaction_event_ledger": {
+      "source_model_path": "seed/life_history/family_interaction_event_ledger_model.json",
+      "source_collection": "known_event_records",
+      "mapping": {
+        "event_id": "event_id",
+        "event_type": "event_type",
+        "event_status": "event_status",
+        "time_start+time_end+time_precision+time_window": "event_time_object_schema",
+        "participant_person_refs": "participant_refs",
+        "place_ref": "place_refs；null必须转成UNKNOWN并保留unknown_reason",
+        "subject_role": "legacy_subject_role + legacy_vocab_mappings.subject_roles",
+        "knowledge_source": "legacy_source_type + legacy_vocab_mappings.source_types",
+        "evidence_refs": "evidence_records映射表；不直接当图节点",
+        "learned_at": "原值；null保留UNKNOWN",
+        "recorded_at": "原值",
+        "confidence": "legacy_confidence_label + confidence_model",
+        "privacy_level": "privacy_level"
+      },
+      "known_record_time_rules": [
+        {
+          "source_event_id": "FAM-EVT-001",
+          "time_mapping": "AGE_RANGE 0至5岁；日期边界可由出生日期派生但保留年龄范围原始精度"
+        },
+        {
+          "source_event_id": "FAM-EVT-002",
+          "time_mapping": "AGE_RANGE 0至5岁；保留‘暑假期间/偶尔’为人类时间标签及重复模式未知"
+        },
+        {
+          "source_event_id": "FAM-EVT-003",
+          "time_mapping": "AGE_RANGE 0至5岁；保留‘偶尔’为重复模式未知"
+        },
+        {
+          "source_event_id": "FAM-EVT-004",
+          "time_mapping": "仅保留‘童年’标签；年龄上下界均UNKNOWN，不得并入B01默认时间窗"
+        }
+      ],
+      "rule": "这里只定义映射方式，不创建图谱事件副本；原始台账仍为事实来源。"
+    }
+  }
+}

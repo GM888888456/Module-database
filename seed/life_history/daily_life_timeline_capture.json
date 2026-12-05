@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "record_kind": "DAILY_LIFE_PATTERN_AND_EVENT_CAPTURE",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "PRE_PRIMARY",
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "age_period_ref": "seed/life_history/stages/pre_primary.json",
+    "capture_matrix_ref": "seed/life_history/stages/pre_primary_capture_matrix.json"
+  },
+  "purpose": "为0–5岁生活质感建立可检索的证据采集层。仅定义记录方式和待核实领域，不预设沈心沫实际吃过什么、如何作息、说何种语言或参加过何种活动。",
+  "record_kinds": [
+    {
+      "kind": "SINGLE_EVENT",
+      "meaning": "一次性或有限次数的具体事件"
+    },
+    {
+      "kind": "RECURRING_HABIT",
+      "meaning": "在明确时间范围内重复发生的稳定行为模式"
+    },
+    {
+      "kind": "LIFE_STAGE_PATTERN",
+      "meaning": "某一阶段持续存在的生活状态或环境"
+    },
+    {
+      "kind": "TRANSITION",
+      "meaning": "习惯、环境、能力或生活安排发生变化的过程"
+    },
+    {
+      "kind": "CONDITION",
+      "meaning": "某时段存在的生活条件，不等同于个人行为"
+    },
+    {
+      "kind": "EXPOSURE_OR_KNOWLEDGE",
+      "meaning": "听说、看见、读到或接触某事，不自动等于亲自参与"
+    }
+  ],
+  "time_model": {
+    "precision_levels": [
+      "EXACT_DATETIME",
+      "DATE",
+      "DATE_RANGE",
+      "MONTH",
+      "SEASON",
+      "AGE_YEAR",
+      "RECURRING_SCHEDULE",
+      "APPROXIMATE_PERIOD",
+      "UNKNOWN"
+    ],
+    "required_fields": [
+      "event_time",
+      "recorded_time",
+      "acquired_time"
+    ],
+    "event_time": "行为/状态实际发生或持续的时间；可精确日期、范围、年龄年、重复时段或UNKNOWN。",
+    "recorded_time": "该条资料进入项目/数据库的时间。",
+    "acquired_time": "主体或项目首次获知该信息的时间；与事件发生时间、数据库写入时间分开。",
+    "recurrence_fields": [
+      "frequency",
+      "schedule_description",
+      "valid_from",
+      "valid_to",
+      "exceptions",
+      "seasonality"
+    ],
+    "rules": [
+      "长期习惯必须有valid_from/valid_to或明确时间范围；不能把单次行为升级为习惯。",
+      "重复频率未知时写UNKNOWN，不擅自填每天、每周或经常。",
+      "年龄年是范围，不等于该年龄年内每天都发生。",
+      "季节性模式需有证据，不按当地气候或习俗自动推断。",
+      "习惯的开始、暂停、恢复、结束分别记录；未知边界保持UNKNOWN。",
+      "事件时间、信息获知时间和录入时间不能互相替代。"
+    ]
+  },
+  "domain_catalog": [
+    {
+      "domain": "FOOD_AND_DRINK",
+      "subdomains": [
+        "主食",
+        "菜肴与口味",
+        "零食点心",
+        "饮品",
+        "进食时间",
+        "食量与偏好",
+        "家庭用餐场景"
+      ],
+      "questions": [
+        "小时候常吃什么？",
+        "是否挑食或有明确忌口？",
+        "谁准备食物？",
+        "这些是亲历、家人转述还是项目查到？"
+      ]
+    },
+    {
+      "domain": "SLEEP_AND_REST",
+      "subdomains": [
+        "入睡时间",
+        "起床时间",
+        "午睡",
+        "睡眠地点",
+        "陪睡者",
+        "睡前流程",
+        "夜醒与安抚"
+      ],
+      "questions": [
+        "小时候通常几点睡？",
+        "是否午睡？",
+        "睡在哪里、谁陪伴？"
+      ]
+    },
+    {
+      "domain": "LANGUAGE_AND_COMMUNICATION",
+      "subdomains": [
+        "家庭语言",
+        "村内交往语言",
+        "普通话接触",
+        "其他语言接触",
+        "称谓与口头表达",
+        "语言习得阶段"
+      ],
+      "questions": [
+        "小时候会说哪些语言或方言？",
+        "分别在哪些场景使用？",
+        "谁提供了这项信息？"
+      ]
+    },
+    {
+      "domain": "FAMILY_INTERACTION",
+      "subdomains": [
+        "日常交谈",
+        "共同活动",
+        "情感表达",
+        "规则与边界",
+        "冲突与和解",
+        "照料互动"
+      ],
+      "questions": [
+        "家里日常如何相处？",
+        "与哪些人有互动？",
+        "具体互动发生在哪个阶段？"
+      ]
+    },
+    {
+      "domain": "PLAY_AND_TOYS",
+      "subdomains": [
+        "玩具",
+        "独自游戏",
+        "同伴游戏",
+        "户外活动",
+        "游戏规则",
+        "重复游戏偏好"
+      ],
+      "questions": [
+        "玩过哪些玩具或游戏？",
+        "和谁玩、在哪里玩？",
+        "是单次记忆还是稳定偏好？"
+      ]
+    },
+    {
+      "domain": "READING_AND_STORIES",
+      "subdomains": [
+        "绘本与书籍",
+        "口述故事",
+        "讲述者",
+        "阅读场景",
+        "接触频率",
+        "早期识字"
+      ],
+      "questions": [
+        "小时候听过或读过什么故事？",
+        "是谁讲/读给她听？",
+        "是否有具体书名或原始材料？"
+      ]
+    },
+    {
+      "domain": "FESTIVALS_AND_RITUALS",
+      "subdomains": [
+        "家庭节日活动",
+        "生日",
+        "婚丧礼俗接触",
+        "公共节庆",
+        "仪式参与角色",
+        "具体年份"
+      ],
+      "questions": [
+        "实际参加过哪些节日或仪式？",
+        "参与者、地点和当时年龄是什么？"
+      ]
+    },
+    {
+      "domain": "TRAVEL_AND_VISITS",
+      "subdomains": [
+        "走亲访友",
+        "赶集购物",
+        "短途出行",
+        "交通方式",
+        "同行者",
+        "目的地"
+      ],
+      "questions": [
+        "是否去过集市或亲友家？",
+        "具体地点、同行者和频率是什么？"
+      ]
+    },
+    {
+      "domain": "HOUSEHOLD_CONTRIBUTION",
+      "subdomains": [
+        "简单家务",
+        "照看物品",
+        "家庭劳动旁观",
+        "实际参与任务",
+        "任务开始年龄",
+        "协助对象"
+      ],
+      "questions": [
+        "小时候做过哪些家务？",
+        "是自己做、被要求做还是只在旁边看？"
+      ]
+    },
+    {
+      "domain": "PERSONAL_SPACE_AND_BELONGINGS",
+      "subdomains": [
+        "睡眠空间",
+        "个人物品",
+        "衣物",
+        "玩具收纳",
+        "共享空间",
+        "空间变化"
+      ],
+      "questions": [
+        "是否有自己的房间/床/物品？",
+        "物品归属和居住空间是否随年龄变化？"
+      ]
+    },
+    {
+      "domain": "SEASONS_WEATHER_AND_ENVIRONMENT",
+      "subdomains": [
+        "实际天气体验",
+        "季节活动",
+        "室内外环境",
+        "居住条件",
+        "声音气味等感官材料",
+        "环境变化"
+      ],
+      "questions": [
+        "有哪些明确记得的季节或环境体验？",
+        "是否有照片、视频或讲述者支持？"
+      ]
+    },
+    {
+      "domain": "MOVEMENT_AND_OUTDOOR_ACTIVITY",
+      "subdomains": [
+        "走跑跳能力",
+        "户外玩耍",
+        "爬坡/步行",
+        "身体协调活动",
+        "活动场所",
+        "同行者"
+      ],
+      "questions": [
+        "有哪些实际活动？",
+        "能力发展有何具体证据？"
+      ]
+    },
+    {
+      "domain": "CARE_AND_HEALTH",
+      "subdomains": [
+        "日常照料",
+        "生病与就医",
+        "疫苗/体检记录",
+        "受伤",
+        "饮食照护",
+        "身体发育观察"
+      ],
+      "questions": [
+        "是否有可确认的健康或照料事件？",
+        "由谁亲历或记录？"
+      ]
+    },
+    {
+      "domain": "EARLY_LEARNING_AND_CURIOSITY",
+      "subdomains": [
+        "启蒙活动",
+        "识字数数",
+        "观察探索",
+        "手工绘画",
+        "音乐接触",
+        "问题与兴趣"
+      ],
+      "questions": [
+        "学过或尝试过什么？",
+        "谁教的、何时、持续多久？"
+      ]
+    },
+    {
+      "domain": "MEDIA_AND_SENSORY_EXPOSURE",
+      "subdomains": [
+        "电视广播",
+        "音乐声音",
+        "照片视频",
+        "电子设备",
+        "视觉材料",
+        "接触频率"
+      ],
+      "questions": [
+        "实际接触过哪些媒介？",
+        "仅接触、观看、理解和主动使用需分别记录。"
+      ]
+    },
+    {
+      "domain": "ROUTINES_AND_TRANSITIONS",
+      "subdomains": [
+        "早晨流程",
+        "白天安排",
+        "晚间流程",
+        "照料者交接",
+        "居住/家庭安排变化",
+        "入园或入学过渡"
+      ],
+      "questions": [
+        "一天通常如何安排？",
+        "发生变化的原因、时间和参与者是什么？"
+      ]
+    }
+  ],
+  "record_contract": {
+    "required": [
+      "record_id",
+      "record_kind",
+      "domain",
+      "claim",
+      "event_time",
+      "recorded_time",
+      "acquired_time",
+      "participants",
+      "location_refs",
+      "evidence_refs",
+      "knowledge_holder",
+      "subject_witness_role",
+      "verification",
+      "confidence",
+      "visibility",
+      "status"
+    ],
+    "optional": [
+      "frequency",
+      "schedule_description",
+      "valid_from",
+      "valid_to",
+      "exceptions",
+      "seasonality",
+      "related_event_ids",
+      "canonical_fact_refs",
+      "relationship_edge_refs",
+      "causal_links",
+      "temporal_links",
+      "parallel_event_group",
+      "change_from_record_id",
+      "informant_or_source",
+      "original_wording",
+      "notes"
+    ],
+    "status_values": [
+      "CONFIRMED",
+      "CANDIDATE",
+      "UNKNOWN",
+      "DISPUTED",
+      "ABSENT_CONFIRMED",
+      "NOT_APPLICABLE"
+    ],
+    "knowledge_holder_values": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "witness_role_values": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "verification_values": [
+      "USER_CONFIRMED",
+      "WITNESS_REPORTED",
+      "DOCUMENT_SUPPORTED",
+      "PHOTO_VIDEO_SUPPORTED",
+      "PUBLIC_RECORD_SUPPORTED",
+      "CANDIDATE",
+      "DISPUTED",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "每条记录只表达一个可判断的主张；复合句拆分成多条记录并用related_event_ids连接。",
+      "参与、直接目击、间接获知和未参与是不同角色，必须明确区分。",
+      "SUBJECT知识与PROJECT知识分开；项目搜索到的信息不能写成主体本人知道。",
+      "朋友告知、家人转述、其他人告知、网络搜索、阅读、公开记录、照片视频和推断均须保留各自来源渠道。",
+      "信息提供者、原始事件见证者和资料录入者分别记录。",
+      "每条确认记录至少有一条可追溯证据；无证据时只能保留UNKNOWN或CANDIDATE。",
+      "照片视频只证明画面可见内容；不能单独证明画外事件、习惯频率、人物关系或精确日期。",
+      "同一主张的相互冲突来源并存，状态标记DISPUTED，不覆盖旧版本。",
+      "地域、民族、村庄、家庭经济层级或普遍文化资料不能自动生成个人生活事实。",
+      "未知不等于没有；只有有明确证据支持不存在时才使用ABSENT_CONFIRMED。",
+      "兴趣、偏好、性格、能力和习惯均不能由单次行为直接推导。",
+      "不要为了填满时间线而制造每日记录；没有资料的日期或时段保持UNKNOWN。"
+    ]
+  },
+  "evidence_contract": {
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "USER_SUPPLIED_ACCOUNT",
+      "INFERENCE"
+    ],
+    "source_fields": [
+      "source_id",
+      "channel",
+      "informant_or_source",
+      "original_event_witness",
+      "acquired_by",
+      "acquired_time",
+      "source_location",
+      "verification",
+      "independence_group"
+    ],
+    "independence_rule": "多个转述若都源自同一位讲述者或同一份材料，不视为多个独立证据。",
+    "project_subject_boundary": "项目掌握的公开资料、网络资料或结构化推断，不自动成为沈心沫的主体记忆。"
+  },
+  "relation_and_event_links": {
+    "person_entity_ref": "仅引用已解析人物实体；未知人物使用匿名待解析占位，不创建虚构姓名。",
+    "relationship_edge_ref": "引用独立关系边；不能从共同出现推断亲属、朋友、邻居或照料关系。",
+    "event_id": "同一真实事件跨多个领域只建立一个稳定event_id，其他记录引用该ID。",
+    "canonical_fact_ref": "仅引用规范事实注册表中已存在的fact_id；生活细节不能擅自创建或覆盖规范事实。",
+    "causal_links": {
+      "fields": [
+        "cause_event_id",
+        "effect_event_id",
+        "mechanism",
+        "evidence_refs"
+      ],
+      "rule": "时间先后、同时发生、相关性和因果是四种不同关系；因果必须有机制和证据。"
+    },
+    "temporal_links": [
+      "BEFORE",
+      "AFTER",
+      "OVERLAPS",
+      "DURING",
+      "ALTERNATES_WITH"
+    ],
+    "parallel_event_group": "多个事件可在同一时间窗并行发生；共享组ID只表示时间重叠，不代表互为因果。",
+    "nested_activity_rule": "持续习惯/活动期间允许插入短事件；短事件不打断长期模式，除非证据表明模式暂停或改变。"
+  },
+  "current_confirmed_records": [],
+  "unresolved_capture_status": {
+    "all_domains_default": "UNKNOWN",
+    "confirmed_personal_life_texture_records": 0,
+    "note": "本文件只建立采集和检索结构；当前没有新增可确认的0–5岁饮食、作息、语言、家庭互动、游戏或日常习惯事实。"
+  },
+  "retrieval": {
+    "route_by_question": {
+      "小时候吃什么": "FOOD_AND_DRINK",
+      "小时候几点睡/是否午睡": "SLEEP_AND_REST",
+      "小时候说什么语言": "LANGUAGE_AND_COMMUNICATION",
+      "家里怎么相处": "FAMILY_INTERACTION",
+      "小时候玩什么": "PLAY_AND_TOYS",
+      "听过/读过什么故事": "READING_AND_STORIES",
+      "是否参加节日/仪式": "FESTIVALS_AND_RITUALS",
+      "是否赶集/走亲戚": "TRAVEL_AND_VISITS",
+      "小时候做过什么家务": "HOUSEHOLD_CONTRIBUTION",
+      "住在哪里/有没有自己的空间": "PERSONAL_SPACE_AND_BELONGINGS",
+      "季节和村庄环境记忆": "SEASONS_WEATHER_AND_ENVIRONMENT",
+      "小时候身体活动": "MOVEMENT_AND_OUTDOOR_ACTIVITY",
+      "谁照顾过/健康经历": "CARE_AND_HEALTH",
+      "小时候学过什么": "EARLY_LEARNING_AND_CURIOSITY",
+      "看过什么电视/听过什么音乐": "MEDIA_AND_SENSORY_EXPOSURE",
+      "一天通常怎么过": "ROUTINES_AND_TRANSITIONS"
+    },
+    "minimum_context_rule": "先按问题路由到领域，再取最小时间范围、相关人物、事件/习惯记录及证据；不整体注入全部生活质感数据。",
+    "answer_provenance_rule": "回答时显式区分我亲历/我看见/别人告诉我/我查到/我推测；若主体知情状态未知，不使用确定的第一人称记忆措辞。"
+  },
+  "integrity_rules": [
+    "采集领域和问题提示不是个人经历。",
+    "不得把贵州、德江、贾村或土家族的一般生活方式写成沈心沫的个人经历。",
+    "不得把家庭经济背景推导成具体饮食、住房、衣物、消费或教育经历。",
+    "不得把年龄阶段覆盖范围解释为整个阶段内持续发生。",
+    "不得把单次事件、长期习惯、生活条件和阶段变化混为一类。",
+    "不得把PROJECT知道的资料伪装成SUBJECT本人记忆。",
+    "不得将并行关系、先后关系或相关关系自动升级为因果关系。",
+    "所有UNKNOWN保持可补充；新证据追加并保留来源，不静默覆盖旧记录。"
+  ]
+}

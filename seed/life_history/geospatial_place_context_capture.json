@@ -1,0 +1,1661 @@
+{
+  "schema_version": 3,
+  "record_kind": "LIFE_HISTORY_GEOSPATIAL_PLACE_AND_ROUTE_CONTEXT",
+  "subject": "沈心沫",
+  "scope": {
+    "current_batch": "B01_PRE_PRIMARY",
+    "time_window": {
+      "start": "2001-05-20",
+      "end": "2007-05-19"
+    }
+  },
+  "purpose": "为生命史记忆提供可追溯的地理上下文、地点实体、历史行政区划、道路/路径和空间关系。地图用于定位与环境参考，不单独证明主体到访或经历。",
+  "map_provider_policy": {
+    "preferred_visual_reference": "Google Maps",
+    "providers": [
+      {
+        "provider": "Google Maps",
+        "role": [
+          "地点检索参考",
+          "道路与路线可视化",
+          "卫星/地形影像参考",
+          "街景参考（若覆盖）"
+        ],
+        "status": "REFERENCE_ONLY_NOT_YET_VERIFIED",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%B4%BE%E6%9D%91%E6%9D%91%20%E8%B4%B5%E5%B7%9E%E7%9C%81%E9%93%9C%E4%BB%81%E5%B8%82%E5%BE%B7%E6%B1%9F%E5%8E%BF%E5%A4%8D%E5%85%B4%E9%95%87"
+      },
+      {
+        "provider": "Amap",
+        "role": [
+          "中国境内地名与坐标交叉核验",
+          "道路/POI辅助参考"
+        ],
+        "status": "SECONDARY_REFERENCE"
+      },
+      {
+        "provider": "Official_administrative_records",
+        "role": [
+          "行政区划名称/代码/调整时间核验"
+        ],
+        "status": "PREFERRED_FOR_ADMINISTRATIVE_FACTS"
+      },
+      {
+        "provider": "Historical_maps_and_archives",
+        "role": [
+          "历史道路/地貌/行政边界对照"
+        ],
+        "status": "REQUIRES_SOURCE_SPECIFIC_VERIFICATION"
+      },
+      {
+        "provider": "OpenStreetMap_via_Mapcarta",
+        "role": [
+          "复兴镇乡镇级坐标交叉核验",
+          "邻近地名与地理关系辅助发现"
+        ],
+        "status": "SECONDARY_CROSS_CHECK_ONLY",
+        "source_url": "https://mapcarta.com/15967422",
+        "note": "Mapcarta页面标注复兴镇约28.09315,107.88651；仅乡镇级地名点，不能定位贾村村或历史村界。"
+      }
+    ],
+    "rules": [
+      "Google Maps是用户指定的优先地图参考，不将地图标注自动视为官方行政边界。",
+      "不同地图服务的坐标基准和偏移可能不同，坐标不得未经转换直接叠加。",
+      "地图搜索结果、POI和路线规划必须记录查询时间、地图版本/图层（若可得）及原始链接。",
+      "卫星图或街景的拍摄时间与当前地图浏览时间分开记录。",
+      "历史时期地图与当前地图分层保存，不把当前道路/建筑投射到2001–2007年。"
+    ]
+  },
+  "place_entity_model": {
+    "place_types": [
+      "COUNTRY",
+      "PROVINCE",
+      "PREFECTURE_LEVEL_CITY",
+      "COUNTY",
+      "TOWNSHIP",
+      "VILLAGE",
+      "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "ROAD",
+      "RIVER",
+      "MOUNTAIN",
+      "SCHOOL",
+      "BUILDING",
+      "PUBLIC_SPACE",
+      "HOUSEHOLD_SITE",
+      "UNKNOWN_PLACE",
+      "FAMILY_GRAVE_SITE",
+      "ANCESTRAL_GRAVE_CLUSTER",
+      "FORMER_GRAVE_SITE",
+      "PUBLIC_CEMETERY"
+    ],
+    "required_fields": [
+      "place_entity_id",
+      "canonical_name",
+      "place_type",
+      "parent_place_ref",
+      "alternate_names",
+      "geometry_type",
+      "geometry",
+      "coordinate_reference_system",
+      "valid_time",
+      "recorded_time",
+      "source_refs",
+      "verification_status",
+      "visibility",
+      "historical_status"
+    ],
+    "geometry_types": [
+      "POINT",
+      "LINESTRING",
+      "POLYGON",
+      "MULTIPOLYGON",
+      "APPROXIMATE_AREA",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "地点层级和边界必须带来源与有效时间。",
+      "行政村、自然村、村民组、寨子/院落不能默认视为同一层级。",
+      "同名地点按行政区划、坐标、上下级关系和时间消歧。",
+      "精确家庭住址默认RESTRICTED，不进入普通上下文。",
+      "未核实坐标不得伪装成精确点；可使用APPROXIMATE_AREA或UNKNOWN。"
+    ]
+  },
+  "spatial_relation_model": {
+    "relation_types": [
+      "CONTAINS",
+      "ADJACENT_TO",
+      "CONNECTED_BY_ROAD",
+      "UPSTREAM_OF",
+      "DOWNSTREAM_OF",
+      "NEAR",
+      "WITHIN_TRAVEL_RANGE",
+      "HISTORICALLY_PART_OF",
+      "RENAMED_TO",
+      "MERGED_INTO",
+      "SPLIT_FROM",
+      "SUBJECT_FAMILIAR_WITH",
+      "SUBJECT_LIVED_IN",
+      "SUBJECT_RECOGNIZES_LANDMARK",
+      "SUBJECT_RECALLS_ROUTE_SEGMENT",
+      "SUBJECT_HAS_COARSE_DIRECTIONAL_KNOWLEDGE",
+      "CONTAINS_GRAVE_OF",
+      "ANCESTRAL_BRANCH_BURIAL_SITE",
+      "RELOCATED_FROM",
+      "RELOCATED_TO",
+      "KNOWN_TO_SUBJECT_BUT_NOT_VISITED",
+      "VISITED_BY_SUBJECT"
+    ],
+    "rules": [
+      "空间邻近不等于社会关系。",
+      "道路连通不证明主体曾经走过。",
+      "地图测距/导航时间是当前或指定地图时点的估算，不等于童年实际出行路线和耗时。",
+      "历史行政区划变更使用有效时间，不覆盖旧名称。",
+      "主体对地点的模糊熟悉感是一种有效空间记忆，不因缺少坐标或路线细节而清零。",
+      "主观空间关系可用方向词、相对位置、先后顺序和模糊距离表达，并标注不确定度。"
+    ]
+  },
+  "visit_and_route_evidence": {
+    "visit_statuses": [
+      "CONFIRMED_VISIT",
+      "SUPPORTED_VISIT",
+      "CANDIDATE_VISIT",
+      "NO_EVIDENCE",
+      "DISPUTED"
+    ],
+    "rules": [
+      "地点实体存在与主体访问是两类独立事实。",
+      "主体到访需要事件参与证据、本人回忆或可靠旁证。",
+      "地图上的学校、商店、道路、景点不能自动转为童年访问记忆。",
+      "路径必须有起点、终点、时间范围、交通方式、来源及主体参与证据；否则只保存为地图路径参考。",
+      "确认主体去过某地后，应另建主体空间熟悉度记录；不应因为缺少精确轨迹而将其熟悉度设为零。"
+    ]
+  },
+  "known_place_candidates": [
+    {
+      "candidate_id": "PLACE-CAND-001",
+      "canonical_name": "贾村村",
+      "place_type": "VILLAGE",
+      "parent_chain": [
+        "中国",
+        "贵州省",
+        "铜仁市",
+        "德江县",
+        "复兴镇"
+      ],
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "coordinate_reference_system": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "NAME_AND_ADMINISTRATIVE_ASSOCIATION_SUPPORTED_COORDINATES_UNVERIFIED",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html",
+        "https://xzqh.org/show/china/2023/52/520626.html"
+      ],
+      "google_maps_reference_status": "NOT_QUERIED_OR_VISUALLY_VERIFIED",
+      "note": "村名与行政归属有公开地名资料线索；尚未取得可核验的村界或中心坐标，不创建正式PLACE实体。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-002",
+      "canonical_name": "复兴镇",
+      "place_type": "TOWNSHIP",
+      "parent_chain": [
+        "中国",
+        "贵州省",
+        "铜仁市",
+        "德江县"
+      ],
+      "place_entity_id": null,
+      "geometry_type": "POINT",
+      "geometry": {
+        "latitude": 28.089134,
+        "longitude": 107.891613,
+        "precision": "TOWNSHIP_LEVEL_REFERENCE_ONLY"
+      },
+      "coordinate_reference_system": "SOURCE_PROVIDER_UNSPECIFIED",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "SECONDARY_MAP_REFERENCE_ONLY",
+      "source_refs": [
+        "https://www.amap.com/place/B03580N3KD"
+      ],
+      "google_maps_reference_status": "NOT_CROSS_CHECKED",
+      "note": "此坐标来自高德复兴镇地名条目，只作为乡镇级参考点，不能替代贾村村坐标或边界。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-003",
+      "canonical_name": "花院子",
+      "place_type": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "SECONDARY_SOURCE_REPORTED_AS_ORIGINAL_JIACUN_VILLAGER_GROUP",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ],
+      "note": "公开地名资料称原贾村包括该村民组；当前是否仍为同名村民组及其边界未知。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-004",
+      "canonical_name": "寨上",
+      "place_type": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "SECONDARY_SOURCE_REPORTED_AS_ORIGINAL_JIACUN_VILLAGER_GROUP",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ],
+      "note": "公开地名资料称原贾村包括该村民组；同名地名需结合村民组沿革核对。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-005",
+      "canonical_name": "下坎土",
+      "place_type": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "SECONDARY_SOURCE_REPORTED_AS_ORIGINAL_JIACUN_VILLAGER_GROUP",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ],
+      "note": "公开地名资料称原贾村包括该村民组；名称写法、现存状态及范围均待核验。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-006",
+      "canonical_name": "大顶组",
+      "place_type": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "coordinate_reference_system": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "USER_SUPPLIED_NAME_PARENT_AND_SCOPE_REQUIRE_LOCAL_MAP_ORAL_CONFIRMATION",
+      "source_refs": [
+        "USER_SUPPLIED_LOCAL_GEOGRAPHIC_REFERENCE"
+      ],
+      "google_maps_reference_status": "NOT_FOUND_OR_NOT_VERIFIED",
+      "note": "用户提供的本地地名，并说明自己居住在大顶组。当前只确认该名称及用户自述居住关联；尚不能据此确认大顶组是否属于贾村村、其边界、坐标、历史名称，也不能转写为沈心沫的居住地或亲历地点。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-007",
+      "canonical_name": "茶园",
+      "place_type": "UNKNOWN_PLACE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "coordinate_reference_system": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "USER_SUPPLIED_LOCAL_NAME_AMBIGUOUS_FEATURE_TYPE_AND_PARENT",
+      "source_refs": [
+        "USER_SUPPLIED_LOCAL_GEOGRAPHIC_REFERENCE"
+      ],
+      "google_maps_reference_status": "NOT_FOUND_OR_NOT_VERIFIED",
+      "note": "用户提及的本地名称。可能指村民组、自然聚落、茶园地块或俗称地名；不得与贾村茶产业基地、合兴镇茶园村或地图上其他同名地点自动合并。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-008",
+      "canonical_name": "田家",
+      "place_type": "UNKNOWN_PLACE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "coordinate_reference_system": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "USER_SUPPLIED_LOCAL_NAME_AMBIGUOUS_FEATURE_TYPE_AND_PARENT",
+      "source_refs": [
+        "USER_SUPPLIED_LOCAL_GEOGRAPHIC_REFERENCE"
+      ],
+      "google_maps_reference_status": "NOT_FOUND_OR_NOT_VERIFIED",
+      "note": "用户提及的本地名称。可能为村民组、自然聚落、家族/姓氏地名或俗称；尚未核实其是否位于贾村村及与其他田家同名地点的关系。"
+    }
+  ],
+  "evidence_registry_rules": [
+    "每个坐标、边界、道路、POI、地貌或历史名称单独登记来源。",
+    "记录source_provider、source_url、retrieved_at、map_layer、imagery_capture_date（若有）、coordinate_reference_system、precision和verification_status。",
+    "同一地理对象的多源坐标冲突并存，先检查坐标基准、定位对象和精度，再决定是否统一。",
+    "地图网页的当前呈现不等于历史事实；历史地理结论需要历史地图或档案支持。"
+  ],
+  "retrieval_queries": [
+    "某人在哪些地点有确认访问事件",
+    "某地点在指定历史时间的名称/行政归属",
+    "两地点之间是否有已证实的主体出行事件",
+    "某村庄周边道路/河流/山地等地理背景（明确标注为项目检索）",
+    "地图参考信息与主体亲历记忆的差异",
+    "2001—2007贾村村道路、水系、地形和学校在当年是否存在及其位置",
+    "某条道路/河流/学校属于乡镇背景、村级事实还是主体亲历",
+    "贾村村内各村民组/自然聚落/俗称地名的完整名单、相互位置和历史沿革",
+    "大顶组、茶园、田家是否属于贾村村及其准确地名层级",
+    "用户熟悉的村内地名与沈心沫本人童年熟悉地点分别有哪些",
+    "贾村村及大顶组周边有哪些山、山脊、坡地、沟谷，即使没有地名也要记录其位置和相对关系",
+    "贾村附近有哪些河流、溪沟、山塘、水库、泉眼和灌溉水渠，哪些常年有水、哪些季节性有水",
+    "沈心沫是否记得某座没有名字的山、某条无名小河或溪沟的形状、方向和相对位置",
+    "2001—2007年贾村及周边山川河流、田地、植被和道路的历史状态",
+    "杭瑞高速德江段在2010—2013年的征地、施工、收尾和分段通车节点",
+    "当前地貌与2001—2007年童年地貌之间发生了哪些变化",
+    "沈心沫父系祖坟、爷爷一支及老祖一支的墓地分别在哪里，哪些墓位属于哪一房",
+    "沈心沫母系外公及外公兄弟姐妹各分支的墓地在哪里，是否有共同墓地或分散墓位",
+    "家族祖坟是否发生过迁坟、合葬、重修或因道路建设改变位置",
+    "沈心沫知道哪些祖坟的位置，亲自去过哪些墓地，参与过哪些祭扫事件"
+  ],
+  "privacy_rules": [
+    "精确家庭住址、常用路线和未成年人活动地点默认RESTRICTED。",
+    "地图结果进入LLM前先做权限过滤和位置精度降级。",
+    "公开地图不意味着家庭住址或个人轨迹可公开。"
+  ],
+  "current_state": {
+    "confirmed_place_entities": 0,
+    "place_candidates": 8,
+    "verified_village_boundary": false,
+    "google_maps_visual_review": "NOT_PERFORMED_LINKS_ADDED_FOR_MANUAL_REFERENCE",
+    "confirmed_subject_visits": 0,
+    "status": "GROWTH_PLACE_CONTEXT_CONFIRMED_SPECIFIC_VISIT_EVENTS_NOT_INSTANTIATED",
+    "historical_admin_events": 6,
+    "village_subarea_name_candidates": 3,
+    "geographic_feature_layers": 6,
+    "transport_corridor_candidates": 2,
+    "neighboring_admin_unit_candidates": 14,
+    "historical_map_tasks": 8,
+    "verified_road_geometries": 0,
+    "verified_hydrography_features": 0,
+    "township_scale_official_context_refs": 1,
+    "township_scale_features": 4,
+    "subject_spatial_familiarity_records": 1,
+    "subject_places_with_lived_experience_context": 1,
+    "subject_spatial_familiarity_status": "GENERAL_AREA_FAMILIARITY_EXPECTED_SPECIFIC_MENTAL_MAP_DETAILS_PENDING_RECALL",
+    "confirmed_subject_visit_note": "已确认贾村村是主体出生/成长地背景；未建立独立的具体到访事件。具体事件日期、路线、同行人和地标未知；镇中心设施访问未单独确认。",
+    "childhood_spatial_model": "TOWNSHIP_CENTRIC_AGE_0_12_RARE_OUT_OF_TOWNSHIP_EXCURSIONS_ALLOWED",
+    "town_spatial_reference_model": "CREATED_WITH_SECONDARY_SOURCE_RELATIVE_RELATIONS",
+    "town_center_named_anchors": 4,
+    "town_subarea_named_anchors": 10,
+    "town_center_coordinate_verified": false,
+    "subject_town_center_visit_status": "NOT_INDIVIDUALLY_CONFIRMED",
+    "spatial_modeling_note": "用户确认0—12岁日常活动以镇域为主、较少出镇但并非绝不出镇；此为活动范围模式，不是具体出行事件。",
+    "confirmed_specific_visit_events": 0,
+    "confirmed_lived_place_contexts": 1,
+    "user_supplied_local_name_candidates": 3,
+    "local_group_structure_status": "INITIAL_USER_SUPPLIED_NAMES_ADDED_PARENTAGE_AND_GEOMETRY_UNVERIFIED",
+    "infrastructure_timeline_milestones": 4,
+    "verified_village_scale_landform_entities": 0,
+    "local_terrain_model_status": "MODEL_DEFINED_PUBLIC_MILESTONES_PARTIALLY_SOURCED_FEATURE_GEOMETRIES_PENDING",
+    "confirmed_growth_place_contexts": 1,
+    "statistics_semantics": {
+      "confirmed_place_entities": "已创建并核实的地点实体节点数量；成长地背景锚点不自动计为完整地理实体。",
+      "confirmed_growth_place_contexts": "有用户确认的出生/成长地背景数量。",
+      "confirmed_subject_visits": "有独立事件证据的具体到访事件数量，不包括仅有成长地背景的记录。",
+      "confirmed_specific_visit_events": "具体日期/时间窗、参与和地点关系明确到足以实例化的到访事件数量。"
+    }
+  },
+  "administrative_history_timeline": [
+    {
+      "date": "1984",
+      "event": "公开地名资料记载贾村属梅子乡贾村",
+      "level": "TOWNSHIP_TO_VILLAGE",
+      "verification_status": "SECONDARY_SOURCE_REPORTED",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ]
+    },
+    {
+      "date": "1992-10",
+      "event": "公开地名资料记载撤并建后贾村属复兴土家族苗族乡",
+      "level": "TOWNSHIP_TO_VILLAGE",
+      "verification_status": "SECONDARY_SOURCE_REPORTED",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ]
+    },
+    {
+      "date": "2007-11",
+      "event": "德府函〔2007〕118号相关资料称撤销原贾村村，与原客店村合并建立沙滩村",
+      "level": "VILLAGE_ADMINISTRATION",
+      "verification_status": "SECONDARY_SOURCE_REPORTS_DOCUMENT_NUMBER_OFFICIAL_DOCUMENT_NOT_YET_RETRIEVED",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html",
+        "https://xzqh.org/html/show/gz/21911.html"
+      ]
+    },
+    {
+      "date": "2009",
+      "event": "德江县2009年行政区划资料将复兴土家族苗族乡列为辖沙滩村",
+      "level": "VILLAGE_ADMINISTRATION",
+      "verification_status": "SECONDARY_ADMINISTRATIVE_LIST",
+      "source_refs": [
+        "https://www.xzqh.org/html/show/gz/21911.html"
+      ]
+    },
+    {
+      "date": "2010-11",
+      "event": "德府函〔2010〕107号相关资料称撤销沙滩村，调整建立客店村、贾村村",
+      "level": "VILLAGE_ADMINISTRATION",
+      "verification_status": "SECONDARY_SOURCE_REPORTS_DOCUMENT_NUMBER_OFFICIAL_DOCUMENT_NOT_YET_RETRIEVED",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
+      ]
+    },
+    {
+      "date": "2011-12-30",
+      "event": "复兴土家族苗族乡撤乡设镇",
+      "level": "TOWNSHIP_TO_TOWN",
+      "verification_status": "SECONDARY_SOURCE_SUPPORTED_OFFICIAL_APPROVAL_CITATION_REPORTED",
+      "source_refs": [
+        "https://bkso.baidu.com/item/%E5%A4%8D%E5%85%B4%E9%95%87/3273303?fromModule=lemma_inlink",
+        "https://zh.wikipedia.org/wiki/%E5%A4%8D%E5%85%B4%E9%95%87_%28%E5%BE%B7%E6%B1%9F%E5%8E%BF%29"
+      ]
+    }
+  ],
+  "historical_mapping_warning": [
+    "2001–2007成长时间窗跨越公开资料所述2007年贾村村行政建制调整；不得将当前村界直接套用整个童年时间窗。",
+    "行政村建制调整不自动意味着自然村、村民组、家庭住址或实际活动空间同步消失/迁移。",
+    "需要分别核对当年行政区划文件、村民组沿革、历史地图、道路和水系变化。",
+    "公开资料称原贾村村包括花院子、寨上、下坎土等村民组；这些名称只登记为历史地名候选，不能据此确认沈心沫居住、到访或认识其中居民。",
+    "2009年德江县行政区划资料记录复兴土家族苗族乡辖沙滩村，与2007年撤并、2010年恢复调整的时间线相互呼应；仍需取得德府函原件确认边界与实施日期。",
+    "乡镇级坐标存在不同来源的轻微差异；本库只记录来源坐标，不平均、不擅自转换为贾村村坐标。",
+    "326国道和杭瑞高速穿越贾村村的说法来自二手村情页面，当前缺少矢量线路和历史通车时间；不得作为2001—2007年道路记忆。",
+    "复兴乡概况中的丘陵、水资源和学校数量属于乡镇尺度且来源时间不完全明确，不可细化到贾村村或沈心沫个人经历。",
+    "用户补充“大顶组、茶园、田家”等本地名称；大顶组仅可确认用户自述居住地名称，不能自动映射为沈心沫居住组；茶园、田家类型与所属行政村尚待核实。"
+  ],
+  "map_reference_urls": {
+    "google_maps_village": "https://www.google.com/maps/search/?api=1&query=%E8%B4%BE%E6%9D%91%E6%9D%91%2C%E5%BE%B7%E6%B1%9F%E5%8E%BF%2C%E8%B4%B5%E5%B7%9E",
+    "google_maps_township": "https://www.google.com/maps/search/?api=1&query=%E5%A4%8D%E5%85%B4%E9%95%87%2C%E5%BE%B7%E6%B1%9F%E5%8E%BF%2C%E8%B4%B5%E5%B7%9E",
+    "note": "链接用于打开Google Maps搜索结果，不代表地图结果已人工核验。"
+  },
+  "geographic_hierarchy_candidates": [
+    {
+      "node": "贵州省",
+      "level": "PROVINCE",
+      "parent": null,
+      "status": "KNOWN_ADMINISTRATIVE_CONTEXT"
+    },
+    {
+      "node": "铜仁市",
+      "level": "PREFECTURE_LEVEL_CITY",
+      "parent": "贵州省",
+      "status": "KNOWN_ADMINISTRATIVE_CONTEXT"
+    },
+    {
+      "node": "德江县",
+      "level": "COUNTY",
+      "parent": "铜仁市",
+      "status": "KNOWN_ADMINISTRATIVE_CONTEXT"
+    },
+    {
+      "node": "复兴乡/复兴镇",
+      "level": "TOWNSHIP",
+      "parent": "德江县",
+      "status": "HISTORICAL_NAME_AND_CURRENT_NAME"
+    },
+    {
+      "node": "贾村村（不同年份行政建制需区分）",
+      "level": "VILLAGE",
+      "parent": "复兴乡/复兴镇",
+      "status": "HISTORICAL_ADMINISTRATIVE_ENTITY_CANDIDATE"
+    },
+    {
+      "node": "花院子、寨上、下坎土",
+      "level": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent": "历史贾村村",
+      "status": "SECONDARY_SOURCE_REPORTED_NAMES_NO_GEOMETRY"
+    }
+  ],
+  "geographic_feature_layers": {
+    "layer_policy": {
+      "separate_current_and_historical": true,
+      "historical_time_slices": [
+        "1984-1992",
+        "1992-2007-11",
+        "2007-11-2010-11",
+        "2010-11-2011-12-30",
+        "2011-12-30_PRESENT",
+        "2001-05-20_2007-05-19_SUBJECT_CHILDHOOD"
+      ],
+      "rules": [
+        "每个道路、水系、地形、学校、公共设施要素必须记录空间范围、有效时间、数据采集时间和来源。",
+        "道路在当前地图上存在，不证明2001—2007年已建成、通车或可通行。",
+        "行政村相邻名单只作为关系候选；未取得边界数据前不推导精确共享边界或距离。",
+        "乡镇级地貌/水系概况不得下放为贾村村内部地貌事实。",
+        "学校数量、等级和服务范围是区域教育背景，不证明主体就读、到访或具体通学路线。",
+        "高速公路、国道的线路经过某行政区域，不推断其穿过家庭院落或儿童日常活动区。"
+      ]
+    },
+    "layers": [
+      {
+        "layer_id": "GEO-LAYER-ADMIN-2023",
+        "layer_type": "ADMINISTRATIVE_SNAPSHOT",
+        "valid_time": "2023",
+        "scope": "复兴镇",
+        "features": [
+          {
+            "feature_id": "GEO-FEAT-ADMIN-001",
+            "name": "贾村村",
+            "feature_type": "VILLAGE_ADMIN_UNIT",
+            "administrative_code": "520626105204",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_ADMINISTRATIVE_LIST_SUPPORTED",
+            "source_refs": [
+              "https://xzqh.org/show/china/2023/52/520626.html"
+            ],
+            "note": "2023年行政区划资料列有贾村村；不提供村界几何。"
+          }
+        ]
+      },
+      {
+        "layer_id": "GEO-LAYER-TRANSPORT-CURRENT-CANDIDATES",
+        "layer_type": "TRANSPORT_CORRIDOR_CANDIDATES",
+        "valid_time": "CURRENT_OR_SOURCE_DATE_UNCLEAR",
+        "scope": "贾村村及复兴镇",
+        "features": [
+          {
+            "feature_id": "GEO-FEAT-ROAD-001",
+            "name": "326国道",
+            "feature_type": "NATIONAL_HIGHWAY",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "source_claim_scope": "贾村村",
+            "verification_status": "SECONDARY_SOURCE_REPORTS_ROUTE_CROSSES_VILLAGE_NO_GEOMETRY",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ],
+            "historical_status": "NOT_ESTABLISHED_FOR_2001_2007",
+            "note": "二手村情资料称穿越贾村村；缺少线路矢量、具体路段及历史通车时间核验。",
+            "scope_specific_evidence": {
+              "village_level_claim_refs": [
+                "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+              ],
+              "township_level_context_refs": [
+                "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202512/P020260114552756684125.pdf#page=157"
+              ],
+              "interpretation": "省级生态环境部门公开环评材料可支持326国道、杭瑞高速穿越复兴镇这一乡镇尺度背景；不能单独验证两条线路在贾村村内的具体走向。村级穿越说法仍来自二手村情页面。"
+            }
+          },
+          {
+            "feature_id": "GEO-FEAT-ROAD-002",
+            "name": "杭瑞高速公路（G56）",
+            "feature_type": "EXPRESSWAY",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "source_claim_scope": "贾村村",
+            "verification_status": "SECONDARY_SOURCE_REPORTS_ROUTE_CROSSES_VILLAGE_NO_GEOMETRY",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ],
+            "historical_status": "NOT_ESTABLISHED_FOR_2001_2007",
+            "note": "二手村情资料称穿越贾村村；不得将当前线路直接投射到童年时间层。",
+            "scope_specific_evidence": {
+              "village_level_claim_refs": [
+                "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+              ],
+              "township_level_context_refs": [
+                "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202512/P020260114552756684125.pdf#page=157"
+              ],
+              "interpretation": "省级生态环境部门公开环评材料可支持326国道、杭瑞高速穿越复兴镇这一乡镇尺度背景；不能单独验证两条线路在贾村村内的具体走向。村级穿越说法仍来自二手村情页面。"
+            }
+          }
+        ]
+      },
+      {
+        "layer_id": "GEO-LAYER-TOWNSHIP-REGIONAL-CONTEXT",
+        "layer_type": "PHYSICAL_GEOGRAPHY_AND_INFRASTRUCTURE_CONTEXT",
+        "valid_time": "SOURCE_PERIOD_UNCLEAR",
+        "scope": "复兴镇/历史复兴土家族苗族乡整体",
+        "features": [
+          {
+            "feature_id": "GEO-FEAT-REGION-001",
+            "name": "丘陵地貌概况",
+            "feature_type": "TERRAIN_CONTEXT",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_TOWNSHIP_LEVEL_DESCRIPTION",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_info.html"
+            ],
+            "note": "乡镇概况描述区域地貌以丘陵为主；不能据此认定贾村村每处地形或家庭周边地势。"
+          },
+          {
+            "feature_id": "GEO-FEAT-REGION-002",
+            "name": "水系与水资源概况",
+            "feature_type": "HYDROGRAPHY_CONTEXT",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_TOWNSHIP_LEVEL_DESCRIPTION",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_info.html",
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ],
+            "note": "资料仅有乡镇水资源丰富/村情水产资源等概括性描述；不能据此确认具体河流、溪沟、水库、流向、距离、历史状态或主体到访。"
+          },
+          {
+            "feature_id": "GEO-FEAT-REGION-003",
+            "name": "乡镇学校设施数量概况",
+            "feature_type": "EDUCATION_INFRASTRUCTURE_CONTEXT",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_TOWNSHIP_AGGREGATE_ONLY",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_info.html"
+            ],
+            "note": "概况资料列出初级中学、中心完小和小学数量，但具体校名、坐标、服务村组及2001—2007年沿革未核验；不得据此推断沈心沫入读或到访。"
+          },
+          {
+            "feature_id": "GEO-FEAT-REGION-004",
+            "name": "复兴镇行政规模与村民组数量",
+            "feature_type": "TOWNSHIP_ADMINISTRATIVE_SCALE_CONTEXT",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "PROVINCIAL_ECOLOGY_DEPARTMENT_EIA_REPORT_TOWNSHIP_LEVEL",
+            "source_refs": [
+              "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202512/P020260114552756684125.pdf#page=157"
+            ],
+            "note": "省级生态环境部门公开环评材料描述复兴镇约142.06平方公里、辖19个行政村和1个社区、214个村民组；属于报告所述时点的乡镇尺度背景，不能拆分为贾村村面积或其村民组数量。"
+          }
+        ]
+      },
+      {
+        "layer_id": "GEO-LAYER-NEIGHBOR-VILLAGE-CANDIDATES",
+        "layer_type": "ADMINISTRATIVE_NEIGHBOR_RELATION_CANDIDATES",
+        "valid_time": "SOURCE_DATE_UNCLEAR",
+        "scope": "贾村村周边",
+        "features": [
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-001",
+            "name": "喻家桥社区",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-002",
+            "name": "蒲村村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-003",
+            "name": "联合村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-004",
+            "name": "东泉村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-005",
+            "name": "楠木村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-006",
+            "name": "堰盆村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-007",
+            "name": "河堡村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-008",
+            "name": "山峰村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-009",
+            "name": "稳子溪村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-010",
+            "name": "土井村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-011",
+            "name": "棋坝山村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-012",
+            "name": "梅子村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-013",
+            "name": "南溪村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-014",
+            "name": "共和村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          }
+        ],
+        "note": "来源网页列出的相邻村/社区名称；当前仅为拓扑关系候选，不代表已取得相邻边界、方位、距离或历史同期关系。"
+      }
+    ],
+    "historical_map_acquisition_queue": [
+      {
+        "task_id": "MAP-TASK-001",
+        "target": "2001—2007贾村村及花院子/寨上/下坎土地名位置",
+        "required_sources": [
+          "历史地形图",
+          "村级行政区划图",
+          "村民组名录/村志",
+          "知情人地名指认"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-002",
+        "target": "326国道在贾村村境内的历史线路及通车/改线时间",
+        "required_sources": [
+          "交通部门道路档案",
+          "历史地图",
+          "道路建设公告"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-003",
+        "target": "杭瑞高速G56德江段建设、通车和村域线路时间",
+        "required_sources": [
+          "项目环评及批复",
+          "竣工/通车公告",
+          "历史影像"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-004",
+        "target": "贾村村及其自然村的河流、溪沟、山脊、坡地和水库",
+        "required_sources": [
+          "地形图",
+          "水系图",
+          "DEM/地形数据",
+          "地方志"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-005",
+        "target": "2001—2007复兴乡学校分布、校名和撤并沿革",
+        "required_sources": [
+          "教育志",
+          "学校校史",
+          "教育部门名录",
+          "历史地图"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-006",
+        "target": "Google Maps当前村庄、道路、卫星图层人工核验",
+        "required_sources": [
+          "Google Maps人工检查记录",
+          "图层/影像日期",
+          "截图或观察笔记"
+        ],
+        "status": "NOT_PERFORMED"
+      }
+    ]
+  },
+  "subject_spatial_familiarity": {
+    "purpose": "记录主体因居住、成长、反复到访或长期生活而形成的主观空间熟悉感；不要求精确坐标，也不把模糊熟悉感误当成精确地图知识。",
+    "core_principle": "去过/住过一个地方的人可以具有分层、模糊、局部且不完整的空间记忆。地点客观坐标、主体主观空间认知、主体到访事件必须分开存储并可互相引用。",
+    "familiarity_levels": [
+      "PLACE_NAME_RECOGNITION",
+      "ADMINISTRATIVE_HIERARCHY_FAMILIARITY",
+      "GENERAL_AREA_FAMILIARITY",
+      "RELATIVE_DIRECTIONAL_FAMILIARITY",
+      "LANDMARK_RECOGNITION",
+      "ROUTE_SEGMENT_FAMILIARITY",
+      "ROUTE_SEQUENCE_RECALL",
+      "PRECISE_SPATIAL_RECALL"
+    ],
+    "spatial_memory_components": [
+      "PLACE_IDENTITY: 知道这个地方是什么、叫什么",
+      "HIERARCHICAL_LOCATION: 知道它属于哪个省市县乡镇或村",
+      "COARSE_MENTAL_MAP: 大致知道周围区域、方向和相对位置，不要求经纬度",
+      "RELATIVE_ANCHORS: 记得某地相对家、学校、集市、道路或其他熟悉地点的大概方位",
+      "LANDMARK_GESTALT: 对山坡、河沟、桥、路口、房屋群等形成模糊视觉/空间印象；具体要素需有证据",
+      "ROUTE_SCHEMA: 记得大致经过哪些路段或先后顺序，可缺失中间段",
+      "TRAVEL_EFFORT: 对远近、步行/乘车、上坡下坡等形成粗略感受，不强求精确距离和分钟数",
+      "TEMPORAL_MAP_CHANGE: 能区分小时候、后来和现在的道路/建筑/行政区变化",
+      "MEMORY_GAPS: 明确标记想不起、方向不确定、路线断片或地图对不上"
+    ],
+    "records": [
+      {
+        "spatial_memory_id": "SPMEM-SXM-001",
+        "subject": "沈心沫",
+        "place_candidate_ref": "PLACE-CAND-001",
+        "place_name": "贾村村",
+        "familiarity_origin": "GROWTH_PLACE_AND_LIVED_EXPERIENCE_CONTEXT",
+        "time_scope": {
+          "start": "2001-05-20",
+          "end": "2007-05-19",
+          "precision": "BIRTH_TO_PRE_PRIMARY_STAGE_WINDOW"
+        },
+        "knowledge_provenance": {
+          "knowledge_holder": "PROJECT",
+          "source_type": "USER_SUPPLIED_LIFE_HISTORY_FACT_AND_CLARIFICATION",
+          "source_statement_summary": "用户已提供沈心沫成长地为贵州省铜仁市德江县复兴镇贾村村，并明确说明主体去过该地，地理记忆至少应有模糊熟悉感。",
+          "subject_first_person_recollection_transcript": null,
+          "original_witness": "UNKNOWN",
+          "acquired_time": "2026-12-05",
+          "recorded_time": "2026-12-05"
+        },
+        "subject_cognitive_state": {
+          "place_identity": "EXPECTED_FAMILIAR_FROM_LIVED_EXPERIENCE",
+          "administrative_hierarchy": "COARSE_KNOWLEDGE_SUPPORTED_BY_LIFE_HISTORY_CONTEXT",
+          "general_area_familiarity": "EXPECTED_BUT_NOT_YET_DESCRIBED_IN_SUBJECT_VOICE",
+          "relative_directions": "UNKNOWN",
+          "landmarks": "UNKNOWN",
+          "routes": "UNKNOWN",
+          "terrain_visual_impression": "UNKNOWN",
+          "distance_and_travel_effort": "UNKNOWN",
+          "precise_coordinates": "NOT_REQUIRED_AND_NOT_CLAIMED"
+        },
+        "familiarity_level": "GENERAL_AREA_FAMILIARITY_PENDING_SUBJECT_SPECIFIC_RECALL",
+        "confidence": "LIVED_EXPERIENCE_CONTEXT_SUPPORTED_SPATIAL_DETAILS_UNCOLLECTED",
+        "visibility": "PRIVATE_MEMORY_CONTEXT",
+        "do_not_infer": [
+          "不得凭乡镇地图或公开村情资料生成主体第一人称童年路线。",
+          "不得自动把花院子、寨上、下坎土指定为主体居住的村民组。",
+          "不得自动生成家门朝向、邻居位置、河流山体、道路名称或步行时间。",
+          "不得将当前卫星图像中的道路、建筑和植被当成2001—2007年的视觉记忆。"
+        ],
+        "retrieval_behavior": {
+          "allow_fuzzy_spatial_answer": true,
+          "allow_hierarchical_location_answer": true,
+          "allow_relative_direction_answer_only_if_supported": true,
+          "allow_route_reconstruction_only_if_supported": true,
+          "when_detail_missing": "表达对贾村村/复兴镇这一片有成长经历形成的整体熟悉背景，但具体方位、地标和路线尚未回忆或录入；不要回答成完全不知道这个地方在哪里。"
+        }
+      }
+    ],
+    "memory_update_policy": [
+      "主体说出大概方向也要保存，direction_precision可为ROUGH或UNCERTAIN，不强求经纬度。",
+      "主体说记得某个转弯、坡、桥、溪沟但叫不出名字时，先建匿名地标或路线锚点，之后再消歧。",
+      "一个地点可以有多个版本的主观地图；不同年龄、不同路线、不同季节的印象并存。",
+      "地图查询可帮助识别候选地标，但必须由主体确认后才能升级为主体熟悉地标。",
+      "空间记忆可通过反复对照地图、照片、旧地图和回忆逐步细化；每次更新保留来源和旧版本。",
+      "熟悉程度与坐标精度独立：空间熟悉可以很高而坐标精度很低。"
+    ]
+  },
+  "childhood_spatial_activity_model": {
+    "model_id": "CHILDHOOD-SPATIAL-0-12",
+    "subject": "沈心沫",
+    "time_windows": [
+      {
+        "id": "AGE-0-5",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "development_stage": "PRE_PRIMARY"
+      },
+      {
+        "id": "AGE-6-12",
+        "start": "2007-05-20",
+        "end": "2013-05-19",
+        "development_stage": "PRIMARY_AND_PRETEEN"
+      }
+    ],
+    "user_supplied_spatial_pattern": {
+      "pattern": "TOWNSHIP_CENTRIC_WITH_RARE_OUT_OF_TOWNSHIP_EXCURSIONS",
+      "summary": "0—12岁日常生活和活动范围以贾村村及复兴镇为核心，通常不需要频繁出镇；但允许少量、具体、由证据支持的跨镇出行，不设置绝对封闭边界。",
+      "frequency_profile": {
+        "within_home_village": "EXPECTED_PRIMARY_DAILY_RANGE",
+        "within_township": "EXPECTED_REGULAR_LOCAL_RANGE",
+        "outside_township": "LOW_FREQUENCY_NOT_ZERO",
+        "outside_county": "UNKNOWN_RARE_EVENT_CANDIDATE"
+      },
+      "evidence_type": "USER_SUPPLIED_GENERAL_LIFE_PATTERN",
+      "must_not_become": "不得将该模式扩展为某次具体出行、目的地、同行人、交通工具或日期。"
+    },
+    "spatial_scales": {
+      "home_micro_area": {
+        "scale": "HOUSEHOLD_AND_NEARBY_VILLAGE_GROUP",
+        "status": "UNRESOLVED_NO_HOME_ADDRESS_OR_GROUP_ASSIGNED"
+      },
+      "home_village": {
+        "scale": "JIA_CUN_VILLAGE",
+        "status": "LIVED_AND_VISITED_CONTEXT_SUPPORTED_BY_USER",
+        "expected_familiarity": "HIGH_LEVEL_GENERAL_FAMILIARITY"
+      },
+      "township": {
+        "scale": "FUXING_TOWNSHIP_TOWN_AND_MARKET_CENTER",
+        "status": "PRIMARY_REGIONAL_REFERENCE_FRAME",
+        "expected_familiarity": "COARSE_TO_MODERATE_FAMILIARITY_SUBJECT_DETAILS_PENDING"
+      },
+      "outside_township": {
+        "scale": "ADJACENT_TOWNSHIPS_AND_COUNTY_SEAT",
+        "status": "LOW_FREQUENCY_EXCURSIONS_POSSIBLE_BUT_UNRECORDED"
+      }
+    },
+    "age_dependent_rules": [
+      "0—5岁优先建立家庭—村民组—贾村村—复兴集镇的嵌套空间认知，不要求儿童能说出行政区划名称。",
+      "6—12岁可逐渐形成村庄、集镇中心、学校/集市/公共服务点之间的相对位置认知；具体认知内容必须有回忆或可靠证据。",
+      "日常活动默认以村庄和复兴镇域为核心，不默认安排跨镇旅行；但不得把跨镇活动设为不可能。",
+      "一次跨镇活动可以发生在某个具体日期或节日，不因此改变日常活动范围的低频特征。",
+      "活动频率、地理熟悉度、出行半径和地图精度是不同维度，分别记录。",
+      "地图可以提供地点候选和相对空间结构，不能替代主体回忆来填充去过、看见、走过或熟悉的主观事实。"
+    ],
+    "coarse_recall_output": {
+      "allow_answer_without_coordinates": true,
+      "allow_relative_location": true,
+      "allow_township_level_orientation": true,
+      "allow_uncertain_landmark_recognition": true,
+      "must_preserve_uncertainty": true,
+      "fallback": "可以表达她对贾村村—复兴镇这一片有生活形成的整体空间熟悉感；若问到某条街、某座桥、某个山头或具体路线，则按尚未确认处理。"
+    }
+  },
+  "town_spatial_reference_model": {
+    "model_id": "FUXING-TOWN-SPATIAL-MODEL",
+    "administrative_parent": [
+      "贵州省",
+      "铜仁市",
+      "德江县"
+    ],
+    "town_name": "复兴镇",
+    "historical_names": [
+      "复兴土家族苗族乡",
+      "复兴乡"
+    ],
+    "town_center": {
+      "place_name": "七星社区",
+      "role": [
+        "TOWNSHIP_GOVERNMENT_SEAT",
+        "MARKET_TOWN_CENTER",
+        "POLITICAL_ECONOMIC_CULTURAL_CENTER"
+      ],
+      "location_confidence": "TOWN_CENTER_CONFIRMED_BY_SECONDARY_PLACE_DESCRIPTION",
+      "coordinate": null,
+      "map_reference": "https://www.google.com/maps/search/?api=1&query=%E4%B8%83%E6%98%9F%E7%A4%BE%E5%8C%BA%2C%E5%A4%8D%E5%85%B4%E9%95%87%2C%E5%BE%B7%E6%B1%9F%E5%8E%BF%2C%E8%B4%B5%E5%B7%9E",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_qixingshequ.html",
+        "https://www.xzqh.org/show/china/52/520626.html"
+      ],
+      "historical_note": "2007年并村资料称七星场为社区设置地点；社区介绍称集镇原场址在老场组，后迁至现址。老场组与现址不可合并为同一空间点。"
+    },
+    "town_extent_context": {
+      "reported_township_area_km2": 142.6,
+      "reported_town_center_area_km2": 2.5,
+      "town_center_area_is_not_township_area": true,
+      "township_distance_to_dejiang_county_seat_km": 35,
+      "distance_semantics": "SECONDARY_SOURCE_APPROXIMATE_CONTEXT_NOT_PERSONAL_TRAVEL_DISTANCE",
+      "terrain_context": "丘陵为主；乡镇尺度描述，不能细化到每个村组或家庭周边",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_info.html"
+      ]
+    },
+    "town_center_functional_zones": [
+      {
+        "zone_id": "FUX-ZONE-001",
+        "name": "七星场/集镇核心区",
+        "function": [
+          "集市贸易",
+          "商业",
+          "镇级公共事务",
+          "公共交往"
+        ],
+        "evidence": "七星社区位于复兴集镇中心地带，资料称其为政治、经济、文化中心及集贸市场",
+        "subject_visit_status": "NOT_INDIVIDUALLY_CONFIRMED"
+      },
+      {
+        "zone_id": "FUX-ZONE-002",
+        "name": "老场组历史场址",
+        "function": [
+          "历史赶场地点候选"
+        ],
+        "evidence": "社区地名介绍称原场镇位于老场组，后因场地狭窄迁往现址",
+        "subject_visit_status": "NOT_INDIVIDUALLY_CONFIRMED"
+      },
+      {
+        "zone_id": "FUX-ZONE-003",
+        "name": "教育设施集聚点",
+        "function": [
+          "中学",
+          "中心完小",
+          "幼儿园"
+        ],
+        "evidence": "七星社区资料列有中学1所、中心完小1所、幼儿园2所；校名、坐标和主体就读/到访均未确认",
+        "subject_visit_status": "NOT_INDIVIDUALLY_CONFIRMED"
+      },
+      {
+        "zone_id": "FUX-ZONE-004",
+        "name": "老街路",
+        "function": [
+          "街道/邮政服务地址锚点"
+        ],
+        "evidence": "邮政储蓄银行公开网点资料列出复兴镇营业所地址为七星社区老街路51号；仅证明该地址条目，不代表街道全貌或童年形态",
+        "subject_visit_status": "NOT_INDIVIDUALLY_CONFIRMED",
+        "source_refs": [
+          "https://www.psbc.com/cn/grfw/tzlc/jj/jjxxcx/202412/P020241205357677306967.pdf#page=1137"
+        ]
+      }
+    ],
+    "township_subareas": [
+      {
+        "name": "七星社区",
+        "type": "COMMUNITY",
+        "relative_role": "集镇中心",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_qixingshequ.html"
+        ]
+      },
+      {
+        "name": "喻家桥社区",
+        "type": "COMMUNITY",
+        "relative_role": "资料称位于复兴乡西北面，距乡政府约2公里；距离时点未核验",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "客店社区",
+        "type": "COMMUNITY",
+        "relative_role": "资料称位于复兴乡南面；历史上为德江至凤冈路线经行的客店自然村",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_kediancun.html"
+        ]
+      },
+      {
+        "name": "联合村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡东北面，距乡政府约3公里；2015年老牛市迁至联合村，不能倒推为2001—2007年牛市位置",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html",
+          "https://szb.eyesnews.cn/pad/cont/202501/31/content_145129.html"
+        ]
+      },
+      {
+        "name": "贾村村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡南面；主体成长地锚点",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+        ]
+      },
+      {
+        "name": "梅子村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡政府西南面，距政府约5公里；来源时点不清",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "土井村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡政府西南面，距政府约10公里；来源时点不清",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "楠木村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡北面，距集镇约11公里；来源时点不清",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "明溪村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡北面，距乡政府约3公里；来源时点不清",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "中山村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于明溪水库上游；水库与村界几何待核验",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      }
+    ],
+    "township_admin_units_2023": {
+      "communities": [
+        "七星社区",
+        "喻家桥社区",
+        "客店社区"
+      ],
+      "villages": [
+        "联合村",
+        "贾村村",
+        "梅子村",
+        "土井村",
+        "楠木村",
+        "明溪村",
+        "敖家村",
+        "中山村",
+        "南溪村",
+        "共和村",
+        "东泉村",
+        "蒲村村",
+        "棋坝山村",
+        "稳子溪村",
+        "山峰村",
+        "河堡村",
+        "堰盆村"
+      ],
+      "source_refs": [
+        "https://xzqh.org/show/china/2023/52/520626.html"
+      ],
+      "note": "这是2023行政区划快照，不得无条件回投到2001—2013年。"
+    },
+    "historical_town_structure": {
+      "2001_to_2007": "复兴土家族苗族乡时期；2007年并村前后的村级单元发生调整。",
+      "2007_to_2010": "七星、联合、喻家桥、七星居委会合并设立七星社区；贾村等村级单元也经历撤并。",
+      "2010_to_2011": "调整恢复部分村级单元，2010年贾村村恢复建立。",
+      "from_2011_12_30": "撤销复兴土家族苗族乡，设立复兴镇，政府驻七星社区。",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_qixingshequ.html",
+        "https://www.xzqh.org/show/china/52/520626.html",
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+      ]
+    },
+    "map_layers_needed_next": [
+      "七星社区现状道路街巷与集市范围",
+      "2001—2007老场组与七星场历史位置",
+      "贾村村至七星社区的历史道路走向",
+      "复兴镇境内主要河流、溪沟、水库和山脊",
+      "复兴镇中学、中心完小、村级小学及其历史校址",
+      "2001—2013村级行政边界变化"
+    ],
+    "map_accuracy_warning": "本模型是文字地理关系与历史时序模型，未取得七星社区、贾村村和各村边界的可验证矢量数据。所有相对方位/距离均保留原始来源语境，不能当作精确导航路线。"
+  },
+  "historical_map_acquisition_queue": [
+    {
+      "task_id": "GEO-MAP-TASK-001",
+      "title": "贾村村及复兴乡历史行政区划图",
+      "target_periods": [
+        "2001-05-20/2007-11",
+        "2007-11/2010-11",
+        "2010-11/2013-05-19"
+      ],
+      "required_artifacts": [
+        "德府函〔2007〕118号原件",
+        "德府函〔2010〕107号原件",
+        "当年村级行政区划图或村界附件"
+      ],
+      "source_routes": [
+        "德江县档案馆",
+        "德江县民政部门",
+        "贵州省档案馆"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "记录文件形成时间、实施时间、图例、比例尺和适用行政层级；不把行政边界变化等同于自然村迁移。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-002",
+      "title": "复兴乡历史地形图与水系图",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013"
+      ],
+      "required_artifacts": [
+        "1:50000或更大比例尺地形图",
+        "河流溪沟水库水利图层",
+        "图幅编号和坐标参考系"
+      ],
+      "source_routes": [
+        "贵州省自然资源部门测绘档案",
+        "德江县水利志/水利部门",
+        "国家地理信息公共服务平台"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "分别记录河流、溪沟、水库、山脊、坝子及其空间精度；乡镇级水系不得直接下推到贾村家庭周边。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-003",
+      "title": "326国道与杭瑞高速历史线路和通车时间",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013"
+      ],
+      "required_artifacts": [
+        "道路历史线路图",
+        "工程建设批复或竣工资料",
+        "分段开工/通车时间"
+      ],
+      "source_routes": [
+        "贵州省交通运输厅",
+        "铜仁市交通运输部门",
+        "德江县交通运输部门"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "国道与高速分开建档；没有历史通车证据时不得投影为童年道路记忆。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-004",
+      "title": "七星社区现集镇与老场组历史场址地图",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013",
+        "CURRENT"
+      ],
+      "required_artifacts": [
+        "老场组历史场址定位资料",
+        "七星场迁址前后对照图",
+        "街巷和集市范围图"
+      ],
+      "source_routes": [
+        "复兴镇政府",
+        "七星社区居委会",
+        "德江县地方志/地名志"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "现集镇与老场组作为两个独立地点实体候选；不推断主体曾到访。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-005",
+      "title": "复兴镇学校与公共服务设施历史位置",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013"
+      ],
+      "required_artifacts": [
+        "学校校名沿革",
+        "学校校址和迁址记录",
+        "卫生院、邮政、集市等设施历史地址"
+      ],
+      "source_routes": [
+        "德江县教育志/教育部门",
+        "复兴镇中心学校",
+        "德江县卫生志/卫生部门"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "学校和设施存在不证明沈心沫就读、到访或使用；每个设施记录有效年份。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-006",
+      "title": "贾村村村民组与自然聚落空间结构",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013",
+        "CURRENT"
+      ],
+      "required_artifacts": [
+        "村民组名录",
+        "自然村/聚落分布图",
+        "村民组调整和更名记录"
+      ],
+      "source_routes": [
+        "贾村村村委会",
+        "德江县地名志",
+        "复兴镇地方志资料"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "花院子、寨上、下坎土仅作为待核验名称；不得分配精确坐标或主体居住点。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-007",
+      "title": "贾村及大顶组周边山体、山脊、沟谷和水系精细地形图",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013",
+        "CURRENT"
+      ],
+      "required_artifacts": [
+        "1:10000或1:50000地形图",
+        "DEM高程数据与等高线",
+        "河流溪沟水库水利图层",
+        "可追溯拍摄时间的历史遥感影像",
+        "当地口述地名及无名地貌辨认记录"
+      ],
+      "source_routes": [
+        "国家地理信息公共服务平台",
+        "贵州省自然资源部门测绘资料",
+        "德江县水利部门/水利志",
+        "贾村村委会及村民口述"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "先建立有位置和形态的匿名山体/水体实体，再逐步核对名称；地貌存在与沈心沫本人熟悉度分开标注。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-008",
+      "title": "杭瑞高速德江段分阶段施工与贾村周边道路变化",
+      "target_periods": [
+        "2001-2007",
+        "2007-2010",
+        "2010-2011",
+        "2012-2013",
+        "CURRENT"
+      ],
+      "required_artifacts": [
+        "分段开工及征地拆迁资料",
+        "施工线路图和互通位置图",
+        "分段通车及竣工资料",
+        "2001—2013历史影像对照"
+      ],
+      "source_routes": [
+        "贵州省交通运输厅",
+        "铜仁市交通运输部门",
+        "德江县交通运输部门",
+        "德江县政府工作报告及地方志"
+      ],
+      "status": "PARTIALLY_SOURCED_MILESTONES_ONLY",
+      "completion_rule": "政府报告年份作为阶段锚点；具体村组附近的施工时间、可见范围和通行变化须进一步核实。"
+    }
+  ],
+  "natural_landform_memory_model": {
+    "model_id": "JIA_CUN_NATURAL_TERRAIN_AND_HYDROGRAPHY",
+    "purpose": "建立贾村及沈心沫童年生活范围内的山体、山脊、坡地、沟谷、河流、溪沟、水塘、水库、田坝等自然地理空间记忆。名称未知不妨碍保存位置、形态、方向和相互关系。",
+    "principle": "先记录可辨认的地貌实体及其空间关系，再补充当地名称；地图地貌事实、主体实际熟悉度和主体亲历事件分别存储。",
+    "feature_types": [
+      "MOUNTAIN_OR_HILL",
+      "RIDGE",
+      "SLOPE",
+      "VALLEY",
+      "BASIN_OR_FLATLAND",
+      "RIVER",
+      "STREAM_OR_GULLY",
+      "SPRING",
+      "POND",
+      "RESERVOIR",
+      "IRRIGATION_CHANNEL",
+      "FLOODPLAIN_OR_RIVERBANK",
+      "FIELD_OR_TERRACE",
+      "FOREST_OR_WOODLAND",
+      "CAVE_OR_ROCK_FORMATION",
+      "OTHER_LANDMARK"
+    ],
+    "unnamed_feature_policy": {
+      "allow_anonymous_entities": true,
+      "temporary_names": [
+        "无名山体-A",
+        "无名山脊-A",
+        "无名溪沟-A",
+        "无名河段-A",
+        "无名水塘-A"
+      ],
+      "required_spatial_attributes": [
+        "approximate_location",
+        "relative_direction",
+        "nearby_features",
+        "visible_from_or_reached_from",
+        "shape_or_profile_if_known",
+        "elevation_or_relative_height_if_known",
+        "seasonal_variation_if_known",
+        "valid_time",
+        "source_refs",
+        "confidence"
+      ],
+      "coordinates": "可选；方向、相对位置、地形轮廓和邻接关系可先于精确坐标入库。",
+      "naming": "后来确认俗名/正式名称时增加别名或名称沿革，不覆盖最初匿名记忆。"
+    },
+    "spatial_relations": [
+      "NORTH_OF",
+      "SOUTH_OF",
+      "EAST_OF",
+      "WEST_OF",
+      "ABOVE",
+      "BELOW",
+      "ACROSS_FROM",
+      "BETWEEN",
+      "BESIDE",
+      "ADJACENT_TO",
+      "VISIBLE_FROM",
+      "OVERLOOKS",
+      "DRAINS_INTO",
+      "FLOWS_THROUGH",
+      "UPSTREAM_OF",
+      "DOWNSTREAM_OF",
+      "CONNECTED_BY_PATH",
+      "SEPARATED_BY_RIDGE",
+      "WITHIN_SAME_VALLEY"
+    ],
+    "memory_dimensions": {
+      "objective_geography": "地图、地形图、遥感影像和官方水利/测绘资料提供的客观地理背景。",
+      "subject_visual_familiarity": "沈心沫是否见过、能否辨认某山体/水体/地貌；允许只记得形状或方位而不知道名称。",
+      "subject_route_familiarity": "是否知道从哪个方向接近、经过什么坡/桥/沟、路线如何变化。",
+      "episodic_visit": "某次亲自到达、经过、玩耍、劳作或使用的事件；必须单独有证据。"
+    },
+    "temporal_layers": [
+      {
+        "period": "2001-05-20/2007-05-19",
+        "label": "0—5岁童年地貌背景",
+        "rule": "优先保存当时可见的山体、水系、田地和聚落边缘；不将当前卫星图上的道路、建筑或植被状态回投。"
+      },
+      {
+        "period": "2007-05-20/2013-05-19",
+        "label": "6—12岁小学阶段地貌与活动范围",
+        "rule": "记录自然地貌持续存在与道路/水利/土地利用变化；按年龄区分熟悉度。"
+      },
+      {
+        "period": "2013-05-20/2026-12-05",
+        "label": "后续变化与当前地貌",
+        "rule": "用于对照山体开挖、道路建设、水库/沟渠变化、植被和土地利用变化，不覆盖童年版本。"
+      }
+    ],
+    "evidence_rules": [
+      "地形图可支持山脊、谷地、河流等地理对象存在及大致位置，但不自动证明沈心沫认识它。",
+      "卫星影像需记录影像拍摄时间，不能用当前影像证明2001—2007年地貌细节。",
+      "水系要区分常年河流、季节性溪沟、山洪沟、灌溉沟和人工渠道；不能仅凭蓝色地图线条判断常年有水。",
+      "当地口述地名与地图标准地名并存；俗名未知时保留匿名实体。",
+      "地貌存在、主体看见、主体到访、主体熟悉路线是四种不同事实。",
+      "河流上下游关系、山脊分水关系和山体相对方向需有地图或可靠口述依据。"
+    ],
+    "current_status": {
+      "verified_village_scale_landform_entities": 0,
+      "verified_village_scale_hydrography_entities": 0,
+      "subject_confirmed_unnamed_landmark_memories": 0,
+      "status": "MODEL_DEFINED_FEATURE_INVENTORY_AND_LOCAL_RECALL_PENDING"
+    }
+  },
+  "infrastructure_temporal_layers": {
+    "model_id": "JIA_CUN_INFRASTRUCTURE_HISTORICAL_LAYERS",
+    "rules": [
+      "道路、桥梁、隧道、通信设施和建设工地均按建设前、施工期、通车/启用后分别记录。",
+      "项目立项、征地拆迁、开工、全面施工、局部通车、全线通车、竣工验收是不同节点，不得混用。",
+      "线路经过贾村的公开地名记载不等于每个村民组都能看见或听见施工。",
+      "主体是否看见施工、是否经过施工路段、是否受交通变化影响必须有单独证据。"
+    ],
+    "infrastructure_events": [
+      {
+        "event_id": "INFRA-G56-DEJIANG-001",
+        "asset": "G56杭瑞高速公路德江段",
+        "milestone": "政府工作报告记载开工建设",
+        "date": "2010",
+        "date_precision": "YEAR",
+        "status": "PUBLIC_RECORD_SUPPORTED",
+        "source_refs": [
+          "https://www.mishuwenku.cn/index.php?a=article&id=16606&time=2025-08-18"
+        ],
+        "interpretation": "德江县2010年政府工作报告记载杭瑞高速德江段开工建设；不代表该年所有路段同步开工或已通车。"
+      },
+      {
+        "event_id": "INFRA-G56-DEJIANG-002",
+        "asset": "G56杭瑞高速公路德江段",
+        "milestone": "全面开工并持续施工",
+        "date": "2011",
+        "date_precision": "YEAR",
+        "status": "PUBLIC_RECORD_SUPPORTED",
+        "source_refs": [
+          "https://www.mishuwenku.cn/index.php?a=article&id=16609&time=2026-09-29"
+        ],
+        "interpretation": "德江县2011年政府工作报告记载杭瑞高速德江段全面开工，并报告征地拆迁和投资进度。"
+      },
+      {
+        "event_id": "INFRA-G56-DEJIANG-003",
+        "asset": "G56杭瑞高速公路德江段",
+        "milestone": "持续建设、累计投资",
+        "date": "2012",
+        "date_precision": "YEAR",
+        "status": "PUBLIC_RECORD_SUPPORTED",
+        "source_refs": [
+          "https://mishuwenku.cn/index.php?a=article&id=16616&time=2026-09-28"
+        ],
+        "interpretation": "2012年政府工作报告记载德江段完成投资；不能将2012误记为首次开工年份。"
+      },
+      {
+        "event_id": "INFRA-G56-DEJIANG-004",
+        "asset": "G56杭瑞高速公路德江段",
+        "milestone": "收尾工程阶段",
+        "date": "2013",
+        "date_precision": "YEAR",
+        "status": "PUBLIC_REPORT_SUPPORTED",
+        "source_refs": [
+          "https://www.fx361.com/page/2013/0921/13167502.shtml"
+        ],
+        "interpretation": "2013年报道仍提到德江段收尾工程；具体各互通、路段开放时间仍待交通部门资料核实。"
+      }
+    ],
+    "separate_corridors": [
+      {
+        "asset": "沿河至德江高速公路（沿德高速）",
+        "construction_start": "2012年底",
+        "opening_date": "2015-12-30",
+        "must_not_merge_with": "G56杭瑞高速德江段",
+        "source_refs": [
+          "https://zh.wikipedia.org/wiki/沿河—榕江高速公路",
+          "https://ccnews.people.com.cn/n1/2016/0108/c141677-28029653.html"
+        ],
+        "status": "SECONDARY_AND_NEWS_SOURCES_REPORTED"
+      }
+    ],
+    "subject_memory_status": "NONE_INFERRED_FROM_PUBLIC_INFRASTRUCTURE_CHRONOLOGY"
+  },
+  "family_burial_spatial_layer": {
+    "layer_id": "FAMILY_BURIAL_AND_ANCESTRAL_GRAVE_SPACES",
+    "linked_model": "seed/life_history/family_kinship_and_burial_memory_model.json",
+    "purpose": "将父系祖坟、母系近亲墓地、各房支墓位和迁坟前旧址作为独立地理实体管理，并与亲属图谱的墓主及家族分支关联。",
+    "entity_types": [
+      "FAMILY_GRAVE_SITE",
+      "ANCESTRAL_GRAVE_CLUSTER",
+      "FORMER_GRAVE_SITE",
+      "PUBLIC_CEMETERY"
+    ],
+    "required_attributes": [
+      "grave_site_id",
+      "lineage_side",
+      "associated_family_branch_ref",
+      "deceased_person_refs",
+      "relative_location_description",
+      "geometry_type",
+      "geometry",
+      "valid_time",
+      "relocation_history",
+      "source_refs",
+      "subject_knows_location",
+      "subject_has_visited",
+      "privacy_level",
+      "verification_status"
+    ],
+    "rules": [
+      "祖坟与墓主身份必须通过亲属关系证据关联；同姓或同村不能作为唯一依据。",
+      "一处祖坟群可包含多座墓，墓位之间的房支关系分别记录。",
+      "旧坟址与迁移后的新坟址分别建实体，并用RELOCATED_FROM/RELOCATED_TO连接。",
+      "先允许以山坡、山脚、田地上方、沟对面等模糊方位记录，不要求精确坐标。",
+      "知道位置、听说过位置、亲自到访、参与祭扫分别记录，不能互相替代。",
+      "墓地精确坐标和路线默认RESTRICTED，不进入普通LLM上下文或公开地图输出。",
+      "没有用户或可靠来源提供的墓地资料时，保持空集合，不从地形图推断祖坟。"
+    ],
+    "current_status": {
+      "known_family_grave_sites": 0,
+      "verified_grave_geometries": 0,
+      "confirmed_subject_grave_visits": 0,
+      "status": "MODEL_DEFINED_NO_GRAVE_LOCATION_FACTS"
+    }
+  }
+}

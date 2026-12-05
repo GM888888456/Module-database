@@ -1,0 +1,842 @@
+{
+  "schema_version": 1,
+  "record_kind": "PERSONALITY_AND_PSYCHOLOGICAL_GROWTH_CAPTURE",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "PRE_PRIMARY",
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "age_period_ref": "seed/life_history/stages/pre_primary.json",
+    "developmental_growth_ref": "seed/life_history/developmental_growth_timeline_capture.json",
+    "daily_life_ref": "seed/life_history/daily_life_timeline_capture.json",
+    "family_network_ref": "seed/life_history/shen_xinmo_family_network.json",
+    "village_social_network_ref": "seed/life_history/village_social_network_capture.json"
+  },
+  "purpose": "建立0–5岁人格形成与心理成长的纵向证据采集契约。该文件只定义观察维度、时间和证据规则，不声称沈心沫实际具有任何特定心理特征或经历。",
+  "state_vocabulary": [
+    "UNKNOWN",
+    "NOT_OBSERVED",
+    "CANDIDATE",
+    "CONFIRMED",
+    "DISPUTED",
+    "ABSENT_CONFIRMED",
+    "NOT_APPLICABLE"
+  ],
+  "domain_catalog": [
+    {
+      "domain": "TEMPERAMENT_PROFILE",
+      "description": "活动水平、反应强度、规律性、适应速度、趋近与回避、坚持性、情绪恢复；描述维度而非固定人格标签",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "ATTACHMENT_AND_SECURITY",
+      "description": "寻求安慰、分离与重聚反应、安全基地行为、安慰来源；不得仅凭亲属/配偶标签推断依恋",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "EMOTION_AWARENESS_AND_EXPRESSION",
+      "description": "愉悦、恐惧、愤怒、悲伤等情绪线索的识别、表达、触发情境与表达方式",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "EMOTION_REGULATION_AND_RECOVERY",
+      "description": "自我安抚、共同调节、恢复所需时间、压力下变化；区分自发调节与他人协助",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "CURIOSITY_AND_EXPLORATION",
+      "description": "主动探索、提问、观察、尝试新事物、重复试验及探索对象",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "AUTONOMY_AND_INITIATIVE",
+      "description": "主动选择、发起活动、求助、拒绝、边界表达及独立行动",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "FRUSTRATION_AND_PERSISTENCE",
+      "description": "受阻反应、任务坚持、转换策略、放弃与重新尝试；记录任务难度和支持条件",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+      "description": "自我指称、能力感、成就体验、对肯定/批评的反应；避免将成人心理术语套用于幼儿",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+      "description": "熟悉/陌生对象下的接近、观察、回避、信任建立及情境差异",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "PEER_INTERACTION_AND_CONFLICT",
+      "description": "轮流、分享、合作、冲突、修复、拒绝和边界；单次互动不推断稳定社交风格",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "PREFERENCE_AND_EARLY_INTEREST",
+      "description": "当时可观察的偏好、兴趣对象、持续性和变化；不得由成年兴趣倒推",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "STRESS_AND_ENVIRONMENTAL_RESPONSE",
+      "description": "环境变化、照料安排变化、分离、搬迁或家庭事件与反应的时间关联；不自动归因为因果",
+      "default_status": "UNKNOWN"
+    }
+  ],
+  "age_slots": [
+    {
+      "age_year": 0,
+      "start": "2001-05-20",
+      "end": "2002-05-19",
+      "status": "UNKNOWN",
+      "capture_cells": [
+        {
+          "cell_id": "PSY-A0-TEMPERAMENT_PROFILE",
+          "domain": "TEMPERAMENT_PROFILE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-ATTACHMENT_AND_SECURITY",
+          "domain": "ATTACHMENT_AND_SECURITY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-EMOTION_AWARENESS_AND_EXPRESSION",
+          "domain": "EMOTION_AWARENESS_AND_EXPRESSION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-EMOTION_REGULATION_AND_RECOVERY",
+          "domain": "EMOTION_REGULATION_AND_RECOVERY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-CURIOSITY_AND_EXPLORATION",
+          "domain": "CURIOSITY_AND_EXPLORATION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-AUTONOMY_AND_INITIATIVE",
+          "domain": "AUTONOMY_AND_INITIATIVE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-FRUSTRATION_AND_PERSISTENCE",
+          "domain": "FRUSTRATION_AND_PERSISTENCE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "domain": "SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "domain": "SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-PEER_INTERACTION_AND_CONFLICT",
+          "domain": "PEER_INTERACTION_AND_CONFLICT",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-PREFERENCE_AND_EARLY_INTEREST",
+          "domain": "PREFERENCE_AND_EARLY_INTEREST",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A0-STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "domain": "STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "age_year": 1,
+      "start": "2002-05-20",
+      "end": "2003-05-19",
+      "status": "UNKNOWN",
+      "capture_cells": [
+        {
+          "cell_id": "PSY-A1-TEMPERAMENT_PROFILE",
+          "domain": "TEMPERAMENT_PROFILE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-ATTACHMENT_AND_SECURITY",
+          "domain": "ATTACHMENT_AND_SECURITY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-EMOTION_AWARENESS_AND_EXPRESSION",
+          "domain": "EMOTION_AWARENESS_AND_EXPRESSION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-EMOTION_REGULATION_AND_RECOVERY",
+          "domain": "EMOTION_REGULATION_AND_RECOVERY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-CURIOSITY_AND_EXPLORATION",
+          "domain": "CURIOSITY_AND_EXPLORATION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-AUTONOMY_AND_INITIATIVE",
+          "domain": "AUTONOMY_AND_INITIATIVE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-FRUSTRATION_AND_PERSISTENCE",
+          "domain": "FRUSTRATION_AND_PERSISTENCE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "domain": "SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "domain": "SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-PEER_INTERACTION_AND_CONFLICT",
+          "domain": "PEER_INTERACTION_AND_CONFLICT",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-PREFERENCE_AND_EARLY_INTEREST",
+          "domain": "PREFERENCE_AND_EARLY_INTEREST",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A1-STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "domain": "STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "age_year": 2,
+      "start": "2003-05-20",
+      "end": "2004-05-19",
+      "status": "UNKNOWN",
+      "capture_cells": [
+        {
+          "cell_id": "PSY-A2-TEMPERAMENT_PROFILE",
+          "domain": "TEMPERAMENT_PROFILE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-ATTACHMENT_AND_SECURITY",
+          "domain": "ATTACHMENT_AND_SECURITY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-EMOTION_AWARENESS_AND_EXPRESSION",
+          "domain": "EMOTION_AWARENESS_AND_EXPRESSION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-EMOTION_REGULATION_AND_RECOVERY",
+          "domain": "EMOTION_REGULATION_AND_RECOVERY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-CURIOSITY_AND_EXPLORATION",
+          "domain": "CURIOSITY_AND_EXPLORATION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-AUTONOMY_AND_INITIATIVE",
+          "domain": "AUTONOMY_AND_INITIATIVE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-FRUSTRATION_AND_PERSISTENCE",
+          "domain": "FRUSTRATION_AND_PERSISTENCE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "domain": "SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "domain": "SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-PEER_INTERACTION_AND_CONFLICT",
+          "domain": "PEER_INTERACTION_AND_CONFLICT",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-PREFERENCE_AND_EARLY_INTEREST",
+          "domain": "PREFERENCE_AND_EARLY_INTEREST",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A2-STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "domain": "STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "age_year": 3,
+      "start": "2004-05-20",
+      "end": "2005-05-19",
+      "status": "UNKNOWN",
+      "capture_cells": [
+        {
+          "cell_id": "PSY-A3-TEMPERAMENT_PROFILE",
+          "domain": "TEMPERAMENT_PROFILE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-ATTACHMENT_AND_SECURITY",
+          "domain": "ATTACHMENT_AND_SECURITY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-EMOTION_AWARENESS_AND_EXPRESSION",
+          "domain": "EMOTION_AWARENESS_AND_EXPRESSION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-EMOTION_REGULATION_AND_RECOVERY",
+          "domain": "EMOTION_REGULATION_AND_RECOVERY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-CURIOSITY_AND_EXPLORATION",
+          "domain": "CURIOSITY_AND_EXPLORATION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-AUTONOMY_AND_INITIATIVE",
+          "domain": "AUTONOMY_AND_INITIATIVE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-FRUSTRATION_AND_PERSISTENCE",
+          "domain": "FRUSTRATION_AND_PERSISTENCE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "domain": "SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "domain": "SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-PEER_INTERACTION_AND_CONFLICT",
+          "domain": "PEER_INTERACTION_AND_CONFLICT",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-PREFERENCE_AND_EARLY_INTEREST",
+          "domain": "PREFERENCE_AND_EARLY_INTEREST",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A3-STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "domain": "STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "age_year": 4,
+      "start": "2005-05-20",
+      "end": "2006-05-19",
+      "status": "UNKNOWN",
+      "capture_cells": [
+        {
+          "cell_id": "PSY-A4-TEMPERAMENT_PROFILE",
+          "domain": "TEMPERAMENT_PROFILE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-ATTACHMENT_AND_SECURITY",
+          "domain": "ATTACHMENT_AND_SECURITY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-EMOTION_AWARENESS_AND_EXPRESSION",
+          "domain": "EMOTION_AWARENESS_AND_EXPRESSION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-EMOTION_REGULATION_AND_RECOVERY",
+          "domain": "EMOTION_REGULATION_AND_RECOVERY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-CURIOSITY_AND_EXPLORATION",
+          "domain": "CURIOSITY_AND_EXPLORATION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-AUTONOMY_AND_INITIATIVE",
+          "domain": "AUTONOMY_AND_INITIATIVE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-FRUSTRATION_AND_PERSISTENCE",
+          "domain": "FRUSTRATION_AND_PERSISTENCE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "domain": "SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "domain": "SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-PEER_INTERACTION_AND_CONFLICT",
+          "domain": "PEER_INTERACTION_AND_CONFLICT",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-PREFERENCE_AND_EARLY_INTEREST",
+          "domain": "PREFERENCE_AND_EARLY_INTEREST",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A4-STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "domain": "STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "age_year": 5,
+      "start": "2006-05-20",
+      "end": "2007-05-19",
+      "status": "UNKNOWN",
+      "capture_cells": [
+        {
+          "cell_id": "PSY-A5-TEMPERAMENT_PROFILE",
+          "domain": "TEMPERAMENT_PROFILE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-ATTACHMENT_AND_SECURITY",
+          "domain": "ATTACHMENT_AND_SECURITY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-EMOTION_AWARENESS_AND_EXPRESSION",
+          "domain": "EMOTION_AWARENESS_AND_EXPRESSION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-EMOTION_REGULATION_AND_RECOVERY",
+          "domain": "EMOTION_REGULATION_AND_RECOVERY",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-CURIOSITY_AND_EXPLORATION",
+          "domain": "CURIOSITY_AND_EXPLORATION",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-AUTONOMY_AND_INITIATIVE",
+          "domain": "AUTONOMY_AND_INITIATIVE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-FRUSTRATION_AND_PERSISTENCE",
+          "domain": "FRUSTRATION_AND_PERSISTENCE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "domain": "SELF_CONCEPT_AND_EVALUATIVE_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "domain": "SOCIAL_TRUST_AND_STRANGER_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-PEER_INTERACTION_AND_CONFLICT",
+          "domain": "PEER_INTERACTION_AND_CONFLICT",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-PREFERENCE_AND_EARLY_INTEREST",
+          "domain": "PREFERENCE_AND_EARLY_INTEREST",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        },
+        {
+          "cell_id": "PSY-A5-STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "domain": "STRESS_AND_ENVIRONMENTAL_RESPONSE",
+          "status": "UNKNOWN",
+          "candidate_records": [],
+          "evidence_refs": []
+        }
+      ]
+    }
+  ],
+  "observation_model": {
+    "record_types": [
+      "SINGLE_OBSERVATION",
+      "REPEATED_PATTERN",
+      "CONTEXT_SPECIFIC_RESPONSE",
+      "CHANGE_OR_TRANSITION",
+      "RECOVERY_OR_ADAPTATION",
+      "CO_REGULATION",
+      "SELF_REGULATION",
+      "CONFLICT_AND_REPAIR",
+      "PREFERENCE_EXPRESSION"
+    ],
+    "required_record_fields": [
+      "record_id",
+      "domain",
+      "behavior_or_response",
+      "status",
+      "event_time",
+      "event_time_precision",
+      "acquired_time",
+      "recorded_time",
+      "context",
+      "trigger_or_antecedent",
+      "observable_response",
+      "duration_or_frequency",
+      "recovery_or_followup",
+      "participants",
+      "support_or_prompt",
+      "alternative_explanations",
+      "evidence_refs",
+      "knowledge_holder",
+      "subject_witness_role",
+      "acquisition_channel",
+      "informant_or_source",
+      "verification",
+      "confidence",
+      "visibility",
+      "valid_from",
+      "valid_to"
+    ],
+    "rules": [
+      "心理特征必须由可描述的行为/表达及证据支持，不用空泛形容词替代观察。",
+      "一次行为只构成单次观察或候选线索，不自动升级为稳定人格特征。",
+      "稳定模式需要跨时间或重复证据，并保留情境差异和反例。",
+      "同一特征可随年龄、对象、环境、身体状态和支持条件变化；不得写成永久不变标签。",
+      "区分主体自我报告、他人观察、转述和项目推断；婴幼儿阶段的主体回忆可能不存在或不完整。",
+      "依恋对象、寻求安慰行为、安全感和关系身份分别记录；不得从亲属称谓、同住或成年婚姻推断依恋质量。",
+      "情绪表达、情绪体验、情绪调节能力和他人对情绪的解释分别记录。",
+      "协助下恢复平静不等于独立调节；提示下完成不等于自主能力。",
+      "观察不到某行为不等于行为不存在；只有覆盖充分且证据支持时才可标记ABSENT_CONFIRMED。",
+      "不以年龄常模直接判断正常/异常，不作精神科或心理诊断，不将气质差异病理化。",
+      "不得从成年性格、成年兴趣、大学成绩、民族、地域、家庭经济背景推断幼年心理。",
+      "环境事件与心理反应可建立时间关联；只有存在独立证据时才建立因果边，并保留替代解释。"
+    ]
+  },
+  "temporal_model": {
+    "precision_levels": [
+      "EXACT_DATETIME",
+      "DATE",
+      "DATE_RANGE",
+      "MONTH",
+      "SEASON",
+      "AGE_YEAR",
+      "AGE_RANGE",
+      "APPROXIMATE_PERIOD",
+      "RECURRING_PATTERN",
+      "UNKNOWN"
+    ],
+    "required_time_fields": [
+      "event_time",
+      "acquired_time",
+      "recorded_time"
+    ],
+    "semantics": {
+      "event_time": "心理反应/行为实际发生或持续的时间",
+      "acquired_time": "主体或项目获知该信息的时间",
+      "recorded_time": "写入项目记录的时间"
+    },
+    "validity_rule": "每个心理模式有自己的有效时间范围；未知边界保持UNKNOWN，不默认覆盖整个年龄段。"
+  },
+  "evidence_contract": {
+    "knowledge_holder": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "USER_SUPPLIED_ACCOUNT",
+      "INFERENCE"
+    ],
+    "subject_witness_role": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "verification": [
+      "UNVERIFIED",
+      "CORROBORATED",
+      "USER_CONFIRMED",
+      "DOCUMENT_SUPPORTED",
+      "DISPUTED",
+      "REJECTED"
+    ],
+    "required_fields": [
+      "evidence_id",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "original_witness",
+      "subject_witness_role",
+      "event_time",
+      "acquired_time",
+      "recorded_time",
+      "source_ref",
+      "verification",
+      "confidence",
+      "visibility"
+    ],
+    "rules": [
+      "信息提供者与原始事件见证者分开记录。",
+      "SUBJECT与PROJECT知识分开；项目检索到的信息不自动成为沈心沫本人记忆。",
+      "网络资料只支持公开背景，不证明个人心理、行为或参与。",
+      "照片/视频需记录拍摄时间可信度、拍摄者、画面范围和可观察内容；不得推断画外心理。",
+      "多来源互相冲突时保留各证据并标记DISPUTED，不静默覆盖。",
+      "推断必须标为INFERENCE，并记录推理依据、替代解释与低置信度；不能提升为亲历。"
+    ]
+  },
+  "context_dimensions": [
+    "互动对象及关系证据",
+    "家庭/村庄/陌生环境",
+    "活动类型与任务难度",
+    "语言环境",
+    "身体状态与睡眠",
+    "当时照料/提示/安抚支持",
+    "事件前因与后续反应",
+    "重复次数与观察跨度"
+  ],
+  "event_graph": {
+    "supports_parallel_events": true,
+    "supports_alternating_contexts": true,
+    "supports_nested_events": true,
+    "causal_edges_separate_from_temporal_edges": true,
+    "required_causal_fields": [
+      "cause_event_ref",
+      "effect_event_ref",
+      "mechanism",
+      "evidence_refs",
+      "alternative_explanations",
+      "confidence"
+    ],
+    "rules": [
+      "并行事件表示时间重叠，不代表互为原因。",
+      "交替情境可分别记录，不压成单一线性人格叙事。",
+      "事件先后不等于因果；心理反应与环境变化仅先记录时间关联。",
+      "同一事件可关联生活质感、发展、家庭和村庄网络，但共用稳定事件ID并保留领域引用。"
+    ]
+  },
+  "prohibited_inferences": [
+    "从土家族身份推断情绪表达、性格或教养方式",
+    "从贾村村地域背景推断具体心理经历",
+    "从普通家庭推断照料质量、家庭氛围或安全感",
+    "从独生女推断自私、孤独、受宠或社交能力",
+    "从成年婚姻关系推断0–5岁依恋对象",
+    "从成年性格或兴趣倒推幼年人格",
+    "从缺少记录推断没有某种情绪、能力或关系"
+  ],
+  "current_verified_state": {
+    "confirmed_records": 0,
+    "candidate_records": 0,
+    "disputed_records": 0,
+    "all_age_domain_cells_default": "UNKNOWN",
+    "personal_psychological_profile": "NOT_ESTABLISHED",
+    "note": "当前没有足以确认沈心沫0–5岁具体人格/心理特征的个人证据；所有采集单元保持UNKNOWN。"
+  },
+  "retrieval_contract": {
+    "route_by": [
+      "age_year",
+      "domain",
+      "behavior_or_response",
+      "context",
+      "participant",
+      "event_time",
+      "acquisition_channel",
+      "knowledge_holder",
+      "verification"
+    ],
+    "never_return_as_fact_unless_status_confirmed": true,
+    "include_conflicts_and_unknowns_when_relevant": true
+  }
+}

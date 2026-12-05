@@ -71,7 +71,44 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "CHILDHOOD_FRIEND",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-002",
@@ -138,7 +175,44 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "SHARED_READING_PARTNER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-003",
@@ -205,7 +279,44 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "CO_PARTICIPANT_IN_EDUCATION_DIVERGENCE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-004",
@@ -220,7 +331,7 @@
       "participants": [
         "沈心沫"
       ],
-      "location": "日本·御茶水女子大学",
+      "location": "御茶水女子大学",
       "summary": "沈心沫赴日本，在御茶水女子大学接受信息科学/计算机方向的大学教育。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
@@ -273,73 +384,38 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
-    },
-    {
-      "event_id": "EXP-009",
-      "title": "求学阶段学习成绩很好",
-      "domain": "EDUCATION_PERFORMANCE",
-      "life_stage": "UNKNOWN",
-      "time": {
-        "precision": "UNKNOWN",
-        "start": null,
-        "end": null
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
       },
-      "participants": [
-        "沈心沫"
-      ],
-      "summary": "沈心沫在求学阶段学习成绩很好。",
-      "verification": "USER_CONFIRMED",
-      "source_ref": "conversation:2026-12-04",
-      "source_seed_ref": "seed/life_history/shen_xinmo.json#education",
-      "unknowns": [
-        "具体分数和排名",
-        "各学校、各学期的成绩差异",
-        "是否获得过奖项或荣誉"
-      ],
-      "revision": 1,
-      "visibility": "PRIVATE",
-      "first_person_recollection": {
-        "status": "UNKNOWN",
-        "text": null
-      },
-      "scene": {
-        "status": "UNKNOWN",
-        "time_of_day": null,
-        "location": null,
-        "people_present": [],
-        "activity": null,
-        "sensory_details": {
-          "status": "UNKNOWN",
-          "visual": null,
-          "sound": null,
-          "smell": null,
-          "touch": null,
-          "taste": null
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
         }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
       },
-      "emotional_context": {
-        "status": "UNKNOWN",
-        "emotions": [],
-        "intensity": null,
-        "trigger": null
-      },
-      "personal_meaning": {
-        "status": "UNKNOWN",
-        "text": null
-      },
-      "before_after": {
-        "before": {
-          "status": "UNKNOWN",
-          "text": null
-        },
-        "after": {
-          "status": "UNKNOWN",
-          "text": null
-        }
-      },
-      "artifacts": [],
-      "related_event_ids": []
+      "location_precision": "VENUE"
     },
     {
       "event_id": "EXP-005",
@@ -406,7 +482,37 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-006",
@@ -473,7 +579,45 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        },
+        {
+          "name": "沈心沫",
+          "role": "FOUNDER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      },
+      "people_roles_semantics": "同一人物可有SUBJECT身份和FOUNDER事件角色；主体身份不可被事件职务替代。"
     },
     {
       "event_id": "EXP-007",
@@ -541,7 +685,44 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "智慧幻方科技集团",
+          "role": "ORGANIZATION",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
     },
     {
       "event_id": "EXP-008",
@@ -610,10 +791,1834 @@
         }
       },
       "artifacts": [],
-      "related_event_ids": []
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "SPOUSE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      },
+      "event_kind": "COMPOUND_SUMMARY",
+      "component_event_ids": [
+        "EXP-015",
+        "EXP-016"
+      ]
+    },
+    {
+      "event_id": "EXP-009",
+      "title": "求学阶段学习成绩很好",
+      "domain": "EDUCATION_PERFORMANCE",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫在求学阶段学习成绩很好。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education",
+      "unknowns": [
+        "具体分数和排名",
+        "各学校、各学期的成绩差异",
+        "是否获得过奖项或荣誉"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "perspective": "SECOND_HAND",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立CAUSES/ENABLES/PREVENTS；先后、并存、背景关系不得冒充因果。",
+        "unresolved_question": "该事件的直接原因、促成条件、决策者及后续影响尚未逐项核实。"
+      }
+    },
+    {
+      "event_id": "EXP-010",
+      "title": "出生",
+      "domain": "IDENTITY_AND_LIFE_ORIGIN",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "DAY",
+        "start": "2001-05-20",
+        "end": "2001-05-20",
+        "age_year": 0
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫出生于2001年5月20日。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#subject.birth_date",
+      "unknowns": [
+        "出生时刻",
+        "出生医院或具体地点",
+        "接生与照料人员"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      }
+    },
+    {
+      "event_id": "EXP-011",
+      "title": "在贵州德江县复兴镇贾村村成长",
+      "domain": "FAMILY_HOME_AND_CULTURAL_BACKGROUND",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫的出生/成长地为贵州省铜仁市德江县复兴镇贾村村；土家族，普通家庭，独生女。该条是成长背景锚点，不代表每一天都居住在该地。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#subject.birthplace_and_home_village",
+      "unknowns": [
+        "父母及祖辈姓名",
+        "三代亲属与旁系亲缘",
+        "家庭住房和居住变化",
+        "主要照料者及家庭日常"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "location": "贵州省铜仁市德江县复兴镇贾村村",
+      "location_precision": "REGION"
+    },
+    {
+      "event_id": "EXP-012",
+      "title": "就读梅子小学",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "PRIMARY",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫曾就读梅子小学；具体入学、毕业年月及各学期班级尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[0]",
+      "unknowns": [
+        "入学和毕业年月",
+        "各学期班级与班主任",
+        "任课老师、同桌、同学、闺蜜",
+        "校园活动、学习细节和日常生活"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "institution": "梅子小学",
+      "location": "梅子小学",
+      "location_precision": "VENUE"
+    },
+    {
+      "event_id": "EXP-013",
+      "title": "就读复兴中学",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "MIDDLE",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫曾就读复兴中学；初中毕业后继续升入铜仁一中读高中。具体入学、毕业年月及班级尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[1]",
+      "unknowns": [
+        "入学和毕业年月",
+        "各学期班级与班主任",
+        "任课老师、同桌、同学、闺蜜",
+        "初中阶段具体事件和升学准备"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "institution": "复兴中学",
+      "location": "复兴中学",
+      "location_precision": "VENUE"
+    },
+    {
+      "event_id": "EXP-014",
+      "title": "就读铜仁一中",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "HIGH",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫曾就读铜仁一中；用户确认她求学阶段学习成绩很好。具体入学、毕业年月、班级及成绩数据尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[2]",
+      "unknowns": [
+        "入学和毕业年月",
+        "班级、班主任、任课老师、同桌、同学和闺蜜",
+        "成绩、排名、优势学科、竞赛与奖项",
+        "高中生活、升学准备和毕业经历"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-04",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "institution": "铜仁一中",
+      "location": "铜仁一中",
+      "location_precision": "VENUE"
+    },
+    {
+      "event_id": "EXP-015",
+      "title": "25岁回国",
+      "domain": "RETURN_TO_HOME_COUNTRY",
+      "life_stage": "EARLY_ADULT",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null,
+        "age_year": 25
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫在25岁时回国；具体日期、出发地、抵达地点和回国原因尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-005",
+      "unknowns": [
+        "回国具体日期",
+        "出发城市与抵达城市",
+        "回国原因与决定过程",
+        "同行者、抵达场景及后续安排"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      },
+      "location": "中国",
+      "location_precision": "COUNTRY"
+    },
+    {
+      "event_id": "EXP-016",
+      "title": "与墨辞烟结婚并举行完整中式婚礼",
+      "domain": "MARRIAGE",
+      "life_stage": "EARLY_ADULT",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null,
+        "age_year": 25
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "summary": "沈心沫在25岁时与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。具体登记日期、婚礼日期地点、宾客和实际仪式执行情况尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-005",
+      "unknowns": [
+        "结婚登记日期和地点",
+        "婚礼日期与地点",
+        "双方家庭成员及宾客名单",
+        "实际举行的仪式、流程、服饰、宴席与影像记录"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供；不表示信息提供者亲历或见证，也不代表沈心沫本人第一人称回忆。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "SPOUSE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "只有来源明确说明因果关系时才建立因果边。",
+        "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
+      }
+    },
+    {
+      "event_id": "EXP-017",
+      "title": "0–5岁主要由父系祖父母照顾",
+      "domain": "FAMILY_CARE_AND_UPBRINGING",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫在0–5岁阶段主要由父亲这一方的爷爷和奶奶照顾。母亲这一方的长辈称为外公、外婆；目前只确认爷爷奶奶承担主要照料，外公外婆是否参与照料、接触频率及具体安排尚未确认。是否同住、日常分工和阶段变化也尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-CARE-001",
+      "unknowns": [
+        "爷爷奶奶的姓名及具体身份信息",
+        "是否与爷爷奶奶长期同住",
+        "爷爷与奶奶各自承担哪些日常照料事务",
+        "照料期间是否有阶段性变化",
+        "外公外婆是否参与照料、接触频率及往来情况",
+        "具体生活场景与最早记忆"
+      ],
+      "revision": 2,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [
+        "EXP-018"
+      ],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中提供的沈心沫童年背景事实；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已获知该家庭照料背景；沈心沫本人当时的认知和记忆状态尚未确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "爷爷（父系祖父，姓名待确认）",
+          "role": "PATERNAL_GRANDFATHER_CAREGIVER",
+          "involvement": "PATERNAL_LINEAGE_AND_PRIMARY_CARE_ROLE_CONFIRMED_IDENTITY_UNRESOLVED",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "奶奶（父系祖母，姓名待确认）",
+          "role": "PATERNAL_GRANDMOTHER_CAREGIVER",
+          "involvement": "PATERNAL_LINEAGE_AND_PRIMARY_CARE_ROLE_CONFIRMED_IDENTITY_UNRESOLVED",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "照料关系与父母务工背景暂记为并存背景，不自动建立因果关系。",
+        "unresolved_question": "父母外出务工与祖辈照料安排之间的具体决策过程尚未确认。"
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "爷爷（父系祖父，姓名待确认）",
+          "role": "PATERNAL_GRANDFATHER_CAREGIVER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "奶奶（父系祖母，姓名待确认）",
+          "role": "PATERNAL_GRANDMOTHER_CAREGIVER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
+    },
+    {
+      "event_id": "EXP-018",
+      "title": "父母在广东佛山务工",
+      "domain": "PARENTAL_EMPLOYMENT_AND_FAMILY_CONTEXT",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫0–5岁童年背景中，父母在广东省佛山市外出务工。具体开始和结束时间、工作单位、职业、是否同时在佛山以及返乡频率均未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-WORK-001",
+      "unknowns": [
+        "父母分别何时前往佛山",
+        "父母是否同时在佛山务工",
+        "具体职业与工作单位",
+        "是否在同一地点工作",
+        "返乡频率及每次停留时间",
+        "与沈心沫的联系和见面方式"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [
+        "EXP-017"
+      ],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中提供的沈心沫童年家庭背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已获知父母在广东佛山务工的背景；沈心沫当时知道多少、如何理解尚未确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "父亲（身份待解析）",
+          "role": "FATHER_WORKING_AWAY",
+          "involvement": "WORK_LOCATION_CONFIRMED_DETAILS_UNKNOWN",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "母亲（身份待解析）",
+          "role": "MOTHER_WORKING_AWAY",
+          "involvement": "WORK_LOCATION_CONFIRMED_DETAILS_UNKNOWN",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "父母务工与祖辈照料暂记为并行家庭背景，不将相关性写成已证实因果。",
+        "unresolved_question": "父母务工与家庭照料安排的具体因果、时间先后和决策过程尚未确认。"
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "父亲（身份待解析）",
+          "role": "FATHER_WORKING_AWAY",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "母亲（身份待解析）",
+          "role": "MOTHER_WORKING_AWAY",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
+    },
+    {
+      "event_id": "EXP-019",
+      "title": "春节期间父母从佛山返家",
+      "domain": "FAMILY_REUNION_AND_SEASONAL_RETURN",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫0–5岁童年背景中，父母平时在广东佛山务工，春节期间会回家团聚。当前确认的是春节返家这一规律性家庭背景；具体哪几年返家、返家日期、交通方式、停留时长及每次团聚场景尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-NEWYEAR-RETURN-001",
+      "unknowns": [
+        "0–5岁中具体哪些春节父母返家",
+        "每次返家日期、交通方式与停留时长",
+        "春节期间是否全家始终同住及具体安排",
+        "沈心沫对每次返家的记忆和当时认知"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中补充的沈心沫童年生活背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已从用户对话获得该背景；沈心沫当时的认知、记忆和每次具体参与情况尚未逐一确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "春节家庭团聚背景已确认，具体参与场景未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "父亲（姓名待确认）",
+          "role": "FATHER",
+          "involvement": "春节期间返家已确认，具体年份未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "母亲（姓名待确认）",
+          "role": "MOTHER",
+          "involvement": "春节期间返家已确认，具体年份未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "仅记录节庆/亲属往来事实，不自动建立父母务工、祖辈照料、返乡与拜年之间的因果关系。",
+        "unresolved_question": "各年具体活动、人员、日期、地点与先后顺序尚未确认。"
+      },
+      "temporal_pattern": {
+        "kind": "RECURRING_SEASONAL_CONTEXT",
+        "season": "春节/农历新年",
+        "frequency": "每逢春节返家；这是用户确认的年度节庆规律，不拆成未经核实的逐年具体场景",
+        "scope": "0–5岁阶段整体",
+        "annual_pattern_confirmed": true,
+        "do_not_generate_individual_dated_occurrences_without_evidence": true
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "父亲（姓名待确认）",
+          "role": "FATHER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "母亲（姓名待确认）",
+          "role": "MOTHER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
+    },
+    {
+      "event_id": "EXP-020",
+      "title": "春节期间到外公外婆及其他亲戚家拜年",
+      "domain": "NEW_YEAR_KINSHIP_VISITS",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫0–5岁童年背景中，春节期间由父母带着去外公外婆以及其他亲戚家拜年。同行安排已由用户明确：春节拜年由父母带着去；具体亲戚名单、拜年顺序、地点、交通方式及每年具体安排尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-NEWYEAR-VISITS-001",
+      "unknowns": [
+        "外公外婆及其他亲戚的姓名、具体亲属关系",
+        "拜年地点与顺序",
+        "具体哪几年参与及是否每年都去",
+        "拜年时的互动、礼节、礼物和场景细节",
+        "具体亲戚名单、拜年顺序和每年安排",
+        "每次出行的交通方式及具体地点"
+      ],
+      "revision": 2,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中补充的沈心沫童年生活背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已从用户对话获得该背景；沈心沫当时的认知、记忆和每次具体参与情况尚未逐一确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "春节拜年活动背景已确认，逐年参与细节未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "父亲（姓名待确认）",
+          "role": "FATHER_ESCORT",
+          "involvement": "春节拜年时带沈心沫前往外公外婆及其他亲戚家",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "母亲（姓名待确认）",
+          "role": "MOTHER_ESCORT",
+          "involvement": "春节拜年时带沈心沫前往外公外婆及其他亲戚家",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER",
+          "involvement": "春节拜年对象已确认，其他细节未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER",
+          "involvement": "春节拜年对象已确认，其他细节未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "其他亲戚（身份待确认）",
+          "role": "KIN",
+          "involvement": "春节拜年对象类别已确认，具体身份未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "仅记录节庆/亲属往来事实，不自动建立父母务工、祖辈照料、返乡与拜年之间的因果关系。",
+        "unresolved_question": "各年具体活动、人员、日期、地点与先后顺序尚未确认。"
+      },
+      "temporal_pattern": {
+        "kind": "RECURRING_SEASONAL_CONTEXT",
+        "season": "春节/农历新年",
+        "frequency": "春节期间按年节惯例到外公外婆及其他亲戚家拜年；具体每次对象、顺序和场景未逐一记录",
+        "scope": "0–5岁阶段整体",
+        "annual_pattern_confirmed": true,
+        "do_not_generate_individual_dated_occurrences_without_evidence": true
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "父亲（姓名待确认）",
+          "role": "FATHER_ESCORT",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "母亲（姓名待确认）",
+          "role": "MOTHER_ESCORT",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "其他亲戚（身份待确认）",
+          "role": "KIN",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
+    },
+    {
+      "event_id": "EXP-021",
+      "title": "童年期间偶尔参加亲戚家酒席",
+      "domain": "KINSHIP_BANQUETS_AND_FAMILY_FEASTS",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null,
+        "human_time_label": "童年；具体年龄段未知，不能确认是否发生在0—5岁"
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫童年期间偶尔会到亲戚家吃席、参加亲戚家举办的酒席。具体年龄范围、亲戚身份、办席原因、地点、年份和单次场景未知。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/family_interaction_event_ledger_model.json#FAM-EVT-004",
+      "unknowns": [
+        "办席亲戚的姓名和亲属关系",
+        "酒席的具体原因/类型（不默认是婚礼、寿宴或其他某一种）",
+        "具体年份、日期、地点和频率",
+        "同行人员、席间活动与场景细节",
+        "沈心沫对具体酒席的亲历记忆"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中补充的沈心沫童年生活背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已从用户对话获得该背景；沈心沫当时的认知、记忆和每次具体参与情况尚未逐一确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "童年偶尔参加亲戚家酒席的背景已确认，具体场次未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "亲戚（身份待确认）",
+          "role": "KIN_HOST",
+          "involvement": "曾有亲戚家举办酒席，具体身份及场次未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "亲属及其他宾客（身份待确认）",
+          "role": "GUESTS",
+          "involvement": "具体人员未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "仅记录节庆/亲属往来事实，不自动建立父母务工、祖辈照料、返乡与拜年之间的因果关系。",
+        "unresolved_question": "各年具体活动、人员、日期、地点与先后顺序尚未确认。"
+      },
+      "temporal_pattern": {
+        "kind": "OCCASIONAL_EVENT_CONTEXT",
+        "season": null,
+        "frequency": "偶尔；非固定周期",
+        "scope": "童年阶段；具体年龄范围未知，不得默认属于0—5岁",
+        "do_not_expand_to_every_year": true
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "亲戚（身份待确认）",
+          "role": "KIN_HOST",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "亲属及其他宾客（身份待确认）",
+          "role": "GUESTS",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
+    },
+    {
+      "event_id": "EXP-022",
+      "title": "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家",
+      "domain": "SUMMER_MATERNAL_KINSHIP_VISITS",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫0–5岁童年阶段，父系爷爷奶奶偶尔会在暑假带她去外公外婆家。这是已确认的偶发暑期探亲方式；具体哪年、次数、日期、地点、路线、停留时长及每次同行人员以外的参与者尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-SUMMER-VISITS-001",
+      "unknowns": [
+        "具体哪几个暑假发生、次数和日期",
+        "外公外婆家的具体地点与路线",
+        "每次停留时长及活动内容",
+        "是否还有其他亲属同行",
+        "沈心沫对具体探亲场景的第一人称记忆"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中补充的沈心沫童年家庭往来背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目从用户对话获得该背景；沈心沫当时的认知、记忆及每次具体场景尚未逐一确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "暑假探亲背景已确认，具体场次未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "爷爷（父系祖父，姓名待确认）",
+          "role": "PATERNAL_GRANDFATHER_ESCORT",
+          "involvement": "偶尔在暑假带沈心沫去外公外婆家",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "奶奶（父系祖母，姓名待确认）",
+          "role": "PATERNAL_GRANDMOTHER_ESCORT",
+          "involvement": "偶尔在暑假带沈心沫去外公外婆家",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER_VISITEE",
+          "involvement": "暑假探亲目的地亲属",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER_VISITEE",
+          "involvement": "暑假探亲目的地亲属",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "仅记录亲属往来事实，不自动建立父母务工、祖辈照料、春节返家或探亲之间的因果关系。",
+        "unresolved_question": "具体年份、日期、地点、路线、频率和每次同行人员仍有未知项。"
+      },
+      "temporal_pattern": {
+        "kind": "OCCASIONAL_SEASONAL_VISIT",
+        "season": "暑假",
+        "frequency": "偶尔；非每年固定发生",
+        "scope": "0–5岁阶段整体",
+        "do_not_expand_to_every_year": true
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "爷爷（父系祖父，姓名待确认）",
+          "role": "PATERNAL_GRANDFATHER_ESCORT",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "奶奶（父系祖母，姓名待确认）",
+          "role": "PATERNAL_GRANDMOTHER_ESCORT",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER_VISITEE",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER_VISITEE",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
+    },
+    {
+      "event_id": "EXP-023",
+      "title": "外公外婆偶尔到贾村看望沈心沫",
+      "domain": "MATERNAL_GRANDPARENTS_HOME_VISITS",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫0–5岁童年阶段，外公外婆偶尔会到贾村看望她。这确认了外公外婆也会主动来访，不只是沈心沫前往外公外婆家；具体哪年、次数、日期、来访时长、同行人员和每次活动内容尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "unknowns": [
+        "具体哪几年、次数和日期",
+        "外公外婆来访时是否总是两人同行",
+        "每次停留时长、住宿安排及活动内容",
+        "是否由其他亲属陪同",
+        "沈心沫对具体来访场景的第一人称记忆"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中补充的沈心沫童年家庭往来背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目从用户对话获得该背景；沈心沫当时的认知、记忆及每次具体场景尚未逐一确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "外祖父母偶尔来访背景已确认，具体场次未知",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER_VISITOR",
+          "involvement": "偶尔到贾村看望沈心沫",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER_VISITOR",
+          "involvement": "偶尔到贾村看望沈心沫",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "仅记录亲属往来事实，不自动建立父母务工、祖辈照料、春节返家或探亲之间的因果关系。",
+        "unresolved_question": "具体年份、日期、地点、路线、频率和每次同行人员仍有未知项。"
+      },
+      "temporal_pattern": {
+        "kind": "OCCASIONAL_VISIT_TO_CHILD_HOME",
+        "season": null,
+        "frequency": "偶尔；非固定周期",
+        "scope": "0–5岁阶段整体",
+        "do_not_expand_to_every_year": true
+      },
+      "unresolved_participant_descriptors": [
+        {
+          "display_label": "外公（姓名待确认）",
+          "role": "MATERNAL_GRANDFATHER_VISITOR",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        },
+        {
+          "display_label": "外婆（姓名待确认）",
+          "role": "MATERNAL_GRANDMOTHER_VISITOR",
+          "identity_resolution": "UNRESOLVED_NO_PERSON_ENTITY_CREATED"
+        }
+      ]
     }
   ],
-  "event_count": 9,
+  "event_count": 23,
   "integrity_rules": [
     "本索引仅汇总现有已确认种子，不得将未知细节补写为事实。",
     "时间精度UNKNOWN表示时间尚未定位；不得按生日、常见学制或年龄倒推具体年份。",
@@ -623,16 +2628,345 @@
     "life_stage 必须使用 amo_data 的统一枚举；若不能准确映射，使用 UNKNOWN，不自造阶段标签。",
     "事件摘要与第一人称回忆分开保存；没有用户原话或确认时，first_person_recollection 必须保持 UNKNOWN/null。",
     "场景、感官、情绪、个人意义和事件前后变化必须逐项取证；空字段不由模型补写。",
-    "私密生活经历默认 PRIVATE；任何扩大可见范围的操作必须走独立授权。"
+    "私密生活经历默认 PRIVATE；任何扩大可见范围的操作必须走独立授权。",
+    "每条事件必须区分发生时间time、项目获知/记录时间knowledge_acquisition和本人回忆时间；三者不可互相替代。",
+    "用户提供的世界设定或人生信息不等于沈心沫本人亲历叙述；除非另有本人回忆证据，first_person_recollection保持UNKNOWN。",
+    "人物参与角色必须与source_ref绑定；参与者不等于见证者，见证者不等于信息提供者。",
+    "事件关系图允许记录共同背景和教育顺序；因果字段在证据不足时必须为NOT_ESTABLISHED。",
+    "事件的先后关系、同时发生、组织归属、人物关系和因果关系使用不同relation类型。",
+    "教育经历的学校名称已确认，但入学/毕业日期、班级和人物名册未知；学校出现在事件索引不代表日期已定位。",
+    "合并摘要事件必须通过component_event_ids指向拆分事件；检索时优先展示原子事件，摘要只用于概览，避免重复计数。",
+    "出生日期可使用DAY精度；学校阶段和成长背景不得按常见学制推算日期。",
+    "25岁回国与25岁结婚拆为两个独立事件；用户确认的先后顺序不构成因果关系。",
+    "不得根据“回国并结婚”的并列表述推断回国与婚礼的先后顺序；只有明确日期或明确先后叙述时才建立PRECEDES关系。",
+    "事件地点只记录用户确认的学校/家乡/国家级标签；地点精度必须与信息一致，不得把学校名称升级为具体校区地址，也不得把成长地推断成出生医院。"
   ],
   "retrieval_hints": {
-    "童年": "EXP-001;EXP-002",
-    "校园和升学": "EXP-003;EXP-004",
+    "童年": "EXP-001;EXP-002;EXP-011",
+    "校园和升学": "EXP-003;EXP-004;EXP-012;EXP-013;EXP-014",
     "日语": "EXP-005",
     "公司与产品": "EXP-006;EXP-007",
-    "婚姻": "EXP-001;EXP-008",
+    "婚姻": "EXP-001;EXP-008;EXP-016",
     "共同阅读": "EXP-002",
     "成绩": "EXP-009",
-    "学习": "EXP-003;EXP-004;EXP-009"
+    "学习": "EXP-003;EXP-004;EXP-009;EXP-012;EXP-013;EXP-014",
+    "出生": "EXP-010",
+    "家乡与家庭背景": "EXP-011",
+    "小学": "EXP-012",
+    "初中": "EXP-013;EXP-003",
+    "高中": "EXP-014;EXP-003",
+    "回国": "EXP-015",
+    "结婚与婚礼": "EXP-016;EXP-008",
+    "父母务工": "EXP-018",
+    "祖辈照料": "EXP-017",
+    "0–5岁家庭背景": "EXP-017;EXP-018",
+    "春节返家": "EXP-019",
+    "父母过年回家": "EXP-019",
+    "春节拜年": "EXP-020",
+    "外公外婆": "EXP-020;EXP-017",
+    "亲戚拜年": "EXP-020",
+    "吃席": "EXP-021",
+    "亲戚酒席": "EXP-021",
+    "办酒席": "EXP-021",
+    "0–5岁节庆与亲属往来": "EXP-019;EXP-020;EXP-021",
+    "暑假探亲": "EXP-022",
+    "爷爷奶奶带去外公外婆家": "EXP-022",
+    "外公外婆来访": "EXP-023",
+    "外祖父母看望": "EXP-023",
+    "祖辈探亲往来": "EXP-020;EXP-022;EXP-023",
+    "两边祖辈往来": "EXP-020;EXP-022;EXP-023",
+    "0–5岁家庭往来": "EXP-017;EXP-018;EXP-019;EXP-020;EXP-022;EXP-023"
+  },
+  "event_relation_graph": {
+    "purpose": "连接已确认经历，同时严格区分时间先后、共同背景、组织归属和因果关系。",
+    "edges": [
+      {
+        "from": "EXP-001",
+        "to": "EXP-002",
+        "relation": "SHARED_LIFE_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "UNKNOWN",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "青梅竹马与共同阅读均已确认，但两者具体发生顺序未知。"
+      },
+      {
+        "from": "EXP-001",
+        "to": "EXP-003",
+        "relation": "RELATIONSHIP_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "LATER_MILESTONE_WITHIN_SAME_RELATIONSHIP",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "初中毕业后的升学分流发生在两人共同成长关系背景中；不推断分流导致关系变化。"
+      },
+      {
+        "from": "EXP-003",
+        "to": "EXP-004",
+        "relation": "EDUCATION_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "AFTER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "note": "初中后继续高中，再进入大学的教育阶段顺序；具体年月未确认。"
+      },
+      {
+        "from": "EXP-006",
+        "to": "EXP-007",
+        "relation": "ORGANIZATION_PRODUCT_CONTEXT",
+        "direction": "DIRECTED",
+        "temporal_order": "ORDER_NOT_FULLY_DATED",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "note": "读不舍手是智慧幻方开发的阅读软件；产品立项、研发、上线时间及因果细节未知。"
+      },
+      {
+        "from": "EXP-001",
+        "to": "EXP-008",
+        "relation": "RELATIONSHIP_ARC",
+        "direction": "DIRECTED",
+        "temporal_order": "CHILDHOOD_BEFORE_AGE_25_MARRIAGE",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "童年相识与25岁结婚属于同一关系历程的早期与后期锚点；中间发展过程未知。"
+      },
+      {
+        "from": "EXP-010",
+        "to": "EXP-011",
+        "relation": "BIOGRAPHICAL_ORIGIN_CONTEXT",
+        "direction": "DIRECTED",
+        "temporal_order": "BIRTH_PRECEDES_GROWING_UP_CONTEXT",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "note": "出生与成长背景的生命史关联，不将出生地推导为全程居住地。"
+      },
+      {
+        "from": "EXP-011",
+        "to": "EXP-012",
+        "relation": "LIFE_CONTEXT",
+        "direction": "DIRECTED",
+        "temporal_order": "ORDER_NOT_DATED",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "note": "家乡成长背景与小学经历相关联；具体居住及入学时间未知。"
+      },
+      {
+        "from": "EXP-012",
+        "to": "EXP-013",
+        "relation": "EDUCATION_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "AFTER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "note": "教育经历顺序已确认，具体入学和毕业日期未知。"
+      },
+      {
+        "from": "EXP-013",
+        "to": "EXP-014",
+        "relation": "EDUCATION_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "AFTER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "note": "初中后继续高中；不推断分流的原因。"
+      },
+      {
+        "from": "EXP-014",
+        "to": "EXP-004",
+        "relation": "EDUCATION_SEQUENCE",
+        "direction": "DIRECTED",
+        "temporal_order": "AFTER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+        "note": "高中后进入御茶水女子大学的教育阶段顺序；具体年份未知。"
+      },
+      {
+        "from": "EXP-008",
+        "to": "EXP-015",
+        "relation": "COMPOUND_SUMMARY_COMPONENT",
+        "direction": "DIRECTED",
+        "temporal_order": "SAME_AGE_25_ARC",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "EXP-008是回国与结婚的合并摘要；EXP-015拆分为独立回国节点。"
+      },
+      {
+        "from": "EXP-008",
+        "to": "EXP-016",
+        "relation": "COMPOUND_SUMMARY_COMPONENT",
+        "direction": "DIRECTED",
+        "temporal_order": "SAME_AGE_25_ARC",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "EXP-008是回国与结婚的合并摘要；EXP-016拆分为独立婚姻节点。"
+      },
+      {
+        "from": "EXP-015",
+        "to": "EXP-016",
+        "relation": "SAME_AGE_ARC",
+        "direction": "UNDIRECTED",
+        "temporal_order": "ORDER_UNKNOWN",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "回国与结婚均被确认发生在25岁，但两件事的具体先后顺序尚未确认。"
+      },
+      {
+        "from": "EXP-018",
+        "to": "EXP-019",
+        "relation": "FAMILY_CONTEXT_AND_SEASONAL_RETURN",
+        "direction": "UNDIRECTED",
+        "temporal_order": "OVERLAPPING_AGE_RANGE",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "父母佛山务工与春节返家是并存的家庭背景；不将务工写成返家行为的因果解释。"
+      },
+      {
+        "from": "EXP-019",
+        "to": "EXP-020",
+        "relation": "SHARED_NEW_YEAR_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "SAME_SEASONAL_CONTEXT",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "春节返家与春节拜年均属于春节家庭生活背景；具体年度、先后顺序和是否每年均发生未逐一确认。"
+      },
+      {
+        "from": "EXP-020",
+        "to": "EXP-017",
+        "relation": "MATERNAL_KINSHIP_CONTACT_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "OVERLAPPING_AGE_RANGE",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "春节拜年明确涉及外公外婆及其他亲戚；不据此推断外祖父母承担主要照料。"
+      },
+      {
+        "from": "EXP-021",
+        "to": "EXP-020",
+        "relation": "KINSHIP_SOCIAL_LIFE_CONTEXT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "ORDER_UNKNOWN",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "亲戚家酒席与春节拜年同属亲属往来背景，但酒席并不限定在春节，具体时间未知。"
+      },
+      {
+        "from": "EXP-020",
+        "to": "EXP-022",
+        "relation": "MATERNAL_KINSHIP_VISIT_BY_DIFFERENT_ESCORTS",
+        "direction": "UNDIRECTED",
+        "temporal_order": "SEASONAL_CONTEXTS_SPRING_AND_SUMMER",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "春节由父母带沈心沫去外公外婆及其他亲戚家拜年；暑假则是爷爷奶奶偶尔带她去外公外婆家。同行人和季节场景明确区分。"
+      },
+      {
+        "from": "EXP-022",
+        "to": "EXP-023",
+        "relation": "RECIPROCAL_KINSHIP_CONTACT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "ORDER_UNKNOWN",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "既有爷爷奶奶带沈心沫去外公外婆家的偶发暑期探亲，也有外公外婆偶尔到贾村看望她；不推断双方来往频率相等。"
+      },
+      {
+        "from": "EXP-020",
+        "to": "EXP-023",
+        "relation": "MATERNAL_GRANDPARENT_CONTACT",
+        "direction": "UNDIRECTED",
+        "temporal_order": "ORDER_UNKNOWN",
+        "causal": false,
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05",
+        "note": "春节由父母带去拜年与外公外婆偶尔主动来访，是两种不同的接触方向。"
+      }
+    ],
+    "prohibited_inference": [
+      "不能因为事件A先于事件B就说A导致B",
+      "不能把同一人物参与不同事件自动解释为因果",
+      "不能把组织开发产品写成创始人亲自编码或负责全部研发",
+      "不能把关系背景写成具体恋爱、冲突、分离或重逢场景"
+    ]
+  },
+  "memory_provenance_contract": {
+    "event_time_vs_knowledge_time": {
+      "event_time": "事件在沈心沫人生中实际发生的时间；使用time字段，允许UNKNOWN、范围或粗粒度。",
+      "knowledge_time": "项目何时从某个来源获知/记录该信息；使用knowledge_acquisition字段，不得用来填充事件发生日期。",
+      "recalled_time": "本人后来回忆事件的时间；只有存在本人回忆来源时才填写，本轮所有条目均未声称有本人第一人称回忆。"
+    },
+    "perspective_values": [
+      "SUBJECT_FIRST_PERSON",
+      "DIRECT_WITNESS",
+      "TOLD_BY_SUBJECT",
+      "TOLD_BY_OTHER",
+      "USER_SUPPLIED_CANON",
+      "PUBLIC_DOCUMENT",
+      "WEB_SEARCH_RESULT",
+      "READ_FULL_SOURCE",
+      "INFERENCE",
+      "CROSS_SOURCE_SYNTHESIS",
+      "UNKNOWN"
+    ],
+    "source_independence_rules": [
+      "同一内容的转载、摘要和引用链不算多个独立来源",
+      "搜索结果摘要不等同于打开并阅读原文",
+      "他人转述不能升级为沈心沫亲历",
+      "LLM推断只能作为候选，不得作为事实来源",
+      "来源冲突并存并保留，不覆盖原始说法"
+    ],
+    "current_scope": "当前16条已确认经历/背景锚点均来自用户聊天提供；它们不是沈心沫本人第一人称回忆记录。",
+    "source_policy": [
+      "当前9条经历的直接来源是墨辞烟提供的聊天信息；在沈心沫视角下属于SECOND_HAND来源，不得伪装成SUBJECT_FIRST_PERSON。",
+      "墨辞烟作为信息提供者不自动等于事件见证者；informant_witness_status保持UNKNOWN，除非用户明确说明亲历或见证。",
+      "CHAT_MESSAGE记录的是项目收到信息的媒介；事件实际发生时间仍由time单独表示。",
+      "source_conversation_date只代表来源聊天的日期，不代表事件发生日期，也不一定代表信息最初获知日期。"
+    ]
+  },
+  "count_semantics": {
+    "event_count": 21,
+    "meaning": "索引记录数量，不等同于互不重叠的现实事件数量。",
+    "compound_summary_records": [
+      "EXP-008"
+    ],
+    "rule": "EXP-008仅为25岁回国与结婚的合并摘要；EXP-015和EXP-016分别表示回国、结婚两个独立节点。统计事件链时应优先使用独立节点，不把摘要再次计为一次新发生事件。"
+  },
+  "family_lineage_terminology": {
+    "subject": "沈心沫",
+    "paternal_grandparents": {
+      "grandfather_term": "爷爷",
+      "grandmother_term": "奶奶",
+      "lineage": "父亲一方",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05"
+    },
+    "maternal_grandparents": {
+      "grandfather_term": "外公",
+      "grandmother_term": "外婆",
+      "lineage": "母亲一方",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05"
+    },
+    "caregiving_fact_ref": "EXP-017",
+    "scope_rule": "只确认0–5岁主要照料者为父系爷爷奶奶；不据此推断外公外婆未参与、是否同住或父母返乡情况。"
   }
 }

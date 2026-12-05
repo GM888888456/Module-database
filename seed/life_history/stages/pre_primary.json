@@ -1,0 +1,748 @@
+{
+  "schema_version": 1,
+  "record_kind": "PRE_PRIMARY_YEARLY_LIFE_HISTORY",
+  "subject": "沈心沫",
+  "coverage": {
+    "birth_date": "2001-05-20",
+    "age_years": [
+      0,
+      5
+    ],
+    "period_count": 6,
+    "calendar_rule": "每个年龄年从生日当天开始，至下一生日的前一日结束。"
+  },
+  "source_policy": "本文件仅把已确认事实放入有证据支持的时间位置；未能确定具体年龄的童年关系、生活细节和背景属性不强行分配到某一年。",
+  "confirmed_context_anchors": [
+    {
+      "anchor_id": "FACT-EXP-010",
+      "kind": "BIRTH_EVENT",
+      "fact": "沈心沫出生",
+      "time": {
+        "precision": "DAY",
+        "start": "2001-05-20",
+        "end": "2001-05-20"
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0",
+      "canonical_fact_ref": "FACT-EXP-010"
+    },
+    {
+      "anchor_id": "FACT-EXP-011",
+      "kind": "ORIGIN_AND_GROWTH_CONTEXT",
+      "fact": "出生/成长地为贵州省铜仁市德江县复兴镇贾村村",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
+      "canonical_fact_ref": "FACT-EXP-011",
+      "note": "不推断0–5岁全程居住或具体搬迁时间。"
+    },
+    {
+      "anchor_id": "FACT-CONTEXT-001",
+      "kind": "ETHNICITY_CONTEXT",
+      "fact": "土家族",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
+      "canonical_fact_ref": "FACT-CONTEXT-001"
+    },
+    {
+      "anchor_id": "FACT-CONTEXT-002",
+      "kind": "FAMILY_BACKGROUND_CONTEXT",
+      "fact": "普通家庭",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
+      "canonical_fact_ref": "FACT-CONTEXT-002",
+      "note": "不推断家庭收入、职业、住房或家庭氛围。"
+    },
+    {
+      "anchor_id": "FACT-CONTEXT-003",
+      "kind": "ONLY_CHILD_CONTEXT",
+      "fact": "独生女",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
+      "canonical_fact_ref": "FACT-CONTEXT-003",
+      "note": "不推断旁系亲属数量或同住成员。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-CARE-001",
+      "kind": "CHILDHOOD_CAREGIVER_CONTEXT",
+      "fact": "沈心沫0–5岁主要由父亲一方的爷爷、奶奶照顾。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-CARE-001",
+      "note": "已确认爷爷奶奶属于父系，且承担0–5岁主要照料；母亲一方称外公、外婆。外公外婆偶尔来访及暑假探亲已另行拆分记录，但不据此推断其参与日常照料、是否同住或具体照料分工。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-WORK-001",
+      "kind": "PARENTAL_MIGRANT_WORK_CONTEXT",
+      "fact": "沈心沫0–5岁童年背景中，父母在广东省佛山市务工。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-WORK-001",
+      "note": "父母各自的务工起止时间、是否同时在佛山、职业及返乡频率尚未确认。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "kind": "NEW_YEAR_FAMILY_REUNION",
+      "fact": "沈心沫0–5岁童年背景中，父母平时在广东佛山务工，春节期间会回家团聚。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_RECURRING_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "source_event_ref": "EXP-019",
+      "recurrence_scope": "SEASONAL_RECURRING_CONTEXT",
+      "note": "父母具体哪几年返家、返家日期、交通方式和停留时长未知。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "kind": "NEW_YEAR_KINSHIP_VISITS",
+      "fact": "沈心沫0–5岁童年背景中，春节期间会去外公外婆以及其他亲戚家拜年。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_RECURRING_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "source_event_ref": "EXP-020",
+      "recurrence_scope": "SEASONAL_RECURRING_CONTEXT",
+      "note": "亲戚名单、拜年顺序、地点、同行人员及每年具体安排未知。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-SUMMER-VISITS-001",
+      "kind": "SUMMER_MATERNAL_KINSHIP_VISITS",
+      "fact": "0–5岁期间，爷爷奶奶偶尔会在暑假带沈心沫去外公外婆家。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_OCCASIONAL_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-SUMMER-VISITS-001",
+      "source_event_ref": "EXP-022",
+      "recurrence_scope": "OCCASIONAL_SUMMER_CONTEXT",
+      "note": "不表示每个暑假都去；具体年份、次数、路线和停留时长未知。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "kind": "MATERNAL_GRANDPARENTS_VISIT_CHILD",
+      "fact": "0–5岁期间，外公外婆偶尔会到贾村看望沈心沫。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_OCCASIONAL_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "source_event_ref": "EXP-023",
+      "recurrence_scope": "OCCASIONAL_NON_PERIODIC",
+      "note": "具体年份、次数、来访时长和同行人员未知。"
+    }
+  ],
+  "unassigned_childhood_anchors": [
+    {
+      "source_event_id": "EXP-019",
+      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
+    },
+    {
+      "source_event_id": "EXP-020",
+      "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。",
+      "canonical_fact_ref": "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
+    },
+    {
+      "source_event_id": "EXP-022",
+      "reason": "已确认暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家，但具体年份、次数和单次场景未知；不分配到特定年龄年。",
+      "canonical_fact_ref": "FACT-FAMILY-SUMMER-VISITS-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
+    },
+    {
+      "source_event_id": "EXP-023",
+      "reason": "已确认外公外婆偶尔到贾村看望沈心沫，但具体年份、次数和单次场景未知；不分配到特定年龄年。",
+      "canonical_fact_ref": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY"
+    },
+    {
+      "source_event_id": "EXP-017",
+      "canonical_fact_ref": "FACT-FAMILY-CARE-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "0–5岁主要由父系祖父母照顾，具体年份分布未知"
+    },
+    {
+      "source_event_id": "EXP-018",
+      "canonical_fact_ref": "FACT-FAMILY-WORK-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "0–5岁阶段父母在广东佛山务工，具体起止时间未知"
+    }
+  ],
+  "periods": [
+    {
+      "period_id": "PRE-00",
+      "age_year": 0,
+      "label": "0岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2001-05-20",
+        "end": "2002-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": [
+        "FACT-EXP-010"
+      ]
+    },
+    {
+      "period_id": "PRE-01",
+      "age_year": 1,
+      "label": "1岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2002-05-20",
+        "end": "2003-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    },
+    {
+      "period_id": "PRE-02",
+      "age_year": 2,
+      "label": "2岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2003-05-20",
+        "end": "2004-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    },
+    {
+      "period_id": "PRE-03",
+      "age_year": 3,
+      "label": "3岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2004-05-20",
+        "end": "2005-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    },
+    {
+      "period_id": "PRE-04",
+      "age_year": 4,
+      "label": "4岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2005-05-20",
+        "end": "2006-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    },
+    {
+      "period_id": "PRE-05",
+      "age_year": 5,
+      "label": "5岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2006-05-20",
+        "end": "2007-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    }
+  ],
+  "completeness": {
+    "confirmed_dated_events": 1,
+    "confirmed_unperiodized_context_anchors": 4,
+    "unknown_track_cells": 54,
+    "known_event_refs": 7,
+    "personal_scene_memories": 0,
+    "note": "0–5岁阶段已确认的家庭背景包括父系祖父母主要照料、父母佛山务工、春节父母返家与带她拜年、暑假偶尔探望外公外婆及外公外婆偶尔来访；均不拆成未经证实的逐年事件。亲戚家酒席只确认发生于童年，年龄范围未知，未纳入本阶段。具体个人场景记忆仍为0。 青梅竹马关系EXP-001与共同阅读EXP-002仅确认属于成长/童年背景，初识和开始年龄未知，不放入0—5岁阶段采集槽。",
+    "fine_grained_domains": 19,
+    "fine_grained_capture_cells": 114,
+    "confirmed_recurring_context_anchors": 4
+  },
+  "integrity_rules": [
+    "年龄年边界由已确认出生日期计算，不能据此推算入学日期或其他事件日期。",
+    "不将贵州、德江、贾村或土家族的一般文化背景写成沈心沫亲历的具体场景。",
+    "不虚构父母、祖辈、邻居、玩伴、老师、同学姓名。",
+    "不虚构饮食、作息、兴趣、疾病、成长节点或感官记忆。",
+    "用户后来补充的回忆必须保留原话、来源时间、知情者/见证者身份和验证状态。",
+    "如某个事件只知道发生在童年但不知道具体年龄，保持未分配状态，不能平均或猜测分配。",
+    "每个confirmed_context_anchor必须对应canonical_fact_registry中的唯一fact_id；复合背景必须拆分。"
+  ],
+  "historical_conversation_audit": {
+    "searched_on": "2026-12-05",
+    "source_scope": "此前ChatGPT对话中用户明确提供的沈心沫0–5岁资料",
+    "findings": [
+      {
+        "fact": "用户要求0–5岁按年记录，并希望覆盖家庭、照料者、居住、村庄、邻居玩伴、语言和成长节点。",
+        "source_ref": "conversation:2026-12-04",
+        "status": "USER_REQUIREMENT_NOT_BIOGRAPHICAL_EVENT"
+      },
+      {
+        "fact": "除出生日期、出生/成长地、土家族、普通家庭、独生女外，未找到用户明确提供的具体0–5岁个人事件。",
+        "source_ref": "conversation:2026-12-04",
+        "status": "NO_ADDITIONAL_CONFIRMED_FACTS"
+      },
+      {
+        "fact": "此前助手生成的亲属姓名、童年场景或六年度节点草案曾标记为候选/虚构草案，不得转为用户确认事实。",
+        "source_ref": "prior_assistant_output:2026-12-04",
+        "status": "EXCLUDED_UNVERIFIED_GENERATED_CONTENT"
+      }
+    ],
+    "conclusion": "本轮历史对话检索未发现可安全写入0–5岁个人经历的新事实；继续保留UNKNOWN，不以贵州/土家族一般文化常识补写个人记忆。"
+  },
+  "fine_grained_capture_index": {
+    "file": "seed/life_history/stages/pre_primary_capture_matrix.json",
+    "domains": 19,
+    "capture_cells": 114,
+    "purpose": "九条人生轨迹下钻为18个0–5岁子领域；按年龄检索最小相关单元。",
+    "status": "STRUCTURE_CREATED_FACTS_STILL_UNKNOWN"
+  },
+  "handoff_contract_ref": "seed/life_history/b00_b01_handoff_contract.json"
+}

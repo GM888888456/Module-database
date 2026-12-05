@@ -179,3 +179,65 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Link the new record to period coverage and append audit history.
 - [x] Validate migrations 001–017 and end-to-end confirmation/promotion in disposable PostgreSQL CI (96 tests passed on commit af57e2aa).
 - [ ] Wire Terminal memory curation to call verification and promotion only after explicit user confirmation.
+
+
+## P4.10 — World model and autonomous knowledge cognition
+
+- [x] Define the graph-oriented world model, acquisition/verification workflow and own-voice expression contract.
+- [ ] Validate migration 018 world profiles, source registry, concept graph, atomic claims, learner interpretations and learning logs on PostgreSQL 16.
+- [ ] Validate migrations 019–021: Foundation protection, full-text indexes, visibility and storage accounting reconciliation.
+- [ ] Validate migrations 022–023: everyday-life source routes and subject-level textbook acquisition routes.
+- [ ] Execute API contract tests for world profiles, source registration, concepts, claims, interpretations, learning logs and visibility-aware search.
+- [ ] Execute SDK tests and full existing regression suite.
+- [ ] Review API permission behavior with actual least-privilege tokens and private/group boundary tests.
+- [ ] Add claim confirmation, conflict-resolution and supersession workflows with append-only audit history.
+- [ ] Add source fetch adapters, licensed document extraction, PDF/object-store references and checksum validation.
+- [ ] Add curriculum concept-map ingestion by country, grade, subject and edition; do not bulk-copy complete textbooks.
+- [ ] Populate real geography/history/world entities incrementally from authoritative sources with time-scoped facts.
+- [ ] Integrate topic-routed world/knowledge retrieval into Terminal context assembly with a strict token budget.
+- [ ] Add own-voice synthesis evaluations: evidence fidelity, source attribution, no verbatim copying, fact/inference separation, uncertainty calibration and no invented personal experience.
+- [ ] Add source freshness checks and correction workflows for changing administrative divisions, laws, policies, statistics and current events.
+
+The schema, route handlers, SDK methods and tests are drafted on the world-model branch. No CI run or PostgreSQL 16 execution has yet been observed for this branch, so these implementation checkboxes remain open until executable verification.
+
+
+## P4.11 — Runtime knowledge reading and synthesis
+
+- [x] Specify question classification across stable, jurisdiction-bound, time-sensitive, autobiographical and interpretive knowledge.
+- [x] Specify source-route selection, source metadata, atomic claim extraction and conflict handling.
+- [x] Specify teach-back checks: simple explanation, mechanism, novel example, boundary/counterexample and uncertainty.
+- [x] Specify own-voice expression rules and prohibit invented personal experience or fabricated reading history.
+- [x] Specify persistence boundaries for sources, concepts, claims, world profiles, interpretations and learning logs.
+- [ ] Integrate the protocol into Terminal context assembly and tool orchestration.
+- [ ] Add automated answer evaluations for evidence fidelity, independent synthesis, citation fidelity, jurisdiction/time correctness and natural conversational expression.
+- [ ] Add real source-fetch adapters with access date, canonical URL, page/section locators and checksums.
+- [ ] Validate all new and existing tests on a disposable PostgreSQL 16 database before considering merge or production rollout.
+
+
+## P4.12 — Local-first knowledge engine
+
+- [x] Add original document storage with SHA-256 and parser provenance.
+- [x] Add deterministic local parsers for TXT/Markdown/CSV/JSON/XML/HTML/PDF text layer/DOCX/EPUB.
+- [x] Add deterministic chunks with page/section/character locators.
+- [x] Add PostgreSQL FTS/trigram local search with explicit zero-LLM/zero-remote-fetch contract.
+- [x] Add local, source-backed synonym lexicon and permission-scoped management.
+- [x] Add document chunk retrieval for source verification.\n- [x] Add permission-scoped download of original source bytes.
+- [ ] Add bounded local OCR for scanned PDFs/images.
+- [x] Add local Jieba Chinese tokenizer for import and query segmentation.\n- [ ] Build a Chinese search-quality benchmark corpus and tune ranking.
+- [ ] Evaluate optional self-hosted embedding model without outbound query traffic.
+- [ ] Add Terminal UI for import, search, source preview and index health.
+- [ ] Run migrations and API tests on disposable PostgreSQL 16 before merge/deployment.
+
+
+
+## P4.13 — Local semantic retrieval
+- [x] Add an optional CPU-only sentence-transformers encoder that loads from a pre-provisioned local directory with network downloads disabled.
+- [x] Add a separate append-only pgvector table so semantic vectors never mutate source chunks.
+- [x] Add scoped batch indexing and cosine-neighbour search endpoints with explicit zero-LLM/zero-remote-fetch contracts.
+- [x] Keep semantic dependencies optional; lexical Jieba/FTS/trigram retrieval remains available independently.
+- [ ] Provision the BGE-small-zh-v1.5 model directory on the target host and validate model loading in offline mode.
+- [ ] Apply migration 026 against PostgreSQL 16 with pgvector installed.
+- [ ] Run semantic retrieval quality benchmarks against paraphrase and concept-level Chinese queries; tune hybrid lexical/vector ranking from measured results.
+- [ ] Run the full test suite and migration integration tests before merge/deployment.
+
+Semantic retrieval code is committed, but it is not operational until the model files and pgvector extension are provisioned and the migration is applied.

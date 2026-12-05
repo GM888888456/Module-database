@@ -110,6 +110,110 @@ class AmoDataClient:
             json=verification,
         )
 
+    async def list_knowledge_acquisition_routes(self, domain: str) -> dict[str, Any]:
+        return await self._request(
+            "GET", "/v1/knowledge/acquisition-routes", params={"domain": domain}
+        )
+
+    async def register_knowledge_source(self, **source: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/knowledge/sources", json=source)
+
+    async def save_knowledge_interpretation(self, **interpretation: Any) -> dict[str, Any]:
+        return await self._request(
+            "POST", "/v1/knowledge/interpretations", json=interpretation
+        )
+
+    async def save_knowledge_learning_log(self, **learning_log: Any) -> dict[str, Any]:
+        return await self._request(
+            "POST", "/v1/knowledge/learning-logs", json=learning_log
+        )
+
+    async def create_world_profile(self, **profile: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/world/profiles", json=profile)
+
+    async def create_knowledge_concept(self, **concept: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/knowledge/concepts", json=concept)
+
+    async def create_knowledge_claim(self, **claim: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/knowledge/claims", json=claim)
+
+    async def search_knowledge(self, query: str, domain: str, *, limit: int = 12) -> dict[str, Any]:
+        return await self._request(
+            "GET", "/v1/knowledge/search",
+            params={"q": query, "domain": domain, "limit": limit},
+        )
+
+    async def import_local_document(
+        self,
+        *,
+        domain: str,
+        title: str,
+        file_name: str,
+        content: bytes,
+        content_type: str = "application/octet-stream",
+        visibility: str = "PRIVATE",
+        language_code: str | None = None,
+        jurisdiction: str | None = None,
+        edition: str | None = None,
+    ) -> dict[str, Any]:
+        """Upload bytes to the self-hosted corpus; parsing/indexing are local and model-free."""
+        params: dict[str, Any] = {
+            "domain": domain,
+            "title": title,
+            "file_name": file_name,
+            "visibility": visibility,
+        }
+        for key, value in (
+            ("language_code", language_code),
+            ("jurisdiction", jurisdiction),
+            ("edition", edition),
+        ):
+            if value is not None:
+                params[key] = value
+        return await self._request(
+            "POST",
+            "/v1/knowledge/local-documents",
+            params=params,
+            content=content,
+            headers={"Content-Type": content_type},
+        )
+
+    async def search_local_documents(
+        self, query: str, domain: str, *, limit: int = 8
+    ) -> dict[str, Any]:
+        """Search the local PostgreSQL FTS/Jieba/trigram corpus; zero LLM or remote calls."""
+        return await self._request(
+            "GET",
+            "/v1/knowledge/local-search",
+            params={"q": query, "domain": domain, "limit": limit},
+        )
+
+    async def download_local_document(self, document_id: str) -> bytes:
+        """Download the exact original bytes from the self-hosted local corpus."""
+        response = await self._client.get(
+            f"/v1/knowledge/local-documents/{document_id}/download"
+        )
+        if response.is_error:
+            try:
+                detail = response.json()
+            except ValueError:
+                detail = response.text[:1000]
+            raise AmoDataError(response.status_code, detail)
+        return response.content
+
+    async def get_local_document_chunks(
+        self, document_id: str, *, offset: int = 0, limit: int = 50
+    ) -> dict[str, Any]:
+        return await self._request(
+            "GET",
+            f"/v1/knowledge/local-documents/{document_id}/chunks",
+            params={"offset": offset, "limit": limit},
+        )
+
+    async def create_local_knowledge_term(self, **term: Any) -> dict[str, Any]:
+        """Add a permission-scoped, source-backed local synonym."""
+        return await self._request("POST", "/v1/knowledge/local-terms", json=term)
+
     async def create_schedule(self, **schedule: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/schedules", json=schedule)
 

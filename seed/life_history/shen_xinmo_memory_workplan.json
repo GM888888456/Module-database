@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_INCREMENTAL_EXECUTION_PLAN",
+  "subject": "沈心沫",
+  "coverage": {
+    "birth_date": "2001-05-20",
+    "cutoff_date": "2026-12-01",
+    "age_range": "0–25岁"
+  },
+  "purpose": "将0–25岁生命史工作切分为小批次，避免一次性加载整个时间轴、所有人物关系、迁移和种子文件造成上下文过载、跨文件字段漂移及补丁失败。该计划不增加个人事实。",
+  "execution_policy": {
+    "one_batch_per_run": false,
+    "max_primary_seed_files_per_batch": 3,
+    "read_only_before_write": true,
+    "always_fetch_latest_branch_blob_sha": true,
+    "never_rewrite_large_timeline_for_small_changes": true,
+    "no_parallel_writes_to_same_path": true,
+    "each_batch_must_add_contract_test": true,
+    "validate_json_and_cross_references_before_commit": true,
+    "preserve_unknown_and_conflicts": true,
+    "no_claim_of_pytest_or_database_success_without_execution": true,
+    "branch": "feature/shen-xinmo-world-model-cognition",
+    "continue_until_blocked": true,
+    "reassess_remaining_after_each_subtask": true,
+    "record_phase_results_and_next_steps": true
+  },
+  "current_verified_state": {
+    "macro_stage_slots": 81,
+    "monthly_slots": 307,
+    "monthly_retrieval_points": 5526,
+    "daily_calendar_days": 9327,
+    "age_25_daily_capture_days": 196,
+    "education_period_slots": {
+      "primary": 12,
+      "middle": 6,
+      "high": 6,
+      "university": 48
+    },
+    "confirmed_experience_ledger_records": 23,
+    "note": "23条经历账本记录映射为23条规范事件事实，并增加3条FACT-CONTEXT原子背景事实；共26条规范事实。该数字是索引记录数，不等于26件独立事件；EXP-008为组合摘要，其他长期属性/阶段背景按去重映射处理。B00→B01交接契约已建立；0–5岁逐年个人场景记忆仍为0，未知项保持UNKNOWN。",
+    "canonical_fact_registry_records": 26,
+    "event_dedup_groups": 5
+  },
+  "batches": [
+    {
+      "id": "B00_FOUNDATION_AUDIT",
+      "label": "事实底座与重复项审计",
+      "status": "COMPLETED",
+      "scope": [
+        "统一唯一事实来源",
+        "区分事件、长期属性、阶段经历、关系里程碑",
+        "识别EXP事件重复或包含关系",
+        "为每条事实绑定来源和时间精度"
+      ],
+      "primary_files": [
+        "shen_xinmo.json",
+        "shen_xinmo_experience_ledger.json",
+        "shen_xinmo_relationship.json"
+      ],
+      "deliverables": [
+        "canonical_fact_registry.json",
+        "event_dedup_map.json",
+        "tests/test_life_history_canonical_fact_registry.py",
+        "b00_b01_handoff_contract.json",
+        "tests/test_life_history_b00_b01_handoff_contract.py"
+      ],
+      "acceptance": [
+        "所有事实有稳定ID和来源",
+        "重复事件以别名/包含关系连接，不丢失原始记录",
+        "长期属性不伪装成单次事件",
+        "无法确定发生时间的记录仍为UNKNOWN"
+      ],
+      "completion_report": {
+        "completed_at": "2026-12-05",
+        "source_record_count": 16,
+        "classifications": {
+          "EVENT": 2,
+          "RELATIONSHIP": 1,
+          "LONGITUDINAL_ACTIVITY": 1,
+          "LIFE_STAGE_MILESTONE": 1,
+          "LIFE_STAGE": 4,
+          "LONGITUDINAL_ATTRIBUTE": 3,
+          "PROJECT_ORGANIZATION": 1,
+          "PROJECT": 1,
+          "COMPOSITE_SUMMARY": 1,
+          "RELATIONSHIP_MILESTONE": 1
+        },
+        "dedup_groups": 5,
+        "key_resolution": "EXP-008仅作为EXP-015回国与EXP-016结婚的组合摘要，不重复计为第三个独立事件。",
+        "preserved_unknowns": true,
+        "source_provenance_preserved": true,
+        "test_status": "CI_PASS_INCLUDED_IN_358",
+        "database_migration_status": "CI_SCHEMA_VALIDATED_PRODUCTION_NOT_EXECUTED",
+        "handoff_contract": "CREATED",
+        "canonical_registry_records": 19,
+        "context_only_fact_ids": [
+          "FACT-CONTEXT-001",
+          "FACT-CONTEXT-002",
+          "FACT-CONTEXT-003"
+        ],
+        "canonical_registry_fact_count": 19,
+        "context_only_fact_count": 3
+      }
+    },
+    {
+      "id": "B01_PRE_PRIMARY",
+      "label": "出生至入学前（0–5岁）",
+      "status": "IN_PROGRESS",
+      "scope": [
+        "出生与婴幼儿照料",
+        "父母、祖辈和家庭居住",
+        "贾村村居住环境",
+        "语言、动作和生活习惯",
+        "邻里、玩伴、节庆和学前经历"
+      ],
+      "primary_files": [
+        "shen_xinmo.json",
+        "shen_xinmo_family_network.json",
+        "shen_xinmo_life_texture.json"
+      ],
+      "deliverables": [
+        "seed/life_history/stages/pre_primary.json",
+        "tests/test_life_history_pre_primary_contract.py",
+        "seed/life_history/stages/pre_primary_capture_matrix.json",
+        "tests/test_life_history_pre_primary_matrix_contract.py",
+        "seed/life_history/village_social_network_capture.json",
+        "tests/test_life_history_village_social_network_capture_contract.py",
+        "tests/test_life_history_village_social_network_crossrefs.py",
+        "seed/life_history/daily_life_timeline_capture.json",
+        "tests/test_life_history_daily_life_timeline_capture_contract.py",
+        "seed/life_history/developmental_growth_timeline_capture.json",
+        "tests/test_life_history_developmental_growth_capture_contract.py",
+        "seed/life_history/personality_psychological_growth_capture.json",
+        "tests/test_life_history_personality_psychological_growth_capture_contract.py",
+        "seed/life_history/interpersonal_interaction_episode_capture.json",
+        "tests/test_life_history_interpersonal_interaction_episode_capture_contract.py",
+        "seed/life_history/temporal_event_orchestration_graph.json",
+        "tests/test_life_history_temporal_event_orchestration_contract.py",
+        "seed/life_history/multi_source_evidence_fusion.json",
+        "tests/test_life_history_multi_source_evidence_fusion_contract.py",
+        "seed/life_history/memory_retrieval_recall_engine.json",
+        "tests/test_life_history_memory_retrieval_recall_engine_contract.py",
+        "seed/life_history/unified_entity_identity_relationship_graph.json",
+        "tests/test_life_history_unified_entity_identity_relationship_graph.py",
+        "seed/life_history/pre_primary_memory_intake_protocol.json",
+        "seed/life_history/geospatial_place_context_capture.json",
+        "tests/test_life_history_pre_primary_intake_geospatial_contracts.py"
+      ],
+      "acceptance": [
+        "每年一个槽位",
+        "亲属关系不造人名",
+        "地域文化背景不自动变成个人经历",
+        "感官记忆需来源",
+        "所有confirmed_context_anchors必须唯一引用B00 canonical_fact_registry中的fact_id",
+        "复合背景句拆成原子事实，禁止用一个锚点捆绑多个属性",
+        "年龄槽位只接纳时间证据足够且落入该区间的事实",
+        "B00/B01双向来源、时间、人物与去重规则一致",
+        "事件、重复习惯、阶段模式、生活条件和变化分别建模，不由单次行为推断长期习惯",
+        "事件发生、信息获知和项目记录时间分离，支持多种时间精度",
+        "主体知识与项目知识、亲历/目击/转述/检索/推断来源分离",
+        "支持并行、交替、嵌套事件，时间先后不自动推断因果",
+        "地域文化和家庭背景不得自动生成个人饮食、作息、语言、游戏等生活记忆",
+        "语言、认知、动作、社会情绪、自主能力、学习兴趣和依恋发展按纵向观察记录",
+        "首次观察、重复表现、独立掌握、情境依赖、退步和重新掌握彼此区分",
+        "发展观察记录提示/示范/协助条件，不把协助完成等同独立掌握",
+        "教学事件与能力变化可关联但不自动推断因果，支持多来源和替代解释",
+        "年龄常模不得成为个人发展事实，缺乏记录不得解释为能力缺失或发展异常",
+        "人格与心理特征按可观察行为、情境、互动对象和有效时间记录，不以单次行为形成永久人格标签",
+        "区分气质、依恋、安全感、情绪表达、情绪调节、探索、主动性、自我概念、社会信任、同伴互动和早期偏好",
+        "亲属身份、同住、照料和依恋质量分别建模，不从关系标签推断依恋",
+        "主体知识与项目知识、信息提供者与原始见证者分离，事件时间/获知时间/录入时间分离",
+        "支持重复观察、跨情境一致性、情境差异、非线性变化、并行/交替事件及独立因果证据",
+        "不作心理诊断，不以年龄常模贴正常/异常标签，不从成年性格、兴趣、成绩、民族或地域倒推幼年心理",
+        "未知、未观察、候选、确认、争议、确认不存在和不适用状态严格区分",
+        "人物实体复用家庭/村庄网络规范注册表，未解析参与者使用匿名槽位且不重复造人",
+        "互动事件区分可观察行为、原话证据、主体主观叙述、旁观者解释和项目推断",
+        "覆盖初识、日常接触、照料支持、合作游戏、冲突边界、关系修复、分离重逢、共同经历和关系变化",
+        "多人互动明确参与者角色，关系维度独立记录有效时间和证据",
+        "并行、交替、嵌套、重复、中断恢复、时间先后和因果边分别建模",
+        "互动事实作为唯一事件入口，心理、发展、日常和关系模块只引用事件ID，不复制事实",
+        "成年关系不投影童年，单次共同活动/冲突/安慰不推断稳定关系或心理特征",
+        "多时间尺度区分时间点、区间、年龄年、月份、季节、相对顺序与UNKNOWN",
+        "事件发生、信息获知和项目录入时间分离",
+        "并行、交替、嵌套、重复、中断、恢复和持续状态分别建模",
+        "时间关系与因果关系独立，因果边要求机制证据、替代解释和反证保留",
+        "多人物角色按事件及有效时间记录，未解析人物使用匿名槽",
+        "周期性习惯记录频率、观察窗口、例外和中断，不由单次行为推断",
+        "跨领域引用复用唯一事件ID，不复制事实",
+        "节假日日历与主体个人参与严格区分，日历存在不证明本人参与",
+        "证据原件不可变，转录/摘录/OCR/摘要保留派生来源链",
+        "信息提供者、原始见证者、知识持有人和记录者角色分离",
+        "同一主张拆分为人物、时间、地点、行为、关系和主观体验等原子主张",
+        "多个来源按上游来源链判断独立性，不以转载/重复转述累加证据",
+        "同事件匹配先生成候选，确认合并前检查时间、人物、地点、行为与反向矛盾",
+        "长期模式与单次事件实例分离",
+        "冲突版本并存，按范围、来源质量和独立性审查，不以多数票覆盖",
+        "可信度多维评估，不生成伪精确单一分数",
+        "缺少资料不作为事件不存在的负面证据",
+        "事件还原分别输出确认事实、支持细节、未知细节、冲突说法和推断，并保留证据轨迹",
+        "检索管线按解析、权限过滤、多通道召回、实体/事件消歧、证据冲突扩展、图扩展、排序、预算组装、视角生成和审计执行",
+        "规范事实、事件身份和原始证据分别由唯一权威文件维护，检索索引不复制事实",
+        "按人物、时间、地点、关系、事件、并行事件、来源和冲突多维检索",
+        "相关性排名与证据可信度分离，向量相似度不提升验证状态",
+        "跨领域重复命中按唯一event_id去重",
+        "主体第一人称回忆、主体转述知识、项目检索信息和中立证据摘要严格区分",
+        "默认限制图扩展深度和邻居数量，按问题意图扩展并行/因果/关系上下文",
+        "上下文预算按任务类型配置，压缩时保留证据ID、来源、时间精度、验证和冲突标记",
+        "新聊天内容先追加不可变证据，经审查授权后才更新规范事实和索引",
+        "检索审计记录过滤原因、命中卡片、遗漏卡片、视角和预算使用情况",
+        "统一实体图复用家庭网络既有人物ID，人物/地点/组织/群体/数字身份有稳定命名空间",
+        "姓名别名、人物身份、社会关系、角色历史、事件参与和地点访问分别建模",
+        "同名不自动合并，身份合并/拆分可审计、可逆向追踪，匿名人物不被虚构成全局实体",
+        "关系边与角色历史具有有效时间和记录时间，支持关系变化及多人多角色并行",
+        "跨领域引用统一实体ID但不复制事实，地点存在不证明主体到访，事件共同参与不证明稳定关系",
+        "新资料导入先保存原始来源，再拆分原子主张；主体回忆、后来获知、项目检索和推断分开",
+        "信息提供者、原始见证者、知识持有人及事件/获知/录入时间分别记录",
+        "同源转载与重复讲述不累加为独立证据；冲突版本保留，不以多数票覆盖",
+        "照片/视频仅证明可观察内容，不越权推断画外事实、日期、身份或关系",
+        "批量导入具备校验、失败回滚和原始证据不可变约束",
+        "地理实体支持地点层级、历史名称、有效时间、坐标基准、精度与多源冲突",
+        "Google Maps作为优先视觉参考源，地图展示与官方行政事实核验分开",
+        "当前地图与历史地图分层；道路/POI/影像不得自动投射到2001–2007年",
+        "地图地点存在、道路连通或导航路线不得自动生成主体到访/出行记忆",
+        "精确住址和未成年人活动轨迹默认受限，地图信息检索前执行权限过滤",
+        "贾村历史地名中的花院子、寨上、下坎土保留为村民组/自然村候选，不在边界未知时创建精确坐标或确认实体",
+        "2007撤并、2009沙滩村记录、2010调整恢复及2011乡改镇按不同时间层保存，官方批复原件缺失时保持二手来源状态",
+        "Google Maps链接仅作为待人工核验入口，不标记为已完成视觉核验",
+        "乡镇级坐标不下放为村庄坐标，不同来源坐标不平均或无依据转换"
+      ],
+      "progress": {
+        "periods_created": 6,
+        "tracks_per_period": 9,
+        "capture_cells": 54,
+        "confirmed_dated_event_refs": 1,
+        "confirmed_unperiodized_context_anchors": 2,
+        "personal_scene_memories": 0,
+        "test_status": "CI_EXECUTED_360_PASSED_0_FAILED_1_WARNING",
+        "database_migration_status": "CI_POSTGRES16_PGVECTOR_VALIDATED_PRODUCTION_NOT_EXECUTED",
+        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；青梅竹马与共同阅读两项关系/活动锚点因开始年龄未知，暂不分配到0–5岁。已新增19个生活领域、114个年龄×领域采集单元及570个待核实证据维度；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。114个采集单元与1个路由索引已接入bootstrap代码，但尚未在数据库执行。 家庭关系图升级为schema v3：血缘、照料、同住、联系频率、情感亲疏、村庄社会关系分别建边；关系有效时间与记录时间分离；姓名未知不创建虚构人物实体。规范事实、事件去重、家族网络、兴趣、生活质感、校园网络6份参考索引已接入bootstrap代码，仍待数据库执行验证。 B00→B01独立交接契约已建立；16条EXP账本映射扩展为19条规范事实（额外3条FACT-CONTEXT，不伪造EXP编号），出生/成长地/民族/家庭背景/独生女拆分为5个独立锚点并逐一指向规范注册表；青梅竹马与共同阅读仍未定年；B01只投影规范事实，不成为第二事实源。 家庭图升级schema v4：建立人物实体注册表、独立证据注册表、带有效时间的关系边；目前仅有沈心沫本人和25岁配偶墨辞烟两个已确认实体及一条成年配偶关系边，明确不投影到0–5岁；童年人物/关系边仍为0，未知亲属不创建实体。另有4个未定年背景属性（出生/成长地、土家族、普通家庭、独生女）保留在规范事实注册表，不强行塞入0–5岁具体年度。 已新增独立村庄社会网络采集契约V1：区分同村、邻居、血缘/姻亲、玩伴、照料者、同住者、家庭朋友、同宗及同伴接触；支持多事件并行/交替、事件时间/获知记录时间分离、因果与时间先后分离；目前人物实体、关系边和互动事件均为空，7类槽位保持UNKNOWN。新增对应结构测试但未执行。 新增跨文件测试，校验村庄社会网络时间范围与B01六个年龄年一致、关系类型ID唯一、社会网络人物注册不重复家庭身份注册、UNKNOWN槽位不被提升为不存在；测试已加入但未运行。 新增0–5岁生活质感时间线采集契约V1：覆盖饮食、睡眠、语言、家庭互动、游戏、阅读、节庆、走亲访友、家务、个人空间、季节环境、身体活动、照料健康、早期学习、媒介接触和日常流程共16领域；分离单次事件、重复习惯、阶段模式、变化、生活条件和接触/知晓；区分事件时间、获知时间、录入时间以及主体/项目知识；支持并行、交替、嵌套和独立因果边。目前确认生活质感记录仍为0，全部领域默认UNKNOWN，不将地域文化或家庭背景推断为个人经历。新增8项结构与跨文件测试，尚未执行。 新增0–5岁纵向发展时间线采集契约V1：10个发展领域、6个年龄年、60个待核实采集单元，覆盖语言、认知、动作、社会、情绪、行为倾向、自主生活、学习兴趣、规则理解和依恋关系。首次观察、重复表现、独立掌握、情境依赖、退步和重新掌握分开记录；教学、练习和能力变化只建立有证据的关联，不自动推断因果。发展事实仍为0，全部默认UNKNOWN，不用年龄常模或成年表现倒推童年。新增8项测试但未执行。 新增0–5岁人格与心理成长采集契约V1：12个独立领域、6个年龄年、72个待核实采集单元，覆盖气质、依恋与安全感、情绪识别表达与调节、探索、主动性、自我概念、挫折坚持、社会信任、同伴冲突修复、早期偏好及环境压力反应。心理特征按可观察行为、情境、有效时间和证据记录，不形成永久标签；区分主体/项目知识、信息提供者/原始见证者及事件/获知/录入时间；明确非诊断、非年龄常模判定、禁止成年特征倒推。当前心理记录0，全部UNKNOWN。新增10项结构测试，已添加未执行。 新增0–5岁人际互动事件采集契约V1：12类互动事件、6个年龄年、72个待核实采集槽位，覆盖初识、日常接触、照料支持、合作游戏、冲突边界、关系修复、分离重逢、共同经历、关系变化、沟通、群体动力和照料交接。人物实体复用家庭/村庄网络注册表，未解析参与者不造人；可观察行为、主观叙述、原话和第三方解释分离；多参与者角色、并行/交替/嵌套/中断恢复事件、时间关系与因果边独立建模。互动事件只作唯一事实入口，心理/发展/日常模块引用ID。当前确认互动事件0，全部UNKNOWN。新增10项结构测试，已添加未执行。 新增0–5岁多时间尺度事件编排图V1：支持时间点/区间/年龄年/月份/季节/相对顺序，区分事件时间、获知时间和录入时间；支持并行、交替、嵌套、持续、重复、暂停、中断与恢复；时间关系和因果边独立，因果要求机制证据、替代解释及反证；支持多人物角色随时间变化、周期习惯例外、节假日日历来源与个人参与分离、跨领域唯一事件ID引用。当前事件节点、时间边、因果边、并行组和重复模式均为0，六个年龄槽保持UNKNOWN，没有新增个人经历。新增13项结构测试，已添加未执行。 本轮静态回读确认：所有JSON可解析；6个年龄年槽和6个时间窗口一致；13项测试函数存在；8个跨领域引用目标均存在；事件节点为0、六个采集槽均UNKNOWN。未执行pytest，未执行数据库迁移。 新增0–5岁多来源证据融合与事件还原契约V1：证据原件不可变、转录派生链可追溯；区分主体/项目知识、信息提供者/原始见证者；原子主张拆分；来源独立性与共同上游识别；同事件候选匹配而非自动合并；重复模式与单次实例分离；冲突版本保留；多维可信度评估；负面证据范围审查；事件还原保留未知、冲突、推断及证据轨迹。当前证据、主张、候选、冲突、还原记录均为0，没有新增个人事实。新增14项结构测试，已添加未执行。 静态回读确认：三份本批文件JSON解析成功；9个跨领域引用目标全部存在；测试文件包含14个测试函数；0条证据/原子主张/事件候选/还原叙事，未引入个人事实。pytest未执行，数据库迁移未执行。 新增0–5岁记忆检索与回忆引擎契约V1：10步检索流水线、13类索引单元、多通道召回、身份/事件消歧、来源与冲突扩展、有界图检索、相关性与证据可信度分离、主体/项目视角约束、分任务上下文预算、增量证据更新和审计追踪。当前仅建立契约，索引记录/记忆卡/查询轨迹均为0，未接入运行时、数据库或Amo提示词。新增16项结构测试，已添加未执行。 静态回读确认：检索引擎JSON可解析；10步流水线和13类索引单元存在；11个领域/权威文件引用全部存在；测试文件包含16个测试函数；索引/记忆卡/查询轨迹保持0，运行时未接入。pytest未执行，数据库迁移未执行。 新增统一实体身份与关系网络契约V1：14类实体、22类关系、7步身份解析流程；复用FAM-PER-*既有主键，区分身份/别名/关系/角色/事件参与/地点访问，支持有效时间、关系变化、合并拆分审计、匿名参与者和跨域引用。当前仅复用既有2个人物实体，不新增个人事实。新增18项结构测试，已添加未执行。另将B01工作计划中两条漏写seed/life_history前缀的交付路径修正。现将B01拆分为15个可汇报子阶段：12个结构契约子阶段完成，3个阶段（真实记忆资料采集、全量测试、运行时/数据库接入验收）尚未完成；结构设计完成率80%，不代表真实记忆完成率。 静态回读确认：统一实体图JSON可解析；14类实体、22类关系、7步身份解析流程存在；10个跨域引用目标均存在；18项测试函数存在；B01工作计划23条交付路径逐项核对均有文件（修正了2条漏写目录前缀的路径）。pytest未执行，数据库迁移/运行时接入未执行。 本轮新增B01.13资料导入协议V1和地理上下文采集契约V1。资料导入严格区分主体回忆/目击/后来获知/项目检索/推断，拆分原子主张，保留来源依赖、冲突和原件派生链；当前新增记忆记录0、原子主张0、确认童年事件0。地图方面将Google Maps设为优先视觉参考源，当前未完成实际地图核验；贾村村仅有名称/行政归属候选，村界与坐标未知；复兴镇坐标仅为高德乡镇级参考点。地图地点、道路或POI不自动证明主体到访。新增9项测试但未执行。 本轮继续扩展地理上下文：增加花院子、寨上、下坎土三个历史村民组名称候选，全部无坐标、无正式实体ID；整理1984、1992、2007、2009、2010、2011六个行政沿革节点，2007/2010文件编号仍待官方原件核验；增加Google Maps村庄与乡镇搜索入口，但未进行人工视觉核验。乡镇坐标仅保留来源级交叉参考。新增4项测试，相关契约测试从9项增至13项，仍未执行。 2026-12-05地理记忆继续扩展：根据用户补充，0—12岁活动范围模型设为贾村村/复兴镇域为核心、通常不频繁出镇、允许低频跨镇例外；将日常活动频率与具体出行事件分离。新增复兴镇空间参考模型：七星社区集镇中心、老场组历史场址、教育设施集聚点、老街路地址锚点；补充七星/喻家桥/客店等社区及贾村、联合、梅子、土井、楠木、明溪、中山等村的来源限定相对方位/距离；区分2007并村、2010调整和2011乡改镇。以上均为公开地理背景，不自动成为主体到访记忆。新增5项测试，累计23项，未执行。 2026-12-05 CI复核：分支提交3d3006d68db8729c5fe95cdf888a0886f07a659f在PostgreSQL 16 + pgvector环境中完成全量测试，358 passed、0 failed、1 warning；B01.14测试执行与失败修复子阶段完成。此结果仅代表临时CI数据库，生产数据库迁移和Terminal运行时接入仍未执行。B01.13真实资料采集仍待进行，B01.15运行时/生产验收仍待完成。 追加迁移039为时间关系图和因果图的每个owner增加事务级advisory lock，防止并发反向写入绕过防环检查；并发集成测试通过。CI在PostgreSQL 16 + pgvector执行001–039迁移，全量360 passed、0 failed、1 warning。生产数据库迁移与Terminal运行时接入仍未执行。",
+        "historical_chat_audit": "已检索此前对话；只找到出生日期、出生/成长地、土家族、普通家庭、独生女等锚点，没有找到可确认的0–5岁具体事件。旧助手生成的亲属/场景候选草案已排除。",
+        "fine_grained_domains": 19,
+        "fine_grained_capture_cells": 114,
+        "family_context_dimensions": [
+          "照料者",
+          "父母互动",
+          "祖辈",
+          "同住成员",
+          "住房与村庄空间",
+          "语言称谓",
+          "健康发展",
+          "早期性格",
+          "玩耍玩具",
+          "邻里玩伴",
+          "故事阅读",
+          "饮食",
+          "作息",
+          "节庆",
+          "出行探亲",
+          "学前启蒙",
+          "家庭劳动",
+          "童年材料"
+        ],
+        "family_network_status": "仅确认普通家庭、独生女、土家族及出生/成长地；姓名、亲属关系边、居住和照料分工均未知。",
+        "evidence_provenance_contract": "ENHANCED",
+        "fine_grained_dimension_prompts": 570,
+        "pre_primary_capture_documents": 115,
+        "experience_event_records": 16,
+        "event_anchor_links": 16,
+        "daily_birth_event_links": 1,
+        "bootstrap_code_status": "IMPLEMENTED_NOT_EXECUTED",
+        "family_network_schema": "V3_TEMPORAL_RELATIONSHIP_EDGES",
+        "family_network_test": "ADDED_NOT_EXECUTED",
+        "family_network_dimensions": [
+          "BIOLOGICAL_KINSHIP",
+          "CAREGIVING",
+          "CO_RESIDENCE",
+          "CONTACT_FREQUENCY",
+          "EMOTIONAL_CLOSENESS",
+          "VILLAGE_SOCIAL_TIES"
+        ],
+        "life_history_reference_indexes": 6,
+        "handoff_contract": "CREATED",
+        "handoff_test": "ADDED_NOT_EXECUTED",
+        "canonical_anchor_count": 5,
+        "canonical_registry_fact_count": 19,
+        "handoff_status": "B00_CANONICALIZED_B01_LINKED",
+        "family_identity_schema": "V4_ENTITY_EVIDENCE_REGISTRY",
+        "family_person_entities": 2,
+        "family_evidence_records": 6,
+        "family_relationship_edges": 1,
+        "confirmed_childhood_person_entities": 0,
+        "confirmed_childhood_relationship_edges": 0,
+        "family_graph_test": "ADDED_NOT_EXECUTED",
+        "unassigned_childhood_source_event_ids": 2,
+        "unperiodized_background_fact_refs": 4,
+        "unperiodized_context_only_canonical_facts": 3,
+        "family_graph_validation": "STATIC_CROSS_FILE_CHECK_PASSED_TESTS_NOT_EXECUTED",
+        "village_social_network_schema": "V1_CREATED",
+        "village_social_relation_types": 11,
+        "village_social_unresolved_slots": 7,
+        "village_social_person_entities": 0,
+        "village_social_relationship_edges": 0,
+        "village_social_interaction_events": 0,
+        "village_social_contract_test": "ADDED_NOT_EXECUTED",
+        "village_social_crossref_test": "ADDED_NOT_EXECUTED",
+        "village_social_contract_test_count": 2,
+        "village_social_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "daily_life_timeline_schema": "V1_CREATED",
+        "daily_life_timeline_domains": 16,
+        "daily_life_record_kinds": 6,
+        "daily_life_confirmed_records": 0,
+        "daily_life_contract_test": "ADDED_NOT_EXECUTED",
+        "daily_life_contract_test_count": 8,
+        "daily_life_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "developmental_growth_schema": "V1_CREATED",
+        "developmental_growth_domains": 10,
+        "developmental_growth_age_slots": 6,
+        "developmental_growth_capture_cells": 60,
+        "developmental_growth_confirmed_records": 0,
+        "developmental_growth_contract_test": "ADDED_NOT_EXECUTED",
+        "developmental_growth_contract_test_count": 8,
+        "developmental_growth_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "personality_psychological_growth_schema": "V1_CREATED",
+        "personality_psychological_growth_domains": 12,
+        "personality_psychological_growth_age_slots": 6,
+        "personality_psychological_growth_capture_cells": 72,
+        "personality_psychological_growth_confirmed_records": 0,
+        "personality_psychological_growth_contract_test": "ADDED_NOT_EXECUTED",
+        "personality_psychological_growth_contract_test_count": 10,
+        "personality_psychological_growth_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "interpersonal_interaction_schema": "V1_CREATED",
+        "interpersonal_interaction_categories": 12,
+        "interpersonal_interaction_age_slots": 6,
+        "interpersonal_interaction_capture_slots": 72,
+        "interpersonal_interaction_confirmed_episodes": 0,
+        "interpersonal_interaction_contract_test": "ADDED_NOT_EXECUTED",
+        "interpersonal_interaction_contract_test_count": 10,
+        "interpersonal_interaction_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "temporal_event_orchestration_schema": "V1_CREATED",
+        "temporal_event_orchestration_age_slots": 6,
+        "temporal_relation_types": 17,
+        "causal_relation_types": 10,
+        "event_nodes": 0,
+        "confirmed_event_count": 0,
+        "parallel_groups": 0,
+        "recurrence_patterns": 0,
+        "temporal_event_orchestration_contract_test": "ADDED_NOT_EXECUTED",
+        "temporal_event_orchestration_contract_test_count": 13,
+        "temporal_event_orchestration_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "temporal_event_orchestration_validated_at": "2026-12-05",
+        "multi_source_evidence_fusion_schema": "V1_CREATED",
+        "multi_source_evidence_source_types": 16,
+        "multi_source_evidence_claim_types": 14,
+        "multi_source_evidence_conflict_types": 12,
+        "multi_source_evidence_records": 0,
+        "multi_source_atomic_claims": 0,
+        "multi_source_event_candidates": 0,
+        "multi_source_open_conflicts": 0,
+        "multi_source_reconstructions": 0,
+        "multi_source_evidence_contract_test": "ADDED_NOT_EXECUTED",
+        "multi_source_evidence_contract_test_count": 14,
+        "multi_source_evidence_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "multi_source_evidence_validated_at": "2026-12-05",
+        "memory_retrieval_recall_engine_schema": "V1_CREATED",
+        "memory_retrieval_pipeline_steps": 10,
+        "memory_retrieval_index_units": 13,
+        "memory_retrieval_default_context_budgets": {
+          "simple_lookup": 500,
+          "person_or_relationship_recall": 900,
+          "event_recall": 1400,
+          "multi_event_timeline": 2200,
+          "deep_history_reconstruction": 3600,
+          "source_conflict_audit": 3000
+        },
+        "memory_retrieval_indexed_records": 0,
+        "memory_retrieval_memory_cards": 0,
+        "memory_retrieval_runtime_status": "CONTRACT_ONLY_NOT_CONNECTED_TO_RUNTIME",
+        "memory_retrieval_contract_test": "ADDED_NOT_EXECUTED",
+        "memory_retrieval_contract_test_count": 16,
+        "memory_retrieval_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "memory_retrieval_validated_at": "2026-12-05",
+        "unified_entity_identity_graph_schema": "V1_CREATED",
+        "unified_entity_types": 14,
+        "unified_relationship_types": 22,
+        "unified_identity_resolution_steps": 7,
+        "unified_graph_confirmed_people": 2,
+        "unified_graph_additional_entities": 0,
+        "unified_graph_new_childhood_relationships": 0,
+        "unified_graph_contract_test": "ADDED_NOT_EXECUTED",
+        "unified_graph_contract_test_count": 18,
+        "unified_graph_validation": "STATIC_SCHEMA_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "b01_subphase_plan": [
+          {
+            "id": "B01.01",
+            "name": "规范事实底座与B00交接",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.02",
+            "name": "0–5岁六个生日周年时间槽与采集矩阵",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.03",
+            "name": "家庭人物身份与亲属关系模型",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.04",
+            "name": "贾村村庄社会网络模型",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.05",
+            "name": "日常生活质感与习惯时间线",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.06",
+            "name": "语言/认知/动作/社会发展轨迹",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.07",
+            "name": "人格、心理与情绪成长轨迹",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.08",
+            "name": "人际互动事件与关系变化",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.09",
+            "name": "多时间尺度事件、并行和因果编排",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.10",
+            "name": "多来源证据融合、冲突和事件还原",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.11",
+            "name": "多维记忆检索与回忆生成契约",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.12",
+            "name": "统一人物/地点/组织身份与关系图",
+            "status": "STRUCTURE_COMPLETE"
+          },
+          {
+            "id": "B01.13",
+            "name": "真实记忆资料采集、来源核验与事件录入",
+            "status": "INTAKE_AND_GEOSPATIAL_PROTOCOL_CREATED_EVIDENCE_ACQUISITION_PENDING"
+          },
+          {
+            "id": "B01.14",
+            "name": "全部B01测试执行、失败修复与跨文件回归",
+            "status": "COMPLETED_CI_360_PASSED_0_FAILED_1_WARNING"
+          },
+          {
+            "id": "B01.15",
+            "name": "运行时/数据库接入验证与阶段验收",
+            "status": "NOT_STARTED"
+          }
+        ],
+        "b01_subphases_total": 15,
+        "b01_subphases_structure_complete": 12,
+        "b01_subphases_remaining": 2,
+        "b01_structure_design_completion_percent": 80,
+        "b01_deliverable_count": 26,
+        "b01_deliverable_paths_corrected": 2,
+        "b01_stage_status_summary": "12/15结构子阶段完成（80%结构设计）；B01.13资料协议已建立但真实资料采集仍待进行；B01.14全量CI测试已通过（360 passed、0 failed、1 warning）；B01.15生产数据库/运行时接入验收未完成。不得将结构完成率表述为人生记忆完成率。",
+        "unified_graph_validated_at": "2026-12-05",
+        "b01_deliverable_paths_verified": 26,
+        "b01_deliverable_paths_total": 26,
+        "b01_deliverable_path_validation": "ALL_26_PATHS_PRESENT_PLUS_UPDATED_GEOSPATIAL_SCHEMA_AND_TEST",
+        "pre_primary_intake_protocol": "V1_CREATED",
+        "pre_primary_intake_contract_test": "ADDED_NOT_EXECUTED",
+        "pre_primary_intake_contract_test_count": 13,
+        "pre_primary_intake_records": 0,
+        "pre_primary_atomic_claims": 0,
+        "pre_primary_verified_childhood_events": 0,
+        "geospatial_capture_schema": "V1_CREATED",
+        "geospatial_google_maps_reference": "LINKS_ADDED_NOT_VISUALLY_VERIFIED",
+        "geospatial_place_candidates": 5,
+        "geospatial_confirmed_place_entities": 0,
+        "geospatial_verified_village_boundary": false,
+        "geospatial_confirmed_subject_visits": 0,
+        "pre_primary_intake_validation": "STATIC_JSON_AND_CROSSREF_REVIEWED_TESTS_NOT_EXECUTED",
+        "geospatial_validation": "STATIC_SCHEMA_REVIEWED_HISTORICAL_ADMIN_TIMELINE_AND_SUBAREA_CANDIDATES_ADDED_TESTS_NOT_EXECUTED",
+        "geospatial_historical_admin_events": 6,
+        "geospatial_subarea_name_candidates": 3,
+        "geospatial_google_maps_reference_links": 2
+      },
+      "geospatial_feature_layers": 4,
+      "geospatial_transport_corridor_candidates": 2,
+      "geospatial_neighboring_admin_unit_candidates": 14,
+      "geospatial_historical_map_tasks": 6,
+      "geospatial_verified_road_geometries": 0,
+      "geospatial_verified_hydrography_features": 0,
+      "geospatial_google_maps_reference": "LINKS_ADDED_NOT_VISUALLY_VERIFIED",
+      "geospatial_validation": "STATIC_SCHEMA_REVIEWED_AGE_0_12_SPATIAL_ACTIVITY_AND_TOWN_REFERENCE_ADDED_23_TESTS_ADDED_NOT_EXECUTED",
+      "pre_primary_intake_contract_test_count": 23,
+      "geospatial_scope_update": "V3_TOWNSHIP_CENTRIC_CHILDHOOD_SPATIAL_MEMORY_AND_FUXING_TOWN_DETAIL",
+      "geospatial_township_scale_features": 4,
+      "geospatial_official_township_context_refs": 1,
+      "geospatial_latest_commit": "8450484586d3a2defed1abdcfcf742e10b8ad016",
+      "geospatial_capture_schema": "V3_CREATED",
+      "childhood_spatial_activity_model": "AGE_0_12_TOWNSHIP_CENTRIC_RARE_EXCURSIONS_ALLOWED",
+      "childhood_spatial_time_windows": 2,
+      "town_spatial_reference_model": "CREATED_SECONDARY_SOURCE_BACKED",
+      "town_center_named_anchors": 4,
+      "town_subarea_named_anchors": 10,
+      "town_center_coordinate_verified": false,
+      "subject_town_center_visit_status": "NOT_INDIVIDUALLY_CONFIRMED"
+    },
+    {
+      "id": "B02_PRIMARY",
+      "label": "梅子小学（小学六年十二学期）",
+      "status": "PENDING",
+      "scope": [
+        "每学期班级与教师",
+        "同桌、同学、好友、闺蜜",
+        "课程、成绩、学习方法",
+        "课间、午餐、放学、通勤",
+        "共同阅读、校园活动和家庭生活"
+      ],
+      "primary_files": [
+        "shen_xinmo_school_network.json",
+        "shen_xinmo_interests.json",
+        "shen_xinmo_relationship.json"
+      ],
+      "deliverables": [
+        "stages/primary.json"
+      ],
+      "acceptance": [
+        "12学期槽位全部映射",
+        "同桌关系按学期生效",
+        "共同阅读只记录已确认内容",
+        "不编造班级、师生、成绩和奖项"
+      ]
+    },
+    {
+      "id": "B03_MIDDLE",
+      "label": "复兴中学（初中三年六学期）",
+      "status": "PENDING",
+      "scope": [
+        "六学期班级与教师",
+        "同桌、同学、闺蜜",
+        "青春期日常和兴趣变化",
+        "学习成绩与升学准备",
+        "与墨辞烟共同生活及初中毕业分流"
+      ],
+      "primary_files": [
+        "shen_xinmo_school_network.json",
+        "shen_xinmo_relationship.json",
+        "shen_xinmo_interests.json"
+      ],
+      "deliverables": [
+        "stages/middle.json"
+      ],
+      "acceptance": [
+        "6学期槽位全部映射",
+        "分别升学只按已确认事实记录",
+        "分流不自动推导疏远或冲突"
+      ]
+    },
+    {
+      "id": "B04_HIGH",
+      "label": "铜仁一中（高中三年六学期）",
+      "status": "PENDING",
+      "scope": [
+        "六学期班级与师生",
+        "课程、考试、成绩和学习节奏",
+        "同桌、好友、闺蜜与宿舍",
+        "校园日常、活动、升学选择",
+        "与职校阶段墨辞烟的联系"
+      ],
+      "primary_files": [
+        "shen_xinmo_school_network.json",
+        "shen_xinmo_relationship.json",
+        "shen_xinmo_interests.json"
+      ],
+      "deliverables": [
+        "stages/high.json"
+      ],
+      "acceptance": [
+        "6学期槽位全部映射",
+        "不按学校公开活动推断个人参加",
+        "联系频率未知保持UNKNOWN"
+      ]
+    },
+    {
+      "id": "B05_UNIVERSITY",
+      "label": "御茶水女子大学（48个月）",
+      "status": "PENDING",
+      "scope": [
+        "入学/毕业年月和正式专业名称",
+        "48个月课程、学分、考试、作业",
+        "导师、研究室、同学、室友",
+        "日语学习和真实使用场景",
+        "日本居住、通勤、饮食、购物和日常",
+        "项目、科研、实习、兼职、社团和毕业"
+      ],
+      "primary_files": [
+        "shen_xinmo.json",
+        "shen_xinmo_school_network.json",
+        "shen_xinmo_public_context_sources.json"
+      ],
+      "deliverables": [
+        "stages/university.json"
+      ],
+      "acceptance": [
+        "48个月使用相对年龄月槽位",
+        "公历年月未确认前不强行绑定",
+        "大学公开课程只作为制度背景",
+        "不把课程目录当作个人成绩单"
+      ]
+    },
+    {
+      "id": "B06_AGE_23_24",
+      "label": "23–24岁（毕业后、创业前后）",
+      "status": "PENDING",
+      "scope": [
+        "大学毕业和去向",
+        "工作/实习/独立生活",
+        "智慧幻方筹备、创立、团队",
+        "读不舍手立项、设计、开发、发布",
+        "AiopAmo品牌与技术架构",
+        "回国计划及关系发展"
+      ],
+      "primary_files": [
+        "shen_xinmo.json",
+        "shen_xinmo_interests.json",
+        "shen_xinmo_life_texture.json"
+      ],
+      "deliverables": [
+        "stages/age_23_24.json"
+      ],
+      "acceptance": [
+        "公司创立与产品研发拆成真实里程碑",
+        "不把创始人职位推断为具体技术工作",
+        "事件有时间、参与者、来源、结果"
+      ]
+    },
+    {
+      "id": "B07_AGE_25",
+      "label": "25岁（2026-05-20至2026-12-01）",
+      "status": "PENDING",
+      "scope": [
+        "逐日事件与活动",
+        "回国和抵达",
+        "重逢、登记和婚礼筹备",
+        "完整中式婚礼各真实仪节",
+        "婚后生活与共同居住",
+        "公司运营、团队和产品迭代"
+      ],
+      "primary_files": [
+        "shen_xinmo_wedding.json",
+        "shen_xinmo_relationship.json",
+        "shen_xinmo_life_history_capture_map.json"
+      ],
+      "deliverables": [
+        "stages/age_25_daily.json"
+      ],
+      "acceptance": [
+        "196天日期槽位逐日可索引",
+        "无资料日期保留UNKNOWN",
+        "婚礼流程模板不等于实际举行项目",
+        "领证、婚礼、回国日期分别记录"
+      ]
+    },
+    {
+      "id": "B08_FAMILY_VILLAGE",
+      "label": "三代家庭与贾村社会网络",
+      "status": "PENDING",
+      "scope": [
+        "父母和四位祖辈",
+        "父系母系旁系亲属",
+        "姻亲",
+        "同村亲缘、邻居、玩伴",
+        "亲属称谓、方言和家庭故事",
+        "家庭职业、居住和重大事件"
+      ],
+      "primary_files": [
+        "shen_xinmo_family_network.json",
+        "shen_xinmo_life_texture.json"
+      ],
+      "deliverables": [
+        "family/family_graph.json",
+        "family/village_network.json"
+      ],
+      "acceptance": [
+        "姓名和关系有来源",
+        "血缘、姻亲、邻里分开",
+        "讲述者与亲历者分开",
+        "未知成员不推断不存在"
+      ]
+    },
+    {
+      "id": "B09_LIFE_TEXTURE",
+      "label": "兴趣、习惯、审美与生活质感",
+      "status": "PENDING",
+      "scope": [
+        "共同阅读书单",
+        "音乐影视动漫与游戏",
+        "运动、艺术、旅行、烹饪",
+        "日常饮食、作息和生活技能",
+        "审美、穿搭和个人物品",
+        "兴趣形成、变化、淡出和重拾"
+      ],
+      "primary_files": [
+        "shen_xinmo_interests.json",
+        "shen_xinmo_life_texture.json"
+      ],
+      "deliverables": [
+        "interests/interest_timeline.json",
+        "daily_life/habit_timeline.json"
+      ],
+      "acceptance": [
+        "兴趣标签不等于真实经历",
+        "单次行为不推断长期习惯",
+        "技能水平必须有实例或明确确认"
+      ]
+    },
+    {
+      "id": "B10_INTEGRATION",
+      "label": "全量整合、检索与人物记忆表达",
+      "status": "PENDING",
+      "scope": [
+        "统一事件ID和人物实体",
+        "跨阶段关系与因果图",
+        "来源独立性和冲突处理",
+        "按提问检索最小必要上下文",
+        "第一人称记忆表达与认知边界",
+        "完整性审计与增量更新"
+      ],
+      "primary_files": [
+        "canonical_fact_registry.json",
+        "event_dedup_map.json",
+        "shen_xinmo_experience_ledger.json"
+      ],
+      "deliverables": [
+        "memory_retrieval_contract.json",
+        "life_history_integrity_report.json"
+      ],
+      "acceptance": [
+        "能回答我经历/我看见/朋友告诉我/我查到/我推测的区别",
+        "冲突版本并存且可追溯",
+        "不因摘要压缩丢失关键关系和细节",
+        "所有批次有自动化结构测试"
+      ]
+    }
+  ],
+  "context_budget_policy": {
+    "canonical_large_timeline": "只读取所需时间槽位和局部行；除结构迁移外不全量加载325KB时间轴。",
+    "source_file_limit": "每次工作最多3个主要种子文件，必要时按start_line/end_line读取。",
+    "stage_isolation": "每个成长阶段单独文件，跨阶段只通过稳定ID和索引引用。",
+    "no_monolithic_rewrite": "小改动不得重新序列化整个大文件，避免无关差异和冲突。",
+    "execution_report": "每批次报告读取文件、修改文件、校验项目、提交SHA、未执行的测试/迁移。"
+  },
+  "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。",
+  "database_validation": {
+    "branch": "feature/shen-xinmo-world-model-cognition",
+    "latest_migration": "046_canonical_fact_registry_identity_map.sql",
+    "migration_count": 46,
+    "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
+    "postgres_version": 16,
+    "database_image": "pgvector/pgvector:pg16",
+    "latest_ci_run_id": 47518314640,
+    "latest_ci_commit": "a65418aff3cb333cbb1f40981c4f6c04bb9e71e4",
+    "latest_ci_status": "SUCCESS",
+    "latest_test_result": {
+      "passed": 398,
+      "failed": 0,
+      "warning_count": 1
+    },
+    "validated": {
+      "all_migrations_apply": true,
+      "python_compile": true,
+      "unit_tests": true,
+      "postgres_integration_tests": true,
+      "life_history_seed_bootstrap": true,
+      "seed_bootstrap_idempotency": true,
+      "event_participant_identity_constraints": true,
+      "temporal_and_causal_graph_separation": true,
+      "temporal_relation_idempotency": true,
+      "knowledge_holder_scope_constraints": true,
+      "source_and_informant_person_identity": true,
+      "concurrent_temporal_cycle_prevention": true,
+      "concurrent_causal_cycle_prevention": true,
+      "schedule_verification_partition_reconciliation": true,
+      "schedule_verification_parent_partition_routing": true,
+      "intake_source_and_acquisition_channel_alignment": true,
+      "normalized_user_supplied_account_bootstrap": true,
+      "witness_and_subject_viewpoint_provenance": true,
+      "source_lineage_graph_and_independence_assessment": true,
+      "permissioned_evidence_intake_api": true,
+      "evidence_intake_retry_idempotency": true,
+      "canonical_fact_registry_identity_mapping": true,
+      "canonical_context_fact_source_links": true
+    },
+    "production_migration_status": "NOT_EXECUTED",
+    "terminal_runtime_integration_status": "NOT_EXECUTED",
+    "note": "CI runs 47518314640 (push) and 47518316736 (pull request) on commit a65418aff3cb333cbb1f40981c4f6c04bb9e71e4 applied migrations 001–046 on PostgreSQL 16 + pgvector; 398 tests passed, 0 failed, 1 warning. Migrations 044–045 add witness/source-independence provenance and source-lineage graph; migration 046 adds stable canonical FACT-* identity mapping. Evidence intake API integration and bootstrap idempotency passed. CI validates only ephemeral PostgreSQL; production migration and Terminal/AstrBot runtime integration remain NOT_EXECUTED.",
+    "latest_code_commit": "4d33e1fc39ab48c4524b6f72b028908bf0d9cf0c",
+    "automated_test_execution": "CI_EXECUTED_SUCCESS",
+    "validated_for_latest_migrations": true,
+    "static_contract_test": "EXECUTED_PASS",
+    "static_contract_test_path": "tests/test_life_history_database_semantics_contract.py",
+    "latest_ci_pr_run_id": 47518316736
+  },
+  "current_execution_snapshot": {
+    "recorded_at": "2026-12-05T12:12:40Z",
+    "branch": "feature/shen-xinmo-world-model-cognition",
+    "head": "a65418aff3cb333cbb1f40981c4f6c04bb9e71e4",
+    "stage_progress": {
+      "B00": "COMPLETED",
+      "B01": "IN_PROGRESS",
+      "B01_13": "EVIDENCE_INTAKE_API_AND_CANONICAL_FACT_IDENTITY_COMPLETE_REAL_SCENE_ACQUISITION_PENDING",
+      "B01_14": "CI_PASS_398_0_1",
+      "B01_15": "NOT_STARTED",
+      "B02_TO_B10": "PENDING"
+    },
+    "completed_subtasks": [
+      "完成跨模型家庭事件参与者与接触档案引用审计；外公外婆直接接触仅关联其到访贾村事件，不推断每次春节/暑假均在场。",
+      "建立15种资料入口到规范证据类型、获知渠道、视角和知识持有者的映射，并与PostgreSQL source_kind/acquisition_channel对齐，保留旧值兼容。",
+      "新增迁移042修复历史SCHEDULE验证记录分区回填与存储计量；新增迁移043对齐规范资料入口枚举。",
+      "新增迁移044区分告知者与原始见证者，补充主体见证角色和来源独立性字段。",
+      "新增迁移045建立来源谱系图，区分复制、引用、转述、同一见证人重复陈述，避免重复证据被误计为独立来源。",
+      "实现并注册受权限控制的POST /v1/life-history/evidence/intake，支持来源、获知、事件/事实链接、来源谱系、幂等重试和审计记录。",
+      "新增迁移046建立稳定FACT-*身份映射；23条事件事实映射到timeline_events，3条上下文事实映射到独立facts记录。",
+      "bootstrap为3条上下文事实建立PROJECT/PROJECT_INGESTION来源采集记录和事实来源链接；bootstrap二次运行不重复创建。",
+      "补充规范事实身份、证据入口、来源独立性、见证视角、重试幂等和数据库集成测试。"
+    ],
+    "validation": {
+      "push_run_id": 47518314640,
+      "pull_request_run_id": 47518316736,
+      "passed": 398,
+      "failed": 0,
+      "warning_count": 1,
+      "migrations_applied_in_ephemeral_ci": "001–046",
+      "python_compile": true,
+      "postgres_integration": true
+    },
+    "verified_inventory": {
+      "experience_ledger_events": 23,
+      "canonical_facts": 26,
+      "canonical_fact_database_mappings": 26,
+      "canonical_event_targets": 23,
+      "canonical_context_fact_targets": 3,
+      "canonical_context_source_links": 3,
+      "canonical_context_acquisitions": 3,
+      "total_bootstrapped_memory_acquisitions": 33,
+      "age_0_5_confirmed_dated_events": 1,
+      "age_0_5_confirmed_family_context_anchors": 6,
+      "age_0_5_confirmed_unperiodized_context_anchors": 4,
+      "age_0_5_personal_scene_memories": 0,
+      "age_0_5_unknown_track_cells": 54,
+      "family_person_nodes": 54,
+      "family_relationship_edges": 98,
+      "family_event_records": 4
+    },
+    "unresolved": [
+      "B01.13仍需新增真实来源资料与逐条原子主张；目前没有新增任何0–5岁具体个人场景记忆。",
+      "0–5岁具体年份、亲属真实姓名、拜年顺序、探亲次数/路线、酒席类型和单次场景仍未知。",
+      "来源谱系与原始见证人信息目前只在字段/入口层可表达，真实人物与独立来源仍需实际证据后录入。",
+      "B01.15尚未执行Terminal/AstrBot运行时接入验收。",
+      "生产数据库迁移未执行；CI仅验证临时PostgreSQL数据库。"
+    ],
+    "next_step": "继续审计证据入口的来源谱系持久化、canonical FACT映射与bootstrap重复执行边界；随后检查0–5岁阶段资料是否可以按已有事实拆成原子主张，但不制造未获证实的场景。"
+  },
+  "execution_journal": [
+    {
+      "date": "2026-12-05",
+      "commit": "9082353c5e80aa81c8e2840368a0f33e76339d53",
+      "result": "CROSS_MODEL_AUDIT_AND_PROVENANCE_NORMALIZATION_COMPLETE; SCHEDULE_PARTITION_BACKFILL_FIX_CI_VERIFIED",
+      "ci": {
+        "push_run_id": 47515325759,
+        "pr_run_id": 47515330557,
+        "passed": 379,
+        "failed": 0,
+        "warnings": 1
+      },
+      "remaining": [
+        "B01.13真实资料采集",
+        "B01.15运行时/生产验收"
+      ],
+      "production_migration": "NOT_EXECUTED"
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "04db1ddbd87991e18e8c815df7add72632c359f4",
+      "result": "INTAKE_PROVENANCE_STORAGE_AND_BOOTSTRAP_ALIGNMENT_CI_VERIFIED",
+      "ci": {
+        "push_run_id": 47516079357,
+        "pr_run_id": 47516083100,
+        "passed": 383,
+        "failed": 0,
+        "warnings": 1,
+        "migrations": "001–043"
+      },
+      "production_migration": "NOT_EXECUTED",
+      "note": "Formal evidence intake API remains unimplemented; no new personal scene memories were invented."
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "a65418aff3cb333cbb1f40981c4f6c04bb9e71e4",
+      "result": "EVIDENCE_INTAKE_API_CANONICAL_FACT_IDENTITY_AND_SOURCE_LINEAGE_CI_VERIFIED",
+      "ci": {
+        "push_run_id": 47518314640,
+        "pr_run_id": 47518316736,
+        "passed": 398,
+        "failed": 0,
+        "warnings": 1,
+        "migrations": "001–046"
+      },
+      "production_migration": "NOT_EXECUTED",
+      "note": "Stable canonical FACT-* references now resolve to timeline event or structured context fact targets; 3 context facts have separate source acquisitions and fact-source links."
+    }
+  ]
+}

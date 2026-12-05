@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 4,
   "record_kind": "FAMILY_AND_VILLAGE_KINSHIP_CAPTURE_MODEL",
   "subject": "沈心沫",
   "purpose": "建立三代直系、父系/母系旁系、姻亲与村庄社会关系的可审计关系图；空节点是待采集位置，不代表亲属不存在。",
@@ -128,8 +128,15 @@
       "relation_type",
       "lineage_side",
       "generation_offset",
+      "valid_time",
+      "recorded_time",
+      "frequency",
+      "contact_context",
       "verification",
       "source_ref",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
       "visibility"
     ],
     "relation_types": [
@@ -144,7 +151,15 @@
       "IN_LAW",
       "VILLAGE_KIN",
       "NEIGHBOR",
-      "GODPARENT_OR_SOCIAL_KIN"
+      "GODPARENT_OR_SOCIAL_KIN",
+      "CAREGIVER_OF",
+      "CO_RESIDENT_WITH",
+      "REGULAR_CONTACT_WITH",
+      "OCCASIONAL_CONTACT_WITH",
+      "MET_AT_EVENT",
+      "SOCIAL_FRIEND_OF",
+      "SCHOOLMATE_OF",
+      "PLAYMATE_OF"
     ],
     "rules": [
       "血缘、姻亲、邻里和社会性亲属必须分开建边。",
@@ -152,8 +167,22 @@
       "称谓不等于已解析的具体人物；先记录称谓，再补姓名和关系边。",
       "独生女是已确认信息，不得创建兄弟姐妹实体。",
       "亲属姓名、出生信息、住址和私人事件不得推测；敏感细节按最小必要原则保存。",
-      "用户修正亲属关系时追加修订，旧关系标记SUPERSEDED或DISPUTED，不直接删除。"
-    ]
+      "用户修正亲属关系时追加修订，旧关系标记SUPERSEDED或DISPUTED，不直接删除。",
+      "血缘边只表达亲属身份，不自动代表共同居住、照料或亲密程度；后者必须使用独立关系边。",
+      "照料关系、同住关系、探访/联系关系、玩伴/朋友关系分别建边，允许同一对人物同时存在多种边。",
+      "关系边必须支持valid_time与recorded_time双时间；回忆晚于关系发生时不得覆盖事件时间。",
+      "频率和亲疏程度不能由亲属称谓、同村身份或一次见面推断。",
+      "边的from_entity和to_entity必须引用已解析实体；未知人物先保留称谓采集记录，不创建虚构实体。",
+      "关系变化以新边或边状态修订记录，保留旧边的有效时间与来源，不覆盖历史。"
+    ],
+    "temporal_contract": {
+      "valid_time": "关系/照料/同住/往来的实际有效时间，与录入时间分开。",
+      "recorded_time": "该关系信息被本人或项目获知/记录的时间。",
+      "start_and_end": "允许只知道起点或终点；未知边界必须为空并标记精度UNKNOWN。",
+      "frequency": "仅在来源明确时记录 DAILY/WEEKLY/MONTHLY/OCCASIONAL/ONE_OFF/UNKNOWN，不从关系类型推断。",
+      "contact_context": "同住、探访、电话、节庆见面、共同活动等具体场景；无证据不推断。",
+      "cardinality": "一条关系边连接两个已解析实体；不能把‘祖辈’或‘邻居’泛称直接当作人物实体。"
+    }
   },
   "village_network_capture": [
     "同村同宗但非直系亲属的人",
@@ -177,8 +206,606 @@
     "PARTIAL": "只确认家庭结构或部分成员",
     "SOURCED": "有来源但未由用户确认",
     "USER_CONFIRMED": "用户明确确认",
-    "DISPUTED": "关系版本冲突"
+    "DISPUTED": "关系版本冲突",
+    "NOT_APPLICABLE": "仅在有明确事实证明该关系/事件不适用时使用；不能用来表示尚未查明。",
+    "SUPERSEDED": "旧版本被用户后续修正替代，保留历史记录和替代指针。"
   },
   "initial_graph_status": "PARTIAL",
-  "initial_graph_note": "当前只确认普通家庭、独生女、土家族和家乡；父母、四位祖辈、旁系亲属及村庄亲缘网络尚无可确认姓名和具体关系记录。"
+  "initial_graph_note": "当前只确认普通家庭、独生女、土家族和家乡；父母、四位祖辈、旁系亲属及村庄亲缘网络尚无可确认姓名和具体关系记录。 v2增加节点身份解析、三代亲属槽位、村庄关系类别、家庭事件与称谓采集合同；所有未提供姓名和亲缘数量仍为UNKNOWN。",
+  "entity_contract": {
+    "entity_id": "稳定 UUID；同一自然人跨称谓合并前必须人工确认身份",
+    "canonical_name": "未知时为 null，不用关系称谓冒充姓名",
+    "aliases": [
+      "乳名",
+      "学名",
+      "婚后称谓",
+      "方言称呼",
+      "家中排行称呼"
+    ],
+    "identity_resolution": [
+      "姓名相同不代表同一人",
+      "称谓相同不代表同一人",
+      "未确认身份时保留独立候选，不合并节点",
+      "同一人可能有多个称谓；只有存在交叉证据时才建立alias映射。",
+      "只有称谓而没有身份解析依据时，保留称谓记录，不创建可被误认为真实人物的实体。",
+      "人物实体的存在状态、姓名状态、关系状态分开维护；姓名未知不等于人物不存在。"
+    ],
+    "privacy_fields": [
+      "出生日期",
+      "联系方式",
+      "住址",
+      "健康",
+      "财务",
+      "家庭冲突"
+    ],
+    "required_provenance": [
+      "verification",
+      "source_ref",
+      "recorded_at",
+      "recorded_by",
+      "revision",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "visibility"
+    ],
+    "visibility_default": "PRIVATE",
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "INFERENCE"
+    ]
+  },
+  "family_slot_catalog": [
+    {
+      "slot_id": "SELF",
+      "relation": "本人",
+      "lineage_side": "SELF",
+      "existence_status": "USER_CONFIRMED",
+      "name_status": "USER_CONFIRMED",
+      "cardinality": "1"
+    },
+    {
+      "slot_id": "FATHER",
+      "relation": "父亲",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "MOTHER",
+      "relation": "母亲",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "PATERNAL_GRANDFATHER",
+      "relation": "祖父",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "PATERNAL_GRANDMOTHER",
+      "relation": "祖母",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "MATERNAL_GRANDFATHER",
+      "relation": "外祖父",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "MATERNAL_GRANDMOTHER",
+      "relation": "外祖母",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "0_OR_1"
+    },
+    {
+      "slot_id": "SIBLINGS",
+      "relation": "兄弟姐妹",
+      "lineage_side": "NUCLEAR_FAMILY",
+      "existence_status": "NOT_APPLICABLE",
+      "name_status": "NOT_APPLICABLE",
+      "cardinality": "0",
+      "evidence_ref": "conversation:2026-12-04",
+      "note": "独生女为用户确认事实"
+    },
+    {
+      "slot_id": "PATERNAL_AUNTS_UNCLES",
+      "relation": "伯父叔父姑母",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    },
+    {
+      "slot_id": "MATERNAL_AUNTS_UNCLES",
+      "relation": "舅舅姨妈",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    },
+    {
+      "slot_id": "PATERNAL_COUSINS",
+      "relation": "堂兄弟姐妹",
+      "lineage_side": "PATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    },
+    {
+      "slot_id": "MATERNAL_COUSINS",
+      "relation": "表兄弟姐妹",
+      "lineage_side": "MATERNAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    },
+    {
+      "slot_id": "SPOUSE",
+      "relation": "丈夫",
+      "lineage_side": "AFFINAL",
+      "existence_status": "USER_CONFIRMED",
+      "name_status": "USER_CONFIRMED",
+      "cardinality": "1",
+      "canonical_name": "墨辞烟"
+    },
+    {
+      "slot_id": "SPOUSE_PARENTS",
+      "relation": "公公婆婆",
+      "lineage_side": "AFFINAL",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "cardinality": "UNKNOWN"
+    }
+  ],
+  "village_person_categories": [
+    {
+      "category": "NEIGHBOR",
+      "meaning": "邻居及相邻家庭",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "CHILDHOOD_PLAYMATE",
+      "meaning": "童年玩伴",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "SAME_VILLAGE_KIN",
+      "meaning": "同村亲戚或同宗亲缘",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "FREQUENT_VISITOR",
+      "meaning": "经常串门、互相帮忙的人家",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "FESTIVAL_CONTACT",
+      "meaning": "节庆、赶集、红白事中往来的人",
+      "status": "UNKNOWN"
+    },
+    {
+      "category": "SCHOOL_ROUTE_CONTACT",
+      "meaning": "上学路上或同路的熟人",
+      "status": "UNKNOWN"
+    }
+  ],
+  "family_event_record_contract": {
+    "required": [
+      "event_id",
+      "event_type",
+      "time_precision",
+      "time_anchor",
+      "participants",
+      "location_ref",
+      "description",
+      "verification",
+      "source_ref",
+      "visibility"
+    ],
+    "optional": [
+      "first_person_recollection",
+      "sensory_details",
+      "family_role_context",
+      "emotional_context",
+      "before_after",
+      "artifacts",
+      "related_event_ids"
+    ],
+    "event_types": [
+      "BIRTH_AND_CARE",
+      "HOUSEHOLD_CHANGE",
+      "FAMILY_GATHERING",
+      "FESTIVAL",
+      "KINSHIP_VISIT",
+      "HELP_AND_SUPPORT",
+      "DISAGREEMENT_AND_RECONCILIATION",
+      "ELDER_STORY",
+      "WORK_AND_LIVELIHOOD",
+      "MARRIAGE_AND_AFFINITY"
+    ],
+    "rules": [
+      "不得从民族、籍贯或普通家庭推断具体家庭仪式和生活条件",
+      "亲属关系与亲疏程度分开记录",
+      "某次探亲不能推断为固定往来习惯",
+      "家族故事须标记讲述者，不将转述冒充亲历",
+      "无联系、失联、去世、关系疏远必须有明确证据，不可用UNKNOWN替代"
+    ]
+  },
+  "kinship_term_capture": {
+    "fields": [
+      "原始称呼",
+      "普通话对应称谓",
+      "方言/土家语表达",
+      "称呼对象",
+      "使用者",
+      "使用场景",
+      "是否因排行/年龄变化",
+      "source_ref",
+      "verification"
+    ],
+    "status": "UNKNOWN",
+    "note": "贾村地域与土家族身份已确认，但具体方言词汇、亲属称呼和本人使用方式未知。"
+  },
+  "pre_primary_family_capture": {
+    "period": "2001-05-20/2007-05-19",
+    "matrix_ref": "seed/life_history/stages/pre_primary_capture_matrix.json",
+    "known_facts": [
+      {
+        "fact": "普通家庭",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "time_precision": "UNKNOWN"
+      },
+      {
+        "fact": "独生女",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "time_precision": "UNKNOWN"
+      },
+      {
+        "fact": "出生/成长地为贵州省铜仁市德江县复兴镇贾村村",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-04",
+        "time_precision": "UNKNOWN"
+      }
+    ],
+    "unknown_dimensions": [
+      "父母姓名、年龄、职业及实际照料分工",
+      "四位祖辈身份、姓名、是否健在、接触频率及照料情况",
+      "父系/母系旁系亲属数量、身份及来往",
+      "0–5岁家庭成员是否同住及居住变化",
+      "童年房屋结构、个人空间与村内具体活动地点",
+      "邻居、玩伴、同宗亲缘及家庭往来",
+      "家庭语言、方言词汇和实际使用场景",
+      "家庭收入来源、劳动分工与家庭重大事件"
+    ],
+    "interpretation_rules": [
+      "普通家庭不代表收入水平、住房条件、父母职业或家庭氛围。",
+      "独生女只确认没有兄弟姐妹，不代表没有堂表亲或其他共同生活成员。",
+      "出生/成长地不证明0–5岁每一天都居住在同一处。",
+      "亲属槽位UNKNOWN不表示该亲属不存在，只表示身份和关系未核实。"
+    ],
+    "status": "PARTIAL_CONTEXT_ONLY_NO_NAMED_RELATIVES_CONFIRMED",
+    "relationship_dimensions": [
+      {
+        "dimension": "biological_kinship",
+        "meaning": "血缘亲属身份",
+        "status": "PARTIAL",
+        "fact_refs": [
+          "confirmed_context.only_child"
+        ]
+      },
+      {
+        "dimension": "caregiving",
+        "meaning": "谁在何时承担何种照料",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      },
+      {
+        "dimension": "co_residence",
+        "meaning": "谁在何时与沈心沫共同居住",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      },
+      {
+        "dimension": "contact_frequency",
+        "meaning": "亲属/邻里往来频率与场景",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      },
+      {
+        "dimension": "emotional_closeness",
+        "meaning": "关系亲疏与情感互动",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      },
+      {
+        "dimension": "village_social_ties",
+        "meaning": "邻居、玩伴、同宗及互助关系",
+        "status": "UNKNOWN",
+        "fact_refs": []
+      }
+    ],
+    "relationship_rules": [
+      "独生女只说明没有兄弟姐妹；堂表亲、旁系亲属、邻居及共同居住者仍需独立确认。",
+      "父母身份不等于主要照料者；照料者与生物学亲属分别记录。",
+      "亲属存在不等于曾共同居住；共同居住不等于主要照料。",
+      "同村不等于亲戚、邻居或朋友；每种关系都需单独来源。",
+      "关系时间未知时不得把当前关系倒推到0–5岁。"
+    ],
+    "identity_resolution_status": "NO_CONFIRMED_RELATIVES_NAMED_OR_RESOLVED",
+    "childhood_person_entities": [],
+    "childhood_relationship_edges": [],
+    "evidence_refs": [
+      "FAM-EVD-003",
+      "FAM-EVD-004",
+      "FAM-EVD-005",
+      "FAM-EVD-006"
+    ],
+    "rules_v4": [
+      "成年阶段配偶关系不代表0–5岁曾经相识或接触；不得向童年投影。",
+      "目前没有可确认姓名的0–5岁亲属或村庄人物实体。",
+      "人物身份未解析前，只能记录关系槽位和待核实问题，不创建人物实体。",
+      "所有童年关系边必须同时具备已解析人物两端、童年有效时间和证据引用。"
+    ]
+  },
+  "entity_registry_contract": {
+    "entity_id_format": "FAM-PER-*；稳定且不承载姓名/关系语义。",
+    "required": [
+      "entity_id",
+      "canonical_name",
+      "entity_status",
+      "identity_status",
+      "evidence_refs",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "visibility"
+    ],
+    "identity_rules": [
+      "只有身份已确认的人物才能进入person_entities；未知称谓和关系槽不生成实体。",
+      "同名、同称谓不构成同一人证据；合并必须有交叉证据并保留resolution_record。",
+      "人物存在、姓名已知、亲属关系成立、曾在0–5岁接触是四个独立判断。",
+      "仅确认成年阶段配偶身份，不得将配偶实体或关系边投影为0–5岁童年人物。",
+      "亲属槽位的UNKNOWN不代表不存在；只有明确证据才可改为NOT_APPLICABLE或ABSENT_CONFIRMED。"
+    ],
+    "person_entities": [
+      {
+        "entity_id": "FAM-PER-001",
+        "canonical_name": "沈心沫",
+        "entity_status": "CONFIRMED",
+        "identity_status": "USER_CONFIRMED",
+        "role": "SUBJECT",
+        "evidence_refs": [
+          "FAM-EVD-001"
+        ],
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "visibility": "PRIVATE"
+      },
+      {
+        "entity_id": "FAM-PER-002",
+        "canonical_name": "墨辞烟",
+        "entity_status": "CONFIRMED",
+        "identity_status": "USER_CONFIRMED",
+        "role": "SPOUSE",
+        "evidence_refs": [
+          "FAM-EVD-002"
+        ],
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "visibility": "PRIVATE"
+      }
+    ],
+    "unresolved_person_slots": [
+      "FATHER",
+      "MOTHER",
+      "PATERNAL_GRANDFATHER",
+      "PATERNAL_GRANDMOTHER",
+      "MATERNAL_GRANDFATHER",
+      "MATERNAL_GRANDMOTHER",
+      "PATERNAL_AUNTS_UNCLES",
+      "MATERNAL_AUNTS_UNCLES",
+      "PATERNAL_COUSINS",
+      "MATERNAL_COUSINS",
+      "SPOUSE_PARENTS"
+    ],
+    "unresolved_policy": "以上为待核实关系位置，不代表这些亲属一定存在或不存在；不得创建空姓名人物实体。"
+  },
+  "evidence_registry_contract": {
+    "required": [
+      "evidence_id",
+      "claim_ref",
+      "source_ref",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "subject_witness_role",
+      "acquired_at",
+      "event_time_ref",
+      "verification",
+      "confidence",
+      "visibility"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "INFERENCE",
+      "USER_SUPPLIED_ACCOUNT"
+    ],
+    "rules": [
+      "用户提供项目人物设定时，knowledge_holder=PROJECT、acquisition_channel=USER_SUPPLIED_ACCOUNT；不能标记为主体本人回忆。",
+      "同一事实多来源必须有多条evidence记录，不覆盖来源。",
+      "acquired_at记录系统获知时间；event_time_ref指向事实时间，不可混用。",
+      "subject_witness_role=UNKNOWN时，不推断主体是否亲历。",
+      "网页、阅读、公开记录、朋友转述、家人转述各自独立标记。"
+    ],
+    "evidence_records": [
+      {
+        "evidence_id": "FAM-EVD-001",
+        "claim_ref": "FAM-PER-001",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-002",
+        "claim_ref": "FAM-PER-002",
+        "source_ref": "conversation:2026-12-05",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-05",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-003",
+        "claim_ref": "FACT-CONTEXT-003",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-004",
+        "claim_ref": "FACT-CONTEXT-001",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-005",
+        "claim_ref": "FACT-CONTEXT-002",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-006",
+        "claim_ref": "FACT-EXP-011",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      }
+    ]
+  },
+  "relationship_instance_registry": {
+    "required": [
+      "edge_id",
+      "from_entity",
+      "to_entity",
+      "relation_type",
+      "valid_time",
+      "recorded_time",
+      "evidence_refs",
+      "verification",
+      "visibility"
+    ],
+    "records": [
+      {
+        "edge_id": "FAM-EDGE-001",
+        "from_entity": "FAM-PER-001",
+        "to_entity": "FAM-PER-002",
+        "relation_type": "SPOUSE",
+        "lineage_side": "AFFINAL",
+        "valid_time": {
+          "precision": "AGE_RANGE",
+          "age_year": 25,
+          "start": null,
+          "end": null
+        },
+        "recorded_time": {
+          "precision": "DAY",
+          "date": "2026-12-05"
+        },
+        "frequency": "UNKNOWN",
+        "contact_context": "UNKNOWN",
+        "evidence_refs": [
+          "FAM-EVD-002"
+        ],
+        "verification": "USER_CONFIRMED",
+        "visibility": "PRIVATE",
+        "stage_projection": "AGE_25_ONLY"
+      }
+    ],
+    "rules": [
+      "SPOUSE边属于25岁关系里程碑，不进入0–5岁人物互动图。",
+      "除已确认的主体与配偶外，未知亲属不生成person entity或relationship edge。",
+      "每条关系边必须有两端实体和至少一条证据；无来源的边禁止入库。"
+    ]
+  }
 }

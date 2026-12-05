@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from typing import Annotated
 from uuid import UUID, uuid4
 
@@ -357,4 +358,265 @@ async def upsert_period_coverage(
         "event_ids": [str(item) for item in row["event_ids"]],
         "review_note": row["review_note"],
         "updated_at": row["updated_at"].isoformat(),
+    }
+
+
+@router.get("/calendar/{owner_entity_id}")
+async def get_daily_calendar(
+    owner_entity_id: UUID,
+    start_date: date,
+    end_date: date,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
+) -> dict:
+    """Return daily calendar rows with source-backed observances and linked personal events."""
+    _require_private_read(principal)
+    require_domain_scope(principal, "read", "life_history")
+    if end_date < start_date:
+        raise HTTPException(status_code=422, detail="invalid_calendar_date_range")
+    if (end_date - start_date).days > 365:
+        raise HTTPException(status_code=422, detail="calendar_range_exceeds_366_days")
+
+    async with database.connection() as conn:
+        exists = await conn.fetchval(
+            "SELECT EXISTS(SELECT 1 FROM entities WHERE id = $1 AND deleted_at IS NULL)",
+            owner_entity_id,
+        )
+        if not exists:
+            raise HTTPException(status_code=404, detail="owner_entity_not_found")
+        rows = await conn.fetch(
+            """
+            SELECT d.calendar_date, d.day_order, d.age_year, d.age_month_index,
+                   d.day_of_week, d.calendar_context,
+                   CASE
+                       WHEN EXISTS (
+                           SELECT 1 FROM life_history_day_event_links l
+                           JOIN timeline_events e ON e.id = l.timeline_event_id
+                           WHERE l.calendar_day_id = d.id
+                             AND e.verification = 'CONFIRMED_BY_USER'
+                       ) THEN 'USER_CONFIRMED'
+                       WHEN EXISTS (
+                           SELECT 1 FROM life_history_day_event_links l
+                           WHERE l.calendar_day_id = d.id
+                       ) THEN 'HAS_CANDIDATE'
+                       ELSE d.personal_memory_status
+                   END AS personal_memory_status,
+                   COALESCE((
+                       SELECT jsonb_agg(jsonb_build_object(
+                           'calendar_code', cp.calendar_code,
+                           'region_code', cp.region_code,
+                           'institution', cp.institution,
+                           'period_kind', cp.period_kind,
+                           'title', cp.title,
+                           'start_date', cp.start_date,
+                           'end_date', cp.end_date,
+                           'official_status', cp.official_status,
+                           'source_ref', cp.source_ref,
+                           'source_url', cp.source_url,
+                           'participation_status', dp.participation_status,
+                           'evidence_refs', dp.evidence_refs
+                       ) ORDER BY cp.start_date, cp.title)
+                       FROM life_history_calendar_day_periods dp
+                       JOIN life_history_calendar_periods cp ON cp.id = dp.calendar_period_id
+                       WHERE dp.calendar_day_id = d.id
+                   ), '[]'::jsonb) AS calendar_periods,
+                   COALESCE((
+                       SELECT jsonb_agg(jsonb_build_object(
+                           'event_id', e.id,
+                           'title', e.title,
+                           'narrative', e.narrative,
+                           'precision', e.precision,
+                           'start_at', e.start_at,
+                           'end_at', e.end_at,
+                           'time_label', e.time_label,
+                           'time_zone', e.time_zone,
+                           'time_source', e.time_source,
+                           'time_confidence', e.time_confidence,
+                           'location_label', e.location_label,
+                           'location_precision', e.location_precision,
+                           'link_role', l.link_role,
+                           'time_precision', l.time_precision,
+                           'verification', e.verification,
+                           'source_ref', e.source_ref,
+                           'confirmed_anchor_ids', COALESCE(e.details->'confirmed_anchor_ids', '[]'::jsonb),
+                           'event_kind', e.details->>'event_kind',
+                           'component_event_ids', COALESCE(e.details->'component_event_ids', '[]'::jsonb),
+                           'seed_relation_edges', COALESCE(e.details->'event_relation_edges', '[]'::jsonb),
+                           'time_bounds', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'bound_kind', tb.bound_kind,
+                                   'earliest_at', tb.earliest_at,
+                                   'latest_at', tb.latest_at,
+                                   'precision', tb.precision,
+                                   'expression', tb.expression,
+                                   'verification', tb.verification,
+                                   'source_refs', tb.source_refs
+                               ) ORDER BY tb.bound_kind)
+                               FROM life_history_event_time_bounds tb
+                               WHERE tb.event_id = e.id
+                           ), '[]'::jsonb),
+                           'people', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'person_id', p.id,
+                                   'name', p.canonical_name,
+                                   'role', ep.role,
+                                   'role_label', ep.role_label,
+                                   'involvement', ep.involvement,
+                                   'is_primary', ep.is_primary,
+                                   'verification', ep.verification
+                               ) ORDER BY ep.is_primary DESC, p.canonical_name)
+                               FROM life_history_event_people ep
+                               JOIN entities p ON p.id = ep.person_entity_id
+                               WHERE ep.event_id = e.id
+                           ), '[]'::jsonb),
+                           'memory_sources', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'acquisition_id', ma.id,
+                                   'channel', ma.acquisition_channel,
+                                   'perspective', ma.perspective,
+                                   'knowledge_holder', ma.knowledge_holder,
+                                   'acquisition_context', ma.acquisition_context,
+                                   'knowledge_holder_note', ma.knowledge_holder_note,
+                                   'learned_at', ma.learned_at,
+                                   'informant_id', ma.informant_entity_id,
+                                   'informant_name', informant.canonical_name,
+                                   'informant_role', ma.informant_role,
+                                   'source_contributor_id', ks.source_entity_id,
+                                   'source_contributor_name', source_author.canonical_name,
+                                   'source_kind', ks.source_kind,
+                                   'source_name', ks.display_name,
+                                   'source_uri', ks.canonical_uri,
+                                   'publisher', ks.publisher,
+                                   'author_label', ks.author_label,
+                                   'source_date', ks.source_date,
+                                   'accessed_at', ks.accessed_at,
+                                   'content_hash', ks.content_hash,
+                                   'source_metadata', ks.source_metadata,
+                                   'reliability_band', ks.reliability_band,
+                                   'support_role', esl.support_role,
+                                   'claim_scope', esl.claim_scope,
+                                   'verification', ma.verification,
+                                   'confidence', ma.confidence
+                               ) ORDER BY ma.learned_at NULLS LAST, ks.display_name)
+                               FROM life_history_event_source_links esl
+                               JOIN life_history_memory_acquisitions ma ON ma.id = esl.acquisition_id
+                               JOIN life_history_knowledge_sources ks ON ks.id = ma.source_id
+                               LEFT JOIN entities informant ON informant.id = ma.informant_entity_id
+                               LEFT JOIN entities source_author ON source_author.id = ks.source_entity_id
+                               WHERE esl.event_id = e.id
+                           ), '[]'::jsonb),
+                           'causal_links', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'related_event_id', related.id,
+                                   'related_title', related.title,
+                                   'relation_type', c.relation_type,
+                                   'causal_strength', c.causal_strength,
+                                   'explanation', c.explanation,
+                                   'verification', c.verification
+                               ) ORDER BY related.start_at NULLS LAST, related.title)
+                               FROM life_history_event_causality c
+                               JOIN timeline_events related
+                                 ON related.id = CASE WHEN c.cause_event_id=e.id THEN c.effect_event_id ELSE c.cause_event_id END
+                               WHERE c.cause_event_id=e.id OR c.effect_event_id=e.id
+                           ), '[]'::jsonb)
+                       ) ORDER BY e.start_at NULLS LAST, e.title)
+                       FROM life_history_day_event_links l
+                       JOIN timeline_events e ON e.id = l.timeline_event_id
+                       WHERE l.calendar_day_id = d.id
+                   ), '[]'::jsonb) AS events,
+                   COALESCE((
+                       SELECT jsonb_agg(jsonb_build_object(
+                           'segment_id', a.id,
+                           'thread_id', t.id,
+                           'thread_key', t.thread_key,
+                           'thread_title', t.title,
+                           'thread_status', t.status,
+                           'sequence_no', s.sequence_no,
+                           'segment_kind', a.segment_kind,
+                           'action', a.action,
+                           'started_at', a.started_at,
+                           'ended_at', a.ended_at,
+                           'segment_status', a.segment_status,
+                           'interruption_reason', a.interruption_reason,
+                           'resumes_segment_id', a.resumes_segment_id,
+                           'parallel_group_key', a.parallel_group_key,
+                           'event_id', a.event_id,
+                           'participants', a.participants,
+                           'verification', a.verification,
+                           'source_refs', a.source_refs,
+                           'affected_threads', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'thread_id', linked.id,
+                                   'thread_key', linked.thread_key,
+                                   'title', linked.title,
+                                   'relation_role', bridge.relation_role,
+                                   'contribution', bridge.contribution,
+                                   'resulting_status', bridge.resulting_status
+                               ) ORDER BY linked.thread_key)
+                               FROM life_history_activity_segment_threads bridge
+                               JOIN life_history_threads linked ON linked.id = bridge.thread_id
+                               WHERE bridge.activity_segment_id = a.id
+                           ), '[]'::jsonb)
+                       ) ORDER BY s.sequence_no)
+                       FROM life_history_daily_activity_stream s
+                       JOIN life_history_activity_segments a ON a.id = s.activity_segment_id
+                       JOIN life_history_threads t ON t.id = a.thread_id
+                       WHERE s.owner_entity_id = d.owner_entity_id
+                         AND s.calendar_date = d.calendar_date
+                   ), '[]'::jsonb) AS activities,
+                   COALESCE((
+                       SELECT jsonb_agg(jsonb_build_object(
+                           'thread_id', t.id,
+                           'thread_key', t.thread_key,
+                           'title', t.title,
+                           'goal', t.goal,
+                           'status', COALESCE(u.status_after, t.status),
+                           'blocking_reason', t.blocking_reason,
+                           'next_action', COALESCE(u.next_action, t.next_action),
+                           'last_update_sequence', u.sequence_no,
+                           'last_progress', u.progress
+                       ) ORDER BY t.started_at NULLS LAST, t.thread_key)
+                       FROM life_history_threads t
+                       LEFT JOIN LATERAL (
+                           SELECT x.status_after, x.next_action, x.sequence_no, x.progress
+                           FROM life_history_thread_updates x
+                           WHERE x.thread_id = t.id
+                             AND x.calendar_date <= d.calendar_date
+                           ORDER BY x.calendar_date DESC, x.sequence_no DESC
+                           LIMIT 1
+                       ) u ON TRUE
+                       WHERE t.owner_entity_id = d.owner_entity_id
+                         AND COALESCE(u.status_after, 'UNKNOWN') IN ('ACTIVE','BLOCKED','PAUSED','UNKNOWN')
+                         AND (t.started_at IS NULL OR t.started_at <= d.calendar_date)
+                   ), '[]'::jsonb) AS open_threads
+            FROM life_history_calendar_days d
+            WHERE d.owner_entity_id = $1
+              AND d.calendar_date BETWEEN $2 AND $3
+            ORDER BY d.calendar_date
+            """,
+            owner_entity_id, start_date, end_date,
+        )
+
+    def decode_json(value):
+        return json.loads(value) if isinstance(value, str) else value
+
+    return {
+        "owner_entity_id": str(owner_entity_id),
+        "start_date": start_date.isoformat(),
+        "end_date": end_date.isoformat(),
+        "days": [
+            {
+                "date": row["calendar_date"].isoformat(),
+                "day_order": row["day_order"],
+                "age_year": row["age_year"],
+                "age_month_index": row["age_month_index"],
+                "day_of_week": row["day_of_week"],
+                "calendar_context": decode_json(row["calendar_context"]),
+                "personal_memory_status": row["personal_memory_status"],
+                "calendar_periods": decode_json(row["calendar_periods"]),
+                "events": decode_json(row["events"]),
+                "activities": decode_json(row["activities"]),
+                "open_threads": decode_json(row["open_threads"]),
+            }
+            for row in rows
+        ],
     }

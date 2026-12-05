@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_EVENT_DEDUP_AND_COMPOSITION_MAP",
+  "subject": "沈心沫",
+  "source_ledger": "seed/life_history/shen_xinmo_experience_ledger.json",
+  "policy": "仅在语义确认为同一事实或明确的摘要—子事件关系时建立去重/包含边；主题相近、时间相邻或共同参与者相同均不足以合并。",
+  "groups": [
+    {
+      "group_id": "DG-001-RETURN-MARRIAGE",
+      "relation": "COMPOSITE_CONTAINS",
+      "summary_event_id": "EXP-008",
+      "canonical_event_ids": [
+        "EXP-015",
+        "EXP-016"
+      ],
+      "counting_rule": "EXP-008只作为回国+结婚的聚合摘要，不作为第三个独立事件；EXP-015与EXP-016分别计数。",
+      "evidence": "三条记录均指向同一用户确认的25岁回国及婚姻关系锚点；EXP-015明确回国，EXP-016明确结婚。",
+      "confidence": "HIGH"
+    },
+    {
+      "group_id": "DG-002-EDUCATION-DIVERGENCE",
+      "relation": "RELATED_NOT_DUPLICATE",
+      "event_ids": [
+        "EXP-003",
+        "EXP-013",
+        "EXP-014"
+      ],
+      "counting_rule": "EXP-003是初中毕业后升学分流里程碑；EXP-013和EXP-014分别是初中、高中就读阶段，不互相合并。",
+      "evidence": "事件语义分别为学校阶段与升学转换。",
+      "confidence": "HIGH"
+    },
+    {
+      "group_id": "DG-003-ACADEMIC-PERFORMANCE",
+      "relation": "CROSS_CUTTING_ATTRIBUTE_NOT_DUPLICATE",
+      "attribute_event_id": "EXP-009",
+      "related_stage_ids": [
+        "EXP-012",
+        "EXP-013",
+        "EXP-014",
+        "EXP-004"
+      ],
+      "counting_rule": "EXP-009是跨求学阶段的成绩表现属性，不与各校就读阶段合并；不得复制为每学期具体成绩。",
+      "evidence": "原记录只确认求学阶段成绩很好，没有具体学期、分数或排名。",
+      "confidence": "HIGH"
+    },
+    {
+      "group_id": "DG-004-RELATIONSHIP-READING",
+      "relation": "RELATED_NOT_DUPLICATE",
+      "event_ids": [
+        "EXP-001",
+        "EXP-002"
+      ],
+      "counting_rule": "青梅竹马关系与共同阅读活动相互关联但不是同一事实。",
+      "evidence": "关系持续性与共同活动语义不同。",
+      "confidence": "HIGH"
+    },
+    {
+      "group_id": "DG-005-ORG-PRODUCT",
+      "relation": "ORG_PRODUCT_LINK_NOT_DUPLICATE",
+      "event_ids": [
+        "EXP-006",
+        "EXP-007"
+      ],
+      "counting_rule": "集团创立与产品开发是组织和产品项目两个不同事实；不能推断沈心沫承担具体研发职责。",
+      "evidence": "组织身份与产品归属分别记录，产品个人职责未知。",
+      "confidence": "HIGH"
+    }
+  ],
+  "standalone_event_ids": [
+    "EXP-010"
+  ],
+  "unresolved_duplicate_review": [],
+  "safeguards": [
+    "不删除原始记录。",
+    "不因名称相似自动合并。",
+    "未来出现更精确证据时新增版本/链接，不静默改写既有事实。",
+    "跨模型来源记录通过cross_model_source_mappings映射，不得把同一FAM-EVT与EXP事件重复计数。",
+    "年龄范围未确认的童年事件不得被映射到B01或0—5岁年龄槽。"
+  ],
+  "cross_model_source_mappings": [
+    {
+      "source_event_id": "FAM-EVT-001",
+      "canonical_experience_event_refs": [
+        "EXP-019",
+        "EXP-020"
+      ],
+      "mapping_type": "SPLIT_COMPOSITE_SOURCE",
+      "counting_rule": "FAM-EVT-001是父母春节返家与带沈心沫拜年的复合来源记录；EXP-019和EXP-020分别承载两个原子事实。FAM-EVT-001不作为第三条独立经历计数。"
+    },
+    {
+      "source_event_id": "FAM-EVT-002",
+      "canonical_experience_event_refs": [
+        "EXP-022"
+      ],
+      "mapping_type": "SAME_FACT_ALIAS",
+      "counting_rule": "FAM-EVT-002与EXP-022描述同一暑假探亲背景，只保留一个规范经历计数。"
+    },
+    {
+      "source_event_id": "FAM-EVT-003",
+      "canonical_experience_event_refs": [
+        "EXP-023"
+      ],
+      "mapping_type": "SAME_FACT_ALIAS",
+      "counting_rule": "FAM-EVT-003与EXP-023描述同一外公外婆来访背景，只保留一个规范经历计数。"
+    },
+    {
+      "source_event_id": "FAM-EVT-004",
+      "canonical_experience_event_refs": [
+        "EXP-021"
+      ],
+      "mapping_type": "SAME_FACT_ALIAS",
+      "counting_rule": "FAM-EVT-004与EXP-021描述同一童年酒席背景；年龄范围未知，不得投影到0—5岁。"
+    }
+  ],
+  "standalone_event_semantics": "仅列出不属于复合摘要、关系/属性关联组且作为独立单次事件处理的事件；当前只有有明确日期的出生事件EXP-010。长期属性、学校阶段、关系锚点和0—5岁重复/偶发背景记录不列为单次独立事件。"
+}

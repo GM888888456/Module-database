@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "purpose": "日历数据来源注册表。只登记权威来源与适用范围，不把来源存在误当成节假日数据已导入。",
+  "calendars": [
+    {
+      "calendar_code": "CN_MAINLAND_STATUTORY_HOLIDAYS",
+      "region_code": "CN",
+      "title": "中国大陆法定节假日与调休",
+      "source_policy": "按每个公历年度国务院办公厅正式通知导入；法定节日规则与当年实际放假/调休安排分开保存。",
+      "authoritative_sources": [
+        {
+          "name": "全国年节及纪念日放假办法",
+          "publisher": "中华人民共和国司法部/国家行政法规库",
+          "url": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=741",
+          "use": "核对法定节日类别、天数及历次修订"
+        },
+        {
+          "name": "国务院政策文件库",
+          "publisher": "中国政府网",
+          "url": "https://sousuo.www.gov.cn/zcwjk/policyDocumentLibrary",
+          "use": "逐年查找国务院办公厅节假日安排通知及调休工作日"
+        }
+      ],
+      "known_rule_change_years": [
+        1999,
+        2007,
+        2013,
+        2024
+      ],
+      "import_status": "SOURCE_REGISTERED_DATES_NOT_YET_IMPORTED",
+      "do_not_infer": [
+        "不得用现行假期规则回填历史年份",
+        "不得将法定节日等同于当年连续放假天数",
+        "不得把全国假期等同于学校寒暑假",
+        "不得把假期日历等同于沈心沫实际休假或出行"
+      ]
+    },
+    {
+      "calendar_code": "JP_NATIONAL_HOLIDAYS",
+      "region_code": "JP",
+      "title": "日本国民の祝日",
+      "source_policy": "按内阁府发布的历史CSV逐日导入；法定节日、振替休日、国民の休日区分保存。",
+      "authoritative_sources": [
+        {
+          "name": "国民の祝日について",
+          "publisher": "日本内閣府",
+          "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+          "use": "核对法定节日规则和当前公布日期"
+        },
+        {
+          "name": "国民の祝日历史CSV",
+          "publisher": "日本内閣府",
+          "url": "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
+          "use": "1955年以来的历史节日日期数据"
+        }
+      ],
+      "import_status": "SOURCE_REGISTERED_DATES_NOT_YET_IMPORTED",
+      "do_not_infer": [
+        "不得把日本法定节日视为大学实际停课日",
+        "不得将学校休业期与国民祝日混为一类",
+        "不得把节日日历等同于个人参与"
+      ]
+    },
+    {
+      "calendar_code": "CN_GUIZHOU_SCHOOL_CALENDAR",
+      "region_code": "CN-GZ-TONGREN-DEJIANG",
+      "title": "贵州铜仁德江学校学期与寒暑假",
+      "institution_scope": [
+        "梅子小学",
+        "复兴中学",
+        "铜仁一中"
+      ],
+      "source_policy": "按学校或教育主管部门当学年通知导入；没有可靠校历时保持UNKNOWN。",
+      "import_status": "INSTITUTIONAL_SOURCES_REQUIRED",
+      "do_not_infer": [
+        "不得用全国统一学期模板代替具体学校校历",
+        "不得推算具体开学日、放假日或考试日"
+      ]
+    },
+    {
+      "calendar_code": "JP_OCHANOMIZU_ACADEMIC_CALENDAR",
+      "region_code": "JP-TOKYO",
+      "title": "御茶水女子大学学年、授课期与休业期",
+      "institution_scope": [
+        "御茶水女子大学"
+      ],
+      "source_policy": "按大学官方年度学年历导入，区分授课期间、考试期间、春假、夏假、冬假及校方特别休业。",
+      "import_status": "INSTITUTIONAL_SOURCES_REQUIRED",
+      "do_not_infer": [
+        "不得用日本全国法定节日推算大学停课",
+        "不得在未确认就读年份前绑定具体学年校历"
+      ]
+    },
+    {
+      "calendar_code": "CN_LUNAR_TRADITIONAL_FESTIVALS",
+      "region_code": "CN",
+      "title": "中国农历节日与节气",
+      "source_policy": "农历日期、闰月、节气须使用经核验历法数据；节日日期与法定放假日期分开。",
+      "import_status": "LUNAR_SOURCE_REQUIRED",
+      "do_not_infer": [
+        "不得把春节、中秋、端午等农历节日写成固定公历日期",
+        "不得把传统节日自动标为法定放假天数"
+      ]
+    }
+  ],
+  "provenance_contract": {
+    "required_for_import": [
+      "calendar_code",
+      "region_code",
+      "period_kind",
+      "title",
+      "start_date",
+      "end_date",
+      "official_status",
+      "source_ref"
+    ],
+    "official_status_values": [
+      "UNVERIFIED",
+      "OFFICIAL_SOURCE",
+      "INSTITUTION_SOURCE",
+      "USER_CONFIRMED"
+    ],
+    "personal_participation_default": "UNKNOWN",
+    "rule": "没有来源的日期不得标记为OFFICIAL_SOURCE或INSTITUTION_SOURCE；日历存在不代表个人参加。"
+  }
+}

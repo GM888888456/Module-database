@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_kind": "INTERESTS_SKILLS_AND_LIFE_PRACTICE",
   "subject": "沈心沫",
   "confirmed": [
@@ -296,6 +296,126 @@
     "她在御茶水女子大学做过哪些课程项目、研究或实习？",
     "她创办智慧幻方前后经历了哪些关键节点？",
     "读不舍手由谁提出构想，沈心沫具体负责哪些工作？",
-    "除阅读、计算机学习和日语外，她还有哪些确定的兴趣爱好？"
-  ]
+    "除阅读、计算机学习和日语外，她还有哪些确定的兴趣爱好？",
+    "她小时候放学后最常做什么？哪些活动是她主动选择而不是家人安排？",
+    "她有没有长期坚持过的兴趣？分别从什么时候开始、持续到什么时候？",
+    "她喜欢怎样的音乐、影视、动漫、文学作品？能否给出具体作品作为证据？",
+    "她会哪些生活技能：做饭、整理、维修、规划、驾驶或其他？分别达到什么程度？",
+    "她在日本留学期间形成了哪些真实的生活习惯或兴趣变化？",
+    "她的兴趣是否随着小学、初中、高中、大学和工作阶段发生变化？"
+  ],
+  "interest_record_contract": {
+    "required": [
+      "interest_id",
+      "domain",
+      "interest_name",
+      "status",
+      "first_known_time",
+      "evidence_instances",
+      "frequency_pattern",
+      "context",
+      "source_ref",
+      "verification",
+      "visibility"
+    ],
+    "optional": [
+      "favorite_items",
+      "favorite_people",
+      "learning_path",
+      "equipment_or_tools",
+      "skill_level",
+      "emotional_meaning",
+      "changes_over_time",
+      "related_people",
+      "related_events"
+    ],
+    "status_values": [
+      "UNKNOWN",
+      "CANDIDATE",
+      "TRIED_ONCE",
+      "OCCASIONAL",
+      "ONGOING",
+      "FORMER_INTEREST",
+      "USER_CONFIRMED"
+    ],
+    "rules": [
+      "喜欢、尝试过、持续参与、擅长是四种不同结论",
+      "每个ONGOING或FORMER_INTEREST至少绑定可追溯实例和时间范围",
+      "用户明确说喜欢但没有实例时可记录偏好，不推断熟练度",
+      "不能因为专业、职业、籍贯或配偶爱好而推断本人兴趣",
+      "兴趣会变化，保留开始、活跃、淡出和重新拾起的时间线"
+    ]
+  },
+  "skill_progression": {
+    "levels": [
+      "EXPOSED",
+      "LEARNING",
+      "CAN_DO_WITH_HELP",
+      "INDEPENDENT",
+      "PROFICIENT",
+      "APPLIED_IN_REAL_PROJECT",
+      "TEACHES_OTHERS"
+    ],
+    "required_fields": [
+      "skill_domain",
+      "skill_name",
+      "level",
+      "evidence_instances",
+      "time_anchor",
+      "source_ref",
+      "verification"
+    ],
+    "note": "技能等级不能由学历、专业名称或职位自动推定；需要实际行为或明确确认。"
+  },
+  "daily_life_capture": {
+    "dimensions": [
+      "sleep_and_wake",
+      "morning_routine",
+      "study_work_rhythm",
+      "meal_times",
+      "food_preferences",
+      "housekeeping",
+      "shopping",
+      "commute",
+      "digital_habits",
+      "exercise",
+      "rest_and_recovery",
+      "solitude",
+      "social_energy",
+      "stress_response",
+      "weekend_pattern",
+      "seasonal_changes"
+    ],
+    "habit_rule": "单次行为记录为事件；稳定习惯需跨时间重复证据，或用户明确确认。",
+    "all_unconfirmed_status": "UNKNOWN"
+  },
+  "interest_taxonomy": [
+    "阅读与文学",
+    "写作与表达",
+    "语言学习",
+    "计算机与数字创作",
+    "数学与逻辑",
+    "科研与知识探索",
+    "音乐欣赏",
+    "乐器演奏",
+    "影视与动漫",
+    "绘画与视觉艺术",
+    "摄影与影像",
+    "设计与手工",
+    "运动与体能",
+    "徒步与自然观察",
+    "旅行与城市探索",
+    "烹饪与烘焙",
+    "饮食与味觉偏好",
+    "游戏与桌游",
+    "收藏与整理",
+    "穿搭与个人审美",
+    "园艺与动植物",
+    "宠物与动物",
+    "社交与社群活动",
+    "公益与志愿服务",
+    "生活技能与家务",
+    "个人理财与消费管理"
+  ],
+  "interest_taxonomy_status": "TAXONOMY_ONLY_NOT_BIOGRAPHICAL_FACTS"
 }

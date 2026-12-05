@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "record_kind": "VILLAGE_AND_CHILDHOOD_SOCIAL_NETWORK_CAPTURE",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "PRE_PRIMARY",
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "place_anchor": "贵州省铜仁市德江县复兴镇贾村村",
+    "place_time_precision": "UNKNOWN"
+  },
+  "purpose": "采集0–5岁家庭外部与村庄社会关系。此文件是待采集模型，不代表任何未确认人物、关系或经历真实存在。",
+  "entity_resolution": {
+    "only_create_person_entity_when_identity_resolved": true,
+    "required_identity_fields": [
+      "entity_id",
+      "canonical_name",
+      "identity_status",
+      "evidence_refs",
+      "knowledge_holder",
+      "acquisition_channel",
+      "visibility"
+    ],
+    "unresolved_slots_are_not_person_entities": true,
+    "unknown_is_not_absent": true,
+    "same_name_or_same_title_is_not_identity_match": true
+  },
+  "relation_types": [
+    {
+      "type": "SAME_VILLAGE",
+      "meaning": "同村/同一村域身份，不代表有直接交往"
+    },
+    {
+      "type": "NEIGHBOR",
+      "meaning": "居住地点相邻或日常空间相邻，需地址/空间/见证证据"
+    },
+    {
+      "type": "BIOLOGICAL_KINSHIP",
+      "meaning": "血缘亲属关系，需明确亲属链证据"
+    },
+    {
+      "type": "AFFINAL_KINSHIP",
+      "meaning": "姻亲关系，需婚姻/亲属链证据"
+    },
+    {
+      "type": "PLAYMATE",
+      "meaning": "童年共同玩耍，需共同活动证据"
+    },
+    {
+      "type": "CAREGIVER",
+      "meaning": "在指定时间承担照料职责，不等于亲属身份"
+    },
+    {
+      "type": "HOUSEHOLD_MEMBER",
+      "meaning": "在指定时间共同居住，不等于照料者"
+    },
+    {
+      "type": "FAMILY_FRIEND",
+      "meaning": "家庭之间有持续交往，不自动代表儿童本人熟识"
+    },
+    {
+      "type": "SAME_CLAN_OR_LINEAGE",
+      "meaning": "同宗/宗族归属，不能仅凭同姓或同村推断"
+    },
+    {
+      "type": "PEER_CONTACT",
+      "meaning": "同龄/同伴接触，不自动代表朋友或玩伴"
+    },
+    {
+      "type": "OTHER",
+      "meaning": "其他经证据支持的关系，需说明定义"
+    }
+  ],
+  "relationship_record_contract": {
+    "required": [
+      "edge_id",
+      "from_entity",
+      "to_entity",
+      "relation_type",
+      "valid_time",
+      "recorded_time",
+      "interaction_pattern",
+      "shared_context",
+      "evidence_refs",
+      "verification",
+      "visibility"
+    ],
+    "time_fields": {
+      "valid_time": "关系或互动实际成立的时间范围；未知则UNKNOWN",
+      "recorded_time": "项目记录/获知该关系的时间，不能代替发生时间"
+    },
+    "rules": [
+      "同村不等于邻居、亲戚、朋友或玩伴；这些关系分别建边。",
+      "亲属身份、共同居住、照料职责、情感亲疏、互动频率是不同维度，不得互相推导。",
+      "关系边两端必须是已解析人物实体，且至少引用一条证据。",
+      "人物身份存在但姓名未知时，不创建带虚构姓名的实体；可保留匿名待解析槽位。",
+      "关系开始/结束时间未知时保留UNKNOWN，不得自动覆盖整个0–5岁阶段。",
+      "成年后认识或建立的关系不得倒灌为童年关系。",
+      "同一对人物可同时拥有多种关系边，但每条边需独立证据和有效时间。",
+      "单次共同活动不自动证明稳定友谊；持续关系需重复或明确证据。",
+      "关系当前状态不能反向证明童年状态。"
+    ]
+  },
+  "interaction_event_contract": {
+    "required": [
+      "event_id",
+      "event_time",
+      "recorded_time",
+      "participants",
+      "location_ref",
+      "activity",
+      "causal_links",
+      "parallel_event_group",
+      "evidence_refs",
+      "subject_witness_role",
+      "knowledge_holder",
+      "acquisition_channel",
+      "verification"
+    ],
+    "event_time": "事情发生时间，可为精确日期、范围或UNKNOWN",
+    "recorded_time": "主体/项目获知或录入时间",
+    "participants": "仅填写已解析人物ID；未知参与者保留匿名占位且不得冒充实体",
+    "causal_links": "只记录有证据支持的因果关系；时间先后不等于因果",
+    "parallel_event_group": "同一时段并行发生的多个事件可共享组ID，表示时间重叠而非因果",
+    "rules": [
+      "允许多事件并行、交替及嵌套：一个持续活动期间可发生其他独立事件。",
+      "事件可有多个参与者、多个来源和多个时间精度；不得强行压成单一线性故事。",
+      "每个事件分别记录发生时间、获知时间、记录时间。",
+      "事件先后、同时发生、因果影响是三种不同关系。",
+      "因果边需说明原因、结果、机制和证据；缺少证据时只记录关联或时间关系。",
+      "同一事件可关联家庭、邻里、玩伴、节庆等多个领域，但只保留一个稳定事件ID。",
+      "时间先后不等于因果；只有存在机制证据和来源支持时才建立CAUSES/CONTRIBUTES_TO等因果边。"
+    ]
+  },
+  "evidence_contract": {
+    "knowledge_holder": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "INFERENCE",
+      "USER_SUPPLIED_ACCOUNT"
+    ],
+    "subject_witness_roles": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "verification": [
+      "USER_CONFIRMED",
+      "WITNESS_REPORTED",
+      "DOCUMENT_SUPPORTED",
+      "CANDIDATE",
+      "DISPUTED",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "朋友告知、家人转述、本人回忆、本人搜索、项目搜索分别记录。",
+      "PROJECT获知的资料不能写成SUBJECT本人知道或亲历。",
+      "信息提供者与原事件见证者分别记录。",
+      "同一主张的多条来源分别保留；相互冲突时并存并标记DISPUTED。",
+      "照片只支持画面可见内容，不自动证明人物关系、日期、地点或画外事件。",
+      "公开村志/地理资料只能作为背景，不证明个人参与或认识某人。"
+    ]
+  },
+  "unresolved_capture_slots": [
+    {
+      "slot": "VILLAGE_CHILD_PEERS",
+      "status": "UNKNOWN",
+      "prompt": "是否有同龄玩伴、如何认识、何时一起玩"
+    },
+    {
+      "slot": "NEIGHBORING_HOUSEHOLDS",
+      "status": "UNKNOWN",
+      "prompt": "相邻住户、空间距离及实际往来"
+    },
+    {
+      "slot": "EXTENDED_KIN_IN_VILLAGE",
+      "status": "UNKNOWN",
+      "prompt": "父系/母系旁系亲属是否在村内及亲属链"
+    },
+    {
+      "slot": "FAMILY_FRIENDS",
+      "status": "UNKNOWN",
+      "prompt": "与父母交往的家庭及儿童本人是否接触"
+    },
+    {
+      "slot": "CARE_NETWORK",
+      "status": "UNKNOWN",
+      "prompt": "父母之外是否有人照料及各自时间段"
+    },
+    {
+      "slot": "VILLAGE_SHARED_SPACES",
+      "status": "UNKNOWN",
+      "prompt": "院坝、道路、田地、商店、公共空间等实际去过的地点"
+    },
+    {
+      "slot": "ROUTINE_INTERACTIONS",
+      "status": "UNKNOWN",
+      "prompt": "赶集、串门、节庆、劳动等具体互动，不以地方习俗代替个人经历"
+    }
+  ],
+  "current_confirmed_graph": {
+    "person_entities": [],
+    "relationship_edges": [],
+    "interaction_events": [],
+    "note": "当前没有可确认的0–5岁村庄人物实体、关系边或互动事件；这表示尚无足够证据，不表示相关人物或事件不存在。"
+  },
+  "retrieval": {
+    "route_by_question": {
+      "小时候和谁玩": "VILLAGE_CHILD_PEERS,PEER_CONTACT,PLAYMATE",
+      "邻居是谁": "NEIGHBORING_HOUSEHOLDS,NEIGHBOR",
+      "亲戚是否住在村里": "EXTENDED_KIN_IN_VILLAGE,BIOLOGICAL_KINSHIP,AFFINAL_KINSHIP",
+      "谁照顾过我": "CARE_NETWORK,CAREGIVER",
+      "小时候去过哪些地方": "VILLAGE_SHARED_SPACES,interaction_events",
+      "朋友告诉我/我亲眼见到/项目查到": "evidence_contract"
+    },
+    "minimum_context_rule": "按问题只检索相关人物、关系边、事件、时间和证据；不整体注入所有待采集槽位。"
+  },
+  "integrity_rules": [
+    "采集槽位不是经历记录。",
+    "UNKNOWN、ABSENT_CONFIRMED、NOT_APPLICABLE、DISPUTED必须区分。",
+    "不得按地域、民族、姓氏、村庄习俗推断个人关系或活动。",
+    "不得虚构人物姓名、亲属链、玩伴、邻居、事件日期或因果。",
+    "不得把主体没有参与的事件写成第一人称亲历。",
+    "不得因同一时间段内存在多个事件而强制合并；并行组只表示时间重叠。"
+  ]
+}

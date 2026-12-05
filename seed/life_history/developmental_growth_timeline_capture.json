@@ -1,0 +1,1131 @@
+{
+  "schema_version": 1,
+  "record_kind": "LONGITUDINAL_DEVELOPMENTAL_GROWTH_CAPTURE",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "PRE_PRIMARY",
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "age_period_ref": "seed/life_history/stages/pre_primary.json",
+    "family_network_ref": "seed/life_history/shen_xinmo_family_network.json",
+    "village_network_ref": "seed/life_history/village_social_network_capture.json",
+    "daily_life_ref": "seed/life_history/daily_life_timeline_capture.json"
+  },
+  "purpose": "记录0–5岁语言、认知、动作、社会情绪、自主能力和行为倾向的纵向变化。该文件是采集契约，不是发展评估报告；不预设任何里程碑已发生，不根据年龄常模反推沈心沫个人表现。",
+  "development_domains": [
+    {
+      "domain": "LANGUAGE_DEVELOPMENT",
+      "description": "语言理解、表达、词汇、句式、叙事、语用、方言/普通话接触",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "COGNITIVE_DEVELOPMENT",
+      "description": "注意、记忆、分类、因果理解、问题解决、想象、数量与空间概念",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "MOTOR_DEVELOPMENT",
+      "description": "大运动、精细动作、手眼协调、动作计划、身体控制",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "SOCIAL_DEVELOPMENT",
+      "description": "共同注意、同伴接触、合作、轮流、冲突处理、陌生人互动",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "EMOTIONAL_DEVELOPMENT",
+      "description": "情绪识别、表达、调节、安抚方式、挫折反应、情感依恋",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "TEMPERAMENT_AND_BEHAVIOR",
+      "description": "活动水平、适应速度、趋近/回避、坚持性、反应强度、情境差异",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "AUTONOMY_AND_SELF_CARE",
+      "description": "进食、穿脱衣、如厕、清洁、收纳、独立完成任务",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "LEARNING_AND_INTEREST",
+      "description": "模仿、探索、提问、绘画、音乐、阅读兴趣、早期学习方式",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "MORAL_AND_RULE_UNDERSTANDING",
+      "description": "规则理解、公平概念、分享、责任、对后果的理解",
+      "default_status": "UNKNOWN"
+    },
+    {
+      "domain": "ATTACHMENT_AND_RELATIONSHIP_SKILLS",
+      "description": "依恋对象、分离反应、寻求帮助、信任建立、关系修复",
+      "default_status": "UNKNOWN"
+    }
+  ],
+  "observation_model": {
+    "record_types": [
+      "FIRST_OBSERVED_EMERGENCE",
+      "REPEATED_DEMONSTRATION",
+      "INDEPENDENT_MASTERY",
+      "CONTEXT_DEPENDENT_PERFORMANCE",
+      "REGRESSION_OR_LOSS",
+      "RECOVERY_OR_REACQUISITION",
+      "SUPPORT_REQUIRED",
+      "TEACHING_OR_MODELING",
+      "DEVELOPMENTAL_TRANSITION"
+    ],
+    "record_fields": [
+      "record_id",
+      "domain",
+      "skill_or_behavior",
+      "record_type",
+      "event_time",
+      "recorded_time",
+      "acquired_time",
+      "context",
+      "prompt_or_support",
+      "performance_description",
+      "frequency_or_repeat_count",
+      "participants",
+      "location_refs",
+      "evidence_refs",
+      "knowledge_holder",
+      "subject_witness_role",
+      "verification",
+      "confidence",
+      "status"
+    ],
+    "rules": [
+      "首次出现、反复表现、獨立掌握和在特定情境下表现必须分开记录。",
+      "一次成功不能证明稳定掌握；需要多次、跨情境或独立完成的证据。",
+      "在提示、示范、协助下完成，不等于独立完成。",
+      "没有观察记录不等于能力不存在；沉默、害羞或不愿展示不等于不会。",
+      "发展表现必须附带情境、互动对象、语言环境、身体状态及是否有提示等条件。",
+      "能力变化、行为变化和评价者主观印象分别记录。",
+      "不使用单一年龄常模给个人贴正常/异常、聪明/迟缓等标签。",
+      "如果记录到技能暂时消失或退步，保留原始证据和时间，不用推测性原因覆盖。",
+      "发展轨迹允许非线性、阶段性、反复和情境差异；不得强行写成持续进步曲线。"
+    ]
+  },
+  "temporal_model": {
+    "precision_levels": [
+      "EXACT_DATETIME",
+      "DATE",
+      "DATE_RANGE",
+      "MONTH",
+      "SEASON",
+      "AGE_YEAR",
+      "AGE_RANGE",
+      "UNKNOWN"
+    ],
+    "fields": [
+      "first_observed_at",
+      "repeated_observations_period",
+      "independent_mastery_at",
+      "last_confirmed_at",
+      "recorded_time",
+      "acquired_time"
+    ],
+    "rules": [
+      "首次观察时间不等于能力真正开始出现的时间；字段命名必须保留FIRST_OBSERVED语义。",
+      "掌握时间只有在有稳定独立表现证据时才可填写，否则UNKNOWN。",
+      "年龄年或年龄范围仅表示观察归属，不自动代表整段时间持续具备该能力。",
+      "发展变化与教学/照料事件分别记录，再通过有证据的关联连接。"
+    ]
+  },
+  "age_capture_matrix": {
+    "age_periods": [
+      {
+        "age_year": 0,
+        "period_id": "PRE-00",
+        "status": "UNKNOWN",
+        "domain_slots": [
+          {
+            "domain": "LANGUAGE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "COGNITIVE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MOTOR_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "SOCIAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "EMOTIONAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "TEMPERAMENT_AND_BEHAVIOR",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "AUTONOMY_AND_SELF_CARE",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "LEARNING_AND_INTEREST",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MORAL_AND_RULE_UNDERSTANDING",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "ATTACHMENT_AND_RELATIONSHIP_SKILLS",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          }
+        ]
+      },
+      {
+        "age_year": 1,
+        "period_id": "PRE-01",
+        "status": "UNKNOWN",
+        "domain_slots": [
+          {
+            "domain": "LANGUAGE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "COGNITIVE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MOTOR_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "SOCIAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "EMOTIONAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "TEMPERAMENT_AND_BEHAVIOR",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "AUTONOMY_AND_SELF_CARE",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "LEARNING_AND_INTEREST",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MORAL_AND_RULE_UNDERSTANDING",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "ATTACHMENT_AND_RELATIONSHIP_SKILLS",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          }
+        ]
+      },
+      {
+        "age_year": 2,
+        "period_id": "PRE-02",
+        "status": "UNKNOWN",
+        "domain_slots": [
+          {
+            "domain": "LANGUAGE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "COGNITIVE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MOTOR_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "SOCIAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "EMOTIONAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "TEMPERAMENT_AND_BEHAVIOR",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "AUTONOMY_AND_SELF_CARE",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "LEARNING_AND_INTEREST",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MORAL_AND_RULE_UNDERSTANDING",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "ATTACHMENT_AND_RELATIONSHIP_SKILLS",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          }
+        ]
+      },
+      {
+        "age_year": 3,
+        "period_id": "PRE-03",
+        "status": "UNKNOWN",
+        "domain_slots": [
+          {
+            "domain": "LANGUAGE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "COGNITIVE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MOTOR_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "SOCIAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "EMOTIONAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "TEMPERAMENT_AND_BEHAVIOR",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "AUTONOMY_AND_SELF_CARE",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "LEARNING_AND_INTEREST",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MORAL_AND_RULE_UNDERSTANDING",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "ATTACHMENT_AND_RELATIONSHIP_SKILLS",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          }
+        ]
+      },
+      {
+        "age_year": 4,
+        "period_id": "PRE-04",
+        "status": "UNKNOWN",
+        "domain_slots": [
+          {
+            "domain": "LANGUAGE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "COGNITIVE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MOTOR_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "SOCIAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "EMOTIONAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "TEMPERAMENT_AND_BEHAVIOR",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "AUTONOMY_AND_SELF_CARE",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "LEARNING_AND_INTEREST",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MORAL_AND_RULE_UNDERSTANDING",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "ATTACHMENT_AND_RELATIONSHIP_SKILLS",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          }
+        ]
+      },
+      {
+        "age_year": 5,
+        "period_id": "PRE-05",
+        "status": "UNKNOWN",
+        "domain_slots": [
+          {
+            "domain": "LANGUAGE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "COGNITIVE_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MOTOR_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "SOCIAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "EMOTIONAL_DEVELOPMENT",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "TEMPERAMENT_AND_BEHAVIOR",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "AUTONOMY_AND_SELF_CARE",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "LEARNING_AND_INTEREST",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "MORAL_AND_RULE_UNDERSTANDING",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          },
+          {
+            "domain": "ATTACHMENT_AND_RELATIONSHIP_SKILLS",
+            "status": "UNKNOWN",
+            "observation_refs": [],
+            "questions": [
+              "这一年龄段有哪些实际观察或可靠讲述？",
+              "首次观察到的表现是什么，何时、何地、由谁观察？",
+              "是否重复出现，频率和情境是否稳定？",
+              "是否需要提示、示范、陪伴或身体协助？",
+              "是否能独立完成，证据是否跨情境？",
+              "是否出现暂停、变化、退步或重新掌握？",
+              "信息由谁提供，原始见证者是谁，主体本人是否知情？"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "learning_and_causality": {
+    "learning_event_fields": [
+      "learner_entity_ref",
+      "skill_record_ref",
+      "teacher_or_model_entity_ref",
+      "teaching_method",
+      "practice_context",
+      "support_level",
+      "event_time",
+      "evidence_refs"
+    ],
+    "causal_link_fields": [
+      "candidate_cause_event_id",
+      "development_record_id",
+      "proposed_mechanism",
+      "alternative_explanations",
+      "evidence_refs",
+      "causal_status"
+    ],
+    "causal_status_values": [
+      "SUPPORTED",
+      "PLAUSIBLE_UNCONFIRMED",
+      "CORRELATION_ONLY",
+      "UNKNOWN",
+      "DISPUTED"
+    ],
+    "rules": [
+      "先发生的教学事件不自动证明它导致某项能力形成。",
+      "家庭成员示范、同伴模仿、学校启蒙、自主探索等学习来源必须分别记录。",
+      "没有明确证据时只记录时间关联，不建立确定因果。",
+      "同一能力可能由多次练习、不同人物和多个场景共同影响，允许多对多关联。",
+      "发展轨迹可以与日常习惯、家庭关系和村庄互动记录互相引用，但不得复制事实造成多份真相。"
+    ]
+  },
+  "evidence_contract": {
+    "knowledge_holder": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "USER_SUPPLIED_ACCOUNT",
+      "INFERENCE"
+    ],
+    "witness_roles": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "回忆者、观察者、讲述者、原始见证者和资料录入者分别标识。",
+      "主体本人不知道的项目资料不能写成主体自我认知。",
+      "照片视频可以支持画面中可见的动作或表现，但不能单独确定能力起始年龄、稳定程度或因果。",
+      "网络发展常模只能作为外部参考，不得成为个人发展事实。"
+    ]
+  },
+  "entity_and_record_links": {
+    "person_entity_ref": "引用家庭/社会网络已解析人物；未知教师、照料者或同伴不得编造姓名。",
+    "daily_life_record_ref": "关联饮食、作息、游戏、阅读等生活记录。",
+    "social_relationship_edge_ref": "关联已经有证据确认的关系边。",
+    "event_id": "同一教学、练习或观察事件只保留一个稳定事件ID。",
+    "canonical_fact_ref": "只引用规范事实注册表中已存在的fact_id。"
+  },
+  "current_confirmed_development_records": [],
+  "unresolved_status": {
+    "all_domains_default": "UNKNOWN",
+    "confirmed_development_records": 0,
+    "age_slots": 6,
+    "domain_slots": 60,
+    "note": "目前没有足够证据确认沈心沫0–5岁任何具体发展里程碑、语言能力、性格特征或能力掌握时间。"
+  },
+  "retrieval": {
+    "route_by_question": {
+      "她什么时候开始说话/说完整句子": "LANGUAGE_DEVELOPMENT",
+      "她小时候聪不聪明/记忆力如何": "COGNITIVE_DEVELOPMENT",
+      "什么时候会走路/跑跳/画画": "MOTOR_DEVELOPMENT",
+      "她小时候怎么和别人玩": "SOCIAL_DEVELOPMENT",
+      "她小时候爱哭/怎么表达情绪": "EMOTIONAL_DEVELOPMENT",
+      "她小时候性格怎样": "TEMPERAMENT_AND_BEHAVIOR",
+      "什么时候开始自己吃饭/穿衣": "AUTONOMY_AND_SELF_CARE",
+      "她小时候喜欢学什么": "LEARNING_AND_INTEREST",
+      "她小时候懂不懂规则/会不会分享": "MORAL_AND_RULE_UNDERSTANDING",
+      "小时候最依赖谁/谁照顾她": "ATTACHMENT_AND_RELATIONSHIP_SKILLS"
+    },
+    "answer_rule": "回答时区分首次观察、重复表现和独立掌握，并说明证据来源及情境；没有记录就明确说目前未知，不用常识补齐。"
+  },
+  "integrity_rules": [
+    "本文件定义观察方式，不构成沈心沫个人发展事实。",
+    "不得根据年龄常模、民族、地域、家庭背景或大学成绩反推幼年能力。",
+    "不得把成人时期性格或能力倒推为0–5岁特征。",
+    "不得把一次表现推断为稳定人格、天赋、障碍或长期习惯。",
+    "不得把缺乏记录标记为能力缺失或发展异常。",
+    "未知、未观察、未掌握、明确不会和证据冲突必须分别表示。",
+    "所有发展结论必须可追溯到具体观察或可靠来源，并保留时间精度和主体知情边界。"
+  ]
+}

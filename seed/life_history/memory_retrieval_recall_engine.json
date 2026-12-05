@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_MEMORY_RETRIEVAL_AND_RECALL_ENGINE",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "PRE_PRIMARY",
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "workplan_ref": "seed/life_history/shen_xinmo_memory_workplan.json"
+  },
+  "purpose": "为LLM提供可解释、可控、可增量更新的生命史记忆检索与回忆组装契约。检索层负责找出相关证据和关系，不创造事实、不替代规范事实源，也不把项目知识伪装成本人回忆。",
+  "authority_and_sources": {
+    "canonical_authority": "seed/life_history/canonical_fact_registry.json",
+    "event_identity_authority": "seed/life_history/temporal_event_orchestration_graph.json",
+    "evidence_authority": "seed/life_history/multi_source_evidence_fusion.json",
+    "domain_sources": [
+      "seed/life_history/stages/pre_primary.json",
+      "seed/life_history/stages/pre_primary_capture_matrix.json",
+      "seed/life_history/shen_xinmo_family_network.json",
+      "seed/life_history/village_social_network_capture.json",
+      "seed/life_history/daily_life_timeline_capture.json",
+      "seed/life_history/developmental_growth_timeline_capture.json",
+      "seed/life_history/personality_psychological_growth_capture.json",
+      "seed/life_history/interpersonal_interaction_episode_capture.json"
+    ],
+    "authority_rules": [
+      "规范事实只能从canonical registry读取；领域索引和摘要不得升级事实状态。",
+      "事件时间线以唯一event_id为身份，跨领域只扩展引用，不重复计数。",
+      "证据来源以原始evidence_id为追溯终点；摘要、OCR、转录只作为派生证据。",
+      "检索命中不等于事实确认；排名分数不等于可信度。",
+      "主体记忆与项目记忆分别检索、分别输出，只有主体确实知道的证据才能进入主体第一人称回忆。"
+    ]
+  },
+  "query_model": {
+    "query_intents": [
+      "FACT_LOOKUP",
+      "PERSON_LOOKUP",
+      "RELATIONSHIP_LOOKUP",
+      "EVENT_RECALL",
+      "TIME_WINDOW_RECALL",
+      "PLACE_RECALL",
+      "ROUTINE_RECALL",
+      "DEVELOPMENTAL_HISTORY",
+      "EMOTIONAL_OR_BEHAVIORAL_HISTORY",
+      "CAUSE_AND_CONSEQUENCE",
+      "PARALLEL_EVENT_RECALL",
+      "SOURCE_PROVENANCE",
+      "CONFLICT_REVIEW",
+      "OPEN_MEMORY_GAPS",
+      "FREE_FORM_RECALL"
+    ],
+    "query_fields": [
+      "raw_query",
+      "normalized_terms",
+      "intent",
+      "time_window",
+      "age_years",
+      "person_refs_or_aliases",
+      "place_refs_or_aliases",
+      "event_kinds",
+      "domain_filters",
+      "relationship_filters",
+      "source_filters",
+      "knowledge_holder_filter",
+      "verification_filter",
+      "visibility_context",
+      "requested_viewpoint",
+      "max_results",
+      "context_token_budget"
+    ],
+    "time_resolution": {
+      "supported": [
+        "EXACT_DATE",
+        "DATE_RANGE",
+        "MONTH",
+        "SEASON",
+        "YEAR",
+        "AGE_YEAR",
+        "RELATIVE_TO_EVENT",
+        "UNKNOWN"
+      ],
+      "rules": [
+        "明确年龄映射到生日周年区间；年龄表达歧义时保留候选范围。",
+        "相对时间需绑定已解析参照事件；无参照事件不换算。",
+        "用户未指定时间时不擅自限定某一天；可先按人物/事件检索。",
+        "时间未知记录仍可按人物、地点、事件类型和主题命中，但不得编入确定时间顺序。"
+      ]
+    },
+    "intent_resolution_rules": [
+      "同时询问人物和事件时拆成多个子查询，再按共同事件ID合并结果。",
+      "询问‘那时候还发生了什么’时，以锚定事件为中心扩展并行、重叠、嵌套和同参与者事件。",
+      "询问‘为什么’时单独查询因果边；只有时间边时明确说没有已确认因果证据。",
+      "询问‘你记不记得’时先识别 requested_viewpoint；主体回忆视角不得读取仅PROJECT持有的知识作为亲历。",
+      "询问‘谁告诉你的/怎么知道’时优先走证据来源链，而非生成叙事。"
+    ]
+  },
+  "index_model": {
+    "index_units": [
+      "CANONICAL_FACT",
+      "EVENT",
+      "PERSON",
+      "RELATIONSHIP_EDGE",
+      "PLACE",
+      "ROUTINE_PATTERN",
+      "DEVELOPMENTAL_OBSERVATION",
+      "PSYCHOLOGICAL_OBSERVATION",
+      "INTERACTION_EPISODE",
+      "EVIDENCE",
+      "ATOMIC_CLAIM",
+      "CONFLICT",
+      "MEMORY_GAP"
+    ],
+    "index_entry_fields": [
+      "index_id",
+      "unit_type",
+      "canonical_ref",
+      "record_id",
+      "event_id",
+      "entity_refs",
+      "place_refs",
+      "time_start",
+      "time_end",
+      "time_precision",
+      "age_years",
+      "domain",
+      "topics",
+      "relation_types",
+      "source_evidence_refs",
+      "knowledge_holders",
+      "acquisition_channels",
+      "witness_roles",
+      "verification_status",
+      "conflict_status",
+      "visibility",
+      "text_search_terms",
+      "embedding_ref",
+      "updated_at"
+    ],
+    "indexing_rules": [
+      "索引保存引用和可检索特征，不复制事实正文作为第二事实源。",
+      "每条索引必须带canonical_ref或明确的非规范候选状态。",
+      "同一事件可有多个领域索引入口，但必须共享event_id并在结果去重。",
+      "实体别名只用于候选召回；身份匹配仍由实体解析规则决定。",
+      "时间字段保留原始精度；未知时间不能填充估算时间。",
+      "索引必须记录来源、知识持有人、可见性和验证状态，缺一不可。",
+      "全文、关键词、向量索引都只是召回手段，不能绕过证据门槛。"
+    ],
+    "candidate_generation": [
+      "EXACT_ID",
+      "ENTITY_ALIAS",
+      "TIME_RANGE",
+      "KEYWORD",
+      "TOPIC",
+      "RELATION_GRAPH",
+      "TEMPORAL_GRAPH",
+      "CAUSAL_GRAPH",
+      "SOURCE_LINEAGE",
+      "SEMANTIC_VECTOR"
+    ]
+  },
+  "retrieval_pipeline": [
+    {
+      "step": 1,
+      "name": "QUERY_PARSE",
+      "input": "raw_query",
+      "output": [
+        "intent",
+        "entities",
+        "time_constraints",
+        "viewpoint",
+        "filters"
+      ],
+      "rule": "保留原始问题；解析不确定时并列候选，不强行单选。"
+    },
+    {
+      "step": 2,
+      "name": "ACCESS_AND_VISIBILITY_FILTER",
+      "input": "query_context",
+      "output": [
+        "permitted_sources"
+      ],
+      "rule": "先执行权限、隐私和可见性过滤，再做召回；不得先召回后把敏感内容送入LLM。"
+    },
+    {
+      "step": 3,
+      "name": "MULTI_CHANNEL_CANDIDATE_RECALL",
+      "input": "parsed_query",
+      "output": [
+        "candidate_ids"
+      ],
+      "rule": "并行执行规范ID、实体、时间、关键词、关系图、时间图、因果图、来源链和语义召回。"
+    },
+    {
+      "step": 4,
+      "name": "IDENTITY_AND_EVENT_RESOLUTION",
+      "input": [
+        "candidate_ids",
+        "entity_refs",
+        "event_ids"
+      ],
+      "output": [
+        "resolved_entities",
+        "deduplicated_events",
+        "unresolved_matches"
+      ],
+      "rule": "别名只生成候选；按证据规则确认身份；相同event_id去重，不确定匹配保留并列。"
+    },
+    {
+      "step": 5,
+      "name": "EVIDENCE_AND_CONFLICT_EXPANSION",
+      "input": [
+        "deduplicated_events",
+        "claims"
+      ],
+      "output": [
+        "evidence_traces",
+        "conflicts",
+        "source_lineage"
+      ],
+      "rule": "扩展支持/反对证据、共同上游来源和冲突版本，不以票数裁决。"
+    },
+    {
+      "step": 6,
+      "name": "GRAPH_CONTEXT_EXPANSION",
+      "input": "anchor_events",
+      "output": [
+        "temporal_neighbors",
+        "participants",
+        "relationship_edges",
+        "causal_neighbors",
+        "parallel_events"
+      ],
+      "rule": "按问题意图扩展图邻居；设置深度与数量上限，防止整个人生图无界展开。"
+    },
+    {
+      "step": 7,
+      "name": "RANK_AND_CALIBRATE",
+      "input": "candidate_bundle",
+      "output": [
+        "ranked_records",
+        "uncertainty_labels"
+      ],
+      "rule": "相关性排名与事实可信度分开计算和展示；不得以embedding相似度提升验证状态。"
+    },
+    {
+      "step": 8,
+      "name": "CONTEXT_PACKING",
+      "input": "ranked_records",
+      "output": [
+        "bounded_memory_packet"
+      ],
+      "rule": "按token预算裁剪；先保留高相关事实、来源、争议和必要关系，不截断证据标记。"
+    },
+    {
+      "step": 9,
+      "name": "RECALL_RENDER",
+      "input": "bounded_memory_packet",
+      "output": [
+        "viewpoint_safe_answer"
+      ],
+      "rule": "按主体回忆/项目资料/中立证据摘要生成；未知和冲突显式表达。"
+    },
+    {
+      "step": 10,
+      "name": "AUDIT_AND_FEEDBACK",
+      "input": [
+        "answer",
+        "retrieval_trace"
+      ],
+      "output": [
+        "audit_record",
+        "candidate_updates"
+      ],
+      "rule": "记录命中来源、过滤原因、未命中和用户纠正；纠正先进入候选证据流程，不直接覆盖规范事实。"
+    }
+  ],
+  "ranking_model": {
+    "relevance_features": [
+      "intent_match",
+      "entity_match",
+      "time_match",
+      "topic_match",
+      "event_relation_distance",
+      "source_type_match",
+      "recency_of_record_update"
+    ],
+    "trust_dimensions": [
+      "source_proximity",
+      "source_independence",
+      "temporal_precision",
+      "content_specificity",
+      "internal_consistency",
+      "cross_source_agreement",
+      "contradictory_evidence",
+      "scope_fit"
+    ],
+    "separation_rule": "相关性分数只决定检索顺序；可信度维度只描述证据强弱；两者不得合成一个分数。",
+    "tie_break_rules": [
+      "精确ID/实体匹配优先于模糊语义相似",
+      "时间范围匹配优先于无时间限制的弱相关项",
+      "来源可追溯优先于无来源摘要",
+      "同一事件多领域重复命中先去重，再展示领域覆盖情况",
+      "争议记录不得因排名低而从冲突摘要中消失"
+    ],
+    "no_match_policy": "无可靠命中时返回NO_RELIABLE_MATCH和已检查的索引范围，不用常识补写个人经历。"
+  },
+  "graph_expansion_policy": {
+    "default_depth": 1,
+    "max_depth": 3,
+    "max_neighbors_per_node": 12,
+    "edge_families": [
+      "PARTICIPANT",
+      "KINSHIP",
+      "CAREGIVING",
+      "CO_RESIDENCE",
+      "SOCIAL_CONTACT",
+      "BEFORE_AFTER",
+      "OVERLAPS",
+      "DURING",
+      "CONTAINS",
+      "ALTERNATES_WITH",
+      "REPEATS",
+      "INTERRUPTS",
+      "RESUMES",
+      "CAUSES",
+      "CONTRIBUTES_TO",
+      "ENABLES",
+      "PREVENTS"
+    ],
+    "rules": [
+      "默认只展开一跳；用户询问前因后果/同时发生时再按意图增加深度。",
+      "时间边、因果边、参与者边、关系边分别标注，不混成普通关联。",
+      "因果扩展只返回有证据的因果边；只有先后关系时不输出因果结论。",
+      "多人并行事件可以扩展，但必须保留各事件参与者，不把其他人的事件说成主体亲历。",
+      "跨年龄段事件仍按同一event_id去重，并展示它跨越的时间范围。"
+    ]
+  },
+  "viewpoint_and_response_contract": {
+    "viewpoints": [
+      "SUBJECT_FIRST_PERSON_MEMORY",
+      "SUBJECT_KNOWLEDGE_WITH_SOURCE",
+      "PROJECT_RETRIEVED_INFORMATION",
+      "NEUTRAL_EVIDENCE_SUMMARY"
+    ],
+    "rules": [
+      "SUBJECT_FIRST_PERSON_MEMORY仅允许SUBJECT持有且来源为本人亲历/回忆或其明确知晓的内容；第三方讲述必须另标‘后来听谁说’。",
+      "SUBJECT_KNOWLEDGE_WITH_SOURCE允许主体知道的转述内容，但必须标注信息提供者及其是否亲历。",
+      "PROJECT_RETRIEVED_INFORMATION只表述项目检索到的资料，不得使用‘我记得/我经历过’。",
+      "NEUTRAL_EVIDENCE_SUMMARY按证据视角呈现，不模拟主体意识。",
+      "证据不足时使用‘目前没有可靠记录’而不是‘没有发生过’。",
+      "不确定日期只输出已知时间范围或UNKNOWN，不编造具体日期。",
+      "争议内容并列呈现不同说法及来源，不压成单一叙事。",
+      "用户纠正可形成新证据和新版本，但不得静默覆盖历史版本。"
+    ],
+    "answer_sections": [
+      "direct_answer",
+      "known_facts",
+      "time_and_people",
+      "parallel_or_related_events",
+      "source_and_viewpoint",
+      "uncertainties_and_conflicts",
+      "retrieval_trace_ref"
+    ]
+  },
+  "context_budget_policy": {
+    "default_token_budgets": {
+      "simple_lookup": 500,
+      "person_or_relationship_recall": 900,
+      "event_recall": 1400,
+      "multi_event_timeline": 2200,
+      "deep_history_reconstruction": 3600,
+      "source_conflict_audit": 3000
+    },
+    "allocation_order": [
+      "direct_answer_facts",
+      "identity_and_time_anchors",
+      "event_core",
+      "participants_and_relationships",
+      "temporal_or_causal_edges",
+      "source_provenance",
+      "conflicts_and_unknowns",
+      "low_relevance_context"
+    ],
+    "compression_rules": [
+      "优先删除重复摘要和重复领域入口，不删除证据ID、知识持有人、时间精度、验证状态或冲突标记。",
+      "同一事件多来源压缩为事件主卡+来源清单，不把来源链压成一句‘多方证实’。",
+      "高风险身份/亲属/健康/心理主张不因预算紧张省略不确定性。",
+      "超预算时返回分段检索游标，不静默截断冲突和来源。",
+      "向LLM提供结构化短卡，原始证据按需二次读取。"
+    ]
+  },
+  "memory_card_schema": {
+    "fields": [
+      "memory_card_id",
+      "unit_type",
+      "canonical_ref",
+      "event_id",
+      "entity_refs",
+      "time_expression",
+      "time_precision",
+      "summary",
+      "known_viewpoint",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "original_witness",
+      "verification_status",
+      "confidence_dimensions",
+      "conflict_refs",
+      "temporal_edges",
+      "causal_edges",
+      "domain_refs",
+      "evidence_refs",
+      "visibility",
+      "retrieval_reason"
+    ],
+    "rules": [
+      "一张卡只描述一个事实、事件或关系主张。",
+      "摘要不可丢失来源和未知标记。",
+      "同一事件的多领域信息通过event_id聚合成卡片的linked_domains，不复制事实。",
+      "第一人称语气由viewpoint字段授权，不能由LLM自行选择。"
+    ]
+  },
+  "incremental_update_contract": {
+    "update_kinds": [
+      "NEW_EVIDENCE",
+      "USER_CORRECTION",
+      "NEW_SOURCE",
+      "SOURCE_RETRACTION",
+      "IDENTITY_RESOLUTION",
+      "EVENT_MATCH_DECISION",
+      "CONFLICT_RESOLUTION",
+      "VISIBILITY_CHANGE"
+    ],
+    "pipeline": [
+      "append_immutable_evidence",
+      "extract_atomic_claims",
+      "resolve_source_lineage",
+      "match_existing_entities_and_events",
+      "detect_conflicts",
+      "human_or_policy_review",
+      "update_canonical_registry_if_authorized",
+      "rebuild_affected_indexes",
+      "invalidate_stale_summaries",
+      "write_audit_log"
+    ],
+    "rules": [
+      "新聊天信息先作为新证据或待确认主张，不自动成为已确认事实。",
+      "只有满足规范事实门槛并经过授权的更新流程，才能修改canonical registry。",
+      "用户明确纠正本人提供的事实时，保留旧版本和纠正记录；根据冲突规则更新当前有效版本。",
+      "索引更新必须可重放；失败时回滚索引变更，不删除原始证据。",
+      "只重建受影响实体、事件和时间窗口的索引，不全库重算。",
+      "数据库写入、迁移和在线生效状态必须独立报告，不因Git提交而推断已部署。"
+    ]
+  },
+  "retrieval_audit_model": {
+    "fields": [
+      "trace_id",
+      "query_hash",
+      "parsed_intent",
+      "applied_filters",
+      "candidate_sources",
+      "candidate_count",
+      "deduplicated_count",
+      "excluded_count_by_reason",
+      "expanded_graph_nodes",
+      "selected_memory_card_ids",
+      "omitted_card_ids",
+      "budget_used",
+      "viewpoint",
+      "answer_claim_refs",
+      "created_at"
+    ],
+    "exclusion_reasons": [
+      "VISIBILITY_DENIED",
+      "VIEWPOINT_NOT_ALLOWED",
+      "UNVERIFIED_IDENTITY",
+      "DUPLICATE_EVENT",
+      "OUT_OF_TIME_SCOPE",
+      "LOW_RELEVANCE",
+      "SOURCE_UNTRACEABLE",
+      "CONFLICT_REQUIRES_REVIEW",
+      "BUDGET_LIMIT",
+      "NOT_APPLICABLE"
+    ],
+    "privacy_rules": [
+      "默认记录查询哈希和必要审计元数据，不保存不必要的完整私人原始提问。",
+      "审计日志按最小权限访问；第三方敏感身份不进入普通回忆卡。"
+    ]
+  },
+  "empty_state": {
+    "indexed_records": 0,
+    "memory_cards": 0,
+    "query_traces": 0,
+    "incremental_updates": 0,
+    "status": "CONTRACT_ONLY_NOT_CONNECTED_TO_RUNTIME",
+    "note": "本轮只建立检索/回忆引擎契约，不代表仓库运行代码、数据库索引或Amo线上提示词已接入。"
+  },
+  "integrity_rules": [
+    "检索排名不等于事实可信度，语义相似不等于身份或事件匹配。",
+    "项目知识不伪装主体回忆，转述不伪装亲历。",
+    "不确定时间不强制排序；时间关系不自动推断因果。",
+    "多领域重复命中按唯一event_id去重。",
+    "争议证据必须保留并展示；没有命中不能推出事件不存在。",
+    "未经授权不修改规范事实；所有增量更新保留审计链。",
+    "输出中的每个具体个人事实都必须可追溯到规范事实或证据ID。",
+    "当前空索引状态不得生成任何个人童年回忆。"
+  ]
+}
