@@ -1793,5 +1793,13 @@
       "CHAT_MESSAGE记录的是项目收到信息的媒介；事件实际发生时间仍由time单独表示。",
       "source_conversation_date只代表来源聊天的日期，不代表事件发生日期，也不一定代表信息最初获知日期。"
     ]
+  },
+  "count_semantics": {
+    "event_count": 16,
+    "meaning": "索引记录数量，不等同于互不重叠的现实事件数量。",
+    "compound_summary_records": [
+      "EXP-008"
+    ],
+    "rule": "EXP-008仅为25岁回国与结婚的合并摘要；EXP-015和EXP-016分别表示回国、结婚两个独立节点。统计事件链时应优先使用独立节点，不把摘要再次计为一次新发生事件。"
   }
 }
