@@ -876,6 +876,10 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
                     "data:write:domain:life_history",
                     "data:verify:domain:life_history",
                     "data:confirm:user",
+                    "data:write:memory",
+                    "data:write:domain:life_history",
+                    "data:verify",
+                    "data:promote:foundation",
                 ],
             )
 
