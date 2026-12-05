@@ -158,3 +158,8 @@ The prompt must remain minimal: canonical identity, gender, age and a small set 
 
 
 Temporal partition rule: records explicitly anchored to the 0–25 life-history foundation are stored in immutable FOUNDATION. Confirmed facts whose age/time has not been established (for example, the exact timing of Japanese-language proficiency or company/product milestones) remain append-only GROWTH records until a source anchors them to a Foundation period. UNKNOWN is never silently treated as pre-25 or post-25. Once a date/period is confirmed, the system adds a linked, source-backed Foundation record through controlled review; it does not move or rewrite the original Growth record.
+
+
+## Verified promotion of new childhood memories
+
+Migration 017 adds a narrowly scoped SECURITY DEFINER operation for Growth-to-Foundation promotion. A chat-created memory remains in append-only GROWTH until its effective verification status is CONFIRMED_BY_USER or CONFIRMED_BY_ADMIN. Promotion requires a specific Foundation period and life track, an evidence source, an idempotency key and an authorized principal. The database function checks active credential scopes, owner, source status, source visibility, temporal-stage compatibility and target cell. It creates a new immutable Foundation revision linked through supersedes_id, marks the Growth source SUPERSEDED, updates the period coverage cell and writes audit history. The original Growth row is never edited or moved.
