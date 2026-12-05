@@ -199,3 +199,16 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [ ] Add source freshness checks and correction workflows for changing administrative divisions, laws, policies, statistics and current events.
 
 The schema, route handlers, SDK methods and tests are drafted on the world-model branch. No CI run or PostgreSQL 16 execution has yet been observed for this branch, so these implementation checkboxes remain open until executable verification.
+
+
+## P4.11 — Runtime knowledge reading and synthesis
+
+- [x] Specify question classification across stable, jurisdiction-bound, time-sensitive, autobiographical and interpretive knowledge.
+- [x] Specify source-route selection, source metadata, atomic claim extraction and conflict handling.
+- [x] Specify teach-back checks: simple explanation, mechanism, novel example, boundary/counterexample and uncertainty.
+- [x] Specify own-voice expression rules and prohibit invented personal experience or fabricated reading history.
+- [x] Specify persistence boundaries for sources, concepts, claims, world profiles, interpretations and learning logs.
+- [ ] Integrate the protocol into Terminal context assembly and tool orchestration.
+- [ ] Add automated answer evaluations for evidence fidelity, independent synthesis, citation fidelity, jurisdiction/time correctness and natural conversational expression.
+- [ ] Add real source-fetch adapters with access date, canonical URL, page/section locators and checksums.
+- [ ] Validate all new and existing tests on a disposable PostgreSQL 16 database before considering merge or production rollout.
