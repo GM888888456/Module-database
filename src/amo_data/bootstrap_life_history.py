@@ -961,8 +961,10 @@ async def _bootstrap_experience_ledger(
         domain = event.get("domain", "").upper()
         if "IDENTITY" in domain:
             return "FAMILY_HOME", "IDENTITY", "life_history.identity"
-        if "FAMILY_HOME" in domain or "CULTURAL_BACKGROUND" in domain:
+        if any(token in domain for token in ("FAMILY_HOME", "CULTURAL_BACKGROUND", "FAMILY_CARE", "PARENTAL_EMPLOYMENT", "FAMILY_REUNION")):
             return "FAMILY_HOME", "FAMILY", "life_history.family"
+        if any(token in domain for token in ("KINSHIP", "NEW_YEAR", "BANQUET", "SUMMER", "MATERNAL_GRANDPARENTS")):
+            return "DAILY_LIFE", "DAILY_LIFE", "life_history.family"
         if "PERFORMANCE" in domain:
             return "EDUCATION", "ACADEMIC_EXPERIENCE", "life_history.education"
         if "EDUCATION" in domain or event.get("life_stage") in {"PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY"}:
@@ -982,6 +984,9 @@ async def _bootstrap_experience_ledger(
     def time_values(event: dict[str, Any]) -> tuple[str, datetime | None, datetime | None, str, int | None, int | None]:
         temporal = event.get("time", {})
         precision = temporal.get("precision", "UNKNOWN")
+        # AGE_RANGE is a seed-level precision; PostgreSQL stores its bounded interval as RANGE.
+        if precision == "AGE_RANGE":
+            precision = "RANGE"
         allowed_precision = {"YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"}
         if precision not in allowed_precision:
             precision = "UNKNOWN"
@@ -997,7 +1002,9 @@ async def _bootstrap_experience_ledger(
             end_at = datetime.combine(date.fromisoformat(end_text), time.max, tzinfo=tz)
         if precision == "DAY" and start_at is not None and end_at is None:
             end_at = datetime.combine(date.fromisoformat(start_text), time.max, tzinfo=tz)
-        if start_text and end_text and start_text != end_text:
+        if temporal.get("age_year_start") is not None and temporal.get("age_year_end") is not None:
+            label = f"{temporal['age_year_start']}至{temporal['age_year_end']}岁（{start_text or '起始日期未知'}至{end_text or '结束日期未知'}）"
+        elif start_text and end_text and start_text != end_text:
             label = f"{start_text}至{end_text}"
         elif start_text:
             label = f"{start_text}（日期精度；具体时刻未知）"
@@ -1005,10 +1012,14 @@ async def _bootstrap_experience_ledger(
             label = f"{temporal['age_year']}岁（具体日期未知）"
         else:
             label = "时间未知"
-        # An age-only label is not a calendar interval. Keep month bounds null unless
-        # the source explicitly supplies them; never extend age-25 events beyond the cutoff.
+        # Convert an explicitly stated inclusive age-year range to completed-month bounds.
+        # Do not infer a narrower age or a particular occurrence within the range.
         age_start = temporal.get("age_start_month")
         age_end = temporal.get("age_end_month")
+        if age_start is None and temporal.get("age_year_start") is not None:
+            age_start = temporal["age_year_start"] * 12
+        if age_end is None and temporal.get("age_year_end") is not None:
+            age_end = (temporal["age_year_end"] + 1) * 12 - 1
         return precision, start_at, end_at, label, age_start, age_end
 
     # Resolve each source conversation once. Reliability remains UNKNOWN; user confirmation
@@ -1754,7 +1765,7 @@ async def _bootstrap_life_history_reference_indexes(
     event_facts = [fact for fact in registry_facts if fact.get("source_event_id") is not None]
     context_facts = [fact for fact in registry_facts if fact.get("source_event_id") is None]
     if len(event_facts) != len(event_by_id) or len(context_facts) != 3:
-        raise RuntimeError("canonical registry must contain sixteen event facts and three context-only facts")
+        raise RuntimeError("canonical registry must contain twenty-three event facts and three context-only facts")
     if {fact.get("source_event_id") for fact in event_facts} != set(event_by_id):
         raise RuntimeError("canonical fact registry event references do not match ledger")
     for fact in event_facts:
