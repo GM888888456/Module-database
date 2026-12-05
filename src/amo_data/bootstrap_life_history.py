@@ -1002,11 +1002,10 @@ async def _bootstrap_experience_ledger(
             label = f"{temporal['age_year']}岁（具体日期未知）"
         else:
             label = "时间未知"
+        # An age-only label is not a calendar interval. Keep month bounds null unless
+        # the source explicitly supplies them; never extend age-25 events beyond the cutoff.
         age_start = temporal.get("age_start_month")
         age_end = temporal.get("age_end_month")
-        if age_start is None and temporal.get("age_year", 0) > 0:
-            age_start = int(temporal["age_year"]) * 12
-            age_end = age_start + 11
         return precision, start_at, end_at, label, age_start, age_end
 
     # Resolve each source conversation once. Reliability remains UNKNOWN; user confirmation
