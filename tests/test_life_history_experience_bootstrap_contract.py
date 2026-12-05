@@ -93,3 +93,20 @@ def test_pre_primary_capture_matrix_is_loaded_as_prompts_not_personal_facts():
     assert "PERSONAL_MEMORY_CAPTURE_PROMPT_NOT_A_FACT" in bootstrap
     assert "CAPTURE_ROUTING_INDEX_NOT_A_PERSONAL_FACT" in bootstrap
     assert '"pre_primary_capture_documents": 0' in bootstrap
+
+
+def test_reference_indexes_preserve_canonical_facts_dedup_and_capture_contracts():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "async def _bootstrap_life_history_reference_indexes" in bootstrap
+    for name in (
+        "canonical_fact_registry.json",
+        "event_dedup_map.json",
+        "shen_xinmo_family_network.json",
+        "shen_xinmo_interests.json",
+        "shen_xinmo_life_texture.json",
+        "shen_xinmo_school_network.json",
+    ):
+        assert name in bootstrap
+    assert "canonical fact registry count differs from experience ledger" in bootstrap
+    assert "event dedup map references an unknown event" in bootstrap
+    assert "life_history_reference_indexes" in bootstrap
