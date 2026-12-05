@@ -55,9 +55,9 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
         data = self.load("geospatial_place_context_capture.json")
         rules = data["visit_and_route_evidence"]["rules"]
         self.assertTrue(any("地点实体存在与主体访问是两类独立事实" in x for x in rules))
-        self.assertEqual(data["current_state"]["confirmed_subject_visits"], 1)
+        self.assertEqual(data["current_state"]["confirmed_subject_visits"], 0)
         self.assertEqual(data["current_state"]["confirmed_specific_visit_events"], 0)
-        self.assertIn("贾村村", data["current_state"]["confirmed_subject_visit_note"])
+        self.assertIn("贾村村", data["current_state"]["confirmed_subject_visit_note"])\n        self.assertEqual(data["current_state"]["confirmed_growth_place_contexts"], 1)
 
     def test_geospatial_temporal_and_privacy_controls_exist(self):
         data = self.load("geospatial_place_context_capture.json")
@@ -117,7 +117,7 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
     def test_historical_map_acquisition_tasks_are_explicit_and_uncompleted(self):
         data = self.load("geospatial_place_context_capture.json")
         tasks = data["historical_map_acquisition_queue"]
-        self.assertEqual(len(tasks), 6)
+        self.assertEqual(len(tasks), 8)
         self.assertTrue(all(x["status"] in {"NOT_ACQUIRED", "NOT_PERFORMED"} for x in tasks))
 
     def test_current_transport_sources_do_not_claim_childhood_road_history(self):
