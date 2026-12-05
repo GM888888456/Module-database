@@ -77,4 +77,5 @@ def test_daily_calendar_separates_calendar_facts_from_personal_participation():
     assert "_bootstrap_daily_calendar" in bootstrap
     assert "date.fromisoformat(birth)" in bootstrap
     assert "ON CONFLICT(owner_entity_id, calendar_date) DO NOTHING" in bootstrap
-    assert "calendar_periods" not in bootstrap or "no calendar dates are inferred" in bootstrap.lower()
+    assert "(current.year - birth_date.year) * 12 + current.month - birth_date.month" in bootstrap
+    assert '"birthday_anniversary": (current.month, current.day) == (birth_date.month, birth_date.day)' in bootstrap
