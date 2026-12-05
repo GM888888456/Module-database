@@ -161,8 +161,8 @@ class KnowledgeLink:
             "owner_entity_id": self.owner_id,
             "memory_type": memory_type,
             "domain": self.domain,
-            "title": body[:300],
-            "summary": body[:2000],
+            "title": str(extra.get("title") or body[:300])[:300],
+            "summary": str(extra.get("summary") or body[:500])[:2000],
             "content": body[:30000],
             "event_precision": "UNKNOWN",
             "clarity": "PARTIAL",
@@ -234,7 +234,8 @@ class KnowledgeLink:
                     "PROPOSED": "[提议]",
                 }.get(verification, "[待核验]")
                 source_ref = str(item.get("source_ref") or "").strip()
-                line = (status_label + " " + title + ": " + body).strip(": ")
+                line_body = body if title and body.startswith(title) else (title + ": " + body).strip(": ")
+                line = (status_label + " " + line_body).strip(": ")
                 if source_ref:
                     line += "（来源：" + source_ref[:80] + "）"
                 if not line:
