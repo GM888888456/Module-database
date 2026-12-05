@@ -281,9 +281,12 @@ async def upsert_period_coverage(
                 event_rows = await conn.fetch(
                     """
                     SELECT id FROM timeline_events
-                    WHERE owner_entity_id = $1 AND id = ANY($2::uuid[])
+                    WHERE owner_entity_id = $1
+                      AND id = ANY($2::uuid[])
+                      AND life_track = $3
+                      AND deleted_at IS NULL
                     """,
-                    request.owner_entity_id, request.event_ids,
+                    request.owner_entity_id, request.event_ids, request.life_track,
                 )
                 if len(event_rows) != len(request.event_ids):
                     raise HTTPException(status_code=404, detail="period_event_not_found_or_wrong_owner")
