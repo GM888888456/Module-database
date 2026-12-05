@@ -1588,6 +1588,143 @@ async def _bootstrap_capture_map_documents(
 
 
 
+async def _bootstrap_pre_primary_capture_matrix(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    matrix_seed: dict[str, Any],
+) -> int:
+    """Index 0–5 age-year evidence cells without creating personal memories."""
+    if matrix_seed.get("subject") != "沈心沫":
+        raise RuntimeError("pre-primary capture matrix subject mismatch")
+    periods = matrix_seed.get("periods", [])
+    domains = matrix_seed.get("domain_catalog", [])
+    if len(periods) != 6 or len(domains) != 19:
+        raise RuntimeError("pre-primary matrix must contain six age years and nineteen domains")
+    expected_domain_ids = {item["domain_id"] for item in domains}
+    expected_period_ids = {f"PRE-{age:02d}" for age in range(6)}
+    if {item.get("period_id") for item in periods} != expected_period_ids:
+        raise RuntimeError("pre-primary matrix period IDs must cover PRE-00 through PRE-05")
+    cells = [cell for period in periods for cell in period.get("cells", [])]
+    dimension_prompts = sum(len(cell.get("dimensions", [])) for cell in cells)
+    if len(cells) != 114 or dimension_prompts != 570:
+        raise RuntimeError("pre-primary matrix must contain 114 cells and 570 dimension prompts")
+    if matrix_seed.get("coverage", {}).get("capture_cells") != len(cells):
+        raise RuntimeError("pre-primary capture cell count metadata mismatch")
+    if matrix_seed.get("completeness", {}).get("unknown_cells") != len(cells):
+        raise RuntimeError("pre-primary unknown cell count metadata mismatch")
+    if matrix_seed.get("completeness", {}).get("unknown_dimension_prompts") != dimension_prompts:
+        raise RuntimeError("pre-primary unknown dimension count metadata mismatch")
+    seen_cells = set()
+    for period in periods:
+        period_domains = set()
+        for cell in period["cells"]:
+            if cell["cell_id"] in seen_cells or cell["domain_id"] in period_domains:
+                raise RuntimeError(f"duplicate pre-primary capture cell: {cell['cell_id']}")
+            seen_cells.add(cell["cell_id"])
+            period_domains.add(cell["domain_id"])
+            if (
+                cell["domain_id"] not in expected_domain_ids
+                or cell.get("status") != "UNKNOWN"
+                or cell.get("facts")
+                or cell.get("source_refs")
+                or cell.get("time_precision") != "UNKNOWN"
+                or any(
+                    dimension.get("status") != "UNKNOWN" or dimension.get("fact_refs")
+                    for dimension in cell.get("dimensions", [])
+                )
+            ):
+                raise RuntimeError(f"pre-primary capture cell must remain an empty UNKNOWN prompt: {cell['cell_id']}")
+        if period_domains != expected_domain_ids:
+            raise RuntimeError(f"pre-primary domain coverage incomplete: {period['period_id']}")
+
+    source_ref = "seed:shen_xinmo_pre_primary_capture_matrix:v1"
+    created = 0
+    for period in periods:
+        age_year = int(period["age_year"])
+        for cell in period["cells"]:
+            stable_key = (
+                f"amo:pre-primary-capture:{matrix_seed['subject']}:"
+                f"{period['period_id']}:{cell['cell_id']}:v{matrix_seed.get('schema_version', 1)}"
+            )
+            source_id = uuid5(NAMESPACE_URL, stable_key)
+            payload = {
+                "record_kind": "PERSONAL_MEMORY_CAPTURE_PROMPT_NOT_A_FACT",
+                "period_id": period["period_id"],
+                "age_year": age_year,
+                "age_label": f"{age_year}岁",
+                "date_start": period["date_start"],
+                "date_end": period["date_end"],
+                "cell_id": cell["cell_id"],
+                "domain_id": cell["domain_id"],
+                "label": cell["label"],
+                "life_track": cell["life_track"],
+                "status": "UNKNOWN",
+                "facts": [],
+                "source_refs": [],
+                "time_precision": "UNKNOWN",
+                "dimensions": cell["dimensions"],
+                "evidence_requirement": cell["evidence_requirement"],
+                "note": cell["note"],
+                "purpose": matrix_seed["purpose"],
+                "evidence_contract": matrix_seed["evidence_contract"],
+                "integrity_rules": matrix_seed["integrity_rules"],
+            }
+            created += int(await _upsert_retrieval_document(
+                conn,
+                source_type="LIFE_HISTORY_CAPTURE_TEMPLATE",
+                source_id=source_id,
+                domain=f"life_history.capture.pre_primary.{cell['domain_id'].lower()}",
+                title=f"沈心沫 · {age_year}岁 · {cell['label']}采集单元",
+                body=_dump(payload),
+                entity_ids=[owner_id],
+                source_ref=source_ref,
+                life_stage="PRE_PRIMARY",
+                life_track=cell["life_track"],
+                event_category="OTHER",
+                age_start_month=age_year * 12,
+                age_end_month=age_year * 12 + 11,
+                partition="GROWTH",
+                visibility="PRIVATE",
+                verification="PROPOSED",
+                mutability="APPEND_ONLY",
+            ))
+
+    index_key = f"amo:pre-primary-capture-index:{matrix_seed['subject']}:v{matrix_seed.get('schema_version', 1)}"
+    index_payload = {
+        "record_kind": "CAPTURE_ROUTING_INDEX_NOT_A_PERSONAL_FACT",
+        "coverage": matrix_seed["coverage"],
+        "shared_unassigned_anchors": matrix_seed.get("shared_unassigned_anchors", []),
+        "evidence_contract": matrix_seed["evidence_contract"],
+        "retrieval": matrix_seed["retrieval"],
+        "completeness": matrix_seed["completeness"],
+        "integrity_rules": matrix_seed["integrity_rules"],
+        "purpose": matrix_seed["purpose"],
+    }
+    created += int(await _upsert_retrieval_document(
+        conn,
+        source_type="LIFE_HISTORY_CAPTURE_INDEX",
+        source_id=uuid5(NAMESPACE_URL, index_key),
+        domain="life_history.capture.pre_primary.index",
+        title="沈心沫 · 0–5岁童年记忆采集路由索引",
+        body=_dump(index_payload),
+        entity_ids=[owner_id],
+        source_ref=source_ref,
+        life_stage="PRE_PRIMARY",
+        life_track="MAJOR_TURNING_POINTS",
+        event_category="OTHER",
+        age_start_month=0,
+        age_end_month=71,
+        partition="GROWTH",
+        visibility="PRIVATE",
+        verification="PROPOSED",
+        mutability="APPEND_ONLY",
+    ))
+    return created
+
+
+
+
 async def _bootstrap_public_context_sources(
     conn: asyncpg.Connection,
     *,
@@ -1806,6 +1943,7 @@ async def bootstrap_life_history(
     experience_ledger_seed: dict[str, Any] | None = None,
     capture_map_seed: dict[str, Any] | None = None,
     public_context_seed: dict[str, Any] | None = None,
+    pre_primary_capture_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -1823,6 +1961,7 @@ async def bootstrap_life_history(
         "event_source_links": 0, "event_relations": 0, "event_retrieval_documents": 0, "day_event_links": 0,
         "monthly_periods": 0, "retrieval_points": 0, "daily_calendar_days": 0,
         "calendar_sources": 0,
+        "pre_primary_capture_documents": 0,
     }
     async with conn.transaction():
         subject = seed["subject"]
@@ -2186,6 +2325,12 @@ async def bootstrap_life_history(
         created["capture_templates"] = await _bootstrap_capture_map_documents(
             conn, owner_id=person_id, capture_map_seed=capture_map_seed,
         )
+        pre_primary_capture_seed = pre_primary_capture_seed or json.loads(
+            (ROOT / "seed" / "life_history" / "stages" / "pre_primary_capture_matrix.json").read_text(encoding="utf-8")
+        )
+        created["pre_primary_capture_documents"] = await _bootstrap_pre_primary_capture_matrix(
+            conn, owner_id=person_id, matrix_seed=pre_primary_capture_seed,
+        )
         public_context_seed = public_context_seed or json.loads(
             (ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8")
         )
@@ -2274,9 +2419,10 @@ async def main() -> None:
     experience_ledger_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8"))
     capture_map_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_life_history_capture_map.json").read_text(encoding="utf-8"))
     public_context_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8"))
+    pre_primary_capture_seed = json.loads((ROOT / "seed" / "life_history" / "stages" / "pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn)
     try:
-        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed, experience_ledger_seed, capture_map_seed, public_context_seed)
+        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed, experience_ledger_seed, capture_map_seed, public_context_seed, pre_primary_capture_seed)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     finally:
         await conn.close()
