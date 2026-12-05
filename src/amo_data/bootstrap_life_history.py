@@ -10,7 +10,7 @@ import json
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 import asyncpg
 
@@ -1435,6 +1435,81 @@ async def _bootstrap_experience_ledger(
 
 
 
+async def _bootstrap_capture_map_documents(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    capture_map_seed: dict[str, Any],
+) -> int:
+    """Project stage/track prompts into retrieval without creating biography facts."""
+    if capture_map_seed.get("subject") != "沈心沫":
+        raise RuntimeError("life-history capture map subject mismatch")
+    canonical_stages = {
+        "PRE_PRIMARY": "PRE_PRIMARY",
+        "PRIMARY": "PRIMARY",
+        "MIDDLE": "MIDDLE",
+        "HIGH": "HIGH",
+        "UNIVERSITY": "UNIVERSITY",
+        "EARLY_ADULT_23_24": "EARLY_ADULT",
+        "AGE_25": "EARLY_ADULT",
+    }
+    templates = capture_map_seed.get("track_capture_catalog", {})
+    expected_tracks = {
+        "FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS",
+        "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE",
+        "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS",
+    }
+    if set(templates) != expected_tracks:
+        raise RuntimeError("life-history capture map must define exactly the 9 canonical tracks")
+    stages = capture_map_seed.get("stage_specs", [])
+    if len(stages) != 7 or {item.get("stage") for item in stages} != set(canonical_stages):
+        raise RuntimeError("life-history capture map must define all 7 canonical stage groups")
+
+    created = 0
+    source_ref = "seed:shen_xinmo_life_history_capture_map:v1"
+    for stage in stages:
+        stage_code = stage["stage"]
+        life_stage = canonical_stages[stage_code]
+        for track, template in templates.items():
+            stable_key = f"amo:life-history-capture:{capture_map_seed['subject']}:{stage_code}:{track}:v1"
+            source_id = uuid5(NAMESPACE_URL, stable_key)
+            payload = {
+                "stage": stage_code,
+                "stage_label": stage["label"],
+                "granularity": stage["granularity"],
+                "slot_ids": stage["slot_ids"],
+                "stage_focus": stage["focus"],
+                "life_track": track,
+                "track_label": template["label"],
+                "fields": template["fields"],
+                "questions": template["questions"],
+                "unknown_policy": stage["unknown_policy"],
+                "purpose": "retrieval_prompt_only_not_a_personal_fact",
+            }
+            await _upsert_retrieval_document(
+                conn,
+                source_type="LIFE_HISTORY_CAPTURE_TEMPLATE",
+                source_id=source_id,
+                domain=f"life_history.capture.{stage_code.lower()}",
+                title=f"沈心沫 · {stage['label']} · {template['label']}记忆采集模板",
+                body=_dump(payload),
+                entity_ids=[owner_id],
+                source_ref=source_ref,
+                life_stage=life_stage,
+                life_track=track,
+                event_category="OTHER",
+                age_start_month=None,
+                age_end_month=None,
+                partition="GROWTH",
+                visibility="PRIVATE",
+                verification="PROPOSED",
+                mutability="APPEND_ONLY",
+            )
+            created += 1
+    return created
+
+
+
 async def bootstrap_life_history(
     conn: asyncpg.Connection,
     seed: dict[str, Any],
@@ -1444,6 +1519,7 @@ async def bootstrap_life_history(
     personality_seed: dict[str, Any] | None = None,
     calendar_sources_seed: dict[str, Any] | None = None,
     experience_ledger_seed: dict[str, Any] | None = None,
+    capture_map_seed: dict[str, Any] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -1454,7 +1530,7 @@ async def bootstrap_life_history(
 
     created = {
         "entities": 0, "facts": 0, "relationships": 0, "memories": 0,
-        "coverage_cells": 0, "periods": 0, "period_track_cells": 0,
+        "coverage_cells": 0, "periods": 0, "period_track_cells": 0, "capture_templates": 0,
         "personality_traits": 0,
         "timeline_events": 0, "event_people": 0, "event_time_bounds": 0,
         "knowledge_sources": 0, "memory_acquisitions": 0,
@@ -1816,6 +1892,12 @@ async def bootstrap_life_history(
         created["daily_calendar_days"] = await _bootstrap_daily_calendar(
             conn, owner_id=person_id, timeline_seed=timeline_seed,
         )
+        capture_map_seed = capture_map_seed or json.loads(
+            (ROOT / "seed" / "life_history" / "shen_xinmo_life_history_capture_map.json").read_text(encoding="utf-8")
+        )
+        created["capture_templates"] = await _bootstrap_capture_map_documents(
+            conn, owner_id=person_id, capture_map_seed=capture_map_seed,
+        )
         if calendar_sources_seed is not None:
             created["calendar_sources"] = await _bootstrap_calendar_sources(
                 conn, calendar_seed=calendar_sources_seed,
@@ -1893,9 +1975,10 @@ async def main() -> None:
     personality_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_personality.json").read_text(encoding="utf-8"))
     calendar_sources_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_calendar_sources.json").read_text(encoding="utf-8"))
     experience_ledger_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8"))
+    capture_map_seed = json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_life_history_capture_map.json").read_text(encoding="utf-8"))
     conn = await asyncpg.connect(dsn)
     try:
-        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed, experience_ledger_seed)
+        result = await bootstrap_life_history(conn, seed, relationship_seed, wedding_seed, timeline_seed, personality_seed, calendar_sources_seed, experience_ledger_seed, capture_map_seed)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     finally:
         await conn.close()
