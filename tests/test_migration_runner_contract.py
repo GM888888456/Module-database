@@ -32,3 +32,11 @@ def test_world_knowledge_fts_indexes_use_immutable_regconfig_overload():
     assert "to_tsvector('simple'," not in migration
     assert "array_to_string" not in migration
     assert "CREATE INDEX idx_knowledge_concepts_aliases" in migration
+
+
+def test_knowledge_route_migration_escapes_sql_string_apostrophes():
+    migration = (
+        ROOT / "migrations/020_knowledge_acquisition_routes_expansion.sql"
+    ).read_text(encoding="utf-8")
+    assert "distinguish author''s claim" in migration
+    assert "distinguish author's claim" not in migration
