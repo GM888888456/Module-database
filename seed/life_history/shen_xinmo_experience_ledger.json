@@ -1988,9 +1988,10 @@
       "temporal_pattern": {
         "kind": "RECURRING_SEASONAL_CONTEXT",
         "season": "春节/农历新年",
-        "frequency": "规律性节庆背景；具体年度发生记录未逐一确认",
+        "frequency": "每逢春节返家；这是用户确认的年度节庆规律，不拆成未经核实的逐年具体场景",
         "scope": "0–5岁阶段整体",
-        "do_not_expand_to_every_year": true
+        "annual_pattern_confirmed": true,
+        "do_not_generate_individual_dated_occurrences_without_evidence": true
       }
     },
     {
@@ -2119,9 +2120,10 @@
       "temporal_pattern": {
         "kind": "RECURRING_SEASONAL_CONTEXT",
         "season": "春节/农历新年",
-        "frequency": "春节期间的亲属拜年往来；具体年度和每次对象未逐一确认",
+        "frequency": "春节期间按年节惯例到外公外婆及其他亲戚家拜年；具体每次对象、顺序和场景未逐一记录",
         "scope": "0–5岁阶段整体",
-        "do_not_expand_to_every_year": true
+        "annual_pattern_confirmed": true,
+        "do_not_generate_individual_dated_occurrences_without_evidence": true
       }
     },
     {
