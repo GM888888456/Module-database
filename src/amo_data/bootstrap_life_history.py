@@ -920,6 +920,7 @@ async def _bootstrap_experience_ledger(
         "memory_acquisitions": 0,
         "event_source_links": 0,
         "event_relations": 0,
+        "event_retrieval_documents": 0,
         "day_event_links": 0,
     }
     anchor_ids_by_event: dict[str, list[str]] = {}
@@ -1353,7 +1354,7 @@ async def _bootstrap_experience_ledger(
             f"参与者：{'、'.join(event.get('participants', []))} · "
             f"待补：{'；'.join(event.get('unknowns', []))}"
         )
-        await _upsert_retrieval_document(
+        counts["event_retrieval_documents"] += int(await _upsert_retrieval_document(
             conn, source_type="TIMELINE_EVENT", source_id=event_id,
             domain=domain, title=event["title"], body=body,
             entity_ids=entity_ids, source_ref=source_refs[0],
@@ -1361,7 +1362,7 @@ async def _bootstrap_experience_ledger(
             event_category=event_category, age_start_month=age_start,
             age_end_month=age_end, partition="GROWTH", visibility="PRIVATE",
             verification="CONFIRMED_BY_USER", mutability="APPEND_ONLY",
-        )
+        ))
 
         # Person roles are explicit. Organizations/products remain event participants,
         # but are not incorrectly inserted into the person-only people table.
@@ -1808,7 +1809,7 @@ async def bootstrap_life_history(
         "personality_traits": 0,
         "timeline_events": 0, "event_people": 0, "event_time_bounds": 0,
         "knowledge_sources": 0, "memory_acquisitions": 0,
-        "event_source_links": 0, "event_relations": 0, "day_event_links": 0,
+        "event_source_links": 0, "event_relations": 0, "event_retrieval_documents": 0, "day_event_links": 0,
         "monthly_periods": 0, "retrieval_points": 0, "daily_calendar_days": 0,
         "calendar_sources": 0,
     }
