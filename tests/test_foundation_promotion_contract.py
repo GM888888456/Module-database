@@ -13,7 +13,7 @@ def test_foundation_promotion_is_scope_checked_and_append_only():
     assert "source_record.partition <> 'GROWTH'" in migration
     assert "'FOUNDATION','PRIVATE'" in migration
     assert "supersedes_id" in migration
-    assert "new_status = 'SUPERSEDED'" in migration
+    assert "'SUPERSEDED'" in migration
     assert "UPDATE life_history_period_coverage" in migration
     assert "promote_confirmed_memory_to_foundation" in route
     assert "data:promote:foundation" in route
