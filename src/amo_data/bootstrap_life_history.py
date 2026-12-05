@@ -1021,7 +1021,7 @@ async def _bootstrap_experience_ledger(
                 "source_date_precision": "DAY",
                 "source_channel": "CHAT_MESSAGE",
                 "informant_name": "墨辞烟",
-                "informant_role": "SPOUSE_AND_USER_INFORMANT",
+                "informant_role": "USER_SOURCE_CONTRIBUTOR",
                 "verbatim_transcript_stored": False,
                 "witness_status": "UNKNOWN",
             }
@@ -1115,7 +1115,7 @@ async def _bootstrap_experience_ledger(
                 "partition": "GROWTH",
                 "visibility": "PRIVATE",
                 "mutability": "APPEND_ONLY",
-                "informant_role": "SPOUSE_AND_USER_INFORMANT",
+                "informant_role": "USER_SOURCE_CONTRIBUTOR",
                 "original_event_time_known": original_time_known,
                 "knowledge_holder": "PROJECT",
                 "acquisition_context": "PROJECT_INGESTION",
