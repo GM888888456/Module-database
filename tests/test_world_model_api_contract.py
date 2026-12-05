@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_world_and_knowledge_routes_are_registered():
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"])
     assert "/v1/world/profiles" in paths
     assert "/v1/knowledge/acquisition-routes" in paths
     assert "/v1/knowledge/sources" in paths
@@ -238,8 +238,8 @@ def test_local_search_expands_terms_using_only_the_local_lexicon():
     search = source[source.index('@router.get("/local-search")'):
                     source.index('@router.get("/local-documents/{document_id}")')]
     assert "knowledge_local_terms" in search
-    assert "lower(alias_term) = lower($3)" in search
-    assert "lower(canonical_term) = lower($3)" in search
+    assert "lower(alias_term) = ANY($3::text[])" in search
+    assert "lower(canonical_term) = ANY($3::text[])" in search
     assert "ILIKE ANY($4::text[])" in search
     assert '"llm_calls": 0' in search
     assert '"remote_fetches": 0' in search
