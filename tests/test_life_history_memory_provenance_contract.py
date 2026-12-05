@@ -38,3 +38,10 @@ def test_daily_event_retrieval_exposes_people_and_memory_provenance():
     assert "'causal_links', COALESCE((" in route
     assert "life_history_event_source_links" in route
     assert "life_history_memory_acquisitions" in route
+
+
+def test_event_cycle_insert_guard_is_safe_and_versioned():
+    migration = (ROOT / "migrations/034_safe_event_causal_cycle_trigger.sql").read_text(encoding="utf-8")
+    assert "IF TG_OP = 'UPDATE' THEN" in migration
+    assert "old_link_id := OLD.id;" in migration
+    assert "(old_link_id IS NULL OR c.id <> old_link_id)" in migration
