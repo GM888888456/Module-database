@@ -27,7 +27,7 @@
     "REL-004",
     "REL-005"
   ],
-  "total_period_slots": 9715,
+  "total_period_slots": 81,
   "life_tracks": [
     "FAMILY_HOME",
     "EDUCATION",
@@ -5691,7 +5691,7 @@
     ],
     "monthly_period_slots": 307,
     "monthly_retrieval_points": 5526,
-    "note": "结构规模不等于事实覆盖率；日历日期索引、节假日注释、学校校历和个人事件分开保存。日历存在不代表沈心沫实际放假、返乡、出游或参与活动。仅带来源并经确认的个人事实才计入事实覆盖。",
+    "note": "结构规模不等于事实覆盖率；宏观阶段、相对年龄月、日历日期和检索提示是不同层级。日历存在不代表沈心沫实际放假、返乡、出游或参与活动。仅带来源并经确认的个人事实才计入事实覆盖。",
     "daily_calendar_days": 9327,
     "total_capture_positions": 9715,
     "legacy_macro_period_slots": 81
@@ -11320,18 +11320,18 @@
     }
   ],
   "granularity_model": {
-    "monthly_age_axis": "312个相对年龄月，覆盖0岁至25岁全年",
+    "monthly_age_axis": "307个相对年龄月，覆盖出生至2026-12-01；最后一个年龄月为部分月份",
     "legacy_stage_axis": "保留既有81个年/学期/月度宏观槽位",
-    "school_axis": "小学12学期、初中6学期、高中6学期、大学48个月独立关联；未确认入学年月前不绑定年龄月",
-    "total_capture_positions": 9889,
-    "retrieval_points": 5616,
+    "school_axis": "小学12学期、初中6学期、高中6学期、大学48个月独立关联；未确认入学年月前不绑定具体公历日期",
+    "total_capture_positions": 9715,
+    "retrieval_points": 5526,
     "retrieval_points_per_month": 18,
     "semantics": "检索点是问题入口/采集字段，不是已经发生的事实。",
-    "daily_calendar_axis": "9496个连续公历日索引，2001-05-20至2027-05-19"
+    "daily_calendar_axis": "9327个连续公历日索引，2001-05-20至2026-12-01（首尾包含）"
   },
   "monthly_retrieval_contract": {
     "point_id_format": "RP-{1-based-month-order-3digits}-{DIMENSION}",
-    "generation": "bootstrap由312个月×18个维度确定性生成5616条记录",
+    "generation": "bootstrap由307个月×18个维度确定性生成5526条记录",
     "status_values": [
       "UNPOPULATED",
       "CANDIDATE",
@@ -11577,5 +11577,22 @@
       },
       "invariant": "An unfinished activity can be interrupted without being completed; a new activity may occur before it resumes."
     }
+  },
+  "time_axis_integrity": {
+    "formula": "total_capture_positions = macro_period_slots + monthly_age_slots + daily_calendar_days",
+    "macro_period_slots": 81,
+    "monthly_age_slots": 307,
+    "daily_calendar_days": 9327,
+    "monthly_dimensions": 18,
+    "monthly_retrieval_points": 5526,
+    "total_capture_positions": 9715,
+    "cutoff_date": "2026-12-01",
+    "inclusive_date_range": true,
+    "rules": [
+      "total_period_slots只统计宏观人生阶段，不得填入月槽位、日历日或检索点总数",
+      "total_capture_positions是三种时间采集位置的合计，不是个人事件数或已完成记忆数",
+      "monthly_retrieval_points只统计月度维度提示，不与日期槽位相加后冒充经历",
+      "任何旧版本统计与本对象实际数组长度不一致时，以显式截止日和数组实际数量重新校验"
+    ]
   }
 }
