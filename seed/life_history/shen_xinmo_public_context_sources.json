@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "record_kind": "PUBLIC_CONTEXT_SOURCE_CATALOG",
+  "subject": "沈心沫",
+  "purpose": "保存与已确认教育机构相关的公开背景资料，帮助模型理解学校制度与课程环境；这些内容不是沈心沫个人上课、生活或参与活动的记忆。",
+  "accessed_at": "2026-12-05",
+  "scope_policy": [
+    "机构公开资料只能说明学校/大学的一般背景，不证明沈心沫本人在某年上过某门课、住过某宿舍、参加过某活动。",
+    "当前规章和课程页面不能无条件回溯适用于她实际就读年份；历史年份必须使用对应年度的正式文件。",
+    "搜索摘要与完整网页阅读分开记录；本目录只收录已打开阅读的网页内容。",
+    "公开来源不能补造个人教师、同学、班级、成绩、生活地点或假期经历。"
+  ],
+  "sources": [
+    {
+      "source_id": "PUB-OCHA-RULES",
+      "source_kind": "OFFICIAL_DOCUMENT",
+      "title": "国立大学法人お茶の水女子大学学則",
+      "publisher": "お茶の水女子大学",
+      "url": "https://www.ocha.ac.jp/reiki/reiki_honbun/x243RG00000001.html",
+      "source_date": "2026-04-01施行版（网页含历次附则）",
+      "accessed_at": "2026-12-05",
+      "acquisition_channel": "WEB_PAGE_READ",
+      "perspective": "PUBLIC_INFORMATION",
+      "reliability_band": "HIGH",
+      "claim_scope": "大学现行制度背景",
+      "claims": [
+        "大学学年原则上从4月1日开始，到次年3月31日结束。",
+        "学校规章列出二学期制的前学期4月1日至9月30日、后学期10月1日至次年3月31日；另允许四学期制。",
+        "休业日包括日本法定节假日、星期日、11月29日创立纪念日，以及由校方另行确定的春假、暑假、寒假。"
+      ],
+      "limitations": [
+        "这是当前规章页面，不能直接证明沈心沫就读期间的学期安排完全相同。",
+        "不能据此推断沈心沫某年实际放假、返乡、旅行或参加校园活动。",
+        "不能将制度日期转写成她个人日记中的事件。"
+      ],
+      "source_url_ref": "turn791175view0",
+      "source_lines": [
+        0,
+        20,
+        53,
+        71
+      ]
+    },
+    {
+      "source_id": "PUB-OCHA-INFORMATION-SCIENCE",
+      "source_kind": "OFFICIAL_WEB_PAGE",
+      "title": "学科概要、カリキュラム、教員紹介（情報科学科）",
+      "publisher": "お茶の水女子大学 理学部",
+      "url": "https://www.sci.ocha.ac.jp/ug/is/gakkamenu/dept.html",
+      "source_date": "2023-02-24更新",
+      "accessed_at": "2026-12-05",
+      "acquisition_channel": "WEB_PAGE_READ",
+      "perspective": "PUBLIC_INFORMATION",
+      "reliability_band": "HIGH",
+      "claim_scope": "御茶水女子大学信息科学科的公开学科与课程背景",
+      "claims": [
+        "页面说明信息科学科从信息数学和信息处理角度研究信息的获取、生产、传播、处理、存储、检索和呈现。",
+        "页面所列课程主题包括线性代数、微积分、数理基础、计算机系统、数据结构与算法、程序设计、离散数学、系统编程、计算机体系结构、计算机网络、多媒体、信息理论、人工智能、数据库设计、软件工程等。",
+        "页面明确提示课程会随入学年度变化，实际课程应以对应入学年度教务资料为准。"
+      ],
+      "limitations": [
+        "用户只确认沈心沫在御茶水女子大学学习信息科学/计算机相关方向，正式专业名称仍待核实。",
+        "页面课程目录不等于沈心沫个人修课记录；不得把列出的课程自动写进她的成绩单或记忆。",
+        "2023年页面不能替代她实际入学年份的课程大纲。"
+      ],
+      "source_url_ref": "turn791175view1",
+      "source_lines": [
+        35,
+        42,
+        44,
+        50,
+        57,
+        60,
+        81,
+        90,
+        91
+      ]
+    },
+    {
+      "source_id": "PUB-TONGREN-FIRST-HIGH-SCHOOL",
+      "source_kind": "GOVERNMENT_WEB_ARTICLE",
+      "title": "八十五载正岁月芳华，含辛培育桃李满天下",
+      "publisher": "铜仁市人民政府门户网站·铜仁网",
+      "url": "https://www.tongren.gov.cn/2023/0517/299994.shtml",
+      "source_date": "2023-05-17",
+      "accessed_at": "2026-12-05",
+      "acquisition_channel": "WEB_PAGE_READ",
+      "perspective": "PUBLIC_INFORMATION",
+      "reliability_band": "HIGH",
+      "claim_scope": "贵州省铜仁第一中学的校史与公开校友活动",
+      "claims": [
+        "铜仁一中创建于1938年，1939年正式定名国立第三中学，1973年定名贵州省铜仁第一中学。",
+        "学校于2001年成为贵州省首批省级示范性高级中学，2016年升为省级一类示范性普通高中。",
+        "该网页记录的是2008届高三（6）班校友2023年返校活动。"
+      ],
+      "limitations": [
+        "不能证明沈心沫就读的具体校区、班级、老师、同学或校园活动。",
+        "不能将2008届校友活动误认为沈心沫参与的活动。",
+        "未确认她实际就读年份前，不推断她所在校区或当时的校园设施。"
+      ],
+      "source_url_ref": "turn791175view2",
+      "source_lines": [
+        22,
+        25,
+        29,
+        35,
+        38,
+        40
+      ]
+    },
+    {
+      "source_id": "PUB-TONGREN-FIRST-HIGH-SCHOOL-EDUCATION-REPORT",
+      "source_kind": "EDUCATION_MEDIA_REPORT",
+      "title": "铜仁一中：以爱国情怀铸魂育人",
+      "publisher": "贵州教育报数字报",
+      "url": "https://gzjyb.eyesnews.cn/html/2024-12/24/content_72813.htm",
+      "source_date": "2024-12-24",
+      "accessed_at": "2026-12-05",
+      "acquisition_channel": "WEB_PAGE_READ",
+      "perspective": "PUBLIC_INFORMATION",
+      "reliability_band": "MEDIUM_HIGH",
+      "claim_scope": "铜仁一中近年公开介绍的校园教育活动与育人项目",
+      "claims": [
+        "报道介绍铜仁一中近年开展的劳动教育、足球、太极、艺术展演、社团和主题教育活动。",
+        "报道提到学校2021年建成投入使用60亩劳动教育基地。"
+      ],
+      "limitations": [
+        "这是2024年的学校近况报道，不是沈心沫个人在校期间的活动记录。",
+        "不得推断沈心沫参加过足球、太极、社团、艺术展演或劳动教育基地活动。",
+        "若要还原她实际就读年份的校园活动，需要对应年份校历、班级记录或本人回忆。"
+      ],
+      "source_url_ref": "turn791175view3",
+      "source_lines": [
+        22,
+        24,
+        26,
+        35,
+        38,
+        40
+      ]
+    }
+  ],
+  "unresolved_public_research": [
+    "梅子小学的准确学校实体、历史沿革和对应年份校址尚未找到可靠匹配来源。",
+    "复兴中学的准确学校实体、历史沿革和对应年份校址尚未找到可靠匹配来源。",
+    "沈心沫实际就读铜仁一中的入学年份和校区尚未确认。",
+    "御茶水女子大学正式专业名称、入学年度、对应年度课程大纲和个人修课记录尚未确认。"
+  ]
+}
