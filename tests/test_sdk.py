@@ -171,3 +171,36 @@ async def test_sdk_appends_memory_revision_with_stable_path_and_payload():
         )
 
     assert result["id"] == "memory-456"
+
+
+@pytest.mark.asyncio
+async def test_sdk_reads_and_updates_period_level_life_history_coverage():
+    requests = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        if request.method == "GET":
+            assert request.url.path == "/v1/life-history/period-coverage/owner-25"
+            return httpx.Response(200, json={"period_count": 81, "track_cell_count": 729, "periods": []})
+        assert request.method == "PUT"
+        assert request.url.path == "/v1/life-history/period-coverage"
+        assert b'"slot_id":"EARLY-ADULT-25"' in request.read()
+        return httpx.Response(200, json={"coverage_status": "USER_CONFIRMED"})
+
+    async with AmoDataClient(
+        "https://data.example.test",
+        "test-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        overview = await client.get_period_coverage("owner-25")
+        updated = await client.update_period_coverage(
+            owner_entity_id="owner-25",
+            slot_id="EARLY-ADULT-25",
+            life_track="RELATIONSHIPS",
+            coverage_status="USER_CONFIRMED",
+            evidence_refs=["conversation:test"],
+        )
+
+    assert overview["track_cell_count"] == 729
+    assert updated["coverage_status"] == "USER_CONFIRMED"
+    assert len(requests) == 2
