@@ -164,11 +164,21 @@ BEGIN
 
     effective_age_start := p_age_start_month;
     effective_age_end := p_age_end_month;
-    IF effective_age_start IS NULL AND target_period.period_data ? 'age_year' THEN
-        effective_age_start := (target_period.period_data->>'age_year')::integer * 12;
+    IF effective_age_start IS NULL
+       AND coalesce(
+           target_period.period_data->>'age_year',
+           target_period.period_data->'period'->>'age_year'
+       ) IS NOT NULL THEN
+        effective_age_start := coalesce(
+            target_period.period_data->>'age_year',
+            target_period.period_data->'period'->>'age_year'
+        )::integer * 12;
     END IF;
     IF effective_age_end IS NULL AND effective_age_start IS NOT NULL
-       AND target_period.period_data ? 'age_year' THEN
+       AND coalesce(
+           target_period.period_data->>'age_year',
+           target_period.period_data->'period'->>'age_year'
+       ) IS NOT NULL THEN
         effective_age_end := effective_age_start + 11;
     END IF;
     IF effective_age_start IS NOT NULL AND effective_age_end IS NOT NULL
@@ -181,7 +191,7 @@ BEGIN
         SELECT DISTINCT u.participant_id
         FROM unnest(array_prepend(p_owner_entity_id, source_record.participants)) AS u(participant_id)
     );
-    effective_domain := 'life_history';
+    effective_domain := source_record.domain;
 
     INSERT INTO memory_items(
         id, owner_entity_id, memory_type, domain, title, summary, content,
@@ -259,6 +269,11 @@ BEGIN
 END;
 $$;
 
+-- Only the API's least-privilege database role may invoke this SECURITY DEFINER function.
+-- The API route authenticates the bearer credential and supplies the verified principal ID.
+REVOKE ALL ON FUNCTION promote_confirmed_memory_to_foundation(
+    uuid,uuid,text,text,text,text,text,timestamptz,timestamptz,integer,integer,text,uuid
+) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION promote_confirmed_memory_to_foundation(
     uuid,uuid,text,text,text,text,text,timestamptz,timestamptz,integer,integer,text,uuid
-) TO PUBLIC;
+) TO amo_data_runtime;
