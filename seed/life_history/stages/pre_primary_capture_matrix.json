@@ -1,0 +1,4838 @@
+{
+  "schema_version": 1,
+  "record_kind": "PRE_PRIMARY_FINE_GRAINED_CAPTURE_MATRIX",
+  "subject": "沈心沫",
+  "source_stage_file": "seed/life_history/stages/pre_primary.json",
+  "coverage": {
+    "age_years": [
+      0,
+      5
+    ],
+    "period_count": 6,
+    "domains": 19,
+    "capture_cells": 114,
+    "calendar_rule": "按2001-05-20出生周年划分年龄年。"
+  },
+  "purpose": "将0–5岁九条宽泛轨迹细化为可检索的家庭照料、成长、村庄、人际、日常和启蒙子维度。所有单元默认UNKNOWN，只有带来源的个人事实才能更新。",
+  "domain_catalog": [
+    {
+      "domain_id": "CAREGIVER_MAP",
+      "label": "照料者与日常陪伴",
+      "life_track": "FAMILY_HOME",
+      "dimensions": [
+        "主要照料者",
+        "共同照料者",
+        "照料时段",
+        "照料方式",
+        "照料者变化"
+      ],
+      "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工"
+    },
+    {
+      "domain_id": "PARENT_RELATIONSHIP",
+      "label": "父母与孩子互动",
+      "life_track": "FAMILY_HOME",
+      "dimensions": [
+        "父亲互动",
+        "母亲互动",
+        "家庭沟通方式",
+        "安抚与鼓励",
+        "规则与边界"
+      ],
+      "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围"
+    },
+    {
+      "domain_id": "GRANDPARENT_CONTACT",
+      "label": "祖辈及隔代照料",
+      "life_track": "FAMILY_HOME",
+      "dimensions": [
+        "祖父母接触",
+        "外祖父母接触",
+        "是否同住",
+        "探访往来",
+        "祖辈讲述"
+      ],
+      "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在"
+    },
+    {
+      "domain_id": "HOUSEHOLD_STRUCTURE",
+      "label": "家庭成员与居住结构",
+      "life_track": "FAMILY_HOME",
+      "dimensions": [
+        "同住成员",
+        "家庭成员变动",
+        "居住起止",
+        "家庭空间",
+        "个人睡眠空间"
+      ],
+      "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数"
+    },
+    {
+      "domain_id": "HOME_AND_VILLAGE_SPACE",
+      "label": "住房与村庄空间",
+      "life_track": "DAILY_LIFE",
+      "dimensions": [
+        "房屋类型与布局",
+        "院落/周边",
+        "村内常去地点",
+        "水源/道路等设施",
+        "季节环境"
+      ],
+      "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历"
+    },
+    {
+      "domain_id": "LANGUAGE_DEVELOPMENT",
+      "label": "语言与称谓",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "dimensions": [
+        "家庭语言",
+        "普通话接触",
+        "方言/土家语表达",
+        "亲属称谓",
+        "语言变化"
+      ],
+      "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言"
+    },
+    {
+      "domain_id": "MOTOR_MILESTONES",
+      "label": "动作与成长节点",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "dimensions": [
+        "行走/跑跳",
+        "精细动作",
+        "自主进食",
+        "如厕与自理",
+        "其他发展节点"
+      ],
+      "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间"
+    },
+    {
+      "domain_id": "HEALTH_HISTORY",
+      "label": "健康与照护",
+      "life_track": "HEALTH_DEVELOPMENT",
+      "dimensions": [
+        "常见病/就医",
+        "疫苗与体检",
+        "过敏/忌口",
+        "受伤与恢复",
+        "睡眠与照护"
+      ],
+      "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐"
+    },
+    {
+      "domain_id": "TEMPERAMENT",
+      "label": "早期性格与情绪表达",
+      "life_track": "RELATIONSHIPS",
+      "dimensions": [
+        "陌生环境反应",
+        "亲近对象",
+        "害怕/安抚",
+        "表达需求",
+        "情绪恢复方式"
+      ],
+      "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述"
+    },
+    {
+      "domain_id": "PLAY_AND_TOYS",
+      "label": "玩耍与物品",
+      "life_track": "INTERESTS_SKILLS",
+      "dimensions": [
+        "常玩游戏",
+        "玩具/物件",
+        "独自玩耍",
+        "陪伴玩耍",
+        "自创玩法"
+      ],
+      "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好"
+    },
+    {
+      "domain_id": "PEER_CONTACT",
+      "label": "邻居与同龄玩伴",
+      "life_track": "FRIENDS_SOCIAL",
+      "dimensions": [
+        "玩伴身份",
+        "相识地点",
+        "共同游戏",
+        "往来频率",
+        "关系变化"
+      ],
+      "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴"
+    },
+    {
+      "domain_id": "READING_AND_STORIES",
+      "label": "故事与早期阅读",
+      "life_track": "INTERESTS_SKILLS",
+      "dimensions": [
+        "绘本/故事",
+        "讲述者",
+        "共同阅读",
+        "识字过程",
+        "喜爱内容"
+      ],
+      "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平"
+    },
+    {
+      "domain_id": "FOOD_AND_TASTE",
+      "label": "饮食与进食习惯",
+      "life_track": "DAILY_LIFE",
+      "dimensions": [
+        "日常食物",
+        "偏好/拒绝",
+        "家庭餐桌",
+        "零食与饮品",
+        "自主进食"
+      ],
+      "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好"
+    },
+    {
+      "domain_id": "SLEEP_AND_ROUTINE",
+      "label": "睡眠与日常节律",
+      "life_track": "DAILY_LIFE",
+      "dimensions": [
+        "起床/入睡",
+        "午睡",
+        "照料流程",
+        "洗漱与清洁",
+        "家庭日常节奏"
+      ],
+      "evidence_requirement": "需重复性证据才能标记为习惯"
+    },
+    {
+      "domain_id": "FESTIVALS_AND_RITUALS",
+      "label": "节庆与家庭仪式",
+      "life_track": "DAILY_LIFE",
+      "dimensions": [
+        "春节经历",
+        "生日/家庭纪念",
+        "村庄活动",
+        "婚丧礼俗接触",
+        "其他节庆"
+      ],
+      "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式"
+    },
+    {
+      "domain_id": "OUTINGS_AND_TRAVEL",
+      "label": "出行与探亲",
+      "life_track": "DAILY_LIFE",
+      "dimensions": [
+        "家庭探亲",
+        "赶集/办事同行",
+        "村外出行",
+        "自然地点",
+        "首次远行"
+      ],
+      "evidence_requirement": "地点、时间、同行人和亲历者分别记录"
+    },
+    {
+      "domain_id": "EARLY_LEARNING",
+      "label": "学前与启蒙",
+      "life_track": "EDUCATION",
+      "dimensions": [
+        "托幼/幼儿园",
+        "家庭启蒙",
+        "识字/数数",
+        "兴趣班",
+        "入学准备"
+      ],
+      "evidence_requirement": "不默认上过幼儿园或参加培训"
+    },
+    {
+      "domain_id": "FAMILY_WORK_AND_LIVELIHOOD",
+      "label": "家庭劳动与生活来源",
+      "life_track": "FAMILY_HOME",
+      "dimensions": [
+        "父母职业",
+        "家庭劳动",
+        "农事/手工接触",
+        "家务参与",
+        "经济生活变化"
+      ],
+      "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入"
+    },
+    {
+      "domain_id": "MEMORY_ARTIFACTS",
+      "label": "可追溯的童年材料",
+      "life_track": "MAJOR_TURNING_POINTS",
+      "dimensions": [
+        "照片/影像",
+        "出生/体检记录",
+        "成长册",
+        "亲属讲述",
+        "旧物与地点"
+      ],
+      "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围"
+    }
+  ],
+  "periods": [
+    {
+      "period_id": "PRE-00",
+      "age_year": 0,
+      "date_start": "2001-05-20",
+      "date_end": "2002-05-19",
+      "cells": [
+        {
+          "cell_id": "PRE-00-CAREGIVER_MAP",
+          "domain_id": "CAREGIVER_MAP",
+          "label": "照料者与日常陪伴",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "主要照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料时段",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料者变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-PARENT_RELATIONSHIP",
+          "domain_id": "PARENT_RELATIONSHIP",
+          "label": "父母与孩子互动",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "母亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭沟通方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "安抚与鼓励",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "规则与边界",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-GRANDPARENT_CONTACT",
+          "domain_id": "GRANDPARENT_CONTACT",
+          "label": "祖辈及隔代照料",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "外祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "是否同住",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "探访往来",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "祖辈讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-HOUSEHOLD_STRUCTURE",
+          "domain_id": "HOUSEHOLD_STRUCTURE",
+          "label": "家庭成员与居住结构",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "同住成员",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭成员变动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "居住起止",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "个人睡眠空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-HOME_AND_VILLAGE_SPACE",
+          "domain_id": "HOME_AND_VILLAGE_SPACE",
+          "label": "住房与村庄空间",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "房屋类型与布局",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "院落/周边",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村内常去地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "水源/道路等设施",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "季节环境",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-LANGUAGE_DEVELOPMENT",
+          "domain_id": "LANGUAGE_DEVELOPMENT",
+          "label": "语言与称谓",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭语言",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "普通话接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "方言/土家语表达",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属称谓",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "语言变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-MOTOR_MILESTONES",
+          "domain_id": "MOTOR_MILESTONES",
+          "label": "动作与成长节点",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "行走/跑跳",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "精细动作",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "如厕与自理",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他发展节点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-HEALTH_HISTORY",
+          "domain_id": "HEALTH_HISTORY",
+          "label": "健康与照护",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常见病/就医",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "疫苗与体检",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "过敏/忌口",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "受伤与恢复",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "睡眠与照护",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-TEMPERAMENT",
+          "domain_id": "TEMPERAMENT",
+          "label": "早期性格与情绪表达",
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "陌生环境反应",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲近对象",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "害怕/安抚",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "表达需求",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "情绪恢复方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-PLAY_AND_TOYS",
+          "domain_id": "PLAY_AND_TOYS",
+          "label": "玩耍与物品",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常玩游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "玩具/物件",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "独自玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "陪伴玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自创玩法",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-PEER_CONTACT",
+          "domain_id": "PEER_CONTACT",
+          "label": "邻居与同龄玩伴",
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "玩伴身份",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "相识地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "往来频率",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "关系变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-READING_AND_STORIES",
+          "domain_id": "READING_AND_STORIES",
+          "label": "故事与早期阅读",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "绘本/故事",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "讲述者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同阅读",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字过程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "喜爱内容",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-FOOD_AND_TASTE",
+          "domain_id": "FOOD_AND_TASTE",
+          "label": "饮食与进食习惯",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "日常食物",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "偏好/拒绝",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭餐桌",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "零食与饮品",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-SLEEP_AND_ROUTINE",
+          "domain_id": "SLEEP_AND_ROUTINE",
+          "label": "睡眠与日常节律",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "起床/入睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "午睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料流程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "洗漱与清洁",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭日常节奏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "需重复性证据才能标记为习惯",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-FESTIVALS_AND_RITUALS",
+          "domain_id": "FESTIVALS_AND_RITUALS",
+          "label": "节庆与家庭仪式",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "春节经历",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "生日/家庭纪念",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村庄活动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "婚丧礼俗接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他节庆",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-OUTINGS_AND_TRAVEL",
+          "domain_id": "OUTINGS_AND_TRAVEL",
+          "label": "出行与探亲",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭探亲",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "赶集/办事同行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村外出行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自然地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "首次远行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-EARLY_LEARNING",
+          "domain_id": "EARLY_LEARNING",
+          "label": "学前与启蒙",
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "托幼/幼儿园",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭启蒙",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字/数数",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "兴趣班",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "入学准备",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不默认上过幼儿园或参加培训",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-FAMILY_WORK_AND_LIVELIHOOD",
+          "domain_id": "FAMILY_WORK_AND_LIVELIHOOD",
+          "label": "家庭劳动与生活来源",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父母职业",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭劳动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "农事/手工接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家务参与",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "经济生活变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-00-MEMORY_ARTIFACTS",
+          "domain_id": "MEMORY_ARTIFACTS",
+          "label": "可追溯的童年材料",
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "照片/影像",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "出生/体检记录",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "成长册",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "旧物与地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        }
+      ]
+    },
+    {
+      "period_id": "PRE-01",
+      "age_year": 1,
+      "date_start": "2002-05-20",
+      "date_end": "2003-05-19",
+      "cells": [
+        {
+          "cell_id": "PRE-01-CAREGIVER_MAP",
+          "domain_id": "CAREGIVER_MAP",
+          "label": "照料者与日常陪伴",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "主要照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料时段",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料者变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-PARENT_RELATIONSHIP",
+          "domain_id": "PARENT_RELATIONSHIP",
+          "label": "父母与孩子互动",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "母亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭沟通方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "安抚与鼓励",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "规则与边界",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-GRANDPARENT_CONTACT",
+          "domain_id": "GRANDPARENT_CONTACT",
+          "label": "祖辈及隔代照料",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "外祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "是否同住",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "探访往来",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "祖辈讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-HOUSEHOLD_STRUCTURE",
+          "domain_id": "HOUSEHOLD_STRUCTURE",
+          "label": "家庭成员与居住结构",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "同住成员",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭成员变动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "居住起止",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "个人睡眠空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-HOME_AND_VILLAGE_SPACE",
+          "domain_id": "HOME_AND_VILLAGE_SPACE",
+          "label": "住房与村庄空间",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "房屋类型与布局",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "院落/周边",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村内常去地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "水源/道路等设施",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "季节环境",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-LANGUAGE_DEVELOPMENT",
+          "domain_id": "LANGUAGE_DEVELOPMENT",
+          "label": "语言与称谓",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭语言",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "普通话接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "方言/土家语表达",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属称谓",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "语言变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-MOTOR_MILESTONES",
+          "domain_id": "MOTOR_MILESTONES",
+          "label": "动作与成长节点",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "行走/跑跳",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "精细动作",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "如厕与自理",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他发展节点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-HEALTH_HISTORY",
+          "domain_id": "HEALTH_HISTORY",
+          "label": "健康与照护",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常见病/就医",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "疫苗与体检",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "过敏/忌口",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "受伤与恢复",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "睡眠与照护",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-TEMPERAMENT",
+          "domain_id": "TEMPERAMENT",
+          "label": "早期性格与情绪表达",
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "陌生环境反应",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲近对象",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "害怕/安抚",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "表达需求",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "情绪恢复方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-PLAY_AND_TOYS",
+          "domain_id": "PLAY_AND_TOYS",
+          "label": "玩耍与物品",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常玩游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "玩具/物件",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "独自玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "陪伴玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自创玩法",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-PEER_CONTACT",
+          "domain_id": "PEER_CONTACT",
+          "label": "邻居与同龄玩伴",
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "玩伴身份",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "相识地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "往来频率",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "关系变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-READING_AND_STORIES",
+          "domain_id": "READING_AND_STORIES",
+          "label": "故事与早期阅读",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "绘本/故事",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "讲述者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同阅读",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字过程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "喜爱内容",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-FOOD_AND_TASTE",
+          "domain_id": "FOOD_AND_TASTE",
+          "label": "饮食与进食习惯",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "日常食物",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "偏好/拒绝",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭餐桌",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "零食与饮品",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-SLEEP_AND_ROUTINE",
+          "domain_id": "SLEEP_AND_ROUTINE",
+          "label": "睡眠与日常节律",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "起床/入睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "午睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料流程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "洗漱与清洁",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭日常节奏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "需重复性证据才能标记为习惯",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-FESTIVALS_AND_RITUALS",
+          "domain_id": "FESTIVALS_AND_RITUALS",
+          "label": "节庆与家庭仪式",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "春节经历",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "生日/家庭纪念",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村庄活动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "婚丧礼俗接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他节庆",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-OUTINGS_AND_TRAVEL",
+          "domain_id": "OUTINGS_AND_TRAVEL",
+          "label": "出行与探亲",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭探亲",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "赶集/办事同行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村外出行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自然地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "首次远行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-EARLY_LEARNING",
+          "domain_id": "EARLY_LEARNING",
+          "label": "学前与启蒙",
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "托幼/幼儿园",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭启蒙",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字/数数",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "兴趣班",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "入学准备",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不默认上过幼儿园或参加培训",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-FAMILY_WORK_AND_LIVELIHOOD",
+          "domain_id": "FAMILY_WORK_AND_LIVELIHOOD",
+          "label": "家庭劳动与生活来源",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父母职业",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭劳动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "农事/手工接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家务参与",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "经济生活变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-01-MEMORY_ARTIFACTS",
+          "domain_id": "MEMORY_ARTIFACTS",
+          "label": "可追溯的童年材料",
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "照片/影像",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "出生/体检记录",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "成长册",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "旧物与地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        }
+      ]
+    },
+    {
+      "period_id": "PRE-02",
+      "age_year": 2,
+      "date_start": "2003-05-20",
+      "date_end": "2004-05-19",
+      "cells": [
+        {
+          "cell_id": "PRE-02-CAREGIVER_MAP",
+          "domain_id": "CAREGIVER_MAP",
+          "label": "照料者与日常陪伴",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "主要照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料时段",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料者变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-PARENT_RELATIONSHIP",
+          "domain_id": "PARENT_RELATIONSHIP",
+          "label": "父母与孩子互动",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "母亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭沟通方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "安抚与鼓励",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "规则与边界",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-GRANDPARENT_CONTACT",
+          "domain_id": "GRANDPARENT_CONTACT",
+          "label": "祖辈及隔代照料",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "外祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "是否同住",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "探访往来",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "祖辈讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-HOUSEHOLD_STRUCTURE",
+          "domain_id": "HOUSEHOLD_STRUCTURE",
+          "label": "家庭成员与居住结构",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "同住成员",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭成员变动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "居住起止",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "个人睡眠空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-HOME_AND_VILLAGE_SPACE",
+          "domain_id": "HOME_AND_VILLAGE_SPACE",
+          "label": "住房与村庄空间",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "房屋类型与布局",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "院落/周边",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村内常去地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "水源/道路等设施",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "季节环境",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-LANGUAGE_DEVELOPMENT",
+          "domain_id": "LANGUAGE_DEVELOPMENT",
+          "label": "语言与称谓",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭语言",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "普通话接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "方言/土家语表达",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属称谓",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "语言变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-MOTOR_MILESTONES",
+          "domain_id": "MOTOR_MILESTONES",
+          "label": "动作与成长节点",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "行走/跑跳",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "精细动作",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "如厕与自理",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他发展节点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-HEALTH_HISTORY",
+          "domain_id": "HEALTH_HISTORY",
+          "label": "健康与照护",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常见病/就医",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "疫苗与体检",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "过敏/忌口",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "受伤与恢复",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "睡眠与照护",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-TEMPERAMENT",
+          "domain_id": "TEMPERAMENT",
+          "label": "早期性格与情绪表达",
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "陌生环境反应",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲近对象",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "害怕/安抚",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "表达需求",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "情绪恢复方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-PLAY_AND_TOYS",
+          "domain_id": "PLAY_AND_TOYS",
+          "label": "玩耍与物品",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常玩游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "玩具/物件",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "独自玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "陪伴玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自创玩法",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-PEER_CONTACT",
+          "domain_id": "PEER_CONTACT",
+          "label": "邻居与同龄玩伴",
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "玩伴身份",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "相识地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "往来频率",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "关系变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-READING_AND_STORIES",
+          "domain_id": "READING_AND_STORIES",
+          "label": "故事与早期阅读",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "绘本/故事",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "讲述者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同阅读",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字过程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "喜爱内容",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-FOOD_AND_TASTE",
+          "domain_id": "FOOD_AND_TASTE",
+          "label": "饮食与进食习惯",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "日常食物",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "偏好/拒绝",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭餐桌",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "零食与饮品",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-SLEEP_AND_ROUTINE",
+          "domain_id": "SLEEP_AND_ROUTINE",
+          "label": "睡眠与日常节律",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "起床/入睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "午睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料流程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "洗漱与清洁",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭日常节奏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "需重复性证据才能标记为习惯",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-FESTIVALS_AND_RITUALS",
+          "domain_id": "FESTIVALS_AND_RITUALS",
+          "label": "节庆与家庭仪式",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "春节经历",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "生日/家庭纪念",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村庄活动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "婚丧礼俗接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他节庆",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-OUTINGS_AND_TRAVEL",
+          "domain_id": "OUTINGS_AND_TRAVEL",
+          "label": "出行与探亲",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭探亲",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "赶集/办事同行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村外出行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自然地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "首次远行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-EARLY_LEARNING",
+          "domain_id": "EARLY_LEARNING",
+          "label": "学前与启蒙",
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "托幼/幼儿园",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭启蒙",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字/数数",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "兴趣班",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "入学准备",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不默认上过幼儿园或参加培训",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-FAMILY_WORK_AND_LIVELIHOOD",
+          "domain_id": "FAMILY_WORK_AND_LIVELIHOOD",
+          "label": "家庭劳动与生活来源",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父母职业",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭劳动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "农事/手工接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家务参与",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "经济生活变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-02-MEMORY_ARTIFACTS",
+          "domain_id": "MEMORY_ARTIFACTS",
+          "label": "可追溯的童年材料",
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "照片/影像",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "出生/体检记录",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "成长册",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "旧物与地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        }
+      ]
+    },
+    {
+      "period_id": "PRE-03",
+      "age_year": 3,
+      "date_start": "2004-05-20",
+      "date_end": "2005-05-19",
+      "cells": [
+        {
+          "cell_id": "PRE-03-CAREGIVER_MAP",
+          "domain_id": "CAREGIVER_MAP",
+          "label": "照料者与日常陪伴",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "主要照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料时段",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料者变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-PARENT_RELATIONSHIP",
+          "domain_id": "PARENT_RELATIONSHIP",
+          "label": "父母与孩子互动",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "母亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭沟通方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "安抚与鼓励",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "规则与边界",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-GRANDPARENT_CONTACT",
+          "domain_id": "GRANDPARENT_CONTACT",
+          "label": "祖辈及隔代照料",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "外祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "是否同住",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "探访往来",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "祖辈讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-HOUSEHOLD_STRUCTURE",
+          "domain_id": "HOUSEHOLD_STRUCTURE",
+          "label": "家庭成员与居住结构",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "同住成员",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭成员变动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "居住起止",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "个人睡眠空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-HOME_AND_VILLAGE_SPACE",
+          "domain_id": "HOME_AND_VILLAGE_SPACE",
+          "label": "住房与村庄空间",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "房屋类型与布局",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "院落/周边",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村内常去地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "水源/道路等设施",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "季节环境",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-LANGUAGE_DEVELOPMENT",
+          "domain_id": "LANGUAGE_DEVELOPMENT",
+          "label": "语言与称谓",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭语言",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "普通话接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "方言/土家语表达",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属称谓",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "语言变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-MOTOR_MILESTONES",
+          "domain_id": "MOTOR_MILESTONES",
+          "label": "动作与成长节点",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "行走/跑跳",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "精细动作",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "如厕与自理",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他发展节点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-HEALTH_HISTORY",
+          "domain_id": "HEALTH_HISTORY",
+          "label": "健康与照护",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常见病/就医",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "疫苗与体检",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "过敏/忌口",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "受伤与恢复",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "睡眠与照护",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-TEMPERAMENT",
+          "domain_id": "TEMPERAMENT",
+          "label": "早期性格与情绪表达",
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "陌生环境反应",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲近对象",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "害怕/安抚",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "表达需求",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "情绪恢复方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-PLAY_AND_TOYS",
+          "domain_id": "PLAY_AND_TOYS",
+          "label": "玩耍与物品",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常玩游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "玩具/物件",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "独自玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "陪伴玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自创玩法",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-PEER_CONTACT",
+          "domain_id": "PEER_CONTACT",
+          "label": "邻居与同龄玩伴",
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "玩伴身份",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "相识地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "往来频率",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "关系变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-READING_AND_STORIES",
+          "domain_id": "READING_AND_STORIES",
+          "label": "故事与早期阅读",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "绘本/故事",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "讲述者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同阅读",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字过程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "喜爱内容",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-FOOD_AND_TASTE",
+          "domain_id": "FOOD_AND_TASTE",
+          "label": "饮食与进食习惯",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "日常食物",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "偏好/拒绝",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭餐桌",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "零食与饮品",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-SLEEP_AND_ROUTINE",
+          "domain_id": "SLEEP_AND_ROUTINE",
+          "label": "睡眠与日常节律",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "起床/入睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "午睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料流程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "洗漱与清洁",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭日常节奏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "需重复性证据才能标记为习惯",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-FESTIVALS_AND_RITUALS",
+          "domain_id": "FESTIVALS_AND_RITUALS",
+          "label": "节庆与家庭仪式",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "春节经历",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "生日/家庭纪念",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村庄活动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "婚丧礼俗接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他节庆",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-OUTINGS_AND_TRAVEL",
+          "domain_id": "OUTINGS_AND_TRAVEL",
+          "label": "出行与探亲",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭探亲",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "赶集/办事同行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村外出行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自然地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "首次远行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-EARLY_LEARNING",
+          "domain_id": "EARLY_LEARNING",
+          "label": "学前与启蒙",
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "托幼/幼儿园",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭启蒙",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字/数数",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "兴趣班",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "入学准备",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不默认上过幼儿园或参加培训",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-FAMILY_WORK_AND_LIVELIHOOD",
+          "domain_id": "FAMILY_WORK_AND_LIVELIHOOD",
+          "label": "家庭劳动与生活来源",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父母职业",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭劳动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "农事/手工接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家务参与",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "经济生活变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-03-MEMORY_ARTIFACTS",
+          "domain_id": "MEMORY_ARTIFACTS",
+          "label": "可追溯的童年材料",
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "照片/影像",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "出生/体检记录",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "成长册",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "旧物与地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        }
+      ]
+    },
+    {
+      "period_id": "PRE-04",
+      "age_year": 4,
+      "date_start": "2005-05-20",
+      "date_end": "2006-05-19",
+      "cells": [
+        {
+          "cell_id": "PRE-04-CAREGIVER_MAP",
+          "domain_id": "CAREGIVER_MAP",
+          "label": "照料者与日常陪伴",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "主要照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料时段",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料者变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-PARENT_RELATIONSHIP",
+          "domain_id": "PARENT_RELATIONSHIP",
+          "label": "父母与孩子互动",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "母亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭沟通方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "安抚与鼓励",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "规则与边界",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-GRANDPARENT_CONTACT",
+          "domain_id": "GRANDPARENT_CONTACT",
+          "label": "祖辈及隔代照料",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "外祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "是否同住",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "探访往来",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "祖辈讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-HOUSEHOLD_STRUCTURE",
+          "domain_id": "HOUSEHOLD_STRUCTURE",
+          "label": "家庭成员与居住结构",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "同住成员",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭成员变动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "居住起止",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "个人睡眠空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-HOME_AND_VILLAGE_SPACE",
+          "domain_id": "HOME_AND_VILLAGE_SPACE",
+          "label": "住房与村庄空间",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "房屋类型与布局",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "院落/周边",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村内常去地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "水源/道路等设施",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "季节环境",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-LANGUAGE_DEVELOPMENT",
+          "domain_id": "LANGUAGE_DEVELOPMENT",
+          "label": "语言与称谓",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭语言",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "普通话接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "方言/土家语表达",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属称谓",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "语言变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-MOTOR_MILESTONES",
+          "domain_id": "MOTOR_MILESTONES",
+          "label": "动作与成长节点",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "行走/跑跳",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "精细动作",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "如厕与自理",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他发展节点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-HEALTH_HISTORY",
+          "domain_id": "HEALTH_HISTORY",
+          "label": "健康与照护",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常见病/就医",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "疫苗与体检",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "过敏/忌口",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "受伤与恢复",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "睡眠与照护",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-TEMPERAMENT",
+          "domain_id": "TEMPERAMENT",
+          "label": "早期性格与情绪表达",
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "陌生环境反应",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲近对象",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "害怕/安抚",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "表达需求",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "情绪恢复方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-PLAY_AND_TOYS",
+          "domain_id": "PLAY_AND_TOYS",
+          "label": "玩耍与物品",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常玩游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "玩具/物件",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "独自玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "陪伴玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自创玩法",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-PEER_CONTACT",
+          "domain_id": "PEER_CONTACT",
+          "label": "邻居与同龄玩伴",
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "玩伴身份",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "相识地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "往来频率",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "关系变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-READING_AND_STORIES",
+          "domain_id": "READING_AND_STORIES",
+          "label": "故事与早期阅读",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "绘本/故事",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "讲述者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同阅读",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字过程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "喜爱内容",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-FOOD_AND_TASTE",
+          "domain_id": "FOOD_AND_TASTE",
+          "label": "饮食与进食习惯",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "日常食物",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "偏好/拒绝",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭餐桌",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "零食与饮品",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-SLEEP_AND_ROUTINE",
+          "domain_id": "SLEEP_AND_ROUTINE",
+          "label": "睡眠与日常节律",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "起床/入睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "午睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料流程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "洗漱与清洁",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭日常节奏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "需重复性证据才能标记为习惯",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-FESTIVALS_AND_RITUALS",
+          "domain_id": "FESTIVALS_AND_RITUALS",
+          "label": "节庆与家庭仪式",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "春节经历",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "生日/家庭纪念",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村庄活动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "婚丧礼俗接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他节庆",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-OUTINGS_AND_TRAVEL",
+          "domain_id": "OUTINGS_AND_TRAVEL",
+          "label": "出行与探亲",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭探亲",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "赶集/办事同行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村外出行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自然地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "首次远行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-EARLY_LEARNING",
+          "domain_id": "EARLY_LEARNING",
+          "label": "学前与启蒙",
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "托幼/幼儿园",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭启蒙",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字/数数",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "兴趣班",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "入学准备",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不默认上过幼儿园或参加培训",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-FAMILY_WORK_AND_LIVELIHOOD",
+          "domain_id": "FAMILY_WORK_AND_LIVELIHOOD",
+          "label": "家庭劳动与生活来源",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父母职业",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭劳动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "农事/手工接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家务参与",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "经济生活变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-04-MEMORY_ARTIFACTS",
+          "domain_id": "MEMORY_ARTIFACTS",
+          "label": "可追溯的童年材料",
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "照片/影像",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "出生/体检记录",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "成长册",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "旧物与地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        }
+      ]
+    },
+    {
+      "period_id": "PRE-05",
+      "age_year": 5,
+      "date_start": "2006-05-20",
+      "date_end": "2007-05-19",
+      "cells": [
+        {
+          "cell_id": "PRE-05-CAREGIVER_MAP",
+          "domain_id": "CAREGIVER_MAP",
+          "label": "照料者与日常陪伴",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "主要照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同照料者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料时段",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料者变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "明确的人物关系或讲述来源；不能从父母身份推断实际照料分工",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-PARENT_RELATIONSHIP",
+          "domain_id": "PARENT_RELATIONSHIP",
+          "label": "父母与孩子互动",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "母亲互动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭沟通方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "安抚与鼓励",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "规则与边界",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "具体互动实例或明确回忆；不以普通家庭标签推断亲子氛围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-GRANDPARENT_CONTACT",
+          "domain_id": "GRANDPARENT_CONTACT",
+          "label": "祖辈及隔代照料",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "外祖父母接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "是否同住",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "探访往来",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "祖辈讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-HOUSEHOLD_STRUCTURE",
+          "domain_id": "HOUSEHOLD_STRUCTURE",
+          "label": "家庭成员与居住结构",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "同住成员",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭成员变动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "居住起止",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "个人睡眠空间",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "成员关系和时间段需分别确认；不从独生女推断同住人数",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-HOME_AND_VILLAGE_SPACE",
+          "domain_id": "HOME_AND_VILLAGE_SPACE",
+          "label": "住房与村庄空间",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "房屋类型与布局",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "院落/周边",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村内常去地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "水源/道路等设施",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "季节环境",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "本人实际居住/到访证据；地方普遍情况不能替代个人经历",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-LANGUAGE_DEVELOPMENT",
+          "domain_id": "LANGUAGE_DEVELOPMENT",
+          "label": "语言与称谓",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭语言",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "普通话接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "方言/土家语表达",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属称谓",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "语言变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "保留原始词语、说话人和场景；不按民族推断会说某语言",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-MOTOR_MILESTONES",
+          "domain_id": "MOTOR_MILESTONES",
+          "label": "动作与成长节点",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "行走/跑跳",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "精细动作",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "如厕与自理",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他发展节点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "必须有可靠讲述者或记录；不按常模推算个人达成时间",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-HEALTH_HISTORY",
+          "domain_id": "HEALTH_HISTORY",
+          "label": "健康与照护",
+          "life_track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常见病/就医",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "疫苗与体检",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "过敏/忌口",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "受伤与恢复",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "睡眠与照护",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "健康信息高敏感；只保存必要且有来源的内容，未知不补齐",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-TEMPERAMENT",
+          "domain_id": "TEMPERAMENT",
+          "label": "早期性格与情绪表达",
+          "life_track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "陌生环境反应",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲近对象",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "害怕/安抚",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "表达需求",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "情绪恢复方式",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "至少需要多个具体实例或明确长期观察者描述",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-PLAY_AND_TOYS",
+          "domain_id": "PLAY_AND_TOYS",
+          "label": "玩耍与物品",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "常玩游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "玩具/物件",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "独自玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "陪伴玩耍",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自创玩法",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "区分拥有、玩过、喜欢和长期偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-PEER_CONTACT",
+          "domain_id": "PEER_CONTACT",
+          "label": "邻居与同龄玩伴",
+          "life_track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "玩伴身份",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "相识地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同游戏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "往来频率",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "关系变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "先确认具体人物/称谓及关系；不把同村人默认成玩伴",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-READING_AND_STORIES",
+          "domain_id": "READING_AND_STORIES",
+          "label": "故事与早期阅读",
+          "life_track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "绘本/故事",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "讲述者",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "共同阅读",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字过程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "喜爱内容",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "EXP-002只确认共同阅读，不推断书名、开始年龄或识字水平",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-FOOD_AND_TASTE",
+          "domain_id": "FOOD_AND_TASTE",
+          "label": "饮食与进食习惯",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "日常食物",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "偏好/拒绝",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭餐桌",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "零食与饮品",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自主进食",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "家乡饮食文化不等于个人口味；区分一次吃过与稳定偏好",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-SLEEP_AND_ROUTINE",
+          "domain_id": "SLEEP_AND_ROUTINE",
+          "label": "睡眠与日常节律",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "起床/入睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "午睡",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "照料流程",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "洗漱与清洁",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭日常节奏",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "需重复性证据才能标记为习惯",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-FESTIVALS_AND_RITUALS",
+          "domain_id": "FESTIVALS_AND_RITUALS",
+          "label": "节庆与家庭仪式",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "春节经历",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "生日/家庭纪念",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村庄活动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "婚丧礼俗接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "其他节庆",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "只记录本人实际参加/见闻；土家族身份不自动证明参与某项仪式",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-OUTINGS_AND_TRAVEL",
+          "domain_id": "OUTINGS_AND_TRAVEL",
+          "label": "出行与探亲",
+          "life_track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "家庭探亲",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "赶集/办事同行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "村外出行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "自然地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "首次远行",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-EARLY_LEARNING",
+          "domain_id": "EARLY_LEARNING",
+          "label": "学前与启蒙",
+          "life_track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "托幼/幼儿园",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭启蒙",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "识字/数数",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "兴趣班",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "入学准备",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不默认上过幼儿园或参加培训",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-FAMILY_WORK_AND_LIVELIHOOD",
+          "domain_id": "FAMILY_WORK_AND_LIVELIHOOD",
+          "label": "家庭劳动与生活来源",
+          "life_track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "父母职业",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家庭劳动",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "农事/手工接触",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "家务参与",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "经济生活变化",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "不得从村庄籍贯推断务农或家庭收入",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        },
+        {
+          "cell_id": "PRE-05-MEMORY_ARTIFACTS",
+          "domain_id": "MEMORY_ARTIFACTS",
+          "label": "可追溯的童年材料",
+          "life_track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "time_precision": "UNKNOWN",
+          "dimensions": [
+            {
+              "name": "照片/影像",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "出生/体检记录",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "成长册",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "亲属讲述",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            },
+            {
+              "name": "旧物与地点",
+              "status": "UNKNOWN",
+              "fact_refs": []
+            }
+          ],
+          "evidence_requirement": "材料需标注持有人、形成时间、来源与可验证范围",
+          "note": "采集位置，不代表该经历已经发生；UNKNOWN不代表没有发生。"
+        }
+      ]
+    }
+  ],
+  "shared_unassigned_anchors": [
+    {
+      "source_event_id": "EXP-001",
+      "domain_id": "PEER_CONTACT",
+      "status": "CONFIRMED_BUT_UNDATED",
+      "note": "青梅竹马关系已确认，但不能确定初识是否发生在0–5岁。"
+    },
+    {
+      "source_event_id": "EXP-002",
+      "domain_id": "READING_AND_STORIES",
+      "status": "CONFIRMED_BUT_UNDATED",
+      "note": "共同阅读已确认，但开始年龄未知。"
+    }
+  ],
+  "evidence_contract": {
+    "required": [
+      "fact_id",
+      "statement",
+      "time_precision",
+      "time_anchor",
+      "participants",
+      "source_ref",
+      "verification",
+      "narrator_role",
+      "visibility"
+    ],
+    "narrator_roles": [
+      "SELF_RECOLLECTION",
+      "DIRECT_WITNESS",
+      "FAMILY_REPORTED",
+      "DOCUMENTED_RECORD",
+      "PUBLIC_CONTEXT",
+      "INFERENCE"
+    ],
+    "verification_states": [
+      "USER_CONFIRMED",
+      "WITNESS_REPORTED",
+      "DOCUMENT_SUPPORTED",
+      "CANDIDATE",
+      "DISPUTED",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "第一人称记忆必须区分本人记得与后来听说。",
+      "家人讲述需记录讲述者，不伪装成沈心沫自己的记忆。",
+      "照片只证明画面可见内容，不自动证明拍摄日期、地点或画外事件。",
+      "公域资料只能解释背景，不证明个人参加或经历。",
+      "只知道发生在童年但无法确定年龄时，放入shared_unassigned_anchors，不强行分配年龄。",
+      "涉及健康、家庭住址和亲属隐私时采用最小必要记录及PRIVATE可见范围。",
+      "每条事实可同时关联多个维度，但只保留一个canonical fact_id，禁止复制制造重复事件。"
+    ]
+  },
+  "completeness": {
+    "confirmed_personal_scene_facts": 0,
+    "unknown_cells": 108,
+    "dated_childhood_anchors": 1,
+    "unassigned_confirmed_anchors": 2
+  },
+  "retrieval": {
+    "route_by_question": {
+      "谁照顾我/和谁住": "CAREGIVER_MAP,PARENT_RELATIONSHIP,GRANDPARENT_CONTACT,HOUSEHOLD_STRUCTURE",
+      "小时候住在哪里/村子什么样": "HOME_AND_VILLAGE_SPACE,OUTINGS_AND_TRAVEL",
+      "小时候性格/玩伴": "TEMPERAMENT,PLAY_AND_TOYS,PEER_CONTACT",
+      "小时候吃什么/作息": "FOOD_AND_TASTE,SLEEP_AND_ROUTINE",
+      "小时候有没有上幼儿园/学什么": "EARLY_LEARNING,READING_AND_STORIES",
+      "小时候生过病吗": "HEALTH_HISTORY"
+    },
+    "minimum_context_rule": "只取目标年龄段、相关维度、相邻事件及其来源；不把108个采集单元整体注入聊天提示词。"
+  },
+  "integrity_rules": [
+    "108个格子是采集索引，不是108件经历。",
+    "未知不得写成否定事实。",
+    "不得依据贵州、德江、贾村或土家族的一般背景补写个人经历。",
+    "不得臆造父母、祖辈、玩伴、老师、邻居姓名及职业。",
+    "不得把家人转述改写为本人亲历记忆。"
+  ]
+}
