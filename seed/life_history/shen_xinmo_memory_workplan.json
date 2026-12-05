@@ -91,7 +91,7 @@
     {
       "id": "B01_PRE_PRIMARY",
       "label": "出生至入学前（0–5岁）",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "scope": [
         "出生与婴幼儿照料",
         "父母、祖辈和家庭居住",
@@ -105,14 +105,26 @@
         "shen_xinmo_life_texture.json"
       ],
       "deliverables": [
-        "stages/pre_primary.json"
+        "stages/pre_primary.json",
+        "tests/test_life_history_pre_primary_contract.py"
       ],
       "acceptance": [
         "每年一个槽位",
         "亲属关系不造人名",
         "地域文化背景不自动变成个人经历",
         "感官记忆需来源"
-      ]
+      ],
+      "progress": {
+        "periods_created": 6,
+        "tracks_per_period": 9,
+        "capture_cells": 54,
+        "confirmed_dated_event_refs": 1,
+        "confirmed_unperiodized_context_anchors": 1,
+        "personal_scene_memories": 0,
+        "test_status": "ADDED_NOT_EXECUTED",
+        "database_migration_status": "NOT_RUN",
+        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；家乡/民族/家庭结构作为未分期背景锚点，青梅竹马与共同阅读因年龄未知暂不分配。"
+      }
     },
     {
       "id": "B02_PRIMARY",
