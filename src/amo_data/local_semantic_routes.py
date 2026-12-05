@@ -51,7 +51,7 @@ async def index_local_chunks(
         )
     if not chunks:
         return {
-            "indexed": 0, "remaining_in_batch": False,
+            "indexed": 0,
             "model": encoder.model_id, "llm_calls": 0, "remote_fetches": 0,
         }
     try:
@@ -102,7 +102,7 @@ async def search_local_semantics(
     allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
     encoder = _encoder()
     try:
-        vector = (await __import__("asyncio").to_thread(encoder.encode, [query]))[0]
+        vector = (await asyncio.to_thread(encoder.encode, [query]))[0]
     except LocalSemanticUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     async with database.connection() as conn:
@@ -114,7 +114,7 @@ async def search_local_semantics(
                    c.domain, c.chunk_index, c.section_title,
                    c.page_start, c.page_end, c.character_start, c.character_end,
                    c.content, c.source_ref,
-                   1 - (e.embedding <=> $3::vector) AS semantic_score,
+                   1 - (e.embedding <=> $3::real[]::vector) AS semantic_score,
                    e.model_id
             FROM knowledge_chunk_embeddings e
             JOIN knowledge_document_chunks c ON c.id = e.chunk_id
