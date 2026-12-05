@@ -85,6 +85,36 @@
       "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
       "canonical_fact_ref": "FACT-CONTEXT-003",
       "note": "不推断旁系亲属数量或同住成员。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-CARE-001",
+      "kind": "CHILDHOOD_CAREGIVER_CONTEXT",
+      "fact": "沈心沫0–5岁主要由爷爷奶奶照顾。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-CARE-001",
+      "note": "具体照料分工、同住情况、姓名和阶段变化尚未确认。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-WORK-001",
+      "kind": "PARENTAL_MIGRANT_WORK_CONTEXT",
+      "fact": "沈心沫0–5岁童年背景中，父母在广东省佛山市务工。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-WORK-001",
+      "note": "父母各自的务工起止时间、是否同时在佛山、职业及返乡频率尚未确认。"
     }
   ],
   "unassigned_childhood_anchors": [
@@ -110,10 +140,15 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+          "status": "USER_CONFIRMED",
+          "facts": [
+            "0–5岁主要由爷爷奶奶照顾",
+            "父母在广东省佛山市务工"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
         },
         {
           "track": "EDUCATION",
@@ -173,7 +208,9 @@
         }
       ],
       "known_event_refs": [
-        "FACT-EXP-010"
+        "FACT-EXP-010",
+        "EXP-017",
+        "EXP-018"
       ]
     },
     {
@@ -188,10 +225,15 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+          "status": "USER_CONFIRMED",
+          "facts": [
+            "0–5岁主要由爷爷奶奶照顾",
+            "父母在广东省佛山市务工"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
         },
         {
           "track": "EDUCATION",
@@ -250,7 +292,10 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": []
+      "known_event_refs": [
+        "EXP-017",
+        "EXP-018"
+      ]
     },
     {
       "period_id": "PRE-02",
@@ -264,10 +309,15 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+          "status": "USER_CONFIRMED",
+          "facts": [
+            "0–5岁主要由爷爷奶奶照顾",
+            "父母在广东省佛山市务工"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
         },
         {
           "track": "EDUCATION",
@@ -326,7 +376,10 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": []
+      "known_event_refs": [
+        "EXP-017",
+        "EXP-018"
+      ]
     },
     {
       "period_id": "PRE-03",
@@ -340,10 +393,15 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+          "status": "USER_CONFIRMED",
+          "facts": [
+            "0–5岁主要由爷爷奶奶照顾",
+            "父母在广东省佛山市务工"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
         },
         {
           "track": "EDUCATION",
@@ -402,7 +460,10 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": []
+      "known_event_refs": [
+        "EXP-017",
+        "EXP-018"
+      ]
     },
     {
       "period_id": "PRE-04",
@@ -416,10 +477,15 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+          "status": "USER_CONFIRMED",
+          "facts": [
+            "0–5岁主要由爷爷奶奶照顾",
+            "父母在广东省佛山市务工"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
         },
         {
           "track": "EDUCATION",
@@ -478,7 +544,10 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": []
+      "known_event_refs": [
+        "EXP-017",
+        "EXP-018"
+      ]
     },
     {
       "period_id": "PRE-05",
@@ -492,10 +561,15 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "UNKNOWN",
-          "facts": [],
-          "source_refs": [],
-          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+          "status": "USER_CONFIRMED",
+          "facts": [
+            "0–5岁主要由爷爷奶奶照顾",
+            "父母在广东省佛山市务工"
+          ],
+          "source_refs": [
+            "conversation:2026-12-05"
+          ],
+          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
         },
         {
           "track": "EDUCATION",
@@ -554,7 +628,10 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": []
+      "known_event_refs": [
+        "EXP-017",
+        "EXP-018"
+      ]
     }
   ],
   "completeness": {
