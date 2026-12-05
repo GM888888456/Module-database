@@ -428,10 +428,67 @@ async def get_daily_calendar(
                            'start_at', e.start_at,
                            'end_at', e.end_at,
                            'time_label', e.time_label,
+                           'time_zone', e.time_zone,
+                           'time_source', e.time_source,
+                           'time_confidence', e.time_confidence,
+                           'location_label', e.location_label,
+                           'location_precision', e.location_precision,
                            'link_role', l.link_role,
                            'time_precision', l.time_precision,
                            'verification', e.verification,
-                           'source_ref', e.source_ref
+                           'source_ref', e.source_ref,
+                           'people', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'person_id', p.id,
+                                   'name', p.canonical_name,
+                                   'role', ep.role,
+                                   'role_label', ep.role_label,
+                                   'involvement', ep.involvement,
+                                   'is_primary', ep.is_primary,
+                                   'verification', ep.verification
+                               ) ORDER BY ep.is_primary DESC, p.canonical_name)
+                               FROM life_history_event_people ep
+                               JOIN entities p ON p.id = ep.person_entity_id
+                               WHERE ep.event_id = e.id
+                           ), '[]'::jsonb),
+                           'memory_sources', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'acquisition_id', ma.id,
+                                   'channel', ma.acquisition_channel,
+                                   'perspective', ma.perspective,
+                                   'learned_at', ma.learned_at,
+                                   'informant_id', ma.informant_entity_id,
+                                   'informant_name', informant.canonical_name,
+                                   'source_kind', ks.source_kind,
+                                   'source_name', ks.display_name,
+                                   'source_uri', ks.canonical_uri,
+                                   'publisher', ks.publisher,
+                                   'reliability_band', ks.reliability_band,
+                                   'support_role', esl.support_role,
+                                   'claim_scope', esl.claim_scope,
+                                   'verification', ma.verification,
+                                   'confidence', ma.confidence
+                               ) ORDER BY ma.learned_at NULLS LAST, ks.display_name)
+                               FROM life_history_event_source_links esl
+                               JOIN life_history_memory_acquisitions ma ON ma.id = esl.acquisition_id
+                               JOIN life_history_knowledge_sources ks ON ks.id = ma.source_id
+                               LEFT JOIN entities informant ON informant.id = ma.informant_entity_id
+                               WHERE esl.event_id = e.id
+                           ), '[]'::jsonb),
+                           'causal_links', COALESCE((
+                               SELECT jsonb_agg(jsonb_build_object(
+                                   'related_event_id', related.id,
+                                   'related_title', related.title,
+                                   'relation_type', c.relation_type,
+                                   'causal_strength', c.causal_strength,
+                                   'explanation', c.explanation,
+                                   'verification', c.verification
+                               ) ORDER BY related.start_at NULLS LAST, related.title)
+                               FROM life_history_event_causality c
+                               JOIN timeline_events related
+                                 ON related.id = CASE WHEN c.cause_event_id=e.id THEN c.effect_event_id ELSE c.cause_event_id END
+                               WHERE c.cause_event_id=e.id OR c.effect_event_id=e.id
+                           ), '[]'::jsonb)
                        ) ORDER BY e.start_at NULLS LAST, e.title)
                        FROM life_history_day_event_links l
                        JOIN timeline_events e ON e.id = l.timeline_event_id
