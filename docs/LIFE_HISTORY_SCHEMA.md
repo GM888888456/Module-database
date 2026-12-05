@@ -162,3 +162,6 @@ The controlled bootstrap imports the grid idempotently. Existing cell progress i
 ### Temporal placement and age-25 mapping
 
 Only memories known to belong to the 0–25 life history enter FOUNDATION. Undated current capabilities or company/product milestones stay in append-only GROWTH until their age/period is sourced; this prevents the storage partition from implying an unconfirmed date. The 25-year-old return/marriage anchor is mapped to the EARLY-ADULT-25 capture period, whose scaffold precision is UNSPECIFIED. The event itself is EARLY_ADULT with UNKNOWN exact date; it is not a post-25 daily event. Only RELATIONSHIPS and MAJOR_TURNING_POINTS are marked USER_CONFIRMED for that period. The other seven tracks for that period and all cells in the other periods remain UNKNOWN unless separately sourced.
+
+
+Each persisted period row now retains the complete original capture-slot object in `period_data`, not just its label. That preserves the stage-specific metadata (school-year/term or relative university month, institution, major direction, evidence placeholders, track labels and capture note) alongside the normalized indexed columns. The 729 coverage cells remain separate mutable Growth metadata. This avoids losing the school/university capture contract when the JSON seed is bootstrapped into PostgreSQL.
