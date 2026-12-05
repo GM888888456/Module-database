@@ -244,9 +244,14 @@ async def intake_life_history_evidence(
                 FROM life_history_memory_acquisitions
                 WHERE owner_entity_id=$1 AND source_id=$2 AND acquisition_channel=$3
                   AND source_refs=$4::text[] AND acquisition_note=$5
+                  AND perspective=$6 AND knowledge_holder=$7 AND acquisition_context=$8
+                  AND informant_entity_id IS NOT DISTINCT FROM $9
+                  AND learned_at IS NOT DISTINCT FROM $10
                 """,
                 request.owner_entity_id, source_id, request.acquisition_channel,
-                source_refs, request.acquisition_note,
+                source_refs, request.acquisition_note, request.perspective,
+                request.knowledge_holder, request.acquisition_context,
+                request.informant_entity_id, request.learned_at,
             )
             expected_acquisition = {
                 "learned_at": request.learned_at,
