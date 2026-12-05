@@ -660,5 +660,38 @@
         "同源转载、同一原始见证者重复讲述及派生材料不能累计为独立来源数。"
       ]
     }
+  },
+  "evidence_intake_api": {
+    "endpoint": "POST /v1/life-history/evidence/intake",
+    "implementation": "src/amo_data/life_history_evidence_routes.py",
+    "registration": "src/amo_data/main.py",
+    "authorization": {
+      "required_scope": "data:write:timeline",
+      "required_domain_scope": "life_history:write",
+      "confirmation": "CONFIRMED_BY_USER requires data:verify:domain:life_history + data:confirm:user; CONFIRMED_BY_ADMIN requires admin:*",
+      "default_partition": "GROWTH",
+      "default_visibility": "PRIVATE",
+      "mutability": "APPEND_ONLY"
+    },
+    "target_rule": "event_id与fact_id必须且只能提供一个；系统校验目标记录属于owner_entity_id。",
+    "persistence": [
+      "按owner_entity_id+source_ref查找或创建life_history_knowledge_sources；同source_ref不同payload返回409，不覆盖来源。",
+      "按source、acquisition_channel、source_refs、acquisition_note、perspective、knowledge_holder、acquisition_context、informant与获知时间查找或创建life_history_memory_acquisitions；同一来源可保留不同接收者/视角的多条获知记录。",
+      "分别写入life_history_event_source_links或life_history_fact_source_links；保留SUPPORTS/CONTRADICTS/CONTEXT/DERIVED_FROM/CORROBORATES关系。",
+      "使用事务级advisory lock串行化同一owner/source_ref的并发重试；source_ref复用但payload不一致时拒绝。",
+      "所有写入写入audit_events；来源、获知和证据链接按append-only方式保存。"
+    ],
+    "safety_rules": [
+      "不允许把项目持有的用户叙述写成主体第一人称回忆。",
+      "USER_SUPPLIED_ACCOUNT必须使用PROJECT/PROJECT_INGESTION/SECOND_HAND。",
+      "SUBJECT持有的知识必须是FIRST_PERSON、DOCUMENTARY或UNKNOWN视角；事件参与者/见证角色仍需独立判断。",
+      "FAMILY_TOLD/FRIEND_TOLD/OTHER_PERSON_TOLD允许告知者未知；旧TOLD_BY_PERSON仍要求告知者实体。",
+      "INFORMANT持有知识必须能解析到informant_entity_id；未知时使用UNKNOWN/UNKNOWN。",
+      "知识持有人与获知上下文必须使用允许组合，禁止RESOLVE_*占位符进入数据库。",
+      "精确时间必须带时区；不接受无时区的获知/查看/采集时间。",
+      "来源载体作者、来源贡献者、告知者、原始见证者和知识持有人不得混为一人。"
+    ],
+    "idempotency": "source_ref作为稳定来源键；相同来源与获知payload重试复用记录，不同payload冲突返回409。不同perspective/knowledge_holder/acquisition_context的获知路径不会被错误合并。",
+    "current_state": "API已实现并注册；CI正在验证当前分支。尚未向生产数据库部署，也没有执行生产写入。"
   }
 }
