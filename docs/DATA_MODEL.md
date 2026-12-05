@@ -163,3 +163,6 @@ Temporal partition rule: records explicitly anchored to the 0–25 life-history 
 ## Verified promotion of new childhood memories
 
 Migration 017 adds a narrowly scoped SECURITY DEFINER operation for Growth-to-Foundation promotion. A chat-created memory remains in append-only GROWTH until its effective verification status is CONFIRMED_BY_USER or CONFIRMED_BY_ADMIN. Promotion requires a specific Foundation period and life track, an evidence source, an idempotency key and an authorized principal. The database function checks active credential scopes, owner, source status, source visibility, temporal-stage compatibility and target cell. It creates a new immutable Foundation revision linked through supersedes_id, marks the Growth source SUPERSEDED, updates the period coverage cell and writes audit history. The original Growth row is never edited or moved.
+
+
+The full source capture-slot JSON is retained in `life_history_periods.period_data`; normalized `label`, `institution`, `life_stage`, `precision` and ordering fields remain separately indexed for queries. The bootstrap rejects drift against an existing immutable period instead of silently rewriting the Foundation scaffold. University capture slots use the confirmed direction label `信息科学/计算机方向`; the official Japanese program/major name remains UNKNOWN.
