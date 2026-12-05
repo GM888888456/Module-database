@@ -48,3 +48,12 @@ def test_learning_log_partition_matches_storage_accounting_contract():
     ).read_text(encoding="utf-8")
     assert "ADD COLUMN partition text NOT NULL DEFAULT 'GROWTH'" in migration
     assert "CHECK (partition IN ('FOUNDATION','GROWTH'))" in migration
+
+
+def test_event_people_migration_uses_balanced_dollar_quoted_functions():
+    migration = (
+        ROOT / "migrations/032_life_history_event_people_causality_dependencies.sql"
+    ).read_text(encoding="utf-8")
+    assert "LANGUAGE plpgsql AS $\n" not in migration
+    assert "END; $;" not in migration
+    assert migration.count("LANGUAGE plpgsql AS $$") == migration.count("END; $$;")
