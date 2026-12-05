@@ -57,7 +57,8 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
         self.assertTrue(any("地点实体存在与主体访问是两类独立事实" in x for x in rules))
         self.assertEqual(data["current_state"]["confirmed_subject_visits"], 0)
         self.assertEqual(data["current_state"]["confirmed_specific_visit_events"], 0)
-        self.assertIn("贾村村", data["current_state"]["confirmed_subject_visit_note"])\n        self.assertEqual(data["current_state"]["confirmed_growth_place_contexts"], 1)
+        self.assertIn("贾村村", data["current_state"]["confirmed_subject_visit_note"])
+        self.assertEqual(data["current_state"]["confirmed_growth_place_contexts"], 1)
 
     def test_geospatial_temporal_and_privacy_controls_exist(self):
         data = self.load("geospatial_place_context_capture.json")
