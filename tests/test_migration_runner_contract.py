@@ -57,3 +57,22 @@ def test_event_people_migration_uses_balanced_dollar_quoted_functions():
     assert "LANGUAGE plpgsql AS $\n" not in migration
     assert "END; $;" not in migration
     assert migration.count("LANGUAGE plpgsql AS $$") == migration.count("END; $$;")
+
+def test_schedule_verification_partition_backfill_preserves_storage_accounting():
+    migration = (
+        ROOT / "migrations/042_reconcile_schedule_verification_storage_partitions.sql"
+    ).read_text(encoding="utf-8")
+    assert "orphan SCHEDULE verification events require manual reconciliation" in migration
+    assert "v.source_type = 'SCHEDULE'" in migration
+    assert "s.partition AS new_partition" in migration
+    assert "DROP TRIGGER account_knowledge_storage_record_verification_events" in migration
+    assert "DROP TRIGGER protect_foundation_record_verification_events" in migration
+    assert "DROP TRIGGER protect_verification_event_mutation" in migration
+    assert "a_sync_verification_event_partition" in migration
+    assert "pg_column_size(to_jsonb(v))" in migration
+    assert "knowledge_partition_usage" in migration
+    assert "projected < 0 OR projected > capacity" in migration
+    assert "MIGRATION_SNAPSHOT" in migration
+    assert migration.count("CREATE TRIGGER account_knowledge_storage_record_verification_events") == 1
+    assert migration.count("CREATE TRIGGER protect_foundation_record_verification_events") == 1
+    assert migration.count("CREATE TRIGGER protect_verification_event_mutation") == 1
