@@ -119,7 +119,9 @@
         "stages/pre_primary.json",
         "tests/test_life_history_pre_primary_contract.py",
         "stages/pre_primary_capture_matrix.json",
-        "tests/test_life_history_pre_primary_matrix_contract.py"
+        "tests/test_life_history_pre_primary_matrix_contract.py",
+        "seed/life_history/village_social_network_capture.json",
+        "tests/test_life_history_village_social_network_capture_contract.py"
       ],
       "acceptance": [
         "每年一个槽位",
@@ -140,7 +142,7 @@
         "personal_scene_memories": 0,
         "test_status": "ADDED_NOT_EXECUTED",
         "database_migration_status": "NOT_RUN",
-        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；青梅竹马与共同阅读两项关系/活动锚点因开始年龄未知，暂不分配到0–5岁。已新增19个生活领域、114个年龄×领域采集单元及570个待核实证据维度；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。114个采集单元与1个路由索引已接入bootstrap代码，但尚未在数据库执行。 家庭关系图升级为schema v3：血缘、照料、同住、联系频率、情感亲疏、村庄社会关系分别建边；关系有效时间与记录时间分离；姓名未知不创建虚构人物实体。规范事实、事件去重、家族网络、兴趣、生活质感、校园网络6份参考索引已接入bootstrap代码，仍待数据库执行验证。 B00→B01独立交接契约已建立；16条EXP账本映射扩展为19条规范事实（额外3条FACT-CONTEXT，不伪造EXP编号），出生/成长地/民族/家庭背景/独生女拆分为5个独立锚点并逐一指向规范注册表；青梅竹马与共同阅读仍未定年；B01只投影规范事实，不成为第二事实源。 家庭图升级schema v4：建立人物实体注册表、独立证据注册表、带有效时间的关系边；目前仅有沈心沫本人和25岁配偶墨辞烟两个已确认实体及一条成年配偶关系边，明确不投影到0–5岁；童年人物/关系边仍为0，未知亲属不创建实体。另有4个未定年背景属性（出生/成长地、土家族、普通家庭、独生女）保留在规范事实注册表，不强行塞入0–5岁具体年度。",
+        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；青梅竹马与共同阅读两项关系/活动锚点因开始年龄未知，暂不分配到0–5岁。已新增19个生活领域、114个年龄×领域采集单元及570个待核实证据维度；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。114个采集单元与1个路由索引已接入bootstrap代码，但尚未在数据库执行。 家庭关系图升级为schema v3：血缘、照料、同住、联系频率、情感亲疏、村庄社会关系分别建边；关系有效时间与记录时间分离；姓名未知不创建虚构人物实体。规范事实、事件去重、家族网络、兴趣、生活质感、校园网络6份参考索引已接入bootstrap代码，仍待数据库执行验证。 B00→B01独立交接契约已建立；16条EXP账本映射扩展为19条规范事实（额外3条FACT-CONTEXT，不伪造EXP编号），出生/成长地/民族/家庭背景/独生女拆分为5个独立锚点并逐一指向规范注册表；青梅竹马与共同阅读仍未定年；B01只投影规范事实，不成为第二事实源。 家庭图升级schema v4：建立人物实体注册表、独立证据注册表、带有效时间的关系边；目前仅有沈心沫本人和25岁配偶墨辞烟两个已确认实体及一条成年配偶关系边，明确不投影到0–5岁；童年人物/关系边仍为0，未知亲属不创建实体。另有4个未定年背景属性（出生/成长地、土家族、普通家庭、独生女）保留在规范事实注册表，不强行塞入0–5岁具体年度。 已新增独立村庄社会网络采集契约V1：区分同村、邻居、血缘/姻亲、玩伴、照料者、同住者、家庭朋友、同宗及同伴接触；支持多事件并行/交替、事件时间/获知记录时间分离、因果与时间先后分离；目前人物实体、关系边和互动事件均为空，7类槽位保持UNKNOWN。新增对应结构测试但未执行。",
         "historical_chat_audit": "已检索此前对话；只找到出生日期、出生/成长地、土家族、普通家庭、独生女等锚点，没有找到可确认的0–5岁具体事件。旧助手生成的亲属/场景候选草案已排除。",
         "fine_grained_domains": 19,
         "fine_grained_capture_cells": 114,
@@ -198,7 +200,14 @@
         "unassigned_childhood_source_event_ids": 2,
         "unperiodized_background_fact_refs": 4,
         "unperiodized_context_only_canonical_facts": 3,
-        "family_graph_validation": "STATIC_CROSS_FILE_CHECK_PENDING"
+        "family_graph_validation": "STATIC_CROSS_FILE_CHECK_PASSED_TESTS_NOT_EXECUTED",
+        "village_social_network_schema": "V1_CREATED",
+        "village_social_relation_types": 11,
+        "village_social_unresolved_slots": 7,
+        "village_social_person_entities": 0,
+        "village_social_relationship_edges": 0,
+        "village_social_interaction_events": 0,
+        "village_social_contract_test": "ADDED_NOT_EXECUTED"
       }
     },
     {
