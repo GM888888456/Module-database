@@ -69,3 +69,8 @@ Runtime reading and own-voice synthesis are specified in `docs/KNOWLEDGE_LEARNIN
 The default retrieval engine is self-hosted PostgreSQL. Documents are imported into `knowledge_documents`, split deterministically into source-located chunks, and indexed with PostgreSQL full-text search plus trigram matching. Original files, checksums, source metadata, visibility and page/section locators are retained locally. The API's `/v1/knowledge/local-search` endpoint performs database-only retrieval and reports `llm_calls=0` and `remote_fetches=0`. It does not call cloud search, hosted embeddings or an LLM. Scanned PDFs are rejected with an explicit local-OCR-required result; no cloud OCR fallback is allowed.
 
 Supported import formats: TXT, Markdown, HTML, XML, CSV, JSON, DOCX, EPUB and text-based PDF. Current import limit: 25 MiB per file.
+
+
+## Local knowledge engine
+
+The local document corpus, zero-LLM lexical search, local synonym expansion and page/section chunk retrieval are described in [LOCAL_KNOWLEDGE_ENGINE.md](docs/LOCAL_KNOWLEDGE_ENGINE.md). The engine is self-hosted and does not fetch remote pages or call a model during import/search.
