@@ -170,3 +170,12 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Keep prompt payload minimal and route detailed personality through context retrieval.
 - [ ] Add Terminal-side context selection for private spouse chat, group chat and serious work mode.
 - [ ] Collect real, user-confirmed style examples; do not fabricate sample chat history.
+
+
+## P4.9 — Verified Growth-to-Foundation promotion
+- [x] Keep all ordinary chat-created memories in append-only GROWTH until explicitly verified.
+- [x] Add a scope-checked, idempotent promotion endpoint targeting a specific 0–25 period and life track.
+- [x] Promote by creating a new immutable Foundation revision; preserve and supersede the Growth source rather than mutating it.
+- [x] Link the new record to period coverage and append audit history.
+- [ ] Validate migration 017 and end-to-end confirmation/promotion in disposable PostgreSQL CI.
+- [ ] Wire Terminal memory curation to call verification and promotion only after explicit user confirmation.
