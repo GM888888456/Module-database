@@ -486,7 +486,7 @@ async def get_daily_calendar(
                            LIMIT 1
                        ) u ON TRUE
                        WHERE t.owner_entity_id = d.owner_entity_id
-                         AND COALESCE(u.status_after, t.status) IN ('ACTIVE','BLOCKED','PAUSED','UNKNOWN')
+                         AND COALESCE(u.status_after, 'UNKNOWN') IN ('ACTIVE','BLOCKED','PAUSED','UNKNOWN')
                          AND (t.started_at IS NULL OR t.started_at <= d.calendar_date)
                    ), '[]'::jsonb) AS open_threads
             FROM life_history_calendar_days d
