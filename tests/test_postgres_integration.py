@@ -1858,3 +1858,75 @@ async def test_provenance_and_conflict_audit_rows_are_included_in_storage_budget
         )
     finally:
         await owner.close()
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_schedule_verification_routes_to_parent_partition_and_storage_budget():
+    import json
+
+    owner = await asyncpg.connect(OWNER_DSN)
+    suffix = uuid4().hex
+    try:
+        principal_id = await owner.fetchval(
+            """
+            INSERT INTO principals(code,display_name,principal_type)
+            VALUES ($1,'Foundation Schedule Verification Test','SYSTEM')
+            RETURNING id
+            """,
+            f"foundation-schedule-verifier-{suffix}",
+        )
+        schedule_id = await owner.fetchval(
+            """
+            INSERT INTO schedules(
+                id,name,timezone,recurrence,next_run_at,enabled,priority,
+                exceptions,payload,partition,visibility,verification,mutability,source_type
+            ) VALUES (
+                $1,$2,'UTC',$3::jsonb,NULL,false,50,'[]'::jsonb,$4::jsonb,
+                'FOUNDATION','PRIVATE','CONFIRMED_BY_USER','IMMUTABLE','BOOTSTRAP_TEST'
+            )
+            RETURNING id
+            """,
+            uuid4(),
+            f"foundation-verification-{suffix}",
+            json.dumps({"kind": "once"}),
+            json.dumps({"job_type": "INTEGRATION_TEST"}),
+        )
+
+        before_usage = await owner.fetchval(
+            "SELECT used_bytes FROM knowledge_partition_usage WHERE partition='FOUNDATION'"
+        )
+        event_id = await owner.fetchval(
+            """
+            INSERT INTO record_verification_events(
+                source_type,source_id,previous_status,new_status,actor_id,reason,source_ref
+            ) VALUES ('SCHEDULE',$1,'PROPOSED','CONFIRMED_BY_USER',$2,
+                      'foundation schedule routing integration test',$3)
+            RETURNING id
+            """,
+            schedule_id, principal_id, f"schedule-verification:{suffix}",
+        )
+        after_usage = await owner.fetchval(
+            "SELECT used_bytes FROM knowledge_partition_usage WHERE partition='FOUNDATION'"
+        )
+        routed_partition = await owner.fetchval(
+            "SELECT partition FROM record_verification_events WHERE id=$1",
+            event_id,
+        )
+        accounting = await owner.fetchrow(
+            """
+            SELECT partition,table_name,record_id,operation,delta_bytes
+            FROM knowledge_storage_events
+            WHERE table_name='record_verification_events' AND record_id=$1
+            ORDER BY id DESC LIMIT 1
+            """,
+            event_id,
+        )
+
+        assert routed_partition == "FOUNDATION"
+        assert after_usage > before_usage
+        assert accounting["partition"] == "FOUNDATION"
+        assert accounting["record_id"] == event_id
+        assert accounting["operation"] == "INSERT"
+        assert accounting["delta_bytes"] > 0
+    finally:
+        await owner.close()
