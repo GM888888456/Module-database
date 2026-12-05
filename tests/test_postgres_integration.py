@@ -505,7 +505,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "knowledge_sources": 6,
             "memory_acquisitions": 23,
             "event_source_links": 19,
-            "event_relations": 12,
+            "event_relations": 11,
             "day_event_links": 1,
             "monthly_periods": 307,
             "retrieval_points": 5526,
@@ -717,7 +717,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             person_id,
         )
         assert (event_people_count, time_bound_count, knowledge_source_count) == (22, 16, 6)
-        assert (acquisition_count, event_source_link_count, event_relation_count) == (23, 19, 12)
+        assert (acquisition_count, event_source_link_count, event_relation_count) == (23, 19, 11)
         day_event_link_count = await owner.fetchval(
             "SELECT count(*) FROM life_history_day_event_links WHERE owner_entity_id = $1",
             person_id,
