@@ -219,3 +219,6 @@ The 0–25 scaffold is not a synthetic autobiography. It is a fixed set of captu
 6. Unknown means “not yet captured”, not “did not happen”. Do not answer with a fabricated detail or a negative claim based only on an empty slot.
 
 The initial confirmed anchors now include childhood friendship, shared reading, school-path divergence, university study, Japanese proficiency, founding 智慧幻方科技集团, development of 读不舍手 by the group, and the age-25 return/marriage. The three anchors without a known date (Japanese proficiency, company founding, product development) are stored with UNKNOWN temporal precision rather than assigned invented years. The confirmed wedding style is retained separately from its proposed ceremony-detail framework.
+
+
+Domain scopes are hierarchical on dot-delimited names: a grant for data:read:domain:life_history covers life_history and its descendants (for example life_history.relationships and life_history.wedding), but not similarly prefixed names such as life_history2. The same rule applies to write-domain scopes. Personality retrieval uses the single persona domain so Terminal can request it with data:read:domain:persona.
