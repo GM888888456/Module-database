@@ -12,6 +12,7 @@ from amo_data.schemas import (
     LifeHistoryCoverageItem,
     LifeHistoryCoverageResponse,
     LifeHistoryCoverageUpsertRequest,
+    LifeHistoryPeriodCoverageUpsertRequest,
 )
 
 router = APIRouter(prefix="/v1/life-history", tags=["life-history"])
@@ -192,3 +193,163 @@ async def upsert_coverage(
                 }),
             )
     return LifeHistoryCoverageItem(**dict(row))
+
+
+@router.get("/period-coverage/{owner_entity_id}")
+async def get_period_coverage(
+    owner_entity_id: UUID,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
+) -> dict[str, object]:
+    """Return the ordered 81-period scaffold and its 729 track-coverage cells."""
+    _require_private_read(principal)
+    require_domain_scope(principal, "read", "life_history")
+    async with database.connection() as conn:
+        rows = await conn.fetch(
+            """
+            SELECT p.slot_id, p.period_order, p.life_stage, p.precision,
+                   p.label, p.period_data, p.institution, p.capture_note,
+                   c.id AS coverage_id, c.life_track, c.coverage_status,
+                   c.evidence_refs, c.event_ids, c.review_note, c.updated_at
+            FROM life_history_periods p
+            LEFT JOIN life_history_period_coverage c ON c.period_id = p.id
+            WHERE p.owner_entity_id = $1
+            ORDER BY p.period_order,
+                     array_position($2::text[], c.life_track)
+            """,
+            owner_entity_id,
+            LIFE_TRACKS,
+        )
+    periods: dict[str, dict[str, object]] = {}
+    for row in rows:
+        slot = periods.setdefault(row["slot_id"], {
+            "slot_id": row["slot_id"],
+            "period_order": row["period_order"],
+            "life_stage": row["life_stage"],
+            "precision": row["precision"],
+            "label": row["label"],
+            "period": json.loads(row["period_data"]) if isinstance(row["period_data"], str) else row["period_data"],
+            "institution": row["institution"],
+            "capture_note": row["capture_note"],
+            "tracks": [],
+        })
+        if row["coverage_id"] is not None:
+            slot["tracks"].append({
+                "coverage_id": str(row["coverage_id"]),
+                "life_track": row["life_track"],
+                "coverage_status": row["coverage_status"],
+                "evidence_refs": row["evidence_refs"],
+                "event_ids": [str(item) for item in row["event_ids"]],
+                "review_note": row["review_note"],
+                "updated_at": row["updated_at"].isoformat() if row["updated_at"] else None,
+            })
+    items = list(periods.values())
+    return {
+        "owner_entity_id": str(owner_entity_id),
+        "period_count": len(items),
+        "track_cell_count": sum(len(item["tracks"]) for item in items),
+        "periods": items,
+    }
+
+
+@router.put("/period-coverage")
+async def upsert_period_coverage(
+    request: LifeHistoryPeriodCoverageUpsertRequest,
+    principal: Annotated[Principal, Depends(require_scope("data:write:timeline"))],
+) -> dict[str, object]:
+    """Update one Growth coverage cell; the immutable period definition is never edited."""
+    require_domain_scope(principal, "write", "life_history")
+    if request.coverage_status == "USER_CONFIRMED":
+        if not {
+            "data:verify:domain:life_history",
+            "data:confirm:user",
+        }.issubset(principal.scopes) and "admin:*" not in principal.scopes:
+            raise HTTPException(status_code=403, detail="life_history_confirmation_scope_required")
+
+    async with database.connection() as conn:
+        async with conn.transaction():
+            period = await conn.fetchrow(
+                """
+                SELECT id FROM life_history_periods
+                WHERE owner_entity_id = $1 AND slot_id = $2
+                """,
+                request.owner_entity_id, request.slot_id,
+            )
+            if period is None:
+                raise HTTPException(status_code=404, detail="life_history_period_not_found")
+
+            if request.event_ids:
+                event_rows = await conn.fetch(
+                    """
+                    SELECT id FROM timeline_events
+                    WHERE owner_entity_id = $1 AND id = ANY($2::uuid[])
+                      AND deleted_at IS NULL
+                    """,
+                    request.owner_entity_id, request.event_ids,
+                )
+                if len(event_rows) != len(request.event_ids):
+                    raise HTTPException(status_code=404, detail="period_event_not_found_or_wrong_owner")
+
+            current = await conn.fetchrow(
+                """
+                SELECT coverage_status FROM life_history_period_coverage
+                WHERE period_id = $1 AND life_track = $2
+                FOR UPDATE
+                """,
+                period["id"], request.life_track,
+            )
+            if (
+                current
+                and current["coverage_status"] == "USER_CONFIRMED"
+                and request.coverage_status != "USER_CONFIRMED"
+                and "admin:*" not in principal.scopes
+            ):
+                raise HTTPException(status_code=409, detail="confirmed_period_coverage_requires_admin_revision")
+
+            row = await conn.fetchrow(
+                """
+                INSERT INTO life_history_period_coverage(
+                    period_id, life_track, coverage_status, evidence_refs,
+                    event_ids, review_note, updated_by
+                ) VALUES ($1,$2,$3,$4,$5,$6,$7)
+                ON CONFLICT(period_id, life_track)
+                DO UPDATE SET
+                    coverage_status = EXCLUDED.coverage_status,
+                    evidence_refs = EXCLUDED.evidence_refs,
+                    event_ids = EXCLUDED.event_ids,
+                    review_note = EXCLUDED.review_note,
+                    updated_by = EXCLUDED.updated_by,
+                    updated_at = now()
+                RETURNING id, period_id, life_track, coverage_status,
+                          evidence_refs, event_ids, review_note, updated_at
+                """,
+                period["id"], request.life_track, request.coverage_status,
+                request.evidence_refs, request.event_ids, request.review_note,
+                principal.id,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events(
+                    principal_id, action, resource_type, resource_id,
+                    outcome, request_id, metadata
+                ) VALUES ($1,'UPSERT','LIFE_HISTORY_PERIOD_COVERAGE',$2,
+                          'ALLOW',$3,$4::jsonb)
+                """,
+                principal.id, str(row["id"]), str(uuid4()),
+                json.dumps({
+                    "slot_id": request.slot_id,
+                    "life_track": request.life_track,
+                    "coverage_status": request.coverage_status,
+                    "event_ids": [str(item) for item in request.event_ids],
+                }),
+            )
+    return {
+        "id": str(row["id"]),
+        "period_id": str(row["period_id"]),
+        "slot_id": request.slot_id,
+        "life_track": row["life_track"],
+        "coverage_status": row["coverage_status"],
+        "evidence_refs": row["evidence_refs"],
+        "event_ids": [str(item) for item in row["event_ids"]],
+        "review_note": row["review_note"],
+        "updated_at": row["updated_at"].isoformat(),
+    }
