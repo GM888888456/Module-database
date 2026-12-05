@@ -193,7 +193,9 @@
       "姻亲称谓（姑父、舅妈、姨父、伯母、婶婶等）从对应亲属的配偶关系推导，不作为血缘关系。",
       "排行、长幼、同父异母/同母异父、收养、继亲等关系未知时，不得擅自套用具体称谓。",
       "同一个人可有多个称谓，称谓取决于说话者视角、场景、方言和家庭习惯。",
-      "PARENT_OF表示已确认的父母亲属身份关系，但在没有额外证据时不自动细分为生物学、收养或继亲关系；需要细分时再使用对应专用边类型。"
+      "PARENT_OF表示已确认的父母亲属身份关系，但在没有额外证据时不自动细分为生物学、收养或继亲关系；需要细分时再使用对应专用边类型。",
+      "spouse_refs必须与SPOUSE_OF关系边一致；若配偶关系未获明确确认，spouse_refs保持空并标记UNKNOWN_NOT_EXPLICITLY_CONFIRMED，不得因常见家庭结构而自动补成婚姻关系。",
+      "SPOUSE_OF边与双方spouse_refs必须双向一致；合成亲属的配偶边必须标记SYNTHETIC_GENERATED_NOT_REAL_WORLD_VERIFIED。"
     ],
     "identity_resolution": {
       "identity_key": "person_id",
@@ -483,7 +485,7 @@
     "confirmed_grave_visits": 0,
     "unknown_personal_details_preserved": true,
     "status": "CORE_ANCHORS_AND_TWO_LAYERS_OF_SYNTHETIC_COLLATERAL_FAMILY_REGISTERED_REAL_WORLD_VERIFICATION_PENDING",
-    "note": "六个核心亲属锚点及其合成姓名已登记。本轮新增24名第一轮旁系亲属，以及为8位祖辈同辈亲属分支补充的配偶和一子一女示例，共计新增合成角色节点；这些不是现实家谱核实结果，现实亲属人数、姓名、婚姻与子女均待核实。",
+    "note": "六个核心亲属锚点及其合成姓名已登记。本轮新增24名第一轮旁系亲属，以及为8位祖辈同辈亲属分支补充的配偶和一子一女示例，共计新增合成角色节点；这些不是现实家谱核实结果，现实亲属人数、姓名、婚姻与子女均待核实。 核心父母及祖辈节点的配偶关系未被单独确认，已将其spouse_refs置空；只有合成旁系角色的配偶配对保留为明确标记的合成边。",
     "synthetic_names_assigned": 6,
     "real_world_verified_names": 0,
     "synthetic_extended_relative_nodes": 48,
@@ -508,9 +510,7 @@
         "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
         "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER"
       ],
-      "spouse_refs": [
-        "PERSON-SHEN-XINMO-MOTHER"
-      ],
+      "spouse_refs": [],
       "biological_or_affinal_status": "PARENTAL_RELATION_CONFIRMED_BIOLOGICAL_STATUS_NOT_SEPARATELY_DOCUMENTED",
       "local_aliases": [],
       "subject_address_terms": [
@@ -531,7 +531,8 @@
       "privacy_level": "PRIVATE",
       "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
       "surname": "沈",
-      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION",
+      "spouse_relationship_status": "UNKNOWN_NOT_EXPLICITLY_CONFIRMED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MOTHER",
@@ -548,9 +549,7 @@
         "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
         "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
       ],
-      "spouse_refs": [
-        "PERSON-SHEN-XINMO-FATHER"
-      ],
+      "spouse_refs": [],
       "biological_or_affinal_status": "PARENTAL_RELATION_CONFIRMED_BIOLOGICAL_STATUS_NOT_SEPARATELY_DOCUMENTED",
       "local_aliases": [],
       "subject_address_terms": [
@@ -571,7 +570,8 @@
       "privacy_level": "PRIVATE",
       "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
       "surname": "周",
-      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION",
+      "spouse_relationship_status": "UNKNOWN_NOT_EXPLICITLY_CONFIRMED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
@@ -585,9 +585,7 @@
       "lineage_side": "PATERNAL",
       "generation_from_subject": "GRANDPARENT",
       "parent_refs": [],
-      "spouse_refs": [
-        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER"
-      ],
+      "spouse_refs": [],
       "biological_or_affinal_status": "PATERNAL_GRANDFATHER_RELATION_CONFIRMED",
       "local_aliases": [],
       "subject_address_terms": [
@@ -608,7 +606,8 @@
       "privacy_level": "PRIVATE",
       "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
       "surname": "沈",
-      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION",
+      "spouse_relationship_status": "UNKNOWN_NOT_EXPLICITLY_CONFIRMED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
@@ -622,9 +621,7 @@
       "lineage_side": "PATERNAL",
       "generation_from_subject": "GRANDPARENT",
       "parent_refs": [],
-      "spouse_refs": [
-        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER"
-      ],
+      "spouse_refs": [],
       "biological_or_affinal_status": "PATERNAL_GRANDMOTHER_RELATION_CONFIRMED",
       "local_aliases": [],
       "subject_address_terms": [
@@ -645,7 +642,8 @@
       "privacy_level": "PRIVATE",
       "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
       "surname": "刘",
-      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION",
+      "spouse_relationship_status": "UNKNOWN_NOT_EXPLICITLY_CONFIRMED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
@@ -659,9 +657,7 @@
       "lineage_side": "MATERNAL",
       "generation_from_subject": "GRANDPARENT",
       "parent_refs": [],
-      "spouse_refs": [
-        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
-      ],
+      "spouse_refs": [],
       "biological_or_affinal_status": "MATERNAL_GRANDFATHER_RELATION_CONFIRMED",
       "local_aliases": [],
       "subject_address_terms": [
@@ -682,7 +678,8 @@
       "privacy_level": "PRIVATE",
       "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
       "surname": "周",
-      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION",
+      "spouse_relationship_status": "UNKNOWN_NOT_EXPLICITLY_CONFIRMED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
@@ -696,9 +693,7 @@
       "lineage_side": "MATERNAL",
       "generation_from_subject": "GRANDPARENT",
       "parent_refs": [],
-      "spouse_refs": [
-        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER"
-      ],
+      "spouse_refs": [],
       "biological_or_affinal_status": "MATERNAL_GRANDMOTHER_RELATION_CONFIRMED",
       "local_aliases": [],
       "subject_address_terms": [
@@ -719,7 +714,8 @@
       "privacy_level": "PRIVATE",
       "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
       "surname": "吴",
-      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION",
+      "spouse_relationship_status": "UNKNOWN_NOT_EXPLICITLY_CONFIRMED"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-FATHER-YOUNGER-BROTHER",
@@ -3625,5 +3621,21 @@
       }
     ],
     "rule": "FAM-FACT IDs are source fact identities. Where a canonical life-history fact exists, map to it and do not count twice. Kinship graph structure and memory-scope policy remain canonical in this family model and are not forced into biography event records."
+  },
+  "spouse_link_integrity": {
+    "rule": "每个非空spouse_refs引用必须有对应SPOUSE_OF边；SPOUSE_OF边两端必须互相引用。",
+    "core_role_anchors": {
+      "person_ids": [
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-MOTHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
+      ],
+      "status": "UNKNOWN_NOT_EXPLICITLY_CONFIRMED",
+      "note": "父母及祖辈角色已确认，但其婚姻/配偶关系未作为独立事实确认；因此不创建配偶边。"
+    },
+    "synthetic_relative_pairs": "合成旁系配偶节点及边保留为合成世界观，不代表现实婚姻事实。"
   }
 }
