@@ -259,6 +259,60 @@
         "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_jiacuncun.html"
       ],
       "note": "公开地名资料称原贾村包括该村民组；名称写法、现存状态及范围均待核验。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-006",
+      "canonical_name": "大顶组",
+      "place_type": "VILLAGE_GROUP_OR_NATURAL_VILLAGE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "coordinate_reference_system": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "USER_SUPPLIED_NAME_PARENT_AND_SCOPE_REQUIRE_LOCAL_MAP_ORAL_CONFIRMATION",
+      "source_refs": [
+        "USER_SUPPLIED_LOCAL_GEOGRAPHIC_REFERENCE"
+      ],
+      "google_maps_reference_status": "NOT_FOUND_OR_NOT_VERIFIED",
+      "note": "用户提供的本地地名，并说明自己居住在大顶组。当前只确认该名称及用户自述居住关联；尚不能据此确认大顶组是否属于贾村村、其边界、坐标、历史名称，也不能转写为沈心沫的居住地或亲历地点。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-007",
+      "canonical_name": "茶园",
+      "place_type": "UNKNOWN_PLACE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "coordinate_reference_system": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "USER_SUPPLIED_LOCAL_NAME_AMBIGUOUS_FEATURE_TYPE_AND_PARENT",
+      "source_refs": [
+        "USER_SUPPLIED_LOCAL_GEOGRAPHIC_REFERENCE"
+      ],
+      "google_maps_reference_status": "NOT_FOUND_OR_NOT_VERIFIED",
+      "note": "用户提及的本地名称。可能指村民组、自然聚落、茶园地块或俗称地名；不得与贾村茶产业基地、合兴镇茶园村或地图上其他同名地点自动合并。"
+    },
+    {
+      "candidate_id": "PLACE-CAND-008",
+      "canonical_name": "田家",
+      "place_type": "UNKNOWN_PLACE",
+      "parent_candidate_ref": "PLACE-CAND-001",
+      "place_entity_id": null,
+      "geometry_type": "UNKNOWN",
+      "geometry": null,
+      "coordinate_reference_system": "UNKNOWN",
+      "valid_time": "UNKNOWN",
+      "recorded_time": "2026-12-05",
+      "verification_status": "USER_SUPPLIED_LOCAL_NAME_AMBIGUOUS_FEATURE_TYPE_AND_PARENT",
+      "source_refs": [
+        "USER_SUPPLIED_LOCAL_GEOGRAPHIC_REFERENCE"
+      ],
+      "google_maps_reference_status": "NOT_FOUND_OR_NOT_VERIFIED",
+      "note": "用户提及的本地名称。可能为村民组、自然聚落、家族/姓氏地名或俗称；尚未核实其是否位于贾村村及与其他田家同名地点的关系。"
     }
   ],
   "evidence_registry_rules": [
@@ -274,7 +328,10 @@
     "某村庄周边道路/河流/山地等地理背景（明确标注为项目检索）",
     "地图参考信息与主体亲历记忆的差异",
     "2001—2007贾村村道路、水系、地形和学校在当年是否存在及其位置",
-    "某条道路/河流/学校属于乡镇背景、村级事实还是主体亲历"
+    "某条道路/河流/学校属于乡镇背景、村级事实还是主体亲历",
+    "贾村村内各村民组/自然聚落/俗称地名的完整名单、相互位置和历史沿革",
+    "大顶组、茶园、田家是否属于贾村村及其准确地名层级",
+    "用户熟悉的村内地名与沈心沫本人童年熟悉地点分别有哪些"
   ],
   "privacy_rules": [
     "精确家庭住址、常用路线和未成年人活动地点默认RESTRICTED。",
@@ -283,7 +340,7 @@
   ],
   "current_state": {
     "confirmed_place_entities": 0,
-    "place_candidates": 5,
+    "place_candidates": 8,
     "verified_village_boundary": false,
     "google_maps_visual_review": "NOT_PERFORMED_LINKS_ADDED_FOR_MANUAL_REFERENCE",
     "confirmed_subject_visits": 1,
@@ -310,7 +367,9 @@
     "subject_town_center_visit_status": "NOT_INDIVIDUALLY_CONFIRMED",
     "spatial_modeling_note": "用户确认0—12岁日常活动以镇域为主、较少出镇但并非绝不出镇；此为活动范围模式，不是具体出行事件。",
     "confirmed_specific_visit_events": 0,
-    "confirmed_lived_place_contexts": 1
+    "confirmed_lived_place_contexts": 1,
+    "user_supplied_local_name_candidates": 3,
+    "local_group_structure_status": "INITIAL_USER_SUPPLIED_NAMES_ADDED_PARENTAGE_AND_GEOMETRY_UNVERIFIED"
   },
   "administrative_history_timeline": [
     {
@@ -378,7 +437,8 @@
     "2009年德江县行政区划资料记录复兴土家族苗族乡辖沙滩村，与2007年撤并、2010年恢复调整的时间线相互呼应；仍需取得德府函原件确认边界与实施日期。",
     "乡镇级坐标存在不同来源的轻微差异；本库只记录来源坐标，不平均、不擅自转换为贾村村坐标。",
     "326国道和杭瑞高速穿越贾村村的说法来自二手村情页面，当前缺少矢量线路和历史通车时间；不得作为2001—2007年道路记忆。",
-    "复兴乡概况中的丘陵、水资源和学校数量属于乡镇尺度且来源时间不完全明确，不可细化到贾村村或沈心沫个人经历。"
+    "复兴乡概况中的丘陵、水资源和学校数量属于乡镇尺度且来源时间不完全明确，不可细化到贾村村或沈心沫个人经历。",
+    "用户补充“大顶组、茶园、田家”等本地名称；大顶组仅可确认用户自述居住地名称，不能自动映射为沈心沫居住组；茶园、田家类型与所属行政村尚待核实。"
   ],
   "map_reference_urls": {
     "google_maps_village": "https://www.google.com/maps/search/?api=1&query=%E8%B4%BE%E6%9D%91%E6%9D%91%2C%E5%BE%B7%E6%B1%9F%E5%8E%BF%2C%E8%B4%B5%E5%B7%9E",
