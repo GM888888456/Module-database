@@ -3,7 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPORAL_MIGRATION = ROOT / "migrations/037_separate_temporal_event_relations.sql"
-SOURCE_MIGRATION = ROOT / "migrations/038_life_history_source_identity_and_knowledge_scope.sql"\nCONCURRENCY_MIGRATION = ROOT / "migrations/039_serialize_event_graph_cycle_checks.sql"
+SOURCE_MIGRATION = ROOT / "migrations/038_life_history_source_identity_and_knowledge_scope.sql"
+CONCURRENCY_MIGRATION = ROOT / "migrations/039_serialize_event_graph_cycle_checks.sql"
 
 
 def test_temporal_relations_are_separate_from_causal_explanations():
