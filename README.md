@@ -52,7 +52,7 @@ See docs/ARCHITECTURE.md, docs/DATA_MODEL.md, docs/PLUGIN_INTEGRATION.md and doc
 
 ## World model and autonomous knowledge cognition
 
-Development branch: `feature/shen-xinmo-world-model-cognition`, based on the life-history expansion branch. Migrations 018–022 add typed world profiles, acquisition routes, source registry, curriculum concepts, atomic claims, learner interpretations and learning logs. Initial acquisition routes cover geography, history, curriculum, core sciences, law, statistics, culture, computing, medicine fundamentals, engineering, philosophy, literature, climate and agriculture.
+Development branch: `feature/shen-xinmo-world-model-cognition`, based on the life-history expansion branch. Migrations 018–023 add typed world profiles, acquisition routes, source registry, curriculum concepts, atomic claims, learner interpretations and learning logs. Initial acquisition routes cover geography, history, curriculum, core sciences, law, statistics, culture, computing, medicine fundamentals, engineering, philosophy, literature, climate and agriculture.
 
 The API exposes scoped endpoints for acquisition routes, source registration, world profiles, concepts, claims, interpretation revisions, learning logs and local concept/claim search. The Python SDK exposes corresponding methods. Search enforces visibility and excludes proposed, rejected and superseded candidates. World and knowledge records are append-only; corrections use superseding records. Foundation writes are bootstrap-protected and all records are included in the existing 300 MB / 700 MB storage accounting.
 
