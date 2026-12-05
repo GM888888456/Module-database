@@ -24,3 +24,4 @@ def test_storage_accounting_covers_all_canonical_knowledge_partitions():
         assert f"'{table}'" in sql
     assert "partition reassignment is forbidden" in sql
     assert "knowledge storage events are append-only" in sql
+    assert "knowledge storage events are written only by the accounting trigger" in sql
