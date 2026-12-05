@@ -146,3 +146,13 @@ These files are structured capture models, not completed family trees or school 
 8. Returning to China at age 25 and marrying 墨辞烟 in a complete Chinese-style wedding.
 
 This is a retrieval-oriented projection. Each item points back to its source seed and conversation provenance; it does not replace those records. The ledger deliberately leaves dates and concrete details unknown when the user has not supplied them. It must not be treated as permission to invent first-meeting scenes, book titles, class rosters, technical stacks, business milestones or wedding details.
+
+
+## Persisted 81-period / 729-cell grid
+
+The timeline scaffold is no longer only a JSON template. Migration 016 creates:
+- `life_history_periods`: the 81 ordered age/school/university period definitions, stored in immutable FOUNDATION with the exact period precision and institution labels.
+- `life_history_period_coverage`: 9 track cells for each period (729 total), stored as auditable GROWTH metadata so new evidence can update coverage without rewriting the fixed period structure.
+- `life_history_period_coverage_history`: append-only before/after audit records for every cell creation or update.
+
+The controlled bootstrap imports the grid idempotently. Existing cell progress is never reset on rerun. All 729 cells start UNKNOWN; they are not autobiographical memories. The coarse 63-cell age-band ledger remains as a summary layer. After age 25, actual events are appended at day precision; the system does not generate thousands of empty daily placeholders.
