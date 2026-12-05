@@ -165,7 +165,7 @@ These items are not complete merely because this section exists. The 0–25 biog
 
 ## P4.8 — Fixed personality and chat-voice foundation
 - [x] Recover the user's previously confirmed 沈心沫 temperament, relationship mode, public/work modes, voice and privacy constraints.
-- [x] Store 13 context-sensitive personality/voice traits as immutable FOUNDATION records with provenance.
+- [x] Store 14 context-sensitive personality/voice traits as immutable FOUNDATION records with provenance.
 - [x] Bootstrap traits idempotently into personality_traits and retrieval_documents.
 - [x] Keep prompt payload minimal and route detailed personality through context retrieval.
 - [ ] Add Terminal-side context selection for private spouse chat, group chat and serious work mode.
