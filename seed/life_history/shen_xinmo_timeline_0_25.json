@@ -5032,7 +5032,7 @@
         "age_year": 25,
         "label": "25岁阶段"
       },
-      "precision": "DAY",
+      "precision": "UNSPECIFIED",
       "institution": null,
       "major_direction": null,
       "status": "UNKNOWN",
