@@ -186,5 +186,204 @@
     "verified_childhood_events": 0,
     "unresolved_questions": 0,
     "status": "PROTOCOL_ONLY_NO_NEW_PERSONAL_MEMORY"
+  },
+  "intake_channel_normalization": {
+    "purpose": "将原始资料进入渠道映射到multi_source_evidence_fusion.json的规范source_type、acquisition_channel及claim_origin；原始intake_channel必须保留，不得直接把它写入规范acquisition_channel字段。",
+    "authority_ref": "seed/life_history/multi_source_evidence_fusion.json",
+    "mapping": {
+      "USER_CURRENT_CHAT": {
+        "source_types": [
+          "OTHER_PERSON_ACCOUNT"
+        ],
+        "acquisition_channels": [
+          "USER_SUPPLIED_ACCOUNT"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "当前对话是项目接收的用户提供叙述；不得推断用户是原始事件见证者，也不得写成主体本人回忆。"
+      },
+      "SUBJECT_SELF_RECOLLECTION": {
+        "source_types": [
+          "SUBJECT_RECOLLECTION"
+        ],
+        "acquisition_channels": [
+          "SELF_RECOLLECTION"
+        ],
+        "default_knowledge_holder": "SUBJECT",
+        "claim_origin": "SUBJECT_LATER_RECOLLECTION",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "主体本人回忆不自动证明其参与每个被描述事件；事件级见证角色仍需逐条判定。"
+      },
+      "FAMILY_TOLD": {
+        "source_types": [
+          "FAMILY_ORAL_ACCOUNT"
+        ],
+        "acquisition_channels": [
+          "FAMILY_TOLD"
+        ],
+        "default_knowledge_holder": "UNRESOLVED_BY_INTAKE_CHANNEL",
+        "claim_origin": "THIRD_PARTY_TESTIMONY",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "必须区分家人直接向主体讲述、向项目用户讲述或经他人转述；仅凭渠道名不能确定知识持有人或主体是否间接获知。"
+      },
+      "FRIEND_TOLD": {
+        "source_types": [
+          "FRIEND_ORAL_ACCOUNT"
+        ],
+        "acquisition_channels": [
+          "FRIEND_TOLD"
+        ],
+        "default_knowledge_holder": "UNRESOLVED_BY_INTAKE_CHANNEL",
+        "claim_origin": "THIRD_PARTY_TESTIMONY",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "必须记录朋友向谁讲述及原始见证者；渠道名本身不证明主体本人听过。"
+      },
+      "OTHER_PERSON_TOLD": {
+        "source_types": [
+          "OTHER_PERSON_ACCOUNT"
+        ],
+        "acquisition_channels": [
+          "OTHER_PERSON_TOLD"
+        ],
+        "default_knowledge_holder": "UNRESOLVED_BY_INTAKE_CHANNEL",
+        "claim_origin": "THIRD_PARTY_TESTIMONY",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "必须记录信息传递链；不得把信息提供者自动设为原始见证者。"
+      },
+      "PHOTO_REVIEW": {
+        "source_types": [
+          "PHOTO"
+        ],
+        "acquisition_channels": [
+          "PHOTO_VIDEO_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "记录实际查看者；照片仅支持可见画面，不证明拍摄日期、画外人物、关系或事件前后因果。"
+      },
+      "VIDEO_REVIEW": {
+        "source_types": [
+          "VIDEO"
+        ],
+        "acquisition_channels": [
+          "PHOTO_VIDEO_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "记录实际查看者；视频仅支持可观察片段，不证明片段之外的活动或持续习惯。"
+      },
+      "AUDIO_REVIEW": {
+        "source_types": [
+          "AUDIO"
+        ],
+        "acquisition_channels": [
+          "AUDIO_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "记录实际听取者及原始录音来源；转写是派生材料，必须保留原始音频引用。"
+      },
+      "DIARY_OR_LETTER": {
+        "source_types": [
+          "LETTER_OR_DIARY"
+        ],
+        "acquisition_channels": [
+          "DOCUMENT_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "DOCUMENTED_RECORD",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "区分作者、收件人、保管者和查看者；文档内容不自动证明作者本人亲历。"
+      },
+      "SCHOOL_OR_OFFICIAL_DOCUMENT": {
+        "source_types": [
+          "SCHOOL_OR_OFFICIAL_DOCUMENT"
+        ],
+        "acquisition_channels": [
+          "DOCUMENT_REVIEW"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "DOCUMENTED_RECORD",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "文档可支持其明确记载的事实；不得扩展为文档未记载的体验或参与。"
+      },
+      "PUBLIC_RECORD": {
+        "source_types": [
+          "PUBLIC_RECORD"
+        ],
+        "acquisition_channels": [
+          "PUBLIC_RECORD"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "PUBLIC_CONTEXT",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "公共记录只支持记录范围内的公共事实；不能证明主体个人参与。"
+      },
+      "WEB_SEARCH": {
+        "source_types": [
+          "WEB_PAGE"
+        ],
+        "acquisition_channels": [
+          "WEB_SEARCH"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "PUBLIC_CONTEXT",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "保存页面URL、标题、访问时间和段落定位；搜索摘要不能代替原文，也不能证明主体本人搜索过。"
+      },
+      "BOOK_OR_ARCHIVE": {
+        "source_types": [
+          "BOOK_OR_PUBLICATION"
+        ],
+        "acquisition_channels": [
+          "READING",
+          "DOCUMENT_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "PUBLIC_CONTEXT",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "区分主体本人阅读与项目人员查阅；未确认阅读者时不得写成主体读过。"
+      },
+      "PROJECT_EXISTING_RECORD": {
+        "source_types": [
+          "PROJECT_EXISTING_RECORD"
+        ],
+        "acquisition_channels": [
+          "PRESERVE_ORIGINAL_PROVENANCE"
+        ],
+        "default_knowledge_holder": "PRESERVE_ORIGINAL_PROVENANCE",
+        "claim_origin": "PRESERVE_ORIGINAL_PROVENANCE",
+        "subject_witness_role": "PRESERVE_ORIGINAL_PROVENANCE",
+        "rule": "不得用本次导入渠道覆盖原始证据的知识持有人、获知渠道、见证角色和来源链；缺失字段保持UNKNOWN并登记迁移缺口。"
+      },
+      "INFERENCE": {
+        "source_types": [
+          "INFERENCE_NOTE"
+        ],
+        "acquisition_channels": [
+          "INFERENCE"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "PROJECT_INFERENCE",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "推断只能创建候选主张；不得直接升级为已确认事件或主体记忆。"
+      }
+    },
+    "sentinel_values_are_not_persistable": [
+      "UNRESOLVED_BY_INTAKE_CHANNEL",
+      "REVIEWER_MUST_BE_IDENTIFIED",
+      "PRESERVE_ORIGINAL_PROVENANCE"
+    ],
+    "rules": [
+      "mapping中的sentinel不是multi_source_evidence_fusion的合法枚举值，不能直接写入规范记录；必须先根据实际信息链解决，或保存UNKNOWN并标记待审。",
+      "knowledge_holder表示谁持有信息，不等于信息由谁提供，也不等于原始事件见证者。",
+      "intake_channel表示本次资料进入协议的入口；acquisition_channel表示主体或项目获得原始信息的方式，两者不得混为一列。",
+      "同一资料可能有不同查看者和不同信息持有人；必须按实际获取过程记录，不按文件类型自动推断。",
+      "PROJECT_EXISTING_RECORD必须继承原记录来源链；缺失的来源字段不能在迁移时补猜。"
+    ]
   }
 }
