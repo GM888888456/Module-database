@@ -517,7 +517,9 @@
     "unknown_track_cells": 54,
     "known_event_refs": 1,
     "personal_scene_memories": 0,
-    "note": "六个年龄年×九条轨迹=54个待采集格；这是采集覆盖，不是已发生事件数。"
+    "note": "六个年龄年×九条轨迹=54个待采集格；这是采集覆盖，不是已发生事件数。",
+    "fine_grained_domains": 18,
+    "fine_grained_capture_cells": 108
   },
   "integrity_rules": [
     "年龄年边界由已确认出生日期计算，不能据此推算入学日期或其他事件日期。",
@@ -548,5 +550,12 @@
       }
     ],
     "conclusion": "本轮历史对话检索未发现可安全写入0–5岁个人经历的新事实；继续保留UNKNOWN，不以贵州/土家族一般文化常识补写个人记忆。"
+  },
+  "fine_grained_capture_index": {
+    "file": "seed/life_history/stages/pre_primary_capture_matrix.json",
+    "domains": 18,
+    "capture_cells": 108,
+    "purpose": "九条人生轨迹下钻为18个0–5岁子领域；按年龄检索最小相关单元。",
+    "status": "STRUCTURE_CREATED_FACTS_STILL_UNKNOWN"
   }
 }
