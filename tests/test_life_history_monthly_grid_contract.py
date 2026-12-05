@@ -58,10 +58,12 @@ def test_daily_calendar_covers_every_date_from_birth_through_age_25():
     start = date.fromisoformat(calendar["coverage_start"])
     end = date.fromisoformat(calendar["coverage_end"])
     assert start == date(2001, 5, 20)
-    assert end == date(2027, 5, 19)
-    assert (end - start).days + 1 == 9496
-    assert calendar["day_slots"] == 9496
-    assert "26周岁生日的前一日" in calendar["coverage_rule"]
+    assert end == date(2026, 12, 1)
+    assert (end - start).days + 1 == 9327
+    assert calendar["day_slots"] == 9327
+    assert calendar["memory_cutoff_date"] == "2026-12-01"
+    assert "首尾均包含" in calendar["coverage_rule"]
+    assert "不延伸至26周岁生日" in calendar["coverage_rule"]
     assert len(calendar["daily_capture_channels"]) >= 10
     assert any("节日" in rule or "假期" in rule for rule in calendar["rules"])
 
@@ -80,6 +82,8 @@ def test_daily_calendar_separates_calendar_facts_from_personal_participation():
     assert "cardinality(evidence_refs) > 0" in migration
     assert "_bootstrap_daily_calendar" in bootstrap
     assert "date.fromisoformat(birth)" in bootstrap
+    assert 'calendar_config.get("coverage_end")' in bootstrap
+    assert "expected_days = (end_date - birth_date).days + 1" in bootstrap
     assert "ON CONFLICT(owner_entity_id, calendar_date) DO NOTHING" in bootstrap
     assert "(current.year - birth_date.year) * 12 + current.month - birth_date.month" in bootstrap
     assert '"birthday_anniversary": (current.month, current.day) == (birth_date.month, birth_date.day)' in bootstrap
