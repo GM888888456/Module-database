@@ -72,3 +72,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 `shen_xinmo_public_context_sources.json` 保存已打开阅读的4份公开网页：御茶水女子大学学则、信息科学科课程介绍、铜仁一中校史及近年教育报道。每条来源都记录发布时间/访问时间、来源类型、获知渠道、可靠性、可支持的主张和明确限制。
 
 Bootstrap 将其作为 `PUBLIC_CONTEXT_SOURCE` 检索文档写入，验证标记为 `OBSERVED`，内容范围为 `PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE`。它们只解释学校制度和公开背景，不能证明沈心沫修过某门课、参加过某项活动、就读过某校区或在某天放假。梅子小学、复兴中学的准确公开实体仍未完成匹配，不能拿同名学校资料填充。
+
+知识归属另有独立字段：`knowledge_holder=PROJECT` 与 `acquisition_context=PROJECT_INGESTION` 表示 Amo/项目从用户聊天获得这条资料，不代表沈心沫本人当时知道或经历了“被告知”。将来只有在确认她本人从朋友处获知、自己搜索或阅读资料时，才建立 `knowledge_holder=SUBJECT` 的相应 acquisition；信息提供者、事件见证者和主体本人必须分别标记。
