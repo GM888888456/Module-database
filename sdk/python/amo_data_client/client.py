@@ -110,6 +110,24 @@ class AmoDataClient:
             json=verification,
         )
 
+    async def list_knowledge_acquisition_routes(self, domain: str) -> dict[str, Any]:
+        return await self._request(
+            "GET", "/v1/knowledge/acquisition-routes", params={"domain": domain}
+        )
+
+    async def register_knowledge_source(self, **source: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/knowledge/sources", json=source)
+
+    async def save_knowledge_interpretation(self, **interpretation: Any) -> dict[str, Any]:
+        return await self._request(
+            "POST", "/v1/knowledge/interpretations", json=interpretation
+        )
+
+    async def save_knowledge_learning_log(self, **learning_log: Any) -> dict[str, Any]:
+        return await self._request(
+            "POST", "/v1/knowledge/learning-logs", json=learning_log
+        )
+
     async def create_schedule(self, **schedule: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/schedules", json=schedule)
 
