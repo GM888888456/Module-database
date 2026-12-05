@@ -55,7 +55,7 @@ BEGIN
             IF OLD.partition <> NEW.partition THEN
                 RAISE EXCEPTION 'knowledge partition reassignment is forbidden';
             END IF;
-            old_bytes := pg_column_size(OLD);
+            old_bytes := pg_column_size(to_jsonb(OLD));
         END IF;
     END IF;
 
