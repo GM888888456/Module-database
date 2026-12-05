@@ -1632,6 +1632,243 @@
         "rule": "只有来源明确说明因果关系时才建立因果边。",
         "unresolved_question": "该事件的直接原因、促成条件和后续影响尚未逐项核实。"
       }
+    },
+    {
+      "event_id": "EXP-017",
+      "title": "0–5岁主要由爷爷奶奶照顾",
+      "domain": "FAMILY_CARE_AND_UPBRINGING",
+      "life_stage": "EARLY_CHILDHOOD",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫",
+        "爷爷（身份待解析）",
+        "奶奶（身份待解析）"
+      ],
+      "summary": "沈心沫在0–5岁阶段主要由爷爷和奶奶照顾。具体由哪一位负责哪些日常事务、是否始终同住以及照料安排是否发生变化，尚未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-CARE-001",
+      "unknowns": [
+        "爷爷奶奶的姓名、身份及称谓对应关系",
+        "是否与爷爷奶奶长期同住",
+        "日常照料分工",
+        "照料期间是否有阶段性变化",
+        "具体生活场景与最早记忆"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [
+        "EXP-018"
+      ],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中提供的沈心沫童年背景事实；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已获知该家庭照料背景；沈心沫本人当时的认知和记忆状态尚未确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "CHILD_SUBJECT",
+          "involvement": "USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "爷爷（身份待解析）",
+          "role": "GRANDFATHER_CAREGIVER",
+          "involvement": "CARE_ROLE_CONFIRMED_IDENTITY_UNRESOLVED",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "奶奶（身份待解析）",
+          "role": "GRANDMOTHER_CAREGIVER",
+          "involvement": "CARE_ROLE_CONFIRMED_IDENTITY_UNRESOLVED",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "照料关系与父母务工背景暂记为并存背景，不自动建立因果关系。",
+        "unresolved_question": "父母外出务工与祖辈照料安排之间的具体决策过程尚未确认。"
+      }
+    },
+    {
+      "event_id": "EXP-018",
+      "title": "父母在广东佛山务工",
+      "domain": "PARENTAL_EMPLOYMENT_AND_FAMILY_CONTEXT",
+      "life_stage": "EARLY_CHILDHOOD",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "participants": [
+        "沈心沫",
+        "父亲（身份待解析）",
+        "母亲（身份待解析）"
+      ],
+      "summary": "沈心沫0–5岁童年背景中，父母在广东省佛山市外出务工。具体开始和结束时间、工作单位、职业、是否同时在佛山以及返乡频率均未确认。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-WORK-001",
+      "unknowns": [
+        "父母分别何时前往佛山",
+        "父母是否同时在佛山务工",
+        "具体职业与工作单位",
+        "是否在同一地点工作",
+        "返乡频率及每次停留时间",
+        "与沈心沫的联系和见面方式"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": [
+        "EXP-017"
+      ],
+      "knowledge_acquisition": {
+        "recorded_in_project_at": "2026-12-05",
+        "source_conversation_date": "2026-12-05",
+        "channel": "CHAT_MESSAGE",
+        "informant": "墨辞烟",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN",
+        "perspective": "SECOND_HAND",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "is_subject_first_person_recollection": false,
+        "source_ref": "conversation:2026-12-05",
+        "interpretation_rule": "由墨辞烟在项目对话中提供的沈心沫童年家庭背景；不代表沈心沫本人第一人称回忆，也不推断信息提供者亲历或见证。",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "knowledge_holder_note": "项目已获知父母在广东佛山务工的背景；沈心沫当时知道多少、如何理解尚未确认。"
+      },
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "CHILD_SUBJECT",
+          "involvement": "USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "父亲（身份待解析）",
+          "role": "FATHER_WORKING_AWAY",
+          "involvement": "WORK_LOCATION_CONFIRMED_DETAILS_UNKNOWN",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "母亲（身份待解析）",
+          "role": "MOTHER_WORKING_AWAY",
+          "involvement": "WORK_LOCATION_CONFIRMED_DETAILS_UNKNOWN",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "causality": {
+        "status": "NOT_ESTABLISHED",
+        "rule": "父母务工与祖辈照料暂记为并行家庭背景，不将相关性写成已证实因果。",
+        "unresolved_question": "父母务工与家庭照料安排的具体因果、时间先后和决策过程尚未确认。"
+      }
     }
   ],
   "event_count": 16,
