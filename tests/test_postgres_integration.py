@@ -890,3 +890,67 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
     finally:
         database.pool = None
         await pool.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not RUNTIME_DSN or not OWNER_DSN, reason="PostgreSQL runtime/bootstrap DSNs not configured")
+async def test_storage_budget_enforces_partition_capacity_and_protects_policy():
+    runtime = await asyncpg.connect(RUNTIME_DSN)
+    owner = await asyncpg.connect(OWNER_DSN)
+    try:
+        policy = await owner.fetchrow(
+            """
+            SELECT partition, limit_bytes, used_bytes
+            FROM knowledge_partition_usage
+            WHERE partition = 'GROWTH'
+            """
+        )
+        assert policy is not None
+        assert policy["limit_bytes"] == 700_000_000
+        assert policy["used_bytes"] >= 0
+
+        with pytest.raises(asyncpg.PostgresError):
+            await runtime.execute(
+                """
+                UPDATE knowledge_partition_usage
+                SET limit_bytes = limit_bytes + 1
+                WHERE partition = 'GROWTH'
+                """
+            )
+
+        async with owner.transaction():
+            await owner.execute(
+                """
+                UPDATE knowledge_partition_usage
+                SET limit_bytes = used_bytes + 1
+                WHERE partition = 'GROWTH'
+                """
+            )
+            async with owner.transaction():
+                with pytest.raises(asyncpg.PostgresError):
+                    await owner.execute(
+                        """
+                        INSERT INTO entities(
+                            entity_type, canonical_name, partition, visibility,
+                            verification, source_type, mutability
+                        ) VALUES ('TEST',$1,'GROWTH','PRIVATE','UNCONFIRMED',
+                                  'STORAGE_BUDGET_TEST','MUTABLE')
+                        """,
+                        f"over-budget-{uuid4()}",
+                    )
+            await owner.execute(
+                """
+                UPDATE knowledge_partition_usage
+                SET limit_bytes = $1
+                WHERE partition = 'GROWTH'
+                """,
+                policy["limit_bytes"],
+            )
+
+        event_count = await owner.fetchval(
+            "SELECT count(*) FROM knowledge_storage_events WHERE partition = 'GROWTH'"
+        )
+        assert event_count > 0
+    finally:
+        await runtime.close()
+        await owner.close()
