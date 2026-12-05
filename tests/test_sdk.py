@@ -265,8 +265,8 @@ async def test_sdk_reads_local_document_chunks_and_creates_local_synonyms():
             return httpx.Response(200, json={"items": [{"page_start": 4}], "total": 30, "llm_calls": 0})
         assert request.method == "POST"
         assert request.url.path == "/v1/knowledge/local-terms"
-        assert b'"canonical_term":"长江"' in request.content
-        assert b'"alias_term":"扬子江"' in request.content
+        assert '"canonical_term":"长江"'.encode("utf-8") in request.content
+        assert '"alias_term":"扬子江"'.encode("utf-8") in request.content
         return httpx.Response(201, json={"id": "term-1", "llm_calls": 0, "remote_fetches": 0})
 
     async with AmoDataClient(
