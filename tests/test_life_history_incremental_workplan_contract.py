@@ -58,5 +58,5 @@ def test_workplan_records_latest_continuous_execution_and_blockers():
     assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–042"
     assert snapshot["verified_inventory"]["confirmed_personal_scene_memories_age_0_5"] == 0
     assert snapshot["verified_inventory"]["intake_records"] == 0
-    assert snapshot["production_migration"] if "production_migration" in snapshot else True
+    assert plan["database_validation"]["production_migration_status"] == "NOT_EXECUTED"
     assert any("真实来源资料" in item for item in snapshot["unresolved"])
