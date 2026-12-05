@@ -165,3 +165,21 @@ Only memories known to belong to the 0–25 life history enter FOUNDATION. Undat
 
 
 Each persisted period row now retains the complete original capture-slot object in `period_data`, not just its label. That preserves the stage-specific metadata (school-year/term or relative university month, institution, major direction, evidence placeholders, track labels and capture note) alongside the normalized indexed columns. The 729 coverage cells remain separate mutable Growth metadata. This avoids losing the school/university capture contract when the JSON seed is bootstrapped into PostgreSQL.
+
+
+## Multi-perspective memory, event people, time, and causality
+
+A life-history memory is not restricted to an event the subject personally experienced. Store the event or claim separately from the path by which the subject learned it.
+
+- `life_history_knowledge_sources` records people, web pages, books, news, official records, photos/videos/audio, direct observations, and personal experiences as sources.
+- `life_history_memory_acquisitions` records how and when the subject learned the information: personal experience, direct observation, a person telling them, web search, reading, news, documents, messages, or later synthesis/inference.
+- `perspective` distinguishes first-person, second-hand, third-party report, public information, documentary, inferred, mixed, and unknown perspectives.
+- `life_history_event_source_links` and `life_history_fact_source_links` allow multiple sources to support, contradict, contextualize, corroborate, or derive a memory/fact. Conflicting sources remain traceable; do not silently overwrite them.
+- A person who informed the subject is stored as an informant entity. Do not claim the subject attended or witnessed an event merely because they remember being told about it.
+- Web research should retain canonical URL, publisher/author when known, source date, access/capture time, content hash where available, and a short excerpt or summary. Do not treat search snippets as equivalent to reading the full source.
+- `life_history_event_people` stores event roles such as subject, participant, initiator, witness, teacher, friend, and affected person.
+- `life_history_event_time_bounds` stores uncertain date windows and natural-language time expressions. Missing timestamps remain missing; do not invent clock times.
+- `life_history_event_causality` stores typed causal, enabling, preventing, temporal, contextual, and contradictory relations. Correlation or sequence alone is not proof of causation.
+- Each claim's verification/confidence is separate from the source reliability and acquisition channel. A high-reliability source does not automatically make every interpretation true.
+
+Retrieval should present the memory content together with its perspective and provenance, so the model can phrase it correctly (e.g. “I was there”, “X told me”, “I read about it”, “I found a public record”, or “I infer this from several clues”).
