@@ -317,3 +317,24 @@ def test_original_document_download_enforces_visibility_and_domain():
     assert "resolve_read_visibility" in endpoint
     assert "require_domain_scope" in endpoint
     assert "Content-Disposition" in endpoint
+
+
+
+def test_local_semantic_routes_are_registered_and_explicitly_local():
+    paths = {route.path for route in app.routes}
+    assert "/v1/knowledge/local-semantic-index" in paths
+    assert "/v1/knowledge/local-semantic-search" in paths
+    source = (ROOT / "src/amo_data/local_semantic.py").read_text(encoding="utf-8")
+    assert "local_files_only=True" in source
+    assert 'device="cpu"' in source
+    assert "trust_remote_code=False" in source
+    assert "AMO_DATA_LOCAL_EMBEDDING_MODEL_PATH" in source
+
+
+def test_semantic_vectors_are_separate_from_immutable_source_chunks():
+    migration = (ROOT / "migrations/026_local_semantic_embeddings.sql").read_text(encoding="utf-8")
+    assert "CREATE TABLE knowledge_chunk_embeddings" in migration
+    assert "vector(512)" in migration
+    assert "reject_knowledge_append_only_mutation()" in migration
+    assert "knowledge_document_chunks" in migration
+    assert "ALTER TABLE knowledge_document_chunks" not in migration
