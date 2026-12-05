@@ -2327,6 +2327,32 @@ async def test_life_history_evidence_intake_persists_and_reuses_provenance():
 
         first = await intake_life_history_evidence(request, principal)
         second = await intake_life_history_evidence(request, principal)
+
+        composite_ref = f"FACT-COMPOSITE-{suffix}"
+        async with pool.acquire() as owner:
+            await owner.execute(
+                """
+                INSERT INTO life_history_canonical_fact_registry(
+                    owner_entity_id,canonical_fact_ref,fact_id,fact_payload,source_refs,
+                    verification,knowledge_holder,acquisition_context,partition,visibility,mutability
+                ) VALUES ($1,$2,$3,$4::jsonb,$5,'UNCONFIRMED','PROJECT','PROJECT_INGESTION',
+                          'GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                owner_id, composite_ref, fact_id,
+                json.dumps({"fact_id": composite_ref, "canonicality": "NON_CANONICAL_COMPOSITE"}),
+                [f"conversation:intake-test:{suffix}"],
+            )
+        from fastapi import HTTPException
+        with pytest.raises(HTTPException) as composite_error:
+            await intake_life_history_evidence(
+                request.model_copy(update={
+                    "canonical_fact_ref": composite_ref,
+                    "source_ref": f"conversation:composite-intake-test:{suffix}",
+                }),
+                principal,
+            )
+        assert composite_error.value.status_code == 422
+
         assert first["status"] == "created"
         assert second["status"] == "reused"
         assert first["source_id"] == second["source_id"]
