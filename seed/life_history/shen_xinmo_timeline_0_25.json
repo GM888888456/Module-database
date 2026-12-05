@@ -11406,12 +11406,6 @@
   "continuity_model": {
     "schema_version": 1,
     "purpose": "将每日记录组织成连续、可追踪、有因果关系的人生过程，防止未完成事项无故消失或跨日跳变。",
-    "core_entities": {
-      "thread": "持续性事项/活动/目标，例如备考、课程项目、求职、旅行筹备、关系变化、疾病恢复、长期兴趣学习。",
-      "event": "某日发生的具体动作或转折；一个thread可关联多个event。",
-      "daily_state": "当天结束时每个活跃thread的状态快照，承接前一日状态。",
-      "transition": "状态变化，必须有触发原因和证据；不能只改状态不写原因。"
-    },
     "thread_status": [
       "NOT_STARTED",
       "ACTIVE",
@@ -11421,26 +11415,6 @@
       "CANCELLED",
       "ABANDONED",
       "UNKNOWN"
-    ],
-    "transition_rules": [
-      "ACTIVE、BLOCKED、PAUSED状态必须在后续日记录中延续，直到有证据支持状态变化。",
-      "COMPLETED必须有完成结果或验收证据；不得仅因第二天没有提及就自动完成。",
-      "CANCELLED和ABANDONED必须记录取消/放弃原因、决定时间及后续影响。",
-      "BLOCKED必须记录阻塞原因、等待对象/条件和下一步解除条件。",
-      "PAUSED必须记录暂停原因、预计恢复条件；恢复时关联原thread，不新建无关事项。",
-      "跨日事项允许一天没有新进展，但状态仍延续；记录沉默不等于事项消失。",
-      "同一事件跨越多天时用一个thread连接多个daily updates，不重复创建多个互不相关的事件。",
-      "若新事件依赖前一事件，必须建立depends_on或continues_from关系；依赖未满足时不得记录为已完成。",
-      "事件的实际时间、记录时间、回忆时间分开保存；日期未知时不得根据相邻事件补造日期。",
-      "同一天可有多个事件并行；不同thread互不覆盖，按真实开始/结束时间排序。"
-    ],
-    "daily_close_protocol": [
-      "读取前一日所有ACTIVE、BLOCKED、PAUSED thread。",
-      "逐项判断今天是继续、推进、受阻、暂停、完成、取消，还是暂无新进展。",
-      "每项状态变化记录发生时间、原因、证据和影响。",
-      "未提及的活跃事项默认延续为状态未知/待核实，不自动关闭。",
-      "新建thread时记录起因、目标、开始条件、参与者、预期结果和当前状态。",
-      "日终生成open_threads清单，并与次日待续事项建立引用。"
     ],
     "continuity_relations": [
       "CONTINUES",
@@ -11452,9 +11426,29 @@
       "PARALLEL_WITH",
       "CONTRADICTS"
     ],
+    "daily_close_protocol": [
+      "读取前一日所有ACTIVE、BLOCKED、PAUSED thread。",
+      "逐项判断今天是继续、推进、受阻、暂停、完成、取消，还是暂无新进展。",
+      "每项状态变化记录发生时间、原因、证据和影响。",
+      "未提及的活跃事项默认延续为待核实，不自动关闭。",
+      "新建thread时记录起因、目标、开始条件、参与者、预期结果和当前状态。",
+      "日终生成open_threads清单，并与次日待续事项建立引用。"
+    ],
+    "transition_rules": [
+      "ACTIVE、BLOCKED、PAUSED必须在后续日记录中延续，直到有证据支持状态变化。",
+      "COMPLETED必须有完成结果或验收证据；不得仅因第二天没有提及就自动完成。",
+      "CANCELLED和ABANDONED必须记录原因、决定时间及后续影响。",
+      "BLOCKED必须记录阻塞原因、等待对象/条件和解除条件。",
+      "PAUSED必须记录暂停原因和恢复条件；恢复时关联原thread。",
+      "跨日事项使用同一个thread连接多日更新，不重复创建无关事件。",
+      "依赖未满足时，后续事项只能是NOT_STARTED或BLOCKED，不能标记COMPLETED。",
+      "日期未知时不得根据相邻事件补造日期；事实发生时间、记录时间和回忆时间分开保存。",
+      "同一天允许多个thread并行，不互相覆盖。",
+      "没有进展也是有效状态更新：记录NO_PROGRESS及原因或UNKNOWN，不代表事项结束。"
+    ],
     "temporal_integrity": {
-      "event_order": "若两个事件具有可靠时间戳，后续事件不得早于其明确前置事件；若时间精度不足则标记ORDER_UNRESOLVED，不强行排序。",
-      "state_chain": "同一thread的daily_state必须引用前一条状态记录，形成previous_state_id链。",
+      "state_chain": "同一thread每日状态必须引用前一条状态记录previous_state_id。",
+      "event_order": "时间戳可靠时，CONTINUES/RESUMES/RESULTS_IN目标事件不得早于来源事件；时间精度不足则ORDER_UNRESOLVED。",
       "no_silent_completion": true,
       "no_implicit_cancellation": true,
       "preserve_contradictions": true,
@@ -11513,12 +11507,12 @@
       "outcome"
     ],
     "invariants": [
-      "每个非终态thread必须出现在每日延续清单或有明确的暂时不适用说明。",
-      "完成、取消、放弃均需终态原因和证据；不得由时间流逝自动触发。",
-      "同一thread不允许在同一时间出现互相矛盾的两个当前状态。",
-      "前置事项未完成时，依赖事项只能是PLANNED或BLOCKED，不能标记COMPLETED。",
+      "每个非终态thread必须出现在每日延续清单，或有明确不适用说明。",
+      "完成、取消、放弃必须记录终态原因与证据；不得由时间流逝自动触发。",
+      "同一thread同一时点不得存在互相矛盾的当前状态。",
+      "依赖事项未完成时，后续事项不得标记为已完成。",
       "更正历史状态时保留修订记录，不覆盖原始证据。"
     ],
-    "factuality": "此模型是记录规则，不代表沈心沫已经经历任何示例事项；所有个人thread和事件仍需用户确认或来源证据。"
+    "factuality": "这是记录规则，不代表沈心沫已经经历任何示例事项；个人thread和事件仍需用户确认或来源证据。"
   }
 }
