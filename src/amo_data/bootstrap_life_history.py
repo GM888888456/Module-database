@@ -579,12 +579,12 @@ async def _bootstrap_period_grid(
     source_ref = "seed:shen_xinmo_timeline_0_25:v1"
 
     for period_order, slot in enumerate(slots):
-        period_data = slot["period"]
+        period_data = slot
         expected = {
             "period_order": period_order,
             "life_stage": slot["life_stage"],
             "precision": slot["precision"],
-            "label": period_data["label"],
+            "label": period_data["period"]["label"],
             "period_data": period_data,
             "institution": slot.get("institution"),
             "capture_note": slot.get("note", ""),
@@ -626,7 +626,7 @@ async def _bootstrap_period_grid(
                           'FOUNDATION','PRIVATE','IMMUTABLE',$11)
                 """,
                 period_id, owner_id, slot["slot_id"], period_order,
-                slot["life_stage"], slot["precision"], period_data["label"],
+                slot["life_stage"], slot["precision"], period_data["period"]["label"],
                 _dump(period_data), slot.get("institution"), slot.get("note", ""),
                 source_ref,
             )
