@@ -121,11 +121,11 @@
         "tracks_per_period": 9,
         "capture_cells": 54,
         "confirmed_dated_event_refs": 1,
-        "confirmed_unperiodized_context_anchors": 1,
+        "confirmed_unperiodized_context_anchors": 2,
         "personal_scene_memories": 0,
         "test_status": "ADDED_NOT_EXECUTED",
         "database_migration_status": "NOT_RUN",
-        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；家乡/民族/家庭结构作为未分期背景锚点，青梅竹马与共同阅读因年龄未知暂不分配。 已新增18个子领域、108个年龄×领域采集单元；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。 本轮补齐记忆持有者(SUBJECT/PROJECT)、获知渠道(本人回忆/直接观察/朋友告知/家人转述/网络搜索/阅读/文档/影像/公开记录/推断)、主体见证角色、事件发生时间与信息获得时间分离；114格和570提示均保持UNKNOWN，无新增童年个人事件。",
+        "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；青梅竹马与共同阅读两项关系/活动锚点因开始年龄未知，暂不分配到0–5岁。已新增19个生活领域、114个年龄×领域采集单元及570个待核实证据维度；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。114个采集单元与1个路由索引已接入bootstrap代码，但尚未在数据库执行。",
         "historical_chat_audit": "已检索此前对话；只找到出生日期、出生/成长地、土家族、普通家庭、独生女等锚点，没有找到可确认的0–5岁具体事件。旧助手生成的亲属/场景候选草案已排除。",
         "fine_grained_domains": 19,
         "fine_grained_capture_cells": 114,
@@ -150,7 +150,13 @@
           "童年材料"
         ],
         "family_network_status": "仅确认普通家庭、独生女、土家族及出生/成长地；姓名、亲属关系边、居住和照料分工均未知。",
-        "evidence_provenance_contract": "ENHANCED"
+        "evidence_provenance_contract": "ENHANCED",
+        "fine_grained_dimension_prompts": 570,
+        "pre_primary_capture_documents": 115,
+        "experience_event_records": 16,
+        "event_anchor_links": 16,
+        "daily_birth_event_links": 1,
+        "bootstrap_code_status": "IMPLEMENTED_NOT_EXECUTED"
       }
     },
     {
