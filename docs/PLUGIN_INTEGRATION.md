@@ -227,3 +227,6 @@ Domain scopes are hierarchical on dot-delimited names: a grant for data:read:dom
 ## Canonical entity resolution
 
 GET /v1/entities/resolve?canonical_name=沈心沫 resolves one exact private canonical name and returns its entity ID, type and aliases. It requires data:read, data:read:private and data:read:domain:life_history. The Python SDK exposes resolve_entity(canonical_name). This avoids hard-coding a database UUID into Terminal configuration.
+
+
+Temporal precision is enforced at the API boundary: DAY/DATETIME memory or timeline events require an exact timestamp; UNKNOWN precision cannot carry exact timestamps. A 25-year-old life event with no supplied calendar date remains EARLY_ADULT + UNKNOWN. For post-25 daily memories, record DAY only when the actual event date is grounded by the source.
