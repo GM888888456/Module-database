@@ -51,14 +51,14 @@ def test_workplan_records_latest_continuous_execution_and_blockers():
     snapshot = plan["current_execution_snapshot"]
     assert snapshot["stage_progress"]["B00"] == "COMPLETED"
     assert snapshot["stage_progress"]["B01"] == "IN_PROGRESS"
-    assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_INTAKE_PENDING")
+    assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_ACQUISITION_PENDING")
     assert snapshot["stage_progress"]["B01_15"] == "NOT_STARTED"
-    assert snapshot["validation"]["passed"] == 398
+    assert snapshot["validation"]["passed"] == 391
     assert snapshot["validation"]["failed"] == 0
-    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–046"
+    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–051"
     assert snapshot["verified_inventory"]["age_0_5_personal_scene_memories"] == 0
     assert snapshot["verified_inventory"]["age_0_5_unknown_track_cells"] == 54
-    assert plan["database_validation"]["production_migration_status"] == "NOT_EXECUTED"
+    assert plan["database_validation"]["production_migration_status"] == "EXECUTED_ON_MAINLINE"
     assert any("真实来源资料" in item for item in snapshot["unresolved"])
 
 def test_workplan_records_canonical_fact_mapping_and_evidence_intake_completion():
