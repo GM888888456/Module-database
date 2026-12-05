@@ -106,7 +106,7 @@ CREATE TABLE life_history_calendar_day_periods (
 );
 
 CREATE FUNCTION validate_life_history_day_event_link() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $validate_life_history_day_event_link$
 DECLARE
     day_owner uuid;
     event_owner uuid;
@@ -123,7 +123,7 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$validate_life_history_day_event_link$;
 
 CREATE TRIGGER validate_life_history_day_event_link
 BEFORE INSERT OR UPDATE ON life_history_day_event_links
