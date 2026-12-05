@@ -392,7 +392,9 @@
       "source_kind": "migrations/043_align_memory_acquisition_channels_with_intake_contract.sql",
       "acquisition_channel": "migrations/043_align_memory_acquisition_channels_with_intake_contract.sql",
       "knowledge_holder_and_context": "migrations/035_memory_knowledge_holder_scope.sql",
-      "perspective": "migrations/033_life_history_multi_perspective_memory.sql"
+      "perspective": "migrations/033_life_history_multi_perspective_memory.sql",
+      "canonical_fact_identity": "migrations/046_canonical_fact_registry_identity_map.sql",
+      "canonical_fact_bootstrap": "src/amo_data/bootstrap_life_history.py::_bootstrap_canonical_fact_registry"
     },
     "mapping": {
       "USER_CURRENT_CHAT": {
@@ -673,13 +675,14 @@
       "default_visibility": "PRIVATE",
       "mutability": "APPEND_ONLY"
     },
-    "target_rule": "event_id与fact_id必须且只能提供一个；系统校验目标记录属于owner_entity_id。",
+    "target_rule": "event_id、fact_id、canonical_fact_ref三者必须且只能提供一个；canonical_fact_ref通过life_history_canonical_fact_registry解析为唯一timeline_event_id或fact_id，再执行归属校验和证据关联。",
     "persistence": [
       "按owner_entity_id+source_ref查找或创建life_history_knowledge_sources；同source_ref不同payload返回409，不覆盖来源。",
       "按source、acquisition_channel、source_refs、acquisition_note、perspective、knowledge_holder、acquisition_context、informant与获知时间查找或创建life_history_memory_acquisitions；同一来源可保留不同接收者/视角的多条获知记录。",
       "分别写入life_history_event_source_links或life_history_fact_source_links；保留SUPPORTS/CONTRADICTS/CONTEXT/DERIVED_FROM/CORROBORATES关系。",
       "使用事务级advisory lock串行化同一owner/source_ref的并发重试；source_ref复用但payload不一致时拒绝。",
-      "所有写入写入audit_events；来源、获知和证据链接按append-only方式保存。"
+      "所有写入写入audit_events；来源、获知和证据链接按append-only方式保存。",
+      "canonical FACT-*稳定引用通过life_history_canonical_fact_registry解析；23条事件事实映射到timeline_events，3条上下文事实映射到独立facts行。"
     ],
     "safety_rules": [
       "不允许把项目持有的用户叙述写成主体第一人称回忆。",
@@ -692,6 +695,6 @@
       "来源载体作者、来源贡献者、告知者、原始见证者和知识持有人不得混为一人。"
     ],
     "idempotency": "source_ref作为稳定来源键；相同来源与获知payload重试复用记录，不同payload冲突返回409。不同perspective/knowledge_holder/acquisition_context的获知路径不会被错误合并。",
-    "current_state": "API已实现并注册；CI正在验证当前分支。尚未向生产数据库部署，也没有执行生产写入。"
+    "current_state": "API已实现并注册；canonical FACT-*身份映射已纳入bootstrap；CI正在验证当前分支。尚未部署到生产数据库，也没有执行生产写入。"
   }
 }
