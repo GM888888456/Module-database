@@ -70,6 +70,7 @@ async def _get_or_create_entity(
                 "PERSON": "life_history.profile",
                 "EDUCATIONAL_INSTITUTION": "life_history.education",
                 "ORGANIZATION": "life_history.company",
+                "AI_MODEL_BRAND": "company.ai_model",
                 "SOFTWARE_PRODUCT": "product.reading.reader",
             }.get(entity_type, "life_history.entities"),
             title=name,
@@ -787,6 +788,40 @@ async def bootstrap_life_history(
             source_ref=company["source_ref"],
         )
         created["relationships"] += int(fresh)
+
+        ai_brand = seed["organization_and_product"].get("ai_model_brand")
+        if ai_brand:
+            brand_id, fresh = await _get_or_create_entity(
+                conn,
+                entity_type="AI_MODEL_BRAND",
+                name=ai_brand["name"],
+                aliases=[],
+                attributes={"category": ai_brand["category"], "group": company["name"]},
+                source_ref=ai_brand["source_ref"],
+            )
+            created["entities"] += int(fresh)
+            _, fresh = await _get_or_create_relationship(
+                conn,
+                from_id=brand_id,
+                to_id=company_id,
+                relation_type="BRAND_OF",
+                attributes={"brand_role": ai_brand["category"]},
+                source_ref=ai_brand["source_ref"],
+            )
+            created["relationships"] += int(fresh)
+
+        architecture_reference = seed["organization_and_product"].get("architecture_reference")
+        if architecture_reference:
+            _, fresh = await _get_or_create_fact(
+                conn,
+                subject_id=company_id,
+                subject_name=company["name"],
+                predicate="architecture_reference",
+                value=architecture_reference,
+                domain="company.architecture",
+                source_ref=architecture_reference["source_ref"],
+            )
+            created["facts"] += int(fresh)
 
         relationship_seed = relationship_seed or json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_relationship.json").read_text(encoding="utf-8"))
         wedding_seed = wedding_seed or json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_wedding.json").read_text(encoding="utf-8"))
