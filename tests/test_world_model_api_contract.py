@@ -193,6 +193,7 @@ def test_local_document_import_and_search_routes_are_registered():
     paths = {route.path for route in app.routes}
     assert "/v1/knowledge/local-documents" in paths
     assert "/v1/knowledge/local-search" in paths
+    assert "/v1/knowledge/local-terms" in paths
     assert "/v1/knowledge/local-documents/{document_id}" in paths
     assert "/v1/knowledge/local-documents/{document_id}/chunks" in paths
 
@@ -257,3 +258,16 @@ def test_local_lexicon_migration_is_append_only_and_budgeted():
     assert "account_knowledge_storage()" in migration
     assert "reject_knowledge_append_only_mutation()" in migration
     assert "protect_world_knowledge_foundation()" in migration
+
+
+
+def test_local_term_management_is_source_backed_and_does_not_call_models():
+    source = (ROOT / "src/amo_data/local_knowledge_routes.py").read_text(encoding="utf-8")
+    endpoint = source[source.index('@router.post("/local-terms"'):]
+    assert 'require_scope("data:write:knowledge")' in endpoint
+    assert "require_domain_scope" in endpoint
+    assert "check_write_labels" in endpoint
+    assert "request.source_ref" in endpoint
+    assert "'GROWTH'" in endpoint
+    assert '"llm_calls": 0' in endpoint
+    assert '"remote_fetches": 0' in endpoint
