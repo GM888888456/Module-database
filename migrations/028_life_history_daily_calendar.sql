@@ -74,6 +74,7 @@ CREATE INDEX idx_life_history_calendar_period_dates
     ON life_history_calendar_periods(calendar_code, start_date, end_date);
 
 CREATE TABLE life_history_calendar_day_periods (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     calendar_day_id uuid NOT NULL REFERENCES life_history_calendar_days(id),
     calendar_period_id uuid NOT NULL REFERENCES life_history_calendar_periods(id),
     participation_status text NOT NULL DEFAULT 'UNKNOWN'
@@ -82,7 +83,7 @@ CREATE TABLE life_history_calendar_day_periods (
     partition text NOT NULL DEFAULT 'GROWTH' CHECK (partition IN ('FOUNDATION','GROWTH')),
     visibility text NOT NULL DEFAULT 'PRIVATE' CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
     mutability text NOT NULL DEFAULT 'MUTABLE' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
-    PRIMARY KEY(calendar_day_id, calendar_period_id)
+    UNIQUE(calendar_day_id, calendar_period_id)
 );
 
 CREATE TRIGGER account_knowledge_storage_life_history_calendar_days
