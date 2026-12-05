@@ -173,6 +173,21 @@
       "relationship": "智慧幻方开发的阅读软件",
       "verification": "CONFIRMED_BY_USER",
       "source_ref": "conversation:2026-12-05"
+    },
+    "ai_model_brand": {
+      "name": "AiopAmo",
+      "category": "大模型品牌",
+      "relationship": "智慧幻方科技集团的大模型品牌",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "architecture_reference": {
+      "reference": "幻方量化",
+      "reference_person": "梁文锋",
+      "nature": "集团架构设计参考",
+      "is_affiliation_or_partnership": false,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
     }
   },
   "timeline_precision_policy": {
