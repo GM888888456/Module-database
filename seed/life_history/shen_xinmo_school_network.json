@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "record_kind": "SCHOOL_AND_EDUCATION_NETWORK_CAPTURE_MODEL",
+  "subject": "沈心沫",
+  "purpose": "按用户要求以学期/月份粒度补全学校、班级、老师、同桌、同学、闺蜜和真实校园经历；只建立采集结构，不虚构名册。",
+  "confirmed_sequence": [
+    {
+      "stage": "PRIMARY",
+      "school": "梅子小学",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "precision": "TERM",
+      "period_count": 12
+    },
+    {
+      "stage": "MIDDLE",
+      "school": "复兴中学",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "precision": "TERM",
+      "period_count": 6
+    },
+    {
+      "stage": "HIGH",
+      "school": "铜仁一中",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "precision": "TERM",
+      "period_count": 6
+    },
+    {
+      "stage": "UNIVERSITY",
+      "school": "御茶水女子大学",
+      "original_name": "お茶の水女子大学",
+      "major_direction": "信息科学/计算机方向",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "precision": "MONTH",
+      "period_count": 48
+    }
+  ],
+  "school_record_template": {
+    "school_identity": [
+      "school_name",
+      "campus_or_address",
+      "attendance_start",
+      "attendance_end",
+      "boarding_or_day_student",
+      "commute_route"
+    ],
+    "cohort": [
+      "grade",
+      "class_name_or_number",
+      "class_teacher",
+      "subject_teachers",
+      "classmates",
+      "desk_mates",
+      "close_friends",
+      "friendship_groups"
+    ],
+    "learning": [
+      "subjects",
+      "strengths_and_difficulties",
+      "study_methods",
+      "exams",
+      "projects",
+      "competitions",
+      "awards",
+      "homework_and_revision"
+    ],
+    "campus_life": [
+      "daily_schedule",
+      "classroom_and_seat",
+      "break_time",
+      "lunch",
+      "sports",
+      "clubs",
+      "school_events",
+      "school_trips",
+      "dormitory_life"
+    ],
+    "social_memories": [
+      "first_close_friend",
+      "best_friend_or_girlfriend",
+      "shared_events",
+      "conflicts_and_reconciliation",
+      "teacher_influence",
+      "graduation_memories"
+    ],
+    "evidence": [
+      "time_precision",
+      "source_ref",
+      "verification",
+      "confidence",
+      "visibility",
+      "related_memory_ids"
+    ]
+  },
+  "stage_capture_rules": [
+    {
+      "stage": "PRIMARY",
+      "granularity": "TERM",
+      "required_focus": [
+        "班级与班主任",
+        "每学期任课老师",
+        "同桌与好友变化",
+        "校园日常与活动",
+        "升年级和毕业节点"
+      ]
+    },
+    {
+      "stage": "MIDDLE",
+      "granularity": "TERM",
+      "required_focus": [
+        "班级与班主任",
+        "任课老师",
+        "同桌/好友/闺蜜",
+        "青春期校园生活",
+        "升学准备与毕业分流"
+      ]
+    },
+    {
+      "stage": "HIGH",
+      "granularity": "TERM",
+      "required_focus": [
+        "班级与班主任",
+        "任课老师",
+        "同桌/好友/闺蜜",
+        "课程与考试经历",
+        "校园生活和升学选择"
+      ]
+    },
+    {
+      "stage": "UNIVERSITY",
+      "granularity": "MONTH",
+      "required_focus": [
+        "课程与学分",
+        "研究方向与实验室",
+        "导师与同学",
+        "社团/项目/实习",
+        "生活适应与重要事件"
+      ]
+    }
+  ],
+  "current_known_gaps": [
+    "所有学校的具体入学/毕业日期",
+    "小学/初中/高中每学期班级",
+    "班主任与任课老师姓名",
+    "同桌、同学、好友和闺蜜姓名",
+    "校园活动、竞赛、成绩和奖项",
+    "御茶水女子大学正式专业名称、课程、研究室、导师、同学与实习"
+  ],
+  "no_fabrication_rules": [
+    "学校名已确认不代表班级、老师和同学已知。",
+    "不得依据出生日期推算入学年份或班级。",
+    "不得为了填满每学期而生成校园事件。",
+    "同学姓名必须由用户提供或从可追溯资料中提取并确认。",
+    "闺蜜是具体关系角色，不可用模糊的‘朋友们’替代；但未提供姓名时保持UNKNOWN。",
+    "每个校园事件独立记录时间、参与者、地点、来源和验证状态。"
+  ],
+  "current_status": "SCHOOL_NAMES_CONFIRMED_ROSTER_UNKNOWN"
+}
