@@ -1,4 +1,5 @@
 from datetime import date
+from uuid import UUID
 from pathlib import Path
 
 import pytest
@@ -7,7 +8,7 @@ from pydantic import ValidationError
 from amo_data.main import app
 from amo_data.auth import Principal
 from amo_data.permissions import resolve_read_visibility
-from amo_data.world_routes import KnowledgeClaimCreate, WorldProfileCreate
+from amo_data.world_routes import KnowledgeClaimCreate, KnowledgeConceptCreate, WorldProfileCreate, _LINKABLE_VISIBILITY
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +29,7 @@ def test_world_and_knowledge_routes_are_registered():
 def test_world_profile_rejects_invalid_coordinates_and_time_ranges():
     with pytest.raises(ValidationError):
         WorldProfileCreate(
-            entity_id="00000000-0000-0000-0000-000000000001",
+            entity_id=UUID("00000000-0000-0000-0000-000000000001"),
             entity_kind="CITY",
             latitude=91,
             longitude=0,
@@ -143,3 +144,32 @@ def test_learning_protocol_requires_reading_and_own_voice_teach_back():
         "UNRESOLVED",
     ):
         assert requirement in protocol
+
+
+
+def test_observed_or_inferred_knowledge_requires_source_provenance():
+    with pytest.raises(ValidationError):
+        KnowledgeClaimCreate(
+            domain="world.geography",
+            claim_kind="FACT",
+            claim_text="An unsupported claim",
+            verification="INFERRED",
+            source_ref="test:claim",
+        )
+    with pytest.raises(ValidationError):
+        KnowledgeConceptCreate(
+            domain="education.curriculum.physics",
+            subject="physics",
+            concept_key="force",
+            title="Force",
+            definition="A test definition",
+            verification="OBSERVED",
+            source_ref="test:concept",
+        )
+
+
+def test_public_knowledge_cannot_link_private_or_group_evidence():
+    assert _LINKABLE_VISIBILITY["PUBLIC"] == {"PUBLIC"}
+    assert _LINKABLE_VISIBILITY["GROUP"] == {"PUBLIC", "GROUP"}
+    assert _LINKABLE_VISIBILITY["RELATIONSHIP"] == {"PUBLIC", "RELATIONSHIP"}
+    assert "GROUP" not in _LINKABLE_VISIBILITY["PRIVATE"]
