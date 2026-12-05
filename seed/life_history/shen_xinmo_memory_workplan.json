@@ -9,7 +9,7 @@
   },
   "purpose": "将0–25岁生命史工作切分为小批次，避免一次性加载整个时间轴、所有人物关系、迁移和种子文件造成上下文过载、跨文件字段漂移及补丁失败。该计划不增加个人事实。",
   "execution_policy": {
-    "one_batch_per_run": true,
+    "one_batch_per_run": false,
     "max_primary_seed_files_per_batch": 3,
     "read_only_before_write": true,
     "always_fetch_latest_branch_blob_sha": true,
@@ -19,7 +19,10 @@
     "validate_json_and_cross_references_before_commit": true,
     "preserve_unknown_and_conflicts": true,
     "no_claim_of_pytest_or_database_success_without_execution": true,
-    "branch": "feature/shen-xinmo-world-model-cognition"
+    "branch": "feature/shen-xinmo-world-model-cognition",
+    "continue_until_blocked": true,
+    "reassess_remaining_after_each_subtask": true,
+    "record_phase_results_and_next_steps": true
   },
   "current_verified_state": {
     "macro_stage_slots": 81,
@@ -33,9 +36,9 @@
       "high": 6,
       "university": 48
     },
-    "confirmed_experience_ledger_records": 16,
-    "note": "16条经历账本记录映射为规范事实，并增加3条FACT-CONTEXT原子背景事实；共19条规范事实。该数字是索引记录数，不等于19件独立事件；其中16条是经历账本记录，3条是背景属性。B00→B01交接契约已建立；结构测试已添加但本批尚未执行。",
-    "canonical_fact_registry_records": 19,
+    "confirmed_experience_ledger_records": 23,
+    "note": "23条经历账本记录映射为23条规范事件事实，并增加3条FACT-CONTEXT原子背景事实；共26条规范事实。该数字是索引记录数，不等于26件独立事件；EXP-008为组合摘要，其他长期属性/阶段背景按去重映射处理。B00→B01交接契约已建立；0–5岁逐年个人场景记忆仍为0，未知项保持UNKNOWN。",
+    "canonical_fact_registry_records": 26,
     "event_dedup_groups": 5
   },
   "batches": [
@@ -762,16 +765,16 @@
   "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。",
   "database_validation": {
     "branch": "feature/shen-xinmo-world-model-cognition",
-    "latest_migration": "039_serialize_event_graph_cycle_checks.sql",
-    "migration_count": 39,
+    "latest_migration": "042_reconcile_schedule_verification_storage_partitions.sql",
+    "migration_count": 42,
     "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
     "postgres_version": 16,
     "database_image": "pgvector/pgvector:pg16",
-    "latest_ci_run_id": 47495756657,
-    "latest_ci_commit": "4d33e1fc39ab48c4524b6f72b028908bf0d9cf0c",
+    "latest_ci_run_id": 47515325759,
+    "latest_ci_commit": "9082353c5e80aa81c8e2840368a0f33e76339d53",
     "latest_ci_status": "SUCCESS",
     "latest_test_result": {
-      "passed": 360,
+      "passed": 379,
       "failed": 0,
       "warning_count": 1
     },
@@ -788,15 +791,84 @@
       "knowledge_holder_scope_constraints": true,
       "source_and_informant_person_identity": true,
       "concurrent_temporal_cycle_prevention": true,
-      "concurrent_causal_cycle_prevention": true
+      "concurrent_causal_cycle_prevention": true,
+      "schedule_verification_partition_reconciliation": true,
+      "schedule_verification_parent_partition_routing": true
     },
     "production_migration_status": "NOT_EXECUTED",
     "terminal_runtime_integration_status": "NOT_EXECUTED",
-    "note": "CI run 47495756657 on commit 4d33e1fc39ab48c4524b6f72b028908bf0d9cf0c validated migrations 001–039 on PostgreSQL 16 + pgvector; 360 tests passed, 0 failed, 1 warning. Migration 039 serializes per-owner temporal and causal graph writes using transaction-scoped advisory locks, and concurrent opposite-edge integration tests passed. This validates the ephemeral CI database only. Production migration and Terminal/AstrBot runtime integration remain NOT_EXECUTED.",
+    "note": "CI runs 47515325759 (push) and 47515330557 (pull request) on commit 9082353c5e80aa81c8e2840368a0f33e76339d53 applied migrations 001–042 on PostgreSQL 16 + pgvector; 379 tests passed, 0 failed, 1 warning. Migration 042 reconciles legacy SCHEDULE verification rows to their parent schedule partition and adjusts byte accounting with auditable migration snapshots. This validates the ephemeral CI database only. Production migration and Terminal/AstrBot runtime integration remain NOT_EXECUTED.",
     "latest_code_commit": "4d33e1fc39ab48c4524b6f72b028908bf0d9cf0c",
     "automated_test_execution": "CI_EXECUTED_SUCCESS",
     "validated_for_latest_migrations": true,
     "static_contract_test": "EXECUTED_PASS",
-    "static_contract_test_path": "tests/test_life_history_database_semantics_contract.py"
-  }
+    "static_contract_test_path": "tests/test_life_history_database_semantics_contract.py",
+    "latest_ci_pr_run_id": 47515330557
+  },
+  "current_execution_snapshot": {
+    "recorded_at": "2026-12-05T11:37:30Z",
+    "branch": "feature/shen-xinmo-world-model-cognition",
+    "head": "9082353c5e80aa81c8e2840368a0f33e76339d53",
+    "stage_progress": {
+      "B00": "COMPLETED",
+      "B01": "IN_PROGRESS",
+      "B01_13": "INTAKE_AND_PROVENANCE_NORMALIZATION_CONTRACT_COMPLETE_REAL_EVIDENCE_PENDING",
+      "B01_14": "CI_PASS_379_0_1",
+      "B01_15": "NOT_STARTED",
+      "B02_TO_B10": "PENDING"
+    },
+    "completed_subtasks": [
+      "跨模型家庭事件参与者与接触档案引用审计；外公外婆的直接接触只关联其到访贾村事件，不把拜访目标误当作春节/暑假每次均在场。",
+      "建立15种资料入口到规范证据类型、获知渠道及知识持有人规则的映射，并增加枚举/哨兵值测试。",
+      "修复迁移040/041之间的历史SCHEDULE验证记录分区回填缺口；迁移042重算分区字节并写入可审计MIGRATION_SNAPSHOT。",
+      "补充家庭参与者一致性、资料入口规范化、日程验证分区与存储计量测试。"
+    ],
+    "validation": {
+      "push_run_id": 47515325759,
+      "pull_request_run_id": 47515330557,
+      "passed": 379,
+      "failed": 0,
+      "warnings": 1,
+      "migrations_applied_in_ephemeral_ci": "001–042",
+      "python_compile": true,
+      "postgres_integration": true
+    },
+    "verified_inventory": {
+      "experience_events": 23,
+      "canonical_facts": 26,
+      "confirmed_personal_scene_memories_age_0_5": 0,
+      "intake_records": 0,
+      "atomic_claims": 0,
+      "verified_childhood_events": 0,
+      "family_person_nodes": 54,
+      "family_relationship_edges": 98,
+      "family_events": 4
+    },
+    "unresolved": [
+      "B01.13仍需真实来源资料；不能由模型补造0–5岁场景、人物姓名、日期或细节。",
+      "B01.15尚未执行Terminal/AstrBot运行时接入验收。",
+      "生产数据库迁移未执行；不得将CI临时数据库成功视为生产完成。",
+      "亲属真实姓名、精确住址、逐年照料分工和具体探亲实例仍待证据。"
+    ],
+    "next_step": "继续审计bootstrap、运行时检索与证据导入路径，确保15种intake渠道映射与数据库knowledge_source/acquisition语义一致；之后准备B01.13真实资料分批导入。"
+  },
+  "execution_journal": [
+    {
+      "date": "2026-12-05",
+      "commit": "9082353c5e80aa81c8e2840368a0f33e76339d53",
+      "result": "CROSS_MODEL_AUDIT_AND_PROVENANCE_NORMALIZATION_COMPLETE; SCHEDULE_PARTITION_BACKFILL_FIX_CI_VERIFIED",
+      "ci": {
+        "push_run_id": 47515325759,
+        "pr_run_id": 47515330557,
+        "passed": 379,
+        "failed": 0,
+        "warnings": 1
+      },
+      "remaining": [
+        "B01.13真实资料采集",
+        "B01.15运行时/生产验收"
+      ],
+      "production_migration": "NOT_EXECUTED"
+    }
+  ]
 }
