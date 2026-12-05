@@ -922,6 +922,63 @@ async def bootstrap_life_history(
         )
         created["memories"] += int(fresh)
 
+        # Confirmed long-term life anchors that are not yet date-anchored.
+        # UNKNOWN temporal precision is deliberate; do not infer a founding or launch date.
+        confirmed_life_anchors = [
+            {
+                "memory_key": "shen-xinmo:skill:japanese-fluent",
+                "memory_type": "LIFE_FACT",
+                "domain": "life_history.skills",
+                "title": "沈心沫日语熟练",
+                "summary": "沈心沫的日语水平熟练。",
+                "content": {"confirmed_fact": "日语熟练", "unknowns": ["开始学习的时间", "学习路径", "具体等级或考试成绩"]},
+                "life_track": "INTERESTS_SKILLS",
+                "event_category": "SKILL",
+                "participants": [],
+                "source_ref": subject["languages"][0]["source_ref"],
+                "importance": 80,
+            },
+            {
+                "memory_key": "shen-xinmo:career:founder-wisdom-hypercube",
+                "memory_type": "LIFE_EVENT",
+                "domain": "life_history.career",
+                "title": "创立智慧幻方科技集团",
+                "summary": "沈心沫创立智慧幻方科技集团，并担任创始人、总裁。",
+                "content": {"confirmed_fact": "创立智慧幻方科技集团并担任创始人、总裁", "unknowns": ["创立日期", "创立地点", "早期团队与发展过程"]},
+                "life_track": "WORK_INDEPENDENCE",
+                "event_category": "WORK",
+                "participants": [company_id],
+                "source_ref": company["source_ref"],
+                "importance": 90,
+            },
+            {
+                "memory_key": "shen-xinmo:product:read-unwilling-to-put-down",
+                "memory_type": "LIFE_FACT",
+                "domain": "life_history.product",
+                "title": "智慧幻方开发阅读软件读不舍手",
+                "summary": "智慧幻方科技集团开发了阅读软件「读不舍手」。",
+                "content": {"confirmed_fact": "读不舍手是智慧幻方开发的阅读软件", "unknowns": ["立项与上线日期", "产品功能细节", "沈心沫个人参与的具体环节"]},
+                "life_track": "WORK_INDEPENDENCE",
+                "event_category": "WORK",
+                "participants": [company_id, product_id],
+                "source_ref": product["source_ref"],
+                "importance": 85,
+            },
+        ]
+        for anchor in confirmed_life_anchors:
+            _, fresh = await _get_or_create_memory(
+                conn, owner_id=person_id, owner_name=subject["canonical_name"],
+                memory_key=anchor["memory_key"],
+                memory_type=anchor["memory_type"], domain=anchor["domain"],
+                title=anchor["title"], summary=anchor["summary"],
+                content=_dump(anchor["content"]),
+                event_precision="UNKNOWN", life_stage="UNKNOWN",
+                life_track=anchor["life_track"], event_category=anchor["event_category"],
+                participants=anchor["participants"], verification=VERIFICATION,
+                source_ref=anchor["source_ref"], importance=anchor["importance"],
+            )
+            created["memories"] += int(fresh)
+
         bands = ["0_2", "3_5", "6_11", "12_14", "15_17", "18_22", "23_25"]
         tracks = [
             "FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS",
