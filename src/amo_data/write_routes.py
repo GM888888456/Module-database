@@ -342,7 +342,7 @@ async def promote_memory_to_foundation(
     principal: Annotated[Principal, Depends(require_scope("data:write:memory"))],
 ) -> CreatedRecordResponse:
     """Append a verified Growth memory as a new immutable Foundation revision."""
-    if "data:promote:foundation" not in principal.scopes or "data:confirm:user" not in principal.scopes:
+    if "admin:*" not in principal.scopes and not {"data:promote:foundation", "data:confirm:user"}.issubset(principal.scopes):
         raise HTTPException(status_code=403, detail="foundation_promotion_scope_required")
     require_domain_scope(principal, "write", "life_history")
 
@@ -357,6 +357,7 @@ async def promote_memory_to_foundation(
         "event_end": request.event_end.isoformat() if request.event_end else None,
         "age_start_month": request.age_start_month,
         "age_end_month": request.age_end_month,
+        "review_note": request.review_note,
     }, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     request_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
