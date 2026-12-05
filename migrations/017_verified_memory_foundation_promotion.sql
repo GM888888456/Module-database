@@ -173,8 +173,8 @@ BEGIN
 
     promotion_id := gen_random_uuid();
     effective_participants := ARRAY(
-        SELECT DISTINCT participant_id
-        FROM unnest(array_prepend(p_owner_entity_id, source_record.participants)) AS participant_id
+        SELECT DISTINCT u.participant_id
+        FROM unnest(array_prepend(p_owner_entity_id, source_record.participants)) AS u(participant_id)
     );
     effective_domain := 'life_history';
 
@@ -222,12 +222,12 @@ BEGIN
     UPDATE life_history_period_coverage
        SET coverage_status = 'USER_CONFIRMED',
            evidence_refs = ARRAY(
-               SELECT DISTINCT item
-               FROM unnest(coalesce(target_cell.evidence_refs, ARRAY[]::text[]) || ARRAY[p_source_ref]) AS item
+               SELECT DISTINCT u.item
+               FROM unnest(coalesce(target_cell.evidence_refs, ARRAY[]::text[]) || ARRAY[p_source_ref]) AS u(item)
            ),
            event_ids = ARRAY(
-               SELECT DISTINCT item
-               FROM unnest(coalesce(target_cell.event_ids, ARRAY[]::uuid[]) || ARRAY[promotion_id]) AS item
+               SELECT DISTINCT u.item
+               FROM unnest(coalesce(target_cell.event_ids, ARRAY[]::uuid[]) || ARRAY[promotion_id]) AS u(item)
            ),
            review_note = p_review_note,
            updated_by = p_principal_id,
