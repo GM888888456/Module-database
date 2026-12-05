@@ -496,7 +496,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "coverage_cells": 63,
             "periods": 81,
             "period_track_cells": 729,
-            "personality_traits": 13,
+            "personality_traits": 14,
         }
 
         second = await bootstrap_life_history(owner, seed)
@@ -592,7 +592,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert unknown_period_cells == 729
         assert timeline_count == 0
         assert memory_count == 7
-        assert personality_count == 13
+        assert personality_count == 14
         assert foundation_memory_count == 6
         assert growth_memory_count == 1
         assert spouse_edge_count == 1
