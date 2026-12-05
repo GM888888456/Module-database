@@ -613,8 +613,8 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert timeline_count == 0
         assert memory_count == 10
         assert personality_count == 14
-        assert foundation_memory_count == 9
-        assert growth_memory_count == 1
+        assert foundation_memory_count == 6
+        assert growth_memory_count == 4
         assert spouse_edge_count == 1
         assert proposed_wedding["verification"] == "PROPOSED"
         assert proposed_wedding["visibility"] == "PRIVATE"
