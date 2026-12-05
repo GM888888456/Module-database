@@ -30,7 +30,7 @@ def test_memory_idempotency_key_is_optional_and_bounded():
         "memory_type": "episodic",
         "domain": "life",
         "content": "A confirmed source statement",
-        "event_precision": "DAY",
+        "event_precision": "UNKNOWN",
     }
     assert MemoryCreateRequest(**base).idempotency_key is None
     assert MemoryCreateRequest(**base, idempotency_key="chat:123:memory:1").idempotency_key == "chat:123:memory:1"
