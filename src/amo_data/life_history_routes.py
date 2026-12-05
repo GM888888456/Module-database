@@ -440,6 +440,7 @@ async def get_daily_calendar(
                            'confirmed_anchor_ids', COALESCE(e.details->'confirmed_anchor_ids', '[]'::jsonb),
                            'event_kind', e.details->>'event_kind',
                            'component_event_ids', COALESCE(e.details->'component_event_ids', '[]'::jsonb),
+                           'seed_relation_edges', COALESCE(e.details->'event_relation_edges', '[]'::jsonb),
                            'time_bounds', COALESCE((
                                SELECT jsonb_agg(jsonb_build_object(
                                    'bound_kind', tb.bound_kind,
