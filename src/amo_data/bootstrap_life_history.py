@@ -1725,6 +1725,166 @@ async def _bootstrap_pre_primary_capture_matrix(
 
 
 
+async def _bootstrap_life_history_reference_indexes(
+    conn: asyncpg.Connection,
+    *,
+    owner_id,
+    experience_ledger_seed: dict[str, Any],
+    reference_indexes_seed: dict[str, dict[str, Any]],
+) -> int:
+    """Persist fact classification, deduplication and capture contracts as retrieval indexes."""
+    required = {
+        "canonical_fact_registry", "event_dedup_map", "family_network",
+        "interests", "life_texture", "school_network",
+    }
+    if set(reference_indexes_seed) != required:
+        raise RuntimeError("life-history reference index set is incomplete")
+    if any(seed.get("subject") != "沈心沫" for seed in reference_indexes_seed.values()):
+        raise RuntimeError("life-history reference index subject mismatch")
+
+    event_by_id = {event["event_id"]: event for event in experience_ledger_seed["events"]}
+    registry = reference_indexes_seed["canonical_fact_registry"]
+    registry_facts = registry.get("facts", [])
+    if len(registry_facts) != len(event_by_id):
+        raise RuntimeError("canonical fact registry count differs from experience ledger")
+    if {fact.get("source_event_id") for fact in registry_facts} != set(event_by_id):
+        raise RuntimeError("canonical fact registry event references do not match ledger")
+    for fact in registry_facts:
+        event = event_by_id[fact["source_event_id"]]
+        if fact.get("source_ref") != event.get("source_ref"):
+            raise RuntimeError(f"canonical fact source drift: {fact['fact_id']}")
+        if fact.get("source_seed_ref") != event.get("source_seed_ref"):
+            raise RuntimeError(f"canonical fact seed reference drift: {fact['fact_id']}")
+
+    dedup = reference_indexes_seed["event_dedup_map"]
+    dedup_ids = set()
+    for group in dedup.get("groups", []):
+        for key in ("event_ids", "canonical_event_ids", "related_stage_ids"):
+            dedup_ids.update(group.get(key, []))
+        for key in ("summary_event_id", "attribute_event_id"):
+            if group.get(key):
+                dedup_ids.add(group[key])
+    dedup_ids.update(dedup.get("standalone_event_ids", []))
+    if not dedup_ids.issubset(set(event_by_id)):
+        raise RuntimeError("event dedup map references an unknown event")
+    if dedup.get("unresolved_duplicate_review"):
+        raise RuntimeError("unresolved duplicate review must be resolved before bootstrap")
+
+    family = reference_indexes_seed["family_network"]
+    interests = reference_indexes_seed["interests"]
+    life_texture = reference_indexes_seed["life_texture"]
+    school = reference_indexes_seed["school_network"]
+    if len(family.get("generations", [])) < 3 or not family.get("family_slot_catalog"):
+        raise RuntimeError("family network must retain three-generation slot structure")
+    if not interests.get("confirmed") or not interests.get("inventory"):
+        raise RuntimeError("interest index requires confirmed and unknown inventories")
+    if not life_texture.get("capture_domains") or not life_texture.get("confirmed_anchors"):
+        raise RuntimeError("life texture index requires anchors and capture domains")
+    if len(school.get("confirmed_sequence", [])) != 4:
+        raise RuntimeError("school network must retain the four confirmed education stages")
+    expected_period_counts = {"PRIMARY": 12, "MIDDLE": 6, "HIGH": 6, "UNIVERSITY": 48}
+    actual_period_counts = {
+        item["stage"]: item["period_count"] for item in school["confirmed_sequence"]
+    }
+    if actual_period_counts != expected_period_counts:
+        raise RuntimeError("school period coverage does not match the 12/6/6/48 contract")
+
+    documents = [
+        {
+            "key": "canonical_fact_registry",
+            "source_type": "CANONICAL_FACT_REGISTRY",
+            "domain": "life_history.canonical_facts",
+            "title": "沈心沫 · 0–25岁规范事实注册表",
+            "payload": registry,
+            "life_track": "MAJOR_TURNING_POINTS",
+            "verification": "USER_CONFIRMED",
+            "source_ref": "seed/life_history/canonical_fact_registry.json",
+        },
+        {
+            "key": "event_dedup_map",
+            "source_type": "EVENT_DEDUP_MAP",
+            "domain": "life_history.event_deduplication",
+            "title": "沈心沫 · 经历事件去重与包含关系索引",
+            "payload": dedup,
+            "life_track": "MAJOR_TURNING_POINTS",
+            "verification": "PROPOSED",
+            "source_ref": "seed/life_history/event_dedup_map.json",
+        },
+        {
+            "key": "family_network",
+            "source_type": "LIFE_HISTORY_CAPTURE_INDEX",
+            "domain": "life_history.capture.family_network",
+            "title": "沈心沫 · 三代家庭与贾村亲缘网络采集索引",
+            "payload": family,
+            "life_track": "FAMILY_HOME",
+            "verification": "PROPOSED",
+            "source_ref": "seed/life_history/shen_xinmo_family_network.json",
+        },
+        {
+            "key": "interests",
+            "source_type": "LIFE_HISTORY_CAPTURE_INDEX",
+            "domain": "life_history.capture.interests",
+            "title": "沈心沫 · 兴趣、技能与阅读经历采集索引",
+            "payload": interests,
+            "life_track": "INTERESTS_SKILLS",
+            "verification": "PROPOSED",
+            "source_ref": "seed/life_history/shen_xinmo_interests.json",
+        },
+        {
+            "key": "life_texture",
+            "source_type": "LIFE_HISTORY_CAPTURE_INDEX",
+            "domain": "life_history.capture.life_texture",
+            "title": "沈心沫 · 生活质感与经历细节采集索引",
+            "payload": life_texture,
+            "life_track": "DAILY_LIFE",
+            "verification": "PROPOSED",
+            "source_ref": "seed/life_history/shen_xinmo_life_texture.json",
+        },
+        {
+            "key": "school_network",
+            "source_type": "LIFE_HISTORY_CAPTURE_INDEX",
+            "domain": "life_history.capture.school_network",
+            "title": "沈心沫 · 校园人物与学期经历采集索引",
+            "payload": school,
+            "life_track": "EDUCATION",
+            "verification": "PROPOSED",
+            "source_ref": "seed/life_history/shen_xinmo_school_network.json",
+        },
+    ]
+    created = 0
+    for document in documents:
+        source_id = uuid5(NAMESPACE_URL, f"amo:life-history-reference-index:{document['key']}:v1")
+        payload = {
+            "record_kind": "REFERENCE_OR_CAPTURE_INDEX_NOT_A_NEW_PERSONAL_FACT",
+            "index_key": document["key"],
+            "source_ref": document["source_ref"],
+            "content": document["payload"],
+            "scope": "2001-05-20 through 2026-12-01",
+        }
+        created += int(await _upsert_retrieval_document(
+            conn,
+            source_type=document["source_type"],
+            source_id=source_id,
+            domain=document["domain"],
+            title=document["title"],
+            body=_dump(payload),
+            entity_ids=[owner_id],
+            source_ref=document["source_ref"],
+            life_stage="UNKNOWN",
+            life_track=document["life_track"],
+            event_category="OTHER",
+            age_start_month=0,
+            age_end_month=306,
+            partition="GROWTH",
+            visibility="PRIVATE",
+            verification=document["verification"],
+            mutability="APPEND_ONLY",
+        ))
+    return created
+
+
+
+
 async def _bootstrap_public_context_sources(
     conn: asyncpg.Connection,
     *,
@@ -1944,6 +2104,7 @@ async def bootstrap_life_history(
     capture_map_seed: dict[str, Any] | None = None,
     public_context_seed: dict[str, Any] | None = None,
     pre_primary_capture_seed: dict[str, Any] | None = None,
+    reference_indexes_seed: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, int]:
     """Load the approved seed atomically; safe to re-run without duplicates."""
     allowed = await conn.fetchval(
@@ -1962,6 +2123,7 @@ async def bootstrap_life_history(
         "monthly_periods": 0, "retrieval_points": 0, "daily_calendar_days": 0,
         "calendar_sources": 0,
         "pre_primary_capture_documents": 0,
+        "life_history_reference_indexes": 0,
     }
     async with conn.transaction():
         subject = seed["subject"]
@@ -2330,6 +2492,18 @@ async def bootstrap_life_history(
         )
         created["pre_primary_capture_documents"] = await _bootstrap_pre_primary_capture_matrix(
             conn, owner_id=person_id, matrix_seed=pre_primary_capture_seed,
+        )
+        reference_indexes_seed = reference_indexes_seed or {
+            "canonical_fact_registry": json.loads((ROOT / "seed" / "life_history" / "canonical_fact_registry.json").read_text(encoding="utf-8")),
+            "event_dedup_map": json.loads((ROOT / "seed" / "life_history" / "event_dedup_map.json").read_text(encoding="utf-8")),
+            "family_network": json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_family_network.json").read_text(encoding="utf-8")),
+            "interests": json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_interests.json").read_text(encoding="utf-8")),
+            "life_texture": json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_life_texture.json").read_text(encoding="utf-8")),
+            "school_network": json.loads((ROOT / "seed" / "life_history" / "shen_xinmo_school_network.json").read_text(encoding="utf-8")),
+        }
+        created["life_history_reference_indexes"] = await _bootstrap_life_history_reference_indexes(
+            conn, owner_id=person_id, experience_ledger_seed=experience_ledger_seed,
+            reference_indexes_seed=reference_indexes_seed,
         )
         public_context_seed = public_context_seed or json.loads(
             (ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8")
