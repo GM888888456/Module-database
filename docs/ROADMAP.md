@@ -236,9 +236,9 @@ The schema, route handlers, SDK methods and tests are drafted on the world-model
 - [x] Add deterministic chunks with page/section/character locators.
 - [x] Add PostgreSQL FTS/trigram local search with explicit zero-LLM/zero-remote-fetch contract.
 - [x] Add local, source-backed synonym lexicon and permission-scoped management.
-- [x] Add document chunk retrieval for source verification.
+- [x] Add document chunk retrieval for source verification.\n- [x] Add permission-scoped download of original source bytes.
 - [ ] Add bounded local OCR for scanned PDFs/images.
-- [ ] Add Chinese tokenizer and search-quality benchmark corpus.
+- [x] Add local Jieba Chinese tokenizer for import and query segmentation.\n- [ ] Build a Chinese search-quality benchmark corpus and tune ranking.
 - [ ] Evaluate optional self-hosted embedding model without outbound query traffic.
 - [ ] Add Terminal UI for import, search, source preview and index health.
 - [ ] Run migrations and API tests on disposable PostgreSQL 16 before merge/deployment.
