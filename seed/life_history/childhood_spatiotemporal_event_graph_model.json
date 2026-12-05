@@ -180,9 +180,11 @@
       "ACCOMPANIED_BY",
       "OBSERVER",
       "RECIPIENT_OF_CARE",
+      "HOST",
       "HEARD_ABOUT_LATER",
       "SAW_PHOTO_OR_VIDEO_LATER",
       "INFERRED_NOT_ESTABLISHED",
+      "NOT_INVOLVED",
       "UNKNOWN"
     ],
     "confidence_scale": {
@@ -212,7 +214,10 @@
       "事件参与者必须区分实际在场、同行、接待、被提及和事后获知。",
       "地点必须区分起点、终点、途经、举办地、观察点和仅被谈及地点。",
       "事件若只确认大致发生过，可保留宽时间窗和宽地点层级。",
-      "事件的重复性不等于每次都发生；周期模式和每次实例分开存储。"
+      "事件的重复性不等于每次都发生；周期模式和每次实例分开存储。",
+      "时间、地点、人物引用允许在事实本身确实未知时使用UNKNOWN引用状态；字段存在不代表必须虚构实体ID。",
+      "source_refs必须指向已登记证据记录；原始台账事实ID应先经映射，不得裸用为图谱节点。",
+      "subject_involvement为规范化视角，原始模型角色必须另存legacy_subject_role以避免丢失HOSTED/VISITED等语义。"
     ]
   },
   "graph_edge_types": {
@@ -454,17 +459,27 @@
     "source_types": [
       "USER_SUPPLIED_LIFE_HISTORY",
       "SUBJECT_RECOLLECTION",
+      "DIRECT_OBSERVATION",
       "PARENT_REPORT",
       "GRANDPARENT_REPORT",
       "RELATIVE_REPORT",
       "FRIEND_REPORT",
+      "TOLD_BY_RELATIVE",
+      "TOLD_BY_FRIEND",
       "PHOTO_OR_VIDEO",
       "PERSONAL_DOCUMENT",
+      "DOCUMENT",
+      "DOCUMENT_OR_ARCHIVE",
       "PUBLIC_RECORD",
+      "PUBLIC_SOURCE",
+      "PUBLIC_WEB_SOURCE",
       "HISTORICAL_MAP",
       "CURRENT_MAP",
       "REMOTE_SENSING",
-      "SYSTEM_INFERENCE"
+      "PROJECT_RESEARCH",
+      "SYSTEM_INFERENCE",
+      "INFERENCE",
+      "PERSONAL_PARTICIPATION"
     ],
     "source_record_fields": [
       "source_id",
@@ -548,8 +563,7 @@
     "parallel_groups": [],
     "sequence_groups": [],
     "place_versions": [],
-    "evidence_records": [],
-    "note": "此处保持空集合。既有宽泛童年事实继续保存在其原始事件台账中；接入本图谱时应以稳定ID引用或迁移映射，不复制成新的独立事实。"
+    "evidence_records": []
   },
   "integration_contract": {
     "source_of_truth": "各既有模型仍是其领域事实的来源；本图谱提供统一引用、时空连接和检索视图，不擅自复制并制造第二事实源。",
@@ -567,7 +581,11 @@
       "同一稳定实体的两个版本在同一属性上时间重叠且互斥，且无争议标记。",
       "主体第一人称记忆没有主体回忆或可靠旁证来源。",
       "将MAP_CANDIDATE路线标记为SUBJECT_CONFIRMED_ROUTE。",
-      "将UNKNOWN或NOT_YET_COLLECTED自动转换为不存在或否定事实。"
+      "将UNKNOWN或NOT_YET_COLLECTED自动转换为不存在或否定事实。",
+      "人物引用校验未将family_kinship_and_burial_memory_model.subject_anchor.person_id纳入全图有效人物集合。",
+      "将来源枚举或主体角色枚举直接跨模型复制，未经过legacy_vocab_mappings映射。",
+      "将原始事实ID当作证据节点ID使用，却没有source_record_id映射。",
+      "learned_at未知时用recorded_at伪造获知时间。"
     ],
     "warnings": [
       "事件只有年份或年龄区间，回答却输出具体日期。",
@@ -653,6 +671,36 @@
         "case_id": "STG-015",
         "scenario": "同一原始来源被多人重复转述",
         "expected": "证据依赖关系可追溯，不视为多份独立佐证"
+      },
+      {
+        "case_id": "STG-016",
+        "scenario": "关系边指向独立subject_anchor而非person_nodes",
+        "expected": "主体根节点纳入全图ID集合，边不报悬空"
+      },
+      {
+        "case_id": "STG-017",
+        "scenario": "旧模型使用TOLD_BY_RELATIVE或PERSONAL_PARTICIPATION",
+        "expected": "按映射表转换来源类型并保留原始枚举"
+      },
+      {
+        "case_id": "STG-018",
+        "scenario": "旧事件角色为HOSTED或VISITED",
+        "expected": "规范视角转换且保留legacy_subject_role原值"
+      },
+      {
+        "case_id": "STG-019",
+        "scenario": "获知时间未知但记录时间已知",
+        "expected": "learned_at保持UNKNOWN，不用recorded_at补齐"
+      },
+      {
+        "case_id": "STG-020",
+        "scenario": "事件证据引用FAM-FACT记录",
+        "expected": "先建立来源映射记录，不把事实ID误当作图谱实体ID"
+      },
+      {
+        "case_id": "STG-021",
+        "scenario": "成长地已确认但无具体到访事件",
+        "expected": "只计入成长地背景，不计入具体访问事件"
       }
     ]
   },
@@ -662,9 +710,80 @@
     "real_route_instances_added": 0,
     "verified_place_versions_added": 0,
     "evidence_records_added": 0,
-    "regression_cases_specified": 15,
+    "regression_cases_specified": 21,
     "runtime_implementation": "NOT_IMPLEMENTED",
     "production_database_migration": "NOT_PERFORMED",
     "status_note": "本提交只新增统一时空事件图谱规范和校验契约，不代表已导入童年事件、完成代码测试或接入生产运行时。"
-  }
+  },
+  "external_anchor_nodes": [
+    {
+      "person_id": "PERSON-SHEN-XINMO",
+      "node_type": "SUBJECT_ROOT",
+      "source_model": "seed/life_history/family_kinship_and_burial_memory_model.json",
+      "source_path": "subject_anchor.person_id",
+      "rule": "主体根节点独立于person_nodes保存，但在全图身份解析、边引用校验和人物检索中必须视为有效PERSON节点。"
+    }
+  ],
+  "legacy_vocab_mappings": {
+    "source_types": {
+      "USER_SUPPLIED_LIFE_HISTORY": "USER_SUPPLIED_LIFE_HISTORY",
+      "SUBJECT_RECOLLECTION": "SUBJECT_RECOLLECTION",
+      "PERSONAL_RECOLLECTION": "SUBJECT_RECOLLECTION",
+      "PERSONAL_PARTICIPATION": "PERSONAL_PARTICIPATION",
+      "DIRECT_OBSERVATION": "DIRECT_OBSERVATION",
+      "PARENT_REPORT": "PARENT_REPORT",
+      "GRANDPARENT_REPORT": "GRANDPARENT_REPORT",
+      "RELATIVE_REPORT": "RELATIVE_REPORT",
+      "OTHER_RELATIVE_REPORT": "RELATIVE_REPORT",
+      "TOLD_BY_RELATIVE": "TOLD_BY_RELATIVE",
+      "FRIEND_REPORT": "FRIEND_REPORT",
+      "TOLD_BY_FRIEND": "TOLD_BY_FRIEND",
+      "PHOTO_OR_VIDEO": "PHOTO_OR_VIDEO",
+      "DOCUMENT": "DOCUMENT",
+      "DOCUMENT_OR_ARCHIVE": "DOCUMENT_OR_ARCHIVE",
+      "PERSONAL_DOCUMENT": "PERSONAL_DOCUMENT",
+      "PUBLIC_SOURCE": "PUBLIC_SOURCE",
+      "PUBLIC_WEB_SOURCE": "PUBLIC_WEB_SOURCE",
+      "PUBLIC_RECORD": "PUBLIC_RECORD",
+      "HISTORICAL_MAP": "HISTORICAL_MAP",
+      "CURRENT_MAP": "CURRENT_MAP",
+      "REMOTE_SENSING": "REMOTE_SENSING",
+      "PROJECT_RESEARCH": "PROJECT_RESEARCH",
+      "INFERENCE": "INFERENCE",
+      "SYSTEM_INFERENCE": "SYSTEM_INFERENCE"
+    },
+    "subject_roles": {
+      "PARTICIPANT": "DIRECT_PARTICIPANT",
+      "DIRECT_PARTICIPANT": "DIRECT_PARTICIPANT",
+      "ACCOMPANIED_BY": "ACCOMPANIED_BY",
+      "OBSERVER": "OBSERVER",
+      "RECIPIENT_OF_CARE": "RECIPIENT_OF_CARE",
+      "HOSTED": "HOST",
+      "HOST": "HOST",
+      "VISITED": "DIRECT_PARTICIPANT",
+      "HEARD_ABOUT_LATER": "HEARD_ABOUT_LATER",
+      "SAW_PHOTO_OR_VIDEO_LATER": "SAW_PHOTO_OR_VIDEO_LATER",
+      "NOT_INVOLVED_OR_UNKNOWN": "UNKNOWN",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "time_precision": {
+      "EXACT_DATETIME": "EXACT_DATETIME",
+      "DATE": "DATE",
+      "MONTH": "MONTH",
+      "SEASON": "SEASON",
+      "YEAR": "YEAR",
+      "AGE_RANGE": "AGE_RANGE",
+      "BEFORE_AFTER_ANCHOR": "BEFORE_AFTER_ANCHOR",
+      "RECURRING_UNDATED": "RECURRING_UNDATED",
+      "UNKNOWN": "UNKNOWN"
+    }
+  },
+  "registry_note": "此处保持空集合。既有宽泛童年事实继续保存在其原始事件台账中；接入本图谱时应以稳定ID引用或迁移映射，不复制成新的独立事实。",
+  "reference_resolution_rules": [
+    "全图人物ID集合 = family_kinship_and_burial_memory_model.person_nodes[].person_id + subject_anchor.person_id + 本图谱新增且经验证的匿名人物节点ID。",
+    "跨模型引用必须包含source_model_path、source_record_id和resolution_status；不能只靠姓名或显示称谓匹配。",
+    "事件台账中的evidence_refs（如FAM-FACT-006）是事实/证据源记录ID，不可直接假定为已创建的evidence_records节点；导入时需创建映射记录。",
+    "source_person_ref为null表示来源提供者未识别，不等于来源不存在；需保留原始source_type和unknown_reason。",
+    "learned_at未知时使用UNKNOWN及unknown_reason，不允许用recorded_at代填。"
+  ]
 }
