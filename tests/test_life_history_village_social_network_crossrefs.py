@@ -12,9 +12,9 @@ def read_json(path):
 def test_village_capture_period_matches_pre_primary_stage():
     village = read_json(LIFE / "village_social_network_capture.json")
     stage = read_json(LIFE / "stages" / "pre_primary.json")
-    coverage = stage["coverage"]
-    assert village["scope"]["start"] == coverage["start_date"]
-    assert village["scope"]["end"] == coverage["end_date"]
+    periods = stage["periods"]
+    assert village["scope"]["start"] == periods[0]["time"]["start"]
+    assert village["scope"]["end"] == periods[-1]["time"]["end"]
     assert village["scope"]["stage"] == "PRE_PRIMARY"
 
 
