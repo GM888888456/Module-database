@@ -914,6 +914,7 @@ async def _bootstrap_experience_ledger(
         "memory_acquisitions": 0,
         "event_source_links": 0,
         "event_relations": 0,
+        "day_event_links": 0,
     }
     event_names = sorted({
         name
@@ -2058,16 +2059,6 @@ async def bootstrap_life_history(
             )
             created["memories"] += int(fresh)
 
-        experience_ledger_seed = experience_ledger_seed or json.loads(
-            (ROOT / "seed" / "life_history" / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8")
-        )
-        event_counts = await _bootstrap_experience_ledger(
-            conn, owner_id=person_id, informant_id=spouse_id,
-            ledger_seed=experience_ledger_seed,
-        )
-        for key, value in event_counts.items():
-            created[key] += value
-
         bands = ["0_2", "3_5", "6_11", "12_14", "15_17", "18_22", "23_25"]
         tracks = [
             "FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS",
@@ -2101,6 +2092,16 @@ async def bootstrap_life_history(
         created["daily_calendar_days"] = await _bootstrap_daily_calendar(
             conn, owner_id=person_id, timeline_seed=timeline_seed,
         )
+
+        experience_ledger_seed = experience_ledger_seed or json.loads(
+            (ROOT / "seed" / "life_history" / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8")
+        )
+        event_counts = await _bootstrap_experience_ledger(
+            conn, owner_id=person_id, informant_id=spouse_id,
+            ledger_seed=experience_ledger_seed,
+        )
+        for key, value in event_counts.items():
+            created[key] += value
         capture_map_seed = capture_map_seed or json.loads(
             (ROOT / "seed" / "life_history" / "shen_xinmo_life_history_capture_map.json").read_text(encoding="utf-8")
         )
