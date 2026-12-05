@@ -903,6 +903,7 @@ async def _bootstrap_experience_ledger(
     owner_id,
     informant_id,
     ledger_seed: dict[str, Any],
+    timeline_seed: dict[str, Any],
 ) -> dict[str, int]:
     """Persist source-backed experience records as timeline events and provenance links."""
     if ledger_seed.get("subject") is None or ledger_seed.get("event_count") != len(ledger_seed.get("events", [])):
@@ -920,6 +921,14 @@ async def _bootstrap_experience_ledger(
         "event_relations": 0,
         "day_event_links": 0,
     }
+    anchor_ids_by_event: dict[str, list[str]] = {}
+    for anchor in timeline_seed.get("confirmed_anchors", []):
+        for linked_event_id in anchor.get("experience_event_ids", []):
+            anchor_ids_by_event.setdefault(linked_event_id, []).append(anchor["anchor_id"])
+    ledger_event_ids = {event["event_id"] for event in ledger_seed["events"]}
+    if set(anchor_ids_by_event) != ledger_event_ids:
+        raise RuntimeError("every confirmed experience must map to a confirmed timeline anchor")
+
     event_names = sorted({
         name
         for event in ledger_seed["events"]
@@ -1180,6 +1189,7 @@ async def _bootstrap_experience_ledger(
                 if edge.get("from") == event_key or edge.get("to") == event_key
             ],
             "source_seed_ref": event.get("source_seed_ref"),
+            "confirmed_anchor_ids": anchor_ids_by_event[event_key],
             "summary": event["summary"],
         }
         existing_events = await conn.fetch(
@@ -2157,7 +2167,7 @@ async def bootstrap_life_history(
         )
         event_counts = await _bootstrap_experience_ledger(
             conn, owner_id=person_id, informant_id=spouse_id,
-            ledger_seed=experience_ledger_seed,
+            ledger_seed=experience_ledger_seed, timeline_seed=timeline_seed,
         )
         for key, value in event_counts.items():
             created[key] += value
