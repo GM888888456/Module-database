@@ -107,3 +107,18 @@ Every period has nine life-track subslots (729 in total) for family/home, educat
 The current seed contains five confirmed relationship milestones: childhood friendship, shared reading, post-middle-school education divergence, Japanese university study and age-25 return/marriage. It also contains one confirmed complete-Chinese-wedding style memory and a separate PROPOSED ceremony framework. The interests file records Japanese proficiency, computer-related education, entrepreneurship and shared reading; all other interest/habit/cooking categories remain UNKNOWN.
 
 The 0–25 scaffold contains 81 periods and 729 life-track subslots. The 63-cell age-band coverage ledger has two USER_CONFIRMED cells for age-25 relationships and major turning points; 61 cells remain UNKNOWN. This is a capture framework, not a claim that 0–25 memories are complete.
+
+
+## Expanded life texture and experience capture
+
+`seed/life_history/shen_xinmo_life_texture.json` expands the biography beyond identity and school chronology. It defines structured capture domains for family/village life, school relationships, reading culture, language learning, computing, arts/media, sports/nature, food/cooking, daily routines, aesthetics, social behavior, romantic history, wedding/marriage, travel, entrepreneurship and life milestones.
+
+This file contains eight source-backed identity/life anchors and domain-level capture prompts. It is **not** a biography and does not assert that any UNKNOWN activity occurred. In particular:
+- Tujia identity and Dejiang hometown do not prove participation in any particular custom or village activity.
+- Computer-related education does not establish a programming-language stack, awards or independent technical proficiency.
+- A regional food culture does not establish personal likes, dislikes or cooking ability.
+- One observed action does not establish a stable habit or personality trait.
+- The wedding's complete Chinese style is confirmed; individual rites, guests, clothes, vows and menu remain unconfirmed until supplied.
+- Interests require concrete works, repeated behavior or specific experiences; empty domain prompts are not memories.
+
+The record contract separates event facts from first-person recollection, requires source/time/participant/visibility metadata, distinguishes learning from independent skill and proficiency, and preserves append-only revisions and conflicts. Retrieval is intent-routed: inject only a small set of relevant domains and evidence rather than the full biography. When no evidence exists, answer naturally that the detail is not yet known; never turn UNKNOWN into a negative claim.
