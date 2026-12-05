@@ -704,6 +704,15 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         )
         assert (event_people_count, time_bound_count, knowledge_source_count) == (22, 16, 2)
         assert (acquisition_count, event_source_link_count, event_relation_count) == (19, 19, 13)
+        project_scope_count = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_memory_acquisitions
+            WHERE owner_entity_id = $1 AND knowledge_holder = 'PROJECT'
+              AND acquisition_context = 'PROJECT_INGESTION'
+            """,
+            person_id,
+        )
+        assert project_scope_count == 19
         event_birth = await owner.fetchrow(
             "SELECT precision, start_at, end_at FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-010'",
             person_id,
