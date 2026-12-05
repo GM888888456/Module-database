@@ -202,3 +202,12 @@ The bootstrap is idempotent and rejects seed drift rather than silently overwrit
 
 知识归属另有独立字段：`knowledge_holder=PROJECT` 与 `acquisition_context=PROJECT_INGESTION` 表示 Amo/项目从用户聊天获得这条资料，不代表沈心沫本人当时知道或经历了“被告知”。将来只有在确认她本人从朋友处获知、自己搜索或阅读资料时，才建立 `knowledge_holder=SUBJECT` 的相应 acquisition；信息提供者、事件见证者和主体本人必须分别标记。
 已知精确日期的经历（当前为出生日期）会在日历行建立 `life_history_day_event_links` 关联；年龄级、学期级或日期未知的经历不会被强行挂到某一天。公开网页研究同样标记为 `knowledge_holder=PROJECT` / `PROJECT_INGESTION`，不代表主体本人搜索、阅读或知道这些资料。
+
+### Acquisition scope examples
+
+- Friend tells Shen Xinmo: `knowledge_holder=SUBJECT`, `acquisition_context=SUBJECT_LEARNING`, `acquisition_channel=TOLD_BY_PERSON`, `informant_entity_id=<friend entity>`, `perspective=SECOND_HAND`.
+- Shen Xinmo searches the web herself: `knowledge_holder=SUBJECT`, `acquisition_context=SUBJECT_LEARNING`, `acquisition_channel=WEB_SEARCH`; record whether the result was only seen in search snippets or the full page was opened/read in source metadata.
+- Amo/project researches a public source: `knowledge_holder=PROJECT`, `acquisition_context=PROJECT_INGESTION`, `acquisition_channel=WEB_SEARCH`, `perspective=PUBLIC_INFORMATION`. This must never be rendered as “she searched/read/knew it”.
+- User provides a biography fact to the project: `knowledge_holder=PROJECT`, `acquisition_context=PROJECT_INGESTION`, `acquisition_channel=CHAT_MESSAGE`, `perspective=SECOND_HAND`; source contributor and witness status are separate.
+
+These distinctions describe who acquired the information, not whether the underlying claim is true. Claim verification, source reliability, source independence and knowledge-holder scope remain separate fields.
