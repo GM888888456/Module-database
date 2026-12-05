@@ -220,5 +220,30 @@
     "google_maps_visual_review": "NOT_PERFORMED",
     "confirmed_subject_visits": 0,
     "status": "GEOSPATIAL_SCHEMA_CREATED_NO_VISIT_FACTS_ADDED"
-  }
+  },
+  "administrative_history_timeline": [
+    {
+      "date": "2007-11",
+      "event": "公开地名资料记载原贾村村被撤销并与原客店村合并建立沙滩村",
+      "scope": "行政建制变化线索，不等于自然村/村民组消失",
+      "verification_status": "SECONDARY_SOURCE_REPORTED_OFFICIAL_DOCUMENT_CITATION_PENDING",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+      ]
+    },
+    {
+      "date": "2010-11",
+      "event": "公开地名资料记载撤销原沙滩村并调整建立贾村村",
+      "scope": "行政建制恢复/调整线索，边界仍需官方档案或历史地图核验",
+      "verification_status": "SECONDARY_SOURCE_REPORTED_OFFICIAL_DOCUMENT_CITATION_PENDING",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+      ]
+    }
+  ],
+  "historical_mapping_warning": [
+    "2001–2007成长时间窗跨越公开资料所述2007年贾村村行政建制调整；不得将当前村界直接套用整个童年时间窗。",
+    "行政村建制调整不自动意味着自然村、村民组、家庭住址或实际活动空间同步消失/迁移。",
+    "需要分别核对当年行政区划文件、村民组沿革、历史地图、道路和水系变化。"
+  ]
 }
