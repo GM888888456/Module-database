@@ -142,3 +142,12 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [ ] Confirm latest CI including PostgreSQL integration and revision endpoint tests.
 - [ ] Integrate the revision flow into Terminal's memory curation pipeline; corrections must be explicitly distinguished from new unrelated memories.
 - [ ] Run migration 014 and integration tests in a disposable PostgreSQL environment before any production rollout.
+
+
+## P4.6 — Fixed/growth capacity enforcement
+- [x] Encode the agreed 1 GB decimal allocation as 300 MB FOUNDATION and 700 MB GROWTH.
+- [x] Add baseline accounting for existing canonical records and retrieval projections.
+- [x] Enforce per-partition capacity inside the write transaction and append immutable accounting events.
+- [x] Prevent runtime quota changes and partition reassignment.
+- [ ] Validate migration 015 and capacity-trigger behavior in a disposable PostgreSQL instance.
+- [ ] Add an authenticated storage-usage reporting endpoint and operational alerts before production rollout.
