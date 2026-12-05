@@ -550,6 +550,10 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1",
             person_id,
         )
+        personality_count = await owner.fetchval(
+            "SELECT count(*) FROM personality_traits WHERE owner_entity_id = $1",
+            person_id,
+        )
         foundation_memory_count = await owner.fetchval(
             "SELECT count(*) FROM memory_items WHERE owner_entity_id = $1 AND partition = 'FOUNDATION'",
             person_id,
@@ -588,6 +592,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert unknown_period_cells == 729
         assert timeline_count == 0
         assert memory_count == 7
+        assert personality_count == 13
         assert foundation_memory_count == 6
         assert growth_memory_count == 1
         assert spouse_edge_count == 1
