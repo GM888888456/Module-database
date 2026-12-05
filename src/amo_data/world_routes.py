@@ -4,7 +4,7 @@ from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
@@ -245,6 +245,12 @@ class WorldProfileCreate(BaseModel):
     visibility: Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"] = "PUBLIC"
     source_ref: str = Field(min_length=1, max_length=500)
     supersedes_id: UUID | None = None
+
+    @model_validator(mode="after")
+    def validate_validity(self):
+        if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
+            raise ValueError("valid_to must be greater than or equal to valid_from")
+        return self
 
 
 class KnowledgeConceptCreate(BaseModel):
