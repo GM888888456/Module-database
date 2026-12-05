@@ -4,7 +4,7 @@
 - `shen_xinmo_relationship.json`: childhood friendship, shared reading, educational divergence, Japan study and age-25 return/marriage timeline.
 - `shen_xinmo_interests.json`: confirmed interests/skills plus a structured UNKNOWN inventory for other life domains.
 - `shen_xinmo_wedding.json`: complete Chinese wedding ceremony framework and durable wedding-memory capture fields.
-- `shen_xinmo_timeline_0_25.json`: 81 macro periods + 312 age-month periods + 9,327 daily calendar dates (2001-05-20–2026-12-01) = 9,720 temporal capture positions; 5,616 monthly retrieval prompts. The daily index stops at the explicitly requested memory cutoff, not the day before age 26. Empty personal dates remain UNKNOWN.
+- `shen_xinmo_timeline_0_25.json`: 81 macro periods + 307 in-scope age-month periods + 9,327 daily calendar dates (2001-05-20–2026-12-01) = 9,715 temporal capture positions; 5,526 monthly retrieval prompts across 18 dimensions. The final age-month is partial and ends on the cutoff. The daily index stops at the explicitly requested memory cutoff, not the day before age 26. Empty personal dates remain UNKNOWN.
 - `shen_xinmo_life_texture.json`: expanded life-domain map covering family/village, school, reading, languages, computing, arts, sports, food, routines, aesthetics, social behavior, relationships, marriage, travel, entrepreneurship, housing, pets, games, gifts and festivals. It separates confirmed anchors from unknown capture domains and defines evidence/retrieval rules.\n- `shen_xinmo_family_network.json`: three-generation family, paternal/maternal collateral and village-kinship graph capture model; all unprovided relatives remain UNKNOWN.\n- `shen_xinmo_school_network.json`: semester-level primary/middle/high school and month-level university roster/experience capture model for teachers, classmates, desk mates, close friends and campus life.
 
 The relationship arc and complete Chinese wedding style are user-confirmed. The age-25 relationship/turning-point coverage cells are marked USER_CONFIRMED with their source reference. Exact dates, venue, names, book titles, hobby details and actual ritual choices remain unresolved. The ceremony sequence is a proposed memory structure, not a claim that every listed rite was performed.
@@ -19,7 +19,7 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - `shen_xinmo_school_network.json` v2: explicit 12+6+6+48 period-slot mapping, teacher/classmate entity rules and semester/month record contracts.
 - `shen_xinmo_timeline_0_25.json` v2: nine detailed life-track capture schemas, period invariants, retrieval rules and honest completeness metrics.
 
-- `shen_xinmo_timeline_0_25.json` v3: retains 81 macro periods and adds 312 relative-age monthly slots (age 0 through 25 inclusive) plus 5,616 retrieval points across 18 life dimensions per month. The monthly layer is persisted separately so existing immutable period rows are not overwritten.
+- `shen_xinmo_timeline_0_25.json` v3: retains 81 macro periods and adds 307 in-scope relative-age monthly slots through 2026-12-01 plus 5,526 retrieval points across 18 life dimensions per month. The monthly layer is persisted separately so existing immutable period rows are not overwritten.
 - `migrations/027_life_history_monthly_retrieval_grid.sql`: additive monthly-period and retrieval-point tables with partition accounting and Foundation/Growth mutability controls.
 
 - `shen_xinmo_timeline_0_25.json` v4 initially described a 9,496-day calendar through age 26; the reviewed cutoff correction now limits this batch to 9,327 dates from 2001-05-20 through 2026-12-01 inclusive. It does not create personal events for empty dates.
@@ -28,3 +28,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - `shen_xinmo_calendar_sources.json` registers official Chinese statutory-holiday sources, Japan's Cabinet Office holiday history, and the relevant Guizhou/Japan institutional calendar scopes. The bootstrap stores the source catalog only; holiday and school-break dates remain unimported until each dated record has a verifiable source.
 
 - Cutoff correction: `daily_calendar.coverage_end` is the explicit seed-controlled boundary. The bootstrap no longer derives the end date from age 26 and validates the inclusive day count before writing. Dates from 2026-12-02 onward are reserved for later conversational growth.
+
+- Monthly cutoff correction: five age-months after 2026-12-01 are excluded from this historical batch. The final included month is partial; 307 months × 18 dimensions = 5,526 retrieval prompts.
