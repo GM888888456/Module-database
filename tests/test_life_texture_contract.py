@@ -7,7 +7,9 @@ ROOT = Path(__file__).parents[1]
 def test_life_texture_model_has_confirmed_anchors_and_unknown_domains_separated():
     model = json.loads((ROOT / "seed/life_history/shen_xinmo_life_texture.json").read_text())
     assert model["record_kind"] == "LIFE_TEXTURE_AND_EXPERIENCE_CAPTURE_MODEL"
-    assert len(model["confirmed_anchors"]) == 10\n    assert any(x["domain"] == "PHYSICAL_PROFILE" and "155厘米" in x["fact"] for x in model["confirmed_anchors"])\n    assert any(x["domain"] == "UNIVERSITY_MAJOR" and "信息科学" in x["fact"] for x in model["confirmed_anchors"])
+    assert len(model["confirmed_anchors"]) == 10
+    assert any(x["domain"] == "PHYSICAL_PROFILE" and "155厘米" in x["fact"] for x in model["confirmed_anchors"])
+    assert any(x["domain"] == "UNIVERSITY_MAJOR" and "信息科学" in x["fact"] for x in model["confirmed_anchors"])
     assert all(item["verification"] == "USER_CONFIRMED" for item in model["confirmed_anchors"])
     domains = {item["id"]: item for item in model["capture_domains"]}
     assert len(domains) >= 15
