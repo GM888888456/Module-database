@@ -27,7 +27,7 @@
     "REL-004",
     "REL-005"
   ],
-  "total_period_slots": 393,
+  "total_period_slots": 9524,
   "life_tracks": [
     "FAMILY_HOME",
     "EDUCATION",
@@ -5692,7 +5692,9 @@
     "monthly_period_slots": 312,
     "monthly_retrieval_points": 5616,
     "note": "结构规模统计不等于事实覆盖率；日历日期索引、节假日注释、个人事件是三种独立数据。只有带来源且经确认的个人事实才计入事实覆盖。",
-    "daily_calendar_days": 9131
+    "daily_calendar_days": 9131,
+    "total_capture_positions": 9524,
+    "legacy_macro_period_slots": 81
   },
   "legacy_macro_period_slots": 81,
   "monthly_period_slots": 312,
@@ -11436,7 +11438,7 @@
       "不根据常见成长规律、学校学制或生日推导具体经历"
     ]
   },
-  "total_capture_positions": 393,
+  "total_capture_positions": 9524,
   "daily_calendar": {
     "coverage_start": "2001-05-20",
     "coverage_end": "2026-05-19",
