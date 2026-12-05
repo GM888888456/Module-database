@@ -182,6 +182,27 @@ async def create_timeline_event(
                     event_id, entity_id,
                     "OWNER" if entity_id == request.owner_entity_id else "PARTICIPANT",
                 )
+            if request.calendar_date is not None:
+                calendar_day_id = await conn.fetchval(
+                    """
+                    SELECT id FROM life_history_calendar_days
+                    WHERE owner_entity_id = $1 AND calendar_date = $2
+                    """,
+                    request.owner_entity_id, request.calendar_date,
+                )
+                if calendar_day_id is None:
+                    raise HTTPException(status_code=422, detail="calendar_date_outside_index_or_not_initialized")
+                await conn.execute(
+                    """
+                    INSERT INTO life_history_day_event_links(
+                        owner_entity_id, calendar_day_id, timeline_event_id,
+                        link_role, time_precision, source_ref
+                    ) VALUES ($1,$2,$3,$4,$5,$6)
+                    """,
+                    request.owner_entity_id, calendar_day_id, event_id,
+                    request.calendar_link_role, request.precision,
+                    request.source_ref or f"timeline-event:{event_id}",
+                )
             await conn.execute(
                 """
                 INSERT INTO retrieval_documents (
@@ -204,7 +225,12 @@ async def create_timeline_event(
                 VALUES ($1,'CREATE','TIMELINE_EVENT',$2,'ALLOW',$3,$4::jsonb)
                 """,
                 principal.id, str(event_id), request_id,
-                json.dumps({"domain": request.domain, "precision": request.precision}),
+                json.dumps({
+                    "domain": request.domain,
+                    "precision": request.precision,
+                    "calendar_date": request.calendar_date.isoformat() if request.calendar_date else None,
+                    "calendar_link_role": request.calendar_link_role if request.calendar_date else None,
+                }),
             )
 
     return CreatedRecordResponse(
