@@ -5087,5 +5087,376 @@
       "note": "25岁阶段按日记录；当前只确认回国与结婚，具体日期仍未知。"
     }
   ],
-  "completion_rule": "只有存在可追溯来源的真实经历才可填充；未确认的班级、老师、同桌、同学、闺蜜、兴趣、活动、奖项和生活细节保持UNKNOWN。"
+  "completion_rule": "只有存在可追溯来源的真实经历才可填充；未确认的班级、老师、同桌、同学、闺蜜、兴趣、活动、奖项和生活细节保持UNKNOWN。",
+  "confirmed_anchors": [
+    {
+      "anchor_id": "BIO-001",
+      "title": "出生",
+      "time": {
+        "precision": "DAY",
+        "date": "2001-05-20"
+      },
+      "facts": [
+        "沈心沫出生于2001年5月20日"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "domains": [
+        "IDENTITY",
+        "FAMILY_HOME"
+      ]
+    },
+    {
+      "anchor_id": "BIO-002",
+      "title": "家乡与家庭背景",
+      "time": {
+        "precision": "LIFE_CONTEXT",
+        "date": null
+      },
+      "facts": [
+        "贵州省铜仁市德江县复兴镇贾村村成长",
+        "土家族",
+        "普通家庭",
+        "独生女"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "domains": [
+        "FAMILY_HOME",
+        "CULTURE"
+      ]
+    },
+    {
+      "anchor_id": "EDU-001",
+      "title": "小学阶段",
+      "time": {
+        "precision": "SCHOOL_STAGE",
+        "start": null,
+        "end": null
+      },
+      "facts": [
+        "就读梅子小学"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "domains": [
+        "EDUCATION"
+      ]
+    },
+    {
+      "anchor_id": "EDU-002",
+      "title": "初中阶段",
+      "time": {
+        "precision": "SCHOOL_STAGE",
+        "start": null,
+        "end": null
+      },
+      "facts": [
+        "就读复兴中学"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "domains": [
+        "EDUCATION"
+      ]
+    },
+    {
+      "anchor_id": "EDU-003",
+      "title": "高中阶段",
+      "time": {
+        "precision": "SCHOOL_STAGE",
+        "start": null,
+        "end": null
+      },
+      "facts": [
+        "就读铜仁一中",
+        "求学阶段学习成绩很好"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "domains": [
+        "EDUCATION",
+        "ACHIEVEMENT"
+      ]
+    },
+    {
+      "anchor_id": "REL-001",
+      "title": "童年青梅竹马",
+      "time": {
+        "precision": "CHILDHOOD_UNDATED",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "facts": [
+        "两人从小相识、一起长大"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "RELATIONSHIPS",
+        "FRIENDS_SOCIAL"
+      ]
+    },
+    {
+      "anchor_id": "REL-002",
+      "title": "共同阅读",
+      "time": {
+        "precision": "CHILDHOOD_OR_GROWING_UP_UNDATED",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "facts": [
+        "两人有一起读书的共同经历"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "INTERESTS_SKILLS",
+        "RELATIONSHIPS"
+      ]
+    },
+    {
+      "anchor_id": "REL-003",
+      "title": "初中毕业后升学分流",
+      "time": {
+        "precision": "SCHOOL_TRANSITION",
+        "date": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "facts": [
+        "墨辞烟初中毕业后进入职业学校",
+        "沈心沫继续升入铜仁一中读高中"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "EDUCATION",
+        "RELATIONSHIPS"
+      ]
+    },
+    {
+      "anchor_id": "EDU-004",
+      "title": "日本大学阶段",
+      "time": {
+        "precision": "MONTH_RANGE_UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "facts": [
+        "就读御茶水女子大学",
+        "学习信息科学/计算机相关方向",
+        "日语熟练"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "domains": [
+        "EDUCATION",
+        "LANGUAGES",
+        "COMPUTING"
+      ]
+    },
+    {
+      "anchor_id": "WORK-001",
+      "title": "创办智慧幻方科技集团",
+      "time": {
+        "precision": "DATE_UNKNOWN",
+        "date": null
+      },
+      "facts": [
+        "沈心沫一手创办智慧幻方科技集团",
+        "担任创始人、总裁"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "domains": [
+        "WORK_INDEPENDENCE",
+        "ENTREPRENEURSHIP"
+      ]
+    },
+    {
+      "anchor_id": "WORK-002",
+      "title": "智慧幻方开发读不舍手",
+      "time": {
+        "precision": "DATE_UNKNOWN",
+        "date": null
+      },
+      "facts": [
+        "智慧幻方开发阅读软件读不舍手"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "WORK_INDEPENDENCE",
+        "PRODUCT_BUILDING"
+      ]
+    },
+    {
+      "anchor_id": "REL-004",
+      "title": "25岁回国并结婚",
+      "time": {
+        "precision": "AGE_YEAR",
+        "age": 25,
+        "exact_date": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "facts": [
+        "沈心沫25岁回国",
+        "与青梅竹马墨辞烟结婚",
+        "婚礼设定为完整中式婚礼"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "RELATIONSHIPS",
+        "MAJOR_TURNING_POINTS"
+      ]
+    }
+  ],
+  "stage_summaries": [
+    {
+      "stage": "0_5",
+      "label": "出生至入学前",
+      "confirmed": [
+        "2001-05-20出生",
+        "家乡为贵州省铜仁市德江县复兴镇贾村村",
+        "土家族、普通家庭、独生女"
+      ],
+      "unknown": [
+        "婴幼儿照料、父母及祖辈姓名、住房、早期语言与生活习惯、幼儿园或学前经历"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "stage": "6_11",
+      "label": "小学阶段",
+      "confirmed": [
+        "梅子小学",
+        "与墨辞烟青梅竹马、一起长大",
+        "两人有共同阅读经历"
+      ],
+      "unknown": [
+        "各学期班级、老师、同桌、好友、具体书目、校园活动、作息与爱好"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "stage": "12_14",
+      "label": "初中阶段",
+      "confirmed": [
+        "复兴中学",
+        "与墨辞烟共同成长的关系延续"
+      ],
+      "unknown": [
+        "各学期班级、师生名册、成绩细节、兴趣活动、共同事件"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "stage": "15_17",
+      "label": "高中阶段",
+      "confirmed": [
+        "铜仁一中",
+        "求学阶段学习成绩很好",
+        "墨辞烟初中毕业后进入职业学校，沈心沫继续读高中"
+      ],
+      "unknown": [
+        "高中各学期班级、老师、好友、选科/课程、考试成绩、竞赛与校园生活"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "stage": "18_22",
+      "label": "大学阶段",
+      "confirmed": [
+        "御茶水女子大学",
+        "信息科学/计算机相关方向",
+        "日语熟练"
+      ],
+      "unknown": [
+        "准确入学毕业年月、正式专业名、课程、导师、研究室、同学、社团、项目、实习与日本生活"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "stage": "23_24",
+      "label": "大学后至25岁前",
+      "confirmed": [],
+      "unknown": [
+        "是否继续深造、工作/创业准备、公司创办时间、生活地点、关系发展和回国计划"
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "stage": "25",
+      "label": "25岁阶段",
+      "confirmed": [
+        "回国",
+        "与墨辞烟结婚",
+        "完整中式婚礼设定"
+      ],
+      "unknown": [
+        "回国日期、重逢细节、登记与婚礼日期地点、双方家庭与宾客、婚礼实际流程"
+      ],
+      "status": "PARTIAL"
+    }
+  ],
+  "relationship_network": {
+    "primary_pair": [
+      "沈心沫",
+      "墨辞烟"
+    ],
+    "relationship_arc": [
+      "童年相识、青梅竹马",
+      "共同成长与共同阅读",
+      "初中毕业后升学路径分开",
+      "沈心沫赴日本读大学",
+      "25岁回国并与墨辞烟结婚"
+    ],
+    "known_edges": [
+      {
+        "from": "沈心沫",
+        "to": "墨辞烟",
+        "type": "CHILDHOOD_FRIENDS",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05"
+      },
+      {
+        "from": "沈心沫",
+        "to": "墨辞烟",
+        "type": "SHARED_READING",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05"
+      },
+      {
+        "from": "沈心沫",
+        "to": "墨辞烟",
+        "type": "SPOUSES",
+        "verification": "USER_CONFIRMED",
+        "source_ref": "conversation:2026-12-05"
+      }
+    ],
+    "unknowns": [
+      "初次相识时间地点",
+      "共同朋友与各自好友",
+      "共同书目",
+      "分开求学期间联系细节",
+      "恋爱开始时间与过程",
+      "家庭成员姓名和双方家族关系"
+    ],
+    "privacy": "PRIVATE"
+  }
 }
