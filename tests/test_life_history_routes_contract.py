@@ -109,7 +109,7 @@ def test_evidence_intake_schema_rejects_ambiguous_knowledge_and_link_targets():
     valid = LifeHistoryEvidenceIntakeRequest(**base)
     assert valid.knowledge_holder == "PROJECT"
 
-    with pytest.raises(ValidationError, match="exactly_one_event_id_or_fact_id_required"):
+    with pytest.raises(ValidationError, match="exactly_one_event_fact_or_canonical_fact_ref_required"):
         LifeHistoryEvidenceIntakeRequest(**{**base, "fact_id": uuid4()})
 
     with pytest.raises(ValidationError, match="knowledge_holder_acquisition_context_mismatch"):
@@ -211,4 +211,29 @@ def test_evidence_intake_requires_consistent_learning_time_precision():
     with pytest.raises(ValidationError, match="unknown_learning_precision_cannot_have_learned_at"):
         LifeHistoryEvidenceIntakeRequest(**{
             **base, "learned_at": "2026-12-05T00:00:00+00:00"
+        })
+
+def test_evidence_intake_accepts_canonical_fact_refs_as_single_link_target():
+    import pytest
+    from pydantic import ValidationError
+    from uuid import uuid4
+    from amo_data.life_history_evidence_routes import LifeHistoryEvidenceIntakeRequest
+
+    base = {
+        "owner_entity_id": uuid4(),
+        "source_ref": "conversation:canonical-fact-test",
+        "source_kind": "CHAT",
+        "display_name": "Canonical fact evidence source",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "perspective": "SECOND_HAND",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+    }
+    request = LifeHistoryEvidenceIntakeRequest(**{
+        **base, "canonical_fact_ref": "FACT-CONTEXT-001"
+    })
+    assert request.canonical_fact_ref == "FACT-CONTEXT-001"
+    with pytest.raises(ValidationError, match="exactly_one_event_fact_or_canonical_fact_ref_required"):
+        LifeHistoryEvidenceIntakeRequest(**{
+            **base, "canonical_fact_ref": "FACT-CONTEXT-001", "event_id": uuid4()
         })
