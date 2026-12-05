@@ -21,3 +21,16 @@ def test_period_coverage_confirmation_and_event_link_ownership_are_guarded():
     assert "owner_entity_id = $1" in routes
     assert "AND life_track = $3" in routes
     assert "confirmed_period_coverage_requires_admin_revision" in routes
+
+
+def test_daily_calendar_route_is_private_scoped_and_bounded():
+    routes = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert '@router.get("/calendar/{owner_entity_id}")' in routes
+    assert "start_date: date" in routes
+    assert "end_date: date" in routes
+    assert "_require_private_read(principal)" in routes
+    assert 'require_domain_scope(principal, "read", "life_history")' in routes
+    assert "calendar_range_exceeds_366_days" in routes
+    assert "life_history_calendar_day_periods" in routes
+    assert "life_history_day_event_links" in routes
+    assert "participation_status" in routes
