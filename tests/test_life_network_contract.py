@@ -12,6 +12,10 @@ def test_family_network_keeps_three_generation_slots_unknown_without_inventing_r
     names = [slot["name"] for generation in data["generations"] for slot in generation["slots"]]
     assert names.count("沈心沫") == 1
     assert all(name is None for name in names if name != "沈心沫")
+    roles = [slot["role"] for generation in data["generations"] for slot in generation["slots"]]
+    assert "PATERNAL_AUNTS_UNCLES" in roles
+    assert "MATERNAL_AUNTS_UNCLES" in roles
+    assert len(roles) == len(set(roles))
     assert "VILLAGE_KIN" in data["relationship_edge_contract"]["relation_types"]
     assert any("堂亲与表亲必须区分" in rule for rule in data["relationship_edge_contract"]["rules"])
 
