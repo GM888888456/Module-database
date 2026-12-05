@@ -230,6 +230,22 @@
     {
       "source_event_id": "EXP-023",
       "reason": "已确认外公外婆偶尔到贾村看望沈心沫，但具体年份、次数和单次场景未知；不分配到特定年龄年。"
+    },
+    {
+      "source_event_id": "EXP-017",
+      "canonical_fact_ref": "FACT-FAMILY-CARE-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "0–5岁主要由父系祖父母照顾，具体年份分布未知"
+    },
+    {
+      "source_event_id": "EXP-018",
+      "canonical_fact_ref": "FACT-FAMILY-WORK-001",
+      "status": "CONFIRMED_AGE_RANGE_CONTEXT_UNASSIGNED",
+      "time_precision": "AGE_RANGE",
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "0–5岁阶段父母在广东佛山务工，具体起止时间未知"
     }
   ],
   "periods": [
@@ -245,17 +261,9 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "USER_CONFIRMED",
-          "facts": [
-            "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工",
-            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
-            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
-            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
@@ -316,9 +324,7 @@
         }
       ],
       "known_event_refs": [
-        "FACT-EXP-010",
-        "EXP-017",
-        "EXP-018"
+        "FACT-EXP-010"
       ]
     },
     {
@@ -333,17 +339,9 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "USER_CONFIRMED",
-          "facts": [
-            "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工",
-            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
-            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
-            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
@@ -403,10 +401,7 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": [
-        "EXP-017",
-        "EXP-018"
-      ]
+      "known_event_refs": []
     },
     {
       "period_id": "PRE-02",
@@ -420,17 +415,9 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "USER_CONFIRMED",
-          "facts": [
-            "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工",
-            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
-            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
-            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
@@ -490,10 +477,7 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": [
-        "EXP-017",
-        "EXP-018"
-      ]
+      "known_event_refs": []
     },
     {
       "period_id": "PRE-03",
@@ -507,17 +491,9 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "USER_CONFIRMED",
-          "facts": [
-            "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工",
-            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
-            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
-            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
@@ -577,10 +553,7 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": [
-        "EXP-017",
-        "EXP-018"
-      ]
+      "known_event_refs": []
     },
     {
       "period_id": "PRE-04",
@@ -594,17 +567,9 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "USER_CONFIRMED",
-          "facts": [
-            "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工",
-            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
-            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
-            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
@@ -664,10 +629,7 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": [
-        "EXP-017",
-        "EXP-018"
-      ]
+      "known_event_refs": []
     },
     {
       "period_id": "PRE-05",
@@ -681,17 +643,9 @@
       "tracks": [
         {
           "track": "FAMILY_HOME",
-          "status": "USER_CONFIRMED",
-          "facts": [
-            "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工",
-            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
-            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
-            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
-          ],
-          "source_refs": [
-            "conversation:2026-12-05"
-          ],
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
           "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
@@ -751,10 +705,7 @@
           "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
         }
       ],
-      "known_event_refs": [
-        "EXP-017",
-        "EXP-018"
-      ]
+      "known_event_refs": []
     }
   ],
   "completeness": {
