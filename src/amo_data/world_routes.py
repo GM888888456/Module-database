@@ -545,7 +545,7 @@ async def search_knowledge(
               AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
               AND (
                   to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(publisher,'')) @@ plainto_tsquery('simple',$3)
-                  OR title ILIKE $4 OR coalesce(publisher,'') ILIKE $5
+                  OR title ILIKE $4 OR coalesce(publisher,'') ILIKE $4
               )
             ORDER BY accessed_at DESC LIMIT $5
             """,
