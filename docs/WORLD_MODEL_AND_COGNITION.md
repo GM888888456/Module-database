@@ -96,7 +96,7 @@ The LLM receives only topic-relevant evidence, a compact source/uncertainty summ
 
 ## Rollout boundary
 
-Migrations 018–022 are development-only. It must be validated against a fresh disposable PostgreSQL 16 database and integration tests before production rollout. No production migration, bootstrap or Terminal deployment is implied by this document.
+Migrations 018–023 are development-only. It must be validated against a fresh disposable PostgreSQL 16 database and integration tests before production rollout. No production migration, bootstrap or Terminal deployment is implied by this document.
 
 
 ## API and permission contract
