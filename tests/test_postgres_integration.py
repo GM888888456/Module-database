@@ -16,7 +16,7 @@ async def test_migration_ledger_and_foundation_guards():
     owner = await asyncpg.connect(OWNER_DSN)
     try:
         versions = await runtime.fetchval("SELECT count(*) FROM schema_migrations")
-        assert versions == 15
+        assert versions == 16
 
         growth_id = await runtime.fetchval(
             """
@@ -494,6 +494,8 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "relationships": 7,
             "memories": 7,
             "coverage_cells": 63,
+            "periods": 81,
+            "period_track_cells": 729,
         }
 
         second = await bootstrap_life_history(owner, seed)
@@ -503,6 +505,8 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "relationships": 0,
             "memories": 0,
             "coverage_cells": 0,
+            "periods": 0,
+            "period_track_cells": 0,
         }
 
         person_id = await owner.fetchval(
@@ -510,6 +514,26 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         )
         coverage_count = await owner.fetchval(
             "SELECT count(*) FROM life_history_coverage WHERE owner_entity_id = $1",
+            person_id,
+        )
+        period_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_periods WHERE owner_entity_id = $1",
+            person_id,
+        )
+        period_track_count = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_period_coverage c
+            JOIN life_history_periods p ON p.id = c.period_id
+            WHERE p.owner_entity_id = $1
+            """,
+            person_id,
+        )
+        unknown_period_cells = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_period_coverage c
+            JOIN life_history_periods p ON p.id = c.period_id
+            WHERE p.owner_entity_id = $1 AND c.coverage_status = 'UNKNOWN'
+            """,
             person_id,
         )
         timeline_count = await owner.fetchval(
@@ -557,6 +581,9 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         )
         assert confirmed_coverage_count == 2
         assert coverage_count == 63
+        assert period_count == 81
+        assert period_track_count == 729
+        assert unknown_period_cells == 729
         assert timeline_count == 0
         assert memory_count == 7
         assert foundation_memory_count == 6
