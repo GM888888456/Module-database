@@ -5104,6 +5104,9 @@
       "domains": [
         "IDENTITY",
         "FAMILY_HOME"
+      ],
+      "experience_event_ids": [
+        "EXP-010"
       ]
     },
     {
@@ -5124,6 +5127,9 @@
       "domains": [
         "FAMILY_HOME",
         "CULTURE"
+      ],
+      "experience_event_ids": [
+        "EXP-011"
       ]
     },
     {
@@ -5141,6 +5147,9 @@
       "source_ref": "conversation:2026-12-04",
       "domains": [
         "EDUCATION"
+      ],
+      "experience_event_ids": [
+        "EXP-012"
       ]
     },
     {
@@ -5158,6 +5167,9 @@
       "source_ref": "conversation:2026-12-04",
       "domains": [
         "EDUCATION"
+      ],
+      "experience_event_ids": [
+        "EXP-013"
       ]
     },
     {
@@ -5177,6 +5189,10 @@
       "domains": [
         "EDUCATION",
         "ACHIEVEMENT"
+      ],
+      "experience_event_ids": [
+        "EXP-014",
+        "EXP-009"
       ]
     },
     {
@@ -5199,6 +5215,9 @@
       "domains": [
         "RELATIONSHIPS",
         "FRIENDS_SOCIAL"
+      ],
+      "experience_event_ids": [
+        "EXP-001"
       ]
     },
     {
@@ -5221,6 +5240,9 @@
       "domains": [
         "INTERESTS_SKILLS",
         "RELATIONSHIPS"
+      ],
+      "experience_event_ids": [
+        "EXP-002"
       ]
     },
     {
@@ -5243,6 +5265,9 @@
       "domains": [
         "EDUCATION",
         "RELATIONSHIPS"
+      ],
+      "experience_event_ids": [
+        "EXP-003"
       ]
     },
     {
@@ -5264,6 +5289,10 @@
         "EDUCATION",
         "LANGUAGES",
         "COMPUTING"
+      ],
+      "experience_event_ids": [
+        "EXP-004",
+        "EXP-005"
       ]
     },
     {
@@ -5282,6 +5311,9 @@
       "domains": [
         "WORK_INDEPENDENCE",
         "ENTREPRENEURSHIP"
+      ],
+      "experience_event_ids": [
+        "EXP-006"
       ]
     },
     {
@@ -5299,6 +5331,9 @@
       "domains": [
         "WORK_INDEPENDENCE",
         "PRODUCT_BUILDING"
+      ],
+      "experience_event_ids": [
+        "EXP-007"
       ]
     },
     {
@@ -5323,6 +5358,11 @@
       "domains": [
         "RELATIONSHIPS",
         "MAJOR_TURNING_POINTS"
+      ],
+      "experience_event_ids": [
+        "EXP-008",
+        "EXP-015",
+        "EXP-016"
       ]
     }
   ],
@@ -11594,5 +11634,28 @@
       "monthly_retrieval_points只统计月度维度提示，不与日期槽位相加后冒充经历",
       "任何旧版本统计与本对象实际数组长度不一致时，以显式截止日和数组实际数量重新校验"
     ]
+  },
+  "experience_anchor_integrity": {
+    "record_count": 16,
+    "linked_event_ids": [
+      "EXP-010",
+      "EXP-011",
+      "EXP-012",
+      "EXP-013",
+      "EXP-014",
+      "EXP-009",
+      "EXP-001",
+      "EXP-002",
+      "EXP-003",
+      "EXP-004",
+      "EXP-005",
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-015",
+      "EXP-016"
+    ],
+    "rule": "confirmed_anchors是阶段级事实锚点，experience_event_ids指向原子经历或复合摘要；不重复生成第二份事实。EXP-008是复合摘要，其组件为EXP-015与EXP-016。",
+    "completeness": "每条当前确认经历记录都必须可从一个或多个已确认锚点追溯；没有锚点关联的经历不得静默进入基础时间线。"
   }
 }
