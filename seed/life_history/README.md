@@ -22,5 +22,5 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - `shen_xinmo_timeline_0_25.json` v3: retains 81 macro periods and adds 312 relative-age monthly slots (age 0 through 25 inclusive) plus 5,616 retrieval points across 18 life dimensions per month. The monthly layer is persisted separately so existing immutable period rows are not overwritten.
 - `migrations/027_life_history_monthly_retrieval_grid.sql`: additive monthly-period and retrieval-point tables with partition accounting and Foundation/Growth mutability controls.
 
-- `shen_xinmo_timeline_0_25.json` v4 adds a 9,131-day calendar index from the confirmed birth date (2001-05-20) through the day before age 26 (2026-05-19). It does not create personal events for empty dates.
+- `shen_xinmo_timeline_0_25.json` v4 adds a 9,496-day calendar index from the confirmed birth date (2001-05-20) through the day before age 26 (2027-05-19). It does not create personal events for empty dates.
 - `migrations/028_life_history_daily_calendar.sql` stores daily date slots, links dated events without duplicating them, and separates source-verified public holidays/school calendars from the subject's actual participation. Calendar periods remain unverified until supported by official or institutional sources.
