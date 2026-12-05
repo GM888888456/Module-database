@@ -1329,3 +1329,75 @@ async def test_storage_budget_enforces_partition_capacity_and_protects_policy():
     finally:
         await runtime.close()
         await owner.close()
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL bootstrap DSN not configured")
+async def test_event_people_links_validate_person_identity_without_owner_identity_confusion():
+    owner = await asyncpg.connect(OWNER_DSN)
+    suffix = str(uuid4())
+    try:
+        async def create_entity(entity_type: str, name: str):
+            return await owner.fetchval(
+                """
+                INSERT INTO entities(
+                    entity_type, canonical_name, partition, visibility,
+                    verification, source_type, mutability
+                ) VALUES ($1,$2,'GROWTH','PRIVATE',
+                          'UNCONFIRMED','INTEGRATION_TEST','APPEND_ONLY')
+                RETURNING id
+                """,
+                entity_type, f"{name}-{suffix}",
+            )
+
+        subject_id = await create_entity("PERSON", "event-subject")
+        friend_id = await create_entity("PERSON", "event-friend")
+        organization_id = await create_entity("ORGANIZATION", "event-organization")
+        event_id = await owner.fetchval(
+            """
+            INSERT INTO timeline_events(
+                owner_entity_id, title, narrative, domain, precision,
+                partition, visibility, verification, source_type, source_ref
+            ) VALUES (
+                $1,'Participant identity test','Test-only event',
+                'life_history.test','UNKNOWN','GROWTH','PRIVATE',
+                'UNCONFIRMED','INTEGRATION_TEST',$2
+            ) RETURNING id
+            """,
+            subject_id, f"integration:event-participant:{suffix}",
+        )
+
+        await owner.execute(
+            """
+            INSERT INTO life_history_event_people(
+                owner_entity_id,event_id,person_entity_id,role,source_refs,
+                verification,partition,visibility,mutability
+            ) VALUES ($1,$2,$3,'FRIEND',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+            """,
+            subject_id, event_id, friend_id, [f"test:{suffix}"],
+        )
+
+        with pytest.raises(asyncpg.PostgresError, match="active PERSON entity"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_event_people(
+                    owner_entity_id,event_id,person_entity_id,role,source_refs,
+                    verification,partition,visibility,mutability
+                ) VALUES ($1,$2,$3,'PARTICIPANT',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, event_id, organization_id, [f"test:{suffix}"],
+            )
+
+        with pytest.raises(asyncpg.PostgresError, match="SUBJECT role"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_event_people(
+                    owner_entity_id,event_id,person_entity_id,role,source_refs,
+                    verification,partition,visibility,mutability
+                ) VALUES ($1,$2,$3,'SUBJECT',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, event_id, friend_id, [f"test:{suffix}"],
+            )
+    finally:
+        await owner.close()
