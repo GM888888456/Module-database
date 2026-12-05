@@ -733,11 +733,12 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         )
         assert project_scope_count == 23
         event_birth = await owner.fetchrow(
-            "SELECT precision, start_at, end_at FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-010'",
+            "SELECT precision, start_at, end_at, time_label FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-010'",
             person_id,
         )
         assert event_birth["precision"] == "DAY"
         assert event_birth["start_at"].date().isoformat() == "2001-05-20"
+        assert event_birth["time_label"].startswith("2001-05-20")
         event_return = await owner.fetchrow(
             "SELECT precision, start_at, time_label FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-015'",
             person_id,
