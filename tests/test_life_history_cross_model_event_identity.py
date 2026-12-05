@@ -131,3 +131,22 @@ def test_family_event_person_and_lineage_references_resolve():
         for field in ("participant_person_refs", "visit_target_person_refs", "visitor_person_refs", "recipient_person_refs", "host_person_refs"):
             assert set(event.get(field, [])) <= valid_people
         assert set(event.get("related_family_branch_refs", [])) <= valid_lineages
+
+
+
+def test_contact_profiles_link_only_supported_family_fact_sources():
+    family = load("family_kinship_and_burial_memory_model.json")
+    contact = load("family_member_contact_familiarity_ledger.json")
+    valid_fact_ids = {x["fact_id"] for x in family["known_facts"]["confirmed"]}
+    for profile in contact["member_contact_profiles"]:
+        assert set(profile.get("linked_fact_refs", [])) <= valid_fact_ids
+    maternal = {
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+    }
+    for profile in contact["member_contact_profiles"]:
+        if profile["person_ref"] in maternal:
+            assert set(profile["linked_fact_refs"]) == {"FAM-FACT-006", "FAM-FACT-007", "FAM-FACT-008"}
+            assert profile["familiarity_level"] == "UNKNOWN"
+            assert profile["knows_face_status"] == "UNKNOWN"
+            assert profile["contact_frequency"] == "UNKNOWN"
