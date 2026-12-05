@@ -16,7 +16,7 @@ CREATE FUNCTION promote_confirmed_memory_to_foundation(
     p_age_end_month integer,
     p_review_note text,
     p_principal_id uuid
-) RETURNS TABLE(memory_id uuid, verification text, recorded_at timestamptz)
+) RETURNS TABLE(memory_id uuid, promoted_verification text, recorded_at timestamptz)
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public, pg_temp
