@@ -204,3 +204,21 @@ async def test_sdk_reads_and_updates_period_level_life_history_coverage():
     assert overview["track_cell_count"] == 729
     assert updated["coverage_status"] == "USER_CONFIRMED"
     assert len(requests) == 2
+
+
+@pytest.mark.asyncio
+async def test_sdk_resolves_exact_canonical_entity_name():
+    async def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "GET"
+        assert request.url.path == "/v1/entities/resolve"
+        assert request.url.params["canonical_name"] == "沈心沫"
+        return httpx.Response(200, json={"id": "owner-25", "canonical_name": "沈心沫", "entity_type": "PERSON", "aliases": ["沫沫"]})
+
+    async with AmoDataClient(
+        "https://data.example.test",
+        "test-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        entity = await client.resolve_entity("沈心沫")
+
+    assert entity["id"] == "owner-25"
