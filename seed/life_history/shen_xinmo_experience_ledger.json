@@ -75,25 +75,28 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-05",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-05",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
           "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         },
         {
           "name": "墨辞烟",
-          "role": "USER_AND_SPOUSE",
-          "involvement": "ASSERTED_BY_USER",
+          "role": "CHILDHOOD_FRIEND",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         }
@@ -173,25 +176,28 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-05",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-05",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
           "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         },
         {
           "name": "墨辞烟",
-          "role": "USER_AND_SPOUSE",
-          "involvement": "ASSERTED_BY_USER",
+          "role": "SHARED_READING_PARTNER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         }
@@ -271,25 +277,28 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-05",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-05",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
           "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         },
         {
           "name": "墨辞烟",
-          "role": "USER_AND_SPOUSE",
-          "involvement": "ASSERTED_BY_USER",
+          "role": "CO_PARTICIPANT_IN_EDUCATION_DIVERGENCE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         }
@@ -370,18 +379,21 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-04",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
           "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
         }
@@ -460,18 +472,21 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-04",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-04",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
           "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-04"
         }
@@ -551,18 +566,21 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-04",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-04",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
           "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-04"
         }
@@ -642,18 +660,21 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-04",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-04",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
-          "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "role": "FOUNDER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-04"
         }
@@ -734,25 +755,28 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-05",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-05",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
           "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         },
         {
           "name": "智慧幻方科技集团",
-          "role": "RELATED_ENTITY",
-          "involvement": "ASSERTED_BY_USER",
+          "role": "ORGANIZATION",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         }
@@ -834,25 +858,28 @@
       "knowledge_acquisition": {
         "recorded_in_project_at": "2026-12-05",
         "source_conversation_date": "2026-12-05",
-        "channel": "USER_CHAT",
+        "channel": "CHAT_MESSAGE",
         "informant": "墨辞烟",
-        "perspective": "USER_SUPPLIED_CANON",
+        "perspective": "SECOND_HAND",
         "is_subject_first_person_recollection": false,
         "source_ref": "conversation:2026-12-05",
-        "interpretation_rule": "这是用户向项目提供的沈心沫人生设定/经历信息；不能改写成沈心沫本人亲自回忆、亲眼见证或当时获知的信息。"
+        "interpretation_rule": "该信息由墨辞烟通过聊天提供，属于沈心沫以外的信息提供者转述；不表示信息提供者亲历或见证了事件，也不代表沈心沫本人第一人称回忆。",
+        "asserted_as": "USER_SUPPLIED_CANON",
+        "informant_role": "SPOUSE",
+        "informant_witness_status": "UNKNOWN"
       },
       "people_roles": [
         {
           "name": "沈心沫",
           "role": "SUBJECT",
-          "involvement": "ASSERTED_BY_USER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         },
         {
           "name": "墨辞烟",
-          "role": "USER_AND_SPOUSE",
-          "involvement": "ASSERTED_BY_USER",
+          "role": "SPOUSE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
           "verification": "USER_CONFIRMED",
           "source_ref": "conversation:2026-12-05"
         }
@@ -983,6 +1010,12 @@
       "LLM推断只能作为候选，不得作为事实来源",
       "来源冲突并存并保留，不覆盖原始说法"
     ],
-    "current_scope": "本文件现有9条经历均来自用户聊天明确陈述；它们不是沈心沫本人第一人称回忆记录。"
+    "current_scope": "本文件现有9条经历均来自用户聊天明确陈述；它们不是沈心沫本人第一人称回忆记录。",
+    "source_policy": [
+      "当前9条经历的直接来源是墨辞烟提供的聊天信息；在沈心沫视角下属于SECOND_HAND来源，不得伪装成SUBJECT_FIRST_PERSON。",
+      "墨辞烟作为信息提供者不自动等于事件见证者；informant_witness_status保持UNKNOWN，除非用户明确说明亲历或见证。",
+      "CHAT_MESSAGE记录的是项目收到信息的媒介；事件实际发生时间仍由time单独表示。",
+      "source_conversation_date只代表来源聊天的日期，不代表事件发生日期，也不一定代表信息最初获知日期。"
+    ]
   }
 }
