@@ -304,7 +304,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "主要照料者",
@@ -472,7 +472,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "祖父母接触",
@@ -1054,7 +1054,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "春节经历",
@@ -1117,7 +1117,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "家庭探亲",
@@ -1317,7 +1317,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "主要照料者",
@@ -1485,7 +1485,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "祖父母接触",
@@ -2067,7 +2067,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "春节经历",
@@ -2130,7 +2130,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "家庭探亲",
@@ -2330,7 +2330,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "主要照料者",
@@ -2498,7 +2498,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "祖父母接触",
@@ -3080,7 +3080,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "春节经历",
@@ -3143,7 +3143,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "家庭探亲",
@@ -3343,7 +3343,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "主要照料者",
@@ -3511,7 +3511,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "祖父母接触",
@@ -4093,7 +4093,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "春节经历",
@@ -4156,7 +4156,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "家庭探亲",
@@ -4356,7 +4356,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "主要照料者",
@@ -4524,7 +4524,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "祖父母接触",
@@ -5106,7 +5106,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "春节经历",
@@ -5169,7 +5169,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "家庭探亲",
@@ -5369,7 +5369,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "主要照料者",
@@ -5537,7 +5537,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "祖父母接触",
@@ -6119,7 +6119,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "春节经历",
@@ -6182,7 +6182,7 @@
           "status": "UNKNOWN",
           "facts": [],
           "source_refs": [],
-          "time_precision": "AGE_RANGE",
+          "time_precision": "UNKNOWN",
           "dimensions": [
             {
               "name": "家庭探亲",
