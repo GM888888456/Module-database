@@ -1115,7 +1115,7 @@ async def _bootstrap_experience_ledger(
                 "partition": "GROWTH",
                 "visibility": "PRIVATE",
                 "mutability": "APPEND_ONLY",
-                "informant_role": "USER_SOURCE_CONTRIBUTOR",
+                "informant_role": "PROJECT_SOURCE_CONTRIBUTOR",
                 "original_event_time_known": original_time_known,
                 "knowledge_holder": "PROJECT",
                 "acquisition_context": "PROJECT_INGESTION",
