@@ -9,9 +9,10 @@ SOURCE_MIGRATION = ROOT / "migrations/038_life_history_source_identity_and_knowl
 def test_temporal_relations_are_separate_from_causal_explanations():
     temporal = TEMPORAL_MIGRATION.read_text(encoding="utf-8")
     causal_types = temporal.split("ADD CONSTRAINT life_history_event_causality_relation_type_check", 1)[1]
-    assert "'PRECEDES'" not in causal_types
-    assert "'DIRECT_CAUSE'" in causal_types
-    assert "'RESULTS_IN'" in causal_types
+    causal_check = causal_types.split("CHECK (", 1)[1].split("));", 1)[0]
+    assert "'PRECEDES'" not in causal_check
+    assert "'DIRECT_CAUSE'" in causal_check
+    assert "'RESULTS_IN'" in causal_check
     assert "CREATE TABLE life_history_event_relations" in temporal
     for relation in (
         "BEFORE", "PRECEDES", "OVERLAPS", "CONCURRENT_WITH",
@@ -46,6 +47,8 @@ def test_undirected_legacy_relations_are_normalized_without_losing_rows():
     assert "original_from := NEW.from_event_id" in temporal
     assert "original_to := NEW.to_event_id" in temporal
     assert "'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'" in temporal
+    assert "original_from := NEW.from_event_id" in temporal
+    assert "original_to := NEW.to_event_id" in temporal
 
 
 def test_knowledge_holder_scope_preserves_unknown_and_blocks_known_mismatch():
