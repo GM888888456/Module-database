@@ -1441,7 +1441,6 @@ async def _bootstrap_experience_ledger(
         "EDUCATION_SEQUENCE": ("PRECEDES", False),
         "EVENT_SEQUENCE": ("PRECEDES", False),
         "RELATIONSHIP_ARC": ("PRECEDES", False),
-        "SHARED_LIFE_CONTEXT": ("CO_OCCURS_WITH", False),
         "RELATIONSHIP_CONTEXT": ("CONTEXT_FOR", False),
         "BIOGRAPHICAL_ORIGIN_CONTEXT": ("CONTEXT_FOR", False),
         "LIFE_CONTEXT": ("CONTEXT_FOR", False),
