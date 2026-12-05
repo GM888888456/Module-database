@@ -1522,41 +1522,171 @@ async def _bootstrap_public_context_sources(
     *,
     owner_id,
     source_seed: dict[str, Any],
-) -> int:
-    """Index public school context while explicitly separating it from personal memories."""
+) -> tuple[int, int, int]:
+    """Persist public source provenance and retrieval projections, never personal events."""
     if source_seed.get("subject") != "沈心沫":
         raise RuntimeError("public context source catalog subject mismatch")
     sources = source_seed.get("sources", [])
     if not sources:
         raise RuntimeError("public context source catalog cannot be empty")
+    allowed_source_kinds = {
+        "PERSON", "WEBSITE", "WEB_PAGE", "BOOK", "PAPER", "NEWS", "OFFICIAL_RECORD",
+        "PHOTO", "VIDEO", "AUDIO", "CHAT", "EMAIL", "SOCIAL_POST", "DATABASE",
+        "DIRECT_OBSERVATION", "PERSONAL_EXPERIENCE", "OTHER", "UNKNOWN",
+    }
+    allowed_reliability = {"HIGH", "MEDIUM", "LOW", "UNKNOWN", "CONTESTED"}
     seen = set()
-    created = 0
+    created_sources = 0
+    created_acquisitions = 0
+    created_documents = 0
     for source in sources:
         source_key = source.get("source_id")
         url = source.get("url")
         if not source_key or source_key in seen or not url or not source.get("claims"):
             raise RuntimeError("public context sources require unique IDs, URLs and claims")
         seen.add(source_key)
-        allowed_source_kinds = {"PERSON", "WEBSITE", "WEB_PAGE", "BOOK", "PAPER", "NEWS", "OFFICIAL_RECORD", "PHOTO", "VIDEO", "AUDIO", "CHAT", "EMAIL", "SOCIAL_POST", "DATABASE", "DIRECT_OBSERVATION", "PERSONAL_EXPERIENCE", "OTHER", "UNKNOWN"}
-        allowed_reliability = {"HIGH", "MEDIUM", "LOW", "UNKNOWN", "CONTESTED"}
         if source.get("source_kind") not in allowed_source_kinds:
             raise RuntimeError(f"unsupported public context source kind: {source_key}")
         if source.get("reliability_band") not in allowed_reliability:
             raise RuntimeError(f"unsupported public context reliability band: {source_key}")
-        if source.get("acquisition_channel") != "WEB_PAGE_READ":
-            raise RuntimeError(f"public context source must be a read webpage: {source_key}")
+        if source.get("acquisition_channel") != "WEB_SEARCH":
+            raise RuntimeError(f"public context source must use WEB_SEARCH acquisition: {source_key}")
+
         stable_key = f"amo:public-context:{source_key}:v{source_seed.get('schema_version', 1)}"
         source_id = uuid5(NAMESPACE_URL, stable_key)
-        payload = {
+        source_date_raw = source.get("source_date")
+        source_date = date.fromisoformat(source_date_raw[:10]) if source_date_raw else None
+        accessed_at_raw = source.get("accessed_at")
+        accessed_at = (
+            datetime.fromisoformat(f"{accessed_at_raw}T00:00:00+00:00")
+            if accessed_at_raw else None
+        )
+        source_ref = f"public_web:{source_key}:{url}"
+        claims_excerpt = _dump(source["claims"])
+        metadata = {
+            "source_id": source_key,
+            "title": source["title"],
+            "source_date_label": source_date_raw,
+            "retrieval_method": source.get("retrieval_method", "UNKNOWN"),
+            "acquisition_channel": source["acquisition_channel"],
+            "perspective": source["perspective"],
+            "claim_scope": source["claim_scope"],
+            "limitations": source.get("limitations", []),
+            "source_url_ref": source.get("source_url_ref"),
+            "source_lines": source.get("source_lines", []),
+            "scope": "PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE",
+            "no_personal_inference": True,
+        }
+        content_hash = hashlib.sha256(_dump({
+            "title": source["title"],
+            "publisher": source["publisher"],
+            "claims": source["claims"],
+            "limitations": source.get("limitations", []),
+        }).encode("utf-8")).hexdigest()
+
+        existing_source = await conn.fetchrow(
+            """
+            SELECT id, source_kind, display_name, canonical_uri, publisher,
+                   source_date, content_hash, reliability_band, verification,
+                   source_ref, source_metadata
+            FROM life_history_knowledge_sources
+            WHERE owner_entity_id = $1 AND canonical_uri = $2
+            """,
+            owner_id, url,
+        )
+        if existing_source:
+            if (
+                existing_source["source_kind"] != source["source_kind"]
+                or existing_source["display_name"] != source["title"]
+                or existing_source["publisher"] != source["publisher"]
+                or existing_source["source_date"] != source_date
+                or existing_source["content_hash"] != content_hash
+                or existing_source["reliability_band"] != source["reliability_band"]
+                or existing_source["verification"] != "OBSERVED"
+                or existing_source["source_ref"] != source_ref
+            ):
+                raise RuntimeError(f"public knowledge source drift requires reviewed revision: {source_key}")
+            source_id = existing_source["id"]
+        else:
+            await conn.execute(
+                """
+                INSERT INTO life_history_knowledge_sources(
+                    id, owner_entity_id, source_kind, display_name, canonical_uri,
+                    publisher, source_date, accessed_at, content_hash,
+                    excerpt_or_summary, source_metadata, reliability_band,
+                    verification, source_ref, partition, visibility, mutability
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,
+                    'OBSERVED',$13,'GROWTH','PRIVATE','APPEND_ONLY'
+                )
+                """,
+                source_id, owner_id, source["source_kind"], source["title"], url,
+                source["publisher"], source_date, accessed_at, content_hash,
+                claims_excerpt, _dump(metadata), source["reliability_band"], source_ref,
+            )
+            created_sources += 1
+
+        acquisition_key = f"{stable_key}:acquisition:WEB_SEARCH:PUBLIC_INFORMATION"
+        acquisition_id = uuid5(NAMESPACE_URL, acquisition_key)
+        acquisition_note = (
+            "通过网页检索找到来源，并打开阅读完整页面；只保存机构公开背景。"
+            "不得将来源中的课程、活动、校历或设施写成沈心沫个人经历。"
+        )
+        source_location = f"{url}#lines={','.join(str(x) for x in source.get('source_lines', []))}"
+        acquisition_refs = [source_ref]
+        existing_acquisition = await conn.fetchrow(
+            """
+            SELECT id, source_id, acquisition_channel, perspective, learned_at,
+                   learned_at_precision, acquisition_note, source_excerpt,
+                   source_location, source_refs, verification
+            FROM life_history_memory_acquisitions
+            WHERE id = $1
+            """,
+            acquisition_id,
+        )
+        if existing_acquisition:
+            if (
+                existing_acquisition["source_id"] != source_id
+                or existing_acquisition["acquisition_channel"] != "WEB_SEARCH"
+                or existing_acquisition["perspective"] != "PUBLIC_INFORMATION"
+                or existing_acquisition["learned_at_precision"] != "DAY"
+                or existing_acquisition["acquisition_note"] != acquisition_note
+                or existing_acquisition["source_excerpt"] != claims_excerpt
+                or existing_acquisition["source_location"] != source_location
+                or list(existing_acquisition["source_refs"] or []) != acquisition_refs
+                or existing_acquisition["verification"] != "OBSERVED"
+            ):
+                raise RuntimeError(f"public knowledge acquisition drift requires reviewed revision: {source_key}")
+        else:
+            await conn.execute(
+                """
+                INSERT INTO life_history_memory_acquisitions(
+                    id, owner_entity_id, source_id, acquisition_channel, perspective,
+                    learned_at, learned_at_precision, informant_entity_id, informant_role,
+                    original_event_time_known, acquisition_note, source_excerpt,
+                    source_location, source_refs, verification, confidence,
+                    partition, visibility, mutability
+                ) VALUES (
+                    $1,$2,$3,'WEB_SEARCH','PUBLIC_INFORMATION',$4,'DAY',NULL,'',
+                    false,$5,$6,$7,$8,'OBSERVED',NULL,'GROWTH','PRIVATE','APPEND_ONLY'
+                )
+                """,
+                acquisition_id, owner_id, source_id, accessed_at, acquisition_note,
+                claims_excerpt, source_location, acquisition_refs,
+            )
+            created_acquisitions += 1
+
+        retrieval_payload = {
             "source_id": source_key,
             "source_kind": source["source_kind"],
             "title": source["title"],
             "publisher": source["publisher"],
             "url": url,
-            "source_date": source.get("source_date"),
-            "accessed_at": source.get("accessed_at"),
-            "acquisition_channel": source["acquisition_channel"],
-            "perspective": source["perspective"],
+            "source_date": source_date_raw,
+            "accessed_at": accessed_at_raw,
+            "acquisition_channel": "WEB_SEARCH",
+            "retrieval_method": source.get("retrieval_method", "UNKNOWN"),
+            "perspective": "PUBLIC_INFORMATION",
             "reliability_band": source["reliability_band"],
             "claim_scope": source["claim_scope"],
             "claims": source["claims"],
@@ -1570,9 +1700,9 @@ async def _bootstrap_public_context_sources(
             source_id=source_id,
             domain="life_history.public_education_context",
             title=source["title"],
-            body=_dump(payload),
+            body=_dump(retrieval_payload),
             entity_ids=[owner_id],
-            source_ref=f"public_web:{source_key}:{url}",
+            source_ref=source_ref,
             life_stage="UNKNOWN",
             life_track="EDUCATION",
             event_category="OTHER",
@@ -1583,8 +1713,8 @@ async def _bootstrap_public_context_sources(
             verification="OBSERVED",
             mutability="APPEND_ONLY",
         )
-        created += 1
-    return created
+        created_documents += 1
+    return created_sources, created_acquisitions, created_documents
 
 
 
@@ -1980,9 +2110,12 @@ async def bootstrap_life_history(
         public_context_seed = public_context_seed or json.loads(
             (ROOT / "seed" / "life_history" / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8")
         )
-        created["public_context_sources"] = await _bootstrap_public_context_sources(
+        source_counts = await _bootstrap_public_context_sources(
             conn, owner_id=person_id, source_seed=public_context_seed,
         )
+        created["knowledge_sources"] += source_counts[0]
+        created["memory_acquisitions"] += source_counts[1]
+        created["public_context_sources"] += source_counts[2]
         if calendar_sources_seed is not None:
             created["calendar_sources"] = await _bootstrap_calendar_sources(
                 conn, calendar_seed=calendar_sources_seed,
