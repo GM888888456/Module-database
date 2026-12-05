@@ -444,8 +444,9 @@ async def search_knowledge(
     async with database.connection() as conn:
         concepts = await conn.fetch(
             """
-            SELECT id, 'CONCEPT' AS record_type, domain, title AS label,
-                   definition AS body, verification, source_ref, created_at
+            SELECT id, 'CONCEPT' AS record_type, domain, subject, title AS label,
+                   definition AS body, aliases, prerequisites, education_level,
+                   parent_concept_id, source_ids, verification, source_ref, created_at
             FROM knowledge_concepts
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
               AND visibility = ANY($2::text[])
@@ -459,8 +460,9 @@ async def search_knowledge(
         )
         claims = await conn.fetch(
             """
-            SELECT id, 'CLAIM' AS record_type, domain, claim_kind AS label,
-                   claim_text AS body, verification, source_ref, created_at
+            SELECT id, 'CLAIM' AS record_type, domain, concept_id, claim_kind AS label,
+                   claim_text AS body, source_ids, valid_from, valid_to,
+                   confidence, conflict_key, verification, source_ref, created_at
             FROM knowledge_claims
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
               AND visibility = ANY($2::text[])
@@ -471,6 +473,22 @@ async def search_knowledge(
             """,
             domain, allowed_visibility, q, "%" + q + "%", limit,
         )
-    items = [dict(row) for row in concepts] + [dict(row) for row in claims]
+        sources = await conn.fetch(
+            """
+            SELECT id, 'SOURCE' AS record_type, domain, source_type AS label,
+                   title AS body, publisher, canonical_uri, language_code,
+                   jurisdiction, published_at, reliability, applicability,
+                   verification, source_ref, created_at
+            FROM knowledge_source_registry
+            WHERE (domain = $1 OR domain LIKE $1 || '.%')
+              AND visibility = ANY($2::text[])
+              AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
+              AND (to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(publisher,'')) @@ plainto_tsquery('simple',$3)
+                   OR title ILIKE $4 OR coalesce(publisher,'') ILIKE $4)
+            ORDER BY created_at DESC LIMIT $5
+            """,
+            domain, allowed_visibility, q, "%" + q + "%", limit,
+        )
+    items = [dict(row) for row in concepts] + [dict(row) for row in claims] + [dict(row) for row in sources]
     items.sort(key=lambda item: item["created_at"], reverse=True)
     return {"items": items[:limit], "count": min(len(items), limit)}
