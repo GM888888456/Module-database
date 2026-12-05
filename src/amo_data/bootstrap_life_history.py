@@ -1448,23 +1448,25 @@ async def _bootstrap_experience_ledger(
             )
             counts["event_source_links"] += int(link_id is not None)
 
-    # Only chronology/context edges are imported. No causal edge is created unless a
-    # future ledger revision explicitly supplies a supported causal relation.
+    # Temporal order, context and symmetric association are stored separately
+    # from mechanistic causality. This seed currently asserts no causal edges.
     relation_map = {
-        "EDUCATION_SEQUENCE": ("PRECEDES", False),
-        "EVENT_SEQUENCE": ("PRECEDES", False),
-        "RELATIONSHIP_ARC": ("PRECEDES", False),
-        "RELATIONSHIP_CONTEXT": ("CONTEXT_FOR", False),
-        "BIOGRAPHICAL_ORIGIN_CONTEXT": ("CONTEXT_FOR", False),
-        "LIFE_CONTEXT": ("CONTEXT_FOR", False),
-        "ORGANIZATION_PRODUCT_CONTEXT": ("CONTEXT_FOR", False),
-        "COMPOUND_SUMMARY_COMPONENT": ("PART_OF", True),
+        "EDUCATION_SEQUENCE": ("PRECEDES", False, "DIRECTED"),
+        "EVENT_SEQUENCE": ("PRECEDES", False, "DIRECTED"),
+        "RELATIONSHIP_ARC": ("PRECEDES", False, "DIRECTED"),
+        "RELATIONSHIP_CONTEXT": ("CORRELATED_WITH", False, "UNDIRECTED"),
+        "SHARED_LIFE_CONTEXT": ("CORRELATED_WITH", False, "UNDIRECTED"),
+        "SAME_AGE_ARC": ("CORRELATED_WITH", False, "UNDIRECTED"),
+        "BIOGRAPHICAL_ORIGIN_CONTEXT": ("CONTEXT_FOR", False, "DIRECTED"),
+        "LIFE_CONTEXT": ("CONTEXT_FOR", False, "DIRECTED"),
+        "ORGANIZATION_PRODUCT_CONTEXT": ("CONTEXT_FOR", False, "DIRECTED"),
+        "COMPOUND_SUMMARY_COMPONENT": ("PART_OF", True, "DIRECTED"),
     }
     for edge in relation_edges:
         mapped = relation_map.get(edge.get("relation"))
         if not mapped:
             continue
-        relation_type, reverse = mapped
+        relation_type, reverse, directionality = mapped
         source_key = edge["to"] if reverse else edge["from"]
         target_key = edge["from"] if reverse else edge["to"]
         source_event_id = event_ids[source_key]
@@ -1476,16 +1478,16 @@ async def _bootstrap_experience_ledger(
         )
         existing_edge = await conn.fetchrow(
             """
-            SELECT causal_strength, explanation, source_refs, verification,
+            SELECT directionality, explanation, source_refs, verification,
                    partition, visibility, mutability
-            FROM life_history_event_causality
-            WHERE owner_entity_id = $1 AND cause_event_id = $2
-              AND effect_event_id = $3 AND relation_type = $4
+            FROM life_history_event_relations
+            WHERE owner_entity_id = $1 AND from_event_id = $2
+              AND to_event_id = $3 AND relation_type = $4
             """,
             owner_id, source_event_id, target_event_id, relation_type,
         )
         edge_expected = {
-            "causal_strength": "UNKNOWN",
+            "directionality": directionality,
             "explanation": explanation,
             "source_refs": refs,
             "verification": "CONFIRMED_BY_USER",
@@ -1500,14 +1502,14 @@ async def _bootstrap_experience_ledger(
         else:
             await conn.execute(
                 """
-                INSERT INTO life_history_event_causality(
-                    owner_entity_id, cause_event_id, effect_event_id, relation_type,
-                    causal_strength, explanation, source_refs, verification,
-                    confidence, partition, visibility, mutability
-                ) VALUES ($1,$2,$3,$4,'UNKNOWN',$5,$6,'CONFIRMED_BY_USER',NULL,'GROWTH','PRIVATE','APPEND_ONLY')
+                INSERT INTO life_history_event_relations(
+                    owner_entity_id, from_event_id, to_event_id, relation_type,
+                    directionality, source_refs, verification, confidence,
+                    partition, visibility, mutability, explanation
+                ) VALUES ($1,$2,$3,$4,$5,$6,'CONFIRMED_BY_USER',NULL,'GROWTH','PRIVATE','APPEND_ONLY',$7)
                 """,
                 owner_id, source_event_id, target_event_id, relation_type,
-                explanation, refs,
+                directionality, refs, explanation,
             )
             counts["event_relations"] += 1
 
