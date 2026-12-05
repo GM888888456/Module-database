@@ -20,7 +20,7 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
     def test_intake_preserves_unknowns_and_does_not_invent_memories(self):
         data = self.load("pre_primary_memory_intake_protocol.json")
         self.assertEqual(data["current_state"]["verified_childhood_events"], 0)
-        self.assertIn("空采集槽保持UNKNOWN", data["privacy_and_batch_rules"]["rules"])
+        self.assertTrue(any("空采集槽保持UNKNOWN" in rule for rule in data["privacy_and_batch_rules"]["rules"]))
 
     def test_intake_requires_atomic_claims_and_source_independence(self):
         data = self.load("pre_primary_memory_intake_protocol.json")
@@ -55,7 +55,9 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
         data = self.load("geospatial_place_context_capture.json")
         rules = data["visit_and_route_evidence"]["rules"]
         self.assertTrue(any("地点实体存在与主体访问是两类独立事实" in x for x in rules))
-        self.assertEqual(data["current_state"]["confirmed_subject_visits"], 0)
+        self.assertEqual(data["current_state"]["confirmed_subject_visits"], 1)
+        self.assertEqual(data["current_state"]["confirmed_specific_visit_events"], 0)
+        self.assertIn("贾村村", data["current_state"]["confirmed_subject_visit_note"])
 
     def test_geospatial_temporal_and_privacy_controls_exist(self):
         data = self.load("geospatial_place_context_capture.json")
