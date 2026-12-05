@@ -63,7 +63,7 @@ def test_unknown_dates_and_user_supplied_provenance_are_preserved():
 
 def test_registry_is_pinned_to_exact_git_blob_of_experience_ledger():
     ledger_bytes = (LIFE / "shen_xinmo_experience_ledger.json").read_bytes()
-    git_blob = b"blob " + str(len(ledger_bytes)).encode("ascii") + b"\\0" + ledger_bytes
+    git_blob = b"blob " + str(len(ledger_bytes)).encode("ascii") + b"\0" + ledger_bytes
     expected = hashlib.sha1(git_blob).hexdigest()
     registry = json.loads((LIFE / "canonical_fact_registry.json").read_text(encoding="utf-8"))
     assert registry["source_ledger_blob_sha"] == expected
