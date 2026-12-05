@@ -6,6 +6,7 @@ ALTER TABLE life_history_thread_updates
  ADD COLUMN IF NOT EXISTS mutability text NOT NULL DEFAULT 'APPEND_ONLY' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE'));
 
 ALTER TABLE life_history_activity_segments
+ ADD COLUMN IF NOT EXISTS calendar_day_id uuid REFERENCES life_history_calendar_days(id),
  ADD COLUMN IF NOT EXISTS partition text NOT NULL DEFAULT 'GROWTH' CHECK (partition IN ('FOUNDATION','GROWTH')),
  ADD COLUMN IF NOT EXISTS visibility text NOT NULL DEFAULT 'PRIVATE' CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
  ADD COLUMN IF NOT EXISTS mutability text NOT NULL DEFAULT 'APPEND_ONLY' CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE'));
