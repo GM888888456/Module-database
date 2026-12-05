@@ -135,7 +135,7 @@ These files are structured capture models, not completed family trees or school 
 
 ## Confirmed experience ledger
 
-`seed/life_history/shen_xinmo_experience_ledger.json` consolidates eight already-confirmed experiences from the identity, relationship and interests seeds:
+`seed/life_history/shen_xinmo_experience_ledger.json` consolidates nine already-confirmed experiences from the identity, relationship and interests seeds:
 1. Childhood friendship and growing up with 墨辞烟.
 2. Shared reading with 墨辞烟.
 3. Different education paths after middle school.
@@ -144,8 +144,9 @@ These files are structured capture models, not completed family trees or school 
 6. Founding 智慧幻方科技集团.
 7. 智慧幻方 developing the reading software 读不舍手.
 8. Returning to China at age 25 and marrying 墨辞烟 in a complete Chinese-style wedding.
+9. Strong academic performance during her studies; exact scores, rankings and school-by-school differences remain unknown.
 
-This is a retrieval-oriented projection. Each item points back to its source seed and conversation provenance; it does not replace those records. The ledger deliberately leaves dates and concrete details unknown when the user has not supplied them. It must not be treated as permission to invent first-meeting scenes, book titles, class rosters, technical stacks, business milestones or wedding details.
+This is a retrieval-oriented projection. Each item points back to its source seed and conversation provenance; it does not replace those records. The age-25 marriage is EARLY_ADULT with UNKNOWN exact date; it is not a POST_25 day-precision event. The ledger deliberately leaves dates and concrete details unknown when the user has not supplied them. It must not be treated as permission to invent first-meeting scenes, book titles, class rosters, technical stacks, business milestones or wedding details.
 
 
 ## Persisted 81-period / 729-cell grid
