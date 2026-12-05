@@ -21,7 +21,9 @@ _STATE = {
         "denied": 0, "error": 0, "disabled": 0,
     },
 }
+_DOMAIN_BY_MODULE = {"knowledge": "knowledge.general"}
 _TRACK_BY_MODULE = {
+    "knowledge": "INTERESTS_SKILLS",
     "terminal": "DAILY_LIFE",
     "relationship": "RELATIONSHIPS",
     "finance": "WORK_INDEPENDENCE",
@@ -29,6 +31,7 @@ _TRACK_BY_MODULE = {
     "market": "WORK_INDEPENDENCE",
 }
 _CATEGORY_BY_MODULE = {
+    "knowledge": "OTHER",
     "terminal": "DAILY_LIFE",
     "relationship": "RELATIONSHIP",
     "finance": "WORK",
@@ -67,7 +70,7 @@ class KnowledgeLink:
         self.module = re.sub(r"[^a-z0-9_-]", "", str(module or "terminal").strip().lower()) or "terminal"
         self.logger = logger or _LOG
         self.base_url, self.token, self.owner_id, self._enabled = _config(plugin)
-        self.domain = "module." + self.module
+        self.domain = _DOMAIN_BY_MODULE.get(self.module, "module." + self.module)
         self._client = None
         if self.base_url and self.token and self.owner_id:
             self._client = httpx.Client(
