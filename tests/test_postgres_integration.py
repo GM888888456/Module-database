@@ -1401,3 +1401,107 @@ async def test_event_people_links_validate_person_identity_without_owner_identit
             )
     finally:
         await owner.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_temporal_event_relations_are_separate_from_causal_edges():
+    owner = await asyncpg.connect(OWNER_DSN)
+    suffix = uuid4().hex
+    try:
+        subject_id = await owner.fetchval(
+            """
+            INSERT INTO entities(
+                entity_type, canonical_name, partition, visibility,
+                verification, source_type, mutability
+            ) VALUES ('PERSON',$1,'GROWTH','PRIVATE',
+                      'UNCONFIRMED','INTEGRATION_TEST','APPEND_ONLY')
+            RETURNING id
+            """,
+            f"relation-subject-{suffix}",
+        )
+
+        async def create_event(label: str):
+            return await owner.fetchval(
+                """
+                INSERT INTO timeline_events(
+                    owner_entity_id,title,narrative,domain,precision,
+                    partition,visibility,verification,source_type,source_ref
+                ) VALUES ($1,$2,'test event','life_history.test','UNKNOWN',
+                          'GROWTH','PRIVATE','UNCONFIRMED','INTEGRATION_TEST',$3)
+                RETURNING id
+                """,
+                subject_id, label, f"integration:{label}:{suffix}",
+            )
+
+        event_a = await create_event(f"relation-a-{suffix}")
+        event_b = await create_event(f"relation-b-{suffix}")
+        event_c = await create_event(f"relation-c-{suffix}")
+
+        await owner.execute(
+            """
+            INSERT INTO life_history_event_relations(
+                owner_entity_id,from_event_id,to_event_id,relation_type,
+                directionality,source_refs,verification,partition,visibility,mutability
+            ) VALUES
+                ($1,$2,$3,'BEFORE','DIRECTED',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY'),
+                ($1,$3,$4,'OVERLAPS','UNDIRECTED',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+            """,
+            subject_id, event_a, event_b, event_c, [f"test:{suffix}"],
+        )
+
+        with pytest.raises(asyncpg.PostgresError):
+            await owner.execute(
+                """
+                INSERT INTO life_history_event_causality(
+                    owner_entity_id,cause_event_id,effect_event_id,relation_type,
+                    source_refs,verification,partition,visibility,mutability
+                ) VALUES ($1,$2,$3,'PRECEDES',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, event_a, event_b, [f"test:{suffix}"],
+            )
+
+        await owner.execute(
+            """
+            INSERT INTO life_history_event_causality(
+                owner_entity_id,cause_event_id,effect_event_id,relation_type,
+                source_refs,verification,partition,visibility,mutability
+            ) VALUES ($1,$2,$3,'DIRECT_CAUSE',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+            """,
+            subject_id, event_a, event_c, [f"test:{suffix}"],
+        )
+
+        with pytest.raises(asyncpg.PostgresError, match="causal event graph"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_event_causality(
+                    owner_entity_id,cause_event_id,effect_event_id,relation_type,
+                    source_refs,verification,partition,visibility,mutability
+                ) VALUES ($1,$2,$3,'ENABLES',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, event_c, event_a, [f"test:{suffix}"],
+            )
+
+        with pytest.raises(asyncpg.PostgresError, match="temporal precedence graph"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_event_relations(
+                    owner_entity_id,from_event_id,to_event_id,relation_type,
+                    directionality,source_refs,verification,partition,visibility,mutability
+                ) VALUES ($1,$2,$3,'PRECEDES','DIRECTED',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                """,
+                subject_id, event_b, event_a, [f"test:{suffix}"],
+            )
+
+        temporal_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_event_relations WHERE owner_entity_id=$1",
+            subject_id,
+        )
+        causal_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_event_causality WHERE owner_entity_id=$1",
+            subject_id,
+        )
+        assert temporal_count == 2
+        assert causal_count == 1
+    finally:
+        await owner.close()
