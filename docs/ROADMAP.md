@@ -124,3 +124,11 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Add school-network capture for the four confirmed institutions, with term precision through high school and month precision at university.
 - [x] Add capture fields for class teachers, subject teachers, desk mates, classmates, close friends, clubs, coursework and campus experiences.
 - [ ] Populate actual family names, kinship edges, village ties, class rosters, teachers, desk mates and close friends only from user-confirmed sources.
+
+
+## P4.4 — Source-backed experience ledger
+- [x] Consolidate the currently confirmed childhood, shared-reading, education, language, entrepreneurship, product and marriage experiences into a source-linked event ledger.
+- [x] Preserve event-specific time precision, participants, source-seed pointers and unresolved details.
+- [x] Add topic retrieval hints so relevant experiences can be retrieved without injecting the full biography.
+- [ ] Connect the ledger to the canonical PostgreSQL bootstrap/retrieval projection and verify idempotent loading.
+- [ ] Add an incremental memory-write path that turns newly confirmed chat details into append-only events and coverage updates.
