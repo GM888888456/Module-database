@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "record_kind": "FAMILY_AND_VILLAGE_KINSHIP_CAPTURE_MODEL",
+  "subject": "沈心沫",
+  "purpose": "建立三代直系、父系/母系旁系、姻亲与村庄社会关系的可审计关系图；空节点是待采集位置，不代表亲属不存在。",
+  "confirmed_context": {
+    "family_background": "普通家庭",
+    "only_child": true,
+    "ethnicity": "土家族",
+    "hometown": "贵州省铜仁市德江县复兴镇贾村村",
+    "verification": "USER_CONFIRMED",
+    "source_ref": "conversation:2026-12-04"
+  },
+  "generations": [
+    {
+      "generation": "G0_SUBJECT",
+      "label": "本人",
+      "slots": [
+        {
+          "role": "SELF",
+          "name": "沈心沫",
+          "status": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "generation": "G1_PARENTS",
+      "label": "父母辈",
+      "slots": [
+        {
+          "role": "FATHER",
+          "name": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "role": "MOTHER",
+          "name": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "role": "FATHER_SIBLINGS",
+          "name": null,
+          "status": "UNKNOWN",
+          "cardinality": "UNKNOWN"
+        },
+        {
+          "role": "MOTHER_SIBLINGS",
+          "name": null,
+          "status": "UNKNOWN",
+          "cardinality": "UNKNOWN"
+        },
+        {
+          "role": "SPOUSE_AND_IN_LAWS",
+          "name": null,
+          "status": "PARTIAL",
+          "note": "仅确认丈夫墨辞烟；其父母及其他姻亲未知"
+        }
+      ]
+    },
+    {
+      "generation": "G2_GRANDPARENTS",
+      "label": "祖父母与外祖父母",
+      "slots": [
+        {
+          "role": "PATERNAL_GRANDFATHER",
+          "name": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "role": "PATERNAL_GRANDMOTHER",
+          "name": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "role": "MATERNAL_GRANDFATHER",
+          "name": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "role": "MATERNAL_GRANDMOTHER",
+          "name": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "generation": "G3_COLLATERAL",
+      "label": "旁系亲属",
+      "slots": [
+        {
+          "role": "PATERNAL_UNcles_AUNTS",
+          "name": null,
+          "status": "UNKNOWN",
+          "cardinality": "UNKNOWN"
+        },
+        {
+          "role": "MATERNAL_UNcles_AUNTS",
+          "name": null,
+          "status": "UNKNOWN",
+          "cardinality": "UNKNOWN"
+        },
+        {
+          "role": "PATERNAL_COUSINS",
+          "name": null,
+          "status": "UNKNOWN",
+          "cardinality": "UNKNOWN"
+        },
+        {
+          "role": "MATERNAL_COUSINS",
+          "name": null,
+          "status": "UNKNOWN",
+          "cardinality": "UNKNOWN"
+        },
+        {
+          "role": "OTHER_RELATIVES",
+          "name": null,
+          "status": "UNKNOWN",
+          "cardinality": "UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "relationship_edge_contract": {
+    "required": [
+      "edge_id",
+      "from_entity",
+      "to_entity",
+      "relation_type",
+      "lineage_side",
+      "generation_offset",
+      "verification",
+      "source_ref",
+      "visibility"
+    ],
+    "relation_types": [
+      "BIOLOGICAL_PARENT",
+      "SPOUSE",
+      "SIBLING",
+      "PATERNAL_GRANDPARENT",
+      "MATERNAL_GRANDPARENT",
+      "PATERNAL_AUNT_UNCLE",
+      "MATERNAL_AUNT_UNCLE",
+      "COUSIN",
+      "IN_LAW",
+      "VILLAGE_KIN",
+      "NEIGHBOR",
+      "GODPARENT_OR_SOCIAL_KIN"
+    ],
+    "rules": [
+      "血缘、姻亲、邻里和社会性亲属必须分开建边。",
+      "堂亲与表亲必须区分父系/母系来源。",
+      "称谓不等于已解析的具体人物；先记录称谓，再补姓名和关系边。",
+      "独生女是已确认信息，不得创建兄弟姐妹实体。",
+      "亲属姓名、出生信息、住址和私人事件不得推测；敏感细节按最小必要原则保存。",
+      "用户修正亲属关系时追加修订，旧关系标记SUPERSEDED或DISPUTED，不直接删除。"
+    ]
+  },
+  "village_network_capture": [
+    "同村同宗但非直系亲属的人",
+    "邻里与童年玩伴",
+    "经常往来的亲戚家庭",
+    "节庆/探亲时才见面的亲属",
+    "共同劳动或互助经历",
+    "村中称谓和方言称呼"
+  ],
+  "family_event_domains": [
+    "出生与成长照料",
+    "家庭搬迁与住房变化",
+    "探亲和家族聚会",
+    "节庆与家庭仪式",
+    "长辈教导与家庭故事",
+    "家庭职业与生活来源",
+    "亲属之间的帮助、冲突与和解"
+  ],
+  "status_policy": {
+    "UNKNOWN": "没有可靠资料，不代表不存在",
+    "PARTIAL": "只确认家庭结构或部分成员",
+    "SOURCED": "有来源但未由用户确认",
+    "USER_CONFIRMED": "用户明确确认",
+    "DISPUTED": "关系版本冲突"
+  },
+  "initial_graph_status": "PARTIAL",
+  "initial_graph_note": "当前只确认普通家庭、独生女、土家族和家乡；父母、四位祖辈、旁系亲属及村庄亲缘网络尚无可确认姓名和具体关系记录。"
+}
