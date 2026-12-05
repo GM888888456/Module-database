@@ -46,11 +46,11 @@ BEGIN
     IF TG_OP = 'DELETE' THEN
         target_partition := OLD.partition;
         target_id := OLD.id;
-        old_bytes := pg_column_size(OLD);
+        old_bytes := pg_column_size(to_jsonb(OLD));
     ELSE
         target_partition := NEW.partition;
         target_id := NEW.id;
-        new_bytes := pg_column_size(NEW);
+        new_bytes := pg_column_size(to_jsonb(NEW));
         IF TG_OP = 'UPDATE' THEN
             IF OLD.partition <> NEW.partition THEN
                 RAISE EXCEPTION 'knowledge partition reassignment is forbidden';
@@ -109,7 +109,7 @@ BEGIN
         bytes_used := 0;
         FOREACH table_name IN ARRAY tracked_tables LOOP
             EXECUTE format(
-                'SELECT coalesce(sum(pg_column_size(t)), 0)::bigint FROM %I t WHERE partition = %L',
+                'SELECT coalesce(sum(pg_column_size(to_jsonb(t))), 0)::bigint FROM %I t WHERE partition = %L',
                 table_name, partition_name
             ) INTO bytes_used;
             UPDATE knowledge_partition_usage
