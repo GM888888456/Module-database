@@ -66,3 +66,9 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - `migrations/034_safe_event_causal_cycle_trigger.sql` replaces the earlier cycle trigger body so INSERT does not dereference the unassigned OLD row.
 
 采集模板已由 `bootstrap_life_history.py` 作为63份 `LIFE_HISTORY_CAPTURE_TEMPLATE` 检索文档投影：每个成长阶段对应9条轨迹。模板使用确定性UUID，重复bootstrap不会重复创建；内容标记为 `PROPOSED`、`GROWTH`、`APPEND_ONLY`，并明确声明 `retrieval_prompt_only_not_a_personal_fact`。模板不会创建任何个人事件，也不会把未知轨迹标成已发生。
+
+## 公开教育背景资料与个人记忆隔离
+
+`shen_xinmo_public_context_sources.json` 保存已打开阅读的4份公开网页：御茶水女子大学学则、信息科学科课程介绍、铜仁一中校史及近年教育报道。每条来源都记录发布时间/访问时间、来源类型、获知渠道、可靠性、可支持的主张和明确限制。
+
+Bootstrap 将其作为 `PUBLIC_CONTEXT_SOURCE` 检索文档写入，验证标记为 `OBSERVED`，内容范围为 `PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE`。它们只解释学校制度和公开背景，不能证明沈心沫修过某门课、参加过某项活动、就读过某校区或在某天放假。梅子小学、复兴中学的准确公开实体仍未完成匹配，不能拿同名学校资料填充。
