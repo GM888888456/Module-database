@@ -3,6 +3,7 @@ from uuid import UUID, uuid4
 
 import asyncpg
 import pytest
+from pathlib import Path
 
 
 RUNTIME_DSN = os.getenv("AMO_DATA_TEST_RUNTIME_DSN")
@@ -16,7 +17,7 @@ async def test_migration_ledger_and_foundation_guards():
     owner = await asyncpg.connect(OWNER_DSN)
     try:
         versions = await runtime.fetchval("SELECT count(*) FROM schema_migrations")
-        assert versions == 17
+        assert versions == len(list(Path(__file__).parents[1].glob('migrations/[0-9][0-9][0-9]_*.sql')))
 
         growth_id = await runtime.fetchval(
             """
