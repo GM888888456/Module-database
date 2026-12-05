@@ -109,6 +109,7 @@ async def _get_or_create_entity(
             "PERSON": "life_history.profile",
             "EDUCATIONAL_INSTITUTION": "life_history.education",
             "ORGANIZATION": "life_history.company",
+            "AI_MODEL_BRAND": "company.ai_model",
             "SOFTWARE_PRODUCT": "product.reading.reader",
         }.get(entity_type, "life_history.entities"),
         title=name,
