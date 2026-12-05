@@ -142,7 +142,7 @@ The agreed logical knowledge budget is 1,000,000,000 bytes (decimal 1 GB), split
 
 Migration 015 adds transactional accounting and write-time capacity enforcement for canonical PostgreSQL knowledge rows and their retrieval projections: entities, facts, relationships, timeline events, memories, personality traits, style examples and retrieval documents. Existing rows are baseline-counted during migration. Every insert/update/delete changes the usage ledger and appends an immutable storage event in the same transaction. Partition reassignment is rejected. The policy table is bootstrap-managed; runtime callers cannot increase their own quota.
 
-The byte counter uses PostgreSQL row-size accounting (pg_column_size), so it is a logical row-payload budget, not a promise about total disk consumption: indexes, WAL, vacuum bloat, backups and external object-store media are operational storage tracked separately. Keep reserve capacity for those overheads. FOUNDATION remains immutable-by-default and is populated only through controlled bootstrap; GROWTH is the appendable/revisable 70% area.
+The byte counter measures each tracked record as `pg_column_size(to_jsonb(row))`, so it includes the full logical field payload even when PostgreSQL stores large text/JSON values out-of-line. It is still a logical knowledge-payload budget, not a promise about total disk consumption: indexes, WAL, vacuum bloat, operational audit/history tables, backups and external object-store media are tracked separately. Keep reserve capacity for those overheads. FOUNDATION remains immutable-by-default and is populated only through controlled bootstrap; GROWTH is the appendable/revisable 70% area.
 
 
 ## Period-level life-history coverage
