@@ -1,0 +1,40 @@
+from pathlib import Path
+
+ROOT = Path(__file__).parents[1]
+
+
+def test_event_model_keeps_people_time_and_causal_edges_structured():
+    sql = (ROOT / "migrations/032_life_history_event_people_causality_dependencies.sql").read_text(encoding="utf-8")
+    assert "CREATE TABLE life_history_event_time_bounds" in sql
+    assert "CREATE TABLE life_history_event_people" in sql
+    assert "CREATE TABLE life_history_event_causality" in sql
+    assert "'INITIATOR'" in sql and "'WITNESS'" in sql and "'AFFECTED_PERSON'" in sql
+    assert "'DIRECT_CAUSE'" in sql and "'CONTRIBUTING_CAUSE'" in sql
+    assert "causal or temporal event graph cannot contain a directed cycle" in sql
+    assert "do not fabricate" in sql
+
+
+def test_memory_supports_firsthand_secondhand_and_public_research():
+    sql = (ROOT / "migrations/033_life_history_multi_perspective_memory.sql").read_text(encoding="utf-8")
+    assert "CREATE TABLE life_history_knowledge_sources" in sql
+    assert "CREATE TABLE life_history_memory_acquisitions" in sql
+    assert "CREATE TABLE life_history_event_source_links" in sql
+    assert "CREATE TABLE life_history_fact_source_links" in sql
+    for channel in (
+        "PERSONAL_EXPERIENCE", "TOLD_BY_PERSON", "WEB_SEARCH", "READING",
+        "NEWS_MEDIA", "OFFICIAL_DOCUMENT", "CHAT_MESSAGE", "CROSS_SOURCE_SYNTHESIS",
+    ):
+        assert f"'{channel}'" in sql
+    for perspective in ("FIRST_PERSON", "SECOND_HAND", "THIRD_PARTY_REPORT", "PUBLIC_INFORMATION", "DOCUMENTARY", "INFERRED"):
+        assert f"'{perspective}'" in sql
+    assert "memory acquisition and knowledge source owner mismatch" in sql
+    assert "event source links must share owner" in sql
+
+
+def test_daily_event_retrieval_exposes_people_and_memory_provenance():
+    route = (ROOT / "src/amo_data/life_history_routes.py").read_text(encoding="utf-8")
+    assert "'people', COALESCE((" in route
+    assert "'memory_sources', COALESCE((" in route
+    assert "'causal_links', COALESCE((" in route
+    assert "life_history_event_source_links" in route
+    assert "life_history_memory_acquisitions" in route
