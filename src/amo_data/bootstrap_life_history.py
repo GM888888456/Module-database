@@ -387,7 +387,12 @@ async def _get_or_create_memory(
     source_ref: str,
     importance: int = 80,
     clarity: str = "CLEAR",
+    partition: str = PARTITION,
+    visibility: str = VISIBILITY,
+    mutability: str | None = None,
 ) -> tuple[Any, bool]:
+    if mutability is None:
+        mutability = "IMMUTABLE" if partition == "FOUNDATION" else "APPEND_ONLY"
     payload = {
         "memory_type": memory_type, "domain": domain, "title": title,
         "summary": summary, "content": content, "event_precision": event_precision,
@@ -399,13 +404,19 @@ async def _get_or_create_memory(
     request_hash = hashlib.sha256(_dump(payload).encode("utf-8")).hexdigest()
     row = await conn.fetchrow(
         """
-        SELECT id, request_hash, verification FROM memory_items
+        SELECT id, request_hash, verification, partition, visibility, mutability FROM memory_items
         WHERE owner_entity_id = $1 AND idempotency_key = $2
         """,
         owner_id, memory_key,
     )
     if row:
-        if row["request_hash"] != request_hash or row["verification"] != verification:
+        if (
+            row["request_hash"] != request_hash
+            or row["verification"] != verification
+            or row["partition"] != partition
+            or row["visibility"] != visibility
+            or row["mutability"] != mutability
+        ):
             raise RuntimeError(f"memory seed drift requires reviewed revision: {memory_key}")
         memory_id = row["id"]
         await _upsert_retrieval_document(
@@ -414,9 +425,9 @@ async def _get_or_create_memory(
             entity_ids=[owner_id, *participants], source_ref=source_ref,
             life_stage=life_stage, life_track=life_track,
             event_category=event_category, age_start_month=age_start_month,
-            age_end_month=age_end_month, partition="GROWTH",
-            visibility="RELATIONSHIP", verification=verification,
-            mutability="APPEND_ONLY",
+            age_end_month=age_end_month, partition=partition,
+            visibility=visibility, verification=verification,
+            mutability=mutability,
         )
         return memory_id, False
 
@@ -436,9 +447,9 @@ async def _get_or_create_memory(
         )
         """,
         memory_id, owner_id, memory_type, domain, title, summary, content,
-        event_precision, clarity, importance, participants, verification,
-        source_type, source_ref, memory_key, request_hash, life_stage, life_track,
-        event_category, age_start_month, age_end_month,
+        event_precision, clarity, importance, participants, partition, visibility,
+        verification, source_type, source_ref, mutability, memory_key, request_hash,
+        life_stage, life_track, event_category, age_start_month, age_end_month,
     )
     await _upsert_retrieval_document(
         conn, source_type="MEMORY", source_id=memory_id, domain=domain,
@@ -446,9 +457,9 @@ async def _get_or_create_memory(
         entity_ids=[owner_id, *participants], source_ref=source_ref,
         life_stage=life_stage, life_track=life_track,
         event_category=event_category, age_start_month=age_start_month,
-        age_end_month=age_end_month, partition="GROWTH",
-        visibility="RELATIONSHIP", verification=verification,
-        mutability="APPEND_ONLY",
+        age_end_month=age_end_month, partition=partition,
+        visibility=visibility, verification=verification,
+        mutability=mutability,
     )
     return memory_id, True
 
@@ -636,6 +647,7 @@ async def bootstrap_life_history(
             age_start_month=300, age_end_month=311,
             participants=[spouse_id], verification="PROPOSED",
             source_ref=wedding_source, importance=90, clarity="PARTIAL",
+            partition="GROWTH", visibility="PRIVATE", mutability="APPEND_ONLY",
         )
         created["memories"] += int(fresh)
 
