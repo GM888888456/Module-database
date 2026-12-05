@@ -1765,6 +1765,8 @@ async def _bootstrap_life_history_reference_indexes(
             raise RuntimeError(f"context-only fact has invalid knowledge scope: {fact['fact_id']}")
 
     dedup = reference_indexes_seed["event_dedup_map"]
+    if len(dedup.get("groups", [])) != 5:
+        raise RuntimeError("event dedup map must retain five reviewed relation groups")
     dedup_ids = set()
     for group in dedup.get("groups", []):
         for key in ("event_ids", "canonical_event_ids", "related_stage_ids", "related"):
