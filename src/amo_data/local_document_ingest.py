@@ -13,6 +13,9 @@ from pypdf import PdfReader
 
 
 MAX_DOCUMENT_BYTES = 25 * 1024 * 1024
+MAX_ARCHIVE_EXPANDED_BYTES = 100 * 1024 * 1024
+MAX_ARCHIVE_ENTRIES = 5000
+MAX_PDF_PAGES = 10000
 CHUNK_TARGET_CHARS = 1800
 CHUNK_OVERLAP_CHARS = 180
 SUPPORTED_EXTENSIONS = {".txt", ".md", ".markdown", ".html", ".htm", ".pdf", ".docx", ".epub", ".csv", ".json", ".xml"}
@@ -75,6 +78,16 @@ def _xml_text(raw: bytes, tags: set[str]) -> str:
     return "\n".join(values)
 
 
+
+def _safe_archive_infos(archive: zipfile.ZipFile):
+    infos = archive.infolist()
+    if len(infos) > MAX_ARCHIVE_ENTRIES:
+        raise ValueError("archive_contains_too_many_entries")
+    if sum(info.file_size for info in infos) > MAX_ARCHIVE_EXPANDED_BYTES:
+        raise ValueError("archive_expands_beyond_100_mib")
+    return infos
+
+
 def extract_document(file_name: str, raw: bytes) -> ExtractedDocument:
     if not raw:
         raise ValueError("empty_document")
@@ -87,6 +100,8 @@ def extract_document(file_name: str, raw: bytes) -> ExtractedDocument:
 
     if ext == ".pdf":
         reader = PdfReader(BytesIO(raw), strict=False)
+        if len(reader.pages) > MAX_PDF_PAGES:
+            raise ValueError("pdf_contains_too_many_pages")
         for number, page in enumerate(reader.pages, start=1):
             text = _clean(page.extract_text() or "")
             if text:
@@ -94,13 +109,15 @@ def extract_document(file_name: str, raw: bytes) -> ExtractedDocument:
         parser_name, parser_version = "pypdf", "5.x"
     elif ext == ".docx":
         with zipfile.ZipFile(BytesIO(raw)) as archive:
+            _safe_archive_infos(archive)
             text = _xml_text(archive.read("word/document.xml"), {"t"})
         if text.strip():
             sections.append(ExtractedSection(_clean(text)))
         parser_name, parser_version = "python-stdlib-zip+xml", "1"
     elif ext == ".epub":
         with zipfile.ZipFile(BytesIO(raw)) as archive:
-            names = sorted(n for n in archive.namelist() if n.lower().endswith((".xhtml", ".html", ".htm")))
+            infos = _safe_archive_infos(archive)
+            names = sorted(info.filename for info in infos if info.filename.lower().endswith((".xhtml", ".html", ".htm")))
             for name in names:
                 parser = _TextHTMLParser()
                 parser.feed(archive.read(name).decode("utf-8", errors="replace"))
