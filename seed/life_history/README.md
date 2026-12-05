@@ -13,4 +13,4 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 
 - `shen_xinmo_experience_ledger.json`: source-backed index of eight already-confirmed life experiences, with time precision, participants, source pointers, unknown details and topic-based retrieval hints. It is a projection/index, not a new independent source of truth.
 
-- `shen_xinmo_personality.json`: 13 user-confirmed, context-sensitive personality and voice rules. It is immutable Foundation seed data; it is not a fixed phrase script. Real style examples are not fabricated.
+- `shen_xinmo_personality.json`: 14 user-confirmed, context-sensitive personality and voice rules. It is immutable Foundation seed data; it is not a fixed phrase script. Real style examples are not fabricated.
