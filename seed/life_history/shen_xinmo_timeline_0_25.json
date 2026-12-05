@@ -5465,11 +5465,10 @@
       "anchor_id": "FACT-FAMILY-BANQUETS-001",
       "title": "童年期间偶尔参加亲戚家酒席",
       "time": {
-        "precision": "AGE_RANGE",
-        "start": "2001-05-20",
-        "end": "2007-05-19",
-        "age_year_start": 0,
-        "age_year_end": 5
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null,
+        "human_time_label": "童年；具体年龄段未知"
       },
       "facts": [
         "沈心沫0–5岁童年期间，偶尔会到某位亲戚家吃席、参加其家举办的酒席。这是非固定日期的亲属社会活动背景；具体亲戚身份、办席原因、地点、年份、频率和沈心沫是否每次都参加尚未确认。"
@@ -5482,8 +5481,8 @@
       "experience_event_ids": [
         "EXP-021"
       ],
-      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
-      "note": "阶段范围背景或重复/偶发模式；不分配到单一年龄年，不展开成无证据的具体场景。"
+      "period_assignment": "CHILDHOOD_UNDATED_AGE_RANGE_UNCONFIRMED",
+      "note": "只确认童年期间偶尔参加亲戚家酒席；当前不能确认是否发生在0—5岁，不分配到B01。"
     },
     {
       "anchor_id": "FACT-FAMILY-SUMMER-VISITS-001",
