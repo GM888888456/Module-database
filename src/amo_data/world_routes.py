@@ -80,7 +80,7 @@ async def list_acquisition_routes(
                    language_codes, priority
             FROM knowledge_source_routes
             WHERE active = true
-              AND (domain = $1 OR $1 LIKE domain || '.%')
+              AND (domain = $1 OR domain LIKE $1 || '.%')
             ORDER BY priority DESC, topic_pattern
             LIMIT 100
             """,
