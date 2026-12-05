@@ -1070,7 +1070,27 @@ async def _bootstrap_experience_ledger(
                 counts["knowledge_sources"] += 1
             source_cache[source_ref] = source_id
 
+            source_cache[source_ref] = source_id
+
+    # Acquisition is claim/event-specific: one chat source may describe several events,
+    # and original_event_time_known differs from claim to claim.
+    for event in ledger_seed["events"]:
+        for source_ref in split_refs(event.get("source_ref")):
+            source_id = source_cache[source_ref]
+            cache_key = f"{event['event_id']}|{source_ref}"
+            temporal = event.get("time", {})
+            original_time_known = bool(
+                temporal.get("start") or temporal.get("end")
+                or temporal.get("age_year") is not None
+                or temporal.get("age_start_month") is not None
+            )
+            date_text = source_ref.removeprefix("conversation:")
+            source_date = date.fromisoformat(date_text)
             learned_at = datetime.combine(source_date, time.min, tzinfo=timezone.utc)
+            acquisition_note = (
+                f"项目从{date_text}用户聊天记录获知{event['event_id']}：{event['title']}；"
+                "提供者是否亲历或见证未知。"
+            )
             existing_acquisitions = await conn.fetch(
                 """
                 SELECT id, learned_at, learned_at_precision, acquisition_note,
@@ -1081,14 +1101,14 @@ async def _bootstrap_experience_ledger(
                 WHERE owner_entity_id = $1 AND source_id = $2
                   AND acquisition_channel = 'CHAT_MESSAGE'
                   AND perspective = 'SECOND_HAND'
-                  AND source_refs = $3::text[]
+                  AND source_refs = $3::text[] AND acquisition_note = $4
                 """,
-                owner_id, source_id, [source_ref],
+                owner_id, source_id, [source_ref], acquisition_note,
             )
             expected_acquisition = {
                 "learned_at": learned_at,
                 "learned_at_precision": "DAY",
-                "acquisition_note": "项目从该日期的用户聊天记录获知沈心沫经历；提供者是否亲历或见证未知。",
+                "acquisition_note": acquisition_note,
                 "source_excerpt": "",
                 "source_location": "",
                 "source_refs": [source_ref],
@@ -1098,19 +1118,14 @@ async def _bootstrap_experience_ledger(
                 "visibility": "PRIVATE",
                 "mutability": "APPEND_ONLY",
                 "informant_role": "SPOUSE_AND_USER_INFORMANT",
-                "original_event_time_known": False,
+                "original_event_time_known": original_time_known,
             }
             if len(existing_acquisitions) > 1:
-                raise RuntimeError(f"duplicate experience memory acquisition: {source_ref}")
+                raise RuntimeError(f"duplicate experience memory acquisition: {cache_key}")
             if existing_acquisitions:
                 row = dict(existing_acquisitions[0])
-                # Original event-time knowledge is source/event-specific; validate immutable
-                # source metadata here and leave the per-event value in the event-source link.
-                for key in ("learned_at", "learned_at_precision", "acquisition_note",
-                            "source_excerpt", "source_location", "source_refs", "verification",
-                            "confidence", "partition", "visibility", "mutability", "informant_role"):
-                    if row[key] != expected_acquisition[key]:
-                        raise RuntimeError(f"experience acquisition drift requires reviewed revision: {source_ref}")
+                if any(row[key] != value for key, value in expected_acquisition.items()):
+                    raise RuntimeError(f"experience acquisition drift requires reviewed revision: {cache_key}")
                 acquisition_id = row["id"]
             else:
                 acquisition_id = uuid4()
@@ -1125,12 +1140,12 @@ async def _bootstrap_experience_ledger(
                     ) VALUES ($1,$2,$3,'CHAT_MESSAGE','SECOND_HAND',$4,'DAY',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
                     """,
                     acquisition_id, owner_id, source_id, learned_at,
-                    expected_acquisition["informant_role"], False,
-                    expected_acquisition["acquisition_note"], "", "",
-                    [source_ref], "CONFIRMED_BY_USER", None, "GROWTH", "PRIVATE", "APPEND_ONLY",
+                    expected_acquisition["informant_role"], original_time_known,
+                    acquisition_note, "", "", [source_ref], "CONFIRMED_BY_USER",
+                    None, "GROWTH", "PRIVATE", "APPEND_ONLY",
                 )
                 counts["memory_acquisitions"] += 1
-            acquisition_cache[source_ref] = acquisition_id
+            acquisition_cache[cache_key] = acquisition_id
 
     # Create canonical timeline event rows before inserting any inter-event links.
     for event in ledger_seed["events"]:
@@ -1341,7 +1356,7 @@ async def _bootstrap_experience_ledger(
                 counts["event_people"] += 1
 
         for source_ref in source_refs:
-            acquisition_id = acquisition_cache[source_ref]
+            acquisition_id = acquisition_cache[f"{event_key}|{source_ref}"]
             await conn.execute(
                 """
                 INSERT INTO life_history_event_source_links(
