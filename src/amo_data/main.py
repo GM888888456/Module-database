@@ -11,6 +11,7 @@ from amo_data.job_routes import router as job_router
 from amo_data.verification_routes import router as verification_router
 from amo_data.life_history_routes import router as life_history_router
 from amo_data.world_routes import router as world_router
+from amo_data.local_knowledge_routes import router as local_knowledge_router
 
 
 @asynccontextmanager
@@ -35,6 +36,7 @@ app.include_router(job_router)
 app.include_router(verification_router)
 app.include_router(life_history_router)
 app.include_router(world_router)
+app.include_router(local_knowledge_router)
 
 
 @app.get("/health/live", tags=["operations"])
