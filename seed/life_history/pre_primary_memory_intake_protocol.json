@@ -396,12 +396,12 @@
     },
     "mapping": {
       "USER_CURRENT_CHAT": {
-        "source_kind": "OTHER_PERSON_ACCOUNT",
+        "source_kind": "CHAT",
         "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
         "perspective": "SECOND_HAND",
         "knowledge_holder": "PROJECT",
         "acquisition_context": "PROJECT_INGESTION",
-        "rule": "用户在当前对话提供的叙述由项目接收；不表示沈心沫本人当时知道或回忆。"
+        "rule": "用户在当前对话提供的叙述由项目接收；不表示沈心沫本人当时知道或回忆。 来源载体是当前对话记录，因此source_kind保留CHAT；提供者身份由source_entity_id/author_label描述，获知渠道使用USER_SUPPLIED_ACCOUNT。"
       },
       "SUBJECT_SELF_RECOLLECTION": {
         "source_kind": "SUBJECT_RECOLLECTION",
