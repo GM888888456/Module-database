@@ -301,14 +301,16 @@
     "subject_spatial_familiarity_records": 1,
     "subject_places_with_lived_experience_context": 1,
     "subject_spatial_familiarity_status": "GENERAL_AREA_FAMILIARITY_EXPECTED_SPECIFIC_MENTAL_MAP_DETAILS_PENDING_RECALL",
-    "confirmed_subject_visit_note": "用户明确确认主体去过/成长于贾村村；具体访问事件日期、路线和地标未提供。",
+    "confirmed_subject_visit_note": "用户明确确认主体去过/成长于贾村村，支持一个村级生活地/访问背景记录；具体访问事件日期、路线、同行人和地标未提供，镇中心设施访问仍未单独确认。",
     "childhood_spatial_model": "TOWNSHIP_CENTRIC_AGE_0_12_RARE_OUT_OF_TOWNSHIP_EXCURSIONS_ALLOWED",
     "town_spatial_reference_model": "CREATED_WITH_SECONDARY_SOURCE_RELATIVE_RELATIONS",
     "town_center_named_anchors": 4,
     "town_subarea_named_anchors": 10,
     "town_center_coordinate_verified": false,
     "subject_town_center_visit_status": "NOT_INDIVIDUALLY_CONFIRMED",
-    "spatial_modeling_note": "用户确认0—12岁日常活动以镇域为主、较少出镇但并非绝不出镇；此为活动范围模式，不是具体出行事件。"
+    "spatial_modeling_note": "用户确认0—12岁日常活动以镇域为主、较少出镇但并非绝不出镇；此为活动范围模式，不是具体出行事件。",
+    "confirmed_specific_visit_events": 0,
+    "confirmed_lived_place_contexts": 1
   },
   "administrative_history_timeline": [
     {
@@ -546,7 +548,7 @@
               "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_info.html",
               "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
             ],
-            "note": "资料仅有乡镇水资源丰富/村情水产资源等概括性描述；具体河流、溪沟、水库、流向、距离和历史状态均未确认。"
+            "note": "资料仅有乡镇水资源丰富/村情水产资源等概括性描述；不能据此确认具体河流、溪沟、水库、流向、距离、历史状态或主体到访。"
           },
           {
             "feature_id": "GEO-FEAT-REGION-003",
@@ -1171,5 +1173,130 @@
       "2001—2013村级行政边界变化"
     ],
     "map_accuracy_warning": "本模型是文字地理关系与历史时序模型，未取得七星社区、贾村村和各村边界的可验证矢量数据。所有相对方位/距离均保留原始来源语境，不能当作精确导航路线。"
-  }
+  },
+  "historical_map_acquisition_queue": [
+    {
+      "task_id": "GEO-MAP-TASK-001",
+      "title": "贾村村及复兴乡历史行政区划图",
+      "target_periods": [
+        "2001-05-20/2007-11",
+        "2007-11/2010-11",
+        "2010-11/2013-05-19"
+      ],
+      "required_artifacts": [
+        "德府函〔2007〕118号原件",
+        "德府函〔2010〕107号原件",
+        "当年村级行政区划图或村界附件"
+      ],
+      "source_routes": [
+        "德江县档案馆",
+        "德江县民政部门",
+        "贵州省档案馆"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "记录文件形成时间、实施时间、图例、比例尺和适用行政层级；不把行政边界变化等同于自然村迁移。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-002",
+      "title": "复兴乡历史地形图与水系图",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013"
+      ],
+      "required_artifacts": [
+        "1:50000或更大比例尺地形图",
+        "河流溪沟水库水利图层",
+        "图幅编号和坐标参考系"
+      ],
+      "source_routes": [
+        "贵州省自然资源部门测绘档案",
+        "德江县水利志/水利部门",
+        "国家地理信息公共服务平台"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "分别记录河流、溪沟、水库、山脊、坝子及其空间精度；乡镇级水系不得直接下推到贾村家庭周边。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-003",
+      "title": "326国道与杭瑞高速历史线路和通车时间",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013"
+      ],
+      "required_artifacts": [
+        "道路历史线路图",
+        "工程建设批复或竣工资料",
+        "分段开工/通车时间"
+      ],
+      "source_routes": [
+        "贵州省交通运输厅",
+        "铜仁市交通运输部门",
+        "德江县交通运输部门"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "国道与高速分开建档；没有历史通车证据时不得投影为童年道路记忆。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-004",
+      "title": "七星社区现集镇与老场组历史场址地图",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013",
+        "CURRENT"
+      ],
+      "required_artifacts": [
+        "老场组历史场址定位资料",
+        "七星场迁址前后对照图",
+        "街巷和集市范围图"
+      ],
+      "source_routes": [
+        "复兴镇政府",
+        "七星社区居委会",
+        "德江县地方志/地名志"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "现集镇与老场组作为两个独立地点实体候选；不推断主体曾到访。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-005",
+      "title": "复兴镇学校与公共服务设施历史位置",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013"
+      ],
+      "required_artifacts": [
+        "学校校名沿革",
+        "学校校址和迁址记录",
+        "卫生院、邮政、集市等设施历史地址"
+      ],
+      "source_routes": [
+        "德江县教育志/教育部门",
+        "复兴镇中心学校",
+        "德江县卫生志/卫生部门"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "学校和设施存在不证明沈心沫就读、到访或使用；每个设施记录有效年份。"
+    },
+    {
+      "task_id": "GEO-MAP-TASK-006",
+      "title": "贾村村村民组与自然聚落空间结构",
+      "target_periods": [
+        "2001-2007",
+        "2007-2013",
+        "CURRENT"
+      ],
+      "required_artifacts": [
+        "村民组名录",
+        "自然村/聚落分布图",
+        "村民组调整和更名记录"
+      ],
+      "source_routes": [
+        "贾村村村委会",
+        "德江县地名志",
+        "复兴镇地方志资料"
+      ],
+      "status": "NOT_ACQUIRED",
+      "completion_rule": "花院子、寨上、下坎土仅作为待核验名称；不得分配精确坐标或主体居住点。"
+    }
+  ]
 }
