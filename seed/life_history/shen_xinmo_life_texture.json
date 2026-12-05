@@ -81,6 +81,13 @@
       "fact": "御茶水女子大学学习信息科学/计算机方向",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+    },
+    {
+      "id": "ANCHOR-011",
+      "domain": "EDUCATION_PERFORMANCE",
+      "fact": "求学阶段学习成绩很好",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04"
     }
   ],
   "evidence_states": {
