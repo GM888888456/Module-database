@@ -977,6 +977,7 @@ async def bootstrap_life_history(
                 content=_dump(anchor["content"]),
                 event_precision="UNKNOWN", life_stage="UNKNOWN",
                 life_track=anchor["life_track"], event_category=anchor["event_category"],
+                age_start_month=None, age_end_month=None,
                 participants=anchor["participants"], verification=VERIFICATION,
                 source_ref=anchor["source_ref"], importance=anchor["importance"],
             )
