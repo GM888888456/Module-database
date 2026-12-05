@@ -107,6 +107,9 @@ BEGIN
     IF source_record.visibility <> 'PRIVATE' THEN
         RAISE EXCEPTION 'only private memories can be promoted' USING ERRCODE = '42501';
     END IF;
+    IF EXISTS (SELECT 1 FROM memory_items WHERE supersedes_id = p_source_memory_id) THEN
+        RAISE EXCEPTION 'source memory already has a successor' USING ERRCODE = '23505';
+    END IF;
     IF source_record.domain <> 'life_history'
        AND source_record.domain NOT LIKE 'life_history.%' THEN
         RAISE EXCEPTION 'only life-history memories can be promoted' USING ERRCODE = '42501';
@@ -180,7 +183,7 @@ BEGIN
         event_precision, event_start, event_end, clarity, importance,
         emotional_context, participants, partition, visibility, verification,
         confidence, source_type, source_ref, created_by, idempotency_key,
-        request_hash, revision, life_stage, life_track, event_category,
+        request_hash, revision, supersedes_id, life_stage, life_track, event_category,
         age_start_month, age_end_month, mutability
     ) VALUES (
         promotion_id, p_owner_entity_id, source_record.memory_type, effective_domain,
@@ -189,8 +192,9 @@ BEGIN
         source_record.importance, source_record.emotional_context, effective_participants,
         'FOUNDATION','PRIVATE',source_record.effective_verification,
         source_record.confidence,'FOUNDATION_PROMOTION',p_source_ref,p_principal_id,
-        p_idempotency_key,p_request_hash,1,target_period.life_stage,p_life_track,
-        source_record.event_category,effective_age_start,effective_age_end,'IMMUTABLE'
+        p_idempotency_key,p_request_hash,source_record.revision + 1,p_source_memory_id,
+        target_period.life_stage,p_life_track,source_record.event_category,
+        effective_age_start,effective_age_end,'IMMUTABLE'
     );
 
     INSERT INTO retrieval_documents(
@@ -206,6 +210,13 @@ BEGIN
         effective_participants,effective_start,effective_end,source_record.confidence,
         'IMMUTABLE',target_period.life_stage,p_life_track,source_record.event_category,
         effective_age_start,effective_age_end
+    );
+
+    INSERT INTO record_verification_events(
+        source_type, source_id, previous_status, new_status, actor_id, reason, source_ref
+    ) VALUES (
+        'MEMORY',p_source_memory_id,source_record.effective_verification,'SUPERSEDED',
+        p_principal_id,'Promoted to immutable Foundation memory ' || promotion_id::text,p_source_ref
     );
 
     UPDATE life_history_period_coverage
