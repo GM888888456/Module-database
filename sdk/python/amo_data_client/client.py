@@ -76,6 +76,11 @@ class AmoDataClient:
             "POST", f"/v1/memories/{memory_id}/revisions", json=revision
         )
 
+    async def resolve_entity(self, canonical_name: str) -> dict[str, Any]:
+        return await self._request(
+            "GET", "/v1/entities/resolve", params={"canonical_name": canonical_name}
+        )
+
     async def get_life_history_coverage(self, owner_entity_id: str) -> dict[str, Any]:
         return await self._request(
             "GET", f"/v1/life-history/coverage/{owner_entity_id}"
