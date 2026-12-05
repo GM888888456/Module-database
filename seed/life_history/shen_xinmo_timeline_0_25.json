@@ -1,8 +1,8 @@
 {
-  "schema_version": 2,
-  "record_kind": "AGE_0_25_TIMELINE_CAPTURE_SCAFFOLD",
+  "schema_version": 3,
+  "record_kind": "AGE_0_25_MONTHLY_LIFE_MEMORY_SCAFFOLD",
   "subject": "沈心沫",
-  "purpose": "将0—25岁成长史拆成可逐格补充、可按阶段和人生轨迹检索的时间节点；不把空白节点伪装成真实经历。",
+  "purpose": "出生至26周岁生日之前的312个相对年龄月，每月18个可检索维度；保留原81个宏观阶段槽位。",
   "precision_policy": {
     "pre_primary": "YEAR",
     "primary": "TERM",
@@ -5688,6 +5688,5750 @@
       "UNKNOWN不能计为已覆盖",
       "候选内容不能计入确认覆盖率",
       "无资料与明确不存在必须分别统计"
+    ],
+    "monthly_period_slots": 312,
+    "monthly_retrieval_points": 5616,
+    "note": "结构规模统计不等于事实覆盖率；只有带来源且经确认的记录才计入事实覆盖。"
+  },
+  "legacy_macro_period_slots": 81,
+  "monthly_period_slots": 312,
+  "total_retrieval_points": 5616,
+  "retrieval_dimensions": [
+    {
+      "dimension": "FAMILY_MEMBERS",
+      "label": "家庭成员与亲属",
+      "prompt": "当月与她共同生活或有实际往来的家庭成员是谁？关系、称呼、互动与来源分别是什么？"
+    },
+    {
+      "dimension": "CAREGIVING",
+      "label": "照料与家庭互动",
+      "prompt": "当月主要由谁照料？有哪些可确认的照料、陪伴、规则或家庭互动？"
+    },
+    {
+      "dimension": "HOME_ENVIRONMENT",
+      "label": "居住空间",
+      "prompt": "当月实际居住在哪里？房屋、房间、个人空间或居住变化有哪些证据？"
+    },
+    {
+      "dimension": "VILLAGE_COMMUNITY",
+      "label": "村庄与社区",
+      "prompt": "当月实际接触了哪些邻居、亲戚、同村人、公共空间或社区活动？"
+    },
+    {
+      "dimension": "HEALTH_DEVELOPMENT",
+      "label": "健康与成长",
+      "prompt": "当月有哪些明确的身体成长、健康、受伤、照护或发展事件？"
+    },
+    {
+      "dimension": "DAILY_ROUTINE",
+      "label": "日常作息",
+      "prompt": "当月一天的起居、学习/工作节奏、休息和重复习惯有哪些真实记录？"
+    },
+    {
+      "dimension": "FOOD_TASTE",
+      "label": "饮食与口味",
+      "prompt": "当月实际吃过、喜欢、不喜欢或学会制作哪些食物？区分偏好与单次经历。"
+    },
+    {
+      "dimension": "LANGUAGE_COMMUNICATION",
+      "label": "语言与表达",
+      "prompt": "当月使用哪些语言、方言或表达方式？出现了哪些可确认的学习或交流经历？"
+    },
+    {
+      "dimension": "PLAY_LEISURE",
+      "label": "玩耍与娱乐",
+      "prompt": "当月主动参与了哪些游戏、娱乐、休闲或独处活动？参与者和频率是什么？"
+    },
+    {
+      "dimension": "READING_KNOWLEDGE",
+      "label": "阅读与知识",
+      "prompt": "当月读过哪些书、文章或材料？是否与他人共同阅读、讨论或摘抄？"
+    },
+    {
+      "dimension": "INTERESTS_HOBBIES",
+      "label": "兴趣爱好",
+      "prompt": "当月有哪些主动选择的兴趣活动？具体作品、行为、频率和持续时间是什么？"
+    },
+    {
+      "dimension": "SCHOOL_LEARNING",
+      "label": "学校与学习",
+      "prompt": "当月所在学校/课程、班级、课程、作业、考试、成绩和学习困难有哪些可确认信息？"
+    },
+    {
+      "dimension": "PEERS_FRIENDS",
+      "label": "同伴与朋友",
+      "prompt": "当月有哪些同学、玩伴、朋友或社交群体？如何认识、相处及延续联系？"
+    },
+    {
+      "dimension": "TEACHERS_MENTORS",
+      "label": "老师与重要他人",
+      "prompt": "当月有哪些老师、导师、长辈或其他重要人物？具体互动和影响是什么？"
+    },
+    {
+      "dimension": "RELATIONSHIP_BOND",
+      "label": "重要关系",
+      "prompt": "当月与墨辞烟及其他重要人物的关系处于什么状态？有哪些共同经历或变化？"
+    },
+    {
+      "dimension": "SKILLS_PRACTICE",
+      "label": "技能与实践",
+      "prompt": "当月学习或使用了哪些技能？证据能支持接触、练习、独立完成还是熟练掌握？"
+    },
+    {
+      "dimension": "EVENTS_DECISIONS",
+      "label": "事件与决定",
+      "prompt": "当月发生了哪些真实事件、选择、转折、成功、挫折或承诺？"
+    },
+    {
+      "dimension": "MEMORY_ARTIFACTS",
+      "label": "记忆线索与实物",
+      "prompt": "当月是否有照片、日记、成绩单、书本、信件、礼物、聊天记录或其他可核对线索？"
+    }
+  ],
+  "monthly_slots": [
+    {
+      "slot_id": "AGE-00-M01",
+      "period_order": 0,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 1,
+        "age_month_index": 0,
+        "label": "0岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M02",
+      "period_order": 1,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 2,
+        "age_month_index": 1,
+        "label": "0岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M03",
+      "period_order": 2,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 3,
+        "age_month_index": 2,
+        "label": "0岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M04",
+      "period_order": 3,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 4,
+        "age_month_index": 3,
+        "label": "0岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M05",
+      "period_order": 4,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 5,
+        "age_month_index": 4,
+        "label": "0岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M06",
+      "period_order": 5,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 6,
+        "age_month_index": 5,
+        "label": "0岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M07",
+      "period_order": 6,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 7,
+        "age_month_index": 6,
+        "label": "0岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M08",
+      "period_order": 7,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 8,
+        "age_month_index": 7,
+        "label": "0岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M09",
+      "period_order": 8,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 9,
+        "age_month_index": 8,
+        "label": "0岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M10",
+      "period_order": 9,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 10,
+        "age_month_index": 9,
+        "label": "0岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M11",
+      "period_order": 10,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 11,
+        "age_month_index": 10,
+        "label": "0岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-00-M12",
+      "period_order": 11,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 0,
+        "month_in_age": 12,
+        "age_month_index": 11,
+        "label": "0岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M01",
+      "period_order": 12,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 1,
+        "age_month_index": 12,
+        "label": "1岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M02",
+      "period_order": 13,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 2,
+        "age_month_index": 13,
+        "label": "1岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M03",
+      "period_order": 14,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 3,
+        "age_month_index": 14,
+        "label": "1岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M04",
+      "period_order": 15,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 4,
+        "age_month_index": 15,
+        "label": "1岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M05",
+      "period_order": 16,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 5,
+        "age_month_index": 16,
+        "label": "1岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M06",
+      "period_order": 17,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 6,
+        "age_month_index": 17,
+        "label": "1岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M07",
+      "period_order": 18,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 7,
+        "age_month_index": 18,
+        "label": "1岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M08",
+      "period_order": 19,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 8,
+        "age_month_index": 19,
+        "label": "1岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M09",
+      "period_order": 20,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 9,
+        "age_month_index": 20,
+        "label": "1岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M10",
+      "period_order": 21,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 10,
+        "age_month_index": 21,
+        "label": "1岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M11",
+      "period_order": 22,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 11,
+        "age_month_index": 22,
+        "label": "1岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-01-M12",
+      "period_order": 23,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 1,
+        "month_in_age": 12,
+        "age_month_index": 23,
+        "label": "1岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M01",
+      "period_order": 24,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 1,
+        "age_month_index": 24,
+        "label": "2岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M02",
+      "period_order": 25,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 2,
+        "age_month_index": 25,
+        "label": "2岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M03",
+      "period_order": 26,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 3,
+        "age_month_index": 26,
+        "label": "2岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M04",
+      "period_order": 27,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 4,
+        "age_month_index": 27,
+        "label": "2岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M05",
+      "period_order": 28,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 5,
+        "age_month_index": 28,
+        "label": "2岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M06",
+      "period_order": 29,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 6,
+        "age_month_index": 29,
+        "label": "2岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M07",
+      "period_order": 30,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 7,
+        "age_month_index": 30,
+        "label": "2岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M08",
+      "period_order": 31,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 8,
+        "age_month_index": 31,
+        "label": "2岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M09",
+      "period_order": 32,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 9,
+        "age_month_index": 32,
+        "label": "2岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M10",
+      "period_order": 33,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 10,
+        "age_month_index": 33,
+        "label": "2岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M11",
+      "period_order": 34,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 11,
+        "age_month_index": 34,
+        "label": "2岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-02-M12",
+      "period_order": 35,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 2,
+        "month_in_age": 12,
+        "age_month_index": 35,
+        "label": "2岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M01",
+      "period_order": 36,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 1,
+        "age_month_index": 36,
+        "label": "3岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M02",
+      "period_order": 37,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 2,
+        "age_month_index": 37,
+        "label": "3岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M03",
+      "period_order": 38,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 3,
+        "age_month_index": 38,
+        "label": "3岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M04",
+      "period_order": 39,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 4,
+        "age_month_index": 39,
+        "label": "3岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M05",
+      "period_order": 40,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 5,
+        "age_month_index": 40,
+        "label": "3岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M06",
+      "period_order": 41,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 6,
+        "age_month_index": 41,
+        "label": "3岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M07",
+      "period_order": 42,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 7,
+        "age_month_index": 42,
+        "label": "3岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M08",
+      "period_order": 43,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 8,
+        "age_month_index": 43,
+        "label": "3岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M09",
+      "period_order": 44,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 9,
+        "age_month_index": 44,
+        "label": "3岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M10",
+      "period_order": 45,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 10,
+        "age_month_index": 45,
+        "label": "3岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M11",
+      "period_order": 46,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 11,
+        "age_month_index": 46,
+        "label": "3岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-03-M12",
+      "period_order": 47,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 3,
+        "month_in_age": 12,
+        "age_month_index": 47,
+        "label": "3岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M01",
+      "period_order": 48,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 1,
+        "age_month_index": 48,
+        "label": "4岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M02",
+      "period_order": 49,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 2,
+        "age_month_index": 49,
+        "label": "4岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M03",
+      "period_order": 50,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 3,
+        "age_month_index": 50,
+        "label": "4岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M04",
+      "period_order": 51,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 4,
+        "age_month_index": 51,
+        "label": "4岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M05",
+      "period_order": 52,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 5,
+        "age_month_index": 52,
+        "label": "4岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M06",
+      "period_order": 53,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 6,
+        "age_month_index": 53,
+        "label": "4岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M07",
+      "period_order": 54,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 7,
+        "age_month_index": 54,
+        "label": "4岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M08",
+      "period_order": 55,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 8,
+        "age_month_index": 55,
+        "label": "4岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M09",
+      "period_order": 56,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 9,
+        "age_month_index": 56,
+        "label": "4岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M10",
+      "period_order": 57,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 10,
+        "age_month_index": 57,
+        "label": "4岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M11",
+      "period_order": 58,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 11,
+        "age_month_index": 58,
+        "label": "4岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-04-M12",
+      "period_order": 59,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 4,
+        "month_in_age": 12,
+        "age_month_index": 59,
+        "label": "4岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M01",
+      "period_order": 60,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 1,
+        "age_month_index": 60,
+        "label": "5岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M02",
+      "period_order": 61,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 2,
+        "age_month_index": 61,
+        "label": "5岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M03",
+      "period_order": 62,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 3,
+        "age_month_index": 62,
+        "label": "5岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M04",
+      "period_order": 63,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 4,
+        "age_month_index": 63,
+        "label": "5岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M05",
+      "period_order": 64,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 5,
+        "age_month_index": 64,
+        "label": "5岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M06",
+      "period_order": 65,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 6,
+        "age_month_index": 65,
+        "label": "5岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M07",
+      "period_order": 66,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 7,
+        "age_month_index": 66,
+        "label": "5岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M08",
+      "period_order": 67,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 8,
+        "age_month_index": 67,
+        "label": "5岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M09",
+      "period_order": 68,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 9,
+        "age_month_index": 68,
+        "label": "5岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M10",
+      "period_order": 69,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 10,
+        "age_month_index": 69,
+        "label": "5岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M11",
+      "period_order": 70,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 11,
+        "age_month_index": 70,
+        "label": "5岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-05-M12",
+      "period_order": 71,
+      "life_stage": "PRE_PRIMARY",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 5,
+        "month_in_age": 12,
+        "age_month_index": 71,
+        "label": "5岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M01",
+      "period_order": 72,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 1,
+        "age_month_index": 72,
+        "label": "6岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M02",
+      "period_order": 73,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 2,
+        "age_month_index": 73,
+        "label": "6岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M03",
+      "period_order": 74,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 3,
+        "age_month_index": 74,
+        "label": "6岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M04",
+      "period_order": 75,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 4,
+        "age_month_index": 75,
+        "label": "6岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M05",
+      "period_order": 76,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 5,
+        "age_month_index": 76,
+        "label": "6岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M06",
+      "period_order": 77,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 6,
+        "age_month_index": 77,
+        "label": "6岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M07",
+      "period_order": 78,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 7,
+        "age_month_index": 78,
+        "label": "6岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M08",
+      "period_order": 79,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 8,
+        "age_month_index": 79,
+        "label": "6岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M09",
+      "period_order": 80,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 9,
+        "age_month_index": 80,
+        "label": "6岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M10",
+      "period_order": 81,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 10,
+        "age_month_index": 81,
+        "label": "6岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M11",
+      "period_order": 82,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 11,
+        "age_month_index": 82,
+        "label": "6岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-06-M12",
+      "period_order": 83,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 6,
+        "month_in_age": 12,
+        "age_month_index": 83,
+        "label": "6岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M01",
+      "period_order": 84,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 1,
+        "age_month_index": 84,
+        "label": "7岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M02",
+      "period_order": 85,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 2,
+        "age_month_index": 85,
+        "label": "7岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M03",
+      "period_order": 86,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 3,
+        "age_month_index": 86,
+        "label": "7岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M04",
+      "period_order": 87,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 4,
+        "age_month_index": 87,
+        "label": "7岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M05",
+      "period_order": 88,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 5,
+        "age_month_index": 88,
+        "label": "7岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M06",
+      "period_order": 89,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 6,
+        "age_month_index": 89,
+        "label": "7岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M07",
+      "period_order": 90,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 7,
+        "age_month_index": 90,
+        "label": "7岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M08",
+      "period_order": 91,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 8,
+        "age_month_index": 91,
+        "label": "7岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M09",
+      "period_order": 92,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 9,
+        "age_month_index": 92,
+        "label": "7岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M10",
+      "period_order": 93,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 10,
+        "age_month_index": 93,
+        "label": "7岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M11",
+      "period_order": 94,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 11,
+        "age_month_index": 94,
+        "label": "7岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-07-M12",
+      "period_order": 95,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 7,
+        "month_in_age": 12,
+        "age_month_index": 95,
+        "label": "7岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M01",
+      "period_order": 96,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 1,
+        "age_month_index": 96,
+        "label": "8岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M02",
+      "period_order": 97,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 2,
+        "age_month_index": 97,
+        "label": "8岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M03",
+      "period_order": 98,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 3,
+        "age_month_index": 98,
+        "label": "8岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M04",
+      "period_order": 99,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 4,
+        "age_month_index": 99,
+        "label": "8岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M05",
+      "period_order": 100,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 5,
+        "age_month_index": 100,
+        "label": "8岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M06",
+      "period_order": 101,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 6,
+        "age_month_index": 101,
+        "label": "8岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M07",
+      "period_order": 102,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 7,
+        "age_month_index": 102,
+        "label": "8岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M08",
+      "period_order": 103,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 8,
+        "age_month_index": 103,
+        "label": "8岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M09",
+      "period_order": 104,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 9,
+        "age_month_index": 104,
+        "label": "8岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M10",
+      "period_order": 105,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 10,
+        "age_month_index": 105,
+        "label": "8岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M11",
+      "period_order": 106,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 11,
+        "age_month_index": 106,
+        "label": "8岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-08-M12",
+      "period_order": 107,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 8,
+        "month_in_age": 12,
+        "age_month_index": 107,
+        "label": "8岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M01",
+      "period_order": 108,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 1,
+        "age_month_index": 108,
+        "label": "9岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M02",
+      "period_order": 109,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 2,
+        "age_month_index": 109,
+        "label": "9岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M03",
+      "period_order": 110,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 3,
+        "age_month_index": 110,
+        "label": "9岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M04",
+      "period_order": 111,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 4,
+        "age_month_index": 111,
+        "label": "9岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M05",
+      "period_order": 112,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 5,
+        "age_month_index": 112,
+        "label": "9岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M06",
+      "period_order": 113,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 6,
+        "age_month_index": 113,
+        "label": "9岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M07",
+      "period_order": 114,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 7,
+        "age_month_index": 114,
+        "label": "9岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M08",
+      "period_order": 115,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 8,
+        "age_month_index": 115,
+        "label": "9岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M09",
+      "period_order": 116,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 9,
+        "age_month_index": 116,
+        "label": "9岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M10",
+      "period_order": 117,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 10,
+        "age_month_index": 117,
+        "label": "9岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M11",
+      "period_order": 118,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 11,
+        "age_month_index": 118,
+        "label": "9岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-09-M12",
+      "period_order": 119,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 9,
+        "month_in_age": 12,
+        "age_month_index": 119,
+        "label": "9岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M01",
+      "period_order": 120,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 1,
+        "age_month_index": 120,
+        "label": "10岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M02",
+      "period_order": 121,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 2,
+        "age_month_index": 121,
+        "label": "10岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M03",
+      "period_order": 122,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 3,
+        "age_month_index": 122,
+        "label": "10岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M04",
+      "period_order": 123,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 4,
+        "age_month_index": 123,
+        "label": "10岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M05",
+      "period_order": 124,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 5,
+        "age_month_index": 124,
+        "label": "10岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M06",
+      "period_order": 125,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 6,
+        "age_month_index": 125,
+        "label": "10岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M07",
+      "period_order": 126,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 7,
+        "age_month_index": 126,
+        "label": "10岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M08",
+      "period_order": 127,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 8,
+        "age_month_index": 127,
+        "label": "10岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M09",
+      "period_order": 128,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 9,
+        "age_month_index": 128,
+        "label": "10岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M10",
+      "period_order": 129,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 10,
+        "age_month_index": 129,
+        "label": "10岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M11",
+      "period_order": 130,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 11,
+        "age_month_index": 130,
+        "label": "10岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-10-M12",
+      "period_order": 131,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 10,
+        "month_in_age": 12,
+        "age_month_index": 131,
+        "label": "10岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M01",
+      "period_order": 132,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 1,
+        "age_month_index": 132,
+        "label": "11岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M02",
+      "period_order": 133,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 2,
+        "age_month_index": 133,
+        "label": "11岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M03",
+      "period_order": 134,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 3,
+        "age_month_index": 134,
+        "label": "11岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M04",
+      "period_order": 135,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 4,
+        "age_month_index": 135,
+        "label": "11岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M05",
+      "period_order": 136,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 5,
+        "age_month_index": 136,
+        "label": "11岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M06",
+      "period_order": 137,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 6,
+        "age_month_index": 137,
+        "label": "11岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M07",
+      "period_order": 138,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 7,
+        "age_month_index": 138,
+        "label": "11岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M08",
+      "period_order": 139,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 8,
+        "age_month_index": 139,
+        "label": "11岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M09",
+      "period_order": 140,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 9,
+        "age_month_index": 140,
+        "label": "11岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M10",
+      "period_order": 141,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 10,
+        "age_month_index": 141,
+        "label": "11岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M11",
+      "period_order": 142,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 11,
+        "age_month_index": 142,
+        "label": "11岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-11-M12",
+      "period_order": 143,
+      "life_stage": "PRIMARY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 11,
+        "month_in_age": 12,
+        "age_month_index": 143,
+        "label": "11岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M01",
+      "period_order": 144,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 1,
+        "age_month_index": 144,
+        "label": "12岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M02",
+      "period_order": 145,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 2,
+        "age_month_index": 145,
+        "label": "12岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M03",
+      "period_order": 146,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 3,
+        "age_month_index": 146,
+        "label": "12岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M04",
+      "period_order": 147,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 4,
+        "age_month_index": 147,
+        "label": "12岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M05",
+      "period_order": 148,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 5,
+        "age_month_index": 148,
+        "label": "12岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M06",
+      "period_order": 149,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 6,
+        "age_month_index": 149,
+        "label": "12岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M07",
+      "period_order": 150,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 7,
+        "age_month_index": 150,
+        "label": "12岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M08",
+      "period_order": 151,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 8,
+        "age_month_index": 151,
+        "label": "12岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M09",
+      "period_order": 152,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 9,
+        "age_month_index": 152,
+        "label": "12岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M10",
+      "period_order": 153,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 10,
+        "age_month_index": 153,
+        "label": "12岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M11",
+      "period_order": 154,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 11,
+        "age_month_index": 154,
+        "label": "12岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-12-M12",
+      "period_order": 155,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 12,
+        "month_in_age": 12,
+        "age_month_index": 155,
+        "label": "12岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M01",
+      "period_order": 156,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 1,
+        "age_month_index": 156,
+        "label": "13岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M02",
+      "period_order": 157,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 2,
+        "age_month_index": 157,
+        "label": "13岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M03",
+      "period_order": 158,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 3,
+        "age_month_index": 158,
+        "label": "13岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M04",
+      "period_order": 159,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 4,
+        "age_month_index": 159,
+        "label": "13岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M05",
+      "period_order": 160,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 5,
+        "age_month_index": 160,
+        "label": "13岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M06",
+      "period_order": 161,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 6,
+        "age_month_index": 161,
+        "label": "13岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M07",
+      "period_order": 162,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 7,
+        "age_month_index": 162,
+        "label": "13岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M08",
+      "period_order": 163,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 8,
+        "age_month_index": 163,
+        "label": "13岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M09",
+      "period_order": 164,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 9,
+        "age_month_index": 164,
+        "label": "13岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M10",
+      "period_order": 165,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 10,
+        "age_month_index": 165,
+        "label": "13岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M11",
+      "period_order": 166,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 11,
+        "age_month_index": 166,
+        "label": "13岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-13-M12",
+      "period_order": 167,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 13,
+        "month_in_age": 12,
+        "age_month_index": 167,
+        "label": "13岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M01",
+      "period_order": 168,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 1,
+        "age_month_index": 168,
+        "label": "14岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M02",
+      "period_order": 169,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 2,
+        "age_month_index": 169,
+        "label": "14岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M03",
+      "period_order": 170,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 3,
+        "age_month_index": 170,
+        "label": "14岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M04",
+      "period_order": 171,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 4,
+        "age_month_index": 171,
+        "label": "14岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M05",
+      "period_order": 172,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 5,
+        "age_month_index": 172,
+        "label": "14岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M06",
+      "period_order": 173,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 6,
+        "age_month_index": 173,
+        "label": "14岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M07",
+      "period_order": 174,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 7,
+        "age_month_index": 174,
+        "label": "14岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M08",
+      "period_order": 175,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 8,
+        "age_month_index": 175,
+        "label": "14岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M09",
+      "period_order": 176,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 9,
+        "age_month_index": 176,
+        "label": "14岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M10",
+      "period_order": 177,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 10,
+        "age_month_index": 177,
+        "label": "14岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M11",
+      "period_order": 178,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 11,
+        "age_month_index": 178,
+        "label": "14岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-14-M12",
+      "period_order": 179,
+      "life_stage": "MIDDLE_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 14,
+        "month_in_age": 12,
+        "age_month_index": 179,
+        "label": "14岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M01",
+      "period_order": 180,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 1,
+        "age_month_index": 180,
+        "label": "15岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M02",
+      "period_order": 181,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 2,
+        "age_month_index": 181,
+        "label": "15岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M03",
+      "period_order": 182,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 3,
+        "age_month_index": 182,
+        "label": "15岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M04",
+      "period_order": 183,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 4,
+        "age_month_index": 183,
+        "label": "15岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M05",
+      "period_order": 184,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 5,
+        "age_month_index": 184,
+        "label": "15岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M06",
+      "period_order": 185,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 6,
+        "age_month_index": 185,
+        "label": "15岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M07",
+      "period_order": 186,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 7,
+        "age_month_index": 186,
+        "label": "15岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M08",
+      "period_order": 187,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 8,
+        "age_month_index": 187,
+        "label": "15岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M09",
+      "period_order": 188,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 9,
+        "age_month_index": 188,
+        "label": "15岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M10",
+      "period_order": 189,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 10,
+        "age_month_index": 189,
+        "label": "15岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M11",
+      "period_order": 190,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 11,
+        "age_month_index": 190,
+        "label": "15岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-15-M12",
+      "period_order": 191,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 15,
+        "month_in_age": 12,
+        "age_month_index": 191,
+        "label": "15岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M01",
+      "period_order": 192,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 1,
+        "age_month_index": 192,
+        "label": "16岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M02",
+      "period_order": 193,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 2,
+        "age_month_index": 193,
+        "label": "16岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M03",
+      "period_order": 194,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 3,
+        "age_month_index": 194,
+        "label": "16岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M04",
+      "period_order": 195,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 4,
+        "age_month_index": 195,
+        "label": "16岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M05",
+      "period_order": 196,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 5,
+        "age_month_index": 196,
+        "label": "16岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M06",
+      "period_order": 197,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 6,
+        "age_month_index": 197,
+        "label": "16岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M07",
+      "period_order": 198,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 7,
+        "age_month_index": 198,
+        "label": "16岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M08",
+      "period_order": 199,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 8,
+        "age_month_index": 199,
+        "label": "16岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M09",
+      "period_order": 200,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 9,
+        "age_month_index": 200,
+        "label": "16岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M10",
+      "period_order": 201,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 10,
+        "age_month_index": 201,
+        "label": "16岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M11",
+      "period_order": 202,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 11,
+        "age_month_index": 202,
+        "label": "16岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-16-M12",
+      "period_order": 203,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 16,
+        "month_in_age": 12,
+        "age_month_index": 203,
+        "label": "16岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M01",
+      "period_order": 204,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 1,
+        "age_month_index": 204,
+        "label": "17岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M02",
+      "period_order": 205,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 2,
+        "age_month_index": 205,
+        "label": "17岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M03",
+      "period_order": 206,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 3,
+        "age_month_index": 206,
+        "label": "17岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M04",
+      "period_order": 207,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 4,
+        "age_month_index": 207,
+        "label": "17岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M05",
+      "period_order": 208,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 5,
+        "age_month_index": 208,
+        "label": "17岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M06",
+      "period_order": 209,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 6,
+        "age_month_index": 209,
+        "label": "17岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M07",
+      "period_order": 210,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 7,
+        "age_month_index": 210,
+        "label": "17岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M08",
+      "period_order": 211,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 8,
+        "age_month_index": 211,
+        "label": "17岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M09",
+      "period_order": 212,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 9,
+        "age_month_index": 212,
+        "label": "17岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M10",
+      "period_order": 213,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 10,
+        "age_month_index": 213,
+        "label": "17岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M11",
+      "period_order": 214,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 11,
+        "age_month_index": 214,
+        "label": "17岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-17-M12",
+      "period_order": 215,
+      "life_stage": "HIGH_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 17,
+        "month_in_age": 12,
+        "age_month_index": 215,
+        "label": "17岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M01",
+      "period_order": 216,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 1,
+        "age_month_index": 216,
+        "label": "18岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M02",
+      "period_order": 217,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 2,
+        "age_month_index": 217,
+        "label": "18岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M03",
+      "period_order": 218,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 3,
+        "age_month_index": 218,
+        "label": "18岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M04",
+      "period_order": 219,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 4,
+        "age_month_index": 219,
+        "label": "18岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M05",
+      "period_order": 220,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 5,
+        "age_month_index": 220,
+        "label": "18岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M06",
+      "period_order": 221,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 6,
+        "age_month_index": 221,
+        "label": "18岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M07",
+      "period_order": 222,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 7,
+        "age_month_index": 222,
+        "label": "18岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M08",
+      "period_order": 223,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 8,
+        "age_month_index": 223,
+        "label": "18岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M09",
+      "period_order": 224,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 9,
+        "age_month_index": 224,
+        "label": "18岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M10",
+      "period_order": 225,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 10,
+        "age_month_index": 225,
+        "label": "18岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M11",
+      "period_order": 226,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 11,
+        "age_month_index": 226,
+        "label": "18岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-18-M12",
+      "period_order": 227,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 18,
+        "month_in_age": 12,
+        "age_month_index": 227,
+        "label": "18岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M01",
+      "period_order": 228,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 1,
+        "age_month_index": 228,
+        "label": "19岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M02",
+      "period_order": 229,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 2,
+        "age_month_index": 229,
+        "label": "19岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M03",
+      "period_order": 230,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 3,
+        "age_month_index": 230,
+        "label": "19岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M04",
+      "period_order": 231,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 4,
+        "age_month_index": 231,
+        "label": "19岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M05",
+      "period_order": 232,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 5,
+        "age_month_index": 232,
+        "label": "19岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M06",
+      "period_order": 233,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 6,
+        "age_month_index": 233,
+        "label": "19岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M07",
+      "period_order": 234,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 7,
+        "age_month_index": 234,
+        "label": "19岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M08",
+      "period_order": 235,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 8,
+        "age_month_index": 235,
+        "label": "19岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M09",
+      "period_order": 236,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 9,
+        "age_month_index": 236,
+        "label": "19岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M10",
+      "period_order": 237,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 10,
+        "age_month_index": 237,
+        "label": "19岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M11",
+      "period_order": 238,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 11,
+        "age_month_index": 238,
+        "label": "19岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-19-M12",
+      "period_order": 239,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 19,
+        "month_in_age": 12,
+        "age_month_index": 239,
+        "label": "19岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M01",
+      "period_order": 240,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 1,
+        "age_month_index": 240,
+        "label": "20岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M02",
+      "period_order": 241,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 2,
+        "age_month_index": 241,
+        "label": "20岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M03",
+      "period_order": 242,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 3,
+        "age_month_index": 242,
+        "label": "20岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M04",
+      "period_order": 243,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 4,
+        "age_month_index": 243,
+        "label": "20岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M05",
+      "period_order": 244,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 5,
+        "age_month_index": 244,
+        "label": "20岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M06",
+      "period_order": 245,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 6,
+        "age_month_index": 245,
+        "label": "20岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M07",
+      "period_order": 246,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 7,
+        "age_month_index": 246,
+        "label": "20岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M08",
+      "period_order": 247,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 8,
+        "age_month_index": 247,
+        "label": "20岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M09",
+      "period_order": 248,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 9,
+        "age_month_index": 248,
+        "label": "20岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M10",
+      "period_order": 249,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 10,
+        "age_month_index": 249,
+        "label": "20岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M11",
+      "period_order": 250,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 11,
+        "age_month_index": 250,
+        "label": "20岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-20-M12",
+      "period_order": 251,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 20,
+        "month_in_age": 12,
+        "age_month_index": 251,
+        "label": "20岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M01",
+      "period_order": 252,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 1,
+        "age_month_index": 252,
+        "label": "21岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M02",
+      "period_order": 253,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 2,
+        "age_month_index": 253,
+        "label": "21岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M03",
+      "period_order": 254,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 3,
+        "age_month_index": 254,
+        "label": "21岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M04",
+      "period_order": 255,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 4,
+        "age_month_index": 255,
+        "label": "21岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M05",
+      "period_order": 256,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 5,
+        "age_month_index": 256,
+        "label": "21岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M06",
+      "period_order": 257,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 6,
+        "age_month_index": 257,
+        "label": "21岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M07",
+      "period_order": 258,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 7,
+        "age_month_index": 258,
+        "label": "21岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M08",
+      "period_order": 259,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 8,
+        "age_month_index": 259,
+        "label": "21岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M09",
+      "period_order": 260,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 9,
+        "age_month_index": 260,
+        "label": "21岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M10",
+      "period_order": 261,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 10,
+        "age_month_index": 261,
+        "label": "21岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M11",
+      "period_order": 262,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 11,
+        "age_month_index": 262,
+        "label": "21岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-21-M12",
+      "period_order": 263,
+      "life_stage": "UNIVERSITY_AGE_BAND",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 21,
+        "month_in_age": 12,
+        "age_month_index": 263,
+        "label": "21岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M01",
+      "period_order": 264,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 1,
+        "age_month_index": 264,
+        "label": "22岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M02",
+      "period_order": 265,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 2,
+        "age_month_index": 265,
+        "label": "22岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M03",
+      "period_order": 266,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 3,
+        "age_month_index": 266,
+        "label": "22岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M04",
+      "period_order": 267,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 4,
+        "age_month_index": 267,
+        "label": "22岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M05",
+      "period_order": 268,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 5,
+        "age_month_index": 268,
+        "label": "22岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M06",
+      "period_order": 269,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 6,
+        "age_month_index": 269,
+        "label": "22岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M07",
+      "period_order": 270,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 7,
+        "age_month_index": 270,
+        "label": "22岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M08",
+      "period_order": 271,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 8,
+        "age_month_index": 271,
+        "label": "22岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M09",
+      "period_order": 272,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 9,
+        "age_month_index": 272,
+        "label": "22岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M10",
+      "period_order": 273,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 10,
+        "age_month_index": 273,
+        "label": "22岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M11",
+      "period_order": 274,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 11,
+        "age_month_index": 274,
+        "label": "22岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-22-M12",
+      "period_order": 275,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 22,
+        "month_in_age": 12,
+        "age_month_index": 275,
+        "label": "22岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M01",
+      "period_order": 276,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 1,
+        "age_month_index": 276,
+        "label": "23岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M02",
+      "period_order": 277,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 2,
+        "age_month_index": 277,
+        "label": "23岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M03",
+      "period_order": 278,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 3,
+        "age_month_index": 278,
+        "label": "23岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M04",
+      "period_order": 279,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 4,
+        "age_month_index": 279,
+        "label": "23岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M05",
+      "period_order": 280,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 5,
+        "age_month_index": 280,
+        "label": "23岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M06",
+      "period_order": 281,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 6,
+        "age_month_index": 281,
+        "label": "23岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M07",
+      "period_order": 282,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 7,
+        "age_month_index": 282,
+        "label": "23岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M08",
+      "period_order": 283,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 8,
+        "age_month_index": 283,
+        "label": "23岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M09",
+      "period_order": 284,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 9,
+        "age_month_index": 284,
+        "label": "23岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M10",
+      "period_order": 285,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 10,
+        "age_month_index": 285,
+        "label": "23岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M11",
+      "period_order": 286,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 11,
+        "age_month_index": 286,
+        "label": "23岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-23-M12",
+      "period_order": 287,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 23,
+        "month_in_age": 12,
+        "age_month_index": 287,
+        "label": "23岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M01",
+      "period_order": 288,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 1,
+        "age_month_index": 288,
+        "label": "24岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M02",
+      "period_order": 289,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 2,
+        "age_month_index": 289,
+        "label": "24岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M03",
+      "period_order": 290,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 3,
+        "age_month_index": 290,
+        "label": "24岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M04",
+      "period_order": 291,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 4,
+        "age_month_index": 291,
+        "label": "24岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M05",
+      "period_order": 292,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 5,
+        "age_month_index": 292,
+        "label": "24岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M06",
+      "period_order": 293,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 6,
+        "age_month_index": 293,
+        "label": "24岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M07",
+      "period_order": 294,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 7,
+        "age_month_index": 294,
+        "label": "24岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M08",
+      "period_order": 295,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 8,
+        "age_month_index": 295,
+        "label": "24岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M09",
+      "period_order": 296,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 9,
+        "age_month_index": 296,
+        "label": "24岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M10",
+      "period_order": 297,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 10,
+        "age_month_index": 297,
+        "label": "24岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M11",
+      "period_order": 298,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 11,
+        "age_month_index": 298,
+        "label": "24岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-24-M12",
+      "period_order": 299,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 24,
+        "month_in_age": 12,
+        "age_month_index": 299,
+        "label": "24岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M01",
+      "period_order": 300,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 1,
+        "age_month_index": 300,
+        "label": "25岁第1个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M02",
+      "period_order": 301,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 2,
+        "age_month_index": 301,
+        "label": "25岁第2个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M03",
+      "period_order": 302,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 3,
+        "age_month_index": 302,
+        "label": "25岁第3个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M04",
+      "period_order": 303,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 4,
+        "age_month_index": 303,
+        "label": "25岁第4个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M05",
+      "period_order": 304,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 5,
+        "age_month_index": 304,
+        "label": "25岁第5个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M06",
+      "period_order": 305,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 6,
+        "age_month_index": 305,
+        "label": "25岁第6个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M07",
+      "period_order": 306,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 7,
+        "age_month_index": 306,
+        "label": "25岁第7个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M08",
+      "period_order": 307,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 8,
+        "age_month_index": 307,
+        "label": "25岁第8个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M09",
+      "period_order": 308,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 9,
+        "age_month_index": 308,
+        "label": "25岁第9个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M10",
+      "period_order": 309,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 10,
+        "age_month_index": 309,
+        "label": "25岁第10个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M11",
+      "period_order": 310,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 11,
+        "age_month_index": 310,
+        "label": "25岁第11个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    },
+    {
+      "slot_id": "AGE-25-M12",
+      "period_order": 311,
+      "life_stage": "EARLY_ADULT",
+      "precision": "RELATIVE_MONTH",
+      "period": {
+        "age_year": 25,
+        "month_in_age": 12,
+        "age_month_index": 311,
+        "label": "25岁第12个月"
+      },
+      "calendar_date_status": "UNKNOWN",
+      "institution": null,
+      "school_term_ref": null,
+      "status": "UNKNOWN",
+      "evidence_refs": [],
+      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
+    }
+  ],
+  "granularity_model": {
+    "monthly_age_axis": "312个相对年龄月，覆盖0岁至25岁全年",
+    "legacy_stage_axis": "保留既有81个年/学期/月度宏观槽位",
+    "school_axis": "小学12学期、初中6学期、高中6学期、大学48个月独立关联；未确认入学年月前不绑定年龄月",
+    "total_capture_positions": 393,
+    "retrieval_points": 5616,
+    "retrieval_points_per_month": 18,
+    "semantics": "检索点是问题入口/采集字段，不是已经发生的事实。"
+  },
+  "monthly_retrieval_contract": {
+    "point_id_format": "RP-{1-based-month-order-3digits}-{DIMENSION}",
+    "generation": "bootstrap由312个月×18个维度确定性生成5616条记录",
+    "status_values": [
+      "UNPOPULATED",
+      "CANDIDATE",
+      "PARTIAL",
+      "SOURCED",
+      "USER_CONFIRMED",
+      "NOT_APPLICABLE"
+    ],
+    "rules": [
+      "未知不得回答为没有发生",
+      "NOT_APPLICABLE必须有依据",
+      "检索词是召回提示，不代表本人发生过相关事件",
+      "同一事件可关联多个检索点，但事件本体只存一份",
+      "不根据常见成长规律、学校学制或生日推导具体经历"
     ]
   }
 }
