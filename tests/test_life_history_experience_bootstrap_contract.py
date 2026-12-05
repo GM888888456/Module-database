@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -73,3 +74,22 @@ def test_event_bootstrap_uses_user_stated_time_source_and_location_precision():
     assert '"location_label": event.get("location")' in bootstrap
     assert '"location_precision": event.get("location_precision", "UNKNOWN")' in bootstrap
     assert "'USER_STATEMENT'" in bootstrap
+
+
+def test_pre_primary_capture_matrix_has_complete_unknown_evidence_grid():
+    matrix = json.loads((ROOT / "seed/life_history/stages/pre_primary_capture_matrix.json").read_text(encoding="utf-8"))
+    cells = [cell for period in matrix["periods"] for cell in period["cells"]]
+    assert len(matrix["periods"]) == 6
+    assert len(matrix["domain_catalog"]) == 19
+    assert len(cells) == matrix["coverage"]["capture_cells"] == 114
+    assert sum(len(cell["dimensions"]) for cell in cells) == 570
+    assert matrix["completeness"]["unknown_cells"] == 114
+    assert all(cell["status"] == "UNKNOWN" and not cell["facts"] and not cell["source_refs"] for cell in cells)
+
+
+def test_pre_primary_capture_matrix_is_loaded_as_prompts_not_personal_facts():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "async def _bootstrap_pre_primary_capture_matrix" in bootstrap
+    assert "PERSONAL_MEMORY_CAPTURE_PROMPT_NOT_A_FACT" in bootstrap
+    assert "CAPTURE_ROUTING_INDEX_NOT_A_PERSONAL_FACT" in bootstrap
+    assert '"pre_primary_capture_documents": 0' in bootstrap
