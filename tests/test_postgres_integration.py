@@ -1444,8 +1444,8 @@ async def test_temporal_event_relations_are_separate_from_causal_edges():
                 owner_entity_id,from_event_id,to_event_id,relation_type,
                 directionality,source_refs,verification,partition,visibility,mutability
             ) VALUES
-                ($1,$2,$3,'BEFORE','DIRECTED',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY'),
-                ($1,$3,$4,'OVERLAPS','UNDIRECTED',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                ($1,$2,$3,'BEFORE','DIRECTED',$5,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY'),
+                ($1,$3,$4,'OVERLAPS','UNDIRECTED',$5,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
             """,
             subject_id, event_a, event_b, event_c, [f"test:{suffix}"],
         )
