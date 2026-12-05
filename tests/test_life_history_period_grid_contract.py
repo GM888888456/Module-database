@@ -24,6 +24,7 @@ def test_period_grid_preserves_user_precision_and_unknown_cells():
     assert by_stage["MIDDLE"] == {"TERM"}
     assert by_stage["HIGH"] == {"TERM"}
     assert by_stage["UNIVERSITY"] == {"MONTH"}
+    assert by_stage["EARLY_ADULT"] == {"UNSPECIFIED"}
     assert all(track["status"] == "UNKNOWN" for slot in seed["slots"] for track in slot["tracks"])
 
 
