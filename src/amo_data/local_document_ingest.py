@@ -158,7 +158,7 @@ def tokenize_local_text(text: str) -> list[str]:
     tokens = []
     seen = set()
     for raw_token in jieba.cut_for_search(text, HMM=False):
-        token = re.sub(r"[^0-9A-Za-z_\\u4e00-\\u9fff]+", "", raw_token).strip()
+        token = re.sub(r"[^0-9A-Za-z_\u4e00-\u9fff]+", "", raw_token).strip()
         if token and token not in seen:
             seen.add(token)
             tokens.append(token)
