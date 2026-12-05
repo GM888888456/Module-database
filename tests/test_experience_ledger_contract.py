@@ -22,6 +22,7 @@ def test_unknown_event_dates_are_not_guessed_and_retrieval_is_topic_routed():
     assert by_id["EXP-008"]["time"]["precision"] == "UNKNOWN"
     assert data["retrieval_hints"]["共同阅读"] == "EXP-002"
     assert data["retrieval_hints"]["成绩"] == "EXP-009"
+    assert data["retrieval_hints"]["成绩"] == "EXP-009"
     assert next(e for e in data["events"] if e["event_id"] == "EXP-009")["domain"] == "EDUCATION_PERFORMANCE"
     assert any("不得按生日、常见学制或年龄倒推" in x for x in data["integrity_rules"])
 
