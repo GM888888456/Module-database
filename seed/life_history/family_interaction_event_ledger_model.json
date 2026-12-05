@@ -84,7 +84,13 @@
       "REPORTED_UNVERIFIED",
       "DISPUTED",
       "UNKNOWN"
-    ]
+    ],
+    "role_specific_person_ref_fields": {
+      "visit_target_person_refs": "被拜访/探亲的目标亲属；表示访问对象，不自动证明该人在每次访问时均实际在场。",
+      "visitor_person_refs": "到访者；只有事件记录明确支持时才填。",
+      "recipient_person_refs": "接受看望/探访的人；与到访者分开记录。",
+      "host_person_refs": "明确身份的接待者；身份未知时保持空并记录unknowns。"
+    }
   },
   "event_types": [
     {
@@ -237,7 +243,14 @@
         "EXP-019",
         "EXP-020"
       ],
-      "canonical_mapping_type": "SPLIT_COMPOSITE_SOURCE"
+      "canonical_mapping_type": "SPLIT_COMPOSITE_SOURCE",
+      "visit_target_person_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
+      ],
+      "unresolved_visit_target_roles": [
+        "其他亲戚（身份待确认）"
+      ]
     },
     {
       "event_id": "FAM-EVT-002",
@@ -280,7 +293,11 @@
       "canonical_experience_event_refs": [
         "EXP-022"
       ],
-      "canonical_mapping_type": "SAME_FACT_ALIAS"
+      "canonical_mapping_type": "SAME_FACT_ALIAS",
+      "visit_target_person_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
+      ]
     },
     {
       "event_id": "FAM-EVT-003",
@@ -322,7 +339,14 @@
       "canonical_experience_event_refs": [
         "EXP-023"
       ],
-      "canonical_mapping_type": "SAME_FACT_ALIAS"
+      "canonical_mapping_type": "SAME_FACT_ALIAS",
+      "visitor_person_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
+      ],
+      "recipient_person_refs": [
+        "PERSON-SHEN-XINMO"
+      ]
     },
     {
       "event_id": "FAM-EVT-004",
@@ -359,7 +383,9 @@
       "canonical_experience_event_refs": [
         "EXP-021"
       ],
-      "canonical_mapping_type": "SAME_FACT_ALIAS"
+      "canonical_mapping_type": "SAME_FACT_ALIAS",
+      "host_person_refs": [],
+      "host_identity_status": "UNKNOWN_NO_HOST_PERSON_NODE_CREATED"
     }
   ],
   "family_branch_linkage": {
