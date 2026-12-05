@@ -287,7 +287,9 @@
     "neighboring_admin_unit_candidates": 14,
     "historical_map_tasks": 6,
     "verified_road_geometries": 0,
-    "verified_hydrography_features": 0
+    "verified_hydrography_features": 0,
+    "township_scale_official_context_refs": 1,
+    "township_scale_features": 4
   },
   "administrative_history_timeline": [
     {
@@ -460,7 +462,16 @@
               "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
             ],
             "historical_status": "NOT_ESTABLISHED_FOR_2001_2007",
-            "note": "二手村情资料称穿越贾村村；缺少线路矢量、具体路段及历史通车时间核验。"
+            "note": "二手村情资料称穿越贾村村；缺少线路矢量、具体路段及历史通车时间核验。",
+            "scope_specific_evidence": {
+              "village_level_claim_refs": [
+                "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+              ],
+              "township_level_context_refs": [
+                "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202512/P020260114552756684125.pdf#page=157"
+              ],
+              "interpretation": "省级生态环境部门公开环评材料可支持326国道、杭瑞高速穿越复兴镇这一乡镇尺度背景；不能单独验证两条线路在贾村村内的具体走向。村级穿越说法仍来自二手村情页面。"
+            }
           },
           {
             "feature_id": "GEO-FEAT-ROAD-002",
@@ -474,7 +485,16 @@
               "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
             ],
             "historical_status": "NOT_ESTABLISHED_FOR_2001_2007",
-            "note": "二手村情资料称穿越贾村村；不得将当前线路直接投射到童年时间层。"
+            "note": "二手村情资料称穿越贾村村；不得将当前线路直接投射到童年时间层。",
+            "scope_specific_evidence": {
+              "village_level_claim_refs": [
+                "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+              ],
+              "township_level_context_refs": [
+                "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202512/P020260114552756684125.pdf#page=157"
+              ],
+              "interpretation": "省级生态环境部门公开环评材料可支持326国道、杭瑞高速穿越复兴镇这一乡镇尺度背景；不能单独验证两条线路在贾村村内的具体走向。村级穿越说法仍来自二手村情页面。"
+            }
           }
         ]
       },
@@ -520,6 +540,18 @@
               "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_info.html"
             ],
             "note": "概况资料列出初级中学、中心完小和小学数量，但具体校名、坐标、服务村组及2001—2007年沿革未核验；不得据此推断沈心沫入读或到访。"
+          },
+          {
+            "feature_id": "GEO-FEAT-REGION-004",
+            "name": "复兴镇行政规模与村民组数量",
+            "feature_type": "TOWNSHIP_ADMINISTRATIVE_SCALE_CONTEXT",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "PROVINCIAL_ECOLOGY_DEPARTMENT_EIA_REPORT_TOWNSHIP_LEVEL",
+            "source_refs": [
+              "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202512/P020260114552756684125.pdf#page=157"
+            ],
+            "note": "省级生态环境部门公开环评材料描述复兴镇约142.06平方公里、辖19个行政村和1个社区、214个村民组；属于报告所述时点的乡镇尺度背景，不能拆分为贾村村面积或其村民组数量。"
           }
         ]
       },
