@@ -1603,3 +1603,96 @@ async def test_memory_acquisition_knowledge_holder_and_source_identity_guards():
             )
     finally:
         await owner.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_concurrent_temporal_and_causal_inserts_cannot_create_cycles():
+    import asyncio
+
+    setup = await asyncpg.connect(OWNER_DSN)
+    conn_a = await asyncpg.connect(OWNER_DSN)
+    conn_b = await asyncpg.connect(OWNER_DSN)
+    suffix = uuid4().hex
+    try:
+        subject_id = await setup.fetchval(
+            """
+            INSERT INTO entities(
+                entity_type,canonical_name,partition,visibility,
+                verification,source_type,mutability
+            ) VALUES ('PERSON',$1,'GROWTH','PRIVATE','UNCONFIRMED',
+                      'INTEGRATION_TEST','APPEND_ONLY')
+            RETURNING id
+            """,
+            f"concurrent-graph-subject-{suffix}",
+        )
+
+        async def create_event(label: str):
+            return await setup.fetchval(
+                """
+                INSERT INTO timeline_events(
+                    owner_entity_id,title,narrative,domain,precision,
+                    partition,visibility,verification,source_type,source_ref
+                ) VALUES ($1,$2,'concurrency test','life_history.concurrent','UNKNOWN',
+                          'GROWTH','PRIVATE','UNCONFIRMED','INTEGRATION_TEST',$3)
+                RETURNING id
+                """,
+                subject_id, label, f"concurrent:{label}:{suffix}",
+            )
+
+        ta, tb = await asyncio.gather(
+            create_event(f"temporal-a-{suffix}"),
+            create_event(f"temporal-b-{suffix}"),
+        )
+        ca, cb = await asyncio.gather(
+            create_event(f"causal-a-{suffix}"),
+            create_event(f"causal-b-{suffix}"),
+        )
+
+        async def temporal_insert(conn, source, target):
+            try:
+                await conn.execute(
+                    """
+                    INSERT INTO life_history_event_relations(
+                        owner_entity_id,from_event_id,to_event_id,relation_type,
+                        directionality,source_refs,verification,partition,visibility,mutability
+                    ) VALUES ($1,$2,$3,'PRECEDES','DIRECTED',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                    """,
+                    subject_id, source, target, [f"concurrent:{suffix}"],
+                )
+                return None
+            except asyncpg.PostgresError as exc:
+                return exc
+
+        temporal_results = await asyncio.gather(
+            temporal_insert(conn_a, ta, tb),
+            temporal_insert(conn_b, tb, ta),
+        )
+        assert sum(result is None for result in temporal_results) == 1
+        assert sum(isinstance(result, asyncpg.PostgresError) for result in temporal_results) == 1
+
+        async def causal_insert(conn, source, target):
+            try:
+                await conn.execute(
+                    """
+                    INSERT INTO life_history_event_causality(
+                        owner_entity_id,cause_event_id,effect_event_id,relation_type,
+                        source_refs,verification,partition,visibility,mutability
+                    ) VALUES ($1,$2,$3,'DIRECT_CAUSE',$4,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                    """,
+                    subject_id, source, target, [f"concurrent:{suffix}"],
+                )
+                return None
+            except asyncpg.PostgresError as exc:
+                return exc
+
+        causal_results = await asyncio.gather(
+            causal_insert(conn_a, ca, cb),
+            causal_insert(conn_b, cb, ca),
+        )
+        assert sum(result is None for result in causal_results) == 1
+        assert sum(isinstance(result, asyncpg.PostgresError) for result in causal_results) == 1
+    finally:
+        await setup.close()
+        await conn_a.close()
+        await conn_b.close()
