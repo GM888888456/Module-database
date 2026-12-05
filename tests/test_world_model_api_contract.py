@@ -194,6 +194,7 @@ def test_local_document_import_and_search_routes_are_registered():
     assert "/v1/knowledge/local-documents" in paths
     assert "/v1/knowledge/local-search" in paths
     assert "/v1/knowledge/local-documents/{document_id}" in paths
+    assert "/v1/knowledge/local-documents/{document_id}/chunks" in paths
 
 
 def test_local_document_ingestion_is_deterministic_and_does_not_need_an_llm():
@@ -222,3 +223,37 @@ def test_local_corpus_migration_has_originals_chunks_and_local_indexes():
     assert "gin_trgm_ops" in migration
     assert "account_knowledge_storage()" in migration
     assert "reject_knowledge_append_only_mutation()" in migration
+
+
+
+def test_local_search_expands_terms_using_only_the_local_lexicon():
+    source = (ROOT / "src/amo_data/local_knowledge_routes.py").read_text(encoding="utf-8")
+    search = source[source.index('@router.get("/local-search")'):
+                    source.index('@router.get("/local-documents/{document_id}")')]
+    assert "knowledge_local_terms" in search
+    assert "lower(alias_term) = lower($3)" in search
+    assert "lower(canonical_term) = lower($3)" in search
+    assert "ILIKE ANY($4::text[])" in search
+    assert '"llm_calls": 0' in search
+    assert '"remote_fetches": 0' in search
+    assert "httpx" not in search
+    assert "openai" not in search.lower()
+
+
+def test_local_document_chunk_endpoint_preserves_source_locators_and_visibility():
+    source = (ROOT / "src/amo_data/local_knowledge_routes.py").read_text(encoding="utf-8")
+    assert '@router.get("/local-documents/{document_id}/chunks")' in source
+    endpoint = source[source.index('@router.get("/local-documents/{document_id}/chunks")'):]
+    assert "page_start" in endpoint
+    assert "page_end" in endpoint
+    assert "section_title" in endpoint
+    assert "resolve_read_visibility" in endpoint
+    assert "require_domain_scope" in endpoint
+
+
+def test_local_lexicon_migration_is_append_only_and_budgeted():
+    migration = (ROOT / "migrations/025_local_knowledge_lexicon.sql").read_text(encoding="utf-8")
+    assert "CREATE TABLE knowledge_local_terms" in migration
+    assert "account_knowledge_storage()" in migration
+    assert "reject_knowledge_append_only_mutation()" in migration
+    assert "protect_world_knowledge_foundation()" in migration
