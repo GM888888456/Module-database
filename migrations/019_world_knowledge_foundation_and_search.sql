@@ -41,8 +41,10 @@ $$;
 
 CREATE INDEX idx_knowledge_concepts_fts
     ON knowledge_concepts USING gin (
-        to_tsvector('simple'::regconfig, coalesce(title,'') || ' ' || coalesce(definition,'') || ' ' || array_to_string(aliases,' '))
+        to_tsvector('simple'::regconfig, coalesce(title,'') || ' ' || coalesce(definition,''))
     );
+CREATE INDEX idx_knowledge_concepts_aliases
+    ON knowledge_concepts USING gin (aliases);
 CREATE INDEX idx_knowledge_claims_fts
     ON knowledge_claims USING gin (to_tsvector('simple'::regconfig, claim_text));
 CREATE INDEX idx_knowledge_sources_fts
