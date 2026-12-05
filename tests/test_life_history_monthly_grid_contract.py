@@ -38,7 +38,7 @@ def test_monthly_scaffold_does_not_infer_calendar_dates_or_school_enrollment():
 
 
 def test_monthly_grid_is_additive_and_bootstrapped():
-    migration = (ROOT / "migrations/017_life_history_monthly_retrieval_grid.sql").read_text(encoding="utf-8")
+    migration = (ROOT / "migrations/027_life_history_monthly_retrieval_grid.sql").read_text(encoding="utf-8")
     bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
     assert "CREATE TABLE life_history_monthly_periods" in migration
     assert "CREATE TABLE life_history_retrieval_points" in migration
