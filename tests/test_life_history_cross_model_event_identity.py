@@ -88,10 +88,14 @@ def test_family_visit_roles_and_maternal_grandparent_contact_links_are_explicit(
     assert events["FAM-EVT-002"]["visit_target_person_refs"] == expected_targets
     assert events["FAM-EVT-003"]["visitor_person_refs"] == expected_targets
     assert events["FAM-EVT-003"]["recipient_person_refs"] == ["PERSON-SHEN-XINMO"]
+    for person_id in expected_targets:
+        assert person_id not in events["FAM-EVT-001"]["participant_person_refs"]
+        assert person_id not in events["FAM-EVT-002"]["participant_person_refs"]
+        assert person_id in events["FAM-EVT-003"]["participant_person_refs"]
     assert events["FAM-EVT-004"]["host_identity_status"] == "UNKNOWN_NO_HOST_PERSON_NODE_CREATED"
     for person_id in expected_targets:
         profile = next(x for x in contact["member_contact_profiles"] if x["person_ref"] == person_id)
-        assert profile["linked_event_refs"] == ["FAM-EVT-001", "FAM-EVT-002", "FAM-EVT-003"]
+        assert profile["linked_event_refs"] == ["FAM-EVT-003"]
         assert profile["familiarity_level"] == "UNKNOWN"
 
 
@@ -146,7 +150,7 @@ def test_contact_profiles_link_only_supported_family_fact_sources():
     }
     for profile in contact["member_contact_profiles"]:
         if profile["person_ref"] in maternal:
-            assert set(profile["linked_fact_refs"]) == {"FAM-FACT-006", "FAM-FACT-007", "FAM-FACT-008"}
+            assert set(profile["linked_fact_refs"]) == {"FAM-FACT-008"}
             assert profile["familiarity_level"] == "UNKNOWN"
             assert profile["knows_face_status"] == "UNKNOWN"
             assert profile["contact_frequency"] == "UNKNOWN"
