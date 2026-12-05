@@ -127,3 +127,8 @@ Revision writes require:
 - a single-successor constraint to prevent branching revision chains.
 
 Retries with the same idempotency key and identical payload return the original candidate. A candidate is not activated and does not retire its predecessor until it is explicitly confirmed. Reusing the key with a different payload or predecessor returns a conflict. A correction is not automatically confirmed: the new record retains its submitted verification state and must pass the explicit confirmation workflow when needed.
+
+
+## Rich experience capture fields
+
+The confirmed experience ledger keeps the factual event summary separate from subjective recollection. Each event has explicit slots for first-person recollection, scene, sensory details, emotional context, personal meaning, before/after changes, artifacts and related events. Empty slots are intentionally UNKNOWN/null; they are not prompts for the model to improvise. Life-history records default to PRIVATE visibility. Only a user's supplied recollection or an explicitly confirmed account may populate the first-person narrative.
