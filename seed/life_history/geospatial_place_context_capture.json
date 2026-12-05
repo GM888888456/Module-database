@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_kind": "LIFE_HISTORY_GEOSPATIAL_PLACE_AND_ROUTE_CONTEXT",
   "subject": "沈心沫",
   "scope": {
@@ -264,7 +264,9 @@
     "某地点在指定历史时间的名称/行政归属",
     "两地点之间是否有已证实的主体出行事件",
     "某村庄周边道路/河流/山地等地理背景（明确标注为项目检索）",
-    "地图参考信息与主体亲历记忆的差异"
+    "地图参考信息与主体亲历记忆的差异",
+    "2001—2007贾村村道路、水系、地形和学校在当年是否存在及其位置",
+    "某条道路/河流/学校属于乡镇背景、村级事实还是主体亲历"
   ],
   "privacy_rules": [
     "精确家庭住址、常用路线和未成年人活动地点默认RESTRICTED。",
@@ -277,9 +279,15 @@
     "verified_village_boundary": false,
     "google_maps_visual_review": "NOT_PERFORMED_LINKS_ADDED_FOR_MANUAL_REFERENCE",
     "confirmed_subject_visits": 0,
-    "status": "GEOSPATIAL_SCHEMA_CREATED_NO_VISIT_FACTS_ADDED",
+    "status": "GEOSPATIAL_LAYER_MODEL_EXPANDED_NO_VERIFIED_VILLAGE_GEOMETRY_OR_SUBJECT_VISITS",
     "historical_admin_events": 6,
-    "village_subarea_name_candidates": 3
+    "village_subarea_name_candidates": 3,
+    "geographic_feature_layers": 4,
+    "transport_corridor_candidates": 2,
+    "neighboring_admin_unit_candidates": 14,
+    "historical_map_tasks": 6,
+    "verified_road_geometries": 0,
+    "verified_hydrography_features": 0
   },
   "administrative_history_timeline": [
     {
@@ -345,7 +353,9 @@
     "需要分别核对当年行政区划文件、村民组沿革、历史地图、道路和水系变化。",
     "公开资料称原贾村村包括花院子、寨上、下坎土等村民组；这些名称只登记为历史地名候选，不能据此确认沈心沫居住、到访或认识其中居民。",
     "2009年德江县行政区划资料记录复兴土家族苗族乡辖沙滩村，与2007年撤并、2010年恢复调整的时间线相互呼应；仍需取得德府函原件确认边界与实施日期。",
-    "乡镇级坐标存在不同来源的轻微差异；本库只记录来源坐标，不平均、不擅自转换为贾村村坐标。"
+    "乡镇级坐标存在不同来源的轻微差异；本库只记录来源坐标，不平均、不擅自转换为贾村村坐标。",
+    "326国道和杭瑞高速穿越贾村村的说法来自二手村情页面，当前缺少矢量线路和历史通车时间；不得作为2001—2007年道路记忆。",
+    "复兴乡概况中的丘陵、水资源和学校数量属于乡镇尺度且来源时间不完全明确，不可细化到贾村村或沈心沫个人经历。"
   ],
   "map_reference_urls": {
     "google_maps_village": "https://www.google.com/maps/search/?api=1&query=%E8%B4%BE%E6%9D%91%E6%9D%91%2C%E5%BE%B7%E6%B1%9F%E5%8E%BF%2C%E8%B4%B5%E5%B7%9E",
@@ -389,5 +399,358 @@
       "parent": "历史贾村村",
       "status": "SECONDARY_SOURCE_REPORTED_NAMES_NO_GEOMETRY"
     }
-  ]
+  ],
+  "geographic_feature_layers": {
+    "layer_policy": {
+      "separate_current_and_historical": true,
+      "historical_time_slices": [
+        "1984-1992",
+        "1992-2007-11",
+        "2007-11-2010-11",
+        "2010-11-2011-12-30",
+        "2011-12-30_PRESENT",
+        "2001-05-20_2007-05-19_SUBJECT_CHILDHOOD"
+      ],
+      "rules": [
+        "每个道路、水系、地形、学校、公共设施要素必须记录空间范围、有效时间、数据采集时间和来源。",
+        "道路在当前地图上存在，不证明2001—2007年已建成、通车或可通行。",
+        "行政村相邻名单只作为关系候选；未取得边界数据前不推导精确共享边界或距离。",
+        "乡镇级地貌/水系概况不得下放为贾村村内部地貌事实。",
+        "学校数量、等级和服务范围是区域教育背景，不证明主体就读、到访或具体通学路线。",
+        "高速公路、国道的线路经过某行政区域，不推断其穿过家庭院落或儿童日常活动区。"
+      ]
+    },
+    "layers": [
+      {
+        "layer_id": "GEO-LAYER-ADMIN-2023",
+        "layer_type": "ADMINISTRATIVE_SNAPSHOT",
+        "valid_time": "2023",
+        "scope": "复兴镇",
+        "features": [
+          {
+            "feature_id": "GEO-FEAT-ADMIN-001",
+            "name": "贾村村",
+            "feature_type": "VILLAGE_ADMIN_UNIT",
+            "administrative_code": "520626105204",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_ADMINISTRATIVE_LIST_SUPPORTED",
+            "source_refs": [
+              "https://xzqh.org/show/china/2023/52/520626.html"
+            ],
+            "note": "2023年行政区划资料列有贾村村；不提供村界几何。"
+          }
+        ]
+      },
+      {
+        "layer_id": "GEO-LAYER-TRANSPORT-CURRENT-CANDIDATES",
+        "layer_type": "TRANSPORT_CORRIDOR_CANDIDATES",
+        "valid_time": "CURRENT_OR_SOURCE_DATE_UNCLEAR",
+        "scope": "贾村村及复兴镇",
+        "features": [
+          {
+            "feature_id": "GEO-FEAT-ROAD-001",
+            "name": "326国道",
+            "feature_type": "NATIONAL_HIGHWAY",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "source_claim_scope": "贾村村",
+            "verification_status": "SECONDARY_SOURCE_REPORTS_ROUTE_CROSSES_VILLAGE_NO_GEOMETRY",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ],
+            "historical_status": "NOT_ESTABLISHED_FOR_2001_2007",
+            "note": "二手村情资料称穿越贾村村；缺少线路矢量、具体路段及历史通车时间核验。"
+          },
+          {
+            "feature_id": "GEO-FEAT-ROAD-002",
+            "name": "杭瑞高速公路（G56）",
+            "feature_type": "EXPRESSWAY",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "source_claim_scope": "贾村村",
+            "verification_status": "SECONDARY_SOURCE_REPORTS_ROUTE_CROSSES_VILLAGE_NO_GEOMETRY",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ],
+            "historical_status": "NOT_ESTABLISHED_FOR_2001_2007",
+            "note": "二手村情资料称穿越贾村村；不得将当前线路直接投射到童年时间层。"
+          }
+        ]
+      },
+      {
+        "layer_id": "GEO-LAYER-TOWNSHIP-REGIONAL-CONTEXT",
+        "layer_type": "PHYSICAL_GEOGRAPHY_AND_INFRASTRUCTURE_CONTEXT",
+        "valid_time": "SOURCE_PERIOD_UNCLEAR",
+        "scope": "复兴镇/历史复兴土家族苗族乡整体",
+        "features": [
+          {
+            "feature_id": "GEO-FEAT-REGION-001",
+            "name": "丘陵地貌概况",
+            "feature_type": "TERRAIN_CONTEXT",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_TOWNSHIP_LEVEL_DESCRIPTION",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_info.html"
+            ],
+            "note": "乡镇概况描述区域地貌以丘陵为主；不能据此认定贾村村每处地形或家庭周边地势。"
+          },
+          {
+            "feature_id": "GEO-FEAT-REGION-002",
+            "name": "水系与水资源概况",
+            "feature_type": "HYDROGRAPHY_CONTEXT",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_TOWNSHIP_LEVEL_DESCRIPTION",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_info.html",
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ],
+            "note": "资料仅有乡镇水资源丰富/村情水产资源等概括性描述；具体河流、溪沟、水库、流向、距离和历史状态均未确认。"
+          },
+          {
+            "feature_id": "GEO-FEAT-REGION-003",
+            "name": "乡镇学校设施数量概况",
+            "feature_type": "EDUCATION_INFRASTRUCTURE_CONTEXT",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_TOWNSHIP_AGGREGATE_ONLY",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_info.html"
+            ],
+            "note": "概况资料列出初级中学、中心完小和小学数量，但具体校名、坐标、服务村组及2001—2007年沿革未核验；不得据此推断沈心沫入读或到访。"
+          }
+        ]
+      },
+      {
+        "layer_id": "GEO-LAYER-NEIGHBOR-VILLAGE-CANDIDATES",
+        "layer_type": "ADMINISTRATIVE_NEIGHBOR_RELATION_CANDIDATES",
+        "valid_time": "SOURCE_DATE_UNCLEAR",
+        "scope": "贾村村周边",
+        "features": [
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-001",
+            "name": "喻家桥社区",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-002",
+            "name": "蒲村村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-003",
+            "name": "联合村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-004",
+            "name": "东泉村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-005",
+            "name": "楠木村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-006",
+            "name": "堰盆村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-007",
+            "name": "河堡村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-008",
+            "name": "山峰村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-009",
+            "name": "稳子溪村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-010",
+            "name": "土井村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-011",
+            "name": "棋坝山村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-012",
+            "name": "梅子村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-013",
+            "name": "南溪村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          },
+          {
+            "feature_id": "GEO-FEAT-NEIGHBOR-014",
+            "name": "共和村",
+            "feature_type": "NEIGHBORING_ADMIN_UNIT_CANDIDATE",
+            "geometry_type": "UNKNOWN",
+            "geometry": null,
+            "verification_status": "SECONDARY_SOURCE_LISTED_AS_ADJACENT",
+            "source_refs": [
+              "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+            ]
+          }
+        ],
+        "note": "来源网页列出的相邻村/社区名称；当前仅为拓扑关系候选，不代表已取得相邻边界、方位、距离或历史同期关系。"
+      }
+    ],
+    "historical_map_acquisition_queue": [
+      {
+        "task_id": "MAP-TASK-001",
+        "target": "2001—2007贾村村及花院子/寨上/下坎土地名位置",
+        "required_sources": [
+          "历史地形图",
+          "村级行政区划图",
+          "村民组名录/村志",
+          "知情人地名指认"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-002",
+        "target": "326国道在贾村村境内的历史线路及通车/改线时间",
+        "required_sources": [
+          "交通部门道路档案",
+          "历史地图",
+          "道路建设公告"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-003",
+        "target": "杭瑞高速G56德江段建设、通车和村域线路时间",
+        "required_sources": [
+          "项目环评及批复",
+          "竣工/通车公告",
+          "历史影像"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-004",
+        "target": "贾村村及其自然村的河流、溪沟、山脊、坡地和水库",
+        "required_sources": [
+          "地形图",
+          "水系图",
+          "DEM/地形数据",
+          "地方志"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-005",
+        "target": "2001—2007复兴乡学校分布、校名和撤并沿革",
+        "required_sources": [
+          "教育志",
+          "学校校史",
+          "教育部门名录",
+          "历史地图"
+        ],
+        "status": "NOT_ACQUIRED"
+      },
+      {
+        "task_id": "MAP-TASK-006",
+        "target": "Google Maps当前村庄、道路、卫星图层人工核验",
+        "required_sources": [
+          "Google Maps人工检查记录",
+          "图层/影像日期",
+          "截图或观察笔记"
+        ],
+        "status": "NOT_PERFORMED"
+      }
+    ]
+  }
 }
