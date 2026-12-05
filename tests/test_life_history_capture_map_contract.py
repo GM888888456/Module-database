@@ -64,3 +64,25 @@ def test_bootstrap_projects_capture_prompts_as_proposed_retrieval_templates_not_
     assert 'created["capture_templates"] = await _bootstrap_capture_map_documents' in bootstrap
     assert "shen_xinmo_life_history_capture_map.json" in bootstrap
     assert "capture_map_seed" in bootstrap
+
+def test_public_context_catalog_contains_only_read_sources_and_personal_inference_limits():
+    data = json.loads((LIFE / "shen_xinmo_public_context_sources.json").read_text(encoding="utf-8"))
+    assert data["subject"] == "沈心沫"
+    assert len(data["sources"]) == 4
+    for source in data["sources"]:
+        assert source["url"].startswith("https://")
+        assert source["acquisition_channel"] == "WEB_PAGE_READ"
+        assert source["claims"] and source["limitations"]
+        assert source["perspective"] == "PUBLIC_INFORMATION"
+        assert all("不能证明" in limitation or "不得" in limitation or "不能将" in limitation or "不能直接证明" in limitation or "不等于" in limitation for limitation in source["limitations"])
+
+
+def test_bootstrap_indexes_public_sources_as_context_not_personal_events():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "async def _bootstrap_public_context_sources(" in bootstrap
+    assert 'source_type="PUBLIC_CONTEXT_SOURCE"' in bootstrap
+    assert 'verification="OBSERVED"' in bootstrap
+    assert "PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE" in bootstrap
+    assert '"no_personal_inference": True' in bootstrap
+    assert "shen_xinmo_public_context_sources.json" in bootstrap
+    assert 'created["public_context_sources"] = await _bootstrap_public_context_sources' in bootstrap
