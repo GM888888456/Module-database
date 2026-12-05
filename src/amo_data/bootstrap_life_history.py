@@ -543,7 +543,7 @@ async def _get_or_create_personality_trait(
         conn,
         source_type="PERSONALITY_TRAIT",
         source_id=trait_id,
-        domain=f"persona.{trait_domain.lower()}",
+        domain="persona",
         title=trait_key,
         body=body,
         entity_ids=[owner_id],
