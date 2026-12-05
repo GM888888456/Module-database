@@ -111,8 +111,10 @@ class LifeHistoryEvidenceIntakeRequest(BaseModel):
             raise ValueError("informant_knowledge_requires_informant_entity")
         if self.knowledge_holder == "SUBJECT" and self.perspective not in {"FIRST_PERSON", "DOCUMENTARY", "UNKNOWN"}:
             raise ValueError("subject_knowledge_requires_first_person_or_documentary_perspective")
-        if self.learned_at_precision == "DATETIME" and self.learned_at is None:
-            raise ValueError("datetime_learning_precision_requires_learned_at")
+        if self.learned_at_precision in {"DATETIME", "DAY", "MONTH", "YEAR"} and self.learned_at is None:
+            raise ValueError("known_learning_precision_requires_learned_at")
+        if self.learned_at is not None and self.learned_at_precision == "UNKNOWN":
+            raise ValueError("unknown_learning_precision_cannot_have_learned_at")
         if self.source_entity_id == self.owner_entity_id:
             raise ValueError("source_entity_must_differ_from_owner")
         if self.source_refs and self.source_ref not in self.source_refs:
