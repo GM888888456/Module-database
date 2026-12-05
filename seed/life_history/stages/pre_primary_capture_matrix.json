@@ -11,7 +11,8 @@
     "period_count": 6,
     "domains": 19,
     "capture_cells": 114,
-    "calendar_rule": "按2001-05-20出生周年划分年龄年。"
+    "calendar_rule": "按2001-05-20出生周年划分年龄年。",
+    "dimension_prompts": 570
   },
   "purpose": "将0–5岁九条宽泛轨迹细化为可检索的家庭照料、成长、村庄、人际、日常和启蒙子维度。所有单元默认UNKNOWN，只有带来源的个人事实才能更新。",
   "domain_catalog": [
@@ -4815,7 +4816,8 @@
     "confirmed_personal_scene_facts": 0,
     "unknown_cells": 114,
     "dated_childhood_anchors": 1,
-    "unassigned_confirmed_anchors": 2
+    "unassigned_confirmed_anchors": 2,
+    "unknown_dimension_prompts": 570
   },
   "retrieval": {
     "route_by_question": {
@@ -4829,7 +4831,7 @@
     "minimum_context_rule": "只取目标年龄段、相关维度、相邻事件及其来源；不把108个采集单元整体注入聊天提示词。"
   },
   "integrity_rules": [
-    "108个格子是采集索引，不是108件经历。",
+    "114个格子是采集索引，不是108件经历。",
     "未知不得写成否定事实。",
     "不得依据贵州、德江、贾村或土家族的一般背景补写个人经历。",
     "不得臆造父母、祖辈、玩伴、老师、邻居姓名及职业。",
