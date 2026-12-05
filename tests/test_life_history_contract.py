@@ -33,7 +33,7 @@ def test_life_history_seed_contains_only_confirmed_core_facts():
         "御茶水女子大学",
     ]
     university = education[-1]
-    assert university["major_direction"] == "计算机相关专业"
+    assert university["major_direction"] == "信息科学/计算机方向"
     assert university["major_official_name"] is None
     assert seed["organization_and_product"]["organization"]["name"] == "智慧幻方科技集团"
     assert seed["organization_and_product"]["organization"]["title"] == "创始人、总裁"
