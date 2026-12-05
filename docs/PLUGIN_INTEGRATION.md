@@ -246,3 +246,5 @@ New chat memories are first appended to GROWTH as UNCONFIRMED records. After the
 Promotion does not move or edit the Growth row. A SECURITY DEFINER database function creates a new immutable FOUNDATION revision, links it to the Growth source through supersedes_id, marks the Growth source SUPERSEDED, updates the selected period/track coverage cell and writes audit history. The operation is idempotent. A 25-year-old DAY slot without an exact event_start remains UNKNOWN precision; the system never invents a calendar date.
 
 The Terminal reusable-knowledge learner uses module=knowledge, which maps to the shared knowledge.general domain (not module.knowledge). Grant data:read:domain:knowledge and data:write:domain:knowledge to the Terminal service credential. Other module shims remain isolated under module.<name>.
+
+KnowledgeLink.search returns a compact source-traced context block. Each result is labeled by its effective verification state (confirmed, observed, unconfirmed, inferred or proposed); Terminal adds an explicit instruction that unconfirmed entries are clues only and must not be presented as established facts.
