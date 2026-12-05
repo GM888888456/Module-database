@@ -54,6 +54,37 @@
       "birth_date": "2001-05-20",
       "rule": "年龄由事件时间与出生日期计算；时间区间跨生日时保留年龄区间，不强制压成单岁",
       "unknown_time": "不得仅凭学校阶段或常见学制自动推定事件年份"
+    },
+    "event_time_object_schema": {
+      "required": [
+        "time_precision",
+        "start",
+        "end",
+        "age_range",
+        "human_time_label",
+        "timezone_or_calendar_context"
+      ],
+      "fields": {
+        "start": "可空；ISO日期/时间，只有来源支持时填写",
+        "end": "可空；ISO日期/时间；若end_exclusive=true则表示不包含该日期",
+        "end_exclusive": "布尔值，区间边界语义必须明确",
+        "age_range": {
+          "min_age_years": "number|null",
+          "max_age_years": "number|null",
+          "max_inclusive": "boolean|null",
+          "birth_anchor_ref": "PERSON-SHEN-XINMO"
+        },
+        "human_time_label": "保留来源原话，如‘童年’、‘暑假期间’；不可用来伪造日期",
+        "timezone_or_calendar_context": "民用公历及当地时区；未知时区不影响纯日期"
+      },
+      "rules": [
+        "event_time必须是结构化对象，不得直接存放自由文本或仅存字符串。",
+        "日期边界未知时start/end为null，并填写human_time_label及unknown_reason。",
+        "AGE_RANGE可仅有年龄范围；只有年龄边界已知时才由出生日期计算日期边界。",
+        "年龄范围按已满周岁解释；0—5岁覆盖2001-05-20至2007-05-19，转换为日期区间时end为2007-05-20且end_exclusive=true。",
+        "‘童年’但未确认具体年龄段时，不得自动转换成0—5岁或0—12岁。",
+        "RECURRING_UNDATED必须另存重复模式和发生次数未知状态，不生成虚构的逐次日期。"
+      ]
     }
   },
   "node_types": {
@@ -218,7 +249,31 @@
       "时间、地点、人物引用允许在事实本身确实未知时使用UNKNOWN引用状态；字段存在不代表必须虚构实体ID。",
       "source_refs必须指向已登记证据记录；原始台账事实ID应先经映射，不得裸用为图谱节点。",
       "subject_involvement为规范化视角，原始模型角色必须另存legacy_subject_role以避免丢失HOSTED/VISITED等语义。"
-    ]
+    ],
+    "confidence_model": {
+      "fields": [
+        "evidence_status",
+        "confidence_score",
+        "legacy_confidence_label",
+        "confidence_basis"
+      ],
+      "evidence_status_values": [
+        "USER_CONFIRMED",
+        "MULTI_SOURCE_SUPPORTED",
+        "SINGLE_SOURCE_SUPPORTED",
+        "REPORTED_UNVERIFIED",
+        "INFERENCE_ONLY",
+        "DISPUTED",
+        "UNKNOWN"
+      ],
+      "confidence_score": "0至1数值或null；没有校准规则时保持null，不从文字标签擅自换算",
+      "rules": [
+        "CONFIRMED是事件状态，不代表置信度字段必须是0.95或其他人为数值。",
+        "保留旧模型字符串标签，例如USER_CONFIRMED_EVENT_TYPE_UNKNOWN，写入legacy_confidence_label。",
+        "不同来源的独立性未验证前，不得通过来源数量计算置信度。",
+        "来源可靠性、事件确认状态和数值置信度分开保存。"
+      ]
+    }
   },
   "graph_edge_types": {
     "PERSON_EVENT": [
@@ -585,7 +640,12 @@
       "人物引用校验未将family_kinship_and_burial_memory_model.subject_anchor.person_id纳入全图有效人物集合。",
       "将来源枚举或主体角色枚举直接跨模型复制，未经过legacy_vocab_mappings映射。",
       "将原始事实ID当作证据节点ID使用，却没有source_record_id映射。",
-      "learned_at未知时用recorded_at伪造获知时间。"
+      "learned_at未知时用recorded_at伪造获知时间。",
+      "event_time不是结构化时间对象，或AGE_RANGE缺少明确的年龄边界语义。",
+      "把‘童年’自动转换成0—5岁或0—12岁而无来源支持。",
+      "把旧模型的字符串confidence标签强制转换为数值分数。",
+      "将CONFIRMED事件状态直接当作高数值置信度。",
+      "将FAM-EVT-004这类年龄段未明确的童年事件自动归入B01。"
     ],
     "warnings": [
       "事件只有年份或年龄区间，回答却输出具体日期。",
@@ -701,6 +761,26 @@
         "case_id": "STG-021",
         "scenario": "成长地已确认但无具体到访事件",
         "expected": "只计入成长地背景，不计入具体访问事件"
+      },
+      {
+        "case_id": "STG-022",
+        "scenario": "已确认0—5岁但无具体日期的家庭事件",
+        "expected": "保留AGE_RANGE并按出生日期生成有明确左闭右开语义的日期范围"
+      },
+      {
+        "case_id": "STG-023",
+        "scenario": "只知道事件发生在童年，未确认具体年龄段",
+        "expected": "保留human_time_label，年龄上下界未知，不强行归入B01"
+      },
+      {
+        "case_id": "STG-024",
+        "scenario": "旧事件置信度为USER_CONFIRMED_EVENT_TYPE_UNKNOWN",
+        "expected": "保留旧标签与证据状态，数值confidence_score为null"
+      },
+      {
+        "case_id": "STG-025",
+        "scenario": "事件状态CONFIRMED但证据来源单一",
+        "expected": "事件状态与证据置信度分别保存，不自动推导数值分数"
       }
     ]
   },
@@ -710,7 +790,7 @@
     "real_route_instances_added": 0,
     "verified_place_versions_added": 0,
     "evidence_records_added": 0,
-    "regression_cases_specified": 21,
+    "regression_cases_specified": 25,
     "runtime_implementation": "NOT_IMPLEMENTED",
     "production_database_migration": "NOT_PERFORMED",
     "status_note": "本提交只新增统一时空事件图谱规范和校验契约，不代表已导入童年事件、完成代码测试或接入生产运行时。"
@@ -776,6 +856,22 @@
       "BEFORE_AFTER_ANCHOR": "BEFORE_AFTER_ANCHOR",
       "RECURRING_UNDATED": "RECURRING_UNDATED",
       "UNKNOWN": "UNKNOWN"
+    },
+    "confidence_labels": {
+      "USER_CONFIRMED": "USER_CONFIRMED",
+      "USER_CONFIRMED_EVENT_TYPE_UNKNOWN": "USER_CONFIRMED",
+      "UNKNOWN": "UNKNOWN",
+      "DISPUTED": "DISPUTED",
+      "INFERENCE": "INFERENCE_ONLY"
+    },
+    "event_statuses": {
+      "CONFIRMED": "CONFIRMED",
+      "PARTIALLY_CONFIRMED": "PARTIALLY_CONFIRMED",
+      "REPORTED_UNVERIFIED": "REPORTED_UNVERIFIED",
+      "DISPUTED": "DISPUTED",
+      "UNKNOWN": "UNKNOWN",
+      "CANDIDATE_ONLY": "CANDIDATE_ONLY",
+      "RETRACTED": "RETRACTED"
     }
   },
   "registry_note": "此处保持空集合。既有宽泛童年事实继续保存在其原始事件台账中；接入本图谱时应以稳定ID引用或迁移映射，不复制成新的独立事实。",
@@ -785,5 +881,45 @@
     "事件台账中的evidence_refs（如FAM-FACT-006）是事实/证据源记录ID，不可直接假定为已创建的evidence_records节点；导入时需创建映射记录。",
     "source_person_ref为null表示来源提供者未识别，不等于来源不存在；需保留原始source_type和unknown_reason。",
     "learned_at未知时使用UNKNOWN及unknown_reason，不允许用recorded_at代填。"
-  ]
+  ],
+  "legacy_record_adapters": {
+    "family_interaction_event_ledger": {
+      "source_model_path": "seed/life_history/family_interaction_event_ledger_model.json",
+      "source_collection": "known_event_records",
+      "mapping": {
+        "event_id": "event_id",
+        "event_type": "event_type",
+        "event_status": "event_status",
+        "time_start+time_end+time_precision+time_window": "event_time_object_schema",
+        "participant_person_refs": "participant_refs",
+        "place_ref": "place_refs；null必须转成UNKNOWN并保留unknown_reason",
+        "subject_role": "legacy_subject_role + legacy_vocab_mappings.subject_roles",
+        "knowledge_source": "legacy_source_type + legacy_vocab_mappings.source_types",
+        "evidence_refs": "evidence_records映射表；不直接当图节点",
+        "learned_at": "原值；null保留UNKNOWN",
+        "recorded_at": "原值",
+        "confidence": "legacy_confidence_label + confidence_model",
+        "privacy_level": "privacy_level"
+      },
+      "known_record_time_rules": [
+        {
+          "source_event_id": "FAM-EVT-001",
+          "time_mapping": "AGE_RANGE 0至5岁；日期边界可由出生日期派生但保留年龄范围原始精度"
+        },
+        {
+          "source_event_id": "FAM-EVT-002",
+          "time_mapping": "AGE_RANGE 0至5岁；保留‘暑假期间/偶尔’为人类时间标签及重复模式未知"
+        },
+        {
+          "source_event_id": "FAM-EVT-003",
+          "time_mapping": "AGE_RANGE 0至5岁；保留‘偶尔’为重复模式未知"
+        },
+        {
+          "source_event_id": "FAM-EVT-004",
+          "time_mapping": "仅保留‘童年’标签；年龄上下界均UNKNOWN，不得并入B01默认时间窗"
+        }
+      ],
+      "rule": "这里只定义映射方式，不创建图谱事件副本；原始台账仍为事实来源。"
+    }
+  }
 }
