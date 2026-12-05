@@ -99,7 +99,7 @@
       "verification": "USER_CONFIRMED",
       "period_assignment": "AGE_0_TO_5_CONTEXT",
       "canonical_fact_ref": "FACT-FAMILY-CARE-001",
-      "note": "已确认爷爷奶奶属于父系；母亲一方称外公、外婆。外公外婆是否参与照料、是否同住、具体照料分工和阶段变化尚未确认。"
+      "note": "已确认爷爷奶奶属于父系，且承担0–5岁主要照料；母亲一方称外公、外婆。外公外婆偶尔来访及暑假探亲已另行拆分记录，但不据此推断其参与日常照料、是否同住或具体照料分工。"
     },
     {
       "anchor_id": "FACT-FAMILY-WORK-001",
@@ -166,6 +166,40 @@
       "source_event_ref": "EXP-021",
       "recurrence_scope": "OCCASIONAL_NON_PERIODIC",
       "note": "办席亲戚、办席原因/类型、年份、日期、地点、频率和具体场景未知；不默认某一种酒席类型。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-SUMMER-VISITS-001",
+      "kind": "SUMMER_MATERNAL_KINSHIP_VISITS",
+      "fact": "0–5岁期间，爷爷奶奶偶尔会在暑假带沈心沫去外公外婆家。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_OCCASIONAL_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-SUMMER-VISITS-001",
+      "source_event_ref": "EXP-022",
+      "recurrence_scope": "OCCASIONAL_SUMMER_CONTEXT",
+      "note": "不表示每个暑假都去；具体年份、次数、路线和停留时长未知。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "kind": "MATERNAL_GRANDPARENTS_VISIT_CHILD",
+      "fact": "0–5岁期间，外公外婆偶尔会到贾村看望沈心沫。",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19"
+      },
+      "source_ref": "conversation:2026-12-05",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0_TO_5_OCCASIONAL_CONTEXT",
+      "canonical_fact_ref": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "source_event_ref": "EXP-023",
+      "recurrence_scope": "OCCASIONAL_NON_PERIODIC",
+      "note": "具体年份、次数、来访时长和同行人员未知。"
     }
   ],
   "unassigned_childhood_anchors": [
@@ -188,6 +222,14 @@
     {
       "source_event_id": "EXP-021",
       "reason": "已确认0–5岁阶段的重复性/偶发生活背景，但具体年份、日期和单次场景未逐一确认；不分配到某个年龄年或虚构年度事件。"
+    },
+    {
+      "source_event_id": "EXP-022",
+      "reason": "已确认暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家，但具体年份、次数和单次场景未知；不分配到特定年龄年。"
+    },
+    {
+      "source_event_id": "EXP-023",
+      "reason": "已确认外公外婆偶尔到贾村看望沈心沫，但具体年份、次数和单次场景未知；不分配到特定年龄年。"
     }
   ],
   "periods": [
@@ -206,12 +248,15 @@
           "status": "USER_CONFIRMED",
           "facts": [
             "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工"
+            "父母在广东省佛山市务工",
+            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
+            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
+            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
           ],
           "source_refs": [
             "conversation:2026-12-05"
           ],
-          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
           "track": "EDUCATION",
@@ -291,12 +336,15 @@
           "status": "USER_CONFIRMED",
           "facts": [
             "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工"
+            "父母在广东省佛山市务工",
+            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
+            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
+            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
           ],
           "source_refs": [
             "conversation:2026-12-05"
           ],
-          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
           "track": "EDUCATION",
@@ -375,12 +423,15 @@
           "status": "USER_CONFIRMED",
           "facts": [
             "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工"
+            "父母在广东省佛山市务工",
+            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
+            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
+            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
           ],
           "source_refs": [
             "conversation:2026-12-05"
           ],
-          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
           "track": "EDUCATION",
@@ -459,12 +510,15 @@
           "status": "USER_CONFIRMED",
           "facts": [
             "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工"
+            "父母在广东省佛山市务工",
+            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
+            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
+            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
           ],
           "source_refs": [
             "conversation:2026-12-05"
           ],
-          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
           "track": "EDUCATION",
@@ -543,12 +597,15 @@
           "status": "USER_CONFIRMED",
           "facts": [
             "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工"
+            "父母在广东省佛山市务工",
+            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
+            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
+            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
           ],
           "source_refs": [
             "conversation:2026-12-05"
           ],
-          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
           "track": "EDUCATION",
@@ -627,12 +684,15 @@
           "status": "USER_CONFIRMED",
           "facts": [
             "0–5岁主要由爷爷奶奶照顾",
-            "父母在广东省佛山市务工"
+            "父母在广东省佛山市务工",
+            "春节期间父母带沈心沫去外公外婆及其他亲戚家拜年（阶段性规律背景）",
+            "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家（不代表每年发生）",
+            "外公外婆偶尔到贾村看望沈心沫（具体年份未知）"
           ],
           "source_refs": [
             "conversation:2026-12-05"
           ],
-          "note": "仅记录覆盖整个0–5岁阶段的家庭背景，不推断每个年龄年的具体同住、照料分工或父母返乡情况。"
+          "note": "上述为覆盖0–5岁阶段的家庭关系与节庆/探亲背景，不代表该年龄年均发生独立场景；不推断同住或日常照料。"
         },
         {
           "track": "EDUCATION",
@@ -701,12 +761,12 @@
     "confirmed_dated_events": 1,
     "confirmed_unperiodized_context_anchors": 4,
     "unknown_track_cells": 48,
-    "known_event_refs": 6,
+    "known_event_refs": 8,
     "personal_scene_memories": 0,
-    "note": "按当前文件内容更新的覆盖计数；0–5岁家庭背景事实已确认，但具体个人场景记忆仍为0。六个年龄年×九条轨迹=54个采集格；6个家庭背景格已确认，其余48格待采集。 另有3条0–5岁阶段重复性/偶发背景锚点（春节父母返家、春节拜年、亲戚家偶尔吃席），不等于每个年龄年均有一条独立事件记录。",
+    "note": "0–5岁阶段家庭背景锚点已增加春节父母返家、父母带去拜年、暑假爷爷奶奶偶尔带去外公外婆家、外公外婆偶尔到贾村看望及亲戚家偶尔酒席；均不拆成未经证实的逐年事件。具体个人场景记忆仍为0。",
     "fine_grained_domains": 19,
     "fine_grained_capture_cells": 114,
-    "confirmed_recurring_context_anchors": 3
+    "confirmed_recurring_context_anchors": 5
   },
   "integrity_rules": [
     "年龄年边界由已确认出生日期计算，不能据此推算入学日期或其他事件日期。",
