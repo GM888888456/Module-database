@@ -40,3 +40,11 @@ def test_knowledge_route_migration_escapes_sql_string_apostrophes():
     ).read_text(encoding="utf-8")
     assert "distinguish author''s claim" in migration
     assert "distinguish author's claim" not in migration
+
+
+def test_learning_log_partition_matches_storage_accounting_contract():
+    migration = (
+        ROOT / "migrations/020_knowledge_acquisition_routes_expansion.sql"
+    ).read_text(encoding="utf-8")
+    assert "ADD COLUMN partition text NOT NULL DEFAULT 'GROWTH'" in migration
+    assert "CHECK (partition IN ('FOUNDATION','GROWTH'))" in migration
