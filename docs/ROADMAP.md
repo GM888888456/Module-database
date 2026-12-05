@@ -194,7 +194,7 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Add scoped API and Python SDK methods for world profiles, source registration, concepts, claims, interpretations, learning logs, acquisition routes and local search.
 - [x] Add source/claim/concept full-text indexes and visibility-aware local search; proposed/rejected/superseded candidates are excluded by default.
 - [x] Extend the existing storage budget accounting and protect Foundation rows from runtime writes.
-- [ ] Validate migrations 018–022 on a fresh PostgreSQL 16 database and run the full CI suite.
+- [ ] Validate migrations 018–023 on a fresh PostgreSQL 16 database and run the full CI suite.
 - [ ] Add conflict-resolution workflows and claim verification endpoints with append-only audit history.
 - [ ] Add source fetch adapters, licensed document extraction, PDF/object-store references and checksum validation.
 - [ ] Add curriculum concept-map ingestion by country, grade, subject and edition; do not bulk-copy complete textbooks.
