@@ -2199,13 +2199,12 @@
       "event_id": "EXP-021",
       "title": "童年期间偶尔参加亲戚家酒席",
       "domain": "KINSHIP_BANQUETS_AND_FAMILY_FEASTS",
-      "life_stage": "PRE_PRIMARY",
+      "life_stage": "UNKNOWN",
       "time": {
-        "precision": "AGE_RANGE",
-        "start": "2001-05-20",
-        "end": "2007-05-19",
-        "age_year_start": 0,
-        "age_year_end": 5
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null,
+        "human_time_label": "童年；具体年龄段未知，不能确认是否发生在0—5岁"
       },
       "participants": [
         "沈心沫"
@@ -2213,7 +2212,7 @@
       "summary": "沈心沫0–5岁童年期间，偶尔会到某位亲戚家吃席、参加其家举办的酒席。这是非固定日期的亲属社会活动背景；具体亲戚身份、办席原因、地点、年份、频率和沈心沫是否每次都参加尚未确认。",
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05",
-      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-BANQUETS-001",
+      "source_seed_ref": "seed/life_history/family_interaction_event_ledger_model.json#FAM-EVT-004",
       "unknowns": [
         "办席亲戚的姓名和亲属关系",
         "酒席的具体原因/类型（不默认是婚礼、寿宴或其他某一种）",
@@ -2312,7 +2311,7 @@
         "kind": "OCCASIONAL_EVENT_CONTEXT",
         "season": null,
         "frequency": "偶尔；非固定周期",
-        "scope": "0–5岁阶段整体",
+        "scope": "童年阶段；具体年龄范围未知，不得默认属于0—5岁",
         "do_not_expand_to_every_year": true
       },
       "unresolved_participant_descriptors": [
