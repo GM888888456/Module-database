@@ -67,12 +67,71 @@
     }
   ],
   "standalone_event_ids": [
-    "EXP-010"
+    "EXP-001",
+    "EXP-002",
+    "EXP-003",
+    "EXP-004",
+    "EXP-005",
+    "EXP-006",
+    "EXP-007",
+    "EXP-009",
+    "EXP-010",
+    "EXP-011",
+    "EXP-012",
+    "EXP-013",
+    "EXP-014",
+    "EXP-015",
+    "EXP-016",
+    "EXP-017",
+    "EXP-018",
+    "EXP-019",
+    "EXP-020",
+    "EXP-021",
+    "EXP-022",
+    "EXP-023"
   ],
   "unresolved_duplicate_review": [],
   "safeguards": [
     "不删除原始记录。",
     "不因名称相似自动合并。",
-    "未来出现更精确证据时新增版本/链接，不静默改写既有事实。"
-  ]
+    "未来出现更精确证据时新增版本/链接，不静默改写既有事实。",
+    "跨模型来源记录通过cross_model_source_mappings映射，不得把同一FAM-EVT与EXP事件重复计数。",
+    "年龄范围未确认的童年事件不得被映射到B01或0—5岁年龄槽。"
+  ],
+  "cross_model_source_mappings": [
+    {
+      "source_event_id": "FAM-EVT-001",
+      "canonical_experience_event_refs": [
+        "EXP-019",
+        "EXP-020"
+      ],
+      "mapping_type": "SPLIT_COMPOSITE_SOURCE",
+      "counting_rule": "FAM-EVT-001是父母春节返家与带沈心沫拜年的复合来源记录；EXP-019和EXP-020分别承载两个原子事实。FAM-EVT-001不作为第三条独立经历计数。"
+    },
+    {
+      "source_event_id": "FAM-EVT-002",
+      "canonical_experience_event_refs": [
+        "EXP-022"
+      ],
+      "mapping_type": "SAME_FACT_ALIAS",
+      "counting_rule": "FAM-EVT-002与EXP-022描述同一暑假探亲背景，只保留一个规范经历计数。"
+    },
+    {
+      "source_event_id": "FAM-EVT-003",
+      "canonical_experience_event_refs": [
+        "EXP-023"
+      ],
+      "mapping_type": "SAME_FACT_ALIAS",
+      "counting_rule": "FAM-EVT-003与EXP-023描述同一外公外婆来访背景，只保留一个规范经历计数。"
+    },
+    {
+      "source_event_id": "FAM-EVT-004",
+      "canonical_experience_event_refs": [
+        "EXP-021"
+      ],
+      "mapping_type": "SAME_FACT_ALIAS",
+      "counting_rule": "FAM-EVT-004与EXP-021描述同一童年酒席背景；年龄范围未知，不得投影到0—5岁。"
+    }
+  ],
+  "standalone_event_semantics": "所有非复合摘要经历记录均保留独立规范记录身份；RELATED_NOT_DUPLICATE关系组中的成员仍分别计数。EXP-008仅是EXP-015与EXP-016的复合摘要，不作为额外独立事实。"
 }
