@@ -52,3 +52,15 @@ def test_capture_contract_separates_event_time_knowledge_time_and_recollection_t
     }
     assert "参与、见证、转述和受影响是不同角色" in capture["person_capture_contract"]["rules"]
     assert "不能为了故事感补写天气、对话、服饰、食物和心理活动" in capture["memory_scene_contract"]["rules"]
+
+def test_bootstrap_projects_capture_prompts_as_proposed_retrieval_templates_not_facts():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "async def _bootstrap_capture_map_documents(" in bootstrap
+    assert 'source_type="LIFE_HISTORY_CAPTURE_TEMPLATE"' in bootstrap
+    assert 'verification="PROPOSED"' in bootstrap
+    assert 'partition="GROWTH"' in bootstrap
+    assert "purpose" in bootstrap and "retrieval_prompt_only_not_a_personal_fact" in bootstrap
+    assert "uuid5(NAMESPACE_URL, stable_key)" in bootstrap
+    assert 'created["capture_templates"] = await _bootstrap_capture_map_documents' in bootstrap
+    assert "shen_xinmo_life_history_capture_map.json" in bootstrap
+    assert "capture_map_seed" in bootstrap
