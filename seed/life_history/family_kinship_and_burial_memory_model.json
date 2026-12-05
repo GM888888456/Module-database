@@ -446,7 +446,7 @@
     "confirmed_grave_visits": 0,
     "unknown_personal_details_preserved": true,
     "status": "SIX_CORE_ANCHORS_PLUS_SYNTHETIC_EXTENDED_RELATIVE_NETWORK_REAL_WORLD_VERIFICATION_PENDING",
-    "note": "六个亲属身份关系锚点均已分配用户授权的合成姓名；这些姓名不代表现实亲属真实姓名。父系男性使用沈姓，母系外公与母亲使用周姓，母系男性按周姓规则；女性亲属可使用独立姓氏。旁系亲属人数和身份仍未知，未擅自生成旁系人物。 本轮按用户授权扩展合成旁系亲属：新增24个人物节点、52条关系边；所有新增人物均标记为合成设定，现实身份未核实。",
+    "note": "六个核心亲属身份锚点均已分配用户授权的合成姓名；这些姓名不代表现实亲属真实姓名。父系血缘男性使用沈姓，母系外公及母亲使用周姓，母系血缘男性按周姓规则；女性亲属可使用独立姓氏。本轮新增24个合成旁系人物节点及52条关系边，均非现实核实资料；现实旁系亲属人数、身份和姓名仍待核实。",
     "synthetic_names_assigned": 6,
     "real_world_verified_names": 0,
     "synthetic_extended_relative_nodes": 24,
