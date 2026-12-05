@@ -172,3 +172,12 @@ def test_evidence_intake_requires_actual_holder_and_protected_confirmation():
     assert 'if "CONFIRMED_BY_ADMIN" in' in source
     assert 'admin_confirmation_scope_required' in source
     assert "source_entity_must_differ_from_owner" in source
+
+def test_evidence_intake_deduplicates_acquisitions_without_collapsing_distinct_recipients():
+    route = (ROOT / "src/amo_data/life_history_evidence_routes.py").read_text(encoding="utf-8")
+    query = route.split("SELECT id,learned_at,learned_at_precision", 1)[1].split('"""', 1)[0]
+    assert "perspective=$6" in query
+    assert "knowledge_holder=$7" in query
+    assert "acquisition_context=$8" in query
+    assert "informant_entity_id IS NOT DISTINCT FROM $9" in query
+    assert "learned_at IS NOT DISTINCT FROM $10" in query
