@@ -162,6 +162,21 @@ CREATE TRIGGER protect_knowledge_partition_usage
 BEFORE INSERT OR UPDATE OR DELETE ON knowledge_partition_usage
 FOR EACH ROW EXECUTE FUNCTION protect_knowledge_storage_policy();
 
+
+CREATE FUNCTION protect_knowledge_storage_event_insert() RETURNS trigger
+LANGUAGE plpgsql AS $
+BEGIN
+    IF NOT pg_has_role(current_user, 'amo_data_bootstrap', 'member') THEN
+        RAISE EXCEPTION 'knowledge storage events are written only by the accounting trigger';
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER protect_knowledge_storage_event_insert
+BEFORE INSERT ON knowledge_storage_events
+FOR EACH ROW EXECUTE FUNCTION protect_knowledge_storage_event_insert();
+
 CREATE FUNCTION reject_knowledge_storage_event_mutation() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
