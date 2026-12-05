@@ -27,7 +27,7 @@
     "REL-004",
     "REL-005"
   ],
-  "total_period_slots": 81,
+  "total_period_slots": 393,
   "life_tracks": [
     "FAMILY_HOME",
     "EDUCATION",
@@ -11433,5 +11433,6 @@
       "同一事件可关联多个检索点，但事件本体只存一份",
       "不根据常见成长规律、学校学制或生日推导具体经历"
     ]
-  }
+  },
+  "total_capture_positions": 393
 }
