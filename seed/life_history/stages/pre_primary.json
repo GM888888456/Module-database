@@ -636,11 +636,11 @@
   ],
   "completeness": {
     "confirmed_dated_events": 1,
-    "confirmed_unperiodized_context_anchors": 1,
-    "unknown_track_cells": 54,
-    "known_event_refs": 1,
+    "confirmed_unperiodized_context_anchors": 4,
+    "unknown_track_cells": 48,
+    "known_event_refs": 3,
     "personal_scene_memories": 0,
-    "note": "六个年龄年×九条轨迹=54个待采集格；这是采集覆盖，不是已发生事件数。",
+    "note": "按当前文件内容更新的覆盖计数；0–5岁家庭背景事实已确认，但具体个人场景记忆仍为0。六个年龄年×九条轨迹=54个采集格；6个家庭背景格已确认，其余48格待采集。",
     "fine_grained_domains": 19,
     "fine_grained_capture_cells": 114
   },
