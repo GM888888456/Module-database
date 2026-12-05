@@ -701,6 +701,26 @@ async def test_memory_revision_waits_for_confirmation_then_supersedes_ancestor()
                 f"revision-owner-{uuid4()}",
             )
 
+        owner = await asyncpg.connect(OWNER_DSN)
+        try:
+            event_id = await owner.fetchval(
+                """
+                INSERT INTO timeline_events(
+                    owner_entity_id, title, narrative, domain, precision,
+                    partition, visibility, verification, source_type, source_ref,
+                    life_stage, life_track, event_category, age_start_month, age_end_month
+                ) VALUES (
+                    $1, 'Integration test age-25 event', 'Test-only event link',
+                    'life_history.relationships', 'UNKNOWN', 'GROWTH', 'PRIVATE',
+                    'CONFIRMED_BY_USER', 'INTEGRATION_TEST', 'test:age25',
+                    'EARLY_ADULT', 'MAJOR_TURNING_POINTS', 'MILESTONE', 300, 311
+                ) RETURNING id
+                """,
+                owner_id,
+            )
+        finally:
+            await owner.close()
+
         transport = httpx.ASGITransport(app=app)
         async with httpx.AsyncClient(
             transport=transport,
@@ -907,7 +927,7 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
                     "life_track": "MAJOR_TURNING_POINTS",
                     "coverage_status": "USER_CONFIRMED",
                     "evidence_refs": ["conversation:2026-12-05"],
-                    "event_ids": [str(marriage_memory_id)],
+                    "event_ids": [str(event_id)],
                     "review_note": "The confirmed age-25 marriage memory supports this life track.",
                 },
             )
