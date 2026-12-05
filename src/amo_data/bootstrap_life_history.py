@@ -1286,6 +1286,52 @@ async def _bootstrap_experience_ledger(
             )
             counts["event_time_bounds"] += 1
 
+        # Only exact day-level event dates are linked to the daily calendar.
+        # Age-only or stage-only records must never be assigned a guessed calendar day.
+        if precision == "DAY" and start_at is not None:
+            event_date = start_at.date()
+            calendar_day_id = await conn.fetchval(
+                """
+                SELECT id FROM life_history_calendar_days
+                WHERE owner_entity_id = $1 AND calendar_date = $2
+                """,
+                owner_id, event_date,
+            )
+            if calendar_day_id is None:
+                raise RuntimeError(f"dated experience has no daily calendar row: {event_key}:{event_date}")
+            existing_day_link = await conn.fetchrow(
+                """
+                SELECT link_role, time_precision, source_ref, partition, visibility, mutability
+                FROM life_history_day_event_links
+                WHERE calendar_day_id = $1 AND timeline_event_id = $2
+                  AND link_role = 'OCCURRED_ON'
+                """,
+                calendar_day_id, event_id,
+            )
+            day_link_expected = {
+                "link_role": "OCCURRED_ON",
+                "time_precision": "DAY",
+                "source_ref": source_refs[0],
+                "partition": "GROWTH",
+                "visibility": "PRIVATE",
+                "mutability": "APPEND_ONLY",
+            }
+            if existing_day_link:
+                actual = dict(existing_day_link)
+                if any(actual[key] != value for key, value in day_link_expected.items()):
+                    raise RuntimeError(f"daily event link drift requires reviewed revision: {event_key}")
+            else:
+                await conn.execute(
+                    """
+                    INSERT INTO life_history_day_event_links(
+                        owner_entity_id, calendar_day_id, timeline_event_id, link_role,
+                        time_precision, source_ref, partition, visibility, mutability
+                    ) VALUES ($1,$2,$3,'OCCURRED_ON','DAY',$4,'GROWTH','PRIVATE','APPEND_ONLY')
+                    """,
+                    owner_id, calendar_day_id, event_id, source_refs[0],
+                )
+                counts["day_event_links"] += 1
+
         # The timeline event is the canonical event record; the FTS projection is derived.
         entity_ids = list(dict.fromkeys([owner_id, *participant_ids]))
         body = (
