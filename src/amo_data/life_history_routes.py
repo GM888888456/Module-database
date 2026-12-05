@@ -284,6 +284,12 @@ async def upsert_period_coverage(
                     WHERE owner_entity_id = $1
                       AND id = ANY($2::uuid[])
                       AND life_track = $3
+                    UNION
+                    SELECT id FROM memory_items
+                    WHERE owner_entity_id = $1
+                      AND id = ANY($2::uuid[])
+                      AND life_track = $3
+                      AND deleted_at IS NULL
                     """,
                     request.owner_entity_id, request.event_ids, request.life_track,
                 )
