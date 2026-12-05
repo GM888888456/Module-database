@@ -543,6 +543,22 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "SELECT count(*) FROM life_history_periods WHERE owner_entity_id = $1",
             person_id,
         )
+        university_period = await owner.fetchrow(
+            """
+            SELECT period_data, institution, precision
+            FROM life_history_periods
+            WHERE owner_entity_id = $1 AND slot_id = 'UNI-M01'
+            """,
+            person_id,
+        )
+        school_period = await owner.fetchrow(
+            """
+            SELECT period_data, institution, precision
+            FROM life_history_periods
+            WHERE owner_entity_id = $1 AND slot_id = 'PRI-1-T1'
+            """,
+            person_id,
+        )
         period_track_count = await owner.fetchval(
             """
             SELECT count(*) FROM life_history_period_coverage c
@@ -627,6 +643,15 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert confirmed_coverage_count == 2
         assert coverage_count == 63
         assert period_count == 81
+        assert university_period["institution"] == "御茶水女子大学"
+        assert university_period["precision"] == "MONTH"
+        assert university_period["period_data"]["major_direction"] == "信息科学/计算机方向"
+        assert university_period["period_data"]["record_kind"] == "CAPTURE_SLOT"
+        assert len(university_period["period_data"]["tracks"]) == 9
+        assert school_period["institution"] == "梅子小学"
+        assert school_period["precision"] == "TERM"
+        assert school_period["period_data"]["period"]["label"] == "小学1年级第1学期"
+        assert len(school_period["period_data"]["tracks"]) == 9
         assert period_track_count == 729
         assert unknown_period_cells == 727
         assert confirmed_period_cells == 2
