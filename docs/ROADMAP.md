@@ -106,3 +106,13 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [ ] Populate remaining childhood, family/village network, school classes/teachers/classmates/close friends, food, cooking, habits and interests from actual source memories.
 - [ ] Build chat-to-memory extraction, duplicate/conflict detection, user confirmation, append-only revision and transactional coverage updates.
 - [ ] Connect Terminal context assembly and the five plugins to life-history retrieval; do not inject the full biography into every prompt.
+
+
+## P4.2 — Life texture and experience depth
+- [x] Add a structured life-domain capture model spanning family/village, school, reading, language, computing, arts, sports, food, routines, aesthetics, social behavior, relationships, marriage, travel and entrepreneurship.
+- [x] Separate confirmed identity/life anchors from unknown experience domains; preserve evidence status and source references.
+- [x] Define experience-record requirements for time precision, participants, location, first-person recollection, source, confidence, visibility and revision lineage.
+- [x] Define retrieval routing so questions about childhood, interests, education, relationships, daily life and company history retrieve only relevant domain evidence.
+- [ ] Populate concrete hobbies, food preferences, cooking, daily habits, personality behaviors and lived experiences only from user-confirmed recollections.
+- [ ] Add candidate extraction, confirmation UI/workflow and transactional writes from chat into canonical PostgreSQL.
+- [ ] Add a completeness report separating confirmed event counts from domain coverage and unresolved unknowns.
