@@ -4,7 +4,7 @@
 
 Normal retrieval is local-only. A search request must not call a hosted search engine, remote embedding endpoint, browser fetcher or LLM. The document bytes, extracted text, chunks, lexical indexes and synonym lexicon are stored in the self-hosted Amo data database.
 
-The local corpus is an index and evidence store, not a replacement for the learner's autobiographical memory. Personal life-history records remain in their dedicated tables and permissions.
+Chinese segmentation uses the bundled Jieba dictionary locally; it does not download dictionaries or call a remote service at query time.\n\nThe local corpus is an index and evidence store, not a replacement for the learner's autobiographical memory. Personal life-history records remain in their dedicated tables and permissions.
 
 ## Data flow
 
@@ -70,9 +70,9 @@ Send that JSON to `POST /v1/knowledge/local-terms` with the knowledge-write scop
 
 ## Search behavior and Chinese-language note
 
-The engine uses PostgreSQL full-text search (`simple` configuration), trigram similarity and substring matching. A local alias table expands exact canonical/alias matches before the chunk query. This is deterministic and cheap, but it is not a neural semantic search engine.
+The engine uses local Jieba search-mode segmentation, PostgreSQL full-text search (`simple` configuration), trigram similarity and substring matching. Chunk text is segmented at import time and the query is segmented at retrieval time. A local alias table expands matching canonical/alias terms before the chunk query. No hosted NLP service or LLM is called.
 
-PostgreSQL's built-in `simple` tokenizer does not perform high-quality Chinese word segmentation. For Chinese queries, substring/trigram matching and curated aliases are the dependable baseline. A future optional local tokenizer or local embedding model may improve recall, but must run on the user's own server, be downloaded once, and never send query text outside the server.
+This improves Chinese recall over raw PostgreSQL tokenization, but lexical search is still not neural semantic search: paraphrases with no shared tokens or curated aliases may be missed. A future optional local embedding model may improve recall, but must run on the user's own server, be downloaded once, and never send query text outside the server.
 
 ## Security and provenance
 
