@@ -2,7 +2,7 @@
   "schema_version": 4,
   "record_kind": "AGE_0_25_MONTHLY_LIFE_MEMORY_SCAFFOLD",
   "subject": "沈心沫",
-  "purpose": "0至25岁人生记忆的多精度时间轴：81个宏观阶段槽位、312个相对年龄月与18维度月度检索点；每日历索引严格截止2026-12-01。日历槽位不代表个人事件已经发生。",
+  "purpose": "0至25岁历史记忆的多精度时间轴：81个宏观阶段槽位、307个覆盖至2026-12-01的相对年龄月、5,526个月度检索点，以及9,327个逐日日历日期。",
   "precision_policy": {
     "pre_primary": "YEAR",
     "primary": "TERM",
@@ -27,7 +27,7 @@
     "REL-004",
     "REL-005"
   ],
-  "total_period_slots": 9720,
+  "total_period_slots": 9715,
   "life_tracks": [
     "FAMILY_HOME",
     "EDUCATION",
@@ -5689,16 +5689,16 @@
       "候选内容不能计入确认覆盖率",
       "无资料与明确不存在必须分别统计"
     ],
-    "monthly_period_slots": 312,
-    "monthly_retrieval_points": 5616,
+    "monthly_period_slots": 307,
+    "monthly_retrieval_points": 5526,
     "note": "结构规模不等于事实覆盖率；日历日期索引、节假日注释、学校校历和个人事件分开保存。日历存在不代表沈心沫实际放假、返乡、出游或参与活动。仅带来源并经确认的个人事实才计入事实覆盖。",
     "daily_calendar_days": 9327,
-    "total_capture_positions": 9720,
+    "total_capture_positions": 9715,
     "legacy_macro_period_slots": 81
   },
   "legacy_macro_period_slots": 81,
-  "monthly_period_slots": 312,
-  "total_retrieval_points": 5616,
+  "monthly_period_slots": 307,
+  "total_retrieval_points": 5526,
   "retrieval_dimensions": [
     {
       "dimension": "FAMILY_MEMBERS",
@@ -11317,96 +11317,6 @@
       "status": "UNKNOWN",
       "evidence_refs": [],
       "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
-    },
-    {
-      "slot_id": "AGE-25-M08",
-      "period_order": 307,
-      "life_stage": "EARLY_ADULT",
-      "precision": "RELATIVE_MONTH",
-      "period": {
-        "age_year": 25,
-        "month_in_age": 8,
-        "age_month_index": 307,
-        "label": "25岁第8个月"
-      },
-      "calendar_date_status": "UNKNOWN",
-      "institution": null,
-      "school_term_ref": null,
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
-    },
-    {
-      "slot_id": "AGE-25-M09",
-      "period_order": 308,
-      "life_stage": "EARLY_ADULT",
-      "precision": "RELATIVE_MONTH",
-      "period": {
-        "age_year": 25,
-        "month_in_age": 9,
-        "age_month_index": 308,
-        "label": "25岁第9个月"
-      },
-      "calendar_date_status": "UNKNOWN",
-      "institution": null,
-      "school_term_ref": null,
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
-    },
-    {
-      "slot_id": "AGE-25-M10",
-      "period_order": 309,
-      "life_stage": "EARLY_ADULT",
-      "precision": "RELATIVE_MONTH",
-      "period": {
-        "age_year": 25,
-        "month_in_age": 10,
-        "age_month_index": 309,
-        "label": "25岁第10个月"
-      },
-      "calendar_date_status": "UNKNOWN",
-      "institution": null,
-      "school_term_ref": null,
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
-    },
-    {
-      "slot_id": "AGE-25-M11",
-      "period_order": 310,
-      "life_stage": "EARLY_ADULT",
-      "precision": "RELATIVE_MONTH",
-      "period": {
-        "age_year": 25,
-        "month_in_age": 11,
-        "age_month_index": 310,
-        "label": "25岁第11个月"
-      },
-      "calendar_date_status": "UNKNOWN",
-      "institution": null,
-      "school_term_ref": null,
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
-    },
-    {
-      "slot_id": "AGE-25-M12",
-      "period_order": 311,
-      "life_stage": "EARLY_ADULT",
-      "precision": "RELATIVE_MONTH",
-      "period": {
-        "age_year": 25,
-        "month_in_age": 12,
-        "age_month_index": 311,
-        "label": "25岁第12个月"
-      },
-      "calendar_date_status": "UNKNOWN",
-      "institution": null,
-      "school_term_ref": null,
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": "相对年龄月采集槽；不代表该月发生过任何特定事件。"
     }
   ],
   "granularity_model": {
@@ -11438,7 +11348,7 @@
       "不根据常见成长规律、学校学制或生日推导具体经历"
     ]
   },
-  "total_capture_positions": 9720,
+  "total_capture_positions": 9715,
   "daily_calendar": {
     "coverage_start": "2001-05-20",
     "coverage_end": "2026-12-01",
@@ -11485,5 +11395,12 @@
     "time_detail_policy": "DATETIME事件可在事件details中保留小时、分钟、秒及时区；日期精度与时刻精度分开保存。",
     "memory_cutoff_date": "2026-12-01",
     "cutoff_semantics": "2026-12-02及之后不属于本批0-25岁历史记忆；后续由聊天增量追加。"
+  },
+  "monthly_scope_policy": {
+    "cutoff_date": "2026-12-01",
+    "rule": "仅保留出生日期起、与记忆截止日相交的相对年龄月。最后一个月为部分月份，覆盖到2026-12-01；截止日之后的月份不进入本批记忆与检索点。",
+    "partial_final_month": true,
+    "future_months_excluded": 5,
+    "unknown_status_rule": "月槽位存在只表示可采集时间范围，不代表该月发生过任何事件；未知内容仍为UNKNOWN。"
   }
 }
