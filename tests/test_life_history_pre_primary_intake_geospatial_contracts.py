@@ -123,5 +123,39 @@ class TestPrePrimaryIntakeAndGeospatialContracts(unittest.TestCase):
         self.assertTrue(any("不得作为2001—2007年道路记忆" in x for x in data["historical_mapping_warning"]))
         self.assertEqual(data["current_state"]["verified_road_geometries"], 0)
 
+    def test_childhood_spatial_activity_is_township_centered_not_closed(self):
+        data = self.load("geospatial_place_context_capture.json")
+        model = data["childhood_spatial_activity_model"]
+        pattern = model["user_supplied_spatial_pattern"]
+        self.assertEqual(pattern["pattern"], "TOWNSHIP_CENTRIC_WITH_RARE_OUT_OF_TOWNSHIP_EXCURSIONS")
+        self.assertEqual(pattern["frequency_profile"]["outside_township"], "LOW_FREQUENCY_NOT_ZERO")
+        self.assertTrue(any("不得将该模式扩展为某次具体出行" in x for x in [pattern["must_not_become"]]))
+
+    def test_childhood_spatial_model_covers_age_zero_to_twelve(self):
+        data = self.load("geospatial_place_context_capture.json")
+        windows = data["childhood_spatial_activity_model"]["time_windows"]
+        self.assertEqual([(x["start"], x["end"]) for x in windows], [("2001-05-20", "2007-05-19"), ("2007-05-20", "2013-05-19")])
+
+    def test_town_center_is_separated_from_old_market_site(self):
+        data = self.load("geospatial_place_context_capture.json")
+        town = data["town_spatial_reference_model"]
+        self.assertEqual(town["town_center"]["place_name"], "七星社区")
+        self.assertIn("老场组历史场址", [x["name"] for x in town["town_center_functional_zones"]])
+        self.assertIn("老场组与现址不可合并", town["town_center"]["historical_note"])
+
+    def test_township_subareas_keep_source_scoped_relative_descriptions(self):
+        data = self.load("geospatial_place_context_capture.json")
+        subareas = data["town_spatial_reference_model"]["township_subareas"]
+        self.assertGreaterEqual(len(subareas), 10)
+        self.assertTrue(all(x["source_refs"] for x in subareas))
+        self.assertTrue(all("relative_role" in x for x in subareas))
+
+    def test_subject_familiarity_does_not_claim_specific_town_facility_visits(self):
+        data = self.load("geospatial_place_context_capture.json")
+        town = data["town_spatial_reference_model"]
+        self.assertEqual(data["current_state"]["subject_town_center_visit_status"], "NOT_INDIVIDUALLY_CONFIRMED")
+        self.assertTrue(all(x["subject_visit_status"] == "NOT_INDIVIDUALLY_CONFIRMED" for x in town["town_center_functional_zones"] if "subject_visit_status" in x))
+        self.assertIsNone(town["town_center"]["coordinate"])
+
 if __name__ == "__main__":
     unittest.main()
