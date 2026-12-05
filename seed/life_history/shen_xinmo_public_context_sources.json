@@ -13,7 +13,7 @@
   "sources": [
     {
       "source_id": "PUB-OCHA-RULES",
-      "source_kind": "OFFICIAL_DOCUMENT",
+      "source_kind": "OFFICIAL_RECORD",
       "title": "国立大学法人お茶の水女子大学学則",
       "publisher": "お茶の水女子大学",
       "url": "https://www.ocha.ac.jp/reiki/reiki_honbun/x243RG00000001.html",
@@ -43,7 +43,7 @@
     },
     {
       "source_id": "PUB-OCHA-INFORMATION-SCIENCE",
-      "source_kind": "OFFICIAL_WEB_PAGE",
+      "source_kind": "WEB_PAGE",
       "title": "学科概要、カリキュラム、教員紹介（情報科学科）",
       "publisher": "お茶の水女子大学 理学部",
       "url": "https://www.sci.ocha.ac.jp/ug/is/gakkamenu/dept.html",
@@ -78,7 +78,7 @@
     },
     {
       "source_id": "PUB-TONGREN-FIRST-HIGH-SCHOOL",
-      "source_kind": "GOVERNMENT_WEB_ARTICLE",
+      "source_kind": "WEB_PAGE",
       "title": "八十五载正岁月芳华，含辛培育桃李满天下",
       "publisher": "铜仁市人民政府门户网站·铜仁网",
       "url": "https://www.tongren.gov.cn/2023/0517/299994.shtml",
@@ -110,7 +110,7 @@
     },
     {
       "source_id": "PUB-TONGREN-FIRST-HIGH-SCHOOL-EDUCATION-REPORT",
-      "source_kind": "EDUCATION_MEDIA_REPORT",
+      "source_kind": "NEWS",
       "title": "铜仁一中：以爱国情怀铸魂育人",
       "publisher": "贵州教育报数字报",
       "url": "https://gzjyb.eyesnews.cn/html/2024-12/24/content_72813.htm",
@@ -118,7 +118,7 @@
       "accessed_at": "2026-12-05",
       "acquisition_channel": "WEB_PAGE_READ",
       "perspective": "PUBLIC_INFORMATION",
-      "reliability_band": "MEDIUM_HIGH",
+      "reliability_band": "MEDIUM",
       "claim_scope": "铜仁一中近年公开介绍的校园教育活动与育人项目",
       "claims": [
         "报道介绍铜仁一中近年开展的劳动教育、足球、太极、艺术展演、社团和主题教育活动。",
