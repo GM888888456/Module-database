@@ -33,4 +33,4 @@ def test_ledger_uses_canonical_life_stage_enum_and_source_seed_paths():
     allowed = {"PRE_PRIMARY", "PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY", "EARLY_ADULT", "POST_25", "UNKNOWN"}
     assert all(event["life_stage"] in allowed for event in data["events"])
     assert all(event["source_seed_ref"].startswith("seed/life_history/") for event in data["events"])
-    assert next(e for e in data["events"] if e["event_id"] == "EXP-008")["life_stage"] == "EARLY_ADULT"
+    assert next(e for e in data["events"] if e["event_id"] == "EXP-008")["life_stage"] == "POST_25"
