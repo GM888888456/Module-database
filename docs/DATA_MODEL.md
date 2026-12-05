@@ -143,3 +143,8 @@ The agreed logical knowledge budget is 1,000,000,000 bytes (decimal 1 GB), split
 Migration 015 adds transactional accounting and write-time capacity enforcement for canonical PostgreSQL knowledge rows and their retrieval projections: entities, facts, relationships, timeline events, memories, personality traits, style examples and retrieval documents. Existing rows are baseline-counted during migration. Every insert/update/delete changes the usage ledger and appends an immutable storage event in the same transaction. Partition reassignment is rejected. The policy table is bootstrap-managed; runtime callers cannot increase their own quota.
 
 The byte counter uses PostgreSQL row-size accounting (pg_column_size), so it is a logical row-payload budget, not a promise about total disk consumption: indexes, WAL, vacuum bloat, backups and external object-store media are operational storage tracked separately. Keep reserve capacity for those overheads. FOUNDATION remains immutable-by-default and is populated only through controlled bootstrap; GROWTH is the appendable/revisable 70% area.
+
+
+## Period-level life-history coverage
+
+The coarse age-band coverage table is retained as a summary view. Migration 016 adds the exact 0–25 capture grid as 81 immutable Foundation period definitions and 729 Growth coverage cells (9 parallel life tracks per period). The period seed is loaded idempotently by the controlled bootstrap. Period definitions cannot be rewritten; progress cells can be updated with evidence and append-only audit history. The 81 slots remain capture positions, not assertions that an event occurred. Post-25 daily experiences are appended as Growth events at day precision rather than pre-generating empty future days.
