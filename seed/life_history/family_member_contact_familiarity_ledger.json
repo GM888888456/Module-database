@@ -1134,5 +1134,12 @@
     "residence_verified_profiles": 0,
     "exact_contact_dates": 0,
     "status": "CONTACT_KNOWLEDGE_LEDGER_CREATED_NO_NEW_LIFE_EVENTS_OR_FAMILIARITY_LEVELS_INVENTED"
+  },
+  "profile_link_contract": {
+    "event_reference_model": "linked_event_refs指向family_interaction_event_ledger_model.json#known_event_records[].event_id。",
+    "fact_reference_model": "linked_fact_refs指向family_kinship_and_burial_memory_model.json#known_facts.confirmed[].fact_id。",
+    "contact_modes": "只记录有来源支持的接触场景类别，不表示精确频率或每次都发生。",
+    "inference_guard": "有接触事件不自动推出熟悉程度、记得真实姓名、能识别人脸、具体住址或第一人称场景记忆；这些字段继续独立保持UNKNOWN，直到有证据。",
+    "source_scope": "合成姓名仅用于角色节点标识，不代表沈心沫知道该合成姓名或现实亲属真实姓名。"
   }
 }
