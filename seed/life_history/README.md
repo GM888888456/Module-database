@@ -74,3 +74,4 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 Bootstrap 将其作为 `PUBLIC_CONTEXT_SOURCE` 检索文档写入，验证标记为 `OBSERVED`，内容范围为 `PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE`。它们只解释学校制度和公开背景，不能证明沈心沫修过某门课、参加过某项活动、就读过某校区或在某天放假。梅子小学、复兴中学的准确公开实体仍未完成匹配，不能拿同名学校资料填充。
 
 知识归属另有独立字段：`knowledge_holder=PROJECT` 与 `acquisition_context=PROJECT_INGESTION` 表示 Amo/项目从用户聊天获得这条资料，不代表沈心沫本人当时知道或经历了“被告知”。将来只有在确认她本人从朋友处获知、自己搜索或阅读资料时，才建立 `knowledge_holder=SUBJECT` 的相应 acquisition；信息提供者、事件见证者和主体本人必须分别标记。
+这些4份网页来源不只进入检索投影，也会分别写入 `life_history_knowledge_sources` 与 `life_history_memory_acquisitions`：来源类型使用数据库枚举，获知渠道为 `WEB_SEARCH`，视角为 `PUBLIC_INFORMATION`，验证状态为 `OBSERVED`。每条来源有稳定UUID、内容摘要哈希和独立获知记录；不与个人事件建立支持关系，因为机构背景不是她亲身参与的证据。
