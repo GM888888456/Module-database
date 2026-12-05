@@ -1093,7 +1093,8 @@ async def _bootstrap_experience_ledger(
                 SELECT id, learned_at, learned_at_precision, acquisition_note,
                        source_excerpt, source_location, source_refs, verification,
                        confidence, partition, visibility, mutability, informant_role,
-                       original_event_time_known
+                       original_event_time_known, knowledge_holder, acquisition_context,
+                       knowledge_holder_note
                 FROM life_history_memory_acquisitions
                 WHERE owner_entity_id = $1 AND source_id = $2
                   AND acquisition_channel = 'CHAT_MESSAGE'
@@ -1116,6 +1117,9 @@ async def _bootstrap_experience_ledger(
                 "mutability": "APPEND_ONLY",
                 "informant_role": "SPOUSE_AND_USER_INFORMANT",
                 "original_event_time_known": original_time_known,
+                "knowledge_holder": "PROJECT",
+                "acquisition_context": "PROJECT_INGESTION",
+                "knowledge_holder_note": "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。",
             }
             if len(existing_acquisitions) > 1:
                 raise RuntimeError(f"duplicate experience memory acquisition: {cache_key}")
@@ -1133,13 +1137,16 @@ async def _bootstrap_experience_ledger(
                         learned_at, learned_at_precision, informant_role,
                         original_event_time_known, acquisition_note, source_excerpt,
                         source_location, source_refs, verification, confidence,
-                        partition, visibility, mutability
-                    ) VALUES ($1,$2,$3,'CHAT_MESSAGE','SECOND_HAND',$4,'DAY',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+                        partition, visibility, mutability, knowledge_holder,
+                        acquisition_context, knowledge_holder_note
+                    ) VALUES ($1,$2,$3,'CHAT_MESSAGE','SECOND_HAND',$4,'DAY',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
                     """,
                     acquisition_id, owner_id, source_id, learned_at,
                     expected_acquisition["informant_role"], original_time_known,
                     acquisition_note, "", "", [source_ref], "CONFIRMED_BY_USER",
                     None, "GROWTH", "PRIVATE", "APPEND_ONLY",
+                    "PROJECT", "PROJECT_INGESTION",
+                    "这是项目从用户聊天获得的关于沈心沫的资料，不表示沈心沫本人当时知道该信息。",
                 )
                 counts["memory_acquisitions"] += 1
             acquisition_cache[cache_key] = acquisition_id
