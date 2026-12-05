@@ -63,18 +63,22 @@ def test_knowledge_search_enforces_visibility_and_excludes_unverified_candidates
     search = source[source.index('@router.get("/knowledge/search")'):]
     assert "resolve_read_visibility" in source
     assert "visibility = ANY($2::text[])" in search
-    assert "verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')" in search
+    assert "verification = ANY($3::text[])" in search
+    assert "'WORLD_PROFILE' AS record_type" in search
+    assert "'INTERPRETATION' AS record_type" in search
+    assert "'ACQUISITION_ROUTE' AS record_type" in search
+    assert "resolve_read_visibility" in search
 
 
 def test_world_model_migrations_are_ordered_and_budgeted():
     migrations = sorted((ROOT / "migrations").glob("0[12]*_*.sql"))
     names = [path.name for path in migrations]
-    assert "018_world_model_knowledge.sql" in names
+    assert "018_world_model_knowledge_cognition.sql" in names
     assert "019_world_knowledge_foundation_and_search.sql" in names
     assert "020_knowledge_acquisition_routes_expansion.sql" in names
     assert "021_learning_log_storage_reconciliation.sql" in names
     assert "022_everyday_life_knowledge_routes.sql" in names
     assert "023_curriculum_subject_acquisition_routes.sql" in names
-    migration = (ROOT / "migrations/018_world_model_knowledge.sql").read_text(encoding="utf-8")
+    migration = (ROOT / "migrations/018_world_model_knowledge_cognition.sql").read_text(encoding="utf-8")
     assert "account_knowledge_storage" in migration
     assert "partition text NOT NULL DEFAULT 'GROWTH'" in migration
