@@ -24,7 +24,7 @@ def test_timeline_count_fields_have_distinct_semantics_and_match_actual_arrays()
 
 def test_experience_events_separate_occurrence_time_from_acquisition_time():
     ledger = json.loads((LIFE / "shen_xinmo_experience_ledger.json").read_text(encoding="utf-8"))
-    assert ledger["event_count"] == len(ledger["events"]) == 9
+    assert ledger["event_count"] == len(ledger["events"]) == 16
     for event in ledger["events"]:
         acquisition = event["knowledge_acquisition"]
         assert "time" in event
