@@ -804,6 +804,23 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         assert event_return["time_label"].startswith("25岁")
         assert event_return["age_start_month"] is None
         assert event_return["age_end_month"] is None
+        caregiver_context = await owner.fetchrow(
+            "SELECT precision, start_at, end_at, time_label, age_start_month, age_end_month FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-017'",
+            person_id,
+        )
+        assert caregiver_context["precision"] == "RANGE"
+        assert caregiver_context["start_at"].date().isoformat() == "2001-05-20"
+        assert caregiver_context["end_at"].date().isoformat() == "2007-05-19"
+        assert (caregiver_context["age_start_month"], caregiver_context["age_end_month"]) == (0, 71)
+        assert caregiver_context["time_label"].startswith("0至5岁")
+        banquet_context = await owner.fetchrow(
+            "SELECT precision, start_at, time_label, age_start_month, age_end_month FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-021'",
+            person_id,
+        )
+        assert banquet_context["precision"] == "UNKNOWN"
+        assert banquet_context["start_at"] is None
+        assert banquet_context["age_start_month"] is None and banquet_context["age_end_month"] is None
+        assert banquet_context["time_label"].startswith("童年")
         home_context = await owner.fetchrow(
             "SELECT location_label, location_precision FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-011'",
             person_id,
