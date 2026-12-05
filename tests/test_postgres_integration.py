@@ -747,12 +747,17 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "SELECT count(*) FROM life_history_event_source_links WHERE owner_entity_id = $1",
             person_id,
         )
-        event_relation_count = await owner.fetchval(
+        causal_relation_count = await owner.fetchval(
             "SELECT count(*) FROM life_history_event_causality WHERE owner_entity_id = $1",
             person_id,
         )
+        temporal_relation_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_event_relations WHERE owner_entity_id = $1",
+            person_id,
+        )
         assert (event_people_count, time_bound_count, knowledge_source_count) == (22, 16, 6)
-        assert (acquisition_count, event_source_link_count, event_relation_count) == (23, 19, 11)
+        assert (acquisition_count, event_source_link_count) == (23, 19)
+        assert causal_relation_count + temporal_relation_count == 11
         day_event_link_count = await owner.fetchval(
             "SELECT count(*) FROM life_history_day_event_links WHERE owner_entity_id = $1",
             person_id,
