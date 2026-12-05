@@ -4,7 +4,9 @@
 
 Normal retrieval is local-only. A search request must not call a hosted search engine, remote embedding endpoint, browser fetcher or LLM. The document bytes, extracted text, chunks, lexical indexes and synonym lexicon are stored in the self-hosted Amo data database.
 
-Chinese segmentation uses the bundled Jieba dictionary locally; it does not download dictionaries or call a remote service at query time.\n\nThe local corpus is an index and evidence store, not a replacement for the learner's autobiographical memory. Personal life-history records remain in their dedicated tables and permissions.
+Chinese segmentation uses the bundled Jieba dictionary locally; it does not download dictionaries or call a remote service at query time.
+
+The local corpus is an index and evidence store, not a replacement for the learner's autobiographical memory. Personal life-history records remain in their dedicated tables and permissions.
 
 ## Data flow
 
@@ -48,7 +50,7 @@ curl 'http://127.0.0.1:8000/v1/knowledge/local-search?q=工业革命&domain=educ
 Download the exact original source bytes:
 
 \`\`\`bash
-curl -L 'http://127.0.0.1:8000/v1/knowledge/local-documents/<document-uuid>/download' \\
+curl -L 'http://127.0.0.1:8000/v1/knowledge/local-documents/<document-uuid>/download' \
   -H 'Authorization: Bearer …' -o original-source.pdf
 \`\`\`
 
