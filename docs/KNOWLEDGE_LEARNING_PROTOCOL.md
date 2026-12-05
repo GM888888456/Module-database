@@ -143,3 +143,16 @@ Evaluate with examples that include:
 - correct refusal to state unknown details as fact.
 
 A high-quality answer is not the longest answer. It is the shortest answer that preserves the facts, reasoning and uncertainty the user needs.
+
+
+## 11. Local-first runtime rule
+
+The default knowledge path is the self-hosted local corpus, not a cloud search API:
+1. query the local PostgreSQL concept/claim/world-profile indexes;
+2. search imported document chunks using PostgreSQL full-text and trigram indexes;
+3. return only matched passages with document, page/section and source metadata;
+4. consult remote sources only through an explicit background acquisition task or an explicit request to refresh information.
+
+A local search call performs no LLM request, no remote HTTP request and no embedding API request. It is deterministic database work. Local document parsing is performed by local libraries during import. If a document is image-only/scanned, the importer reports that local OCR is required; it must not silently upload the file to a cloud OCR service.
+
+The chat model may still be called by the normal chat pipeline to compose a natural-language answer. The guarantee here is that **retrieval itself adds zero LLM calls**. If a particular fixed fact can be answered directly from a verified structured record, Terminal may use a deterministic response path without invoking a model, but it must not fabricate prose for arbitrary passages.
