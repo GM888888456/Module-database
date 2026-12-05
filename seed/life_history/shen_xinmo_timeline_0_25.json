@@ -5364,6 +5364,174 @@
         "EXP-015",
         "EXP-016"
       ]
+    },
+    {
+      "anchor_id": "FACT-FAMILY-CARE-001",
+      "title": "0–5岁主要由父系祖父母照顾",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "facts": [
+        "沈心沫在0–5岁阶段主要由父亲这一方的爷爷和奶奶照顾。母亲这一方的长辈称为外公、外婆；目前只确认爷爷奶奶承担主要照料，外公外婆是否参与照料、接触频率及具体安排尚未确认。是否同住、日常分工和阶段变化也尚未确认。"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "FAMILY_CARE_AND_UPBRINGING"
+      ],
+      "experience_event_ids": [
+        "EXP-017"
+      ],
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "阶段范围背景或重复/偶发模式；不分配到单一年龄年，不展开成无证据的具体场景。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-WORK-001",
+      "title": "父母在广东佛山务工",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "facts": [
+        "沈心沫0–5岁童年背景中，父母在广东省佛山市外出务工。具体开始和结束时间、工作单位、职业、是否同时在佛山以及返乡频率均未确认。"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "PARENTAL_EMPLOYMENT_AND_FAMILY_CONTEXT"
+      ],
+      "experience_event_ids": [
+        "EXP-018"
+      ],
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "阶段范围背景或重复/偶发模式；不分配到单一年龄年，不展开成无证据的具体场景。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "title": "春节期间父母从佛山返家",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "facts": [
+        "沈心沫0–5岁童年背景中，父母平时在广东佛山务工，春节期间会回家团聚。当前确认的是春节返家这一规律性家庭背景；具体哪几年返家、返家日期、交通方式、停留时长及每次团聚场景尚未确认。"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "FAMILY_REUNION_AND_SEASONAL_RETURN"
+      ],
+      "experience_event_ids": [
+        "EXP-019"
+      ],
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "阶段范围背景或重复/偶发模式；不分配到单一年龄年，不展开成无证据的具体场景。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "title": "春节期间到外公外婆及其他亲戚家拜年",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "facts": [
+        "沈心沫0–5岁童年背景中，春节期间由父母带着去外公外婆以及其他亲戚家拜年。同行安排已由用户明确：春节拜年由父母带着去；具体亲戚名单、拜年顺序、地点、交通方式及每年具体安排尚未确认。"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "NEW_YEAR_KINSHIP_VISITS"
+      ],
+      "experience_event_ids": [
+        "EXP-020"
+      ],
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "阶段范围背景或重复/偶发模式；不分配到单一年龄年，不展开成无证据的具体场景。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-BANQUETS-001",
+      "title": "童年期间偶尔参加亲戚家酒席",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "facts": [
+        "沈心沫0–5岁童年期间，偶尔会到某位亲戚家吃席、参加其家举办的酒席。这是非固定日期的亲属社会活动背景；具体亲戚身份、办席原因、地点、年份、频率和沈心沫是否每次都参加尚未确认。"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "KINSHIP_BANQUETS_AND_FAMILY_FEASTS"
+      ],
+      "experience_event_ids": [
+        "EXP-021"
+      ],
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "阶段范围背景或重复/偶发模式；不分配到单一年龄年，不展开成无证据的具体场景。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-SUMMER-VISITS-001",
+      "title": "暑假期间爷爷奶奶偶尔带沈心沫去外公外婆家",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "facts": [
+        "沈心沫0–5岁童年阶段，父系爷爷奶奶偶尔会在暑假带她去外公外婆家。这是已确认的偶发暑期探亲方式；具体哪年、次数、日期、地点、路线、停留时长及每次同行人员以外的参与者尚未确认。"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "SUMMER_MATERNAL_KINSHIP_VISITS"
+      ],
+      "experience_event_ids": [
+        "EXP-022"
+      ],
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "阶段范围背景或重复/偶发模式；不分配到单一年龄年，不展开成无证据的具体场景。"
+    },
+    {
+      "anchor_id": "FACT-FAMILY-MATERNAL-GP-VISITS-001",
+      "title": "外公外婆偶尔到贾村看望沈心沫",
+      "time": {
+        "precision": "AGE_RANGE",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "age_year_start": 0,
+        "age_year_end": 5
+      },
+      "facts": [
+        "沈心沫0–5岁童年阶段，外公外婆偶尔会到贾村看望她。这确认了外公外婆也会主动来访，不只是沈心沫前往外公外婆家；具体哪年、次数、日期、来访时长、同行人员和每次活动内容尚未确认。"
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "domains": [
+        "MATERNAL_GRANDPARENTS_HOME_VISITS"
+      ],
+      "experience_event_ids": [
+        "EXP-023"
+      ],
+      "period_assignment": "AGE_0_TO_5_CONTEXT_ONLY",
+      "note": "阶段范围背景或重复/偶发模式；不分配到单一年龄年，不展开成无证据的具体场景。"
     }
   ],
   "stage_summaries": [
@@ -11636,7 +11804,7 @@
     ]
   },
   "experience_anchor_integrity": {
-    "record_count": 16,
+    "record_count": 23,
     "linked_event_ids": [
       "EXP-010",
       "EXP-011",
@@ -11653,7 +11821,14 @@
       "EXP-007",
       "EXP-008",
       "EXP-015",
-      "EXP-016"
+      "EXP-016",
+      "EXP-017",
+      "EXP-018",
+      "EXP-019",
+      "EXP-020",
+      "EXP-021",
+      "EXP-022",
+      "EXP-023"
     ],
     "rule": "confirmed_anchors是阶段级事实锚点，experience_event_ids指向原子经历或复合摘要；不重复生成第二份事实。EXP-008是复合摘要，其组件为EXP-015与EXP-016。",
     "completeness": "每条当前确认经历记录都必须可从一个或多个已确认锚点追溯；没有锚点关联的经历不得静默进入基础时间线。"
