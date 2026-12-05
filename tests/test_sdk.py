@@ -304,3 +304,52 @@ async def test_sdk_downloads_original_local_document_bytes():
         content = await client.download_local_document("doc-9")
 
     assert content == b"original source bytes"
+
+
+
+@pytest.mark.asyncio
+async def test_sdk_imports_and_searches_local_documents_without_remote_retrieval():
+    requests = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        assert request.headers["Authorization"] == "Bearer local-secret"
+        if request.method == "POST":
+            assert request.url.path == "/v1/knowledge/local-documents"
+            assert request.url.params["domain"] == "world.geography"
+            assert request.url.params["file_name"] == "chongqing.txt"
+            assert request.headers["Content-Type"] == "text/plain"
+            assert request.content == "重庆位于中国西南地区".encode("utf-8")
+            return httpx.Response(201, json={
+                "id": "doc-1", "chunk_count": 1, "llm_calls": 0, "remote_fetches": 0
+            })
+        assert request.method == "GET"
+        assert request.url.path == "/v1/knowledge/local-search"
+        assert request.url.params["q"] == "重庆"
+        assert request.url.params["domain"] == "world.geography"
+        return httpx.Response(200, json={
+            "items": [{"document_id": "doc-1", "content": "重庆位于中国西南地区", "page_start": None}],
+            "count": 1,
+            "retrieval": "LOCAL_POSTGRES_FTS_TRIGRAM_JIEBA_LEXICON",
+            "llm_calls": 0,
+            "remote_fetches": 0,
+        })
+
+    async with AmoDataClient(
+        "http://127.0.0.1:8090",
+        "local-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        imported = await client.import_local_document(
+            domain="world.geography",
+            title="重庆地理资料",
+            file_name="chongqing.txt",
+            content="重庆位于中国西南地区".encode("utf-8"),
+            content_type="text/plain",
+        )
+        found = await client.search_local_documents("重庆", "world.geography")
+
+    assert imported["llm_calls"] == 0
+    assert found["retrieval"] == "LOCAL_POSTGRES_FTS_TRIGRAM_JIEBA_LEXICON"
+    assert found["remote_fetches"] == 0
+    assert len(requests) == 2
