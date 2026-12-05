@@ -93,3 +93,41 @@ def test_family_visit_roles_and_maternal_grandparent_contact_links_are_explicit(
         profile = next(x for x in contact["member_contact_profiles"] if x["person_ref"] == person_id)
         assert profile["linked_event_refs"] == ["FAM-EVT-001", "FAM-EVT-002", "FAM-EVT-003"]
         assert profile["familiarity_level"] == "UNKNOWN"
+
+
+
+def test_family_fact_ids_resolve_to_canonical_facts_or_explicit_policy_scope():
+    family = load("family_kinship_and_burial_memory_model.json")
+    registry = load("canonical_fact_registry.json")
+    mappings = {x["source_fact_id"]: x for x in family["cross_model_fact_mapping"]["mappings"]}
+    by_id = {x["fact_id"]: x for x in registry["facts"]}
+    expected = {
+        "FAM-FACT-001": ["FACT-CONTEXT-003"],
+        "FAM-FACT-004": ["FACT-FAMILY-CARE-001"],
+        "FAM-FACT-005": ["FACT-FAMILY-WORK-001"],
+        "FAM-FACT-006": ["FACT-FAMILY-NEWYEAR-RETURN-001", "FACT-FAMILY-NEWYEAR-VISITS-001"],
+        "FAM-FACT-007": ["FACT-FAMILY-SUMMER-VISITS-001"],
+        "FAM-FACT-008": ["FACT-FAMILY-MATERNAL-GP-VISITS-001"],
+        "FAM-FACT-009": ["FACT-FAMILY-BANQUETS-001"],
+    }
+    for source_id, targets in expected.items():
+        assert mappings[source_id]["canonical_fact_refs"] == targets
+        assert all(target in by_id for target in targets)
+    assert mappings["FAM-FACT-002"]["mapping_type"] == "KINSHIP_GRAPH_CANONICAL_ONLY"
+    assert mappings["FAM-FACT-003"]["mapping_type"] == "KINSHIP_GRAPH_CANONICAL_ONLY"
+    assert mappings["FAM-FACT-010"]["mapping_type"] == "MEMORY_SCOPE_POLICY_ONLY"
+    assert mappings["FAM-FACT-011"]["mapping_type"] == "MEMORY_SCOPE_POLICY_ONLY"
+    assert by_id["FACT-FAMILY-CARE-001"]["source_alias_refs"] == ["FAM-FACT-004"]
+    assert by_id["FACT-FAMILY-WORK-001"]["source_alias_refs"] == ["FAM-FACT-005"]
+
+
+def test_family_event_person_and_lineage_references_resolve():
+    family = load("family_kinship_and_burial_memory_model.json")
+    events = load("family_interaction_event_ledger_model.json")
+    valid_people = {x["person_id"] for x in family["person_nodes"]}
+    valid_people.add(family["subject_anchor"]["person_id"])
+    valid_lineages = {x["lineage_id"] for x in family["lineage_models"].values()}
+    for event in events["known_event_records"]:
+        for field in ("participant_person_refs", "visit_target_person_refs", "visitor_person_refs", "recipient_person_refs", "host_person_refs"):
+            assert set(event.get(field, [])) <= valid_people
+        assert set(event.get("related_family_branch_refs", [])) <= valid_lineages
