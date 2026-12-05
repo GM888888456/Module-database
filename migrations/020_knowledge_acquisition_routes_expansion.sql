@@ -54,7 +54,7 @@ INSERT INTO knowledge_source_routes(
  'GLOBAL',ARRAY['en','zh-CN'],80,'GROWTH','seed:world-model:source-routes:v2'),
 ('humanities.philosophy','philosophy_and_ethics','PRIMARY_SOURCE',
  '[{"name":"中国国家图书馆","url":"https://www.nlc.cn/"},{"name":"日本国立国会图书馆","url":"https://www.ndl.go.jp/"}]'::jsonb,
- '{"steps":["identify author, work and historical context","read primary text alongside reputable scholarship","distinguish author's claim from later interpretation"]}'::jsonb,
+ '{"steps":["identify author, work and historical context","read primary text alongside reputable scholarship","distinguish author''s claim from later interpretation"]}'::jsonb,
  '{"require":["author","work","edition_or_translation","historical_context"],"do_not_reduce_contested_schools_to_one_definition":true}'::jsonb,
  'GLOBAL',ARRAY['zh-CN','ja','en'],80,'GROWTH','seed:world-model:source-routes:v2'),
 ('humanities.literature','literature_and_arts','LIBRARY_CATALOG',
