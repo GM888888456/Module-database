@@ -34,7 +34,7 @@ def test_temporal_precedence_and_causality_have_independent_cycle_guards():
     temporal = TEMPORAL_MIGRATION.read_text(encoding="utf-8")
     assert "temporal precedence graph cannot contain a directed cycle" in temporal
     assert "causal event graph cannot contain a directed cycle" in temporal
-    assert "r.relation_type IN ('BEFORE','PRECEDES')" in temporal
+    assert "r.relation_type IN ('BEFORE','AFTER','MEETS','PRECEDES')" in temporal
     assert "life_history_event_causality c" in temporal
 
 
@@ -43,7 +43,9 @@ def test_undirected_legacy_relations_are_normalized_without_losing_rows():
     assert "least(cause_event_id, effect_event_id)" in temporal
     assert "greatest(cause_event_id, effect_event_id)" in temporal
     assert "NEW.from_event_id > NEW.to_event_id" in temporal
-    assert "'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS'" in temporal
+    assert "original_from := NEW.from_event_id" in temporal
+    assert "original_to := NEW.to_event_id" in temporal
+    assert "'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'" in temporal
 
 
 def test_knowledge_holder_scope_preserves_unknown_and_blocks_known_mismatch():
