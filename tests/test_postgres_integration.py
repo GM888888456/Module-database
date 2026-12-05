@@ -477,7 +477,7 @@ async def test_life_history_coverage_audit_is_append_only_and_rows_cannot_be_del
 
 @pytest.mark.asyncio
 @pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL bootstrap DSN not configured")
-async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_no_fake_events():
+async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sourced_events():
     import json
     from pathlib import Path
 
@@ -497,6 +497,13 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "periods": 81,
             "period_track_cells": 729,
             "personality_traits": 14,
+            "timeline_events": 16,
+            "event_people": 22,
+            "event_time_bounds": 16,
+            "knowledge_sources": 2,
+            "memory_acquisitions": 19,
+            "event_source_links": 19,
+            "event_relations": 13,
         }
 
         second = await bootstrap_life_history(owner, seed)
@@ -509,6 +516,13 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "periods": 0,
             "period_track_cells": 0,
             "personality_traits": 0,
+            "timeline_events": 0,
+            "event_people": 0,
+            "event_time_bounds": 0,
+            "knowledge_sources": 0,
+            "memory_acquisitions": 0,
+            "event_source_links": 0,
+            "event_relations": 0,
         }
 
         person_id = await owner.fetchval(
@@ -662,8 +676,47 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert unknown_period_cells == 727
         assert confirmed_period_cells == 2
         assert marriage_period_event_links == 2
-        assert timeline_count == 0
+        assert timeline_count == 16
         assert memory_count == 11
+        event_people_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_event_people WHERE owner_entity_id = $1",
+            person_id,
+        )
+        time_bound_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_event_time_bounds WHERE owner_entity_id = $1",
+            person_id,
+        )
+        knowledge_source_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_knowledge_sources WHERE owner_entity_id = $1",
+            person_id,
+        )
+        acquisition_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_memory_acquisitions WHERE owner_entity_id = $1",
+            person_id,
+        )
+        event_source_link_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_event_source_links WHERE owner_entity_id = $1",
+            person_id,
+        )
+        event_relation_count = await owner.fetchval(
+            "SELECT count(*) FROM life_history_event_causality WHERE owner_entity_id = $1",
+            person_id,
+        )
+        assert (event_people_count, time_bound_count, knowledge_source_count) == (22, 16, 2)
+        assert (acquisition_count, event_source_link_count, event_relation_count) == (19, 19, 13)
+        event_birth = await owner.fetchrow(
+            "SELECT precision, start_at, end_at FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-010'",
+            person_id,
+        )
+        assert event_birth["precision"] == "DAY"
+        assert event_birth["start_at"].date().isoformat() == "2001-05-20"
+        event_return = await owner.fetchrow(
+            "SELECT precision, start_at, time_label FROM timeline_events WHERE owner_entity_id = $1 AND details->>'seed_event_id' = 'EXP-015'",
+            person_id,
+        )
+        assert event_return["precision"] == "UNKNOWN"
+        assert event_return["start_at"] is None
+        assert event_return["time_label"].startswith("25岁")
         assert personality_count == 14
         assert foundation_memory_count == 6
         assert growth_memory_count == 5
