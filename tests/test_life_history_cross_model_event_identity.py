@@ -69,4 +69,5 @@ def test_cross_model_source_aliases_are_preserved_on_canonical_facts():
     assert facts["EXP-019"]["source_alias_refs"] == ["FAM-EVT-001"]
     assert facts["EXP-020"]["source_alias_refs"] == ["FAM-EVT-001"]
     assert facts["EXP-022"]["source_alias_refs"] == ["FAM-EVT-002"]
-    assert facts["EXP-023"]["source_alias_refs"] == ["FAM-EVT-003"]\n    assert facts["EXP-021"]["source_alias_refs"] == ["FAM-EVT-004"]
+    assert facts["EXP-023"]["source_alias_refs"] == ["FAM-EVT-003"]
+    assert facts["EXP-021"]["source_alias_refs"] == ["FAM-EVT-004"]
