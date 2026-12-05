@@ -25,7 +25,7 @@ The world model is expected to cover, progressively and source-backed:
 - institutions: government bodies, schools, hospitals, courts, libraries, companies and public services, with jurisdiction and temporal validity;
 - history: civilizations, periods, people, events, causes, consequences, competing interpretations and primary-source references;
 - education: school subjects, curriculum levels, concepts, prerequisites and textbook edition/year;
-- natural and social sciences, humanities, arts, engineering, agriculture, medicine fundamentals, economics, law and computing;
+- natural and social sciences, humanities, arts, engineering, agriculture, medicine fundamentals, economics, law and computing;\n- everyday life: household cleaning and appliances, food selection/storage/cooking, clothing care, health education, transport, personal finance, emergency response, digital safety and local etiquette;
 - current reality: changing boundaries, policies, statistics, technology and events, each with explicit as-of dates.
 
 The model is a graph, not a flat encyclopedia. A place can be linked to its parent region, neighboring places, river basin, transport links, institutions, historical events and sources. Relations must be explicit and temporally scoped.
