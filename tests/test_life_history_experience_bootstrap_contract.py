@@ -58,3 +58,10 @@ def test_public_web_research_is_project_knowledge_not_subject_learning():
     bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
     assert "'PROJECT','PROJECT_INGESTION',$9" in bootstrap
     assert "项目通过网页检索并打开页面获得公开信息；不表示沈心沫本人曾搜索、阅读或知道该信息。" in bootstrap
+
+
+def test_bootstrap_persists_confirmed_timeline_anchor_links():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    assert "anchor_ids_by_event" in bootstrap
+    assert "confirmed_anchor_ids" in bootstrap
+    assert "every confirmed experience must map to a confirmed timeline anchor" in bootstrap
