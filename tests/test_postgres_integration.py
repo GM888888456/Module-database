@@ -1640,14 +1640,10 @@ async def test_concurrent_temporal_and_causal_inserts_cannot_create_cycles():
                 subject_id, label, f"concurrent:{label}:{suffix}",
             )
 
-        ta, tb = await asyncio.gather(
-            create_event(f"temporal-a-{suffix}"),
-            create_event(f"temporal-b-{suffix}"),
-        )
-        ca, cb = await asyncio.gather(
-            create_event(f"causal-a-{suffix}"),
-            create_event(f"causal-b-{suffix}"),
-        )
+        ta = await create_event(f"temporal-a-{suffix}")
+        tb = await create_event(f"temporal-b-{suffix}")
+        ca = await create_event(f"causal-a-{suffix}")
+        cb = await create_event(f"causal-b-{suffix}")
 
         async def temporal_insert(conn, source, target):
             try:
