@@ -109,4 +109,5 @@ def test_reference_indexes_preserve_canonical_facts_dedup_and_capture_contracts(
         assert name in bootstrap
     assert "canonical registry must contain sixteen event facts and three context-only facts" in bootstrap
     assert "event dedup map references an unknown event" in bootstrap
+    assert "event dedup map must retain five reviewed relation groups" in bootstrap
     assert "life_history_reference_indexes" in bootstrap
