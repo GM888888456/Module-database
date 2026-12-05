@@ -183,3 +183,10 @@ The supplied product materials currently describe the reading app's bookshelf/li
 - The service appends a new `PROPOSED` revision row and leaves the previous memory active. After an explicit confirmation through the verification endpoint, the service appends `SUPERSEDED` events for the confirmed ancestors in one transaction. It never edits previous memory payloads. Retrieval excludes proposed candidates by default and excludes superseded versions while retaining their audit trail.
 - Foundation memories cannot be revised through runtime credentials; they require the controlled bootstrap/review path.
 - A revision is not automatically user-confirmed. The new row keeps its submitted verification state and must go through the normal confirmation workflow when explicit user confirmation is required.
+
+
+## Knowledge storage capacity
+
+Migration 015 enforces the agreed decimal 1 GB knowledge budget: 300 MB FOUNDATION and 700 MB GROWTH. The database accounts for canonical knowledge rows and retrieval projections transactionally, including existing rows at migration time. Capacity checks run in the write transaction, and each change produces an append-only usage event. Runtime API credentials cannot modify the quota policy or move records between partitions.
+
+The budget is based on PostgreSQL logical row sizes. It excludes index/WAL/backup overhead and binary media stored in external object storage; those require separate operational capacity monitoring. The storage counters are not a replacement for database backups or retention policy.
