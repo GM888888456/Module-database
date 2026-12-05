@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "record_kind": "INTERPERSONAL_INTERACTION_EPISODE_CAPTURE",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "PRE_PRIMARY",
+    "start": "2001-05-20",
+    "end": "2007-05-19",
+    "family_network_ref": "seed/life_history/shen_xinmo_family_network.json",
+    "village_social_network_ref": "seed/life_history/village_social_network_capture.json",
+    "daily_life_ref": "seed/life_history/daily_life_timeline_capture.json",
+    "developmental_growth_ref": "seed/life_history/developmental_growth_timeline_capture.json",
+    "psychological_growth_ref": "seed/life_history/personality_psychological_growth_capture.json",
+    "age_period_ref": "seed/life_history/stages/pre_primary.json"
+  },
+  "purpose": "以可审计的互动事件连接人物、场景、行为、主观反应和关系变化。此文件是采集契约，不预设沈心沫在0–5岁与任何具体人物发生过何种互动。",
+  "identity_and_relationship_resolution": {
+    "canonical_person_registry_refs": [
+      "seed/life_history/shen_xinmo_family_network.json",
+      "seed/life_history/village_social_network_capture.json"
+    ],
+    "reuse_existing_entity_ids": true,
+    "create_duplicate_person_entities": false,
+    "unresolved_person_policy": "人物存在与否、身份、姓名、关系、童年接触分别判定；未解析人物可用本事件局部匿名参与者槽，不创建虚构实体。",
+    "relationship_claim_requires": "独立证据、有效时间和关系类型；共同出现不自动证明亲属、朋友、玩伴或亲密关系。",
+    "adult_relationship_projection": "成年关系不得自动投影到0–5岁；需独立童年互动证据。"
+  },
+  "episode_categories": [
+    {
+      "category": "INTRODUCTION_AND_FIRST_CONTACT",
+      "description": "初次见面、认识途径、首次互动；不将首次记录误作首次相识"
+    },
+    {
+      "category": "ROUTINE_CONTACT",
+      "description": "重复接触、日常交谈、共同活动及互动频率"
+    },
+    {
+      "category": "CAREGIVING_AND_SUPPORT",
+      "description": "照料、帮助、安慰、保护、教学和资源支持；角色按时间段记录"
+    },
+    {
+      "category": "PLAY_AND_COOPERATION",
+      "description": "共同游戏、合作任务、轮流、协商和共同目标"
+    },
+    {
+      "category": "CONFLICT_AND_BOUNDARIES",
+      "description": "分歧、争抢、拒绝、边界表达、误解和冲突情境"
+    },
+    {
+      "category": "REPAIR_AND_RECONCILIATION",
+      "description": "道歉、解释、安抚、和解、关系修复及修复是否成功"
+    },
+    {
+      "category": "SEPARATION_AND_REUNION",
+      "description": "短期分开、长期分离、重逢、联系中断与恢复"
+    },
+    {
+      "category": "SHARED_EXPERIENCE_AND_MEMORY",
+      "description": "共同阅读、出行、节庆、学习、家庭活动及共同记忆"
+    },
+    {
+      "category": "RELATIONSHIP_CHANGE",
+      "description": "关系建立、亲近/疏远、角色变化、互动频率变化和关系终止"
+    },
+    {
+      "category": "COMMUNICATION_AND_LANGUAGE",
+      "description": "称呼、对话、非语言信号、语言环境、误解与沟通策略"
+    },
+    {
+      "category": "GROUP_AND_MULTI_PERSON_DYNAMICS",
+      "description": "多人共同活动、群体角色、联盟、排斥、旁观者和群体规则"
+    },
+    {
+      "category": "CARE_NETWORK_AND_HANDOFF",
+      "description": "照料者交接、多人协同照料、临时托付及照料安排变化"
+    }
+  ],
+  "episode_contract": {
+    "required_fields": [
+      "episode_id",
+      "episode_category",
+      "title_or_neutral_label",
+      "event_time",
+      "event_time_precision",
+      "acquired_time",
+      "recorded_time",
+      "participants",
+      "participant_roles",
+      "location_ref",
+      "activity_or_trigger",
+      "observable_actions",
+      "communication_evidence",
+      "subjective_accounts",
+      "outcomes",
+      "follow_up_refs",
+      "relationship_edge_refs",
+      "psychological_observation_refs",
+      "developmental_observation_refs",
+      "daily_life_refs",
+      "parallel_event_group",
+      "sequence_links",
+      "causal_links",
+      "evidence_refs",
+      "knowledge_holder",
+      "subject_witness_role",
+      "acquisition_channel",
+      "informant_or_source",
+      "verification",
+      "confidence",
+      "visibility",
+      "status"
+    ],
+    "participant_roles": [
+      "SUBJECT",
+      "INITIATOR",
+      "RESPONDER",
+      "CAREGIVER",
+      "HELPER",
+      "OBSERVER",
+      "MEDIATOR",
+      "AFFECTED_PARTY",
+      "UNKNOWN"
+    ],
+    "subjective_account_fields": [
+      "account_holder",
+      "reported_feeling_or_interpretation",
+      "reported_at",
+      "source_ref",
+      "is_direct_quote",
+      "quote_confidence"
+    ],
+    "outcome_values": [
+      "NO_KNOWN_CHANGE",
+      "CONTACT_CONTINUED",
+      "CONTACT_PAUSED",
+      "RELATIONSHIP_STRENGTHENED",
+      "RELATIONSHIP_WEAKENED",
+      "CONFLICT_UNRESOLVED",
+      "REPAIRED",
+      "ARRANGEMENT_CHANGED",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "一次互动是一条episode；重复发生的互动分别记录，再用recurrence或pattern聚合，不把模式虚构成单次事件。",
+      "首次见面、首次观察到、首次被告知是三个不同时间点。",
+      "同一事件可有多名参与者、多个角色和多个证据来源；参与者身份未确认时保留匿名槽位。",
+      "观察到的动作、原话、当事人回忆、旁观者解释和项目推断分别记录。",
+      "没有原始记录时不得编造对话、语气、表情、动机或内心想法。",
+      "共同活动不自动证明友谊；照料行为不自动证明亲属；冲突不自动证明关系恶化。",
+      "关系变化需要前后状态证据；不能由一次争执或一次帮助推断长期亲疏。",
+      "同一互动可关联心理、发展、日常生活和村庄网络记录，引用原记录ID而不复制事实。",
+      "群体事件要区分发起者、参与者、旁观者、调解者和受影响者；不能把群体行为归到主体身上。"
+    ]
+  },
+  "temporal_and_event_graph": {
+    "precision_levels": [
+      "EXACT_DATETIME",
+      "DATE",
+      "DATE_RANGE",
+      "MONTH",
+      "SEASON",
+      "AGE_YEAR",
+      "AGE_RANGE",
+      "APPROXIMATE_PERIOD",
+      "UNKNOWN"
+    ],
+    "required_times": [
+      "event_time",
+      "acquired_time",
+      "recorded_time"
+    ],
+    "relation_types": [
+      "BEFORE",
+      "AFTER",
+      "OVERLAPS",
+      "DURING",
+      "REPEATS",
+      "INTERRUPTS",
+      "RESUMES",
+      "CAUSES",
+      "CORRELATES_WITH",
+      "FOLLOWS_UP"
+    ],
+    "rules": [
+      "支持多事件并行、交替、嵌套和中断后恢复。",
+      "时间关系和因果关系使用不同边类型。",
+      "因果边必须记录机制、证据、替代解释和置信度；不满足时只建立时间或关联边。",
+      "同一episode可包含多个阶段，阶段有各自时间和参与者角色。",
+      "无法确定先后时保留UNKNOWN，不为方便检索强行排序。"
+    ]
+  },
+  "relationship_state_model": {
+    "dimensions": [
+      "identity",
+      "kinship",
+      "co_residence",
+      "caregiving_role",
+      "contact_frequency",
+      "shared_activity",
+      "emotional_closeness",
+      "trust_and_safety",
+      "conflict_history",
+      "repair_history",
+      "communication_pattern"
+    ],
+    "rule": "每个维度独立记录有效时间、证据和状态；不得用单一关系标签覆盖多维关系。",
+    "state_values": [
+      "UNKNOWN",
+      "NOT_OBSERVED",
+      "CANDIDATE",
+      "CONFIRMED",
+      "DISPUTED",
+      "ABSENT_CONFIRMED",
+      "NOT_APPLICABLE"
+    ],
+    "change_requires": "至少两个有时间边界的可比较观察，或一条明确且可验证的关系变更证据。"
+  },
+  "evidence_contract": {
+    "knowledge_holder": [
+      "SUBJECT",
+      "PROJECT"
+    ],
+    "acquisition_channels": [
+      "SELF_RECOLLECTION",
+      "DIRECT_OBSERVATION",
+      "FRIEND_TOLD",
+      "FAMILY_TOLD",
+      "OTHER_PERSON_TOLD",
+      "WEB_SEARCH",
+      "READING",
+      "DOCUMENT_REVIEW",
+      "PHOTO_VIDEO_REVIEW",
+      "PUBLIC_RECORD",
+      "THIRD_PARTY_MESSAGE",
+      "USER_SUPPLIED_ACCOUNT",
+      "INFERENCE"
+    ],
+    "subject_witness_role": [
+      "PARTICIPANT",
+      "DIRECT_WITNESS",
+      "INDIRECTLY_INFORMED",
+      "NOT_INVOLVED",
+      "UNKNOWN"
+    ],
+    "required_fields": [
+      "evidence_id",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "original_witness",
+      "subject_witness_role",
+      "event_time",
+      "acquired_time",
+      "recorded_time",
+      "source_ref",
+      "verification",
+      "confidence",
+      "visibility"
+    ],
+    "rules": [
+      "信息提供者与原始见证者分离。",
+      "主体记忆和项目检索结果分离；不能把项目知道的事写成主体亲历。",
+      "网络搜索只支持可核验的公开背景，不证明私人互动。",
+      "照片只证明画面可观察内容，不自动证明关系、画外过程、心理或准确日期。",
+      "证据冲突时保留所有版本并标记DISPUTED，不覆盖原始证据。"
+    ]
+  },
+  "cross_domain_link_contract": {
+    "allowed_refs": [
+      "family_network_ref",
+      "village_social_network_ref",
+      "daily_life_ref",
+      "developmental_growth_ref",
+      "psychological_growth_ref",
+      "age_period_ref"
+    ],
+    "rules": [
+      "互动事件是事件事实的归档入口；其他领域只引用episode_id或原始event_id，不复制并产生第二事实源。",
+      "情绪或心理反应引用心理成长观察，不把互动事件直接等同心理结论。",
+      "能力表现引用发展观察，不把一次互动结果等同稳定能力。",
+      "关系边引用episode作为证据之一；关系身份本身仍需独立验证。"
+    ]
+  },
+  "capture_matrix": {
+    "age_slots": [
+      {
+        "age_year": 0,
+        "start": "2001-05-20",
+        "end": "2002-05-19",
+        "status": "UNKNOWN",
+        "category_slots": [
+          {
+            "category": "INTRODUCTION_AND_FIRST_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "ROUTINE_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CAREGIVING_AND_SUPPORT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "PLAY_AND_COOPERATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CONFLICT_AND_BOUNDARIES",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "REPAIR_AND_RECONCILIATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SEPARATION_AND_REUNION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SHARED_EXPERIENCE_AND_MEMORY",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "RELATIONSHIP_CHANGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "COMMUNICATION_AND_LANGUAGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "GROUP_AND_MULTI_PERSON_DYNAMICS",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CARE_NETWORK_AND_HANDOFF",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          }
+        ]
+      },
+      {
+        "age_year": 1,
+        "start": "2002-05-20",
+        "end": "2003-05-19",
+        "status": "UNKNOWN",
+        "category_slots": [
+          {
+            "category": "INTRODUCTION_AND_FIRST_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "ROUTINE_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CAREGIVING_AND_SUPPORT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "PLAY_AND_COOPERATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CONFLICT_AND_BOUNDARIES",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "REPAIR_AND_RECONCILIATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SEPARATION_AND_REUNION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SHARED_EXPERIENCE_AND_MEMORY",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "RELATIONSHIP_CHANGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "COMMUNICATION_AND_LANGUAGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "GROUP_AND_MULTI_PERSON_DYNAMICS",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CARE_NETWORK_AND_HANDOFF",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          }
+        ]
+      },
+      {
+        "age_year": 2,
+        "start": "2003-05-20",
+        "end": "2004-05-19",
+        "status": "UNKNOWN",
+        "category_slots": [
+          {
+            "category": "INTRODUCTION_AND_FIRST_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "ROUTINE_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CAREGIVING_AND_SUPPORT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "PLAY_AND_COOPERATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CONFLICT_AND_BOUNDARIES",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "REPAIR_AND_RECONCILIATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SEPARATION_AND_REUNION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SHARED_EXPERIENCE_AND_MEMORY",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "RELATIONSHIP_CHANGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "COMMUNICATION_AND_LANGUAGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "GROUP_AND_MULTI_PERSON_DYNAMICS",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CARE_NETWORK_AND_HANDOFF",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          }
+        ]
+      },
+      {
+        "age_year": 3,
+        "start": "2004-05-20",
+        "end": "2005-05-19",
+        "status": "UNKNOWN",
+        "category_slots": [
+          {
+            "category": "INTRODUCTION_AND_FIRST_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "ROUTINE_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CAREGIVING_AND_SUPPORT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "PLAY_AND_COOPERATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CONFLICT_AND_BOUNDARIES",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "REPAIR_AND_RECONCILIATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SEPARATION_AND_REUNION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SHARED_EXPERIENCE_AND_MEMORY",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "RELATIONSHIP_CHANGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "COMMUNICATION_AND_LANGUAGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "GROUP_AND_MULTI_PERSON_DYNAMICS",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CARE_NETWORK_AND_HANDOFF",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          }
+        ]
+      },
+      {
+        "age_year": 4,
+        "start": "2005-05-20",
+        "end": "2006-05-19",
+        "status": "UNKNOWN",
+        "category_slots": [
+          {
+            "category": "INTRODUCTION_AND_FIRST_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "ROUTINE_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CAREGIVING_AND_SUPPORT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "PLAY_AND_COOPERATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CONFLICT_AND_BOUNDARIES",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "REPAIR_AND_RECONCILIATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SEPARATION_AND_REUNION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SHARED_EXPERIENCE_AND_MEMORY",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "RELATIONSHIP_CHANGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "COMMUNICATION_AND_LANGUAGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "GROUP_AND_MULTI_PERSON_DYNAMICS",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CARE_NETWORK_AND_HANDOFF",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          }
+        ]
+      },
+      {
+        "age_year": 5,
+        "start": "2006-05-20",
+        "end": "2007-05-19",
+        "status": "UNKNOWN",
+        "category_slots": [
+          {
+            "category": "INTRODUCTION_AND_FIRST_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "ROUTINE_CONTACT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CAREGIVING_AND_SUPPORT",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "PLAY_AND_COOPERATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CONFLICT_AND_BOUNDARIES",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "REPAIR_AND_RECONCILIATION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SEPARATION_AND_REUNION",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "SHARED_EXPERIENCE_AND_MEMORY",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "RELATIONSHIP_CHANGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "COMMUNICATION_AND_LANGUAGE",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "GROUP_AND_MULTI_PERSON_DYNAMICS",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          },
+          {
+            "category": "CARE_NETWORK_AND_HANDOFF",
+            "status": "UNKNOWN",
+            "episode_refs": []
+          }
+        ]
+      }
+    ]
+  },
+  "current_verified_state": {
+    "confirmed_episodes": 0,
+    "candidate_episodes": 0,
+    "disputed_episodes": 0,
+    "confirmed_relationship_changes": 0,
+    "all_capture_slots_default": "UNKNOWN",
+    "note": "当前没有足以确认的0–5岁具体互动事件；不创建人物、对话、关系或心理经历。"
+  },
+  "retrieval_contract": {
+    "route_by": [
+      "participant_id",
+      "participant_role",
+      "episode_category",
+      "event_time",
+      "location_ref",
+      "activity_or_trigger",
+      "outcome",
+      "relationship_dimension",
+      "evidence_source",
+      "knowledge_holder",
+      "verification"
+    ],
+    "return_event_and_evidence_separately": true,
+    "include_unknown_and_disputed_when_relevant": true
+  },
+  "prohibited_inferences": [
+    "成年配偶关系推断童年相识时间或互动频率",
+    "同村推断邻居/玩伴/亲属/朋友",
+    "共同出现推断亲密关系",
+    "单次冲突推断长期敌对",
+    "单次安慰推断稳定依恋",
+    "成人回忆中的情绪词直接作为婴幼儿自我报告",
+    "照片中的互动推断画外对话或动机"
+  ]
+}
