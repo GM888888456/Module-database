@@ -54,3 +54,21 @@ def test_family_relationship_edges_require_resolved_endpoints_and_evidence():
                    for ref in edge["evidence_refs"])
         assert edge["valid_time"] is not None
         assert edge["recorded_time"] is not None
+
+
+def test_family_event_ledger_preserves_project_knowledge_and_subject_viewpoint():
+    ledger = json.loads((LIFE / "family_interaction_event_ledger_model.json").read_text(encoding="utf-8"))
+    schema = ledger["event_schema"]
+    required = set(schema["required_fields"])
+    assert {"knowledge_holder", "acquisition_channel", "informant_or_source",
+            "original_witness", "subject_witness_role", "learned_at"} <= required
+    assert set(schema["knowledge_holder_values"]) == {"SUBJECT", "PROJECT"}
+    for event in ledger["known_event_records"]:
+        assert event["knowledge_holder"] == "PROJECT"
+        assert event["acquisition_channel"] == "USER_SUPPLIED_ACCOUNT"
+        assert event["informant_or_source"]
+        assert event["original_witness"] == "UNKNOWN"
+        assert event["subject_witness_role"] == "UNKNOWN"
+        assert event["learned_at"] == "2026-12-05"
+        assert event["recorded_at"] == "2026-12-05"
+        assert event["source_person_ref"] is None
