@@ -5,7 +5,6 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Sequence
 
-import numpy as np
 
 
 MODEL_DIMENSIONS = 512
@@ -42,6 +41,8 @@ class LocalSemanticEncoder:
         self.model_id = MODEL_ID
 
     def encode(self, texts: Sequence[str]) -> list[list[float]]:
+        import numpy as np
+
         if not texts:
             return []
         vectors = self._model.encode(
