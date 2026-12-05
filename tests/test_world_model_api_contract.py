@@ -190,7 +190,7 @@ def test_source_search_uses_consistent_sql_parameter_positions():
 
 
 def test_local_document_import_and_search_routes_are_registered():
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"])
     assert "/v1/knowledge/local-documents" in paths
     assert "/v1/knowledge/local-search" in paths
     assert "/v1/knowledge/local-terms" in paths
@@ -321,7 +321,7 @@ def test_original_document_download_enforces_visibility_and_domain():
 
 
 def test_local_semantic_routes_are_registered_and_explicitly_local():
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"])
     assert "/v1/knowledge/local-semantic-index" in paths
     assert "/v1/knowledge/local-semantic-search" in paths
     source = (ROOT / "src/amo_data/local_semantic.py").read_text(encoding="utf-8")
