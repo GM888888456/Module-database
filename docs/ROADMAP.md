@@ -227,3 +227,18 @@ The schema, route handlers, SDK methods and tests are drafted on the world-model
 - [ ] Validate migration 024 and all existing migrations on a fresh PostgreSQL 16 instance.
 - [ ] Connect Terminal to call local search first and enforce a compact evidence budget before any optional model synthesis.
 - [ ] Add a deterministic answer path for verified structured facts that do not require natural-language generation.
+
+
+## P4.12 — Local-first knowledge engine
+
+- [x] Add original document storage with SHA-256 and parser provenance.
+- [x] Add deterministic local parsers for TXT/Markdown/CSV/JSON/XML/HTML/PDF text layer/DOCX/EPUB.
+- [x] Add deterministic chunks with page/section/character locators.
+- [x] Add PostgreSQL FTS/trigram local search with explicit zero-LLM/zero-remote-fetch contract.
+- [x] Add local, source-backed synonym lexicon and permission-scoped management.
+- [x] Add document chunk retrieval for source verification.
+- [ ] Add bounded local OCR for scanned PDFs/images.
+- [ ] Add Chinese tokenizer and search-quality benchmark corpus.
+- [ ] Evaluate optional self-hosted embedding model without outbound query traffic.
+- [ ] Add Terminal UI for import, search, source preview and index health.
+- [ ] Run migrations and API tests on disposable PostgreSQL 16 before merge/deployment.
