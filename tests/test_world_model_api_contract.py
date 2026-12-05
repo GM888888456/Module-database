@@ -271,3 +271,21 @@ def test_local_term_management_is_source_backed_and_does_not_call_models():
     assert "'GROWTH'" in endpoint
     assert '"llm_calls": 0' in endpoint
     assert '"remote_fetches": 0' in endpoint
+
+
+
+def test_local_import_has_archive_and_pdf_expansion_guards():
+    source = (ROOT / "src/amo_data/local_document_ingest.py").read_text(encoding="utf-8")
+    assert "MAX_ARCHIVE_EXPANDED_BYTES = 100 * 1024 * 1024" in source
+    assert "MAX_ARCHIVE_ENTRIES = 5000" in source
+    assert "MAX_PDF_PAGES = 10000" in source
+    assert "_safe_archive_infos(archive)" in source
+    assert "pdf_contains_too_many_pages" in source
+
+
+def test_local_corpus_migrations_include_synonym_lexicon():
+    migration = (ROOT / "migrations/025_local_knowledge_lexicon.sql").read_text(encoding="utf-8")
+    assert "CREATE TABLE knowledge_local_terms" in migration
+    assert "lower(alias_term)" in migration
+    assert "lower(canonical_term)" in migration
+    assert "UNIQUE(domain, canonical_term, alias_term, visibility)" in migration
