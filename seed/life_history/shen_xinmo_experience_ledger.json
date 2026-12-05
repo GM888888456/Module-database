@@ -1643,7 +1643,8 @@
     "教育经历的学校名称已确认，但入学/毕业日期、班级和人物名册未知；学校出现在事件索引不代表日期已定位。",
     "合并摘要事件必须通过component_event_ids指向拆分事件；检索时优先展示原子事件，摘要只用于概览，避免重复计数。",
     "出生日期可使用DAY精度；学校阶段和成长背景不得按常见学制推算日期。",
-    "25岁回国与25岁结婚拆为两个独立事件；用户确认的先后顺序不构成因果关系。"
+    "25岁回国与25岁结婚拆为两个独立事件；用户确认的先后顺序不构成因果关系。",
+    "不得根据“回国并结婚”的并列表述推断回国与婚礼的先后顺序；只有明确日期或明确先后叙述时才建立PRECEDES关系。"
   ],
   "retrieval_hints": {
     "童年": "EXP-001;EXP-002;EXP-011",
@@ -1800,13 +1801,13 @@
       {
         "from": "EXP-015",
         "to": "EXP-016",
-        "relation": "EVENT_SEQUENCE",
-        "direction": "DIRECTED",
-        "temporal_order": "RETURN_BEFORE_MARRIAGE",
+        "relation": "SAME_AGE_ARC",
+        "direction": "UNDIRECTED",
+        "temporal_order": "ORDER_UNKNOWN",
         "causal": false,
         "verification": "USER_CONFIRMED",
         "source_ref": "conversation:2026-12-05",
-        "note": "用户描述的事件顺序为先回国、后结婚；不推断回国是结婚的原因。"
+        "note": "回国与结婚均被确认发生在25岁，但两件事的具体先后顺序尚未确认。"
       }
     ],
     "prohibited_inference": [
