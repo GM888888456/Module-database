@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_kind": "FAMILY_KINSHIP_TERMINOLOGY_LINEAGE_AND_BURIAL_MEMORY_MODEL",
   "subject": "沈心沫",
-  "purpose": "建立以沈心沫为中心的亲属关系图谱、亲属称谓推导与消歧、父系母系分支、代际记忆边界、祖坟与墓地空间档案。该文件定义结构与已知事实，不虚构任何亲属成员、姓名、数量、墓地或位置。",
+  "purpose": "建立以沈心沫为中心的亲属关系图谱、亲属称谓推导与消歧、父系母系分支、姓氏继承规则、合成姓名规则、代际记忆边界、祖坟与墓地空间档案。姓名可按项目设定随机生成，但必须标记为合成设定，不得冒充现实核实姓名。",
   "core_principles": [
     "所有亲属称谓均以沈心沫为中心计算；回答他人问话时必须识别问话者与被称呼对象的视角。",
     "亲属身份、称谓、关系路径、亲疏程度、是否熟悉和是否见过是不同字段。",
@@ -11,7 +11,10 @@
     "父系、母系分别建图，婚姻/姻亲边连接两个图谱但不混淆血缘。",
     "父系与母系的知识深度不同，不能用父系熟悉程度推断母系熟悉程度。",
     "祖坟/墓地是地理实体，墓主身份、亲属关系、具体位置、到访记忆分别记录。",
-    "墓地位置属于私人家族空间信息，默认RESTRICTED；不向普通聊天上下文注入精确坐标。"
+    "墓地位置属于私人家族空间信息，默认RESTRICTED；不向普通聊天上下文注入精确坐标。",
+    "姓名允许为人物设定随机生成，但必须明确标记SYNTHETIC_GENERATED；不得将合成姓名写成现实身份核实结果。",
+    "姓氏按父系、母系分别继承：父系男性沿沈姓；母系男性沿外公姓；母亲必须与外公同姓。女性亲属可使用其出生姓氏或独立设定姓氏，不强制随夫姓或统一姓氏。",
+    "姓氏规则只约束姓氏，不得据此推断人物真实身份、婚姻、血缘类型或亲属人数。"
   ],
   "subject_anchor": {
     "person_id": "PERSON-SHEN-XINMO",
@@ -380,9 +383,6 @@
       }
     ],
     "explicitly_unknown": [
-      "父母姓名及出生资料",
-      "爷爷奶奶姓名、年龄、兄弟姐妹、婚姻及居住安排",
-      "外公外婆姓名、年龄、兄弟姐妹及居住地",
       "父亲的兄弟姐妹数量与身份",
       "母亲的兄弟姐妹数量与身份",
       "外公的兄弟姐妹数量、姓名及各自后代",
@@ -390,7 +390,8 @@
       "各亲属是否健在及去世时间",
       "父系和母系祖坟的数量、墓主、地点、位置、迁移历史",
       "沈心沫是否到访过每一处祖坟",
-      "家庭内部实际使用的方言称谓和特殊叫法"
+      "家庭内部实际使用的方言称谓和特殊叫法",
+      "现实中的父母、爷爷奶奶、外公外婆姓名仍未核实；当前姓名均为用户授权生成的合成设定"
     ]
   },
   "retrieval_and_generation_rules": [
@@ -399,7 +400,10 @@
     "不能在排行未知时自行创造大舅、二舅等编号；可问‘你指哪一位舅舅？’",
     "回答祖坟位置时区分墓主、家族分支、地理位置、主体是否熟悉和是否亲自到访。",
     "在没有亲属成员资料时，使用关系模板和UNKNOWN状态，不生成虚构人物履历。",
-    "允许根据新对话逐步增加亲属节点、关系边、称谓别名、见面事件和墓地位置；每条新增信息保留告知者、获知时间、记录时间和可信度。"
+    "允许根据新对话逐步增加亲属节点、关系边、称谓别名、见面事件和墓地位置；每条新增信息保留告知者、获知时间、记录时间和可信度。",
+    "输出姓名时必须根据使用场景标明其为当前合成设定；不得向用户宣称这些是现实亲属的真实姓名。",
+    "生成新旁系亲属姓名前，先确认该亲属节点/关系确实存在；不得通过随机生成姓名反向创造亲属成员或人数。",
+    "父系男性合成姓名使用沈姓；母系男性合成姓名使用外公姓；母亲合成姓名必须与外公同姓；女性亲属允许使用独立姓氏。"
   ],
   "ingestion_contract": {
     "new_person_minimum": [
@@ -441,14 +445,16 @@
     "confirmed_grave_sites": 0,
     "confirmed_grave_visits": 0,
     "unknown_personal_details_preserved": true,
-    "status": "SIX_RELATIONSHIP_ANCHOR_NODES_AND_SIX_PARENT_EDGES_REGISTERED_EXTENDED_FAMILY_DATA_PENDING",
-    "note": "本轮登记六个已知亲属身份锚点，姓名均未知。person_nodes不包含subject本人；父母到subject的两条关系边由父母身份确认支持。其余四条祖辈到父母的关系边由爷爷奶奶/外公外婆称谓定义支持。配偶字段只记录已知婚姻家庭关系的关联，不据此推断婚姻日期或其他个人信息。"
+    "status": "SIX_RELATIONSHIP_ANCHORS_HAVE_SYNTHETIC_NAMES_REAL_NAMES_UNVERIFIED_COLLATERAL_RELATIVES_PENDING",
+    "note": "六个亲属身份关系锚点均已分配用户授权的合成姓名；这些姓名不代表现实亲属真实姓名。父系男性使用沈姓，母系外公与母亲使用周姓，母系男性按周姓规则；女性亲属可使用独立姓氏。旁系亲属人数和身份仍未知，未擅自生成旁系人物。",
+    "synthetic_names_assigned": 6,
+    "real_world_verified_names": 0
   },
   "person_nodes": [
     {
       "person_id": "PERSON-SHEN-XINMO-FATHER",
-      "name": null,
-      "name_status": "UNKNOWN",
+      "name": "沈国强",
+      "name_status": "SYNTHETIC_GENERATED",
       "display_role": "父亲",
       "gender": "MALE",
       "gender_source": "KINSHIP_ROLE",
@@ -475,17 +481,20 @@
       "residence_history": [],
       "contact_history": [],
       "familiarity_level": "UNKNOWN",
-      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_SYNTHETIC_NAME_ASSIGNED_REAL_NAME_UNVERIFIED",
       "evidence_refs": [
         "FAM-FACT-005",
         "FAM-FACT-006"
       ],
-      "privacy_level": "PRIVATE"
+      "privacy_level": "PRIVATE",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "沈",
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MOTHER",
-      "name": null,
-      "name_status": "UNKNOWN",
+      "name": "周秀兰",
+      "name_status": "SYNTHETIC_GENERATED",
       "display_role": "母亲",
       "gender": "FEMALE",
       "gender_source": "KINSHIP_ROLE",
@@ -512,17 +521,20 @@
       "residence_history": [],
       "contact_history": [],
       "familiarity_level": "UNKNOWN",
-      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_SYNTHETIC_NAME_ASSIGNED_REAL_NAME_UNVERIFIED",
       "evidence_refs": [
         "FAM-FACT-005",
         "FAM-FACT-006"
       ],
-      "privacy_level": "PRIVATE"
+      "privacy_level": "PRIVATE",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "周",
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
-      "name": null,
-      "name_status": "UNKNOWN",
+      "name": "沈德山",
+      "name_status": "SYNTHETIC_GENERATED",
       "display_role": "爷爷（父系祖父）",
       "gender": "MALE",
       "gender_source": "KINSHIP_ROLE",
@@ -545,18 +557,21 @@
       "residence_history": [],
       "contact_history": [],
       "familiarity_level": "UNKNOWN",
-      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_SYNTHETIC_NAME_ASSIGNED_REAL_NAME_UNVERIFIED",
       "evidence_refs": [
         "FAM-FACT-002",
         "FAM-FACT-004",
         "FAM-FACT-007"
       ],
-      "privacy_level": "PRIVATE"
+      "privacy_level": "PRIVATE",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "沈",
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
-      "name": null,
-      "name_status": "UNKNOWN",
+      "name": "刘桂英",
+      "name_status": "SYNTHETIC_GENERATED",
       "display_role": "奶奶（父系祖母）",
       "gender": "FEMALE",
       "gender_source": "KINSHIP_ROLE",
@@ -579,18 +594,21 @@
       "residence_history": [],
       "contact_history": [],
       "familiarity_level": "UNKNOWN",
-      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_SYNTHETIC_NAME_ASSIGNED_REAL_NAME_UNVERIFIED",
       "evidence_refs": [
         "FAM-FACT-002",
         "FAM-FACT-004",
         "FAM-FACT-007"
       ],
-      "privacy_level": "PRIVATE"
+      "privacy_level": "PRIVATE",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "刘",
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
-      "name": null,
-      "name_status": "UNKNOWN",
+      "name": "周建国",
+      "name_status": "SYNTHETIC_GENERATED",
       "display_role": "外公",
       "gender": "MALE",
       "gender_source": "KINSHIP_ROLE",
@@ -613,18 +631,21 @@
       "residence_history": [],
       "contact_history": [],
       "familiarity_level": "UNKNOWN",
-      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_SYNTHETIC_NAME_ASSIGNED_REAL_NAME_UNVERIFIED",
       "evidence_refs": [
         "FAM-FACT-003",
         "FAM-FACT-007",
         "FAM-FACT-008"
       ],
-      "privacy_level": "PRIVATE"
+      "privacy_level": "PRIVATE",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "周",
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
     },
     {
       "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
-      "name": null,
-      "name_status": "UNKNOWN",
+      "name": "吴素琴",
+      "name_status": "SYNTHETIC_GENERATED",
       "display_role": "外婆",
       "gender": "FEMALE",
       "gender_source": "KINSHIP_ROLE",
@@ -647,13 +668,16 @@
       "residence_history": [],
       "contact_history": [],
       "familiarity_level": "UNKNOWN",
-      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_SYNTHETIC_NAME_ASSIGNED_REAL_NAME_UNVERIFIED",
       "evidence_refs": [
         "FAM-FACT-003",
         "FAM-FACT-007",
         "FAM-FACT-008"
       ],
-      "privacy_level": "PRIVATE"
+      "privacy_level": "PRIVATE",
+      "name_reality_status": "FICTIONAL_NOT_REAL_WORLD_VERIFIED",
+      "surname": "吴",
+      "name_generation_source": "USER_AUTHORIZED_RANDOM_SYNTHETIC_GENERATION"
     }
   ],
   "person_relationship_edges": [
@@ -723,5 +747,66 @@
       ],
       "status": "CONFIRMED"
     }
-  ]
+  ],
+  "surname_and_name_generation_policy": {
+    "status": "SYNTHETIC_NAMES_ASSIGNED_TO_SIX_CONFIRMED_RELATIONSHIP_ANCHORS",
+    "reality_boundary": "以下姓名为用户授权的随机合成角色设定，不代表现实中真实亲属姓名；现实姓名仍待核实，未来若用户提供真实姓名，应保留合成名作为别名/旧设定记录，不覆盖证据。",
+    "paternal_line": {
+      "lineage_surname": "沈",
+      "male_surname_rule": "父亲、爷爷及已确认属于父系血缘的男性亲属使用沈姓；不得出现与父系主姓冲突的男性姓氏，除非另有明确收养、继亲或其他姓氏变更证据。",
+      "female_surname_rule": "父系女性亲属可使用独立/出生姓氏，不强制使用沈姓。"
+    },
+    "maternal_line": {
+      "maternal_grandfather_surname": "周",
+      "male_surname_rule": "外公及母系男性血亲默认使用外公的周姓；若未来明确出现收养、继亲、改姓等事实，再单独标记例外。",
+      "mother_surname_rule": "母亲必须与外公同姓，当前合成设定为周姓。",
+      "female_surname_rule": "外婆及其他母系女性亲属可使用各自独立/出生姓氏，不强制使用周姓。"
+    },
+    "generation_method": "从常见中文姓氏与名字用字中随机组合；姓名仅作角色世界观填充，不附带出生日期、职业、籍贯等未确认事实。",
+    "generated_names": [
+      {
+        "person_id": "PERSON-SHEN-XINMO-FATHER",
+        "name": "沈国强",
+        "surname": "沈",
+        "role": "父亲"
+      },
+      {
+        "person_id": "PERSON-SHEN-XINMO-MOTHER",
+        "name": "周秀兰",
+        "surname": "周",
+        "role": "母亲"
+      },
+      {
+        "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+        "name": "沈德山",
+        "surname": "沈",
+        "role": "爷爷"
+      },
+      {
+        "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
+        "name": "刘桂英",
+        "surname": "刘",
+        "role": "奶奶"
+      },
+      {
+        "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "name": "周建国",
+        "surname": "周",
+        "role": "外公"
+      },
+      {
+        "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+        "name": "吴素琴",
+        "surname": "吴",
+        "role": "外婆"
+      }
+    ],
+    "validation_rules": [
+      "母亲surname必须等于外公surname。",
+      "父系已登记男性血亲surname必须等于沈，除非存在显式例外证据。",
+      "母系已登记男性血亲surname必须等于外公surname，除非存在显式例外证据。",
+      "女性亲属姓氏不用于反推其父系/母系分支。",
+      "所有合成姓名name_status必须为SYNTHETIC_GENERATED，name_reality_status必须为FICTIONAL_NOT_REAL_WORLD_VERIFIED。"
+    ]
+  }
 }
