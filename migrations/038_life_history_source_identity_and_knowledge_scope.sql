@@ -5,6 +5,7 @@ ALTER TABLE life_history_memory_acquisitions
     ADD CONSTRAINT life_history_acquisition_knowledge_scope_check
     CHECK (
         knowledge_holder = 'UNKNOWN'
+        OR acquisition_context = 'UNKNOWN'
         OR (knowledge_holder = 'SUBJECT' AND acquisition_context = 'SUBJECT_LEARNING')
         OR (knowledge_holder = 'PROJECT' AND acquisition_context = 'PROJECT_INGESTION')
         OR (knowledge_holder = 'INFORMANT' AND acquisition_context = 'INFORMANT_REPORT')
@@ -17,10 +18,6 @@ DECLARE
     informant_entity_type text;
 BEGIN
     IF TG_TABLE_NAME = 'life_history_knowledge_sources' THEN
-        IF NEW.source_kind = 'PERSON' AND NEW.source_entity_id IS NULL THEN
-            RAISE EXCEPTION 'PERSON knowledge source requires a resolved person entity';
-        END IF;
-
         IF NEW.source_entity_id IS NOT NULL THEN
             SELECT entity_type INTO source_entity_type
               FROM entities
@@ -36,11 +33,6 @@ BEGIN
             END IF;
         END IF;
     ELSE
-        IF NEW.acquisition_channel IN ('TOLD_BY_PERSON','WITNESSED_BY_OTHER')
-           AND NEW.informant_entity_id IS NULL THEN
-            RAISE EXCEPTION 'person-reported acquisition requires an informant identity';
-        END IF;
-
         IF NEW.informant_entity_id IS NOT NULL THEN
             SELECT entity_type INTO informant_entity_type
               FROM entities
