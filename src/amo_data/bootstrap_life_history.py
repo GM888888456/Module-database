@@ -936,7 +936,6 @@ async def _bootstrap_experience_ledger(
     source_cache: dict[str, Any] = {}
     acquisition_cache: dict[str, Any] = {}
     event_ids: dict[str, Any] = {}
-    event_by_id = {event["event_id"]: event for event in ledger_seed["events"]}
     relation_edges = ledger_seed.get("event_relation_graph", {}).get("edges", [])
 
     def split_refs(value: str | None) -> list[str]:
@@ -948,6 +947,8 @@ async def _bootstrap_experience_ledger(
             return "FAMILY_HOME", "IDENTITY", "life_history.identity"
         if "FAMILY_HOME" in domain or "CULTURAL_BACKGROUND" in domain:
             return "FAMILY_HOME", "FAMILY", "life_history.family"
+        if "PERFORMANCE" in domain:
+            return "EDUCATION", "ACADEMIC_EXPERIENCE", "life_history.education"
         if "EDUCATION" in domain or event.get("life_stage") in {"PRIMARY", "MIDDLE", "HIGH", "UNIVERSITY"}:
             return "EDUCATION", "EDUCATION_TRANSITION", "life_history.education"
         if "RELATIONSHIP" in domain or "MARRIAGE" in domain:
@@ -960,8 +961,6 @@ async def _bootstrap_experience_ledger(
             return "WORK_INDEPENDENCE", "WORK", "life_history.career"
         if "RETURN" in domain:
             return "MAJOR_TURNING_POINTS", "MILESTONE", "life_history.milestones"
-        if "PERFORMANCE" in domain:
-            return "EDUCATION", "ACADEMIC_EXPERIENCE", "life_history.education"
         return "MAJOR_TURNING_POINTS", "OTHER", "life_history.experiences"
 
     def time_values(event: dict[str, Any]) -> tuple[str, datetime | None, datetime | None, str, int | None, int | None]:
@@ -1068,8 +1067,6 @@ async def _bootstrap_experience_ledger(
                     expected_source["mutability"],
                 )
                 counts["knowledge_sources"] += 1
-            source_cache[source_ref] = source_id
-
             source_cache[source_ref] = source_id
 
     # Acquisition is claim/event-specific: one chat source may describe several events,
@@ -1251,8 +1248,7 @@ async def _bootstrap_experience_ledger(
             """,
             event_id,
         )
-        temporal = event.get("time", {})
-        time_expression = time_label if precision == "UNKNOWN" or start_at is None else time_label
+        time_expression = time_label
         time_expected = {
             "earliest_at": start_at,
             "latest_at": end_at,
@@ -1357,18 +1353,19 @@ async def _bootstrap_experience_ledger(
 
         for source_ref in source_refs:
             acquisition_id = acquisition_cache[f"{event_key}|{source_ref}"]
-            await conn.execute(
+            link_id = await conn.fetchval(
                 """
                 INSERT INTO life_history_event_source_links(
                     owner_entity_id, event_id, acquisition_id, support_role,
                     claim_scope, notes, partition, visibility, mutability
                 ) VALUES ($1,$2,$3,'SUPPORTS',$4,$5,'GROWTH','PRIVATE','APPEND_ONLY')
                 ON CONFLICT(event_id,acquisition_id,support_role) DO NOTHING
+                RETURNING id
                 """,
                 owner_id, event_id, acquisition_id, event["title"],
                 "聊天来源支持该用户确认版本；不代表沈心沫本人第一人称回忆，提供者见证状态未知。",
             )
-            counts["event_source_links"] += 1
+            counts["event_source_links"] += int(link_id is not None)
 
     # Only chronology/context edges are imported. No causal edge is created unless a
     # future ledger revision explicitly supplies a supported causal relation.
@@ -1377,7 +1374,7 @@ async def _bootstrap_experience_ledger(
         "EVENT_SEQUENCE": ("PRECEDES", False),
         "RELATIONSHIP_ARC": ("PRECEDES", False),
         "SHARED_LIFE_CONTEXT": ("CO_OCCURS_WITH", False),
-        "RELATIONSHIP_CONTEXT": ("CO_OCCURS_WITH", False),
+        "RELATIONSHIP_CONTEXT": ("CONTEXT_FOR", False),
         "BIOGRAPHICAL_ORIGIN_CONTEXT": ("CONTEXT_FOR", False),
         "LIFE_CONTEXT": ("CONTEXT_FOR", False),
         "ORGANIZATION_PRODUCT_CONTEXT": ("CONTEXT_FOR", False),
