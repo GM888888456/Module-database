@@ -165,6 +165,7 @@ async def test_sdk_appends_memory_revision_with_stable_path_and_payload():
             domain="life_history.relationships",
             content="Corrected event details",
             event_precision="UNKNOWN",
+            verification="PROPOSED",
             idempotency_key="revision-1",
             source_ref="conversation:correction",
         )
