@@ -1179,6 +1179,8 @@ async def _bootstrap_experience_ledger(
             "seed_event_id": event_key,
             "seed_record_kind": "CONFIRMED_LIFE_EXPERIENCE_LEDGER",
             "time": event.get("time", {}),
+            "location": event.get("location"),
+            "location_precision": event.get("location_precision", "UNKNOWN"),
             "unknowns": event.get("unknowns", []),
             "people_roles": event.get("people_roles", []),
             "causality": event.get("causality", {"status": "NOT_ESTABLISHED"}),
@@ -1360,6 +1362,7 @@ async def _bootstrap_experience_ledger(
         body = (
             f"{ledger_seed['subject']} · {event['summary']} · 时间：{time_label} · "
             f"参与者：{'、'.join(event.get('participants', []))} · "
+            f"地点：{event.get('location') or '未确认'} · "
             f"待补：{'；'.join(event.get('unknowns', []))}"
         )
         counts["event_retrieval_documents"] += int(await _upsert_retrieval_document(
