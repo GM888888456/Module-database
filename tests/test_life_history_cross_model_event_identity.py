@@ -57,7 +57,7 @@ def test_canonical_fact_registry_tracks_exact_current_ledger_blob():
     import hashlib
 
     ledger_bytes = (LIFE / "shen_xinmo_experience_ledger.json").read_bytes()
-    git_blob = b"blob " + str(len(ledger_bytes)).encode("ascii") + b"\\0" + ledger_bytes
+    git_blob = b"blob " + str(len(ledger_bytes)).encode("ascii") + bytes([0]) + ledger_bytes
     expected = hashlib.sha1(git_blob).hexdigest()
     registry = load("canonical_fact_registry.json")
     assert registry["source_ledger_blob_sha"] == expected
