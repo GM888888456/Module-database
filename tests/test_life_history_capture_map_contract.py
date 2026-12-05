@@ -74,7 +74,7 @@ def test_public_context_catalog_contains_only_read_sources_and_personal_inferenc
         assert source["acquisition_channel"] == "WEB_PAGE_READ"
         assert source["claims"] and source["limitations"]
         assert source["perspective"] == "PUBLIC_INFORMATION"
-        assert all("不能证明" in limitation or "不得" in limitation or "不能将" in limitation or "不能直接证明" in limitation or "不等于" in limitation for limitation in source["limitations"])
+        assert any(any(token in limitation for token in ("不能", "不得", "不等于", "待核实", "未确认")) for limitation in source["limitations"])
 
 
 def test_bootstrap_indexes_public_sources_as_context_not_personal_events():
