@@ -1,0 +1,1517 @@
+{
+ "memories": [
+  {
+   "memory_id": "BIO-MEM-CAR-001",
+   "event_id": "BIO-EVT-CAR-001",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "西装袖口的折痕",
+   "summary": "入社式那天，我穿着还有折痕的西装站在新宿的会议室里。",
+   "content": "我记得会议室的窗户很大，外面全是楼。人事念名字念得又快又平，我听见自己的名字时差点没反应过来，站起来鞠了个躬。坐下时膝盖撞到桌腿，我疼得脸都变了，还得装作没事。同批六个人，就我一个外国人。社长说话很慢，我记住了那句「做得久的人都有一点固执」。",
+   "precision": "DAY",
+   "start": "2023-10-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "紧张",
+    "正式感"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-002",
+   "event_id": "BIO-EVT-CAR-003",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "转账备注写「买点好吃的」",
+   "summary": "第一笔工资到账，我给爸妈各转了一笔钱。",
+   "content": "我先看了三遍余额，确认不是眼花，然后给我妈转了两万日元，备注写买点好吃的。她立刻打电话过来，说不要乱花钱。我说不乱，就听见她在那边笑。挂了以后我一个人去吃寿司，点了最便宜的一盘，吃完觉得比以前任何一顿都香。",
+   "precision": "DAY",
+   "start": "2023-11-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "满足",
+    "心酸",
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-003",
+   "event_id": "BIO-EVT-CAR-005",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "楼梯间站了很久",
+   "summary": "我提的阅读 App 方案在评审会上被否了，我一个人在楼梯间站着。",
+   "content": "我准备了十页材料，讲了怎么推荐、怎么让人读得下去。评审的意见是市场太小、和现有业务不搭、没有商业模式。每一条都对，我一条条记下来，没有争。散会后我把材料收进包里，在楼梯间站了很久。那天我第一次认真想：如果我觉得对，是不是得自己去做。",
+   "precision": "DAY",
+   "start": "2024-01-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "失望",
+    "不甘",
+    "被点燃"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-004",
+   "event_id": "BIO-EVT-CAR-008",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "他说「那你就去」",
+   "summary": "视频里我说想辞职创业，他沉默了几秒说那你就去。",
+   "content": "他那边是贵阳的出租屋，墙上有一张发黄的课程表。他问我算过钱没有，我说算过，能撑一年。他问赔了怎么办，我说那就回来打工。他笑了一下，说你这话说得像赌气。挂电话前他说，我不懂你那些，但你要做就好好做。这句话我记到现在。",
+   "precision": "DAY",
+   "start": "2024-03-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "被支持",
+    "心里发烫"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-005",
+   "event_id": "BIO-EVT-CAR-009",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "交完辞职信的那个下午",
+   "summary": "辞职信交上去，我回到座位，觉得键盘声都变远了。",
+   "content": "辞职信只有三行，我改了四遍。组长看了很久，问我是不是想清楚了，我说想清楚了。他没挽留，只说走了可惜。大野把我叫到楼梯间，说有需要帮忙的地方可以找他。我鞠躬的时候鼻子有点酸，因为这个人只带了我半年。回到座位，办公室的键盘声好像离我很远。",
+   "precision": "DAY",
+   "start": "2024-04-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "决绝",
+    "不舍"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-006",
+   "event_id": "BIO-EVT-CAR-010",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "工牌放进回收箱",
+   "summary": "退职那天我把工牌放进回收箱，手停了一下才松开。",
+   "content": "同事们凑钱送了我一套钢笔，说写计划书用。我把最后一份交接文档确认了三遍，然后摘下工牌。回收箱是个很普通的塑料盒，放在门口，我拿着工牌停了一下才松手。走出大楼我回头看了一眼十二楼，入社式那天也是在这栋楼。那天风很大。",
+   "precision": "DAY",
+   "start": "2024-04-30",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "告别",
+    "轻",
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-007",
+   "event_id": "BIO-EVT-CAR-012",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.entrepreneurship",
+   "title": "一个人可以是一间公司",
+   "summary": "签完公司注册文件，我才知道一个人也可以是一间公司。",
+   "content": "司法书士把文件一页页摊开，指给我签哪里。我挑了个好记的日子，六月十二日。公司形态先注册成合同会社，因为简单。签完字我去吃了一碗拉面，算是庆祝。那碗面吃到一半我忽然有点想哭，也说不上为什么。",
+   "precision": "DAY",
+   "start": "2024-06-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "激动",
+    "如履薄冰"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-008",
+   "event_id": "BIO-EVT-CAR-014",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "那盏台灯",
+   "summary": "第一间办公室很小，我把从宿舍带来的台灯放在桌上。",
+   "content": "办公室在本乡一栋旧楼的四层，隔壁是做设计的。走廊里有机油和咖啡混在一起的味道。我挑了靠窗的位子，把宿舍用了四年的那盏台灯放上去，又把电脑壁纸换成德江的山。第一天我坐到晚上十点，什么也没做成，可心里是定的。",
+   "precision": "DAY",
+   "start": "2024-07-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "仪式感",
+    "孤独"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-009",
+   "event_id": "BIO-EVT-CAR-015",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "「我可以来吗」",
+   "summary": "佐藤问我公司是不是只有我一个人，我说是，他想了想说那我可不可以来。",
+   "content": "他之前在游戏公司做后端，比我大五岁。面试那天他没问期权也没问融资，只问公司现在有几个人。我说一个。他想了想说，那我可以来吗。我愣了一下，反问他确定吗。他说想试试做一点自己会用的东西。我算了三遍账才点头。",
+   "precision": "DAY",
+   "start": "2024-07-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "意外",
+    "被信任",
+    "压力"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-010",
+   "event_id": "BIO-EVT-CAR-016",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "借父母的那三万块",
+   "summary": "爸爸在电话里说「我知道不多，你别嫌」，我拿着手机半天没说话。",
+   "content": "三万块是他们准备修房子的钱。我本来不要，他说你先拿着，别跟家里逞强。妈妈在旁边插话说不用还，我说不行，我记成借款。挂了以后我把那一笔写进账本，写「借父母的」。写完看了一会儿，觉得那三个字比任何融资条款都重。",
+   "precision": "DAY",
+   "start": "2024-08-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "沉重",
+    "被托住",
+    "愧疚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "150-3000KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-011",
+   "event_id": "BIO-EVT-CAR-017",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "爷爷说别欠人家钱",
+   "summary": "四年半没回家，爷爷听完我讲公司，只说了一句别欠人家钱。",
+   "content": "奶奶做了一桌子菜，酸菜鱼放在最中间。爷爷问我现在干啥，我讲了几句，他听完说不要欠人家钱。我爸从佛山回来，瘦了，腰更弯了。那天晚上我坐在火铺边，觉得我在外面做的那些事，得重新在这个屋里换算一遍才算数。",
+   "precision": "DAY",
+   "start": "2024-08-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "温暖",
+    "心酸",
+    "被掂量"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-012",
+   "event_id": "BIO-EVT-CAR-018",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "不到三十本书的宝库",
+   "summary": "梅子小学旧教室的图书角还在，柜子里不到三十本旧书。",
+   "content": "我是去给小学老师拜年，路过旧教室就进去了。柜子上的漆掉了，书脊发黄，有几本还是当年我看过的，扉页上写着捐赠，日期是九几年。我抽出来翻了很久，想起小时候一本书要轮着看。那间教室的窗对着山，光斜进来，照在旧柜子上。",
+   "precision": "DAY",
+   "start": "2024-08-11",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "震动",
+    "怀念",
+    "一个念头长出来"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-013",
+   "event_id": "BIO-EVT-CAR-019",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "我们自己都不想用的东西",
+   "summary": "做了三周的翻译工具，我自己一次都没打开过。",
+   "content": "做到第三周我发现佐藤也没用过。我把界面关了，说别做了。他沉默了一会儿说我也不想用。那天下午我们把仓库归档，下楼吃了咖喱饭，回来重新列问题清单。我把那张清单贴在墙上，第一条写的是：先做我们每天都会用的东西。",
+   "precision": "DAY",
+   "start": "2024-08-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "挫败",
+    "清醒"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-014",
+   "event_id": "BIO-EVT-CAR-020",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "奶奶喊吃饭喊不应",
+   "summary": "产品的名字，是从奶奶的一句话里来的。",
+   "content": "小时候我看书看得入迷，奶奶喊吃饭喊不应，就跟人说这娃读得舍不得放手。做产品的时候我把这个说法翻出来，改成读不舍手。佐藤问我什么意思，我解释了半天，他听完说有画面。白板上歪歪扭扭写着这四个字，我看着它，觉得这事真的开始了。",
+   "precision": "DAY",
+   "start": "2024-09-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "笃定",
+    "被名字打动"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-015",
+   "event_id": "BIO-EVT-CAR-021",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "按钮歪着，可它能翻页了",
+   "summary": "第一个原型丑得没法看，可它真的能翻页了。",
+   "content": "我熬了三个通宵，按钮歪歪扭扭，字体也没调。佐藤说先别管好不好看，能不能用。我拿自己存的公版书试了一遍，批注能存上，进度能同步。那一刻我盯着屏幕笑了很久，因为这是第一次看见自己想做的东西动起来。丑归丑，它动了。",
+   "precision": "DAY",
+   "start": "2024-10-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "狂喜",
+    "累到发飘"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-016",
+   "event_id": "BIO-EVT-CAR-023",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "「你是老板，你定」",
+   "summary": "我和佐藤为了先做阅读器还是先做推荐，吵了一个下午。",
+   "content": "他说阅读器是地基，我说推荐才是差异。吵到最后两个人都累了，他说你是老板你定。我沉默了很久，说地基先做，推荐留接口。晚上我一个人在办公室坐到十一点，觉得自己刚才太凶，第二天早上给他带了杯咖啡。他接过去说，吵完就完了。",
+   "precision": "DAY",
+   "start": "2024-12-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "急",
+    "后悔",
+    "学会拍板"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-017",
+   "event_id": "BIO-EVT-CAR-025",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "那三十七份反馈",
+   "summary": "第一批内测五十个人，收回来三十七份反馈。",
+   "content": "我把反馈一条条抄进表格，抱怨集中在三件事：卡、字小、不知道怎么开始读。有个用户写我用它读完了两年没读完的一本书。我把这句话截下来，发到三个人的工作群，佐藤回了一个好，林越发了个哭脸。那天晚上我睡得挺好。",
+   "precision": "DAY",
+   "start": "2025-01-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "兴奋",
+    "被鼓励"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-018",
+   "event_id": "BIO-EVT-CAR-026",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "躺在地板上的那十分钟",
+   "summary": "改完最后一版性能问题，我在办公室地板上躺了一会儿。",
+   "content": "那两周我每天睡四五个小时，早上照镜子觉得脸是肿的。翻页卡是图片预加载写得太笨，改完又冒出批注的问题。林越重做了夜间配色。最后一版提交完，我直接躺在地板上，看着天花板，什么也没想。那十分钟比睡一觉还管用。",
+   "precision": "DAY",
+   "start": "2025-02-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "疲惫",
+    "较劲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-019",
+   "event_id": "BIO-EVT-CAR-027",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "十一个下载",
+   "summary": "应用上线第一小时，下载量是十一，我盯着那个数字看了十分钟。",
+   "content": "上线时间下午三点十七分，我把截图存了下来。第一个小时下载十一，第二天变成八十多。我给家里打电话，奶奶问那是个啥，我说看书的软件，她说那你好好做。挂了电话我把脸埋在手里，笑了一会儿，眼睛也湿了。十一个，也是有人在下。",
+   "precision": "DAY",
+   "start": "2025-03-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "激动",
+    "如释重负",
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-020",
+   "event_id": "BIO-EVT-CAR-028",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "贴在墙上的那封信",
+   "summary": "一个北海道的上班族写来八百字，说他在电车上读完了两年没读完的书。",
+   "content": "他说以前一上车就刷手机，现在会打开我的应用读两页，读完那本书的时候差点在车厢里哭出来。我读到一半就坐直了。回信我写了三行，删了又写，最后只说谢谢你把时间花在这个上面。那封信我打印出来贴在办公室墙上，后来搬了两次办公室都带着。",
+   "precision": "DAY",
+   "start": "2025-03-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "被击中",
+    "确信"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-021",
+   "event_id": "BIO-EVT-CAR-030",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.entrepreneurship",
+   "title": "「太慢」",
+   "summary": "第一次路演，投资人听完说阅读这个赛道太慢。",
+   "content": "他问了三个问题：用户为什么不会跑、壁垒在哪、为什么是你。我答得不算差，他最后说太慢。我走出大楼天已经黑了，在便利店买了个饭团站在路边吃完。回去的路上我在想，如果慢是问题，那我得做出慢也能活的模式。",
+   "precision": "DAY",
+   "start": "2025-05-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "挫败",
+    "冷静下来"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-022",
+   "event_id": "BIO-EVT-CAR-031",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "那个月我没给自己发工资",
+   "summary": "月底算账，我给佐藤发消息说这个月我的工资先不发。",
+   "content": "我把每一笔支出列出来，砍掉自己的工资，砍掉办公室第二个工位，算到最后还是差一点。佐藤回话说那我也不发。我盯着那句话看了很久，回不行，你的要发。他没再争。那天晚上我第一次认真考虑回国，不是因为公司不行，是因为钱真的会把人逼到墙角。",
+   "precision": "DAY",
+   "start": "2025-06-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "焦虑",
+    "硬撑",
+    "感动"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-023",
+   "event_id": "BIO-EVT-CAR-032",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.entrepreneurship",
+   "title": "「我不帮做决定，只帮你不死」",
+   "summary": "日本投资人签完约说了一句话，我记了很久。",
+   "content": "他六十多岁，做实业出身。第一次见面只问我十年后希望公司是什么样。我说了很多，他听完说你说的是你想做的事，不是公司。我回去改了三天计划。签约那天他说我不帮你做决定，只帮你不死。这句话听着不热情，可我当时就踏实了。",
+   "precision": "DAY",
+   "start": "2025-06-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "松一口气",
+    "被点醒"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-024",
+   "event_id": "BIO-EVT-CAR-033",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.entrepreneurship",
+   "title": "「它不理解你在读什么」",
+   "summary": "我在白板上写下这句话，然后决定做模型。",
+   "content": "那段时间用户反馈里全是懂我和不懂我两种评价。我把问题写在白板上：不是功能不够，是它不理解你在读什么。佐藤说做模型是另一个量级，钱、人、算力都差得远。我说我知道，可如果只做壳，早晚被换掉。那天晚上我们在办公室坐到很晚。",
+   "precision": "DAY",
+   "start": "2025-07-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "清醒",
+    "野心",
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-025",
+   "event_id": "BIO-EVT-CAR-035",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.entrepreneurship",
+   "title": "把一个人的名字放进产品",
+   "summary": "AiopAmo 里的 Amo，是他的名字。",
+   "content": "Amo 是他在贵阳时给自己写的小工具起的名字，他说这两个字念起来像个人。我把这个名字放进品牌，作为模型里陪伴那一层。佐藤问 Amo 是什么意思，我说是一个人的名字。他没多问，在白板上写下 AiopAmo。我当时想，这是我能想到的最郑重的纪念。",
+   "precision": "DAY",
+   "start": "2025-08-14",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "郑重",
+    "温柔",
+    "孤注一掷"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-026",
+   "event_id": "BIO-EVT-CAR-036",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "账单上的零数了两遍",
+   "summary": "第一笔算力账单，后面的零我数了两遍，确认不是系统出错。",
+   "content": "签合同时我手在抖。为了省钱，我们把训练安排在夜里跑，白天机器空着就退。我学会看利用率曲线，像看自己的血压。佐藤说这是入场费，我说这入场费也太贵了。他说贵也得进。我说知道。",
+   "precision": "DAY",
+   "start": "2025-09-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "肉疼",
+    "被推着往前走"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-027",
+   "event_id": "BIO-EVT-CAR-037",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "损失曲线往上走",
+   "summary": "第一次训练发散，我盯着监控面板看了一夜。",
+   "content": "损失值像发疯一样往上走。佐藤查数据，我查代码，最后发现是清洗时同一段语料留了太多遍。停掉重来那天我坐在机房外面的台阶上，风很冷。我给墨辞烟发消息说失败了，他回失败就再来。我盯着那句回复，觉得他好像比我还相信我。",
+   "precision": "DAY",
+   "start": "2025-09-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "挫败",
+    "不甘心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-028",
+   "event_id": "BIO-EVT-CAR-038",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "那条自己给自己定的规矩",
+   "summary": "律师说用户批注不能直接拿去训练，我沉默了很久。",
+   "content": "我最想要的就是用户批注里的怎么读。可律师说来源要留证，用户数据不能直接训练。最后我们定了一条规矩：只做授权数据和公版书，用户数据默认不训练。佐藤说这条会让我们慢很多。我说慢就慢。这条写进条款那天，我心里是踏实的。",
+   "precision": "WEEK",
+   "start": "2025-10-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 74,
+   "emotions": [
+    "为难",
+    "守住底线"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-029",
+   "event_id": "BIO-EVT-CAR-040",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "耻辱墙",
+   "summary": "第一版模型接进产品，离谱的回答被我们贴了满墙。",
+   "content": "它问什么书讲了什么，能说清楚；问为什么读不下去，就开始胡扯。我把离谱的回答一条条抄下来贴墙上，戏称耻辱墙。宫崎说模型现在只会复述，不会理解人。我站在那面墙前看了很久，说那我们就教它理解人。",
+   "precision": "DAY",
+   "start": "2025-12-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "新奇",
+    "清醒",
+    "不服"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-030",
+   "event_id": "BIO-EVT-CAR-041",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "发布会上的那两秒",
+   "summary": "讲到为什么做阅读，我停了两秒，那两秒我没有稿。",
+   "content": "线上发布会三十七分钟，我的手一直放在桌子下面。讲到为什么做阅读时我想起小时候一本书要轮着看，停了两秒才说出口。弹幕里有人刷有被戳到。后来论坛上有人说我讲情怀，我笑了一下，情怀也是真的。",
+   "precision": "DAY",
+   "start": "2025-12-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "紧张",
+    "坦然"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-031",
+   "event_id": "BIO-EVT-CAR-042",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "来自贵州的那封私信",
+   "summary": "用户到五十万那天，我收到一封贵州县城中学老师的私信。",
+   "content": "他说班上学生用我的应用读完了整本课外书，问能不能给学校做优惠。我看完把手机递给佐藤，说我们做这个好像真的有点用。那天晚上我破例请团队吃了烤肉，喝了两杯。五十万这个数字，不如那封私信重。",
+   "precision": "DAY",
+   "start": "2026-01-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "满足",
+    "被提醒初心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-032",
+   "event_id": "BIO-EVT-CAR-043",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.entrepreneurship",
+   "title": "拒绝之后的那个夜里",
+   "summary": "拒绝 A 轮那天我很清醒，回家路上腿是软的。",
+   "content": "条款谈到第三轮，对方说你要接受资本的速度。我问如果对赌没完成呢，对方说按条款办。我回去算了一夜，第二天回绝。佐藤问我后悔吗，我说不后悔，但怕。那段时间我常半夜醒来算账，算到天亮，然后照常去上班。",
+   "precision": "DAY",
+   "start": "2026-02-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "绷紧",
+    "不后悔但怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-033",
+   "event_id": "BIO-EVT-CAR-044",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.entrepreneurship",
+   "title": "「三年后呢」",
+   "summary": "对方开出一个我从没想过的数字，我只问了一句三年后呢。",
+   "content": "条件很体面：团队保留、品牌保留、我做三年顾问。我听完问了一句三年后呢，对方笑了一下没答。挂掉视频我一个人在办公室坐到天黑。我想到小时候那个不到三十本书的图书角，觉得有些东西不能卖。这个念头很土，但是真的。",
+   "precision": "DAY",
+   "start": "2026-02-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "诱惑",
+    "清醒",
+    "孤独"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-034",
+   "event_id": "BIO-EVT-CAR-046",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "一个月的正数",
+   "summary": "第一次单月盈亏平衡，财务把报表发来，我盯了很久。",
+   "content": "数字不算漂亮，只多一点点，可那是正的。我把报表打出来贴在白板上，旁边写一个月而已。有人问要不要庆祝，我说等连续三个月。那三个月后来真连上了，只是没人再提庆祝的事。公司活着这件事，慢慢变得不必说出口。",
+   "precision": "DAY",
+   "start": "2026-03-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "踏实",
+    "不敢松"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-035",
+   "event_id": "BIO-EVT-CAR-047",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "「像一个不催我的老师」",
+   "summary": "2.0 上线，有个用户说它像一个不催我的老师。",
+   "content": "这个功能做了一年多，最难的是让它别自作聪明。我定了一条原则：模型只给建议，不替读者下结论。上线那天看见那句评论，我立刻发到团队群里。宫崎回这就是我们要的。我把那句话截下来，放在手机里存了很久。",
+   "precision": "DAY",
+   "start": "2026-04-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "骄傲",
+    "被理解"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-036",
+   "event_id": "BIO-EVT-CAR-049",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "三条规矩和第四条",
+   "summary": "年度总结会上我写了三条规矩，后来有人问第四条。",
+   "content": "不打卡、不开无准备的会、不做只对上面负责的事。有人问第四条呢，我想了想说，做不下去就说出来。写上去的时候屋里安静了一下。那天我还讲了公司架构参考了一家做量化交易的公司，只是参考，没有隶属。大家喝了很多酒，我也喝多了。",
+   "precision": "DAY",
+   "start": "2026-04-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "畅快",
+    "郑重"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-037",
+   "event_id": "BIO-EVT-CAR-050",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "「我也想回去」",
+   "summary": "他说你别为了我，我说不是只为你，我也想回去。",
+   "content": "那天视频，他说他在金华进了一个有食堂的单位，问我什么时候回来。我看着他瘦下去的脸，忽然说那我明年回来。他自己愣了一下，说你别为了我。我说不是只为你，我也想回去。这句话说出口，我才知道是真的。挂了以后我给团队写了封长邮件，写了删删了写。",
+   "precision": "DAY",
+   "start": "2026-02-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "决断",
+    "心疼",
+    "不舍"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-038",
+   "event_id": "BIO-EVT-CAR-052",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "两头锚",
+   "summary": "公司拆成东京研发和国内运营，我一天开六个会。",
+   "content": "早上的会按东京时间开，晚上的会按北京时间开。最忙的时候我在办公室沙发上睡了三个晚上，醒来分不清今天几号。我给这个架构起名叫两头锚，佐藤说听着像船。我说是啊，船晃，锚得稳。可那阵子我两头都在晃。",
+   "precision": "DAY",
+   "start": "2026-04-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "连轴转",
+    "硬撑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-039",
+   "event_id": "BIO-EVT-CAR-053",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "扶着墙走路的爷爷",
+   "summary": "春节回家，爷爷的腿已经不太利索，走路要扶墙。",
+   "content": "他不让我扶，说自己走得动。吃饭时他问我公司现在几个人，我说三十多个，他说那你要管这么多人吃饭啊。我笑说不是管饭。临走他塞给我一包自己晒的笋干，说带回去吃。我把笋干放进箱子，才发现箱子已经塞不下了。",
+   "precision": "DAY",
+   "start": "2026-02-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "心疼",
+    "舍不得",
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-040",
+   "event_id": "BIO-EVT-CAR-054",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "没水了的白板笔",
+   "summary": "在杭州第一次全员会，组织架构画到一半笔没水了。",
+   "content": "会议室还没装投影，我用白板手画架构，画到一半笔没水了。我笑着说那就先这样，反正架构也是要改的。大家都笑了。窗外有一条河，我想起本乡那间旧楼，忽然觉得这些年搬来搬去，我其实一直在做同一件事。",
+   "precision": "DAY",
+   "start": "2026-04-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "开始",
+    "乱中有序"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "150-3000KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-041",
+   "event_id": "BIO-EVT-CAR-056",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "那张垃圾分类的纸",
+   "summary": "退掉东京的公寓，我翻出五年前那张垃圾分类的中文说明。",
+   "content": "收拾东西时翻出一箱大学时的手写笔记，还有那张贴了四年的垃圾分类说明。我把它抚平，夹进笔记本。房东检查完说房间很干净，押金退我。我拖着两个箱子下楼，和当年从宿舍搬出来时一样，只是这次箱子重了很多。",
+   "precision": "DAY",
+   "start": "2026-04-30",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "不舍",
+    "告一段落"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-042",
+   "event_id": "BIO-EVT-CAR-057",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "二十五岁的蜡烛",
+   "summary": "二十五岁生日在东京过，吹蜡烛时我想的是下个月就不在这儿了。",
+   "content": "团队买了个小蛋糕，蜡烛插得歪歪的。吹的时候我脑子里冒出来的是下星期就不在这儿了。佐藤送了我一本手帐，宫崎什么也没送，只说模型我会带好。那天我没喝多，回家路上一个人走了很久，把公司到公寓的那条路又走了一遍。",
+   "precision": "DAY",
+   "start": "2026-05-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "不舍",
+    "期待",
+    "一点怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-043",
+   "event_id": "BIO-EVT-CAR-058",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "东京在舷窗外变小",
+   "summary": "回国航班起飞，我看着东京越来越小，笑了一下。",
+   "content": "飞机起飞时我没哭，看着窗外的东京变小，反而笑了一下。我想起 2019 年落地那天的自己。飞机上我没睡，把接下来三个月国内的计划列在纸上。空姐送餐我吃了几口就放下。落地广播响起时，我把那页纸折好放进内袋。",
+   "precision": "DAY",
+   "start": "2026-05-27",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "复杂",
+    "决绝"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-044",
+   "event_id": "BIO-EVT-CAR-059",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "演练了十句开场白",
+   "summary": "行李转了三圈才出来，我演练的十句开场白一句都没用上。",
+   "content": "飞机下降时我看见下面的山，一层层绿得发黑。我在洗手间整理头发，又把外套脱了，觉得热。取行李时传送带转了很久，我一直盯着出口。行李转了三圈才出来，我推着车往出走，心跳得厉害，演练的十句话一句也没用上。后来我只说了一句：我回来了。",
+   "precision": "DAY",
+   "start": "2026-05-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 88,
+   "emotions": [
+    "近乡情怯",
+    "紧张",
+    "期待"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-045",
+   "event_id": "BIO-EVT-CAR-060",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "两家长辈的圆桌",
+   "summary": "两家人第一次坐在一起，我和他坐在靠门的位置，谁也没怎么说话。",
+   "content": "她爸妈从佛山赶回来，他那边来的是爷爷和妈妈。饭桌上长辈聊彩礼、聊日子、聊以后住哪。他爷爷说娃儿自己愿意就好，我爸说我们家不讲究那些但礼数要有。我低头喝茶，觉得这一幕像在别人的故事里。",
+   "precision": "DAY",
+   "start": "2026-06-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "局促",
+    "踏实",
+    "恍惚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-046",
+   "event_id": "BIO-EVT-CAR-061",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "红底照片上他红了的耳朵",
+   "summary": "拍结婚登记照，重拍四次，最后选了一张我们都没看镜头的。",
+   "content": "登记照要红底，我穿白衬衫，他穿借来的黑外套，领口有点紧。摄影师说靠近一点笑，我们笑得很僵。重拍四次，最后选了一张两个人都没看镜头的。取照片时老板说你俩挺配。我低头看，发现他的耳朵是红的。",
+   "precision": "DAY",
+   "start": "2026-06-16",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "好笑",
+    "害羞",
+    "不真实感"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "10-40KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-047",
+   "event_id": "BIO-EVT-CAR-062",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "爷爷戴着老花镜看结婚证",
+   "summary": "领证第二天家宴，他爷爷戴着老花镜把结婚证看了很久。",
+   "content": "他把结婚证放在桌子中央，长辈们传着看。他爷爷戴老花镜看了很久，说照片拍得好。我爸喝多了两杯，话多起来，说女儿从小就有主意。我听着，忽然觉得这些年他们担心的东西，在这顿饭里放下了一些。",
+   "precision": "DAY",
+   "start": "2026-06-19",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "温暖",
+    "释然"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "10-40KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-048",
+   "event_id": "BIO-EVT-CAR-063",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "翻黄历的人不是我",
+   "summary": "长辈们翻黄历定日子，我插不上话，就坐在旁边看他们争。",
+   "content": "他们坚持按老规矩来，我原本想简化，被他爷爷一句一辈子就这一回堵回去。彩礼定得不高，我嫁妆里我妈执意添了一床新棉被。请期那天翻了黄历，定在十月二日。我坐在旁边看着他们争，忽然觉得被传统裹着也挺踏实。",
+   "precision": "DAY",
+   "start": "2026-07-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "被传统裹住",
+    "安心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-049",
+   "event_id": "BIO-EVT-CAR-069",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "我妈给我梳头",
+   "summary": "婚礼前一晚，我妈一边给我梳头一边说零碎的话。",
+   "content": "房间里摆着秀禾服、凤冠、红盖头、喜糖。我洗完澡坐在床边，妈妈给我梳头，说以后脾气收着点，说有事别自己扛。奶奶坐在旁边打盹。我看着镜子，特别想哭，又忍住了。第二天上台的时候我一直想着她给我梳头的手，很轻。",
+   "precision": "DAY",
+   "start": "2026-10-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "紧张",
+    "不舍",
+    "暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "10-40KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-050",
+   "event_id": "BIO-EVT-CAR-070",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "那面奖状墙",
+   "summary": "回门那天，他站在我小时候贴奖状的墙前看了很久。",
+   "content": "我妈做了一桌子菜，我爸把酒拿出来。他有些拘谨，手放在膝盖上，被爷爷逗了几句才笑开。我带他去看我小时候睡的那间屋、贴过奖状的墙。他站在墙前看了很久，说原来你小时候这么厉害。我忽然觉得过去被人接住了。",
+   "precision": "DAY",
+   "start": "2026-10-03",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "安心",
+    "被懂得"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-051",
+   "event_id": "BIO-EVT-CAR-071",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "结婚没有改变距离",
+   "summary": "送他回金华那天，我没进站，只在广场上站了一会儿。",
+   "content": "婚后那一个月我们住在铜仁租的房子里，家具是两个人搬上六楼的。十一月他说项目要用钱，还是得去金华。送他去高铁站，我没进站，就在广场上站着。他说等年底项目做完就回来，我说知道。回去的路上我一个人开车，路过盘山路，忽然觉得结婚没有改变距离，只是把等待变成了两个人的事。",
+   "precision": "DAY",
+   "start": "2026-10-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "不舍",
+    "清醒",
+    "认了"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-052",
+   "event_id": "BIO-EVT-CAR-072",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "他说你也觉得好听啊",
+   "summary": "深夜视频，他说起他想给那个系统起名叫岁月史书。",
+   "content": "他在金华出租屋的桌上摊着一堆纸，眼睛全是红血丝，说进度卡在一段记忆检索上，三天没睡好。我让他早点睡，他说再弄一会儿。沉默了一会儿我说你把那个名字起得挺好，他说哪个，我说岁月史书。他笑了一下，说你也觉得好听啊。那晚聊到一点多。",
+   "precision": "DAY",
+   "start": "2026-12-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "心疼",
+    "被逗笑",
+    "惦记"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-053",
+   "event_id": "BIO-EVT-CAR-073",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.health",
+   "title": "医院走廊的塑料椅",
+   "summary": "爷爷住进德江医院监护室，我坐在走廊的塑料椅上改文档。",
+   "content": "我从公司视频会里退出来，开车往医院赶，路上闯了一个黄灯。到的时候爷爷已经插上管子，医生说先观察。我给他打电话，他那边很吵，他说马上请假。晚上爷爷好转一些，我坐在走廊的塑料椅上，把电脑打开改了两页文档。手一直在抖。",
+   "precision": "DAY",
+   "start": "2026-12-04",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "害怕",
+    "强撑",
+    "感激"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "10-40KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-054",
+   "event_id": "BIO-EVT-CAR-074",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "闭上眼更清楚",
+   "summary": "凌晨他打电话说睡不着，说闭上眼更清楚。",
+   "content": "他那头很安静，能听见风声。他问爷爷好点没有，我说好点了。他说他睡不着，脑子里全是代码和我的脸。我说那你闭眼，他说闭上眼更清楚。我坐在医院的陪护椅上，声音压得很低，怕吵醒爷爷。挂了电话天快亮了。",
+   "precision": "DAY",
+   "start": "2026-12-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "心疼",
+    "疲惫",
+    "温柔"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-055",
+   "event_id": "BIO-EVT-CAR-075",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "单子最上面那一行",
+   "summary": "年底我列了张待办，第一行写陪爷爷复查，第二行才是模型评测。",
+   "content": "早上先去医院，中午回老屋开视频会，晚上改评测报告。团队问要不要把年度目标往后挪，我说不用，挪了明年更乱。待办单写完我看了一眼，第一行不是公司的事，我没改。那天我忽然明白，公司再大，也是为了让这几行字能排得下。",
+   "precision": "DAY",
+   "start": "2026-12-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "绷紧",
+    "清楚什么重要"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-056",
+   "event_id": "BIO-EVT-CAR-066",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "厂区门口那棵梧桐",
+   "summary": "我去金华看他，在他单位门口那棵梧桐下等了一个小时。",
+   "content": "厂区门口有棵梧桐，我站在树底下，看穿工服的人一群群出来。他走了几步才回头，愣在那里。他问你怎么来了，我说来看看你。那天他带我去吃食堂，食堂的汤被他嫌弃了半天。晚上他宿舍桌上摊着写了一半的代码，我看了很久，什么也没说。",
+   "precision": "DAY",
+   "start": "2026-08-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "心疼",
+    "亲近"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-057",
+   "event_id": "BIO-EVT-CAR-029",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.product",
+   "title": "曲线陡起来的那一段",
+   "summary": "用户破一万那天，服务器第一次被人挤到报警。",
+   "content": "那天晚上我们在办公室守着，看着曲线往上走。佐藤一边扩容一边骂自己当初没写好，我笑他。凌晨两点用户数过了一万，三个人击掌，然后各自回家睡了十二个小时。第二天我给团队发了一句别高兴太早。一万很小，可那是我第一次觉得它在长大。",
+   "precision": "DAY",
+   "start": "2025-04-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "兴奋",
+    "警醒"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-058",
+   "event_id": "BIO-EVT-CAR-013",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.entrepreneurship",
+   "title": "规整里有变化",
+   "summary": "他问我为什么叫智慧幻方，我说我喜欢规整里有变化的东西。",
+   "content": "我说幻方是每一行每一列加起来都一样的方阵，看着简单，往里走很深。他说听不懂但是好听。我笑，说其实还有一层：我希望公司像幻方一样，每个位置都重要。他说那你这公司以后得有个厉害的名字，我说已经想好了。现在想想，那个晚上我说得特别起劲。",
+   "precision": "DAY",
+   "start": "2024-06-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "郑重",
+    "被理解"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "150-3000KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-059",
+   "event_id": "BIO-EVT-CAR-067",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.marriage",
+   "title": "凤冠压下来的重量",
+   "summary": "试秀禾服那天，镜子里的我有点不像自己。",
+   "content": "我身高一百五十五，衣服都得改。礼服师说我骨架小，穿秀禾服正好。凤冠戴上去的时候我晃了一下，扶着化妆台才站稳。我妈在旁边看着，忽然说好看，声音有点哑。我转头看镜子，也看见镜子里的她在擦眼睛。那一刻我有点不敢看她。",
+   "precision": "DAY",
+   "start": "2026-09-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "紧张",
+    "感动"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CAR-060",
+   "event_id": "BIO-EVT-CAR-048",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.company",
+   "title": "被写成故事",
+   "summary": "日本媒体来采访，我本来准备讲市场，开口却讲了村小的图书角。",
+   "content": "记者问我一个中国女生为什么在日本做阅读。我本来准备讲市场，开口却讲了梅子小学的图书角。稿子登出来，评论区有人说我被包装成故事，也有人说看完去下载了。我把那篇报道打印出来，和用户来信一起贴在墙上。被写成故事我不太舒服，但有人因此去读书，也还行。",
+   "precision": "DAY",
+   "start": "2026-04-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "复杂",
+    "被看见"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  }
+ ]
+}

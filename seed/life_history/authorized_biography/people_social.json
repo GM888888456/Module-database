@@ -1,0 +1,1170 @@
+{
+ "people": [
+  {
+   "person_id": "BIO-PER-SOC-001",
+   "name": "王正邦",
+   "aliases": [
+    "王校长",
+    "王钟"
+   ],
+   "gender": "MALE",
+   "birth_date": "1962-11-03",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇梅子村",
+   "occupation": "梅子小学校长、思想品德教师",
+   "personality": "爱背手踱步、讲话慢、护学校",
+   "appearance": "瘦，常穿洗得发白的中山装，头发往后梳得整齐，右边眼镜腿缠着胶布",
+   "relationship_to_subject": "小学校长，教思想品德，兼管敲钟和升旗",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "读得进去就读，读不进去也要先学会做人",
+    "外号": "王钟",
+    "教学风格": "每周一早上在土坝子上升旗，自己摇铃，讲话不超过十分钟",
+    "任职": "2004—2013年任梅子小学校长"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-002",
+   "name": "李国芬",
+   "aliases": [
+    "李老师",
+    "李妈妈"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1971-08-15",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村",
+   "occupation": "梅子小学民办转正教师",
+   "personality": "耐心、嗓门亮、爱摸学生头顶",
+   "appearance": "圆脸，齐耳短发，袖口套着蓝色护袖，右手食指常沾着粉笔灰",
+   "relationship_to_subject": "小学1—3年级班主任兼语文老师",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "手抬高些，字要写正",
+    "外号": "李妈妈",
+    "教学风格": "拼音一个一个纠，写错一横就擦掉重写，放学留下补作业不骂人",
+    "任教": "2001—2013年梅子小学语文教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-003",
+   "name": "张德昭",
+   "aliases": [
+    "张老师",
+    "张算盘"
+   ],
+   "gender": "MALE",
+   "birth_date": "1966-03-22",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇梅子村",
+   "occupation": "梅子小学教师、教导主任",
+   "personality": "严厉、较真、刀子嘴豆腐心",
+   "appearance": "中等身材，穿深灰夹克，裤脚总卷一道，手里常捏一截竹教鞭",
+   "relationship_to_subject": "小学4—6年级班主任兼数学老师、教导主任",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "草稿纸拿出来",
+    "外号": "张算盘",
+    "教学风格": "竹教鞭敲黑板，一道题讲三种解法，错一题罚抄十遍",
+    "任教": "1998—2013年梅子小学数学教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-004",
+   "name": "田应碧",
+   "aliases": [
+    "田老师",
+    "田波浪"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1975-01-09",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "梅子小学语文教师",
+   "personality": "要强、爱才、批评人不留情面",
+   "appearance": "高瘦，剪短发，戴细框眼镜，讲课时喜欢一只手撑在讲台上",
+   "relationship_to_subject": "小学4—6年级语文老师",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "写事要写细，写细才有人信",
+    "外号": "田波浪",
+    "教学风格": "作文当面批，好句子用红笔画波浪线，念给全班听",
+    "任教": "2008—2013年梅子小学语文教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-005",
+   "name": "杨秀琴",
+   "aliases": [
+    "小杨老师"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1987-09-12",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "梅子小学特岗英语教师",
+   "personality": "爱笑、认真、有点怯场",
+   "appearance": "年轻，扎马尾，穿浅色运动外套，随身带一台银灰色录音机",
+   "relationship_to_subject": "小学三年级起教她英语的启蒙老师",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "Follow me，大声点",
+    "外号": "小杨老师",
+    "教学风格": "放磁带教字母歌，一个单词领读十遍，谁读对她就在本子上画星星",
+    "任教": "2010—2013年梅子小学特岗教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-006",
+   "name": "安明礼",
+   "aliases": [
+    "安老师",
+    "安哨子"
+   ],
+   "gender": "MALE",
+   "birth_date": "1968-05-30",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村",
+   "occupation": "梅子小学体育教师、兼门卫和敲钟",
+   "personality": "爽朗、护犊子、爱开玩笑",
+   "appearance": "黑瘦，穿运动背心，脖子上挂一只铁哨子，手臂上有晒出来的分界线",
+   "relationship_to_subject": "小学体育老师，兼敲钟、看门",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "站齐了再跑",
+    "外号": "安哨子",
+    "教学风格": "每天带全校在土坝子跑三圈，口哨吹得半个村子都听得见",
+    "任教": "1996—2013年梅子小学体育教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-007",
+   "name": "周礼慧",
+   "aliases": [
+    "周老师",
+    "周琴"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1983-04-18",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "复兴镇中心校音乐教师（走教）",
+   "personality": "温柔、浪漫、爱打扮",
+   "appearance": "白净，穿碎花衬衫，背一台电子琴走山路，头发上别着发卡",
+   "relationship_to_subject": "小学音乐走教老师，每周来梅子小学两次",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "唱歌先吸气，别扯着嗓子喊",
+    "外号": "周琴",
+    "教学风格": "电子琴弹一句教一句，教《让我们荡起双桨》《小背篓》，六一前排节目",
+    "任教": "2009—2013年每周到梅子小学走教"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-008",
+   "name": "张羽明",
+   "aliases": [
+    "张校长",
+    "张旗杆"
+   ],
+   "gender": "MALE",
+   "birth_date": "1964-10-07",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "复兴中学校长",
+   "personality": "爱讲大道理、讲排场、其实怕事",
+   "appearance": "个高，背着手走路，喜欢穿藏蓝西装配白球鞋，嗓门大",
+   "relationship_to_subject": "初中校长",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "吃得苦中苦，方为人上人",
+    "外号": "张旗杆",
+    "教学风格": "课间站在旗杆下抽烟，开会先清三声嗓子",
+    "任职": "2010—2019年任复兴中学校长"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-009",
+   "name": "冯修文",
+   "aliases": [
+    "冯老师",
+    "冯三遍"
+   ],
+   "gender": "MALE",
+   "birth_date": "1972-06-11",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "复兴中学语文教师",
+   "personality": "温和、负责、爱家访、喝点酒话多",
+   "appearance": "微胖，戴黑框眼镜，衬衫下摆常塞不好，讲课时喜欢在过道里走",
+   "relationship_to_subject": "初中三年班主任兼语文老师",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "莫慌，先把题读三遍",
+    "外号": "冯三遍",
+    "教学风格": "作文批到深夜，周末骑摩托家访，家访必带一本作业本",
+    "任教": "2003—2019年复兴中学语文教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-010",
+   "name": "田茂林",
+   "aliases": [
+    "田老师"
+   ],
+   "gender": "MALE",
+   "birth_date": "1978-12-01",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "复兴中学数学教师",
+   "personality": "急脾气、心软、爱和学生斗嘴",
+   "appearance": "瘦，头发有点稀，写板书飞快，粉笔经常写断",
+   "relationship_to_subject": "初中数学老师",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "数学是练出来的，不是看出来的",
+    "教学风格": "一道压轴题写满一黑板，写错就用手背一抹，骂完学生转头又笑",
+    "任教": "2001—2019年复兴中学数学教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-011",
+   "name": "吴晓琴",
+   "aliases": [
+    "吴老师",
+    "吴小声"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1986-07-25",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县稳坪镇",
+   "occupation": "复兴中学英语教师",
+   "personality": "内向、认真、说话声音小",
+   "appearance": "扎低马尾，穿浅蓝衬衫，抱着录音机进教室，说话时习惯看教案",
+   "relationship_to_subject": "初中英语老师，从26个字母重新教起",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "把磁带倒回去再听一遍",
+    "外号": "吴小声",
+    "教学风格": "声音小，靠录音机撑课堂，听写单词一个一个慢慢报",
+    "任教": "2009—2019年复兴中学英语教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-012",
+   "name": "安世邦",
+   "aliases": [
+    "安老师",
+    "安板脸"
+   ],
+   "gender": "MALE",
+   "birth_date": "1970-02-14",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "复兴中学物理教师、教导主任",
+   "personality": "严厉、板正、讲题清楚",
+   "appearance": "方脸，眉头总是皱着，穿灰夹克，口袋里插两支红笔",
+   "relationship_to_subject": "初二起教她物理，兼学校教导主任",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "看清楚了再写",
+    "外号": "安板脸",
+    "教学风格": "上课不许说话，罚站不骂人，但会把错题讲到你点头为止",
+    "任教": "1997—2019年复兴中学物理教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-013",
+   "name": "杨昌荣",
+   "aliases": [
+    "杨老师",
+    "杨试管"
+   ],
+   "gender": "MALE",
+   "birth_date": "1974-09-19",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县煎茶镇",
+   "occupation": "复兴中学化学教师",
+   "personality": "爱演示、胆子大、讲话带笑",
+   "appearance": "矮胖，戴袖套，手指被试剂染出黄印，实验服洗得发旧",
+   "relationship_to_subject": "初三化学老师",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "把方程式配平了再说",
+    "外号": "杨试管",
+    "教学风格": "每节课都要做演示实验，酒精灯差点烧到袖子，学生记得住",
+    "任教": "2000—2019年复兴中学化学教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-014",
+   "name": "罗英",
+   "aliases": [
+    "罗老师"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1985-03-06",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县青龙镇",
+   "occupation": "复兴中学生物教师",
+   "personality": "活泼、爱动手、爱夸人",
+   "appearance": "个子小，戴隐形眼镜，常拎一个装满标本的塑料桶",
+   "relationship_to_subject": "初中生物老师",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "先看叶脉，再画",
+    "教学风格": "带学生去水渠边采标本，做叶脉书签送人",
+    "任教": "2010—2019年复兴中学生物教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-015",
+   "name": "陈昌明",
+   "aliases": [
+    "陈老师",
+    "陈说书"
+   ],
+   "gender": "MALE",
+   "birth_date": "1969-11-28",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "复兴中学历史、地理教师",
+   "personality": "爱讲故事、记性好、有点老派",
+   "appearance": "瘦高，穿旧中山装，讲课时爱把地图挂图一角用胶带粘住",
+   "relationship_to_subject": "初中历史兼地理老师",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "你们看这张图",
+    "外号": "陈说书",
+    "教学风格": "历史课像说书，地图补了又补，能画出贵州每个县的位置",
+    "任教": "1992—2019年复兴中学史地教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-016",
+   "name": "田进",
+   "aliases": [
+    "田老师",
+    "田秒表"
+   ],
+   "gender": "MALE",
+   "birth_date": "1980-08-08",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "复兴中学体育教师",
+   "personality": "较真、嗓门大、爱掐表",
+   "appearance": "精瘦，晒得黑，脖子上挂秒表，运动裤膝盖处磨白",
+   "relationship_to_subject": "初中体育老师，2016年体育中考带训",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "再跑一圈",
+    "外号": "田秒表",
+    "教学风格": "掐秒表报成绩，800米喊到嗓子哑，考前一个月天天加练",
+    "任教": "2005—2019年复兴中学体育教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-017",
+   "name": "石维汉",
+   "aliases": [
+    "石校长"
+   ],
+   "gender": "MALE",
+   "birth_date": "1963-09-02",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "铜仁一中校长",
+   "personality": "讲精气神、爱脱稿、喜欢站得笔直",
+   "appearance": "头发花白但梳得一丝不乱，西装笔挺，皮鞋擦得亮",
+   "relationship_to_subject": "高中校长",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "一中人要有精气神",
+    "教学风格": "国旗下讲话脱稿十分钟，从不看稿子",
+    "任职": "2013—2021年任铜仁一中校长"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-018",
+   "name": "龙秀成",
+   "aliases": [
+    "龙老师"
+   ],
+   "gender": "MALE",
+   "birth_date": "1971-12-20",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市万山区",
+   "occupation": "铜仁一中语文教师",
+   "personality": "温和、有书卷气、惜才",
+   "appearance": "瘦，戴细框眼镜，写字用毛笔，袖口常沾墨点",
+   "relationship_to_subject": "高一班主任兼语文老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "文字是有体温的",
+    "教学风格": "作文评语用毛笔小楷写，每周留一节自由阅读课",
+    "任教": "2002年至今铜仁一中语文教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-019",
+   "name": "严开林",
+   "aliases": [
+    "严老师"
+   ],
+   "gender": "MALE",
+   "birth_date": "1969-07-16",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市思南县",
+   "occupation": "铜仁一中数学教师",
+   "personality": "严厉、务实、刀子嘴",
+   "appearance": "中等个，眉头深，穿灰衬衫扎进裤腰，讲课拿粉笔像握刀",
+   "relationship_to_subject": "高二、高三班主任兼数学老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "错题本不要给我看空白的",
+    "教学风格": "晚自习巡两遍，讲过的题要学生上台重讲一遍，讲不出就站着听",
+    "任教": "1995年至今铜仁一中数学教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-020",
+   "name": "石桂英",
+   "aliases": [
+    "石老师",
+    "石听力"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1966-05-05",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "铜仁一中英语教师",
+   "personality": "细致、耐心、有点唠叨",
+   "appearance": "微胖，短发烫过，耳朵上常年挂一副耳机，手里夹着单词本",
+   "relationship_to_subject": "高中英语老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "听力要先听三遍再对答案",
+    "外号": "石听力",
+    "教学风格": "语法讲得极细，早读带全班念单词，谁的音发错都能听出来",
+    "任教": "1990年至今铜仁一中英语教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-021",
+   "name": "罗朝阳",
+   "aliases": [
+    "罗老师"
+   ],
+   "gender": "MALE",
+   "birth_date": "1977-03-30",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市松桃苗族自治县",
+   "occupation": "铜仁一中物理教师",
+   "personality": "耐心、爱画图、有点轴",
+   "appearance": "高瘦，头发自然卷，讲课时喜欢用粉笔头敲桌角",
+   "relationship_to_subject": "高中物理老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "画受力图，别背公式",
+    "教学风格": "板书画图一笔一笔带着画，讲完一道题留五分钟让学生互相讲",
+    "任教": "2003年至今铜仁一中物理教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-022",
+   "name": "田茂盛",
+   "aliases": [
+    "田老师",
+    "田实验"
+   ],
+   "gender": "MALE",
+   "birth_date": "1975-10-11",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县",
+   "occupation": "铜仁一中化学教师",
+   "personality": "严谨、热心、周末也留校",
+   "appearance": "中等身材，白大褂穿在衬衫外面，手背上有化学试剂留下的淡痕",
+   "relationship_to_subject": "高中化学老师，化学竞赛辅导老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "现象出来再下结论",
+    "外号": "田实验",
+    "教学风格": "竞赛辅导不收补课费，周末把实验室钥匙留给学生",
+    "任教": "2001年至今铜仁一中化学教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-023",
+   "name": "龙玉梅",
+   "aliases": [
+    "龙老师"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1982-01-24",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市江口县",
+   "occupation": "铜仁一中生物教师",
+   "personality": "利落、爱鼓励人、重视动手",
+   "appearance": "短发，穿衬衫配长裤，讲课时手里常捻一根粉笔头",
+   "relationship_to_subject": "高中生物老师，让她当生物课代表",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "生物不是背出来的，是看出来的",
+    "教学风格": "带学生做显微观察，把自己的大学教材借给学生看",
+    "任教": "2008年至今铜仁一中生物教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-024",
+   "name": "杨承志",
+   "aliases": [
+    "杨老师"
+   ],
+   "gender": "MALE",
+   "birth_date": "1974-04-02",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "铜仁一中历史教师",
+   "personality": "幽默、爱讲段子、记性好",
+   "appearance": "微胖，戴眼镜，讲课时喜欢靠在讲台边，笑得眼睛眯起来",
+   "relationship_to_subject": "高中历史老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "历史是个圈",
+    "教学风格": "知识点编成顺口溜，下课常被学生围住问",
+    "任教": "1998年至今铜仁一中历史教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-025",
+   "name": "舒大勇",
+   "aliases": [
+    "舒老师",
+    "舒地图"
+   ],
+   "gender": "MALE",
+   "birth_date": "1981-06-17",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市印江土家族苗族自治县",
+   "occupation": "铜仁一中地理教师",
+   "personality": "爽快、手巧、爱带学生看地形",
+   "appearance": "高个，戴鸭舌帽，讲课时一笔画出中国地图，袖口常沾粉笔灰",
+   "relationship_to_subject": "高中地理老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "喀斯特，水都往地底下跑",
+    "外号": "舒地图",
+    "教学风格": "一笔画地图，讲贵州地形能说到村寨，周末带学生去锦江边看阶地",
+    "任教": "2006年至今铜仁一中地理教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-026",
+   "name": "田应凤",
+   "aliases": [
+    "田老师"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1978-11-23",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市沿河土家族自治县",
+   "occupation": "铜仁一中政治教师",
+   "personality": "认真、爱提问、要求背概念",
+   "appearance": "高个，短发，穿深色套装，讲话快而清楚",
+   "relationship_to_subject": "高中政治老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "这道题考的是概念，不是感觉",
+    "教学风格": "课前时政三分钟，让学生轮流讲新闻并点评",
+    "任教": "2002年至今铜仁一中政治教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-027",
+   "name": "姚茂华",
+   "aliases": [
+    "姚老师"
+   ],
+   "gender": "MALE",
+   "birth_date": "1983-09-09",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市玉屏侗族自治县",
+   "occupation": "铜仁一中体育教师",
+   "personality": "阳光、爱练、较真",
+   "appearance": "壮实，短发，常年运动服，脖子上挂着秒表和哨子",
+   "relationship_to_subject": "高中体育老师，校运会带她报1500米",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "八百米最后一百米才算跑",
+    "教学风格": "课前跑圈，考试项目逐个纠正动作，运动会前带加练",
+    "任教": "2008年至今铜仁一中体育教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-028",
+   "name": "麻永刚",
+   "aliases": [
+    "麻主任",
+    "麻门口"
+   ],
+   "gender": "MALE",
+   "birth_date": "1974-08-21",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "铜仁一中教导主任",
+   "personality": "严格、眼毒、不好说话",
+   "appearance": "方脸，寸头，穿夹克立在门口，手里常拿一本记名册",
+   "relationship_to_subject": "高中教导主任，抓迟到、手机和宿舍纪律",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "手机交出来，周末再领",
+    "外号": "麻门口",
+    "教学风格": "站校门口查迟到，晚自习查宿舍，能从脚步声听出谁在跑",
+    "任职": "2011年至今铜仁一中教导主任"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-029",
+   "name": "令狐娟",
+   "aliases": [
+    "令狐老师"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1989-05-14",
+   "role": "TEACHER",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "铜仁一中英语教师、日语兴趣小组指导老师",
+   "personality": "爽朗、追番、爱分享",
+   "appearance": "圆脸，戴大框眼镜，头发扎成丸子，桌上堆着日语教材和动漫周边",
+   "relationship_to_subject": "高一日语兴趣小组的启蒙老师",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "五十音要横着背一遍，竖着再背一遍",
+    "外号": "令狐老师",
+    "教学风格": "2017年秋办日语兴趣小组，自带《中日交流标准日本语》初级上册，用旧电脑放动漫片段讲发音",
+    "任教": "2012年至今铜仁一中英语教师"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-030",
+   "name": "田小满",
+   "aliases": [
+    "小满",
+    "小满姐"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-03-08",
+   "role": "FRIEND",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "学生",
+   "personality": "嗓门大、心直、护人、有点霸道",
+   "appearance": "黑瘦，马尾扎得高，一笑露出两颗虎牙，常年穿洗得发白的校服外套",
+   "relationship_to_subject": "小学同班、初中同班闺蜜，从一年级起结伴走山路上学",
+   "school": "梅子小学/复兴中学/德江县第二中学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "外号": "小满姐",
+    "口头禅": "怕哪样，有我",
+    "家庭": "父亲跑货车，母亲在村口开小卖部，家里常年堆着方便面和鞭炮",
+    "去向": "2016年考入德江县第二中学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-031",
+   "name": "何小敏",
+   "aliases": [
+    "小敏"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-07-14",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村",
+   "occupation": "学生",
+   "personality": "安静、爱画画、怕生",
+   "appearance": "皮肤白，辫子细，书包上别着一枚塑料蝴蝶发卡，指甲剪得很短",
+   "relationship_to_subject": "小学同班同学，四年级下学期转学去德江县城",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "转学": "2011年3月随母亲改嫁转去德江县城读书",
+    "爱好": "在作业本背面画小人书，画过沈心沫扎马尾的样子"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-032",
+   "name": "王浩",
+   "aliases": [
+    "王二娃"
+   ],
+   "gender": "MALE",
+   "birth_date": "2001-02-26",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村",
+   "occupation": "学生",
+   "personality": "坐不住、爱逗人、讲义气",
+   "appearance": "虎头虎脑，膝盖上总有新伤，衣服袖子擦得发亮",
+   "relationship_to_subject": "小学一年级起的同桌，外号王二娃，常借她的橡皮不还",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "外号": "王二娃",
+    "口头禅": "我晓得我晓得",
+    "小动作": "上课折纸飞机往讲台飞，被张德昭罚站过两次"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-033",
+   "name": "罗梅",
+   "aliases": [
+    "梅梅"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-06-03",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村",
+   "occupation": "学生",
+   "personality": "大方、会唱、爱管人",
+   "appearance": "圆脸，两个小酒窝，六一演出时穿土家族绣花围腰，头上包布帕",
+   "relationship_to_subject": "小学同班同学，班里的文娱委员，六一汇演领唱",
+   "school": "梅子小学",
+   "stage": "PRIMARY",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "特长": "会唱土家山歌《太阳出来照白岩》，敢在全校面前起头",
+    "去向": "2013年随家迁到复兴镇街上，升入复兴中学另一个班"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-034",
+   "name": "杨春燕",
+   "aliases": [
+    "春燕"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2000-12-19",
+   "role": "FRIEND",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "学生",
+   "personality": "爱美、嘴甜、心思细",
+   "appearance": "个子高，歪马尾，校服裤脚改过，白球鞋天天擦",
+   "relationship_to_subject": "初中同班闺蜜，家里在复兴镇街上开理发店",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "家庭": "父母在镇上开'春燕理发店'，赶场天店里挤满人",
+    "口头禅": "你这个发型不行",
+    "去向": "2016年去铜仁读幼儿师范"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-035",
+   "name": "周敏",
+   "aliases": [
+    "周第一"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-04-11",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "学生",
+   "personality": "要强、认死理、其实心软",
+   "appearance": "瘦，圆框眼镜，写字时舌尖会顶住上唇，校服扣子一个不落",
+   "relationship_to_subject": "初中同班同学，三年里一直和她争年级第一，曾冷战半年后和好",
+   "school": "复兴中学/铜仁一中",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "外号": "周第一",
+    "口头禅": "这次不算",
+    "去向": "2016年考入铜仁一中文科班，2019年高考后去西南大学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-036",
+   "name": "张恒",
+   "aliases": [
+    "恒哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "2000-10-30",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "学生",
+   "personality": "贫嘴、皮、不坏",
+   "appearance": "头发硬，校服领子立着，笑起来歪嘴，书包只背一根带子",
+   "relationship_to_subject": "初中后桌，初二给她传过纸条被班主任抓住，后来成了能说话的朋友",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "借我抄哈",
+    "事件": "初二传纸条事件后被冯修文叫到办公室",
+    "去向": "2016年考入德江一中，2019年去重庆读大学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-037",
+   "name": "罗小兵",
+   "aliases": [
+    "小兵"
+   ],
+   "gender": "MALE",
+   "birth_date": "2000-09-17",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村",
+   "occupation": "学生",
+   "personality": "闷、力气大、爱帮人",
+   "appearance": "黑壮，手背有一块烫伤疤，冬天只穿一件薄毛衣，走路低着头",
+   "relationship_to_subject": "初中同班同学，初三上学期辍学去广东佛山打工",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "辍学": "2015年12月跟表哥去佛山南海的电子厂打工，走前把旧篮球送给她",
+    "与家关系": "和沈心沫父母在同一个工业区，帮她带过两次家里的东西"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-038",
+   "name": "陈军",
+   "aliases": [
+    "军哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "2000-08-05",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县复兴镇",
+   "occupation": "学生",
+   "personality": "嘴硬、混、关键时候讲义气",
+   "appearance": "寸头，耳朵上打过洞，走路晃肩，校服里套一件黑色卫衣",
+   "relationship_to_subject": "初中同班同学，常和墨辞烟翻墙去网吧，也曾替她挡过一次话",
+   "school": "复兴中学",
+   "stage": "MIDDLE",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "没得事",
+    "网名": "军哥",
+    "去向": "2018年参军，去了云南"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-039",
+   "name": "黎晓雨",
+   "aliases": [
+    "晓雨",
+    "雨姐"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-01-15",
+   "role": "FRIEND",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "学生",
+   "personality": "话密、心热、爱操心",
+   "appearance": "个矮，短发，笑起来眼睛弯成缝，校服口袋里总塞着水果糖",
+   "relationship_to_subject": "高中同班同宿舍闺蜜，家在碧江区市区开粉店",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "外号": "雨姐",
+    "口头禅": "我跟你说个事",
+    "家庭": "父母在碧江区开一家锅巴粉店，早上四点起来熬汤",
+    "去向": "2019年高考后去贵州医科大学读临床医学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-040",
+   "name": "吴霜",
+   "aliases": [
+    "霜姐"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2000-10-23",
+   "role": "FRIEND",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市沿河土家族自治县",
+   "occupation": "学生",
+   "personality": "倔、能吃苦、嘴不饶人",
+   "appearance": "高个，皮肤黑，手指关节粗，长发永远随便扎成一坨",
+   "relationship_to_subject": "高中同宿舍闺蜜，家在沿河县有茶园，第一年高考失利后复读",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "我家茶山那边",
+    "家庭": "家里有十几亩茶园，每年春天采茶",
+    "去向": "2019年高考失利，复读一年后读铜仁学院"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-041",
+   "name": "石静",
+   "aliases": [
+    "石三好"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-08-02",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市思南县",
+   "occupation": "学生",
+   "personality": "冷、好胜、做事有条理",
+   "appearance": "清瘦，齐刘海，走路快，书包背带收得很短，文具袋里三支同色笔",
+   "relationship_to_subject": "高中隔壁班同学，化学竞赛同批，长期竞争年级名次，吵过架也互相借过笔记",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "外号": "石三好",
+    "口头禅": "分数说话",
+    "去向": "2019年高考后去华中科技大学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-042",
+   "name": "谭佳",
+   "aliases": [
+    "佳佳"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-03-27",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "学生",
+   "personality": "热闹、会来事、爱八卦",
+   "appearance": "眼睛大，爱笑，校服里套花毛衣，脖子上挂着MP3，耳机线从袖子里穿出来",
+   "relationship_to_subject": "高中同班同宿舍同学，班里的宣传委员",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "真的假的",
+    "职责": "负责黑板报和班级元旦晚会节目",
+    "去向": "2019年高考后去贵州大学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-043",
+   "name": "邵远",
+   "aliases": [
+    "班长"
+   ],
+   "gender": "MALE",
+   "birth_date": "2000-07-09",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市万山区",
+   "occupation": "学生",
+   "personality": "稳、正、有点闷",
+   "appearance": "高，背有点驼，黑框眼镜，校服拉链永远拉到顶",
+   "relationship_to_subject": "高二、高三班长，物理课代表，讲题耐心",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "我先说两句",
+    "职责": "班长、物理课代表",
+    "去向": "2019年高考后去重庆大学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-044",
+   "name": "龙梅",
+   "aliases": [
+    "梅子"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-05-05",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "学生",
+   "personality": "认真、话少、笔记工整",
+   "appearance": "圆脸，两条麻花辫，笔袋里永远有三支备用的红笔",
+   "relationship_to_subject": "高中同班学习委员，和沈心沫互换过笔记",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "我再对一遍答案",
+    "职责": "学习委员，收作业从不少一本",
+    "去向": "2019年高考后去西南政法大学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-045",
+   "name": "田茂森",
+   "aliases": [
+    "森哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "2001-01-30",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市德江县",
+   "occupation": "学生",
+   "personality": "爱打球、数学好、嘴碎",
+   "appearance": "个子高，球鞋永远白不了，手腕上戴一根红绳",
+   "relationship_to_subject": "高中同班同学，数学课代表，常找她讨论压轴题",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "这题有第二种解法",
+    "职责": "数学课代表",
+    "去向": "2019年高考后去西安电子科技大学"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-046",
+   "name": "郑伟",
+   "aliases": [
+    "郑四百"
+   ],
+   "gender": "MALE",
+   "birth_date": "2000-12-12",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市碧江区",
+   "occupation": "学生",
+   "personality": "直、讲义气、坐不住",
+   "appearance": "肩宽，短寸，膝盖上常贴胶布，走路带风",
+   "relationship_to_subject": "高中同班体育生，练四百米，校运会给她递过水",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "外号": "郑四百",
+    "口头禅": "跑就完了",
+    "专项": "400米、4×100米接力",
+    "去向": "2019年高考后去贵州师范大学体育学院"
+   }
+  },
+  {
+   "person_id": "BIO-PER-SOC-047",
+   "name": "杨琴",
+   "aliases": [
+    "琴琴"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-04-20",
+   "role": "CLASSMATE",
+   "generation": "SCHOOL_NETWORK",
+   "hometown": "贵州省铜仁市松桃苗族自治县",
+   "occupation": "学生",
+   "personality": "温和、手巧、想家",
+   "appearance": "个子小，皮肤微黄，戴银色小耳钉，会绣花，书包上挂着自己绣的小荷包",
+   "relationship_to_subject": "高中同宿舍同学，松桃苗族自治县人，冬天给她绣过鞋垫",
+   "school": "铜仁一中",
+   "stage": "HIGH",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "口头禅": "我们那边喊这个叫……",
+    "特长": "苗绣、会做社饭",
+    "去向": "2019年高考后去贵州民族大学"
+   }
+  }
+ ]
+}

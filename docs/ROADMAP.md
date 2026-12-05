@@ -260,3 +260,17 @@ Semantic retrieval code and migration 026 are merged and validated on PostgreSQL
 
 - CI `push` triggers currently cover `main` and `feature/shen-xinmo-world-model-cognition` only; pull requests are triggered for all branches. Consider adding `mainline/db-2026-12-05` (or `mainline/**`) so direct pushes to the integration line also run CI.
 - Add live HTTP + PostgreSQL integration tests for the world/knowledge endpoints (the current tests are static contract/schema coverage).
+
+## P4.15 — User-authorized fictional biography (2026-12-06)
+
+The user (墨辞烟) explicitly authorized generating 沈心沫's complete life story as fictional canon. It is stored separately from the evidence-backed seeds and marked `FICTIONAL_CANON`/`USER_ASSERTED`; it must never be presented as real-world verification.
+
+- [x] Add a declarative dataset schema (`seed/life_history/authorized_biography/SCHEMA.md`), manifest, and 29 shard files for people, kinship, places, events, memories, facts, routines and narrative documents.
+- [x] Generate three generations of the paternal 沈 and maternal 田 families plus the partner 墨 family and 许家湾 maternal clan (146 people, 353 relationship edges).
+- [x] Generate the hometown memory map centred on 贾村村大顶组: 110 places with fuzzy coordinates and 7 monotonic distance-decay bands (0.95 → 0.15), plus time decay and a flashbulb-memory exception (`memory_decay_model.json`).
+- [x] Generate primary/middle/high school life with classes, teachers, classmates and close friends; university in Japan; the 智慧幻方 founding motivation, 读不舍手 product and AiopAmo model decision chain.
+- [x] Generate the partner's intertwined life (grandmother's death, the 初二 hand injury, two-finger typing, eight cuisines, recent Jinhua work) from user-provided canon plus authorized server research.
+- [x] Add `python -m amo_data.bootstrap_authorized_biography`: deterministic UUIDs, GROWTH/APPEND_ONLY writes, reality_mode, event participants/time bounds, day links, retrieval projections and one-way coverage updates; the second run returns zero for every collection.
+- [x] Add contract tests and a transactional PostgreSQL integration test; the full suite passes 492 tests on a disposable PostgreSQL 16 database.
+- [ ] Load B11 into the production instance and verify retrieval (pending this change's deployment).
+

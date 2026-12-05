@@ -98,3 +98,13 @@ Bootstrap 将其作为 `PUBLIC_CONTEXT_SOURCE` 检索文档写入，验证标记
 - B09：`interests/interest_timeline.json`（四态区分：偏好/一次性尝试/持续兴趣/技能进阶，确认项引用规范 fact_id/EXP，未确认项全部 UNKNOWN 采集位）与 `daily_life/habit_timeline.json`（全部为 UNKNOWN 采集提示，单次行为不推断长期习惯，重复观察才构成习惯；已确认家庭背景仅作 CONTEXT_ONLY 上下文引用），契约测试见 `tests/test_life_history_interests_habits_contract.py`。
 - B10：`memory_retrieval_contract.json` 定义检索视角（我经历/我看见/朋友告诉我/我查到/我推测）、权限过滤、冲突并存、摘要压缩保护与审计字段；`life_history_integrity_report.json` 为全量完整性快照（结构已建立、个人场景记忆为0、等待真实来源），结构测试见 `tests/test_life_history_retrieval_integration_contract.py`。
 - B08–B10 只建立采集结构、检索契约和完整性审计，不产生任何个人事实；三者状态与数字记录在 `shen_xinmo_memory_workplan.json`。
+
+## B11：用户授权的完整虚构人生经历（2026-12-06）
+
+`authorized_biography/` 是用户（墨辞烟）明确授权自主生成的虚构人生数据集，与上面的证据型种子分开，全部标记 `FICTIONAL_CANON`（生成）或 `USER_ASSERTED`（用户直接给出），**不冒充现实取证**。
+
+- 规模：146 人物、110 地点、611 事件（另有 27 项循环惯例）、490 条第一人称记忆、370 事实、353 关系边、21 篇叙事文档。
+- 记忆衰减：以贾村村大顶组为原点，7 个距离带保留率 0.95→0.15 单调下降，叠加时间衰减与闪光灯记忆例外；个人地点只存 1–5km 模糊区。
+- 家族：父系沈家上三代+平辈、母系田家（田家坳）、伴侣墨家与母族许家湾；学校：梅子小学/复兴中学/铜仁一中/御茶水女子大学（2019-10 入学，2023-09 毕业）；公司：智慧幻方、读不舍手、AiopAmo。
+- 加载：`python -m amo_data.bootstrap_authorized_biography`（幂等，二跑全 0）；契约测试 `tests/test_authorized_biography_contract.py`，集成测试 `tests/test_authorized_biography_bootstrap.py`。
+- 详见 `authorized_biography/SCHEMA.md`、`manifest.json`、`memory_decay_model.json`。

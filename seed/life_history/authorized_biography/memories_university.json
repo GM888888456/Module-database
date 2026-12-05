@@ -1,0 +1,1499 @@
+{
+ "memories": [
+  {
+   "memory_id": "BIO-MEM-UNI-001",
+   "event_id": "BIO-EVT-UNI-001",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "到达大厅的那块地砖",
+   "summary": "落地东京的第一天，所有声音都像隔着水。",
+   "content": "我记得成田到达大厅的地砖是浅灰色的，缝很细。我拖着那只轮子坏掉的箱子，轮子每转一圈就磕一下，那个声音我到现在都记得。安检门外的玻璃自动开合，冷气从脚底下往上灌。我当时脑子里只有一个念头：听不懂就笑一下，人家应该不会为难我。后来我真的笑了很多次，也不知道有没有用。",
+   "precision": "DAY",
+   "start": "2019-10-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 88,
+   "emotions": [
+    "紧张",
+    "兴奋",
+    "发懵"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-002",
+   "event_id": "BIO-EVT-UNI-006",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "我舍不得拂掉的花瓣",
+   "summary": "上野的樱花和奶奶那句「人要吃饱」。",
+   "content": "那年树下没有往年那些蓝色塑料布，只在长椅上坐了几个人，都戴着口罩。我找不到热闹，就在路边坐下。花瓣落在便当盒盖上，薄得像纸，我舍不得拂掉。给奶奶打电话，她那边很吵，好像谁家在放电视，她问我花好不好看，我说好看，她说好看就行，人要吃饱。我后来想想，她大概根本不知道樱花是什么样。",
+   "precision": "DAY",
+   "start": "2020-03-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "惊艳",
+    "孤单",
+    "被安慰"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-003",
+   "event_id": "BIO-EVT-UNI-007",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "那句普通话的「加油」",
+   "summary": "在东京第一次有人用普通话跟我说加油，我差点在考场哭出来。",
+   "content": "听力放完我就知道完了，我把「しかし」听成「鹿」，还很认真地记在草稿纸上。小论文写到最后一句我写「我的家乡的山很吵」，写完自己都觉得奇怪。监考老师收卷时看了我一眼，说「加油」，是普通话。我抬头的时候她已经转身了，我连她长什么样都没看清。",
+   "precision": "DAY",
+   "start": "2019-10-07",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "窘迫",
+    "被戳中"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-004",
+   "event_id": "BIO-EVT-UNI-008",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "便利贴上的那句话",
+   "summary": "第一堂专业课，我抄了四页错笔记。",
+   "content": "黑板上那些英文缩写我一个都不认识，我照着抄，抄完发现连顺序都错了。旁边的女生把板书借给我抄，还在一个词旁边画了颗星星，我后来才知道那是「算法」。回宿舍我在便利贴上写「先把耳朵练出来，再谈别的」，贴在台灯座上。那张纸后来黄了，我毕业才撕。",
+   "precision": "DAY",
+   "start": "2019-10-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "挫败",
+    "不服气"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-005",
+   "event_id": "BIO-EVT-UNI-011",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "桌子底下的那十几秒",
+   "summary": "第一次地震训练，我蹲在桌子底下不敢动。",
+   "content": "警报响的时候我整个人是僵的，是室友把我按下去的。我听见外面有人在小声说「震度4」，我不知道震度4是多大，但我知道我腿在抖。蹲着的时候我想起爷爷说「我们那山也会摇」，可山摇和地摇好像不是一回事。那天晚上我把避难包放在床边，放了一个月才慢慢忘掉。",
+   "precision": "DAY",
+   "start": "2019-10-18",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "恐惧",
+    "警觉"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-006",
+   "event_id": "BIO-EVT-UNI-013",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "楼道里那盏忽明忽暗的灯",
+   "summary": "第一次跨时差视频，他躲在宿舍楼道里。",
+   "content": "视频接通的时候他那边先是黑了一下，然后才亮起来，楼道灯忽明忽暗的。他说「你瘦了」，我说「信号不好别乱讲」。他把手里那本书举给我看，封面都翻烂了，我问他看这么多干嘛，他说以后要来看我。我说你先把你那破键盘换了。挂了以后我盯着黑屏看了很久，才想起来去洗脸。",
+   "precision": "DAY",
+   "start": "2019-10-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "温暖",
+    "酸",
+    "想家"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-007",
+   "event_id": "BIO-EVT-UNI-018",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "哭完去洗脸",
+   "summary": "第一次在东京哭，是因为奶奶说李子熟了。",
+   "content": "我不太记得那天具体是几号，只记得我在卫生间里捂着嘴哭，怕隔壁听见。哭完我去洗了把脸，镜子里的人眼睛红得像被烟熏过。我把衣柜里那条旧毛巾翻出来抱着，那是奶奶给我买的，边上已经毛了。窗外是十二月的东京，干冷，没有雪。后来我慢慢明白，想家不是想房子，是想一个声音。",
+   "precision": "DAY",
+   "start": "2019-12-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 76,
+   "emotions": [
+    "想家",
+    "委屈"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-008",
+   "event_id": "BIO-EVT-UNI-020",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "早上五点的图书馆",
+   "summary": "通宵写报告，天亮的时候我居然有点高兴。",
+   "content": "我写到凌晨三点的时候已经不知道自己写的是中文还是日文了，去自动贩卖机买咖啡，回来发现邻座那个男生还在，桌上摊着和我一样厚的书。窗外的天是从深蓝变成灰蓝，再变成白的。我写完最后一句结论，收拾东西下楼，发现楼下的自动门一开，外面的空气是凉的，我忽然觉得好像能在这里活下去。",
+   "precision": "DAY",
+   "start": "2019-12-22",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "疲惫",
+    "倔",
+    "有成就感"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-009",
+   "event_id": "BIO-EVT-UNI-021",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "屏幕上多出来的两个数",
+   "summary": "第一次跑通程序，结果比标准答案多两个数。",
+   "content": "我记得终端里跳出来的那行字，白底黑字，很短。我盯着看了半分钟，先是不敢信，然后开始逐字核对。后来发现是标点没处理，我改了三行，数就对了。那天晚上我在空教室里小声叫了一下，怕被监控拍到还赶紧捂住嘴。现在想想我做的第一个程序，只是数一段日文里哪个假名出现得多。",
+   "precision": "DAY",
+   "start": "2019-12-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "狂喜",
+    "自豪"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-010",
+   "event_id": "BIO-EVT-UNI-024",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "八合目那个冷",
+   "summary": "富士山顶的日出我没拍好，但那个冷我一辈子记得。",
+   "content": "我们是夜里从五合目往上爬的，头灯照出去只有一小团白。到八合目的时候我冻得直跺脚，同行的人把巧克力掰给我，我手抖得剥不开包装。山顶的云海确实好看，可我冻得说不出话，只能一直笑。下山的时候膝盖疼得厉害，回到东京走路像企鹅，同学笑我，我也笑。",
+   "precision": "DAY",
+   "start": "2021-08-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "兴奋",
+    "狼狈",
+    "震撼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-011",
+   "event_id": "BIO-EVT-UNI-027",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "由纪的那张便签",
+   "summary": "小组作业吵完架，一个日本女生留下来帮我。",
+   "content": "那天开会开到一半气氛就僵了，我把想法写了三遍他们才听懂。散会以后由纪没走，她用很慢的日语说「你的想法，我觉得是对的」，还在便签上把术语的读音标给我。那张便签我夹在笔记本里带了很久。到第三次开会的时候，他们开始主动问我「沈さん、どう思う」。",
+   "precision": "DAY",
+   "start": "2020-11-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "委屈",
+    "不服",
+    "被接住"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-012",
+   "event_id": "BIO-EVT-UNI-032",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "减去一半的学费",
+   "summary": "拿到奖学金那天，我第一个想到的是我爸的腰。",
+   "content": "邮件我看了三遍，四万八千日元一个月，加上学费减半，我终于不用把每个小时都卖给便利店了。我给我妈打电话，背景是缝纫机的声音，她说别打工打太狠。挂了以后我一个人去吃拉面，加了个溏心蛋，那是我那半年吃得最贵的一顿。吃的时候我想起我爸在工地上弯着腰的样子。",
+   "precision": "DAY",
+   "start": "2020-01-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "松一口气",
+    "感激",
+    "愧疚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-013",
+   "event_id": "BIO-EVT-UNI-036",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "柴火味",
+   "summary": "一进院坝，奶奶手都没擦就抱住了我。",
+   "content": "我记得腊月里院坝晒着红苕干，爷爷坐在门槛上剥花生，指甲缝里全是泥。奶奶从灶房出来，围裙上还有锅灰，手都没擦就抱我，身上一股柴火味。火铺边端上来的醪糟蛋放了很多糖，她说你在外头吃苦了，我说没有。那碗蛋我吃了两碗，甜得发腻，我也吃完了。",
+   "precision": "DAY",
+   "start": "2020-01-11",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "安心",
+    "温暖",
+    "鼻酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-014",
+   "event_id": "BIO-EVT-UNI-037",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "粉店那个白雾",
+   "summary": "在县城粉店，他把碗里的牛肉夹给我。",
+   "content": "外面下着细雨，粉店的玻璃全糊了，热气一层层往上爬。他比初中时高了一截，还是那副样子，右手两根手指夹筷子，夹得很稳。他把牛肉夹过来，我说你筷子干不干净，他说你嫌就别吃，我还是吃了。他讲贵阳的电脑城有多吵，讲以后想自己做点东西。我说那你做，我帮你看代码。",
+   "precision": "DAY",
+   "start": "2020-01-23",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "亲切",
+    "心动",
+    "舍不得"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "10-40KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-015",
+   "event_id": "BIO-EVT-UNI-041",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "晾衣杆上的腊肉",
+   "summary": "疫情里回到东京，我把腊肉挂上了阳台。",
+   "content": "机场里全是穿防护服的人，我被量了三次体温。回到宿舍，屋里一股闷了很久的味道，我开窗通风，把妈妈塞的那块腊肉用绳子绑在晾衣杆上。那一刻我觉得这间屋子又活过来了。楼下没人，平时吵的那条路安静得不像东京。我坐在窗边想了很久，也不知道自己在等什么。",
+   "precision": "DAY",
+   "start": "2020-03-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "紧张",
+    "孤独"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-016",
+   "event_id": "BIO-EVT-UNI-042",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "关掉的摄像头",
+   "summary": "第一次网课，我把摄像头关了。",
+   "content": "老师在屏幕里说话，声音卡成一段一段，我举手三次没人看见。后来我发现镜头对着的那面墙实在太空，就只有一床被子，我就把摄像头关了。关了以后我又觉得自己像躲起来。那学期我几乎没在课上说过话，日语的口语反倒退步了。",
+   "precision": "MONTH",
+   "start": "2020-04-07",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "失落",
+    "闭塞"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-017",
+   "event_id": "BIO-EVT-UNI-044",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "每天挂电话前的那两秒",
+   "summary": "自粛期间每天视频，挂电话前我们都要沉默两秒。",
+   "content": "他那段时间在电脑城给人装系统，背景里总有人问价，他就一边回人家一边跟我说话。有一次我煮面，他看着我吃，忽然说等你回来我给你做酸菜鱼。我说你先学会再讲。挂电话前我们总是沉默两秒，谁都不先按那个红色按钮。现在我知道，那两秒比说什么都清楚。",
+   "precision": "MONTH",
+   "start": "2020-05-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "依赖",
+    "暖",
+    "闷"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-018",
+   "event_id": "BIO-EVT-UNI-046",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "拉下来的卷帘门",
+   "summary": "便利店停业，我抱着工服站在门口。",
+   "content": "店长打电话来说先关一阵，让我把工服还回去。我抱着那件深蓝色工服站在门口，卷帘门已经拉到底了，门缝里透出一点冷柜的灯。他多给了我一个月的排班补偿，说抱歉。我鞠躬说谢谢，转身走了两条街，才觉得眼睛发酸。那天晚上我在记账本上把收入那一栏划掉，算了算还能撑几个月。",
+   "precision": "DAY",
+   "start": "2020-07-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "失落",
+    "慌"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-019",
+   "event_id": "BIO-EVT-UNI-048",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "压在键盘下面的那张表",
+   "summary": "回国还是留下，我列了一张表，两边都写满了。",
+   "content": "我拿一张 A4 纸对折，左边写回国，右边写留下。写到最后两边都满了，我盯着看，发现自己根本不是在做选择，是在找一个人替我做。我妈说家里不拖后腿，他说别为了我回来。第二天我去问老师能不能休学，老师说再撑一撑。那张表我压在了键盘下面，一直没扔。",
+   "precision": "MONTH",
+   "start": "2020-10-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "摇摆",
+    "被推了一把"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-020",
+   "event_id": "BIO-EVT-UNI-052",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "窗外那棵银杏",
+   "summary": "拿到研究室钥匙那天，我在门口站了一下才插进去。",
+   "content": "研究室里有股旧纸和咖啡混在一起的味道，桌上堆着论文，墙上贴着「今日も頑張ろう」。导师说话很慢，问我想研究什么，我说「人怎么找到自己想读的东西」。他说这个题目很大，先从小处做。我分到靠窗的位置，窗外有棵很高的银杏。那时候我还不知道，那个位置我会坐两年。",
+   "precision": "DAY",
+   "start": "2021-10-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "期待",
+    "归属感"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-021",
+   "event_id": "BIO-EVT-UNI-053",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "被问住的那几秒",
+   "summary": "组会上导师问我「这个方法为什么能work」，我答不上来。",
+   "content": "我讲完自己的部分，导师没立刻说话，就那样等了几秒。那几秒我脑子转得飞快，越转越知道自己没讲清楚。后来我说「我回去再想」。散会后一个博士生递给我便签，上面写着三篇文献。那天晚上我读到一点多才回宿舍。被人问住的感觉很难受，但那是我进步最快的一次。",
+   "precision": "DAY",
+   "start": "2021-11-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "窘迫",
+    "被敲醒"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-022",
+   "event_id": "BIO-EVT-UNI-056",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "「你有产品感」",
+   "summary": "实习最后一天，带我的前辈说我有产品感。",
+   "content": "那家公司在做教育系统，带我的前辈姓小野，第一天就让我自己看代码，不懂就问，我问了十几个问题他都答了。实习最后一天我讲自己改的页面为什么那样排版，讲完他想了想，说「你有产品感」。我把这句话记在手机备忘录里。后来创业最难的时候，我还翻出来看过。",
+   "precision": "WEEK",
+   "start": "2022-08-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "兴奋",
+    "被认可"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-023",
+   "event_id": "BIO-EVT-UNI-058",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "闻不到味道的年夜饭",
+   "summary": "第三个没回家的年，我对着视频里的酸菜鱼吃自己炒糊的菜。",
+   "content": "奶奶把手机举得歪歪的，让我看桌上的酸菜鱼，她说你看，你最喜欢的。我这边桌上是我自己炒的两个菜，一个糊了。视频里他们吃得热闹，我这边安静得能听见暖气的声音。挂掉以后我把菜端到窗边，对着外面黑下来的楼吃了很久，吃完了也没尝出什么味道。",
+   "precision": "DAY",
+   "start": "2022-01-31",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "想家",
+    "麻木",
+    "自责"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-024",
+   "event_id": "BIO-EVT-UNI-060",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "加粗的那句话",
+   "summary": "有个受访者说：不是不想读，是不知道读什么。",
+   "content": "我做毕业研究的时候访谈了十个人，中国五个日本五个。整理录音的时候听到一个女生说「不是不想读，是不知道读什么」，我停下手里的活，把那句话加粗贴在电脑边上。导师说这个题目太偏应用，不好写，我还是想做。现在想想，那大概就是后来那款产品的第一颗种子。",
+   "precision": "DAY",
+   "start": "2022-10-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 78,
+   "emotions": [
+    "笃定",
+    "有方向"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-025",
+   "event_id": "BIO-EVT-UNI-061",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.relationship",
+   "title": "蜡烛烧到底",
+   "summary": "二十一岁生日，他卡零点发来一段很长的消息。",
+   "content": "研究室的同学给我过生日，蛋糕是便利店买的，蜡烛插得歪歪的。吹蜡烛前他们问我许了什么愿，我说希望论文顺利，其实心里想的是别的。回宿舍才看见他零点发来的消息，说这几个月在学做菜，等我回来做酸菜鱼。我看了一遍又看一遍，手机屏幕的光照着天光板，蜡烛早烧到底了。",
+   "precision": "DAY",
+   "start": "2022-05-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "开心",
+    "被爱",
+    "想念"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-026",
+   "event_id": "BIO-EVT-UNI-063",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "面坨了也没关系",
+   "summary": "收到内定那天，我端着一碗坨掉的面坐在床上吃。",
+   "content": "手机响的时候我正在煮面，响了三声才擦手去看。邮件里写着「内定承諾のお願い」，我读了两遍才敢信。给我妈打电话，她说我女儿有出息了，我爸接过电话只问累不累。我说不累。挂了以后面已经坨了，我一口一口吃完，心里空落落的，又很踏实。",
+   "precision": "DAY",
+   "start": "2022-07-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "如释重负",
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-027",
+   "event_id": "BIO-EVT-UNI-068",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "那一行显著性",
+   "summary": "补做的实验跑出结果，我把椅子往后一推差点摔倒。",
+   "content": "凌晨两点，研究室只剩我这一排灯。屏幕上那行统计结果出来的时候，我先是不敢信，又验了三遍，确认不是自己算错。我给导师发邮件，发出去才看见时间太晚，想撤回又觉得都发了就算了。我趴在桌上笑了一会儿，然后开始收拾明天的报告。那晚我没回宿舍，在研究室睡的。",
+   "precision": "DAY",
+   "start": "2023-06-03",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "狂喜",
+    "如释重负"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-028",
+   "event_id": "BIO-EVT-UNI-070",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "「おめでとう」",
+   "summary": "答辩通过，老师说恭喜的时候我眼睛就湿了。",
+   "content": "答辩二十分钟，我讲最后一页的时候手是抖的。老师们沉默了几秒才开始提问，第一个问题我答得顺，第二个问题我承认没考虑周全。主审老师说了句「おめでとう」，我鞠躬的时候眼睛就湿了。出门学姐抱住我说辛苦了。四年攒的那口气，就在那三个音里散掉了。",
+   "precision": "DAY",
+   "start": "2023-08-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 84,
+   "emotions": [
+    "释然",
+    "感激"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-029",
+   "event_id": "BIO-EVT-UNI-071",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "我唱完了校歌",
+   "summary": "毕业典礼上，四年前不会唱的那首歌我唱完了。",
+   "content": "我穿着租来的和服，头发是同学帮忙盘的，紧得有点疼。坐在毕业生中间，我才发现四年前留学生那一排离主席台那么远。校歌响起来的时候我居然会唱了，一句都没错。上台领学位记，听见自己名字被念出来，脚步有点飘。典礼结束我拍了张照发给爷爷，他回「好看，人好看」。",
+   "precision": "DAY",
+   "start": "2023-09-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "骄傲",
+    "不舍",
+    "想家"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-030",
+   "event_id": "BIO-EVT-UNI-072",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "空得像刚来时的房间",
+   "summary": "退宿那天我把六叠半擦了一遍，回头看了一眼那扇窗。",
+   "content": "墙上还留着贴便签的胶印，我用湿布擦了很久，擦不干净。管理员阿姨绕着房间看一圈，说很干净，在单子上签了字。我拖着两个箱子下楼，到门口回头看了一眼那扇窗——四年前我在那儿贴过床单，挂过腊肉，也对着它哭过。门关上的时候，房间空得和我刚来时一样。",
+   "precision": "DAY",
+   "start": "2023-09-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "不舍",
+    "怅然"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-031",
+   "event_id": "BIO-EVT-UNI-005",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "不合身的套装",
+   "summary": "入学式那天我穿着县城买的套装，像偷穿大人的衣服。",
+   "content": "套装是在德江县城买的，袖长了一点，肩也宽了一点。讲堂里很安静，校歌响起来我不会唱，就跟着张嘴。学部长致辞说「女孩子也要有自己的学问」，这句话我听懂了，忽然想起高中班主任也说过差不多的话。散场拍照的时候，一个日本女生帮我们连拍了七八张，还提醒我头发乱了。",
+   "precision": "DAY",
+   "start": "2019-10-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 76,
+   "emotions": [
+    "庄重",
+    "想家"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-032",
+   "event_id": "BIO-EVT-UNI-014",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "签上那个「待つ」",
+   "summary": "黄金周一个人在浅草抽到「末吉」，只认识一个「等」字。",
+   "content": "文化の日放假，雷门底下人多得走不动，我被挤着往前，鞋跟被人踩了两次。抽签花五百日元，签上写「末吉」，后面那段看不懂，只认识一个「待つ」。我在仲见世买了根人形烧，烫得在两只手里倒来倒去。走到隅田川边看见有人遛柴犬，狗被挤得直叫，我笑了一下，拍给奶奶看。",
+   "precision": "DAY",
+   "start": "2019-11-03",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "热闹里的孤独",
+    "轻松"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-033",
+   "event_id": "BIO-EVT-UNI-022",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "滚到地上的硬币",
+   "summary": "深夜班遇到喝醉的客人，我把硬币一枚枚捡起来，手在抖。",
+   "content": "凌晨一点多，一个醉汉进来，把钱撒在收银台上，非要我陪他说话。我按店长教的退到柜台边，一直重复「申し訳ありません」。同事从后仓出来，半扶半请把人弄了出去。回来他递给我一瓶水，说这种事一年总会遇到几次。我蹲下去捡硬币，台面下的地砖是凉的。",
+   "precision": "DAY",
+   "start": "2019-12-28",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "害怕",
+    "强撑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-034",
+   "event_id": "BIO-EVT-UNI-030",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "老奶奶回来又买了一包",
+   "summary": "大学祭炸春卷，有个老奶奶吃完回来又买。",
+   "content": "留学生会摆摊卖中国小吃，我负责炸春卷，油锅边上热得脸通红。有个日本老奶奶买了两根，吃完过了一会儿又回来，说好吃，又买了一包。收摊时账上有两万多日元。会长说下次加卖酸辣粉，我说那得我掌勺，辣度我说了算。那天我第一次觉得，我会的不只是读书。",
+   "precision": "DAY",
+   "start": "2019-11-09",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "开心",
+    "骄傲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-035",
+   "event_id": "BIO-EVT-UNI-035",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "看见山就知道到家了",
+   "summary": "回国航班落地贵阳已经深夜，回德江的面包车上我靠窗睡着了。",
+   "content": "飞机落地上海我一路小跑去转机，贵阳那班延误三小时，我在候机厅吃了两碗泡面。到贵阳是深夜，我爸从佛山赶回来接我，见我第一句是瘦了，第二句是你妈让你多穿点。回德江的面包车很颠，我靠着车窗睡着，醒来的时候看见山，一排一排的，黑乎乎的。那时候我就知道到家了。",
+   "precision": "DAY",
+   "start": "2020-01-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "雀跃",
+    "近乡情怯"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-036",
+   "event_id": "BIO-EVT-UNI-038",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "爷爷收回柜子的拜年糖",
+   "summary": "疫情那个春节，家里第一次没有走亲戚。",
+   "content": "爷爷本来把拜年用的糖和瓜子都装好了，后来又一袋袋收回柜子里，说今年不去了。饭桌上大家还是喝了点酒，我爸说明天可能走不成，厂里在催。我一边刷手机一边心发紧，学校的邮件还没来。电视里春晚还在放，可没几个人看，大家都在看手机。那个年过得很安静。",
+   "precision": "DAY",
+   "start": "2020-01-25",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 68,
+   "emotions": [
+    "不安",
+    "压抑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-037",
+   "event_id": "BIO-EVT-UNI-040",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "院坝边举着手机找信号",
+   "summary": "学校说要上网课，我跑到院坝边找信号，爷爷以为我在玩手机。",
+   "content": "家里网络时好时坏，我举着手机在院坝边转了好几圈，才找到能连上的位置。爷爷从灶房出来问我站外头做啥，我说上课，他说对着手机上课？我一下不知道怎么解释。那天我算了笔账：宿舍房租照付，人在老家，机票还不一定走得了。那是我第一次觉得，读书还要跟世界讲条件。",
+   "precision": "DAY",
+   "start": "2020-02-27",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "茫然",
+    "将信将疑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-038",
+   "event_id": "BIO-EVT-UNI-047",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "今天见到人了",
+   "summary": "网课那学期，我每天下楼走一圈，就为了看见活人。",
+   "content": "有一次在便利店门口碰见同班的山田，两个人都戴着口罩，愣了两秒才认出来。我们隔着两米聊了五分钟，聊的无非是课和打工，可我心里高兴了一整天。回宿舍我在日记里写：今天见到人了。写完自己都笑了，觉得这几个字很傻，也很真。",
+   "precision": "TERM",
+   "start": "2020-09-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "孤独",
+    "一点光"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-039",
+   "event_id": "BIO-EVT-UNI-051",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "低头的六十秒",
+   "summary": "地震十周年默哀，我跟着低头，忽然听懂了一点这座城市的沉默。",
+   "content": "校园广播响起的时候是下午两点四十六分，所有人停下手里的东西。我站在图书馆门口，跟着低头。默哀结束后一个日本同学跟我说，那年她还在上小学，家里的墙裂了。我不知道该接什么话，只能说「现在还好吗」，她笑了笑说「大丈夫」。那三个字在我心里份量不一样了。",
+   "precision": "DAY",
+   "start": "2021-03-11",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "肃穆",
+    "距离感"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-040",
+   "event_id": "BIO-EVT-UNI-054",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "空场馆里的火炬",
+   "summary": "东京奥运开幕，场馆空得能听见回声，我却有点想哭。",
+   "content": "窗外没有欢呼声，只有救护车偶尔开过。我一边看直播一边跟他发消息，他说你们那不是在办奥运吗怎么没声，我说就是没声。看到火炬点亮那一刻，我居然有点想哭，自己也说不清为什么。也许是因为那一年所有的事都太安静了，突然有一件热闹的事，哪怕空着，也算热闹。",
+   "precision": "DAY",
+   "start": "2021-07-23",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "唏嘘",
+    "莫名自豪"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-041",
+   "event_id": "BIO-EVT-UNI-064",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "榻榻米上的那晚",
+   "summary": "研究室合宿，一个不爱说话的男生说他也小时候不爱读书。",
+   "content": "白天讲研究，晚上烤肉，我被灌了两杯酒。有个平时很少说话的日本男生坐过来，说他小时候也不爱读书，是靠漫画才慢慢看进去的。我当时高兴得又喝了一杯。回房躺在榻榻米上，房梁很高，我在黑暗里想，原来不爱读书的人不分国家，我的题目没那么小。",
+   "precision": "RANGE",
+   "start": "2022-08-11",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "放松",
+    "被理解"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-042",
+   "event_id": "BIO-EVT-UNI-067",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "「那可能得自己开公司」",
+   "summary": "内定者恳谈会上，有人开玩笑说想做出真东西就得自己开公司。",
+   "content": "散场后一个叫森川的男生问我以后想做什么，我说想做让人真的会用的东西。他笑了一下说，那可能得自己开公司。他是开玩笑的，我却愣了一下。回去的地铁上我一直在想这句话。那时候我以为自己会安安稳稳上班，现在想想，那句话种得挺深。",
+   "precision": "DAY",
+   "start": "2023-02-12",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "好奇",
+    "被点了一下"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-043",
+   "event_id": "BIO-EVT-UNI-073",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "他说你还记得",
+   "summary": "毕业前最后一个春天，我又去了上野，樱花和三年前一样。",
+   "content": "我在同一个角落坐下，给墨辞烟打视频，让他看花。他说你那年也拍过，我说你还记得。我们沉默了一会儿，我说我七月交论文，九月就毕业了，他说那挺好。风把花瓣吹到我的鞋面上，这次我没有拂掉。四年前我舍不得拂，四年后我舍不得动。",
+   "precision": "DAY",
+   "start": "2023-03-28",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "平静",
+    "怀旧",
+    "被记得"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-044",
+   "event_id": "BIO-EVT-UNI-004",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "作为「一户之主」签字",
+   "summary": "区役所填表，我在「世带主」那一栏写了自己的名字。",
+   "content": "窗口的人问我住址怎么念，我答不上来，把宿舍名写在便签上递过去。填到「世带主」的时候我犹豫了很久，最后写了自己的名字。那是我第一次在正式文件上作为一户之主签字，写完发现那三个字特别端正。办完保险，人家说看病只付三成，我当时觉得这个国家把很多事都写在了明面上。",
+   "precision": "DAY",
+   "start": "2019-10-04",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 52,
+   "emotions": [
+    "局促",
+    "新鲜"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-045",
+   "event_id": "BIO-EVT-UNI-010",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "贴在冰箱上的那张纸",
+   "summary": "垃圾分类被阿姨纠正，她送了我一张中文说明。",
+   "content": "我把塑料瓶和包装一起扔进可燃垃圾袋，被管理员阿姨叫住。她戴上手套，把我袋子里的东西一件件拿出来：瓶盖要拆，标签要撕，瓶子要洗。我站在旁边脸发烫，一直说对不起。最后她拍拍我说，记住就行，还给了我一张印着分类图的中文纸。那张纸我贴在冰箱上贴了四年。",
+   "precision": "DAY",
+   "start": "2019-10-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "窘迫",
+    "感激"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-046",
+   "event_id": "BIO-EVT-UNI-019",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "台上那十几秒",
+   "summary": "日语演讲课卡住的时候，我听见自己的心跳比说话声还大。",
+   "content": "我讲的是家乡的米豆腐，本来背得很熟，一紧张把「作り方」和「作りかた」弄混了。台下没人笑，老师轻轻提示了一个词，我才讲完。那十几秒像一年，我站在台上能听见自己的心跳。下课后老师说内容很好，下次别看稿。我把稿子重写了一遍，每个汉字都标上假名。",
+   "precision": "DAY",
+   "start": "2019-12-27",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 55,
+   "emotions": [
+    "窘迫",
+    "较劲"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-047",
+   "event_id": "BIO-EVT-UNI-026",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "贴在桌前的课程表",
+   "summary": "选方向那天，我在「媒体」和「数据」之间犹豫了三天。",
+   "content": "我去找指导老师谈，他说你数学不差，别怕。我怕的其实是日语跟不上讨论，但更怕一直做看得见底的事。选完课我把课程表贴在桌前，给墨辞烟发了一张，他回你这课表看着就累，我回累就累。贴那张表的时候我想，这是我第一次给自己选一条难走的路。",
+   "precision": "TERM",
+   "start": "2020-09-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "笃定",
+    "忐忑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-048",
+   "event_id": "BIO-EVT-UNI-025",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "烧了一晚上的胃",
+   "summary": "盂兰盆节一个人煮泡面，辣椒面撒多了。",
+   "content": "暑假宿舍安静下来，日本学生都回家了。我煮了一包泡面，把奶奶寄来的辣椒面撒了一点，觉得不够辣又撒了一点。吃完胃烧了一晚上。我给他发消息，他隔了两个小时才回，说在电脑城帮人装机。我本来想回「哦」，又删掉，改成「那你早点睡」。",
+   "precision": "DAY",
+   "start": "2020-08-15",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "冷清",
+    "想念"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-049",
+   "event_id": "BIO-EVT-UNI-029",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "两千日元的内存条",
+   "summary": "第一次去秋叶原，我买了根内存条，觉得自己精明得像捡了宝。",
+   "content": "我陪室友去买电脑配件，自己在二手软件店翻了两个小时。看中一台便宜的二手笔记本，最后没买，只买了根内存条。回宿舍装上，开机快了几秒，我把这几秒当成战利品讲给墨辞烟听。他笑我，我说你不懂，这叫会过日子。",
+   "precision": "DAY",
+   "start": "2019-11-24",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 48,
+   "emotions": [
+    "好奇",
+    "小得意"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-050",
+   "event_id": "BIO-EVT-UNI-023",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "「想做让人少走弯路的工具」",
+   "summary": "暑期集训最后一天，我第一次把想做的事说出口。",
+   "content": "我们三个人组队做了个能跑的小网页，演示时崩了一次，我重启了服务，第二次跑通了。结束后去吃拉面，聊起将来想做什么，我说想做让人少走弯路的工具。说完自己都觉得这太大。可那是第一次说出口，我记得拉面汤上浮着的油花，也记得说完之后脸有点热。",
+   "precision": "WEEK",
+   "start": "2021-08-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "充实",
+    "犹豫"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-051",
+   "event_id": "BIO-EVT-UNI-033",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "他喊我憨憨",
+   "summary": "平安夜在便利店上班，他发来一张窗外的灯。",
+   "content": "平安夜我排到晚班，店里放了一整晚圣诞歌，我给每个买蛋糕的人说圣诞快乐。凌晨下班街上还有成对的人。回宿舍拆开室友留的小蛋糕，手机里他发来一张照片，是他宿舍窗外的灯，配字「节日快乐，憨憨」。我正咬着塑料叉子，忽然就不觉得冷了。",
+   "precision": "DAY",
+   "start": "2019-12-24",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 52,
+   "emotions": [
+    "平静的孤单",
+    "被记挂"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-052",
+   "event_id": "BIO-EVT-UNI-034",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "初詣许的愿",
+   "summary": "跨年夜在浅草寺，我投了五日元，许了两个愿。",
+   "content": "人挤人地等到零点，钟声一响大家就鞠躬。我投了五日元，合掌的时候不知道许什么，最后默念家里平安，自己争气。抽签抽到「吉」，高兴了半天。回宿舍的地铁上空空的，我靠着车门打盹，醒来已经过了新年。那时候我以为新年会等我把事做完，后来才知道不会。",
+   "precision": "DAY",
+   "start": "2019-12-31",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 48,
+   "emotions": [
+    "安静",
+    "有点想家"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-053",
+   "event_id": "BIO-EVT-UNI-057",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "「可以往下走了」",
+   "summary": "中间发表之后，导师就说了六个字，我记了很久。",
+   "content": "我准备了两周，二十三页幻灯片，讲了二十五分钟。导师只问了两个问题：数据从哪来、怎么评估。我答得比上次稳。散会后他说可以往下走了。我在走廊里偷偷握了下拳。就这六个字，我等了半年。现在带团队我也常说这句话，因为它比夸奖有用。",
+   "precision": "DAY",
+   "start": "2022-01-14",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "紧张后的畅快",
+    "被认可"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-054",
+   "event_id": "BIO-EVT-UNI-062",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.work",
+   "title": "电梯镜面上的那张脸",
+   "summary": "终面出来，我把脸贴在电梯冰凉的镜面上。",
+   "content": "面试官问我五年后想成为什么样的人，我本来准备说成为独当一面的工程师，张口却说了想做一件自己能负责到底的事。他追问什么意思，我说不想只做别人定好的功能。出来时我觉得答得冒险，电梯里就把脸贴在镜面上。三天后收到内定邮件，我第一反应是：那句话没说错。",
+   "precision": "DAY",
+   "start": "2022-06-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "紧张",
+    "坦白",
+    "期待"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-055",
+   "event_id": "BIO-EVT-UNI-028",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.daily_life",
+   "title": "塞在窗缝里的浴巾",
+   "summary": "台风夜我把浴巾塞在窗缝里，听了一夜风。",
+   "content": "台风登陆前跑去超市，水、面包、泡面全空了，只剩几包海苔。我抱着两瓶运动饮料往回走，雨斜着打过来，伞骨一下就翻了。晚上风把窗户吹得哐哐响，我把浴巾塞在窗缝里，坐在床上听了一夜，想这房子会不会飞走。第二天楼下有树倒了，邻居在扫水，我也拿了把扫把下去。",
+   "precision": "DAY",
+   "start": "2020-09-06",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "紧张",
+    "庆幸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-056",
+   "event_id": "BIO-EVT-UNI-036",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "灶房梁上的腊肉",
+   "summary": "回到家那天，我坐在火铺边，觉得整个人都软了。",
+   "content": "家里杀了年猪，灶房的梁上挂着一排腊肉，油光光的。奶奶把我按在火铺边坐下，端来醪糟蛋，糖放得很多。爷爷问我日本冷不冷、吃不吃得惯，我说吃得惯，他说你嘴刁。晚上睡在自己从小睡的那张床上，被子上有晒过太阳的味道。那晚我睡得很沉。",
+   "precision": "DAY",
+   "start": "2020-01-11",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 70,
+   "emotions": [
+    "安心",
+    "温暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "40-150KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-057",
+   "event_id": "BIO-EVT-UNI-065",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.travel",
+   "title": "「还差一点」",
+   "summary": "台风打乱回家计划，我在日历上写了四个字。",
+   "content": "客服电话排了四十分钟队，最后决定不回，把钱留给论文和搬家。给奶奶打电话，她说钱要留着自己用。挂了以后我把脸埋进枕头。那天晚上我在日历上圈出毕业的日子，写了四个字：还差一点。写到一半笔没水了，我又换了一支。",
+   "precision": "DAY",
+   "start": "2022-09-20",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "烦",
+    "想家",
+    "咬牙"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-058",
+   "event_id": "BIO-EVT-UNI-069",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "交完论文站在校门口",
+   "summary": "论文交了，我却没想象中那么高兴。",
+   "content": "装订前我检查了七遍页眉页脚，还是发现目录页码错位，跑回便利店重新打印。交完出来我站在校门口，手机里他问交了吗，我说交了，他发了个鼓掌的表情。我笑了一下，忽然不知道该往哪走。考完的轻松只持续了一小会儿，剩下的是一种空。",
+   "precision": "DAY",
+   "start": "2023-07-10",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 72,
+   "emotions": [
+    "完成感",
+    "空"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "3000KM+",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-059",
+   "event_id": "BIO-EVT-UNI-074",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.education",
+   "title": "国际邮件上的日文邮票",
+   "summary": "高考完的第二十天，录取通知到了村口。",
+   "content": "那天我在屋后坡地帮奶奶摘辣椒，手上全是辣汁，邮递员骑摩托到村口喊我名字，说有国际邮件。我拆开看见「合格通知書」，站在路边看了三遍才敢信。妈妈在电话那头哭，爸爸只说了一个好。奶奶问我考上的是什么，我说日本的大学，她说不晓得是好还是不好。我说是好，她才笑。",
+   "precision": "DAY",
+   "start": "2019-06-26",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "狂喜",
+    "不敢信"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "1-3KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-UNI-060",
+   "event_id": "BIO-EVT-UNI-075",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.family",
+   "title": "油纸包着的腊肉",
+   "summary": "出国前一晚，爷爷把一块腊肉塞进我的箱子。",
+   "content": "出发前一晚我把两个箱子称了三遍。爷爷把一块腊肉用油纸包好塞进去，说外头的东西贵。奶奶在旁边说到了要打电话，不习惯就回来。我嘴上说知道。夜里躺在那张从小睡的床上，听见屋外有虫叫，忽然舍不得这个院坝。第二天出门时我没敢回头。",
+   "precision": "DAY",
+   "start": "2019-09-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "不舍",
+    "被托住"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "life_stage": "UNIVERSITY",
+   "reality_mode": "FICTIONAL_CANON"
+  }
+ ]
+}

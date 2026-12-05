@@ -1,0 +1,187 @@
+{
+ "schema_version": 1,
+ "record_kind": "HUMAN_MEMORY_DECAY_MODEL",
+ "subject": "沈心沫",
+ "purpose": "把人类记忆的空间/时间/情绪衰减写成可检索的显式模型：以家乡大顶组为记忆中心，向外随距离衰减；越久远越模糊；高情绪事件形成闪光灯记忆例外。",
+ "memory_center": {
+  "home": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+  "center_place_id": "BIO-PLC-001",
+  "center_coordinates": {
+   "lat": 28.045,
+   "lon": 107.905,
+   "fuzz_radius_km": 2.0
+  },
+  "perspective": "距离以她家院坝为原点测量；坐标只作模糊参考，禁止精确定位个人住宅。",
+  "coordinate_note": "坐标取贾村村大顶组一带约 28.045N/107.905E 的 ±2km 模糊区，仅用于距离带计算；不指认具体住宅，真实地理定位以用户/公开地图为准。与 places.json#coordinate_policy 一致。"
+ },
+ "distance_bands": [
+  {
+   "band": "0-1KM",
+   "range_km": [
+    0,
+    1
+   ],
+   "label": "家与村组核心",
+   "retention": 0.95,
+   "places": [
+    "自家木房/院坝/灶房/猪圈",
+    "爷爷奶奶的菜地",
+    "水井/洗衣处",
+    "村组小路",
+    "邻居家"
+   ],
+   "detail": "空间关系、气味、声音、家具摆放、固定日常都可重建；是记忆密度最高的一圈。",
+   "typical_memory": "灶膛里柴火噼啪响，奶奶在灶台前翻酸菜，锅盖一掀满屋都是酸香。"
+  },
+  {
+   "band": "1-3KM",
+   "range_km": [
+    1,
+    3
+   ],
+   "label": "贾村村范围",
+   "retention": 0.85,
+   "places": [
+    "村小/教学点",
+    "村委会",
+    "小卖部",
+    "河边/水渠",
+    "稻田与坡地",
+    "村口石桥",
+    "祖坟山"
+   ],
+   "detail": "能记住路线、季节变化和几件反复发生的事；具体日期常模糊。",
+   "typical_memory": "夏天放学沿着水渠走，鞋里全是沙，远远听见谁家电视在放动画片。"
+  },
+  {
+   "band": "3-10KM",
+   "range_km": [
+    3,
+    10
+   ],
+   "label": "复兴镇",
+   "retention": 0.65,
+   "places": [
+    "复兴中学",
+    "镇集市/赶场",
+    "镇卫生院",
+    "镇上的粉店",
+    "去镇上的盘山路"
+   ],
+   "detail": "记住主要地标、赶场日的拥挤和几件转折事件；店铺和人名容易混。",
+   "typical_memory": "逢农历二、五、八赶场，背篓挤得转不过身，米粉摊的蒸汽糊住眼镜。"
+  },
+  {
+   "band": "10-40KM",
+   "range_km": [
+    10,
+    40
+   ],
+   "label": "德江县城",
+   "retention": 0.45,
+   "places": [
+    "德江县城",
+    "县医院",
+    "汽车站",
+    "高中报到点"
+   ],
+   "detail": "只记得几次大事（看病、升学、坐车），街道方向常搞混。",
+   "typical_memory": "她只记得县城车站很大，广播声混着喇叭声，爷爷把她的行李袋往肩上又提了提。"
+  },
+  {
+   "band": "40-150KM",
+   "range_km": [
+    40,
+    150
+   ],
+   "label": "铜仁市区/贵阳方向",
+   "retention": 0.3,
+   "places": [
+    "铜仁市区",
+    "铜仁站",
+    "贵阳"
+   ],
+   "detail": "碎片化：一个车站、一顿饭、一段高速；细节需外部记录补全。",
+   "typical_memory": "铜仁的夜里有好多灯，她在车窗上哈气画了个圈，圈里的灯变得毛茸茸的。"
+  },
+  {
+   "band": "150-3000KM",
+   "range_km": [
+    150,
+    3000
+   ],
+   "label": "省外（父母务工地/中国其他城市）",
+   "retention": 0.2,
+   "places": [
+    "广东佛山",
+    "父母租住的城中村",
+    "其他旅行城市"
+   ],
+   "detail": "多数来自电话、照片和父母转述，第二手记忆，常只有几个画面。",
+   "typical_memory": "爸爸视频里把手机举高，让她看佛山的楼，说‘你看，楼比山还高’，她只记得天花板在晃。"
+  },
+  {
+   "band": "3000KM+",
+   "range_km": [
+    3000,
+    20000
+   ],
+   "label": "日本/海外",
+   "retention": 0.15,
+   "places": [
+    "东京",
+    "御茶水女子大学",
+    "日本旅行地"
+   ],
+   "detail": "近五年记忆较新，但空间细节依赖手机照片与文字记录；越早期越模糊。",
+   "typical_memory": "第一次在东京换乘，她盯着线路图看了很久，站台的风把外套吹得贴在身上。"
+  }
+ ],
+ "time_decay": {
+  "rule": "以 2026-12-01 为现在；事件越久远，细节保留率越低。",
+  "bands": [
+   {
+    "age_of_memory_years": "0-3",
+    "retention": 0.95
+   },
+   {
+    "age_of_memory_years": "3-8",
+    "retention": 0.8
+   },
+   {
+    "age_of_memory_years": "8-15",
+    "retention": 0.6
+   },
+   {
+    "age_of_memory_years": "15-25",
+    "retention": 0.4
+   }
+  ],
+  "flashbulb_exception": "高情绪强度（≥0.8）事件在时间衰减上提升 0.25，但细节可能被反复讲述改写，需标记复述来源。",
+  "repetition_bonus": "重复发生的惯例（过年、赶场、农忙）由程序记忆补足，能重建流程但单次场景模糊。"
+ },
+ "salience_weighting": {
+  "first_time": 0.15,
+  "emotion_intensity": 0.3,
+  "social_importance": 0.2,
+  "repetition": 0.15,
+  "sensory_richness": 0.2,
+  "note": "salience 是 0-1 的最终记忆突出度，由上述因素加权，不机械求和。"
+ },
+ "retrieval_formula": {
+  "score": "salience * distance_factor * time_factor * (1 + 0.3*emotion_intensity)",
+  "distance_factor": "取事件发生地所在 distance_band 的 retention",
+  "time_factor": "取事件距今时间段的 retention；flashbulb 事件 +0.25",
+  "top_k": 12,
+  "explain": "每次召回必须同时返回：事件时间精度、地点距离带、记忆清晰度 clarity、视角（亲历/听说/转述）、不确定项。"
+ },
+ "memory_quality_rules": [
+  "近处（0-3km）可写具体空间、气味、声音、对话；远处只写碎片与印象，不编造精细空间。",
+  "5 岁前记忆以片段、感官和照料者转述为主，不写成连续叙事。",
+  "越久远的事件越应出现『记得/不太记得/听他们说过』的区分。",
+  "同一事件允许不同版本并存（本人记忆 vs 家人转述），不强行合并。",
+  "模糊地名必须带明确不确定性（『某座山』『好像叫……』），不得伪造精确地名。",
+  "UNKNOWN 是合法状态；不得为了完整性把未知写成事实。"
+ ],
+ "formatting_note": "位置只在地方层级可模糊定位；家庭住址坐标仅作 ±2km 模糊区，不存精确门牌坐标。"
+}

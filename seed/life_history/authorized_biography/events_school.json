@@ -1,0 +1,7632 @@
+{
+ "events": [
+  {
+   "event_id": "BIO-EVT-SCH-001",
+   "title": "开学报到，编进一年级(1)班",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-09-01",
+    "end": null
+   },
+   "time_label": "一年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "爷爷牵着她的手去梅子小学报到，她编进一年级(1)班，教室里摆着二十几张旧木桌。",
+   "details": "报到那天太阳很大，土坝子上停着几辆自行车。爷爷用蓝布口袋装着被褥和搪瓷缸，蹲在教室门口跟李国芬老师说话，说她爸妈在广东，家里就两个老人。李国芬点她的名字，她声音很小。教室里一股新扫过的灰尘味，墙上贴着拼音挂图。",
+   "salience": 0.69,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "新奇"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我记得爷爷的蓝布口袋上有泥点，他把我往李老师面前轻轻一推，说'这娃听话'。"
+   },
+   "sensory": {
+    "visual": "土坝子、旧木桌、拼音挂图",
+    "sound": "蝉叫、家长说话",
+    "smell": "灰尘和粉笔味",
+    "touch": "爷爷手心的茧"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-002",
+   "title": "按个子排座位，坐第一排靠窗",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2007-09-05",
+    "end": null
+   },
+   "time_label": "一年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-032"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "按高矮排队排座，她坐在第一排靠窗，同桌是王浩。",
+   "details": "李国芬让全班在土坝子按高矮站成两排，一个一个往教室里塞。她个子小，被塞到第一排靠窗。王浩比她高半个头，却偏要坐第一排，被李老师按回去，最后还是坐到了她旁边。窗子关不严，风一吹就哐当响。",
+   "salience": 0.58,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "好奇",
+     "拘束"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我坐第一排，黑板右上角那道裂缝看得清清楚楚，王浩一坐下就把书包扔在桌肚里，砰一声。"
+   },
+   "sensory": {
+    "visual": "关不严的木窗",
+    "sound": "窗子哐当",
+    "smell": "木头桌子味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-003",
+   "title": "选班干部，举手想当班长没选上",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2007-09-14",
+    "end": null
+   },
+   "time_label": "一年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-033"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "班里选班长，她举手想当，最后罗梅当了班长，她只当上小组长。",
+   "details": "李国芬问谁想当班长，她把手举得笔直，还站起来。最后大家喊罗梅的名字，因为罗梅在学前班就认识所有人。她当上了第三组小组长，负责收发作业。放学路上她一句话不说，爷爷问她怎么了，她说'小组长也是干部'。",
+   "salience": 0.61,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "不服气",
+     "委屈"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我没当上班长，回家把小组长三个字写在作业本封面上，写得很大。"
+   },
+   "sensory": {
+    "visual": "罗梅站起来时辫子甩了一下",
+    "sound": "全班喊名字",
+    "emotion": "不服气"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-004",
+   "title": "第一次学拼音，把'b'写成'd'",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-10-11",
+    "end": null
+   },
+   "time_label": "一年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "李国芬教声母，她把'b'和'd'写反，被留在教室里重写一页。",
+   "details": "李国芬在黑板上画四线三格，教'b p m f'，一边教一边走到座位间逐个看。走到她这儿停住，用手指点了点本子上的'b'，说方向反了。放学后她被留下重写，爷爷在土坝子上等到天快黑。李国芬最后在她本子上画了一个红勾。",
+   "salience": 0.63,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "懊恼",
+     "认真"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我记得铅笔芯是HB的，写重了会断，李老师站在旁边说'慢点，手抬高些'。"
+   },
+   "sensory": {
+    "visual": "四线三格、红勾",
+    "sound": "教室里翻本子的声音",
+    "touch": "铅笔的涩"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-005",
+   "title": "第一次听写，得了92分",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2007-11-06",
+    "end": null
+   },
+   "time_label": "一年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "第一次拼音听写，她写错两个，得了92分，李国芬在本子上写'很好'。",
+   "details": "那天早上李国芬发了新本子，报十个拼音词。她写到第七个时手抖了一下，把'雨'的拼音写成了'yi'。发下来是92分，本子上用红笔写了'很好'两个字。她把本子举给同桌王浩看，王浩的是68分，撇嘴说'我晓得我晓得'。",
+   "salience": 0.62,
+   "importance": 60,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "得意",
+     "紧张"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "92分那张纸我折了三折，带回家给奶奶看，奶奶不识字，只摸我的头。"
+   },
+   "sensory": {
+    "visual": "红笔写的'很好'",
+    "sound": "报词语的声音",
+    "smell": "新本子的纸味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-006",
+   "title": "算术课用苞谷子数数",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2007-12-04",
+    "end": null
+   },
+   "time_label": "一年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "张德昭教十以内加减法，让每个人从家里带一把苞谷子当学具。",
+   "details": "她从家里撮了一小袋苞谷子带去学校，用橡皮筋扎住袋口。张德昭在黑板上写'7+5'，让大家摆。她摆得太快，提前算了下一题，被叫起来说答案，说对了。张德昭用竹教鞭敲了敲黑板边，说'这个娃脑壳快'。",
+   "salience": 0.6,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "专注",
+     "骄傲"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "苞谷子在桌肚里滚得到处都是，下课我趴在地上捡，捡了满满一裤兜。"
+   },
+   "sensory": {
+    "visual": "金黄苞谷子",
+    "sound": "竹教鞭敲黑板",
+    "touch": "苞谷子硌手"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-007",
+   "title": "教室生火盆，手上长冻疮",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2008-01-08",
+    "end": null
+   },
+   "time_label": "一年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "冬天教室没有取暖，老师用旧铁盆烧炭，她的手背长了冻疮。",
+   "details": "那年冬天格外冷，教室里靠墙放了一个豁了口的铁盆，烧的是学生从家里带来的木炭。烟大，靠窗的同学老咳嗽。她的手背冻得又红又亮，写字握不住笔。奶奶用辣椒秆煮水给她烫手，说烫一冬天就好了。",
+   "salience": 0.55,
+   "importance": 45,
+   "clarity": "VAGUE",
+   "emotional_context": {
+    "emotions": [
+     "难受",
+     "麻木"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我记得火盆边的同学轮流烤手，谁烤久了会被后面的人推。"
+   },
+   "sensory": {
+    "visual": "铁盆里的红炭",
+    "sound": "柴火爆响、咳嗽声",
+    "smell": "炭烟味",
+    "touch": "手背的胀痛"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-008",
+   "title": "雨天走泥路摔进沟里",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-03-12",
+    "end": null
+   },
+   "time_label": "一年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-062",
+   "place_label": "上学的山路",
+   "summary": "下了一夜雨，上学路上她滑进水沟，书包泡了泥，墨辞烟把她拉上来。",
+   "details": "从大顶组到梅子小学是一条土路，下雨后全是烂泥。她穿解放鞋，一脚踩滑，整个人坐进路边的水沟里，书包里的语文书泡了泥。墨辞烟走在后面，扔了根树枝过来拉她，两人都滑了一身泥，到学校被李国芬笑着骂。",
+   "salience": 0.65,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "狼狈",
+     "委屈",
+     "暖"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我坐在泥水里，第一反应不是哭，是看书包。阿墨说'你哭哪样，书晒得干'。"
+   },
+   "sensory": {
+    "visual": "黄泥水、泡烂的书角",
+    "sound": "雨点打树叶",
+    "smell": "泥腥味",
+    "touch": "冰凉的湿裤子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-009",
+   "title": "带饭：搪瓷缸蒸在食堂大锅里",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-04-08",
+    "end": null
+   },
+   "time_label": "一年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "学校没有食堂，学生自己带米和菜，用搪瓷缸装好放进大锅蒸。",
+   "details": "她每天带的是一只掉了瓷的白搪瓷缸，里面放米、一撮酸菜、几片腊肉。早上把缸子交给厨房的阿姨，中午下课去领，缸子烫得拿不住。有的同学只带白饭，她就扒两块腊肉过去。饭盒盖上用钉子刻着她的名字。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "期待",
+     "满足"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我记得掀开锅盖那一股混着几十个饭盒的味道，腊肉香压过一切。"
+   },
+   "sensory": {
+    "visual": "掉了瓷的白缸子、大蒸锅",
+    "sound": "下课铃、饭盒碰撞",
+    "smell": "腊肉和酸菜",
+    "taste": "带着竹筒味的米饭"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-010",
+   "title": "上课讲话被罚站墙角",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2008-05-13",
+    "end": null
+   },
+   "time_label": "一年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-032"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "她和王浩上课偷偷比谁折的纸飞机飞得远，被李国芬罚站到教室后墙角。",
+   "details": "王浩从本子上撕纸折飞机，她也折了一架。两人在桌肚底下比，飞机一下飞到了讲台边。李国芬捡起来看了一眼，没扔，只让她俩站到后墙角。站了一节课，她背贴着墙，看着全班的后脑勺，脚都站麻了。",
+   "salience": 0.61,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "羞",
+     "不服气"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "站到后面我才发现，从那个角度看，黑板上的字是反的。"
+   },
+   "sensory": {
+    "visual": "墙角的扫帚、地上的粉笔头",
+    "sound": "同学念课文",
+    "touch": "发麻的小腿"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-011",
+   "title": "第一次春游，去后山野炊",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-04-18",
+    "end": null
+   },
+   "time_label": "一年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-037",
+   "place_label": "后山",
+   "summary": "李国芬带全班去后山野炊，男生背锅，女生背菜，她分到一小袋米。",
+   "details": "走了半个多小时到后山一片松林，李国芬划了地方，男生搬石头垒灶，女生洗菜。她分到的那袋米洒了一半在草里，田小满帮她捡。煮出来的饭夹生，李国芬自己先吃了一口，说'熟了的'。下午捡松果，她装了满满一书包。",
+   "salience": 0.7,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "饿"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "饭是夹生的，但我记得特别香，因为里面掺了别人家的腊肠。"
+   },
+   "sensory": {
+    "visual": "松林、石头灶、冒烟的锅",
+    "sound": "松针响、笑声",
+    "smell": "柴烟和松脂",
+    "taste": "夹生饭"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-012",
+   "title": "第一次六一文艺汇演，穿白衬衫合唱",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-05-30",
+    "end": null
+   },
+   "time_label": "一年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-033",
+    "BIO-PER-SOC-007"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "六一文艺汇演，她参加全班合唱《让我们荡起双桨》，穿借来的白衬衫。",
+   "details": "周礼慧提前两周来排练，教他们分声部。她的白衬衫是邻居家姐姐穿旧的，领子有点黄，奶奶用皂角搓了半夜。演出那天土坝子上搭了块红布，家长站在外围看。她站在第二排最边上，唱错了一句，偷偷看周老师的脸色。",
+   "salience": 0.68,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "兴奋"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "红布被风吹得鼓起来，我张嘴唱，声音被前面的人盖住，只听见自己的心跳。"
+   },
+   "sensory": {
+    "visual": "红布、白衬衫、土坝子",
+    "sound": "电子琴、跑调的合唱",
+    "smell": "汗味和太阳晒热的土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-013",
+   "title": "入队仪式，戴上红领巾",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-05-30",
+    "end": null
+   },
+   "time_label": "一年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-001",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "六一当天举行入队仪式，王正邦校长亲手给她系上红领巾。",
+   "details": "入队仪式在汇演前面。全体在土坝子站成一排，高年级学生捧着红领巾过来。王校长讲话，说红领巾是红旗的一角。给她系红领巾的是五年级的一个姐姐，系得太紧，她一整天气都喘不匀。放学回家照了三回镜子。",
+   "salience": 0.74,
+   "importance": 75,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "自豪",
+     "神圣"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "红领巾是的确良的，有点硬，我睡觉前把它叠成方块压在枕头下。"
+   },
+   "sensory": {
+    "visual": "一片红领巾",
+    "sound": "队歌、校长讲话",
+    "smell": "新布的味道",
+    "touch": "脖子上的勒感"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-014",
+   "title": "期末考了双百，奶奶杀了只鸡",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-07-04",
+    "end": null
+   },
+   "time_label": "一年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "一年级期末她语文98、数学100，奶奶杀了下蛋的母鸡给她补。",
+   "details": "成绩单发下来是两张红纸，李国芬在'家长意见'栏替爷爷奶奶签了字。她一路跑回家，成绩单攥出汗。奶奶正在灶房烧火，听完把火钳一放，去鸡圈抓了只母鸡。那只鸡第二天就不下蛋了，爷爷嘴上说可惜，筷子夹得最快。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "满足"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "鸡汤上面浮着黄亮亮的油，我喝了两碗，觉得读书真的能换鸡吃。"
+   },
+   "sensory": {
+    "visual": "红纸成绩单、灶房蒸汽",
+    "sound": "鸡叫、柴火",
+    "smell": "鸡汤",
+    "taste": "鸡汤泡饭"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-015",
+   "title": "二年级开学，教室搬到楼上",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2008-09-01",
+    "end": null
+   },
+   "time_label": "二年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "升二年级，教室从一楼搬到二楼，她第一次坐在有水泥地的教室里。",
+   "details": "梅子小学是两层砖楼，一楼是学前班和一年级，二年级上二楼。楼梯窄，木扶手被摸得发亮。新教室后墙有一块黑板报，是上一个班留下的'欢迎新同学'。她抢到了靠窗第三排，能看见操场边那棵老槐树。",
+   "salience": 0.58,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "长大感",
+     "得意"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "上楼那天我特意走了两遍楼梯，觉得二年级就是不一样了。"
+   },
+   "sensory": {
+    "visual": "水泥地、木扶手、老槐树",
+    "sound": "脚步在楼梯上的回声",
+    "smell": "石灰墙味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-016",
+   "title": "当上学习委员，负责收作业",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2008-09-08",
+    "end": null
+   },
+   "time_label": "二年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-033"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "二年级改选班干部，她当上学习委员，每天早读前收一摞作业本。",
+   "details": "李国芬说学习委员要看成绩也要看责任心。她每天早读前一组一组收本子，谁没交就在小本子上记一笔。有男生不交，她追到操场去要，被推了一把也不哭，回来把名字记上。罗梅当文娱委员，两人常一起抱本子去办公室。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "认真",
+     "得意"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "抱本子去办公室那条走廊我走了整整一年，本子摞到下巴，得侧着头看路。"
+   },
+   "sensory": {
+    "visual": "一摞作业本、办公室门",
+    "sound": "早读声",
+    "smell": "油印纸味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-017",
+   "title": "背九九乘法表，背到'七八五十六'卡住",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2008-12-02",
+    "end": null
+   },
+   "time_label": "二年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "张德昭要求一周背完乘法表，她背到'七八五十六'总卡住，被留下单独背。",
+   "details": "张德昭把乘法表抄在黑板上，用竹教鞭点着全班齐背。她前面都顺，一到'七八五十六'就断。放学被留下，站在黑板前背了十几遍。张德昭没骂，只把教鞭搁下，说'你脑壳里想的是七加八，不是七乘八'。",
+   "salience": 0.59,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "着急",
+     "专注"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天回家吃饭，我一边扒饭一边背，奶奶以为我魔怔了。"
+   },
+   "sensory": {
+    "visual": "黑板上密密麻麻的乘法表",
+    "sound": "齐背的声音",
+    "touch": "教鞭点黑板的哒哒声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-018",
+   "title": "冬季运动会，六十米跑了第三",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2008-11-20",
+    "end": null
+   },
+   "time_label": "二年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-006",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "学校开冬季运动会，她跑六十米得第三名，奖品是一支圆珠笔。",
+   "details": "土坝子划出四条跑道，用石灰粉撒的线。安明礼吹哨，她穿着解放鞋跑，跑到一半鞋掉了一只，光着一只脚冲到终点。田小满在边上喊得比她还响。第三名的奖品是一支蓝色圆珠笔，她舍不得用，揣在铅笔盒里。",
+   "salience": 0.65,
+   "importance": 60,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "奋力"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "脚底板踩在冻硬的土上，疼得发麻，可我顾不上，只看见前面两个人的背影。"
+   },
+   "sensory": {
+    "visual": "石灰跑道、掉在后面的解放鞋",
+    "sound": "哨声、加油声",
+    "touch": "冻硬的土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-019",
+   "title": "农忙假，回家帮爷爷收稻",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2008-09-22",
+    "end": null
+   },
+   "time_label": "二年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "学校放农忙假，她跟着爷爷下田收稻，第一次学会用镰刀。",
+   "details": "九月稻子黄，学校放五天农忙假。她跟在爷爷后面割稻，镰刀拿反了两次，被爷爷笑着纠正。田里有蚂蟥，她跳上田埂不敢下。爷爷说'你读书的手，莫糟蹋了'，让她去捆稻把。中午在田边吃冷饭，配酸辣椒。",
+   "salience": 0.61,
+   "importance": 52,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "怕"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "蚂蟥叮在小腿上，软软的，我拍了好久才拍掉，晚上还觉得它在爬。"
+   },
+   "sensory": {
+    "visual": "金黄稻田、水里的蚂蟥",
+    "sound": "镰刀割稻的沙沙声",
+    "smell": "稻秆和汗味",
+    "touch": "镰刀柄的毛刺"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-020",
+   "title": "和墨辞烟一起走山路上学",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-09-10",
+    "end": null
+   },
+   "time_label": "二年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-062",
+   "place_label": "上学的山路",
+   "summary": "二年级起她、墨辞烟和田小满三个人固定结伴走山路上学，路上要走四十分钟。",
+   "details": "三个人约在村口石桥碰头，谁起晚了另外两个就在桥头喊名字。路是碎石土路，要过两道坡、一条水渠。墨辞烟走最前面，用竹棍打草惊蛇；田小满走最后，负责喊她快点。下雨天三个人挤一把伞，到学校半边身子都湿。",
+   "salience": 0.67,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "安心",
+     "日常"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "阿墨走在前面，竹棍在草上刷刷响，我踩着他的脚印走，省力。"
+   },
+   "sensory": {
+    "visual": "晨雾里的山路、三个书包",
+    "sound": "竹棍打草、田小满喊人",
+    "smell": "露水和青草",
+    "touch": "湿鞋"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-021",
+   "title": "他帮她拎饭盒，被同学起哄",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2008-10-16",
+    "end": null
+   },
+   "time_label": "二年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-032"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "她的搪瓷缸太烫，墨辞烟替她拎到蒸锅边，被王浩起哄说'阿墨是你家哪个人'。",
+   "details": "中午下课，她端搪瓷缸烫得直换手。墨辞烟从后面伸手把缸子接过去，直接送到厨房口。王浩拖着嗓子喊了一句，几个男生跟着笑。她脸一下红了，追着王浩要打，墨辞烟站在原地，把缸子搁在锅盖上就走了。",
+   "salience": 0.65,
+   "importance": 60,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "心跳"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我追王浩追到操场，回头看见阿墨已经排到队伍里了，背影好像什么都没发生。"
+   },
+   "sensory": {
+    "visual": "冒热气的蒸锅、他的背影",
+    "sound": "起哄声",
+    "smell": "饭香",
+    "touch": "烫手的缸子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-022",
+   "title": "他用竹竿打李子，她在树下捡",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2009-06-10",
+    "end": null
+   },
+   "time_label": "二年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-037",
+   "place_label": "后山",
+   "summary": "放学路上墨辞烟用竹竿打路边李子树，她在树下兜着衣服捡，被主人家追。",
+   "details": "路边那棵李子树是村里王奶奶家的，青李子又酸又硬。墨辞烟爬上去用竹竿敲，她和田小满在下面扯着衣襟接。接了小半兜，王奶奶从坡上骂下来，三个人抱着李子就跑，跑过水渠才敢停。李子酸得她牙倒。",
+   "salience": 0.64,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "刺激",
+     "开心"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "跑的时候李子从衣襟里往下掉，滚进草丛，我舍不得，蹲回去捡，被田小满拖着走。"
+   },
+   "sensory": {
+    "visual": "青李子、追来的王奶奶",
+    "sound": "竹竿敲树枝、骂声",
+    "taste": "酸倒牙",
+    "smell": "李子树叶"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-023",
+   "title": "三年级开英语课，领到第一本英语书",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-09-07",
+    "end": null
+   },
+   "time_label": "三年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-005"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "三年级开始有英语课，新来的杨秀琴老师发下第一本英语课本，封面是彩色的。",
+   "details": "英语书是开学第三天才到的，一捆一捆码在办公室。杨秀琴抱着书进教室时，全班都伸长了脖子。封面上印着大写的ABC和几个外国小孩。她翻到第一页，什么也看不懂，只觉得字母长得像拼音又不是拼音。",
+   "salience": 0.63,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "新奇",
+     "忐忑"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我把英语书和语文书分开包，用旧挂历纸做了个书皮。"
+   },
+   "sensory": {
+    "visual": "彩色封面、挂历纸书皮",
+    "sound": "翻书声",
+    "smell": "新书油墨味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-024",
+   "title": "学唱字母歌，第一次觉得英语好听",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2009-09-15",
+    "end": null
+   },
+   "time_label": "三年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-005"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "杨秀琴用录音机放字母歌，教全班一句一句跟唱，她第一次觉得英语好听。",
+   "details": "杨老师把银灰色录音机放在讲台上，按下播放键，磁带先沙沙响了两秒，然后响起'ABCDEFG'。全班跟着念，念得七零八落。杨老师一遍遍倒带，谁念对了就在本子上画一颗星星。她那节课得了三颗星。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "好奇"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "录音机里的声音和杨老师的声音不一样，一个像从盒子里出来的，一个就在我面前。"
+   },
+   "sensory": {
+    "visual": "银灰录音机、转动的磁带",
+    "sound": "字母歌、倒带声",
+    "smell": "磁带塑料味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-025",
+   "title": "作文《我的奶奶》被念给全班听",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-11-19",
+    "end": null
+   },
+   "time_label": "三年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "她写《我的奶奶》，李国芬用红笔在好句子下画波浪线，念给全班听。",
+   "details": "作文写奶奶在灶台前翻酸菜，写她手上的裂口，写冬天奶奶把她的脚抱在怀里焐。李国芬念的时候，教室里很安静，念到'奶奶的手像树皮，可是摸我的头很轻'时停了一下。放学后罗梅跑来说要借她的作文看。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "害羞",
+     "骄傲"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "李老师念到一半我低着头，耳朵发烫，又忍不住偷看同学的表情。"
+   },
+   "sensory": {
+    "visual": "红笔波浪线、作文本",
+    "sound": "李老师念作文的声音",
+    "smell": "酸菜和柴火"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-026",
+   "title": "上课看小人书被没收，书在办公室躺了一学期",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2009-12-10",
+    "end": null
+   },
+   "time_label": "三年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "她上课偷偷看借来的小人书《三国演义》，被李国芬没收，期末才还。",
+   "details": "书是从田小满表哥那里借的，封面掉了，用报纸包着。她夹在语文书里看，看到'三英战吕布'那页太入神，李国芬走到桌边都没发现。书被收走，她心疼的不是书，是怕表哥要赔。期末李国芬把书还给她，说'放假再看'。",
+   "salience": 0.58,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "心虚",
+     "惦记"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "办公室窗台上那本书放了整整一学期，我每天路过都要瞟一眼，看有没有被雨打湿。"
+   },
+   "sensory": {
+    "visual": "报纸包的书皮、办公室窗台",
+    "sound": "上课声",
+    "smell": "旧纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-027",
+   "title": "三年级运动会八百米，跑到最后没哭",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2009-11-26",
+    "end": null
+   },
+   "time_label": "三年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-006",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "三年级校运会她第一次跑八百米，最后一圈腿发软，还是跑完了。",
+   "details": "八百米要绕土坝子四圈。前三圈她跟在第三名后面，最后一圈腿像灌了铅，眼前发白。安明礼在边上吹哨喊'莫停'。她跑过终点直接坐在地上，田小满把她的头按低，说'莫马上坐下'。最后是第四名。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "难受",
+     "不甘"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我听见自己的心跳在耳朵里咚咚响，田小满的手按在我后颈上，凉凉的。"
+   },
+   "sensory": {
+    "visual": "土坝子上的白线、发白的太阳",
+    "sound": "哨声、自己的喘气",
+    "touch": "发软的腿"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-028",
+   "title": "值日生冬天提前到校生炉子",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2009-12-22",
+    "end": null
+   },
+   "time_label": "三年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-SOC-032"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "轮到她值日，天不亮就要到教室生火盆，手被炭灰染黑。",
+   "details": "值日表贴在门后，她和王浩一组。那天她六点出门，天还是黑的，爷爷打手电送她到村口。到教室里用废作业本引火，炭不肯着，烟熏得她直流泪。王浩一边咳嗽一边吹，火终于红了。同学们进门时教室已经暖了。",
+   "salience": 0.58,
+   "importance": 48,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "辛苦",
+     "自豪"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在火盆前蹲了十几分钟，脸被烤得发烫，后背还是凉的。"
+   },
+   "sensory": {
+    "visual": "黑暗的教室、红起来的炭",
+    "sound": "吹火声、咳嗽",
+    "smell": "炭烟、纸灰",
+    "touch": "烤热的脸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-029",
+   "title": "春天上山采蕨菜，被老师撞见",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2010-03-18",
+    "end": null
+   },
+   "time_label": "三年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-037",
+   "place_label": "后山",
+   "summary": "放学后她和田小满上山采蕨菜，背篓装满才回家，路上被张德昭骑车撞见。",
+   "details": "蕨菜长在坡上的阴湿处，蜷着像小拳头。两个人一路采一路掐，背篓装了大半。张德昭骑摩托车从镇上回来，停在坡脚喊：'作业做完没有？'她俩抱着背篓就跑，蕨菜掉了一路。晚上奶奶把蕨菜焯水炒腊肉。",
+   "salience": 0.58,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "慌"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "蕨菜的绒毛弄在手上痒，我抓了半天，奶奶说用草木灰搓一搓就好了。"
+   },
+   "sensory": {
+    "visual": "蜷成拳头的蕨菜、背篓",
+    "sound": "张老师摩托车的突突声",
+    "smell": "蕨菜的涩味",
+    "taste": "蕨菜炒腊肉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-030",
+   "title": "第一次主持六一节目",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-06-01",
+    "end": null
+   },
+   "time_label": "三年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-007",
+    "BIO-PER-SOC-033"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "六一她第一次当主持人，报幕时把'舞蹈'念成'武蹈'，被自己逗笑。",
+   "details": "李国芬让她和罗梅搭档主持，稿子是周礼慧用红笔改过的。她在家对着镜子练了三个晚上。上台那天风大，话筒有点漏电，她手心出汗。报幕念错了一个字，下面笑起来，她自己也笑了，反而没那么紧张了。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "开心"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我念错的时候往台下看了一眼，奶奶站在最后一排，正举着我的书包挡太阳。"
+   },
+   "sensory": {
+    "visual": "红布台、奶奶举着的书包",
+    "sound": "话筒的杂音、笑声",
+    "smell": "太阳晒热的红布"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-031",
+   "title": "九岁生日，数学考了第一个满分",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-05-20",
+    "end": null
+   },
+   "time_label": "三年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "九岁生日那天数学单元测验她考了100分，张德昭在卷子上画了个大勾。",
+   "details": "那天她不知道是生日，奶奶中午给她煮了两个鸡蛋，她才知道。下午数学卷子发下来，100分，是她第一次满分。张德昭在卷子右上角写'有进步'。她把卷子压在书包最底下，怕折了，回家给奶奶看时纸都皱了。",
+   "salience": 0.68,
+   "importance": 65,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "满足"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "两个鸡蛋我留了一个给阿墨，他说他不过生日，奶奶从来不给他煮。"
+   },
+   "sensory": {
+    "visual": "红勾、两个煮鸡蛋",
+    "sound": "下课铃",
+    "taste": "白煮蛋蘸盐"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-032",
+   "title": "拿到第一张三好学生奖状",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-07-02",
+    "end": null
+   },
+   "time_label": "三年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "期末表彰会她拿到第一张三好学生奖状，王校长用毛笔在奖状上写名字。",
+   "details": "奖状是硬纸的，上面印着烫金的字，王正邦用毛笔蘸墨在横线上写她的名字，墨还没干就递给她。她两只手捧着，一路没敢卷。回家爷爷拿米汤把奖状贴在堂屋土墙右边，说左边留给以后。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "自豪",
+     "郑重"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "奖状贴上去那天，我从门槛退到院坝中间看，觉得那面墙一下子不一样了。"
+   },
+   "sensory": {
+    "visual": "烫金字的奖状、土墙",
+    "sound": "表彰会的掌声",
+    "smell": "墨汁和米汤"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-033",
+   "title": "四年级换班主任，张德昭接手",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-09-01",
+    "end": null
+   },
+   "time_label": "四年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "四年级起班主任换成张德昭，李国芬只教到三年级，她在办公室门口红了眼眶。",
+   "details": "开学第一天李国芬站在教室门口，说自己以后不带这个班了。张德昭抱着教案进来，先把竹教鞭放在讲台上。她一下没忍住，趴桌上哭了。李国芬进来摸摸她的头，说'你成绩好，我放心'。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "难过"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "李老师的手在我头上停了一下，我闻到她袖口的肥皂味，哭得更凶了。"
+   },
+   "sensory": {
+    "visual": "讲台上的竹教鞭、李老师转身的背影",
+    "sound": "教室里的安静",
+    "smell": "肥皂味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-034",
+   "title": "田应碧批作文'流水账'",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-10-14",
+    "end": null
+   },
+   "time_label": "四年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-004"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "田应碧在她的作文本上批了'流水账'三个字，让她重写一遍。",
+   "details": "那次作文写《放学路上》，她从头到尾写了先过桥、再上坡、再回家，田应碧用红笔在结尾画了个大叉，批'流水账，重写'。她不服气，重写时挑了雨天摔跤那一件写。第二天田应碧在班上念了重写后的那篇。",
+   "salience": 0.68,
+   "importance": 65,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "不服气",
+     "开窍"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我把'流水账'三个字看了一晚上，第一次知道写得多不等于写得好。"
+   },
+   "sensory": {
+    "visual": "红笔的大叉",
+    "sound": "田老师念作文",
+    "smell": "作文本的纸味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-035",
+   "title": "英语课听不懂'How are you'",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-10-28",
+    "end": null
+   },
+   "time_label": "四年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-005"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "杨秀琴问她'How are you'，她站起来半天没出声，全班等着。",
+   "details": "杨老师挨个问'How are you'，前桌答'Fine, thank you'，轮到她，她脑子里全是拼音。站了半分钟，杨老师放慢又教了一遍，她才跟着念出来。坐下时脸烧得厉害，同桌王浩小声说'我也听不懂'。",
+   "salience": 0.65,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "窘迫",
+     "着急"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那半分钟长得像一节课，我盯着杨老师手里的课本，上面画着一个笑脸。"
+   },
+   "sensory": {
+    "visual": "课本上的笑脸、杨老师的口型",
+    "sound": "同学的窃笑",
+    "touch": "出汗的手心"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-036",
+   "title": "四年级运动会八百米拿到第二",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2010-11-25",
+    "end": null
+   },
+   "time_label": "四年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-006",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "四年级校运会八百米她拿了第二名，奖品是一条毛巾。",
+   "details": "这次她学会了在最后一圈前留力。跑到最后一圈，她追上前面的罗梅，两个人并排冲线，安明礼看了秒表，判她第二。奖品是一条蓝条纹毛巾，她拿回家给奶奶洗脸用，奶奶说浪费。",
+   "salience": 0.61,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "痛快",
+     "累"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "冲线时我听见田小满在喊我的名字，破音了，特别难听，但我想笑。"
+   },
+   "sensory": {
+    "visual": "蓝条纹毛巾、终点线",
+    "sound": "破音的加油声",
+    "touch": "喉咙里的铁锈味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-037",
+   "title": "镇上抽考，她考了全镇第五",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-12-16",
+    "end": null
+   },
+   "time_label": "四年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "镇中心校组织抽考，梅子小学只有五个人上90分，她考了全镇第五。",
+   "details": "抽考卷子比平时的难，最后一题她没做完。张德昭骑车去镇上拿成绩，回来时在教室门口把成绩单拍在讲台上，说'我们学校出了一个全镇第五'。全班鼓掌，她坐在位子上没动，心里想的是那最后一道题。",
+   "salience": 0.68,
+   "importance": 65,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "意外",
+     "骄傲"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "张老师拍讲台的时候粉笔灰飞起来，落在他袖子上，他也没拍。"
+   },
+   "sensory": {
+    "visual": "飞起来的粉笔灰、成绩单",
+    "sound": "掌声",
+    "smell": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-038",
+   "title": "何小敏转学走了",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-03-11",
+    "end": null
+   },
+   "time_label": "四年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-031",
+    "BIO-PER-SOC-033"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "何小敏随母亲改嫁转学去德江县城，走前把画满小人书的作业本留给了她。",
+   "details": "何小敏的座位在第三组靠墙，那天来收拾东西，桌上只剩一个空墨水瓶。全班都知道她要走，没人说话。何小敏把一个作业本塞给她，背面画着十几个小人，其中一个扎马尾、背书包，旁边写着'小沫'。她把一块带香味的橡皮回赠给她。",
+   "salience": 0.7,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "难过",
+     "不舍"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那个本子我留到初中，纸都黄了。后来QQ上加到她，她说她在县城读得不好。"
+   },
+   "sensory": {
+    "visual": "空墨水瓶、画满小人的作业本",
+    "sound": "班主任念通知的声音",
+    "smell": "香味橡皮"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-039",
+   "title": "十岁生日，爷爷奶奶给她煮了两个蛋",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-05-20",
+    "end": null
+   },
+   "time_label": "四年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "十岁生日，爷爷奶奶给她煮了两个蛋，晚上爸妈从佛山打来电话。",
+   "details": "生日那天下着小雨，奶奶从坛子里夹出两枚咸鸭蛋，又煮了两个新鲜的。爷爷把猪圈后头那只鸡赶到一边，说十岁是大生日。晚上七点多，小卖部的公用电话有人喊她，是妈妈，背景里全是机器的声音，说给她寄了件衣服。",
+   "salience": 0.69,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "温暖",
+     "想哭"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "电话里妈妈问我想要什么，我说不要，其实我想说想她回来，没说。"
+   },
+   "sensory": {
+    "visual": "咸鸭蛋、小卖部电话",
+    "sound": "机器轰鸣的背景音",
+    "taste": "咸鸭蛋的沙"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-040",
+   "title": "春游去梅子坪看油菜花",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2011-04-15",
+    "end": null
+   },
+   "time_label": "四年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-007"
+   ],
+   "place_id": "BIO-PLC-003",
+   "place_label": "贾村村",
+   "summary": "学校组织春游去梅子坪看油菜花，周礼慧带了照相机给大家拍照。",
+   "details": "梅子坪的油菜花开成一大片，黄得晃眼。周礼慧带了台傻瓜相机，让全班站在田埂上合影，说洗出来给大家。她在田埂上滑了一跤，裤子上沾了黄泥。回程路上田小满编了个花环戴在她头上。",
+   "salience": 0.61,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "放松"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那张合影后来没洗出来，周老师说是胶卷曝光了，可我记得那天的黄。"
+   },
+   "sensory": {
+    "visual": "大片油菜花、傻瓜相机",
+    "sound": "蜜蜂嗡嗡、快门声",
+    "smell": "花粉和泥土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-041",
+   "title": "六一朗诵《我爱这土地》",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-06-01",
+    "end": null
+   },
+   "time_label": "四年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-033",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "六一汇演她和罗梅朗诵《我爱这土地》，念到'为什么我的眼里常含泪水'时声音抖了。",
+   "details": "稿子是李国芬挑的，她说这首诗适合她。两个人排练了一周，罗梅负责前半段。台上罗梅念得很稳，轮到她时风把稿纸吹翻了，她低头去找，再抬头声音就抖了。台下掌声响起来时她还没念完。",
+   "salience": 0.68,
+   "importance": 65,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "动情"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我不知道为什么抖，可能是风，也可能真的是那句'爱得深沉'。"
+   },
+   "sensory": {
+    "visual": "吹翻的稿纸、红布台",
+    "sound": "自己的声音发抖",
+    "smell": "下午的土腥味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-042",
+   "title": "暑假放牛割猪草",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2011-07-15",
+    "end": null
+   },
+   "time_label": "四年级暑假",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-037",
+   "place_label": "后山",
+   "summary": "暑假她帮爷爷奶奶放牛割猪草，墨辞烟和田小满也来，三个人在坡上写作业。",
+   "details": "牛拴在坡脚的草地上，三个人坐在树荫下写暑假作业。她把作业本摊在膝盖上，写一会儿就去看牛有没有跑。墨辞烟的字写得比她快，常把答案往她这边挪一挪。中午回家路上，每人背一背篓猪草。",
+   "salience": 0.58,
+   "importance": 48,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "悠闲",
+     "日常"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "草汁把手指染绿了，洗不掉，写作业时本子上都是绿印子。"
+   },
+   "sensory": {
+    "visual": "树荫、牛、三背篓猪草",
+    "sound": "蝉鸣、牛铃",
+    "smell": "青草汁",
+    "touch": "背篓的篾条"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-043",
+   "title": "五年级开学，村里传梅子小学要撤",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-09-05",
+    "end": null
+   },
+   "time_label": "五年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-001"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "开学第一周村里传开：镇上要把梅子小学撤并到中心校，五六年级先走。",
+   "details": "消息是赶场天从镇上带回来的。张德昭在班会上说'还没定，你们莫慌'，可他自己说话时一直捏着教鞭。她回家问爷爷，爷爷蹲在门槛上抽烟，说'撤了你就得走两个钟头去镇上读'。那几天教室里的气氛怪怪的。",
+   "salience": 0.68,
+   "importance": 65,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "不安",
+     "担心"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我第一次觉得学校会没有，像家里的老屋一样，说塌就塌。"
+   },
+   "sensory": {
+    "visual": "教室后墙的黑板报",
+    "sound": "班会上的沉默",
+    "smell": "爷爷的旱烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-044",
+   "title": "张德昭用三种解法讲一道应用题",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-10-20",
+    "end": null
+   },
+   "time_label": "五年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "张德昭用算术、方程、画图三种方法讲同一道工程应用题，她第一次觉得数学有意思。",
+   "details": "那道题是'甲队修路，乙队修路'，她按老师教的方法列式算错了。张德昭没让她坐下，在黑板上又画了个线段图，再列方程，最后说还有第三种。她把三种解法都抄在同一个本子上，画了格子分开。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "开窍",
+     "兴奋"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那页纸后来被我翻烂了。我第一次知道一个题可以从三个门进去。"
+   },
+   "sensory": {
+    "visual": "黑板上的线段图和方程",
+    "sound": "竹教鞭点黑板的哒哒声",
+    "smell": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-045",
+   "title": "五年级冬季运动会，八百米第二",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-11-24",
+    "end": null
+   },
+   "time_label": "五年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-006",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "五年级运动会她八百米又拿第二，墨辞烟在终点递给她半瓶水。",
+   "details": "这次她一路跟跑，最后一百米想超，腿一软没超成。冲过终点时墨辞烟已经在那儿等着，把半瓶矿泉水塞给她，瓶盖是拧开的。田小满跑过来扶她走。她喝完水才发现瓶身上有泥。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "心跳"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那瓶水是温的，他大概一直握在手里。我没说谢谢，只说'你跑哪样'。"
+   },
+   "sensory": {
+    "visual": "半瓶温矿泉水、终点",
+    "sound": "喘气、哨声",
+    "touch": "瓶身被握热"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-046",
+   "title": "冬天走读，爷爷打手电在村口等",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-12-15",
+    "end": null
+   },
+   "time_label": "五年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-062",
+   "place_label": "上学的山路",
+   "summary": "冬天放学天黑得早，爷爷每天打手电到村口接她，手电光在坡上晃。",
+   "details": "五点半天就黑透，山路没有路灯。爷爷的手电是装两节大电池的那种，光柱昏黄。他站在村口石桥边，看见她的影子就喊一声。有一天下雨，他披着塑料布站在那里，鞋上全是泥。",
+   "salience": 0.7,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "安心",
+     "心疼"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "远远看见那点黄光，我就知道可以跑起来了，跑过去他接我的书包。"
+   },
+   "sensory": {
+    "visual": "昏黄的光柱、塑料布",
+    "sound": "喊名字的声音、雨声",
+    "smell": "雨天泥路",
+    "touch": "冻僵的手"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-047",
+   "title": "镇征文比赛写《我的家乡》",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-12-20",
+    "end": null
+   },
+   "time_label": "五年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-004"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "镇里征文比赛，她写《我的家乡》，田应碧改了三遍，最后得了镇二等奖。",
+   "details": "初稿她写了山、水、路，田应碧说'像导游词'，让她写具体的人。第二稿她写爷爷的手电、奶奶的酸菜坛子、雨天滑倒的水沟。第三稿田应碧只改了几个标点。结果得了镇二等奖，奖品是一个笔记本和一支钢笔。",
+   "salience": 0.69,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "自豪",
+     "感动"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那支钢笔我用到初中，笔尖摔弯过一次，爷爷用钳子给我扳直。"
+   },
+   "sensory": {
+    "visual": "奖品笔记本、钢笔",
+    "sound": "田老师改稿的说话声",
+    "smell": "钢笔水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-048",
+   "title": "家长会，爷爷在反对并校的纸上按了手印",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-05-18",
+    "end": null
+   },
+   "time_label": "五年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-SOC-001",
+    "BIO-PER-SOC-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "镇上再次下来谈撤并，学校开家长会，爷爷在一张反对并校的纸上按了红手印。",
+   "details": "家长会在教室里开，凳子不够，家长蹲在墙根。王正邦念镇上的文件，说并校是为了'集中办学'。底下有人喊'娃儿走那么远哪个负责'。会后张德昭拿出一张纸让大家签名按手印，爷爷不识字，把手印按在最后一行，红印泥很重。",
+   "salience": 0.69,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "忧心",
+     "被保护感"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爷爷按手印时把拇指在印泥盒里按了很久，像怕不够红。"
+   },
+   "sensory": {
+    "visual": "红印泥、蹲在墙根的家长",
+    "sound": "争执声",
+    "smell": "印泥和汗味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-049",
+   "title": "六年级开学，班里只剩十一个人",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-09-03",
+    "end": null
+   },
+   "time_label": "六年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "六年级开学，原来的同学转走、随父母外出的有十来个，班里只剩十一个人。",
+   "details": "教室显得空，桌椅被搬到后面摞起来。张德昭点名，点到一半停下来，说'人少了，课还是要上'。她数了数，一、二、三……加上自己十一个。田小满和墨辞烟都还在，她心里松了口气。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "失落",
+     "珍惜"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "空出来的位子上还留着别人刻的'早'字，我用手指摸了一遍。"
+   },
+   "sensory": {
+    "visual": "摞起来的空桌椅、桌上的刻痕",
+    "sound": "点名、回声",
+    "smell": "旧木头"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-050",
+   "title": "张德昭说'你能考出去'",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-10-25",
+    "end": null
+   },
+   "time_label": "六年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "晚自习后张德昭把她叫到讲台边，说以她的成绩能考出复兴镇。",
+   "details": "村小没有晚自习，那天是补课。人都走了，张德昭一边收教鞭一边问她想去哪所中学。她说不知道。他把粉笔盒盖上，说'你去考复兴中学，考进前几名，以后能去铜仁'。她第一次听见'铜仁'和'考出去'连在一起。",
+   "salience": 0.74,
+   "importance": 75,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "震动",
+     "向往"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说完就锁门走了，我站在土坝子上，觉得远处山那边好像真的有个地方。"
+   },
+   "sensory": {
+    "visual": "锁门的背影、山影",
+    "sound": "锁头的声音",
+    "smell": "夜里的土腥味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-051",
+   "title": "六年级最后一次校运会，她举了班牌",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-11-29",
+    "end": null
+   },
+   "time_label": "六年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-006",
+    "BIO-PER-SOC-033"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "六年级校运会，十一人的班级还是举着班牌入场，她举牌走在最前面。",
+   "details": "班牌是木头的，白漆写着'六年级'。安明礼让个子最小的举牌，她举着走在前面，后面稀稀拉拉十个人。入场时别的年级人多，喊口号声音大，他们十一个人喊得脸红脖子粗。她手举得发酸，一直没放下。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "自豪",
+     "心酸"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "走过主席台时我把班牌举得更高，其实手在抖。"
+   },
+   "sensory": {
+    "visual": "白漆木牌、稀稀拉拉的队伍",
+    "sound": "进行曲、口号",
+    "touch": "发酸的手臂"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-052",
+   "title": "田应碧让她上台读自己的作文",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-12-13",
+    "end": null
+   },
+   "time_label": "六年级上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-004"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "田应碧让她站到讲台上读自己写的《手电光》，读到一半下面有人吸鼻子。",
+   "details": "作文写的是爷爷的手电。田应碧说这篇不作范文念，让作者自己读。她站上讲台，声音一开始抖，后来稳了。读到'那点黄光在山坡上晃，像有人替我提着一盏灯'时，下面有女生在抹眼睛。她读完赶紧回座位。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "感动",
+     "骄傲"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我坐下时手心全是汗，田老师说'这才叫文章'。"
+   },
+   "sensory": {
+    "visual": "讲台、作文本",
+    "sound": "教室里的安静、吸鼻子声",
+    "smell": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-053",
+   "title": "小升初考试：去复兴中学考了一整天",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-04-20",
+    "end": null
+   },
+   "time_label": "六年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "复兴中学小升初考试，她和田小满、墨辞烟坐同一辆面包车去镇上考了一整天。",
+   "details": "早上六点在学校门口集合，张德昭包了一辆面包车。考场在复兴中学教学楼三楼，桌子比村小的新。上午语文数学，下午综合。中午在学校食堂吃，她第一次吃到镇上的米粉。考完出来，三个人谁也没对答案。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "兴奋"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "米粉里放了很多油辣椒，辣得我吸气，阿墨把他碗里的肉夹给我。"
+   },
+   "sensory": {
+    "visual": "新教学楼、考场号",
+    "sound": "铃声、翻卷子",
+    "taste": "镇上的油辣椒米粉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-054",
+   "title": "小学最后一个六一",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-06-01",
+    "end": null
+   },
+   "time_label": "六年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-004",
+    "BIO-PER-SOC-033"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "小学最后一个六一，十一人坐在台下看低年级表演，李国芬给他们每人买了一支冰棒。",
+   "details": "土坝子上还是那块红布，表演的是二年级和四年级。他们六年级坐在最后一排，什么节目都没出。李国芬从镇上买了一塑料袋冰棒，一人一支，说'你们长大了'。冰棒化得快，她吃得满手甜水。",
+   "salience": 0.68,
+   "importance": 65,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "怀旧",
+     "不舍"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那支冰棒是橘子味的，我吃到最后剩一根木棍，舍不得扔。"
+   },
+   "sensory": {
+    "visual": "红布台、塑料袋里的冰棒",
+    "sound": "低年级的歌声",
+    "taste": "橘子味冰棒"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-055",
+   "title": "镇上正式通知：梅子小学秋天撤并",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-06-05",
+    "end": null
+   },
+   "time_label": "六年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-001",
+    "BIO-PER-SOC-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "镇上正式通知梅子小学2013年秋季撤并到镇中心校，他们正好是最后一届毕业生。",
+   "details": "通知贴在办公室门口，一张A4纸，盖着红章。王正邦在课间把全校叫到土坝子，念了一遍，说'你们是梅子小学最后一届，要争气'。有人哭了。她站在队伍里，抬头看那栋两层的砖楼，觉得它比平时矮。",
+   "salience": 0.74,
+   "importance": 75,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "失落",
+     "郑重"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "最后一届这四个字，我念了好几遍，忽然觉得自己的六年被盖上了一个章。"
+   },
+   "sensory": {
+    "visual": "盖红章的通知、砖楼",
+    "sound": "校长念通知的声音",
+    "smell": "夏天的土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-056",
+   "title": "在老槐树下拍毕业照",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-06-25",
+    "end": null
+   },
+   "time_label": "六年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-004",
+    "BIO-PER-SOC-002",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-033"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "毕业照在操场边老槐树下拍，十一个学生、五个老师，何小敏的位置空着。",
+   "details": "照相的是镇上照相馆的师傅，扛着三脚架。张德昭让大家站成两排，矮的在前。他数了数空位，说'何小敏那位置留着'。照片洗出来是彩色的，她站在第二排中间，李国芬把手搭在她肩上。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "郑重"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "照片上我笑得有点僵，因为太阳晃眼，也因为知道这是最后一张。"
+   },
+   "sensory": {
+    "visual": "老槐树、三脚架、红布条",
+    "sound": "师傅喊'看这里'",
+    "smell": "槐花香"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-057",
+   "title": "小学毕业，老师送到校门口",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-06-28",
+    "end": null
+   },
+   "time_label": "六年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-003",
+    "BIO-PER-SOC-004",
+    "BIO-PER-SOC-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "小学毕业那天，老师在办公室给每人发了一本笔记本，送到校门口。",
+   "details": "笔记本是学校统一买的，封面上印着'梅子小学2013届'。张德昭在扉页上给每人写一句话，给她的写的是'莫怕路远'。李国芬专门从家里赶来，塞给她一包酸辣椒，说去镇上住校可以下饭。",
+   "salience": 0.78,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "难过"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "走出校门我回头看了一眼，李老师还站在土坝子边上，没走。"
+   },
+   "sensory": {
+    "visual": "校门口、土坝子上的人影",
+    "sound": "蝉声",
+    "smell": "酸辣椒的坛子味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-058",
+   "title": "墨辞烟被罚站，她在下面偷笑被发现",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2009-02-26",
+    "end": null
+   },
+   "time_label": "二年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-003"
+   ],
+   "place_id": "BIO-PLC-061",
+   "place_label": "梅子小学",
+   "summary": "墨辞烟上课讲话被张德昭罚站，她低头偷笑被点名，两个人一起站了一节课。",
+   "details": "张德昭的课不许说话。墨辞烟跟后排的人说了句什么，被竹教鞭敲桌子点到名，站到讲台边。他站得笔直，眼睛却往她这边瞟。她憋不住笑出了声，张德昭说'你也站过去'。两个人在讲台边站了一节课，下课后互相瞪了一眼。",
+   "salience": 0.61,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "想笑",
+     "窘"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "站在讲台边我根本不敢看他，怕一看就笑出声，被罚扫一个星期地。"
+   },
+   "sensory": {
+    "visual": "讲台边、黑板",
+    "sound": "张老师讲课、憋笑",
+    "smell": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-059",
+   "title": "在水渠里抓螃蟹，她手被夹肿",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2010-04-22",
+    "end": null
+   },
+   "time_label": "三年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-049",
+   "place_label": "村边水渠",
+   "summary": "放学后三个人去水渠抓螃蟹，她的手指被螃蟹夹住，肿了两天。",
+   "details": "水渠水很清，石头底下藏着螃蟹。墨辞烟教她用手从后面兜，她太急，直接抓正面，被夹住食指。她疼得直跳，墨辞烟掰开蟹钳，把螃蟹扔回水里。第二天上学，她的食指包着布条，田小满笑她'给螃蟹磕头'。",
+   "salience": 0.58,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "疼",
+     "好玩"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "夹住那一下真的疼，眼泪都出来了，可我还是想再抓。"
+   },
+   "sensory": {
+    "visual": "清亮的水渠、石头下的螃蟹",
+    "sound": "水声、笑声",
+    "touch": "蟹钳的力",
+    "smell": "水草"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-060",
+   "title": "毕业前他送她一支旧钢笔",
+   "domain": "life_history.school",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-06-27",
+    "end": null
+   },
+   "time_label": "六年级下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-062",
+   "place_label": "上学的山路",
+   "summary": "毕业前一天，墨辞烟把一支旧钢笔塞给她，说是他爸从广东带回来的。",
+   "details": "放学走在山路上，他从书包侧兜里掏出一支黑色钢笔，笔帽上有一道划痕，说'给你，你考得好'。她问他自己不用吗，他说他字丑，用圆珠笔就行。她把钢笔握在手里，笔杆是凉的。两个人都没再说话，走到村口石桥各回各家。",
+   "salience": 0.78,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心动",
+     "慌"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那支笔我用了整个初中，划痕里进了墨水，洗不掉。"
+   },
+   "sensory": {
+    "visual": "黑色钢笔、笔帽上的划痕",
+    "sound": "山路上的脚步声",
+    "touch": "冰凉的笔杆"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-061",
+   "title": "到复兴中学报到，分进初一(3)班",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-09-01",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "她和墨辞烟、田小满一起到复兴中学报到，三个人都分在初一(3)班。",
+   "details": "复兴中学比梅子小学大得多，一栋三层的教学楼，楼下是水泥操场，边上有一排水龙头。分班名单贴在墙上，红纸黑字，她在第三张纸上找到自己的名字，往下看，墨辞烟和田小满也在(3)班。冯修文站在教室门口点名，点完说'从今天起你们是中学生了'。",
+   "salience": 0.71,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "紧张"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我摸着新教室的课桌，桌面是新的，没有刻字，我舍不得往上写。"
+   },
+   "sensory": {
+    "visual": "红纸名单、水泥操场",
+    "sound": "点名、拖凳子的声音",
+    "smell": "新刷的墙漆"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-062",
+   "title": "走读还是住校：她先走读，墨辞烟住校",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-09-02",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-062",
+   "place_label": "上学的山路",
+   "summary": "开学第二周定下走读，她和田小满每天走四十分钟，墨辞烟住校。",
+   "details": "冯修文统计住校名单，她算了算家里的钱，说走读。田小满也说走读，两家方向一样。墨辞烟报了住校，他说他爷爷奶奶年纪大了，来回没人管。从那天起，早上她和田小满走，傍晚再走回去，墨辞烟一个星期回一次村。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "独立",
+     "有点空"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "放学路上少了阿墨，田小满话多，一路说，我就一路听。"
+   },
+   "sensory": {
+    "visual": "傍晚的山路、走读证",
+    "sound": "脚步声、田小满说话",
+    "smell": "路边的庄稼"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-063",
+   "title": "早自习迟到，被冯修文罚站在教室门口",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-09-12",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "她起晚了，早自习迟到十分钟，被冯修文罚站在教室门口背课文。",
+   "details": "学校早自习六点四十开始。那天奶奶叫她晚了，她和田小满一路跑，到教学楼时铃声已经响过。冯修文正在讲台上，看见她俩，抬手指了指门外。她站在走廊上背《春》，风从楼梯口灌进来，背到'小草偷偷地从土里钻出来'时，田小满在门后冲她做鬼脸。",
+   "salience": 0.61,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "不服气"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "站在走廊上我才发现，整个学校早读的声音像一片蜂子嗡嗡叫。"
+   },
+   "sensory": {
+    "visual": "走廊、教室门缝里的脸",
+    "sound": "全楼的早读声",
+    "smell": "清晨的凉气"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-064",
+   "title": "按个子排座，她坐第二排中间",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "TERM",
+    "start": "2013-09-03",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "开学排座，她坐第二排中间，墨辞烟坐在她斜后方靠窗的位置。",
+   "details": "冯修文让全班按高矮在走廊上站队，男女生各一排。她个子小，排到第二排中间。墨辞烟这一年长个子，排到后面，坐她斜后方。她回头搬书时看见他趴在桌上睡觉，被路过的教导主任敲了一下桌子。",
+   "salience": 0.59,
+   "importance": 52,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "平淡",
+     "偷偷在意"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我坐下来往后看了一眼，他正把脸埋在校服袖子里，只露出发旋。"
+   },
+   "sensory": {
+    "visual": "走廊上排队、斜后方的空位",
+    "sound": "搬桌子的刮地声",
+    "smell": "新课本"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-065",
+   "title": "第一次月考，年级第十二名",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-10-11",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初中第一次月考，她考了年级第十二名，冯修文在班会上念了名次。",
+   "details": "月考考五科，总分450。她数学118、语文109，英语只有71，最拖后腿。冯修文把年级排名表贴在黑板旁边，她排第十二。下课后围了一堆人看，她挤进去找自己的名字，又找墨辞烟，他在三十多名。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "不甘",
+     "压力"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "英语71分那一栏像根刺，我盯着看了很久，没敢告诉奶奶。"
+   },
+   "sensory": {
+    "visual": "贴排名表的黑板",
+    "sound": "下课后的议论",
+    "smell": "油印纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-066",
+   "title": "英语课听不懂，录音机放到第三遍",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-11-05",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-011"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "吴晓琴放听力磁带，她一句都没听懂，磁带倒回去放了三遍。",
+   "details": "录音机是学校配的，音量小，磁带还带杂音。吴晓琴放一句停一句，让大家跟读。她只听见'am''is''are'几个词，剩下的像一串连在一起的声音。老师问她听懂没有，她点头，其实手心在出汗。",
+   "salience": 0.67,
+   "importance": 64,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "着急",
+     "自卑"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "回家路上我一直在心里念那句'Where are you from'，念得自己也听不出来。"
+   },
+   "sensory": {
+    "visual": "讲台上的录音机",
+    "sound": "沙沙的磁带声",
+    "smell": "教室里的旧书味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-067",
+   "title": "期中家长会，奶奶去开会",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-11-15",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "期中家长会，父母在广东回不来，奶奶走了一个多小时山路到学校。",
+   "details": "家长会开在教室里，家长坐自己孩子的位置。奶奶不识字，把她的名字指给冯修文看。冯修文夸她数学好，英语要补。奶奶回家路上一句话没说，到家从坛子里摸出两个咸蛋，说'老师说你好'。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "暗暗使劲"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "奶奶的布鞋上全是泥，进教室时在门口蹭了很久才敢进来。"
+   },
+   "sensory": {
+    "visual": "教室里的家长、奶奶的布鞋",
+    "sound": "冯老师说话",
+    "smell": "咸蛋坛子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-068",
+   "title": "校运会八百米，跑了第五",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-11-21",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-016",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初中第一次校运会她报八百米，跑第五名，田小满和墨辞烟在终点等她。",
+   "details": "操场是水泥地，跑起来打滑。她起跑冲太猛，第三圈掉速，被两个人超过。墨辞烟站在跑道边喊'最后一百米'，她咬牙追回来一个。跑完趴在膝盖上喘，田小满拿她的校服给她扇风。",
+   "salience": 0.62,
+   "importance": 56,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "丢脸"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我听见阿墨在喊，声音压过所有人，我没敢抬头。"
+   },
+   "sensory": {
+    "visual": "水泥跑道、终点线",
+    "sound": "喊声、广播里的名字",
+    "touch": "火辣的喉咙"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-069",
+   "title": "冬天走读，天黑前必须过水渠",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-12-10",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-062",
+   "place_label": "上学的山路",
+   "summary": "冬天天黑得早，她和田小满被爷爷奶奶要求天黑前必须过完水渠那段路。",
+   "details": "水渠那段路没有人家，两面是坡。奶奶每天在院坝边上望，看不见就着急。她俩放学不敢耽搁，书包背着跑，过了水渠才敢慢慢走。有次田小满蹲下系鞋带，她在前面走了十几米才发现，回头喊，声音在山里飘。",
+   "salience": 0.63,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "着急"
+    ],
+    "intensity": 0.62
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "天一黑，水渠里的水声就变得特别大，像有人在后面跟着。"
+   },
+   "sensory": {
+    "visual": "黑下来的山路、水渠",
+    "sound": "水声、喊声",
+    "smell": "夜里的湿泥",
+    "touch": "书包带勒着肩"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-070",
+   "title": "第一次期末考，年级第八",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-01-10",
+    "end": null
+   },
+   "time_label": "初一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初一上期末，她考了年级第八，英语提到82分。",
+   "details": "期末五科总分，她数学满分120，英语82。冯修文在评语里写'进步明显，注意均衡'。她把成绩单带回家，爷爷把数字念给来串门的邻居听。那个寒假她给自己定了每天背十个单词的计划，本子第一页写着'英语'。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "满足",
+     "干劲"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我把'英语82'这几个字看了很多遍，觉得它比数学满分还好看。"
+   },
+   "sensory": {
+    "visual": "成绩单、单词本第一页",
+    "sound": "爷爷念分数",
+    "smell": "冬天的柴火"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-071",
+   "title": "开学报名，寒假作业被抽查",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "TERM",
+    "start": "2014-02-24",
+    "end": null
+   },
+   "time_label": "初一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-011"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初一下开学报名，冯修文抽查寒假作业，她的英语抄写少了两页。",
+   "details": "报名那天要交寒假作业，她英语抄写少了两页，因为本子中间被弟弟家的孩子撕了。冯修文翻到缺页处，让她补完再交。她当晚在宿舍走廊的灯下补到十一点，吴晓琴路过看了一眼，说'字写得比上学期好'。",
+   "salience": 0.58,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "心虚",
+     "认真"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "走廊的灯是声控的，我写字写久了灯灭，得跺一下脚。"
+   },
+   "sensory": {
+    "visual": "走廊灯、缺页的本子",
+    "sound": "声控灯灭了又亮",
+    "smell": "走廊里的潮气"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-072",
+   "title": "春游野炊，去镇外的河滩",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-03-20",
+    "end": null
+   },
+   "time_label": "初一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-034",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-049",
+   "place_label": "村边水渠",
+   "summary": "全班去镇外河滩春游野炊，她和杨春燕一组，墨辞烟负责生火。",
+   "details": "河滩上全是鹅卵石，男生搬石头垒灶，女生洗菜。杨春燕带了家里的腊肠，切得厚薄不匀。墨辞烟生火生了半天，烟往她这边吹，熏得她眼泪直流。煮出来的面糊了底，冯修文吃了两口说'味道可以'。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "放松"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那锅面糊味很重，可大家抢着吃，连锅底的锅巴都刮干净了。"
+   },
+   "sensory": {
+    "visual": "鹅卵石河滩、冒烟的灶",
+    "sound": "水声、笑声",
+    "smell": "烟和腊肠",
+    "taste": "糊味的面"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-073",
+   "title": "月考名次升到第六",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-04-18",
+    "end": null
+   },
+   "time_label": "初一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初一下第一次月考，她排年级第六，英语第一次过了90分。",
+   "details": "这次英语90分，是全班第三。吴晓琴在讲台上念分数时，她坐得笔直。冯修文把排名表贴出来，第六。她放学路上告诉田小满，田小满说'你以后是不是要去铜仁'。她没接话，心里想的是还能再往前。",
+   "salience": 0.67,
+   "importance": 64,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "得意",
+     "信心"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "90分这个数字我在本子上用红笔圈起来，圈了很久。"
+   },
+   "sensory": {
+    "visual": "红笔圈的90",
+    "sound": "吴老师念分数",
+    "smell": "春天的操场"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-074",
+   "title": "田小满说了一个秘密",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-05-15",
+    "end": null
+   },
+   "time_label": "初一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-049",
+   "place_label": "村边水渠",
+   "summary": "田小满告诉她，自己偷偷喜欢隔壁班一个男生，让她千万别说出去。",
+   "details": "放学在水渠边，田小满突然停下来，说'我跟你说个事，你不准笑'。她说隔壁班那个经常在篮球场打球的男生，给过她一瓶汽水。她听完没笑，问了几句，田小满就红了脸。两人拉勾，说谁讲出去谁是小狗。",
+   "salience": 0.69,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "好奇",
+     "被信任"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "田小满脸红的样子我记了很久，她自己平时凶得很。"
+   },
+   "sensory": {
+    "visual": "水渠边的柳树、田小满的脸",
+    "sound": "水声、压低的声音",
+    "smell": "柳叶的涩"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-075",
+   "title": "期末考砸了一科，暑假被留下补课",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-07-04",
+    "end": null
+   },
+   "time_label": "初一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-011"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初一期末她数学失手考了96分，年级掉到第四，暑假被留下补英语。",
+   "details": "数学最后一道大题她把'厘米'看成了'米'，扣了12分。冯修文没批评，只在卷子上圈出错处。暑假学校组织补课两周，吴晓琴专门给几个英语弱的学生加课。她每天走读，中午在教室趴着睡。",
+   "salience": 0.61,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "懊恼",
+     "沉住气"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "把单位看错这件事，我记了一整个夏天，做题开始画圈。"
+   },
+   "sensory": {
+    "visual": "被圈起来的单位、暑假空教室",
+    "sound": "电扇转、蝉鸣",
+    "smell": "教室里的暑气"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-076",
+   "title": "决定初二住校，自己叠被子",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-08-25",
+    "end": null
+   },
+   "time_label": "初一暑假",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "初二她决定住校，暑假在家练习叠被子、打热水、洗衣服。",
+   "details": "从家到学校走四十分钟，冬天太遭罪。她和爷爷奶奶商量，爷爷抽了半天烟，说'住就住，钱我出'。暑假她在家练叠被子，奶奶把家里仅有的一床新被子给她装进蛇皮袋，又塞了一个塑料桶和一把锁。",
+   "salience": 0.63,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "期待",
+     "不安"
+    ],
+    "intensity": 0.62
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "奶奶把被子叠成方块，说'住校要自己叠，莫让人笑'。"
+   },
+   "sensory": {
+    "visual": "蛇皮袋、塑料桶、新被子",
+    "sound": "奶奶的叮嘱",
+    "smell": "新棉絮"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-077",
+   "title": "初二住进女生宿舍八人间",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-09-01",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "初二开学她搬进女生宿舍三楼，八个人一间，铁架床上下铺。",
+   "details": "宿舍是旧教室改的，靠墙四张铁架床，中间一条过道。她的床位是进门右手下铺，箱子放在床底。晚上八个人挤在水池边洗脸，热水要自己提。田小满也住校，床位在她对面。熄灯后有人讲鬼故事，她捂着被子不敢露头。",
+   "salience": 0.65,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "新鲜",
+     "想家"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "铁架床一动就响，我翻身都要先停一下，怕吵醒别人。"
+   },
+   "sensory": {
+    "visual": "铁架床、床底的箱子",
+    "sound": "铁床响、讲鬼故事",
+    "smell": "肥皂和潮味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-078",
+   "title": "物理第一课：为什么铁块会沉",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-09-04",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-012"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初二开物理，安世邦第一节课问'铁块为什么沉，船为什么浮'，她答不上来。",
+   "details": "安世邦抱着一个装满水的玻璃缸和一艘铁皮小船进教室，把船放上去，船浮着，又把铁块扔进去，铁块沉底。他问为什么。没人答。他在黑板上写'密度'两个字，说'你们从今天起要想为什么'。",
+   "salience": 0.65,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "好奇",
+     "跟不上"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那艘铁皮船是他自己焊的，焊点很难看，可它真的浮着。"
+   },
+   "sensory": {
+    "visual": "玻璃缸、铁皮小船",
+    "sound": "水声、粉笔声",
+    "smell": "铁锈和水的味道"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-079",
+   "title": "物理第一次不及格：58分",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-10-16",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-012"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初二上第一次物理月考，她考了58分，全班倒数第十。",
+   "details": "卷子发下来，红笔写的58分。安世邦没有骂，只在她卷子上写了'公式记住了，题没读懂'。她盯着卷子看了两节课，回家路上把错题抄在硬纸片上。那天晚上宿舍熄灯后，她打手电在被子里又看了一遍。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "沮丧",
+     "不服"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "58分是我上学以来最低的分，我把卷子折起来，没敢让人看见。"
+   },
+   "sensory": {
+    "visual": "58分的红字、手电筒的光",
+    "sound": "宿舍的呼吸声",
+    "touch": "硬纸片的毛边"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-080",
+   "title": "找墨辞烟讲物理题",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-10-20",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "物理听不懂，她晚自习后排去找墨辞烟，他拿草稿纸给她画了一晚上受力图。",
+   "details": "墨辞烟在初二上的成绩还没掉下去，物理是班里前十。她抱着卷子挪到他旁边，他先是笑，后来拿铅笔在草稿纸上画斜面上的方块，一边画一边说'你把它当成要往下滑的东西'。晚自习下了他还没讲完，两个人留在教室里。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安心",
+     "心跳"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "教室的灯关了一半，他低头画图，睫毛在眼睛下面一块阴影，我看了两秒就赶紧看题。"
+   },
+   "sensory": {
+    "visual": "草稿纸上的受力图、半亮的教室",
+    "sound": "笔尖划纸、走廊的脚步声",
+    "smell": "粉笔和夜里的凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-081",
+   "title": "月考回到年级第五",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-10-24",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "物理补上来之后，她第二次月考回到年级第五，物理71分。",
+   "details": "71分不算高，但比58分让她晚上睡得着。冯修文在班上念进步名单，念到她时停了一下，说'这个娃会自己想办法'。她低着头，笔尖在本子上画圈。那天她给爸妈打电话，第一次主动说了成绩。",
+   "salience": 0.65,
+   "importance": 60,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "开心",
+     "踏实"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "电话里我妈说'你爸听见了，他说要给你买双鞋'，我一下就笑了。"
+   },
+   "sensory": {
+    "visual": "进步名单",
+    "sound": "冯老师念名字",
+    "smell": "电话亭的塑料味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-082",
+   "title": "按成绩调座位，她和墨辞烟成了同桌",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-11-10",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "冯修文按成绩和个子重排座位，她被调到墨辞烟旁边，两个人成了同桌。",
+   "details": "新座位表写在黑板上，第三组第四排。她抱着书走过去，墨辞烟已经把她的桌肚擦了一遍。坐下后他把自己的物理笔记推过来，说'以后有不懂的直接问'。她一节课没敢大动作，连翻书都放轻。",
+   "salience": 0.75,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "偷偷高兴"
+    ],
+    "intensity": 0.82
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他的桌子靠窗，我在里面，进出要让他起身，他每次都先说'慢点'。"
+   },
+   "sensory": {
+    "visual": "擦干净的桌肚、第三组靠窗",
+    "sound": "搬桌椅",
+    "smell": "刚擦过的木头"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-083",
+   "title": "元旦晚会她唱歌跑调",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-12-30",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-034",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "班级元旦晚会她被迫上台唱歌，唱跑调了，全班笑成一团。",
+   "details": "教室里的桌子围成一圈，杨春燕带了瓜子。有人起哄让她唱歌，她推不掉，唱了半首《隐形的翅膀》，高音上不去，破了音。田小满笑得趴在桌上，墨辞烟没笑，还给她递了颗糖。她红着脸把糖塞进嘴里。",
+   "salience": 0.64,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "开心"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "糖是橘子味的，我含着它，觉得跑调也没那么丢人。"
+   },
+   "sensory": {
+    "visual": "围成圈的桌子、瓜子壳",
+    "sound": "跑调的歌、笑声",
+    "taste": "橘子糖"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-084",
+   "title": "冬天宿舍热水不够，她长冻疮",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "TERM",
+    "start": "2014-12-15",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "冬天宿舍热水限量，她洗脸用冷水，手背又长了冻疮。",
+   "details": "宿舍楼下只有一个热水龙头，六点后排队要排二十分钟。她常常省下热水洗脚，洗脸就用冷水。手背冻得开裂，写字时笔杆硌得疼。田小满从家里带来一罐猪油，让她晚上抹。",
+   "salience": 0.58,
+   "importance": 48,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "难受",
+     "忍耐"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "猪油抹在手上油亮亮的，被子里一股荤味，可确实不那么疼了。"
+   },
+   "sensory": {
+    "visual": "开裂的手背、猪油罐",
+    "sound": "水龙头哗哗",
+    "smell": "猪油味",
+    "touch": "刺痛的裂口"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-085",
+   "title": "墨辞烟开始逃课去镇上网吧",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-12-18",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-038"
+   ],
+   "place_id": "BIO-PLC-004",
+   "place_label": "复兴镇",
+   "summary": "她发现墨辞烟下午的课没上，和陈军翻墙去了镇上的网吧。",
+   "details": "那天下午第一节课，她旁边的位子空着。问了后排，说他和陈军中午翻后墙出去了。她知道镇东头那家网吧，两块钱一小时，烟味很重。晚自习前他回来，校服上有一股烟味。她问他去哪了，他说'没去哪'。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "担心",
+     "生气"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他坐回来时袖子上有烟味，我想说什么，最后只把他的笔记推了回去。"
+   },
+   "sensory": {
+    "visual": "空着的同桌位、网吧的卷帘门",
+    "sound": "上课铃",
+    "smell": "他身上的烟味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-086",
+   "title": "初二下开学，他还在混",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-02-25",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初二下开学，墨辞烟的成绩掉到年级四十多名，冯修文找他谈了一次。",
+   "details": "开学考试他数学只考了68分。冯修文把他叫到办公室，回来时他脸色不好。她问他老师说什么，他说'让我莫带坏别人'。那几天他上课趴着，笔记记得稀稀拉拉。她把他的笔记借来补全，他看见了没说什么。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "担心",
+     "无力"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他趴在桌上的时候，后颈那一截晒得比脸黑，我忽然觉得他有点陌生。"
+   },
+   "sensory": {
+    "visual": "趴在桌上的背影、办公室门",
+    "sound": "办公室的谈话声",
+    "smell": "旧课桌"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-087",
+   "title": "她劝他去上课，他摔了笔",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-03-15",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "晚自习前她拦住他，劝他不要去网吧，他把笔摔在桌上。",
+   "details": "她在楼梯口堵住他，说'你再这样中考考哪样'。他先是沉默，后来把手里那支圆珠笔往桌上一摔，说'我考哪样关你哪样事'。笔弹到地上滚远了。她站着没动，眼睛一下就热。第二天他捡了支新的笔放在她桌上。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "委屈",
+     "气"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "笔滚到讲台底下，我没去捡，我只看他走出教室的背影。"
+   },
+   "sensory": {
+    "visual": "滚远的笔、他的背影",
+    "sound": "摔笔声",
+    "smell": "楼道里的粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-088",
+   "title": "听说阿墨被他爸吊在房梁上打",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-04-18",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-003",
+   "place_label": "贾村村",
+   "summary": "她听田小满说，墨辞烟前天逃学去网吧被他爸抓住，吊在房梁上打了一下午。",
+   "details": "田小满是从她妈那里听来的，说那天下午村里都听见叫声，他爸用麻绳把他吊在房梁上，用竹条抽，抽到后来人不叫了。她听完手是凉的，饭也没吃，跑到他家院墙外站了一会儿，院门关着，里面没声音。",
+   "salience": 0.83,
+   "importance": 88,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "惊惧",
+     "心疼"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在他家院墙外站着，听见里面有鸡叫，别的什么也听不见，腿是软的。"
+   },
+   "sensory": {
+    "visual": "关着的院门、院墙",
+    "sound": "鸡叫、自己的心跳",
+    "smell": "傍晚的炊烟"
+   },
+   "knowledge_holder": "HEARD_FROM_OTHERS",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "knowledge_holder_note": "HEARD"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-089",
+   "title": "去镇卫生院看他，右手打了石膏",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-04-19",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-038"
+   ],
+   "place_id": "BIO-PLC-069",
+   "place_label": "镇卫生院",
+   "summary": "墨辞烟右手骨折，在镇卫生院打了石膏，她去看他，他吊着胳膊冲她笑。",
+   "details": "卫生院在镇街东头，病房里三张床，他靠窗那张。右胳膊从手腕到手肘都裹着白石膏，用绷带吊在脖子上。她站在床边，问他疼不疼。他说'不疼，就是字写不成了'。她把从学校带的两本练习册放在床头。",
+   "salience": 0.82,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "手足无措"
+    ],
+    "intensity": 0.92
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "石膏上有人用圆珠笔写了'早'字，是他自己写的，字歪得厉害。"
+   },
+   "sensory": {
+    "visual": "白石膏、吊着的绷带",
+    "sound": "卫生院的广播、输液声",
+    "smell": "消毒水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-090",
+   "title": "开始给他抄笔记，一天两份",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-04-21",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "他右手写不了字，她开始每天抄两份笔记，一份自己的一份他的。",
+   "details": "她把复写纸垫在本子下面，抄的时候用力，字能透到第二页。语文、数学、物理、英语，一节课一份。抄到第三天手指关节酸得握不住笔，她就换左手扶本子。他坐在旁边看她抄，有时候用左手笨拙地在她的本子上画个很小的勾。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心甘情愿",
+     "累"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "复写纸是蓝色的，抄完一节课，我的小指侧面全是蓝的。"
+   },
+   "sensory": {
+    "visual": "蓝色复写纸、两份一模一样的笔记",
+    "sound": "笔尖划纸",
+    "smell": "复写纸的化学味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-091",
+   "title": "他用两根手指在草稿纸上的字",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-05-08",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "石膏拆了，他的右手还是不能握笔，只能用食指和中指夹着笔写，字歪得厉害。",
+   "details": "拆了石膏的手指细了一圈，关节有点僵。他试着用两根手指夹笔，写出来的字像小学生。他把草稿纸推给她看，上面歪歪扭扭写着'谢了'两个字，写得很大，占了两行。她把纸折起来夹在语文书里。",
+   "salience": 0.8,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心酸",
+     "暖"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那两个字丑得很，可我一直留着，后来搬了几次家都还在。"
+   },
+   "sensory": {
+    "visual": "歪扭的'谢了'、两根手指夹笔",
+    "sound": "笔尖在纸上刮",
+    "touch": "僵硬的指节"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-092",
+   "title": "班主任骑摩托到贾村村家访",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-05-16",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "冯修文骑摩托到大顶组家访，和爷爷坐在院坝里谈了一个多小时。",
+   "details": "那天下午摩托声从坡下上来，爷爷正在劈柴。冯修文拎着一袋橘子进门，坐在小板凳上和爷爷说话，先说她成绩稳，再说铜仁一中的事。爷爷一直搓手，说'屋里条件差'。冯修文说'成绩好，钱的事可以想办法'。",
+   "salience": 0.73,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被看重",
+     "压力"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "冯老师走的时候天快黑了，爷爷站在院坝边上看摩托灯下山，站了很久。"
+   },
+   "sensory": {
+    "visual": "院坝、摩托车灯",
+    "sound": "摩托声、劈柴声",
+    "smell": "柴火和橘子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-093",
+   "title": "五四入团，在镇上的礼堂宣誓",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-05-04",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-035"
+   ],
+   "place_id": "BIO-PLC-004",
+   "place_label": "复兴镇",
+   "summary": "五四青年节，她在镇上礼堂参加入团宣誓，成了班里第一批团员。",
+   "details": "仪式在镇政府礼堂，台上挂着团旗。念誓词的时候她跟着念，念到'为共产主义事业而奋斗'时声音有点不稳。冯修文在台下点头。回来路上周敏走在她旁边，两个人一前一后，谁也没说话。",
+   "salience": 0.69,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "自豪"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "团徽别在胸口，金属的，凉凉的，我一路用手按着。"
+   },
+   "sensory": {
+    "visual": "团旗、团徽",
+    "sound": "宣誓声",
+    "touch": "冰凉的团徽"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-094",
+   "title": "期末她年级第二，他掉到三十多",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-07-03",
+    "end": null
+   },
+   "time_label": "初二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初二期末，她考到年级第二，墨辞烟掉到三十八名。",
+   "details": "成绩单贴出来那天，她先找自己的名字，第二。再往下找，找了两遍才在三十八名看见他。他从教室后门进来，看见她站在榜前，笑了一下，说'你厉害'。她没笑，想说点什么，被田小满拉走了。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "高兴",
+     "难过"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他笑的时候眼睛没笑，我那天晚上翻来覆去睡不着。"
+   },
+   "sensory": {
+    "visual": "红榜上的名次",
+    "sound": "走廊里的说话声",
+    "smell": "夏天的汗味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-095",
+   "title": "初三开学，她在教室后墙贴上倒计时",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-09-01",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-035"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初三开学，冯修文在教室后墙挂上中考倒计时牌，她把每天的日子写得整整齐齐。",
+   "details": "倒计时牌是一块小黑板，冯修文让学习委员每天改数字。她自告奋勇，每天早上第一件事就是把'距中考还有__天'改掉。改到两百多天时她心里发紧，改到一百天时反而不慌了。",
+   "salience": 0.69,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "要强"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那些数字一天天变小，我改的时候总觉得粉笔比前一天轻。"
+   },
+   "sensory": {
+    "visual": "倒计时牌、粉笔数字",
+    "sound": "早读声",
+    "smell": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-096",
+   "title": "月考第二，和周敏只差三分",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-10-09",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-035",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初三第一次月考她年级第二，周敏第一，两个人只差三分。",
+   "details": "成绩出来那天，周敏从她桌边过，脚步慢了一下。她低头数自己的错题，三分是数学最后一道大题的步骤分。冯修文把两个人的卷子都看了，说'你们俩的问题不一样'。她那天晚上把步骤重新写了一遍。",
+   "salience": 0.69,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "不服气",
+     "清醒"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "三分这个数字我记住了，像一根线横在我和她中间。"
+   },
+   "sensory": {
+    "visual": "两张卷子",
+    "sound": "周敏走过的脚步",
+    "smell": "油墨"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-097",
+   "title": "他翻墙去网吧被查，她替他遮掩",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-10-22",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-038"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "墨辞烟下午没来，冯修文问她，她说他感冒在宿舍，其实知道他去了网吧。",
+   "details": "下午第一节课冯修文点名，点到他时停了一下，问同桌他哪去了。她站起来说他早上说头晕，在宿舍躺着。冯修文看了她两秒，说'你确定'。她点头。下课她去宿舍找他，他不在，直到晚饭前才从后墙翻进来，裤脚上全是泥。",
+   "salience": 0.77,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心虚",
+     "纠结"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我撒谎的时候手心全是汗，说完坐下，耳朵里嗡嗡的。我知道他骗我，我也骗了老师。"
+   },
+   "sensory": {
+    "visual": "冯修文的眼睛、后墙的泥印",
+    "sound": "点名时的停顿",
+    "smell": "教室里的粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-098",
+   "title": "和周敏因为一本错题本闹翻",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-11-12",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-035"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "周敏的错题本不见了，有人说看见沈心沫翻过，两人在教室里吵了一架。",
+   "details": "周敏的错题本是硬壳的，写着'数学'两个字。那天她的本子找不到了，后排一个男生说看见沈心沫课间在她桌边站过。周敏直接走到她面前问。她觉得被冤枉，声音也大了，说'我翻你的东西做哪样'。两人在教室里对着吵，冯修文进来才停。",
+   "salience": 0.74,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "委屈",
+     "火"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我说完那句话，看见周敏眼睛红了，我心里也难受，可就是不肯先低头。"
+   },
+   "sensory": {
+    "visual": "硬壳错题本、站起来的周敏",
+    "sound": "教室里的议论",
+    "smell": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-099",
+   "title": "英语单词比赛拿了年级第一",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-11-19",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-011",
+    "BIO-PER-SOC-035"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "学校英语单词比赛，她背完了整本词汇表，拿了年级第一。",
+   "details": "比赛在阶梯教室，一百个单词，二十分钟。她把单词表抄在硬纸片上，走路背、排队背、睡前背。成绩出来她第一，周敏第三。吴晓琴在班上念成绩时声音都大了些，说'你们看，肯背就有用'。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "痛快",
+     "得意"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "单词表最后被我翻成了两半，用胶带粘回去的。"
+   },
+   "sensory": {
+    "visual": "粘过胶带的单词表、奖状",
+    "sound": "吴老师念成绩",
+    "smell": "会议室的旧椅子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-100",
+   "title": "体育中考前每天清晨加练",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-11-26",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-016",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "体育中考项目定下来，田进每天清晨带他们练八百米、跳绳和实心球。",
+   "details": "天没亮操场上的白雾还没散，田进就吹哨集合。八百米跑两圈，跳绳一分钟三组，实心球在沙坑边扔。她跳绳总绊脚，田进让她单独练。墨辞烟跳绳也差，两个人在操场角落甩绳子，被田进说'你们俩是一对活宝'。",
+   "salience": 0.67,
+   "importance": 64,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "不服输"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "跳到最后手腕发麻，绳子打在地上啪啪响，像有人在给我数拍子。"
+   },
+   "sensory": {
+    "visual": "清晨的白雾、甩起来的绳子",
+    "sound": "哨声、绳子打地",
+    "touch": "发麻的手腕"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-101",
+   "title": "跨年夜宿舍里说以后的打算",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-12-31",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-034"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "跨年夜宿舍没熄灯，她和田小满、杨春燕挤在床上说以后要去哪。",
+   "details": "那天学校破例让住校生看元旦晚会，电视搬到食堂，人多得站不下。她们仨提前回宿舍，挤在一张床上吃瓜子。田小满说想去贵阳，杨春燕说想读幼师，她说想考铜仁一中。说到墨辞烟，三个人都不说了。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "温暖",
+     "茫然"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "窗外的烟花声很远，我们三个人的脚挤在一床被子里，都还是凉的。"
+   },
+   "sensory": {
+    "visual": "宿舍窗外的烟花",
+    "sound": "远处的烟花、瓜子壳响",
+    "smell": "瓜子、被子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-102",
+   "title": "她感冒发烧，他把药放在桌肚里",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-12-08",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "她重感冒发烧还来上课，墨辞烟悄悄把一板感冒药和一瓶热水放在她桌肚里。",
+   "details": "她头昏得抬不起来，第二节课趴在桌上。下课时桌肚里多了一板银翘片和一瓶用矿泉水瓶装的热水，瓶身裹着校服袖子防烫。她抬头看旁边，他在假装看窗外。她没说话，把药吃了，水是温的。",
+   "salience": 0.76,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "感动",
+     "心慌"
+    ],
+    "intensity": 0.82
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那瓶水的温度刚好，我知道他是算着时间从开水房拎回来的。"
+   },
+   "sensory": {
+    "visual": "银翘片、裹着袖子的水瓶",
+    "sound": "上课声、自己的鼻音",
+    "touch": "温热的瓶身",
+    "taste": "苦药"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-103",
+   "title": "中考百日誓师，全班举手喊口号",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-03-04",
+    "end": null
+   },
+   "time_label": "初三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-008",
+    "BIO-PER-SOC-035"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "中考百日誓师大会在操场开，全班举手喊口号，她在人群里喊得很用力。",
+   "details": "操场上拉了一条红横幅，写着'决战中考'。张羽明校长讲话，冯修文带着本班喊口号。她举手举到肩膀酸，喊到嗓子哑。散会后她在横幅上签了名，签在自己名字旁边还画了一个小小的圈。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "热血",
+     "紧张"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "签完名我退后两步看那条横幅，密密麻麻的名字里，我一眼就找到了我的。"
+   },
+   "sensory": {
+    "visual": "红横幅、签名",
+    "sound": "口号声",
+    "smell": "操场上的土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-104",
+   "title": "和周敏和解，她把笔记借给了她",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-03-18",
+    "end": null
+   },
+   "time_label": "初三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-035"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "冷战了四个月后，周敏先开口借数学笔记，两人在楼梯口说了很久。",
+   "details": "那天放学，周敏在楼梯口拦住她，说'你那个错题本借我看一下'。她愣了一下，把本子递过去。周敏翻了几页，说'你整理得比我好'。两人就站在楼梯口说了半小时，从错题说到志愿。最后周敏说'那天是我太急'，她说'我也有问题'。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "释然",
+     "暖"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "楼梯口的窗户开着，风吹得卷子角翻起来，我们俩都在笑。"
+   },
+   "sensory": {
+    "visual": "翻动的卷子角、楼梯口",
+    "sound": "放学的喧闹",
+    "smell": "傍晚的风"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-105",
+   "title": "体育中考，八百米比平时快十秒",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-04-16",
+    "end": null
+   },
+   "time_label": "初三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-016",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-082",
+   "place_label": "德江县城",
+   "summary": "体育中考在县城考点，她八百米跑了3分52，跳绳176个，三项都过了。",
+   "details": "考点在县城一所中学的操场上，跑道是塑胶的，她第一次踩上去觉得弹。田进在围栏外喊。八百米她咬着前面一个女生的背跑，最后一百米超过去，冲线时听见自己的成绩。跳绳时手一抖掉了一次，她赶紧捡起来继续。",
+   "salience": 0.74,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "专注",
+     "释然"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "塑胶跑道踩上去软软的，我跑完才发现自己一直咬着牙。"
+   },
+   "sensory": {
+    "visual": "红色塑胶跑道、秒表",
+    "sound": "哨声、报成绩",
+    "touch": "发软的膝盖"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-106",
+   "title": "填志愿：她写铜仁一中，他写贵阳女子学院",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-05-20",
+    "end": null
+   },
+   "time_label": "初三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "填中考志愿那天，她在第一志愿写下铜仁一中，看见墨辞烟的志愿表上写着贵阳女子学院。",
+   "details": "志愿表是油印的，冯修文一个一个讲怎么填。她第一志愿填铜仁一中。墨辞烟坐在她旁边，写得很慢，字被他的右手拖着走。她瞟了一眼，看见'贵阳女子学院'几个字。她问'你确定'，他说'我考不上高中'，然后低头继续写。",
+   "salience": 0.79,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "难过",
+     "无力"
+    ],
+    "intensity": 0.88
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那张表上的字歪歪扭扭，我看了很久，忽然觉得教室很吵，又很静。"
+   },
+   "sensory": {
+    "visual": "油印志愿表、歪扭的字",
+    "sound": "教室里的问话声",
+    "smell": "油墨"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-107",
+   "title": "拍毕业照，站在第三排右边",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-16",
+    "end": null
+   },
+   "time_label": "初三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-035"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "初三毕业照在教学楼前拍，她站在第三排右边，冯修文坐在第一排中间。",
+   "details": "那天要求统一穿校服，她的校服洗得发白，袖口短了一截。拍照的师傅喊'一、二、三'，她笑了一下。散场时大家互相在校服上签名，墨辞烟用左手在她的袖子上写了名字，写得很大。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "慌"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "袖子上那个名字我穿了一整个夏天都没洗，后来校服小了才收起来。"
+   },
+   "sensory": {
+    "visual": "教学楼、校服上的签名",
+    "sound": "快门、起哄声",
+    "smell": "夏天的操场"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-108",
+   "title": "中考，在县城考点考了两天",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-17",
+    "end": null
+   },
+   "time_label": "初三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-030",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-082",
+   "place_label": "德江县城",
+   "summary": "中考在德江县城考点，她和田小满住在一家小旅馆，考了两天。",
+   "details": "学校包车送考，一路盘山。旅馆在考点对面，四人一间，床单有肥皂味。第一场语文她作文写了爷爷的手电，收卷时手抖。第二天考数学，最后一道大题她只写了两问。考完出来，田小满在校门口等她，两个人抱了一下。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "空"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "考完最后一科，我把笔袋收好，忽然不知道该干什么，就在校门口站着。"
+   },
+   "sensory": {
+    "visual": "考点校门、小旅馆的灯",
+    "sound": "广播、家长的声音",
+    "smell": "旅馆的肥皂和消毒水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-109",
+   "title": "毕业晚会，全班唱《朋友》",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-19",
+    "end": null
+   },
+   "time_label": "初三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-SOC-030",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-034",
+    "BIO-PER-SOC-035"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "毕业晚会在教室开，全班唱《朋友》，唱到一半有人哭了。",
+   "details": "桌子围成一圈，瓜子花生摆在讲台上，灯管坏了一半，教室昏黄。唱到'朋友一生一起走'时，田小满先哭的，后来好几个女生跟着哭。她没哭，只是把手里的瓜子一直剥。墨辞烟坐在她斜对面，一直没唱歌。",
+   "salience": 0.78,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "难过",
+     "舍不得"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "灯管一闪一闪的，我看见他的嘴在动，可听不见他唱。"
+   },
+   "sensory": {
+    "visual": "昏黄的教室、瓜子壳",
+    "sound": "跑调的《朋友》、哭声",
+    "smell": "瓜子、粉笔"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-110",
+   "title": "毕业那天，两人在校门口分开",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-20",
+    "end": null
+   },
+   "time_label": "初三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-SOC-030"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "2016年6月20日拿毕业证，他要去贵阳，她要去铜仁，两人在校门口分开。",
+   "details": "那天上午发毕业证，领完大家在操场上乱走。中午她要去赶去铜仁的班车，他要去坐贵阳的车。走到校门口，他说'到了给我发个消息'，那时候她刚有第一部老人机。她点头，他说'那我走了'，背着一个旧书包往镇东头走。她站了一会儿，转身去车站。",
+   "salience": 0.84,
+   "importance": 90,
+   "clarity": "PRECISE",
+   "emotional_context": {
+    "emotions": [
+     "空",
+     "难过",
+     "心照不宣"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我一直以为会有人说点别的，结果我们只说了'到了发消息'。走了很远我回头，他也在回头，我们都没挥手。"
+   },
+   "sensory": {
+    "visual": "校门口的土路、旧书包",
+    "sound": "班车喇叭、蝉声",
+    "smell": "六月晒热的土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-170",
+   "title": "张恒上课扔来的纸条被冯老师念了一半",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-10-15",
+    "end": null
+   },
+   "time_label": "初二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-036",
+    "BIO-PER-SOC-009"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "张恒上课往她桌上扔纸条，被冯修文捡到，念了一半停住，全班笑成一团。",
+   "details": "纸条折成小方块，从后桌飞过来，落在她的练习册上。她还没打开，冯修文已经走到过道里，弯腰捡了起来。他展开念了一句“物理作业借我抄，我请你吃冰棍”，念到一半停住，看了张恒一眼。全班笑起来，她低着头，耳朵发烫。下课张恒被叫到办公室，回来时把借作业的事改成了“问她题”。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "气"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那张纸条被冯老师夹进了教案本，我到现在都不知道后半句写的是什么。"
+   },
+   "sensory": {
+    "visual": "折成方块的纸条、冯老师手里的教案",
+    "sound": "全班的笑声",
+    "smell": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-171",
+   "title": "中考成绩出来那天，冯老师打来电话",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-07-05",
+    "end": null
+   },
+   "time_label": "初三暑假",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-009",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "中考成绩出来那天，冯老师打电话到村口小卖部，说她的分数进了德江县前五十名。",
+   "details": "电话是小卖部老板跑来喊的，说“冯老师找你”。她跑到小卖部，话筒还是热的。冯老师在电话里说总分多少、全县排多少，说“铜仁一中稳了”。爷爷站在旁边听不见，只盯着她的脸。挂了电话她告诉爷爷，爷爷把手里那根旱烟按灭在门槛上，说“要得要得”。",
+   "salience": 0.79,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "激动",
+     "不真实"
+    ],
+    "intensity": 0.88
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "小卖部的风扇在头顶转，我握着话筒，听见自己的声音有点抖。"
+   },
+   "sensory": {
+    "visual": "小卖部的柜台、爷爷的旱烟",
+    "sound": "风扇、电话里的杂音",
+    "smell": "小卖部的酱油和糖"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-172",
+   "title": "红色的录取通知书寄到镇上邮局",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-07-15",
+    "end": null
+   },
+   "time_label": "初三暑假",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-004",
+   "place_label": "复兴镇",
+   "summary": "铜仁一中的录取通知书寄到镇上邮局，爷爷骑摩托带她去取，回来一路没舍得折。",
+   "details": "通知书是大红色的信封，上面印着铜仁一中的校徽。邮局的人说要本人签字，她签了自己的名字，手有点抖。爷爷把信封夹在腋下，骑摩托回来时开得特别慢。到家他把通知书摊在堂屋的桌上，叫奶奶来看，两个人都不识字，只一个字一个字地摸。",
+   "salience": 0.79,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "骄傲",
+     "踏实"
+    ],
+    "intensity": 0.88
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那个红信封后来被爷爷收在柜子最上层，压在户口本下面。"
+   },
+   "sensory": {
+    "visual": "大红色信封、堂屋的木桌",
+    "sound": "摩托声、邮局的盖章声",
+    "smell": "新纸和堂屋的木头"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-173",
+   "title": "罗小兵把旧篮球留给她就走了",
+   "domain": "life_history.school",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-12-10",
+    "end": null
+   },
+   "time_label": "初三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-037",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "place_label": "复兴中学",
+   "summary": "罗小兵初三上学期辍学，跟表哥去广东佛山打工，走前把一只旧篮球留给了她。",
+   "details": "他走的那天是星期四，下午最后一节课，他把课桌里的东西收拾进一个编织袋。临走前把一只旧篮球放在她桌角，球面上写着“复中”两个字，是他自己用圆珠笔描的。他说“我到佛山帮你看看你爸妈”，她不知道说什么，只把攒的一小袋水果糖塞给他。第二天他的位子就空了。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "难过",
+     "说不出的空"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那只篮球我拿回家放在床底，后来漏了气，也没舍得扔。"
+   },
+   "sensory": {
+    "visual": "编织袋、旧篮球、空掉的座位",
+    "sound": "下课铃、走廊上的脚步",
+    "smell": "篮球的橡胶味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-111",
+   "title": "爷爷送她去铜仁一中报到",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-08-21",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "爷爷扛着蛇皮袋送她到铜仁一中报到，班车走了三个半小时，她一路晕车。",
+   "details": "清早五点半从大顶组出发，爷爷挑着蛇皮袋，里面是被子、塑料桶、搪瓷缸和一双新球鞋。到德江县城转车，再坐三个半小时到铜仁。她晕车，趴在车窗上吐了两回。校门口挂着红横幅，人来人往，爷爷把蛇皮袋往肩上又提了提。",
+   "salience": 0.78,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "兴奋",
+     "心疼爷爷"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "到校门口时我腿是软的，抬头看见'铜仁一中'四个字，忽然不敢往里走。"
+   },
+   "sensory": {
+    "visual": "红横幅、蛇皮袋、陌生的大校门",
+    "sound": "汽车喇叭、各地口音",
+    "smell": "汽油味和汗味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-112",
+   "title": "住进女生宿舍八人间，上铺靠窗",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-08-21",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "宿舍在操场东边三楼，八人间，她分到上铺靠窗，下铺是碧江区来的黎晓雨。",
+   "details": "宿舍里四张铁架床，靠墙一排铁皮柜，柜门上贴着一张住宿守则。她分到靠窗上铺，爬上去要踩两格梯子。下铺的女生正在铺床，回头自我介绍说叫黎晓雨，家在市里开粉店。她把自己那床新被子铺开，爷爷在门口站了一会儿才走。",
+   "salience": 0.73,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "新鲜",
+     "想家"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爷爷走的时候在楼梯口回头看了我一眼，我挥手，他没看见。"
+   },
+   "sensory": {
+    "visual": "铁架床、铁皮柜、窗外的操场",
+    "sound": "铺床的窸窣、走廊的脚步声",
+    "smell": "新被子、消毒水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-113",
+   "title": "食堂第一顿：四块钱一荤两素",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-08-22",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中食堂",
+   "summary": "第一次在铜仁一中食堂吃饭，她打了四块钱的一荤两素，米饭管够。",
+   "details": "食堂很大，几十张不锈钢桌子，人多得像赶场。她跟着黎晓雨排队，看别人怎么打菜。轮到她时，打菜阿姨问要哪个荤菜，她指着红烧肉。一荤两素四块钱，米饭自己盛。她端盘子找位子时手有点抖，怕洒了。",
+   "salience": 0.65,
+   "importance": 60,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "拘谨",
+     "踏实"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "红烧肉里有土豆，土豆比肉多，我吃得很干净，连汤都拌了饭。"
+   },
+   "sensory": {
+    "visual": "不锈钢餐盘、大食堂",
+    "sound": "餐盘碰撞、人声",
+    "smell": "菜籽油、蒸汽",
+    "taste": "红烧肉和土豆"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-114",
+   "title": "军训一周，晒脱了一层皮",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-08-25",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-027",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "开学军训一周，她站在队列里晒得脱皮，学会了正步和拉歌。",
+   "details": "教官是部队来的，晒得比学生更黑，喊口令像放炮。她站军姿站到腿抖，白球鞋里全是汗。中午回宿舍，黎晓雨把湿毛巾往脸上一盖就睡着了。最后一天会操，她们连拿了个三等奖，教官敬礼时她忽然有点想哭。",
+   "salience": 0.67,
+   "importance": 64,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "集体感"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "晚上洗脸，毛巾一擦，鼻梁上掉下一层皮，我照着玻璃看了半天。"
+   },
+   "sensory": {
+    "visual": "操场上的方阵、白手套",
+    "sound": "口令、拉歌",
+    "smell": "汗和防晒霜",
+    "touch": "晒痛的脖子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-115",
+   "title": "国庆坐班车回德江，走了四个小时",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-10-01",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-083",
+   "place_label": "德江汽车站",
+   "summary": "国庆放假她第一次独自坐班车回家，车走了四个小时，爷爷在德江汽车站等她。",
+   "details": "铜仁到德江的班车一天几趟，她提前一天买了票。车上挤，她抱着书包坐在靠窗位，过盘山路时吐了一次。到德江汽车站已经下午两点，爷爷坐在站门口的水泥台阶上，脚边放着一个装着鸡蛋的网兜。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "归心似箭",
+     "心疼"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在车上一直算还有几公里，看见爷爷坐在台阶上，忽然觉得那三个小时不算什么。"
+   },
+   "sensory": {
+    "visual": "盘山路、爷爷和网兜",
+    "sound": "发动机、售票员报站",
+    "smell": "汽油、鸡蛋",
+    "touch": "座椅的塑料皮"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-116",
+   "title": "第一次月考垫底：年级六百多名",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-10-14",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高一第一次月考，她年级排名六百多，数学只考了61分。",
+   "details": "成绩单贴在年级办公室外的公告栏上，密密麻麻几百个名字，她从上往下找了很久，在很靠后的地方看见自己。数学61分，物理54分。班里同学大多是市里、县城来的，第一次月考就有人考满分。她回到座位上，把卷子塞进抽屉。",
+   "salience": 0.81,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "懵",
+     "羞",
+     "慌"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我数了数，从红纸最上面数到我那一行，数了两遍，还是六百多名。"
+   },
+   "sensory": {
+    "visual": "红纸排名、自己的名字",
+    "sound": "公告栏前的议论",
+    "smell": "油印纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-117",
+   "title": "在宿舍阳台哭了一场，给家里打电话没敢说",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-10-15",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "月考出成绩那晚她躲在阳台哭，给家里打电话只说'还好'。",
+   "details": "宿舍十点半熄灯，她端着洗脸盆去阳台，蹲在角落里哭。黎晓雨出来晾衣服，看见了也没问，只把一件外套披在她身上。后来她用小卖部的电话打回家，爷爷问考得怎样，她说'还行'。挂了电话她在宿舍楼下站了一会儿。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "委屈",
+     "孤独"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我不想让爷爷知道，他要是知道了，会一个人蹲在门槛上抽烟，抽到半夜。"
+   },
+   "sensory": {
+    "visual": "阳台的晾衣绳、楼下的路灯",
+    "sound": "水房的滴水声",
+    "smell": "洗衣粉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-118",
+   "title": "给自己定了一张时间表",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-10-20",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "她给自己定了时间表：五点五十起床，晚上十一点睡，每天补一小时数学。",
+   "details": "时间表写在一张硬卡纸上，贴在床头。五点半起床洗漱，五点五十到教室；中午不回宿舍，在教室趴二十分钟；晚自习后留二十分钟补数学。严开林看见她一个人留在教室，问了句'你哪个班的'，第二天给她找了两本旧习题集。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "决心",
+     "咬牙"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "卡纸被宿舍的潮气弄得卷了边，我用饭粒把它粘在床头的墙上。"
+   },
+   "sensory": {
+    "visual": "硬卡纸时间表、床头的墙",
+    "sound": "清晨的闹钟",
+    "smell": "宿舍的潮气"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-119",
+   "title": "校运会一千五百米，跑了第五",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-11-18",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-027",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "校运会她报了一千五百米，跑到最后一圈被人超了，第五名。",
+   "details": "铜仁一中的操场是塑胶的，跑道边站满了人。她报了最长的女子一千五百米，跑了五圈。前三圈她还能跟住，第四圈被两个人超过。黎晓雨和吴霜在弯道边喊她的名字，喊得破音。跑完她扶着栏杆走了很久。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "不甘",
+     "痛快"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "跑完我蹲在跑道边，看见塑胶跑道上自己的汗滴下去，一小片深色。"
+   },
+   "sensory": {
+    "visual": "塑胶跑道、看台上的班旗",
+    "sound": "广播、加油声",
+    "touch": "抽筋的小腿"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-120",
+   "title": "老人机被教导主任没收",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-12-05",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-028",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "她带老人机来学校，被麻永刚在校门口查出来收了，周末才还给她。",
+   "details": "那部老人机是爷爷买的，只能打电话发短信。她怕家里有事找不到她，就一直揣在兜里。那天早上麻永刚站在校门口，一个一个捏学生的口袋，捏到她的。她把手机交出去，登记名字的时候手有点抖。周末领回来时，手机壳被擦得很干净。",
+   "salience": 0.64,
+   "importance": 58,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "心虚",
+     "不安"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "手机被收的那几天，我每天路过小卖部都想给家里打个电话。"
+   },
+   "sensory": {
+    "visual": "校门口的记名册、老人机",
+    "sound": "麻主任的说话声",
+    "smell": "早晨的雾"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-121",
+   "title": "元旦晚会，她唱了首跑调的日语歌",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-12-30",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-042"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "班级元旦晚会，她唱了一首刚学会的日语歌，跑调跑到同学笑。",
+   "details": "谭佳负责排节目，起哄让她出个节目。她那时刚在网吧看过动画片的碟片，学了半首日语歌，歌词背了两天。唱到一半忘词，她干脆哼过去。黎晓雨在下面拍手拍得最响。晚会结束，班主任龙秀成说'明年再唱一遍'。",
+   "salience": 0.67,
+   "importance": 64,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "开心"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "日语歌词我一句都不知道什么意思，只记得调子，紧张得手一直攥着衣角。"
+   },
+   "sensory": {
+    "visual": "教室里的彩带、手机闪光",
+    "sound": "笑声、跑调的歌",
+    "taste": "谭佳分的瓜子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-122",
+   "title": "高一期末进步到年级三百名",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-01-14",
+    "end": null
+   },
+   "time_label": "高一上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-018"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高一上期末她考到年级三百名，数学从61分提到92分。",
+   "details": "成绩单上数学92分，她自己先看了三遍。龙秀成在评语里写'安静、能吃苦，进步大'。她给家里打电话，爷爷听完沉默了一会儿，说'钱够不够'。那个寒假她带回去三本习题册，在灶房边烤火边做。",
+   "salience": 0.73,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "欣慰",
+     "干劲"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "数学92分，离及格线不远了，可我知道那是我一题一题抠出来的。"
+   },
+   "sensory": {
+    "visual": "92分的卷子、灶房火塘",
+    "sound": "柴火、爷爷的问话",
+    "smell": "柴烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-123",
+   "title": "高一下开学，班里换了座位",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "TERM",
+    "start": "2017-02-13",
+    "end": null
+   },
+   "time_label": "高一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-018"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高一下开学重新排座，她被调到第三排中间，旁边是学习委员龙梅。",
+   "details": "龙秀成按成绩和视力排座，她调到第三排中间，同桌换成龙梅。龙梅笔记工整，用三种颜色，她借来抄过两次。两个人都不是爱讲话的性子，坐了一学期，说得最多的是'这道题你听懂没'。",
+   "salience": 0.58,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "平静",
+     "踏实"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "龙梅的红笔永远有三支，我笑她是开文具店的。"
+   },
+   "sensory": {
+    "visual": "三色笔记、第三排",
+    "sound": "早读声",
+    "smell": "新课本的油墨"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-124",
+   "title": "月考一百八十名，英语拖后腿",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-03-25",
+    "end": null
+   },
+   "time_label": "高一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-020",
+    "BIO-PER-SOC-044"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高一下第一次月考她一百八十名，英语只有九十几分，被石桂英点名。",
+   "details": "英语120分的卷子她考了94。石桂英把她的卷子单独抽出来，说'听力全错在最后两道，单词量不够'。她回去把高一课本后面的单词表撕下来揣在兜里。黎晓雨教她把单词写成小卡片，贴在床头。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "着急",
+     "有计划"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "床头贴满了小卡片，晚上翻身能看见，睡不着就背两个。"
+   },
+   "sensory": {
+    "visual": "卷子上的红叉、床头卡片",
+    "sound": "石老师念分数",
+    "smell": "油墨"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-125",
+   "title": "全班去锦江边远足",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-04-08",
+    "end": null
+   },
+   "time_label": "高一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040",
+    "BIO-PER-SOC-042"
+   ],
+   "place_id": "BIO-PLC-090",
+   "place_label": "铜仁市区",
+   "summary": "学校组织远足，全班从学校走到锦江边，走了两个多小时。",
+   "details": "四月天气好，队伍沿着锦江走，江面上有挖沙船。黎晓雨带了一包自家粉店的卤蛋，分给大家。走到一处河滩，男生下水摸鱼，女生坐在石头上晒太阳。她脱了鞋踩水，水凉得脚趾发麻。回程下起小雨，全班挤在公交车里唱歌。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "放松",
+     "开阔"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "锦江的水比贾村河宽多了，我站在河边想，原来铜仁是这个样子。"
+   },
+   "sensory": {
+    "visual": "锦江、挖沙船、河滩",
+    "sound": "水声、公交车上的歌",
+    "smell": "河腥味、卤蛋"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-126",
+   "title": "隔壁班男生递来一封折成心形的信",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-04-20",
+    "end": null
+   },
+   "time_label": "高一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "隔壁班一个男生托人递来一封折成心形的信，她看完原样折回去还给了人家。",
+   "details": "信是晚自习后塞进她书桌的，折成心形，里面写了两页。她看完脸红，第二天找到递信的人，把信原样还回去，说'我现在只想读书'。黎晓雨知道后笑了一晚上，说'你这个人真是'。她把这件事在QQ上跟墨辞烟说了一句，他回了个'哦'。",
+   "salience": 0.69,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "心乱"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那个'哦'字我看了一遍就关了手机，心里有点说不清楚的别扭。"
+   },
+   "sensory": {
+    "visual": "心形的信、被退回的书桌",
+    "sound": "晚自习的翻书声",
+    "smell": "信纸的香味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-127",
+   "title": "QQ上问他职校学什么，他回'打字'",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-05-06",
+    "end": null
+   },
+   "time_label": "高一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "她在QQ上问墨辞烟在职校学什么，他过了很久才回，说'学打字，以后学电脑'。",
+   "details": "宿舍熄灯后她躲在被子里用老人机登QQ。他的头像是默认的，昵称还是初中那个。她问'你们学校学哪样'，过了二十分钟才回：'打电脑，学打字。'她又问右手行不行，他说'两根指头，打得慢'。她盯着屏幕，打了几个字又删掉。",
+   "salience": 0.74,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "牵挂",
+     "无力"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我最后只回了一个'哦'，跟他一模一样。"
+   },
+   "sensory": {
+    "visual": "老人机的绿光屏",
+    "sound": "宿舍的呼吸声、按键声",
+    "touch": "冰凉的按键"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-128",
+   "title": "校征文拿了一等奖",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-05-10",
+    "end": null
+   },
+   "time_label": "高一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-018"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "学校'故乡'主题征文她拿了一等奖，写的是从大顶组到梅子小学那条泥路。",
+   "details": "龙秀成把征文题目写在黑板上，她写了那条泥路、爷爷的手电、雨天滑倒的水沟。写完自己读了一遍，觉得太土，交上去没抱希望。一周后红榜贴出来，她的名字在第一行。龙秀成把她叫到办公室，说'你写的东西有真东西'。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "意外",
+     "骄傲"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "红榜前我站了很久，觉得那条泥路好像从纸上一直通到学校门口。"
+   },
+   "sensory": {
+    "visual": "红榜、作文本",
+    "sound": "课间的喧闹",
+    "smell": "油印红榜"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-129",
+   "title": "文理分科：她选了理科",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-05-25",
+    "end": null
+   },
+   "time_label": "高一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-018",
+    "BIO-PER-SOC-019"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高一末文理分科，她选了理科，龙秀成问她'你物理不拔尖，想清楚没有'。",
+   "details": "分科表发下来，她犹豫了三天。文科她语文好，理科她数学好。她想去更远的地方，觉得理科路宽。龙秀成在办公室问她，她说想学跟电脑有关的东西。龙秀成点点头，说'那你物理要下狠功'。她在表上填了'理科'。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "决断",
+     "忐忑"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "填完'理科'两个字，我心里像放下了一块石头，又像搬上了一块。"
+   },
+   "sensory": {
+    "visual": "分科表、办公室的日光灯",
+    "sound": "办公室的谈话",
+    "smell": "油墨"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-130",
+   "title": "高一结束，她把课本捆成两摞搬回宿舍",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-07-08",
+    "end": null
+   },
+   "time_label": "高一下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "高一结束搬教室，她把课本和卷子捆成两摞，扛回宿舍。",
+   "details": "期末考完，教室里全是捆书用的塑料绳。她把高一的课本、练习册、卷子分成两摞，用绳子十字捆好。黎晓雨的书比她还多，两个人来回搬了三趟。走廊上到处是废纸，有人把卷子撕了往楼下扔。她把卷子留着，说'以后还要看'。",
+   "salience": 0.61,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "满足",
+     "期待"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我捆书的时候手被塑料绳勒出红印，可舍不得扔一张卷子。"
+   },
+   "sensory": {
+    "visual": "塑料绳、成摞的书",
+    "sound": "撕纸声、楼下的喊声",
+    "smell": "纸和汗"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-131",
+   "title": "暑假第一次想学日语",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-07-25",
+    "end": null
+   },
+   "time_label": "高一暑假",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "暑假在墨辞烟家看了一张《千与千寻》的碟片，她第一次想把日语听懂。",
+   "details": "他家的电视机是老式的，碟片是他从职校同学那里借的，字幕是繁体。看到千寻在隧道口回头那一段，她问'他们说的什么'，他说不知道。字幕跳得太快，她跟不上。回家的路上她一直在想那些音节，觉得好听。",
+   "salience": 0.75,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "好奇",
+     "向往"
+    ],
+    "intensity": 0.82
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天晚上我躺在床上，脑子里全是那句听不懂的话，翻来覆去。"
+   },
+   "sensory": {
+    "visual": "老电视、碟片、繁体字幕",
+    "sound": "日语对白、蝉鸣",
+    "smell": "他家的旧木头味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-132",
+   "title": "家里商量学费，她说不用上补习班",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-08-10",
+    "end": null
+   },
+   "time_label": "高一暑假",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "暑假家里商量高二的学费和补习班，爷爷说砸锅卖铁也供，她说不用上补习班。",
+   "details": "晚上在灶房里，奶奶把攒的钱从坛子里拿出来数，一沓零票。爷爷说镇上有人家孩子上补习班一年要几千。她算了算自己的成绩，说'我自己补，不用去'。爷爷蹲在门槛上抽烟，抽完说'你说了算'。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "懂事",
+     "心酸"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那些钱有一股坛子的味道，我数的时候手很轻，怕数破了。"
+   },
+   "sensory": {
+    "visual": "一沓零票、坛子、灶房",
+    "sound": "数钱声、爷爷的烟",
+    "smell": "坛子、柴火"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-133",
+   "title": "高二开学，进了理科(3)班",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-08-28",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-044",
+    "BIO-PER-SOC-043"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高二开学分班，她进了理科(3)班，班里四十六个人，班主任换成严开林。",
+   "details": "新教室在四楼，班牌上写着'高二(3)班'。四十六个人，原来高一的同学只剩几个。严开林第一次班会只在黑板上写了三个字'错题本'，然后说'从今天起，你们的错题本要比课本厚'。她坐第三排，同桌是龙梅。",
+   "salience": 0.71,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "重新开始",
+     "压力"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "新教室的窗户朝西，下午太阳晒进来，桌子上烫手，我拿本子垫着写。"
+   },
+   "sensory": {
+    "visual": "四楼、西晒的窗、班牌",
+    "sound": "新班的点名",
+    "smell": "新刷的墙"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-134",
+   "title": "严开林的错题本规矩",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-09-04",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-043"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "严开林规定每个错题都要写清错因和改正步骤，一周检查一次。",
+   "details": "他检查错题本的方式是随机抽人上台讲。第一周抽到邵远，第二周抽到她。她讲一道数列题，讲到一半卡住，严开林让她站到下课。下课后他把她的本子翻开，指着一行说'你错因写的是粗心，这不是错因'。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "受挫",
+     "开窍"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天回宿舍我把错题本从头翻了一遍，发现自己写了十几个'粗心'。"
+   },
+   "sensory": {
+    "visual": "错题本上的红笔批注",
+    "sound": "讲台上的讲解",
+    "smell": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-135",
+   "title": "日语兴趣小组第一次活动",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-10-12",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029",
+    "BIO-PER-SOC-042"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "令狐娟办的日语兴趣小组第一次活动，她在旧电脑上看了《龙猫》的片段，学五十音。",
+   "details": "活动课在图书馆二楼的小教室，来了十几个人。令狐娟用一台旧笔记本放《龙猫》片段，暂停，让大家听'となりのトトロ'怎么念。然后发下五十音图，教第一行あいうえお。她把五十音图折成四折，揣在口袋里。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "着迷"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那台电脑的风扇很响，可动画片里的音乐一响，我一下就坐直了。"
+   },
+   "sensory": {
+    "visual": "旧电脑、五十音图",
+    "sound": "动画片音乐、风扇声",
+    "smell": "图书馆的旧书"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-136",
+   "title": "把五十音写在硬纸片上",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-10-26",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029",
+    "BIO-PER-SOC-040"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "她用硬纸片做了一套五十音卡片，正反面写假名和罗马音，睡前背。",
+   "details": "硬纸片是从废纸箱上剪的，一共四十六张，用橡皮筋捆着。正面写假名，背面写罗马音和两个例词。她走路背、排队背、睡前背，背错一张就放回最下面。吴霜笑她'你学这个能考大学'，她说'我想看懂动画片'。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "着迷",
+     "专注"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "卡片被手汗浸得有点软，假名的那一面对着光看，能看见纸的纹路。"
+   },
+   "sensory": {
+    "visual": "硬纸片卡片、橡皮筋",
+    "sound": "背假名的声音",
+    "touch": "纸片的毛边"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-137",
+   "title": "高二首次月考九十名",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-10-18",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高二第一次月考她年级九十名，比高一期末还退了，物理只考了68分。",
+   "details": "理科班竞争比高一狠，年级排名出来，她九十名。物理68分，选择错了一半。严开林在班会上说'有的人以为进了理科班就稳了'，没点名，她低着头。那天晚上她把自己高一的物理笔记翻出来重抄了一遍。",
+   "salience": 0.73,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "沮丧",
+     "憋劲"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "68分那张卷子我贴在错题本第一页，每次翻都先看见它。"
+   },
+   "sensory": {
+    "visual": "68分的卷子、错题本第一页",
+    "sound": "班会上的话",
+    "smell": "油印"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-138",
+   "title": "化学竞赛选拔，她进了名单",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-11-10",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-022",
+    "BIO-PER-SOC-041"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "田茂盛选人参加化学竞赛培训，她和隔壁班的石静都进了名单。",
+   "details": "名单贴在化学实验室门口，一共十二个人。她看见自己的名字，又看见石静的名字。第一次培训在周六上午，田茂盛讲有机，讲得比平时深。她做了一整本笔记，回宿舍发现抄错了两页，又重抄。",
+   "salience": 0.69,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "压力"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "实验室里有一股试剂味，田老师说这味道闻久了就习惯了。"
+   },
+   "sensory": {
+    "visual": "实验室、名单",
+    "sound": "通风橱的嗡嗡声",
+    "smell": "试剂味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-139",
+   "title": "校运会八百米第五，吴霜在终点等她",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-11-17",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-027",
+    "BIO-PER-SOC-040",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "校运会她跑八百米，第五名，吴霜在终点递给她毛巾。",
+   "details": "高二她没敢报一千五，报了八百。跑完嗓子像火烧，吴霜把毛巾搭在她头上，说'比去年快了三秒'。她坐在看台下，看郑伟跑四百米，跑得像一阵风。那天下午班里拿了接力第三，全班在操场上抱成一团。",
+   "salience": 0.62,
+   "importance": 56,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "热闹"
+    ],
+    "intensity": 0.62
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "毛巾是吴霜的，有一股茶山的太阳味。"
+   },
+   "sensory": {
+    "visual": "看台、跑道、接力棒",
+    "sound": "广播、加油",
+    "smell": "毛巾上的太阳味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-140",
+   "title": "宿舍夜谈：以后想去哪",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-11-25",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040",
+    "BIO-PER-SOC-042",
+    "BIO-PER-SOC-047"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "熄灯后宿舍八个人聊以后想去哪，有人说学医，有人说回家教书。",
+   "details": "黎晓雨说想学医，因为她妈胃不好；吴霜说想考出去看海；谭佳说想当记者；杨琴说想回松桃教书。轮到她，她说'我想学电脑，可能去很远的地方'。她们问多远，她说'还不晓得'。",
+   "salience": 0.69,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "憧憬",
+     "迷茫"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我说'很远的地方'的时候，心里其实有个具体的影子，可我没说出来。"
+   },
+   "sensory": {
+    "visual": "熄灯后的天花板、手电光",
+    "sound": "压低的说话声",
+    "smell": "被子和洗发水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-141",
+   "title": "元旦晚会上她唱了半首日语歌",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-12-30",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-042",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-029"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "元旦晚会她唱了半首日语歌，这次没跑调，令狐娟在台下鼓掌。",
+   "details": "歌是令狐娟教的《四季歌》，她练了一个月，跟着电脑一句一句学。晚会那天她站在教室前面，手心出汗，开口时声音有点抖，唱到第二段稳了。唱完谭佳带头鼓掌，令狐娟在后排笑着点头。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "满足"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "唱完我坐下，心跳得厉害，可我发现自己在笑。"
+   },
+   "sensory": {
+    "visual": "彩带、投影的歌词",
+    "sound": "伴奏、掌声",
+    "taste": "晚会发的糖"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-142",
+   "title": "高二上期末六十名",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-01-20",
+    "end": null
+   },
+   "time_label": "高二上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-022"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高二上期末她考到年级六十名，化学考了班里第三。",
+   "details": "化学91分，班里第三，田茂盛在卷子上写'有竞赛底子'。总排名六十，比月考前进三十名。严开林在评语里写'继续'，只有一个词。她把成绩单拍照发给爷爷，爷爷让邻居家孩子念给他听。",
+   "salience": 0.69,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "踏实",
+     "开心"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爷爷在电话里说'六十名是多少'，我说'比以前好'，他说'那就好'。"
+   },
+   "sensory": {
+    "visual": "成绩单、评语'继续'",
+    "sound": "电话里的杂音",
+    "smell": "寒假前的教室"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-143",
+   "title": "高二下开学，教室搬到高三楼旁边",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-02-26",
+    "end": null
+   },
+   "time_label": "高二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高二下开学，理科班教室搬到高三楼旁边，走廊里能听见高三的晚自习。",
+   "details": "新教室在三楼，隔壁就是高三(1)班。晚自习时能听见隔壁翻卷子的声音，有时候能听见老师压着嗓子讲题。严开林说'你们现在是准高三'。她把课桌上的东西重新摆了一遍，把倒计时的小本子放在最显眼的地方。",
+   "salience": 0.67,
+   "importance": 64,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "被推着走"
+    ],
+    "intensity": 0.68
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "隔壁的灯比我们熄得晚，我每次走都往那边看一眼。"
+   },
+   "sensory": {
+    "visual": "高三楼、亮着的窗",
+    "sound": "隔壁的翻卷子声",
+    "smell": "楼道里的消毒水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-144",
+   "title": "跟着歌词学日语，把《Lemon》抄了三页",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-03-18",
+    "end": null
+   },
+   "time_label": "高二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "她把一首日语歌的歌词抄了三页，一个词一个词查，学会了大半。",
+   "details": "那首歌是她在黎晓雨的手机上听到的，循环了一晚上。她让黎晓雨把歌词发到她的老人机上，抄在本子上，用令狐娟给的小词典一个词一个词查。有的词查不到，她就去问令狐娟。抄到第三页，她能跟着唱下来了。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "沉迷",
+     "开心"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "本子上写满了拼音和假名，字挤在一起，可我自己看得懂。"
+   },
+   "sensory": {
+    "visual": "三页歌词、小词典",
+    "sound": "循环的歌",
+    "smell": "宿舍的洗发水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-145",
+   "title": "市化学竞赛拿了二等奖",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-04-14",
+    "end": null
+   },
+   "time_label": "高二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-022",
+    "BIO-PER-SOC-041"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "铜仁市高中化学竞赛，她二等奖，石静一等奖，两人只差四分。",
+   "details": "考场设在铜仁一中实验室，题目比平时难。她做完还剩十分钟，检查出两个错。成绩出来二等奖，石静一等奖。田茂盛说'你们两个都够格'。领奖那天她站在石静旁边，两个人谁也没说话。",
+   "salience": 0.73,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不甘",
+     "认可"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "差四分，我盯着那张奖状看了很久，觉得四这个数字有点刺眼。"
+   },
+   "sensory": {
+    "visual": "奖状、实验室",
+    "sound": "颁奖的掌声",
+    "smell": "试剂和打印纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-146",
+   "title": "和石静因为一分吵起来",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-04-25",
+    "end": null
+   },
+   "time_label": "高二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-041",
+    "BIO-PER-SOC-022"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "月考化学她比石静高一分，石静说她的步骤分给多了，两人在实验室门口吵起来。",
+   "details": "卷子发下来，她91，石静90。石静拿着卷子来找她，说她最后一道题的步骤写得不完整，不该给满分。她说标准答案就是这么写的。两个人声音越来越大，田茂盛出来把两张卷子都拿走了，说'我重新判'。",
+   "salience": 0.74,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "生气",
+     "委屈"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我气得手抖，可心里也知道她不是无理取闹，她只是不服。"
+   },
+   "sensory": {
+    "visual": "两张卷子、实验室门口",
+    "sound": "争吵声",
+    "smell": "试剂的酸味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-147",
+   "title": "石静先开口，两人换了笔记",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-05-08",
+    "end": null
+   },
+   "time_label": "高二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-041"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "吵完半个月，石静在食堂端着盘子坐到她对面，说'笔记换着看'。",
+   "details": "那天中午食堂人多，石静端着盘子站在她对面，问'这里有人没'。她摇头。石静坐下，吃了两口，说'我那个竞赛笔记你拿去抄，你的错题本借我'。她愣了一下，把错题本从书包里拿出来。两个人吃完一起走回教学楼。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "释然",
+     "惺惺相惜"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我们俩走路隔了半米，谁也没提那场架，可我知道这事过去了。"
+   },
+   "sensory": {
+    "visual": "食堂的餐盘、错题本",
+    "sound": "食堂的喧闹",
+    "smell": "菜籽油"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-148",
+   "title": "省作文大赛三等奖，写的是那条山路",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-05-20",
+    "end": null
+   },
+   "time_label": "高二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-018"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "贵州省中学生作文大赛她拿三等奖，写的是《山路那头》。",
+   "details": "作文是龙秀成推荐的，她改了四稿。写爷爷的手电、写雨天滑倒的水沟、写村小撤并那天。得奖名单在学校公示栏贴出来，她名字在三等奖里。龙秀成说'你要是写得更狠一点，能上一等'。她把奖状卷起来带回家。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "自豪",
+     "想家"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爷爷把奖状拿到堂屋，和小学那些贴在一起，墙快贴满了。"
+   },
+   "sensory": {
+    "visual": "公示栏、奖状",
+    "sound": "课间的议论",
+    "smell": "油印纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-149",
+   "title": "高二下期末四十五名，暑假补课",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-07-06",
+    "end": null
+   },
+   "time_label": "高二下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-022"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高二下期末她四十五名，暑假学校组织补课，她留校三周。",
+   "details": "期末四十五名，是她到铜仁一中后的最好成绩。暑假补课三周，教室里热得像蒸笼，电扇吹出来的风也是热的。她中午趴在桌上睡，醒来卷子粘在胳膊上。田茂盛周末给竞赛的几个人单独讲题，讲完请大家吃冰棍。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "坚持",
+     "疲惫"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "冰棍是绿豆的，我含在嘴里，觉得这个夏天也没有那么难过。"
+   },
+   "sensory": {
+    "visual": "暑期的教室、电扇",
+    "sound": "蝉鸣、翻卷子",
+    "taste": "绿豆冰棍"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-150",
+   "title": "暑假去市区书店，买了第一本日语语法书",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-08-05",
+    "end": null
+   },
+   "time_label": "高二暑假",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-090",
+   "place_label": "铜仁市区",
+   "summary": "暑假她去铜仁市区的书店，买了一本日语语法书，还抄下了几本参考书的名字。",
+   "details": "黎晓雨带她去市区的书店，两层，空调开得足。她在日语那一排站了很久，挑了一本薄的语法书，又翻了一本很厚的词典，看了看价格放回去。黎晓雨买了一本小说。出来时下了阵雨，两人在店门口躲雨。",
+   "salience": 0.69,
+   "importance": 68,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "满足",
+     "向往"
+    ],
+    "intensity": 0.72
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那本语法书我包了书皮，一直用到高三毕业。"
+   },
+   "sensory": {
+    "visual": "书店的日语书架、阵雨",
+    "sound": "书页翻动、雨声",
+    "smell": "新书和雨"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-151",
+   "title": "高三开学，教学楼挂上倒计时牌",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-08-28",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-043"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高三开学，教学楼门口挂上'距高考还有283天'的电子牌，她每天进楼都看一眼。",
+   "details": "高三楼门口立了一块电子倒计时牌，红色数字一天一天变小。开学典礼上石维汉校长讲话，说'这一年你们要耐得住'。严开林把班里的座位重排，她调到第二排靠过道。她的书桌上多了一个小本子，专门记每天的任务。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "斗志"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那串红色数字我第一次看见时是283，后来它变得越来越像我心跳的次数。"
+   },
+   "sensory": {
+    "visual": "红色电子倒计时、高三楼",
+    "sound": "开学典礼的喇叭",
+    "smell": "新学期的粉笔"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-152",
+   "title": "高三第一次月考四十五名",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-09-28",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高三第一次月考四十五名，理综第一次合卷，她没做完。",
+   "details": "理综三科合卷300分，她只考了205，生物最后两道大题空着。严开林把她的卷子摊开，说'你会做，是时间不够'。从那天起她开始掐表做理综，每周两套。错题本上多了一栏'用时'。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "慌",
+     "调整"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "化学卷子合上的时候，我还有一整页没写，手一直在抖。"
+   },
+   "sensory": {
+    "visual": "理综答题卡、空着的题",
+    "sound": "收卷铃",
+    "smell": "考场里的纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-153",
+   "title": "模考掉到八十名，开始失眠",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-11-08",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "第二次模考她掉到八十名，晚上开始睡不着，翻来覆去到一两点。",
+   "details": "模考成绩出来那天她没去吃晚饭。晚上躺下，脑子自动开始过白天错的题，越想越清醒。宿舍里有人打呼噜，她数羊数到两百，还是睡不着。第二天早读直打哈欠，被严开林看见。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "焦虑",
+     "疲惫"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我开始怕天黑，因为天一黑就知道又要躺很久。"
+   },
+   "sensory": {
+    "visual": "天花板、宿舍的暗影",
+    "sound": "呼噜声、心跳",
+    "smell": "被子里闷住的气"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-154",
+   "title": "凌晨两点醒来，在走廊坐了一会儿",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-11-15",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中宿舍",
+   "summary": "凌晨两点她醒了就睡不着，披着校服到走廊上坐，黎晓雨出来陪她。",
+   "details": "走廊的灯是声控的，她一走动就亮。她坐在楼梯口，抱着膝盖看窗外的路灯。过一会儿黎晓雨披着外套出来，什么也没问，就坐在她旁边。两个人坐了很久，黎晓雨说'我妈说睡不着就数数，数呼吸'。",
+   "salience": 0.76,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "孤独",
+     "被陪着"
+    ],
+    "intensity": 0.82
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "走廊很冷，我坐了一会儿脚就麻了，可我不想回去躺着。"
+   },
+   "sensory": {
+    "visual": "走廊灯、窗外的路灯",
+    "sound": "声控灯亮起、风声",
+    "smell": "走廊的凉气"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-155",
+   "title": "严开林找她谈话：把目标拆成每天的任务",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-11-22",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "严开林把她叫到办公室，让她别盯着名次，把目标拆成每天的任务。",
+   "details": "办公室里只有他一个人，桌上摊着成绩册。他说'你现在的问题不是不会，是怕'。她没说话。他让她把'考多少名'改成'今天做几道题、背几个词'，写在纸上。她回教室后撕了原来那张写着'前三十'的纸条。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被理解",
+     "松开一点"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "撕纸条的时候我手有点抖，撕完忽然觉得轻了一点。"
+   },
+   "sensory": {
+    "visual": "办公室、成绩册、写了'前三十'的纸条",
+    "sound": "办公室的钟",
+    "smell": "茶叶和粉笔"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-156",
+   "title": "日语小组停了，她自己每天背十分钟",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-12-06",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-029"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高三停了社团活动，她跟令狐娟说想继续学，令狐娟把词典借给了她。",
+   "details": "学校通知高三停所有社团。她去找令狐娟，说不想断。令狐娟从抽屉里拿出一本旧词典，说'每天十分钟，别多'。从那天起她每天晚自习前背十个词，把词写在卷子的空白处，做完题看一眼。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "珍惜",
+     "坚持"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "令狐老师说'每天十分钟'的时候，我差点哭出来。"
+   },
+   "sensory": {
+    "visual": "旧词典、卷子空白处的词",
+    "sound": "晚自习前的铃声",
+    "smell": "旧书"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-157",
+   "title": "发烧三十九度，去校医室打了一针",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-12-18",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "她发烧到三十九度还去上课，被黎晓雨拖去校医室打针。",
+   "details": "早上起来头重脚轻，她硬撑着去教室。第二节课眼前发黑，黎晓雨摸她的额头，直接把她架去校医室。校医量了体温，三十九度一，打了一针，让她回宿舍睡。她睡到下午，醒来发现床头放着黎晓雨买的粥。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "虚弱",
+     "被照顾"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "粥是白粥，加了一点糖，我喝着喝着就哭了，也不知道哭什么。"
+   },
+   "sensory": {
+    "visual": "校医室的白墙、粥",
+    "sound": "校医的说话声",
+    "taste": "甜白粥",
+    "touch": "发烫的额头"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-158",
+   "title": "跨年夜，走廊上看远处的烟花",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-12-31",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-042"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "跨年夜高三不放假，她和黎晓雨、谭佳在走廊上看市区的烟花。",
+   "details": "晚自习下课，走廊上挤满了人。市区的烟花在远处炸开，声音传过来已经闷了。谭佳说'明年这个时候我们就解放了'。她靠在栏杆上，看烟花一朵一朵开，忽然想起初中毕业那年的跨年夜。",
+   "salience": 0.73,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "感慨",
+     "期待"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "烟花的光映在玻璃上，我看见自己的脸，觉得比三年前瘦了。"
+   },
+   "sensory": {
+    "visual": "远处的烟花、玻璃上的倒影",
+    "sound": "闷响的烟花、人群",
+    "smell": "冬夜的冷"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-159",
+   "title": "高三上期末三十五名",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-01-25",
+    "end": null
+   },
+   "time_label": "高三上学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-023"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高三上期末她考到三十五名，生物满分90考了82。",
+   "details": "期末成绩出来，三十五名，是她高中最好的一次。龙玉梅在她的生物卷子上写'稳'。严开林在班会上念进步名单，念到她时停了一下，说'这个同学会自己找路'。那个寒假她只在家待了七天就回学校补课。",
+   "salience": 0.73,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "欣慰",
+     "更紧张"
+    ],
+    "intensity": 0.78
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "三十五名，我把这个数字写在小本子第一页，下面画了一条线。"
+   },
+   "sensory": {
+    "visual": "成绩单、小本子上的数字",
+    "sound": "班会",
+    "smell": "寒假的教室"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-160",
+   "title": "开学百日誓师，她举右手喊得嗓子哑",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-02-25",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-017",
+    "BIO-PER-SOC-043",
+    "BIO-PER-SOC-039"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高考百日誓师大会在操场开，她举右手跟着喊，喊到嗓子哑。",
+   "details": "操场上站满了高三的学生，红横幅一条接一条。石维汉校长讲话，严开林代表班主任发言。全年级举右手宣誓，她喊得很大声，喊完发现嗓子哑了。散会时她看见黎晓雨眼睛红红的，两个人对着笑了一下。",
+   "salience": 0.76,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "热血",
+     "悲壮"
+    ],
+    "intensity": 0.82
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "喊到后来听不见自己的声音，只听见几千个人一起喊。"
+   },
+   "sensory": {
+    "visual": "红横幅、举起的手臂",
+    "sound": "宣誓声",
+    "smell": "操场上的土和汗"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-161",
+   "title": "二模三十名，理综第一次做完",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-03-28",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-022"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "二模她考到年级三十名，理综第一次在规定时间内全部做完。",
+   "details": "这一次她掐着表，选择填空五十分钟，大题一小时。收卷时她把最后一道题的答案抄在草稿纸上，手是稳的。成绩出来理综248，总分进了年级前三十。田茂盛在实验室门口跟她说'你现在有底了'。",
+   "salience": 0.74,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "踏实",
+     "信心"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "铃响的时候我把笔放下，第一次觉得时间站在我这边。"
+   },
+   "sensory": {
+    "visual": "答题卡、草稿纸",
+    "sound": "收卷铃",
+    "smell": "考场"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-162",
+   "title": "三模二十二名，严开林说'稳住'",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-05-09",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "三模她年级二十二名，严开林在走廊上只说了两个字'稳住'。",
+   "details": "三模是高考前最后一次大考，她考了二十二名。成绩出来那天严开林在走廊上碰见她，点了点头说'稳住'。她回到教室，把课桌上堆的卷子整理了一遍，只留下最重要的几本。黎晓雨说'你别再熬夜了'。",
+   "salience": 0.71,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "平静",
+     "紧张"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "'稳住'两个字我记了很久，比任何鼓励的话都有用。"
+   },
+   "sensory": {
+    "visual": "走廊、整理好的课桌",
+    "sound": "走廊上的脚步",
+    "smell": "初夏的风"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-163",
+   "title": "填志愿：她想去日本学计算机",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-05-20",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-018",
+    "BIO-PER-FAM-003"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "填志愿前的谈话，她说想去日本学计算机，严开林问她'家里同意吗'。",
+   "details": "严开林把她叫到办公室，桌上摊着一本报考指南。她说想学计算机，想去日本。严开林沉默了一会儿，问家里知不知道、钱够不够。她说不晓得。那天晚上她给家里打电话，爷爷在电话那头很久没说话，最后说'你想去就去，莫担心钱'。",
+   "salience": 0.81,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "决绝",
+     "愧疚"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爷爷说'莫担心钱'的时候声音有点抖，我握着手机站在走廊上，一句话也说不出来。"
+   },
+   "sensory": {
+    "visual": "报考指南、办公室",
+    "sound": "电话里的沉默",
+    "smell": "办公室的茶"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-164",
+   "title": "高考第一天，语文作文写的是'路'",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-07",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-019"
+   ],
+   "place_id": "BIO-PLC-082",
+   "place_label": "德江县城",
+   "summary": "高考在铜仁市考点，第一天语文作文题她写了'路'，写完还剩十分钟。",
+   "details": "学校包车送考，考点门口全是家长。她进考场前和黎晓雨抱了一下。语文卷子发下来，她先看作文题，脑子里一下想到那条山路。作文写了八百多字，收笔时还剩十分钟。出考场时太阳很大，她站在树荫下等黎晓雨。",
+   "salience": 0.81,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "专注",
+     "平静"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "写作文的时候我很平静，像在给一个人讲我走过的路。"
+   },
+   "sensory": {
+    "visual": "考点门口、树荫",
+    "sound": "家长的说话声、广播",
+    "smell": "六月的柏油路"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-165",
+   "title": "高考结束那晚，全班在操场上坐着",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-08",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-039",
+    "BIO-PER-SOC-040",
+    "BIO-PER-SOC-042",
+    "BIO-PER-SOC-043",
+    "BIO-PER-SOC-019"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "高考结束那晚，全班在操场上坐着，有人撕了卷子，她一张没撕。",
+   "details": "考完最后一科英语，她在校门口站了很久。晚上全班在操场上坐着，有人把卷子撕了往天上扔，白花花一片。她把自己那一摞卷子抱在怀里，一张也没撕。严开林来操场转了一圈，说'都早点回去睡'。",
+   "salience": 0.81,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "空",
+     "解脱"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "纸片像雪一样落下来，我坐着没动，觉得那些卷子还有用。"
+   },
+   "sensory": {
+    "visual": "操场、撕碎的卷子",
+    "sound": "笑声、歌声",
+    "smell": "夏夜的草"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-166",
+   "title": "毕业典礼，她上台领优秀毕业生",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-15",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-SOC-017",
+    "BIO-PER-SOC-019",
+    "BIO-PER-SOC-018"
+   ],
+   "place_id": "BIO-PLC-093",
+   "place_label": "铜仁一中",
+   "summary": "毕业典礼在礼堂举行，她上台领了优秀毕业生证书。",
+   "details": "礼堂里坐满了人，舞台上挂着'2019届毕业典礼'。石维汉校长给优秀毕业生发证书，念到她的名字时，她走上台，鞠躬，接证书。台下黎晓雨举着手机拍。散场后她在校门口和龙秀成合影，龙秀成说'你写字有底子，别丢了'。",
+   "salience": 0.77,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "骄傲",
+     "不舍"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "证书挺薄，拿在手里却沉，我想到七年前那张三好学生奖状。"
+   },
+   "sensory": {
+    "visual": "礼堂、证书",
+    "sound": "校歌、掌声",
+    "smell": "礼堂的旧椅子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-167",
+   "title": "查分：615分，爷爷把分数念给邻居听",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-23",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "查分那天她在家里，615分，爷爷把分数念给来串门的邻居听。",
+   "details": "查分是晚上十点开放，她在小卖部的电脑上查，爷爷站在后面。网页卡了很久，分数跳出来：615。她盯着看了两遍。爷爷问多少，她说615。回家路上爷爷碰到人就停下来，说'我孙女考了六百一十五'。奶奶在灶房里擦眼泪，说'我就晓得'。",
+   "salience": 0.84,
+   "importance": 90,
+   "clarity": "PRECISE",
+   "emotional_context": {
+    "emotions": [
+     "激动",
+     "想哭"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "奶奶擦眼泪的时候手里还拿着锅铲，我过去抱她，她身上全是油烟味。"
+   },
+   "sensory": {
+    "visual": "小卖部的电脑屏、灶房",
+    "sound": "小卖部的风扇、爷爷的声音",
+    "smell": "油烟、夏天的土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-168",
+   "title": "收到日本寄来的录取通知书",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-26",
+    "end": null
+   },
+   "time_label": "高三下学期",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "place_id": "BIO-PLC-001",
+   "place_label": "大顶组家中",
+   "summary": "六月下旬，一个厚厚的国际信封寄到村口小卖部，里面是御茶水女子大学的合格通知书。",
+   "details": "信封上印着日文，小卖部老板不认得，专门送到她家院坝。她拆开，里面有一份合格通知书、入学材料和一封用英文写的说明。爷爷看不懂，只问'是不是考上了'。她点头，爷爷把通知书拿在手里翻来覆去地看，最后说'这个纸好'。",
+   "salience": 0.82,
+   "importance": 88,
+   "clarity": "PRECISE",
+   "emotional_context": {
+    "emotions": [
+     "激动",
+     "不真实"
+    ],
+    "intensity": 0.92
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "信封上的日文字我一个一个认，认得磕磕绊绊，可'合格'两个字我看懂了。"
+   },
+   "sensory": {
+    "visual": "国际信封、日文通知书",
+    "sound": "拆信封的声音、爷爷的问话",
+    "smell": "新纸和院坝的土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-SCH-169",
+   "title": "离开家那天，爷爷送到村口",
+   "domain": "life_history.school",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-28",
+    "end": null
+   },
+   "time_label": "高三暑假",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-003",
+   "place_label": "贾村村",
+   "summary": "六月二十八她拖着行李箱离开大顶组，奶奶塞了一包腊肉，爷爷送到村口，墨辞烟站在石桥边。",
+   "details": "行李箱是镇上买的，轮子在土路上颠。奶奶把一包腊肉和一瓶酸辣椒塞进箱子，又偷偷塞了两百块钱。爷爷挑着空背篼送她到村口石桥。墨辞烟已经在那里等着，帮她把箱子拎上通村面包车。她上车后没敢回头，车开出去一段才从后窗看，爷爷还站在桥头。",
+   "salience": 0.84,
+   "importance": 92,
+   "clarity": "PRECISE",
+   "emotional_context": {
+    "emotions": [
+     "舍不得",
+     "坚定"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "车拐过垭口的时候我才回头，桥头那个黑点还在，阿墨站在旁边没动。"
+   },
+   "sensory": {
+    "visual": "土路、行李箱、桥头的黑点",
+    "sound": "面包车发动、蝉声",
+    "smell": "腊肉、土路的灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  }
+ ]
+}

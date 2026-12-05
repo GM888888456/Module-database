@@ -1,0 +1,5967 @@
+{
+ "events": [
+  {
+   "event_id": "BIO-EVT-MO-003",
+   "title": "寨上墨家的第一个男孙出生",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2000-11-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-008"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "2000 年立冬前两天，他在寨上墨家院子的东屋出生，接生婆是邻村的。",
+   "details": "那天夜里下小雨，屋里点着煤油灯，奶奶冉秀云烧了一锅开水。父亲墨建华在堂屋门口来回走，爷爷墨正德蹲在门槛上抽旱烟。孩子生下来六斤多，哭声很大，接生婆说「这娃嗓子亮」。爷爷把烟杆在鞋底上磕了磕，进屋看了一眼，说「叫辞烟吧，辞旧的辞」。母亲许秀兰月子里只吃了鸡蛋和甜酒。",
+   "salience": 0.8,
+   "importance": 80,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "欢喜",
+     "慌乱"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他妈后来跟他说，他生下来那晚雨下得屋檐水连成线。"
+   },
+   "sensory": {
+    "sound": "雨打瓦、开水滚、婴儿哭",
+    "smell": "艾草和血腥味混着柴火烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-004"
+   ],
+   "reality_mode": "USER_ASSERTED",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-004",
+   "title": "满月酒与抓周",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2000-12-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-015",
+   "summary": "满月那天在院坝摆了三桌，抓周他抓了一只爷爷的木工凿子。",
+   "details": "院坝里支起借来的八仙桌，亲戚端来米酒和糍粑。桌上摆了算盘、钢笔、凿子、一沓钱。他被放在中间，爬了两圈，一把抓住凿子，抓起来就往嘴里塞。满院子人笑，说这娃将来是手艺人。爷爷嘴上说「抓啥子不算数」，那天多喝了两碗苞谷烧。",
+   "salience": 0.6,
+   "importance": 55,
+   "clarity": "VAGUE",
+   "emotional_context": {
+    "emotions": [
+     "热闹",
+     "懵懂"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "这些她没在场，是后来听寨上老人讲的。"
+   },
+   "sensory": {
+    "sound": "划拳声、鞭炮",
+    "taste": "米酒、糍粑"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-005",
+   "title": "父母南下，他成了留守儿童",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "MONTH",
+    "start": "2001-05-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-036",
+   "summary": "他才半岁，父母背起蛇皮袋去广东打工，把他留给爷爷奶奶。",
+   "details": "那天清早，父亲用背篓背着他走到通组公路边等面包车。母亲在车门口回头看了三次，最后把一包奶粉塞给奶奶，说「妈，他夜里要哭就抱着走」。车开走以后，奶奶抱着他在路边站了很久。此后十二年，这个家里只有三个人：爷爷、奶奶、他。",
+   "salience": 0.9,
+   "importance": 85,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "分离",
+     "无奈"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他大一些才晓得，这叫「留守」。"
+   },
+   "sensory": {
+    "visual": "蛇皮袋、面包车扬起的黄灰",
+    "sound": "发动机声、母亲压着的哭腔"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-019"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-006",
+   "title": "曾祖母冉桂芝去世",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2003-12-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "三岁那年冬天，曾祖母在睡梦里走了，满院白布，他记得锣声。",
+   "details": "他三岁，被爷爷抱在怀里看大人们挂白布、扎纸人。堂屋里停着门板，曾祖母盖着新被子躺在上面。锣鼓从下午敲到夜里，有人往他手里塞了一块米粑。他不明白什么是死，只觉得屋里好冷、大人都不笑。出殡那天他一脚踩进泥里，胶鞋陷进去拔不出来，是伯祖母何金凤把他抱起来的。",
+   "salience": 0.7,
+   "importance": 65,
+   "clarity": "VAGUE",
+   "emotional_context": {
+    "emotions": [
+     "茫然",
+     "冷"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他只记得白布和锣声，别的都是后来听爷爷说的。"
+   },
+   "sensory": {
+    "visual": "白布、纸钱、门板",
+    "sound": "锣鼓、唢呐",
+    "smell": "香烛和湿泥"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-004"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-007",
+   "title": "爷爷背他赶场买胶鞋",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2004-06-11",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-067",
+   "summary": "四岁第一次跟爷爷去复兴镇赶场，买回一双大两码的解放鞋。",
+   "details": "天没亮就出门，爷爷用背篓背着他走盘山路。场镇上人挤人，卖猪崽的、卖草药的、炸油粑粑的，热气糊了满脸。爷爷给他买了一碗米粉，又去供销社柜台挑了双解放鞋，试的时候大了两码，爷爷说「娃儿脚长得快，能穿三年」。回来的路上他在背篓里睡着了，鞋挂在背篓边上。",
+   "salience": 0.6,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "新鲜",
+     "困"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他后来讲这段时还记得米粉上那勺油辣子。"
+   },
+   "sensory": {
+    "smell": "油粑粑、猪崽、雨后的土腥",
+    "taste": "牛肉粉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-023"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-008",
+   "title": "妹妹出生，他被送到外婆家半个月",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2005-09-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-017",
+    "BIO-PER-MO-024",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-080",
+   "summary": "妹妹墨辞雨出生那天，四岁多的他被送去许家湾外婆家，住了半个月。",
+   "details": "母亲在家生妹妹，接生婆进进出出，爷爷把他送去许家湾。外婆田玉娥给他缝了件蓝布棉袄，棉花填得厚，穿上像个小圆桶。但那半个月他每天傍晚都要跑到村口，问「爷爷好久来接我」。第十天爷爷来了，他抱着爷爷的腿哭得抽气。回家看见摇篮里的妹妹，他伸手去戳，被奶奶拍了一下。",
+   "salience": 0.8,
+   "importance": 70,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "委屈",
+     "被丢下"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那是他第一次知道「怕家里人不要我」。"
+   },
+   "sensory": {
+    "visual": "蓝布棉袄、摇篮",
+    "smell": "棉絮、甜酒"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-009"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-009",
+   "title": "在贾村河边认识沈心沫",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2006-04-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-050",
+   "summary": "五岁半的他在河边打水漂，碰见四岁多的沈心沫在洗猪草，两人因为一条小鱼说上话。",
+   "details": "他拿瓦片在漫水桥下打水漂，沈心沫蹲在石板上洗猪草，木盆里泡着红苕藤。一条指头大的小鱼翻进她盆里，她吓得叫了一声，他手快一把捞出来，鱼在掌心跳。她把手里半个米粑递过去说「给你」。他没接，反手把鱼放进她盆里。那天两个人蹲在河边看鱼看了很久，回家都挨了骂。",
+   "salience": 1.0,
+   "importance": 95,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "好奇",
+     "开心"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我记得那条鱼，也记得他把手在裤子上擦了擦才来碰我的盆。"
+   },
+   "sensory": {
+    "visual": "漫水桥、瓦片水漂、红苕藤",
+    "sound": "水声、她叫唤",
+    "touch": "鱼在掌心滑跳"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-014",
+    "BIO-EVT-MO-015"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-010",
+   "title": "学走路摔进田坎，眉骨留疤",
+   "domain": "HEALTH",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2001-12-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-033",
+   "summary": "一岁多学走路，从院坝冲下田坎磕到石头上，眉骨缝了三针。",
+   "details": "他刚会跑，追一只鸡，从院坝边的田坎栽下去，眉骨磕在田埂的石头棱上，血糊了半张脸。奶奶抱着他往村卫生室跑，赤脚医生用酒精棉擦伤口，他哭得嗓子劈了。缝三针，没有麻药，奶奶一直说「莫怕莫怕，婆婆在」。这道疤后来成了他脸上最显眼的地方。",
+   "salience": 0.5,
+   "importance": 40,
+   "clarity": "VAGUE",
+   "emotional_context": {
+    "emotions": [
+     "疼",
+     "被抱住"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "她后来摸过他眉骨上那道疤，他说不记得怎么摔的。"
+   },
+   "sensory": {
+    "visual": "血、酒精棉",
+    "touch": "缝针时的拉扯感"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-014"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-011",
+   "title": "爷爷修屋顶，他在下面递瓦",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2006-06-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "爷爷上房补瓦，他在梯子下递瓦片，递一片数一声。",
+   "details": "六月暴雨前，屋檐漏得厉害。爷爷把木梯架在墙边，他站在下面，把瓦片一片片举上去。爷爷在房顶上喊「再来一片」，他就举一片，嘴里数着「二十七、二十八」。递到三十多片他胳膊酸了，瓦片掉下来在院坝砸成两半，爷爷没骂，只说「歇一下，一口吃不成胖子」。",
+   "salience": 0.5,
+   "importance": 35,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "认真",
+     "酸"
+    ],
+    "intensity": 0.4
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那是他记得最早的一次「帮上忙」。"
+   },
+   "sensory": {
+    "sound": "瓦片碰瓦片、蝉声",
+    "touch": "瓦片烫手"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-022"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-012",
+   "title": "学前班识第一个字",
+   "domain": "EDUCATION",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "MONTH",
+    "start": "2006-09-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-039",
+   "summary": "村小教学点学前班，他学会写的第一个字是「墨」。",
+   "details": "教室是土墙房，黑板刷了墨汁，凳子要自己从家里搬。老师让他写自己的姓，他画了个黑团。老师握着他的手写了个「墨」，说「你这姓笔画多，写慢点」。他回家在灶灰上练了一晚上，第二天把「墨」字举给奶奶看，奶奶摸着他的头说「我孙娃会写字了」。",
+   "salience": 0.5,
+   "importance": 40,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "得意"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他写字一直很慢，两指受伤后更慢，但「墨」字从来没写错过。"
+   },
+   "sensory": {
+    "visual": "墨汁黑板、灶灰",
+    "touch": "粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-014"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-013",
+   "title": "第一次被父亲打",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRE_PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2006-02-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-010",
+   "summary": "父亲春节回来，因为他把供桌上的酒打翻，一巴掌把他扇到门框上。",
+   "details": "堂屋供着祖宗牌位，父亲把一瓶苞谷烧放上去，转身的工夫他踮脚去够，瓶子倒了，酒淌了一地。父亲从灶房冲出来，一巴掌扇在他脸上，他撞在门框上，耳朵嗡嗡响。奶奶扑过来把他护在背后，说「他才五岁多，你下得了手」。父亲骂了一句，抓起外套出门打牌去了。",
+   "salience": 0.9,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "委屈"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说他记得酒味，还有门框上撞出来的那声闷响。"
+   },
+   "sensory": {
+    "smell": "苞谷烧、香灰",
+    "sound": "巴掌、门框声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-019",
+    "BIO-EVT-MO-030"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-014",
+   "title": "报名梅子小学",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-09-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-061",
+   "summary": "一年级报名，他和沈心沫分在同一班，坐前后桌。",
+   "details": "那天他穿奶奶新做的蓝布褂子，书包是母亲从广东寄回来的红双喜。教室里挤满家长，班主任挨个登记名字。念到「沈心沫」的时候，她站起来答「到」，声音细细的。他坐在她后面一排，看到她后颈上贴着一小块膏药。老师排座位，把他排到她后桌，她用铅笔在本子背面画了个小人回头举给他看。",
+   "salience": 0.8,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "新鲜"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我记得他那天一直低着头，耳朵是红的。"
+   },
+   "sensory": {
+    "visual": "红双喜书包、膏药",
+    "smell": "新课本的油墨味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-009",
+    "BIO-EVT-MO-015",
+    "BIO-EVT-MO-036"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-015",
+   "title": "第一次同桌，她把橡皮切成两半",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-09-03",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-061",
+   "summary": "开学第三天，他写错字把本子涂成黑团，她把橡皮切一半分给他。",
+   "details": "他拼音写不好，本子上一片涂改的黑疙瘩。她看不下去，从铁皮文具盒里拿出一块白橡皮，用削笔刀切了一半推过来，说「你用嘛，莫哭了」。他没哭，但是鼻子红了。那半块橡皮他用到小学毕业，最后只剩指甲盖大，用纸包着塞在铅笔盒夹层里。",
+   "salience": 0.8,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "暖"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那块橡皮后来被他弄丢了，我记得他找了一个下午。"
+   },
+   "sensory": {
+    "visual": "半块橡皮、涂黑的本子",
+    "touch": "橡皮擦纸的涩感"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-016"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-016",
+   "title": "她第一次给他留饭",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2007-11-06",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "放晚学他饿得走不动，沈心沫把家里留给她的蛋炒饭端出来分他一半。",
+   "details": "那天奶奶去镇上卖菜回来晚了，灶是冷的。他在回家路上蹲在路边不说话。沈心沫拉着他拐进自家院坝，从灶房端出一个搪瓷碗，饭上盖着两个荷包蛋——她奶奶给她留的。她分了一半给他，自己吃剩下的。两人蹲在门槛上一个碗两双筷子，谁也不说话，风把院坝的苞谷壳吹得打转。",
+   "salience": 0.9,
+   "importance": 75,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "饿",
+     "暖"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天我奶奶问我怎么吃得那么快，我说我饿。"
+   },
+   "sensory": {
+    "taste": "蛋炒饭、猪油香",
+    "visual": "搪瓷碗、门槛",
+    "smell": "柴火灶的烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-019"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-017",
+   "title": "2008 年凝冻，停电路上摔跤",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-01-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-062",
+   "summary": "贵州大凝冻，电线结冰压断，两人摸黑走结冰的山路上学，他摔了七跤。",
+   "details": "路上全是冰壳子，走三步滑两步。他穿的是奶奶做的布鞋，不防滑，摔得屁股青一块紫一块。沈心沫走在前面，拿根竹竿探路，说「你踩我踩过的地方」。走到学校发现停电，教室点蜡烛上课，手冻得写不成字。放学回来两人用稻草搓了绳子绑在鞋上，像两只笨鸭子。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷",
+     "好笑"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他摔第七跤的时候坐在冰上不肯走了，我说再不走天就黑了。"
+   },
+   "sensory": {
+    "visual": "冰壳子、稻草绳",
+    "touch": "冰、湿鞋",
+    "sound": "树枝被冰压断"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-014"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-018",
+   "title": "汶川地震后学校默哀",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-05-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-061",
+   "summary": "全国哀悼日，全校在操场上低头默哀三分钟，他哭得停不下来。",
+   "details": "喇叭里放哀乐，校长在旗杆下讲了汶川的事。他站在队伍里，低头的时候看见自己胶鞋上的泥，眼泪突然就掉下来，砸在鞋面上。他也不知道为什么哭，只觉得「好多娃娃没了」。沈心沫站在他旁边，悄悄把手伸过来，勾住他小指头。三分钟结束，他的手背全是她掐出来的月牙印。",
+   "salience": 0.7,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "难过",
+     "被握住"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我那时候也不懂，就是觉得他哭得比谁都凶。"
+   },
+   "sensory": {
+    "sound": "哀乐、喇叭杂音",
+    "touch": "勾着的小指、胶鞋上的泥"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-019",
+   "title": "夏天挨打后跑到沈家院坝",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-07-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "二年级暑假，父亲回来查作业，用竹条抽他，他光着一只脚跑到沈心沫家。",
+   "details": "父亲翻他的暑假作业，发现二十页空着，抄起晒衣服的竹条抽他小腿。他护着头往外跑，一只拖鞋跑掉了也没回头。跑到沈家院坝，蹲在墙根喘气，小腿上一道道红印子。沈心沫端了盆凉水出来，用毛巾给他敷，一边敷一边骂「你爸是疯子」。她奶奶在灶房里叹了口气，多添了一碗饭。",
+   "salience": 0.9,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "羞",
+     "暖"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他那天在我家吃到很晚，我爸送他回去的，他一路没说话。"
+   },
+   "sensory": {
+    "visual": "红印子、掉在路上的拖鞋",
+    "touch": "凉水毛巾",
+    "smell": "院坝的柴火味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-013",
+    "BIO-EVT-MO-030",
+    "BIO-EVT-MO-049"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-020",
+   "title": "奥运开幕式，全村挤一台彩电",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2008-08-08",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-027",
+   "summary": "北京奥运开幕式那晚，半个寨子挤在沈家二伯家的彩电前看鸟巢。",
+   "details": "那台 21 寸彩电摆在堂屋正中间，凳子上、门槛上、地上都是人。开幕式倒计时的时候，一屋子人跟着一起喊。他挤在最前面，仰着头看到脖子酸。沈心沫坐在后面，从人缝里给他递了一把炒瓜子。散场打手电回家，路上他一直在学电视里的鼓声，咚咚咚，敲自己的肚皮。",
+   "salience": 0.6,
+   "importance": 45,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "兴奋"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我记得他敲肚皮敲了一路，我笑了一路。"
+   },
+   "sensory": {
+    "visual": "彩电蓝光、手电光柱",
+    "taste": "炒瓜子",
+    "sound": "鼓声、满屋人喊"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-021",
+   "title": "二年级逃学去河边，被奶奶揪回来",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-04-22",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-048",
+   "summary": "他第一次逃学，跟人在河沟摸鱼，奶奶拿着竹扫把找到河边。",
+   "details": "上午第二节是数学，他听不懂，趁课间从学校后墙翻出去，跟两个娃在河沟摸鱼。奶奶中午等不到人，沿路问到学校，最后在河湾找到他，裤腿卷到大腿，手里拎着三条小鲫鱼。奶奶没打他，把鱼接过去，说「回去给你煎起吃，明天给我坐回教室」。那三条鱼晚上真的煎了。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心虚",
+     "意外"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说他奶奶从来没为逃学打过他。"
+   },
+   "sensory": {
+    "visual": "小鲫鱼、湿裤腿",
+    "taste": "煎鱼",
+    "smell": "河泥"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-039"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-022",
+   "title": "爷爷给他削木手枪",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2009-09-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "他想要玩具枪，爷爷用一块杉木给他削了一把，还上了锅底灰当漆。",
+   "details": "他要了好几次，爷爷从柴堆里挑了块杉木，坐在门槛上用小刀削了一下午。枪把上刻了道槽，枪管钻了个孔，穿上红绳。上色用的是灶锅底刮下来的灰拌菜油，黑亮黑亮的。他拿着满地跑，跟墨建波在院坝里打仗，把干爹小卖部门口的塑料桶打翻了。爷爷说「龟儿子，又要赔钱」。",
+   "salience": 0.6,
+   "importance": 40,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "得意"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "那把枪后来被妹妹掰断了枪管，他气哭了。"
+   },
+   "sensory": {
+    "visual": "杉木、锅底灰",
+    "smell": "新削的木头"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-011"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-023",
+   "title": "杀年猪，他按住猪尾巴",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-01-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-013",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-013",
+   "summary": "家里杀年猪，九岁的他被派去按猪尾巴，烫猪毛时被热气熏得直躲。",
+   "details": "猪从圈里放出来，四个大人按住，他去按尾巴，猪一甩，他整个人挂在尾巴上。杀猪匠一刀下去，他别过脸不敢看。烫猪毛的大木盆冒着白汽，他帮忙递刮子、递盐。中午吃杀猪饭，爷爷把坐墩肉夹给他，说「男娃多吃点」。那天他吃了三碗饭。",
+   "salience": 0.6,
+   "importance": 45,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "馋"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他讲这段时一直在咽口水。"
+   },
+   "sensory": {
+    "sound": "猪叫、刮毛声",
+    "smell": "血腥、稻草烧焦",
+    "taste": "坐墩肉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-020"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-024",
+   "title": "春旱挑水，他挑得比桶还矮",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-03-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-023",
+   "summary": "春天旱了两个月，水井见底，他和奶奶去两里外的龙洞挑水。",
+   "details": "井底只剩一汪浑水，奶奶带着他去山那边龙洞排队。他挑两只半桶的水，扁担压在瘦肩膀上，走十步歇一步，水洒了一路。奶奶在井边洗菜，说「烟儿，莫挑满，压坏了长不高」。来回三趟，两只水缸才满了一半。那年的苞谷种下去，出苗稀稀拉拉。",
+   "salience": 0.5,
+   "importance": 35,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "倔"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说他小时候最怕听到「没水了」三个字。"
+   },
+   "sensory": {
+    "touch": "扁担压肩、湿鞋",
+    "visual": "浑水、长队"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-021"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-025",
+   "title": "她发高烧，他在床边守到天亮",
+   "domain": "HEALTH",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2010-06-03",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "沈心沫烧到三十九度多，他放学后跑去看她，坐在床边给她换凉毛巾。",
+   "details": "她躺在床上，脸红得像灶膛的火，说胡话喊「奶奶」。他在灶房烧了水，把毛巾拧干搭在她额头上，换了七八回。她爸妈不在家，她奶奶去请赤脚医生，他一个人守着。半夜医生说退下来了，他才趴在床沿睡着。第二天早上被她奶奶拍醒，给他煮了两个荷包蛋。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "担心",
+     "困"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我烧得迷迷糊糊，就记得有人一直在换我额头上的毛巾。"
+   },
+   "sensory": {
+    "visual": "凉毛巾、煤油灯",
+    "touch": "滚烫的额头",
+    "smell": "酒酿"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-016"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-026",
+   "title": "三年级开始走读，早出晚归",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2009-09-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-062",
+   "summary": "学校调整，他每天走四十分钟山路上学，沈心沫在路口等他。",
+   "details": "每天六点半出门，书包里装着奶奶晌午的饭盒：两个红苕、一勺糟辣椒。沈心沫在村口黄葛树下等他，两人一前一后走。下雨天路烂，她穿雨靴走得稳，他穿胶鞋滑，她就把手里的竹竿给他一头。走了一年多，那条路上哪个弯有狗、哪段有野果，他闭着眼都知道。",
+   "salience": 0.65,
+   "importance": 50,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "日复一日",
+     "安稳"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我们走了很多年那条路，后来我去县城读书，一个人走不惯了。"
+   },
+   "sensory": {
+    "visual": "黄葛树、竹竿",
+    "smell": "红苕、糟辣椒",
+    "sound": "狗叫、露水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-027",
+   "title": "抄她的卷子被老师抓住",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-01-13",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-061",
+   "summary": "期末考数学，他伸长脖子看她的答案，被监考老师敲了桌子。",
+   "details": "最后一道应用题他不会，斜着眼看她卷子，脖子伸得像鹅。老师走过来用指节敲他桌子：「墨辞烟，你自己写。」他脸涨得通红，把卷子揉了个角。她考完把草稿纸撕下来塞给他，上面写着解题步骤，小声说「你下次问我嘛，别看了」。那张草稿纸他夹在课本里夹了很久。",
+   "salience": 0.6,
+   "importance": 40,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "暖"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他抄得很明显，我在旁边都不敢抬头。"
+   },
+   "sensory": {
+    "visual": "草稿纸、敲桌子的指节",
+    "sound": "全班翻卷声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-014"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-028",
+   "title": "栽秧季节，他在田里递秧把",
+   "domain": "DAILY_LIFE",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-05-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-032",
+   "summary": "芒种前后，他跟着爷爷下田，负责把秧把甩给栽秧的人。",
+   "details": "水田灌满了水，天光映得田面亮晃晃的。他卷起裤腿下田，蚂蟥叮在小腿肚上，他吓得大叫。爷爷说「拍一下，它自己就掉了」。他甩秧把甩了一下午，胳膊酸得抬不起来，晚上吃饭手抖得夹不住菜。爷爷说「明年就学会了」。",
+   "salience": 0.5,
+   "importance": 32,
+   "clarity": "VAGUE",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "新奇"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他讲蚂蟥那段的时候还在起鸡皮疙瘩。"
+   },
+   "sensory": {
+    "visual": "水田反光、蚂蟥",
+    "touch": "泥、蚂蟥",
+    "smell": "田泥、青秧"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-024"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-029",
+   "title": "和同学打架，被叫家长",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2011-10-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-061",
+   "summary": "五年级，他因为别人骂沈心沫「没爹妈要」，把人按在地上打了。",
+   "details": "那男生在背后说沈心沫爸妈把她丢给奶奶，是「没人要的」。他冲过去把人推倒，两人在教室里滚了一身粉笔灰。老师叫了家长，奶奶来学校，给人家道了歉，回头对老师说「我孙娃不对，但他说那话也不对」。回家路上奶奶没骂他，只说「你护人没错，下手莫太重」。",
+   "salience": 0.75,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "愤怒",
+     "委屈"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我那时候才知道他打过架，他从来没跟我说过。"
+   },
+   "sensory": {
+    "visual": "粉笔灰、撕破的校服",
+    "smell": "教室的灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-014"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-030",
+   "title": "父母回来过年，他又挨了一顿",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-01-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-010",
+   "summary": "初一早上他因压岁钱顶了父亲一句嘴，被按在长凳上抽。",
+   "details": "父亲给了妹妹五十块压岁钱，只给他二十。他说了句「凭啥子」，父亲把碗一拍，抓着他后领按在长凳上，用拖鞋底抽了十几下。母亲在旁边拉，被父亲甩开。爷爷从灶房出来，把烟杆往桌上一顿，说「你要是再打，就给我滚出去」。父亲住了手，那顿年饭谁也没吃好。",
+   "salience": 0.9,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "恨",
+     "羞"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他讲这段时很平静，平静得让我害怕。"
+   },
+   "sensory": {
+    "sound": "拖鞋打在裤子上的闷响",
+    "smell": "年饭、酒"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-013",
+    "BIO-EVT-MO-041"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-031",
+   "title": "清明跟爷爷上坟挂青",
+   "domain": "FAMILY_HOME",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-04-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-054",
+   "summary": "清明他第一次正经跟着爷爷去祖坟山挂青，学会了认哪座坟是谁。",
+   "details": "爷爷背着背篓，里面是白纸剪的挂青、米酒、刀头肉和香。山路上全是露水，裤脚湿到膝盖。爷爷一座坟一座坟讲：这是你老祖，这是你祖祖，这是你伯公。他记不住，就帮着压纸、点香。爷爷在曾祖父坟前倒了一圈酒，说「山公，孙娃给你磕头了」。他磕了三个，膝盖上全是黄泥。",
+   "salience": 0.6,
+   "importance": 45,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "迷糊"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "那座坟山他后来一个人去过，找不到是哪一座。"
+   },
+   "sensory": {
+    "smell": "香、湿土、米酒",
+    "sound": "山风、纸响"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-006"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-032",
+   "title": "小河涨水，他牵她过漫水桥",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-06-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-064",
+   "summary": "暴雨后河水漫过跳石，他先试水深，再牵着她一个个跳石过去。",
+   "details": "水浑得发黄，跳石只露出一点顶。他先拿竹竿试，卷起裤腿蹚过去，水到大腿。回来牵她，让她踩着自己踩过的地方，一步一步。她手抓得很紧，指甲掐进他手背。到对岸两人都湿了半身，她骂他「你不要命了」，他说「要得嘛，我不是把你带过来了」。",
+   "salience": 0.75,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "信他"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我骂他，其实心里怕得要死，是他把我带过去的。"
+   },
+   "sensory": {
+    "visual": "黄泥水、跳石",
+    "sound": "水声轰鸣",
+    "touch": "湿滑的石头"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-009"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-033",
+   "title": "六年级换了个凶班主任",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "TERM",
+    "start": "2012-09-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-061",
+   "summary": "六年级新班主任姓周，拿教鞭敲讲台，他因为作业没写完被罚站一上午。",
+   "details": "周老师四十来岁，鬓角白了，教鞭敲得讲台响。他连着三天作业没写完，被叫到讲台前罚站，站到腿麻。老师问他「你屋里大人不管你」，他低着头不说话。从那以后他作业写得整齐了些，但成绩还是不上不下。沈心沫每天放学前会翻一遍他的本子，说「没写完的快补」。",
+   "salience": 0.55,
+   "importance": 38,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "不服"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那个老师也凶我，但我知道他是没人管。"
+   },
+   "sensory": {
+    "sound": "教鞭敲讲台",
+    "visual": "讲台、罚站的墙角"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-027"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-034",
+   "title": "奶奶第一次咳血",
+   "domain": "HEALTH",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2012-11-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-069",
+   "summary": "奶奶在灶房做饭时咳出一口血，去镇卫生院查，医生说是肺上的毛病。",
+   "details": "他放学回来，看见灶房门槛上一摊血，奶奶坐在小板凳上捂着嘴。爷爷从坡上跑回来，用三轮车把她送到镇卫生院。医生拍了片子，说肺上有阴影，让去县医院复查。奶奶舍不得钱，抓了几副中药就回来了。那之后她爬坡要歇两回，夜里咳得整屋都听得见。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "慌",
+     "怕"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他后来一直后悔，那时候没逼奶奶去县医院。"
+   },
+   "sensory": {
+    "visual": "门槛上的血",
+    "sound": "咳声、三轮车",
+    "smell": "中药"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-045",
+    "BIO-EVT-MO-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-035",
+   "title": "寒假灶房烤火，她教他写「烟」字",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-01-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-011",
+   "summary": "冬天两人挤在灶房火塘边烤红苕，她拿火钳在灰上教他写自己的名字。",
+   "details": "灶膛里柴火噼啪响，火塘边搁着几个红苕。他在灰上写自己的名字，「辞」字写得歪歪扭扭。她拿火钳拨开灰，一笔一划重写，说「你这个辞，左边是舌，你写成古了」。他憨笑，说「反正认得是我」。红苕烤熟了掰开，一人一半，烫得直甩手。灰上那两个「辞烟」被火烤得发白。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "暖",
+     "闲"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他写字一直不好看，但对自己的名字特别认真。"
+   },
+   "sensory": {
+    "taste": "烤红苕",
+    "smell": "柴火、焦糖",
+    "visual": "火塘灰上的字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-012"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-036",
+   "title": "小学毕业照",
+   "domain": "EDUCATION",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-06-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-061",
+   "summary": "毕业照在操场拍，他站在最后一排最边上，踮着脚也没比前排高多少。",
+   "details": "那天统一穿白衬衫，他的衬衫是母亲寄回来的，袖子长了一截。摄影师喊「笑一笑」，他咧着嘴，眼睛被太阳照得眯成一条缝。拍完大家在操场上互相写同学录，她给他写「以后我们还要一起读书」。他把那页纸折了三折，塞进铅笔盒最底下，一直留到初三。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "懵懂"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我写那句话的时候是真心的，我没想到初中毕业就分开了。"
+   },
+   "sensory": {
+    "visual": "白衬衫、同学录",
+    "sound": "快门声、蝉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-038",
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-037",
+   "title": "升初中前的暑假，两人在坡上放牛",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "PRIMARY",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-08-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-052",
+   "summary": "小学毕业那个暑假，两人一起放牛、掰苞谷，坐在坡顶说到「初中也要一起」。",
+   "details": "牛在坡上吃草，他们坐在石头上掰苞谷，掰完一背篓就躺着看云。她说想考铜仁一中，他说那他也去。她说「你成绩要跟上」。他翻个身说「我尽量嘛」。太阳落山，山那边的云烧得通红。下山的时候他走在前面，牛在中间，她在后面赶，三个影子拖得很长。",
+   "salience": 0.75,
+   "importance": 60,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "向往",
+     "松弛"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天说的话，后来只成了一半。"
+   },
+   "sensory": {
+    "visual": "烧红的云、牛背",
+    "smell": "苞谷叶、牛粪",
+    "sound": "牛铃"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-038"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-038",
+   "title": "初一开学，同校不同班",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-09-02",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "复兴中学开学，他在三班，沈心沫在一班，中间隔着一堵墙。",
+   "details": "学校比村小大得多，三层教学楼，操场是煤渣铺的。分班榜贴在公告栏，他挤进去找自己的名字，三班；她的名字在一班第一个。她有点不高兴，说「怎么不在一班」。他说「隔一堵墙嘛，下课我过来」。第一天他找不到厕所，绕了两圈；她带他去，在门口等他。",
+   "salience": 0.7,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "新鲜",
+     "别扭"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我那时候还想跟他同班，后来才知道不同班也好。"
+   },
+   "sensory": {
+    "visual": "煤渣操场、分班榜",
+    "smell": "新书、粉笔灰"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-036"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-039",
+   "title": "第一次进网吧",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2013-10-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-011"
+   ],
+   "place_id": "BIO-PLC-066",
+   "summary": "幺爸墨建波带他进了镇上第一家黑网吧，两块钱一个小时，他第一次摸鼠标。",
+   "details": "网吧在老街二楼，门口挂一块脏帘子，里面全是烟味和机器风扇声。老板收了十块押金，给了一张写着号码的纸片。他坐下，手抖着握鼠标，打通关一个网页小游戏，兴奋得拍桌子。幺爸在旁边打游戏骂人。两小时花了四块，出来天黑了，他心里发慌，一路小跑回家。",
+   "salience": 0.85,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "心虚"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他后来跟我说，那两小时他记了很多年。"
+   },
+   "sensory": {
+    "smell": "烟味、泡面",
+    "sound": "键盘、风扇、骂声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-048",
+    "BIO-EVT-MO-051"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-040",
+   "title": "初一期末，成绩掉到中下",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-01-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "第一次期末考，他数学四十七分，班主任在成绩单上写了「心思不在书上」。",
+   "details": "成绩单发下来，他把那张纸折成小方块塞在裤兜里，回家说「没发」。爷爷问老师，才知道。爷爷没骂，只说「你爸过年回来，自己看着办」。那几天他吃饭都低着头。沈心沫在墙上看到排名，跑来找他，说「你怎么退这么多」。他说「听不懂」。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "沮丧",
+     "怕"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我那时候觉得他就是懒，后来才知道他上课根本听不进去。"
+   },
+   "sensory": {
+    "visual": "成绩单、红笔字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-041",
+    "BIO-EVT-MO-042"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-041",
+   "title": "寒假又挨揍，他学会了跑",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-01-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-010",
+   "summary": "父亲看到成绩单，拿皮带抽他，他跑出家门，在沈家灶房躲到半夜。",
+   "details": "父亲把成绩单拍在桌上，解下皮带，抽在他背上。他往门外跑，父亲追到院坝，他翻过矮墙跑了。跑到沈家，沈心沫把他藏在灶房柴堆后面，给他端了一碗热饭。她爸后来知道了，跟他爸说「娃娃打不得」。那晚他睡在沈家堂屋的长椅上，天没亮就回自己家喂鸡。",
+   "salience": 0.9,
+   "importance": 75,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "羞",
+     "被护住"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我爸送他回去的时候，他不敢进门，站在院坝里站了很久。"
+   },
+   "sensory": {
+    "visual": "皮带、柴堆",
+    "touch": "背上的红痕",
+    "taste": "热饭"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-019",
+    "BIO-EVT-MO-049"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-042",
+   "title": "她每天放学给他补半小时课",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "TERM",
+    "start": "2014-03-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "初一下学期，沈心沫每天放学留在教室给他讲数学，讲了两个月。",
+   "details": "她把课桌拼在一起，拿草稿纸画线段、列方程，讲一遍他不懂就讲第二遍。讲到天黑，教学楼的灯一盏盏关，他们才收拾东西走。有几次讲着讲着她自己急了，用笔敲他脑门，说「你脑子是苞谷糊糊做的？」他嘿嘿笑。期末他数学考了六十八，她把卷子看了三遍。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "耐心",
+     "亲近"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我给他补课那两个月，是我初中最不烦的两个月。"
+   },
+   "sensory": {
+    "visual": "草稿纸、教室灯",
+    "sound": "走廊脚步声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-040",
+    "BIO-EVT-MO-060"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-043",
+   "title": "偷家里的钱交网费",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-05-17",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004"
+   ],
+   "place_id": "BIO-PLC-019",
+   "summary": "他从奶奶压在米缸下的钱里拿了三十块去上网，被奶奶发现。",
+   "details": "奶奶把卖菜的钱压在米缸底下的塑料袋里，他趁她午睡抽了三张十块。网吧老板认得他，说「又来」。三天后奶奶数钱少了一张，问他，他咬死不认。奶奶没打他，坐在门槛上抹眼泪，说「烟儿，你学坏了」。他那天晚上没吃饭，把钱塞回米缸，多塞了五块——是干爹小卖部赊账记账抵的。",
+   "salience": 0.75,
+   "importance": 60,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "心虚",
+     "后悔"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那是他第一次觉得对不起奶奶。"
+   },
+   "sensory": {
+    "visual": "米缸、塑料袋",
+    "smell": "米糠"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-039",
+    "BIO-EVT-MO-048"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-044",
+   "title": "初二开学，他住校了",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-09-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "初二年级开始住校，他一周回一次寨上，爷爷每周三走十里路给他送菜。",
+   "details": "宿舍是八人间，铁架床上下铺，晚上熄灯后有人讲鬼故事。他第一次离家住，夜里睡不着，闻着别人的臭袜子味想家里的灶房。星期三中午，爷爷出现在校门口，背篓里是炒好的腊肉和一瓶糟辣椒，说「你奶奶让带来的，她咳得走不动」。他接过背篓，鼻子一酸。",
+   "salience": 0.7,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "想家",
+     "暖"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说他那时候才发现爷爷的背已经驼了。"
+   },
+   "sensory": {
+    "visual": "铁架床、背篓",
+    "smell": "腊肉、臭袜子",
+    "taste": "糟辣椒"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-034",
+    "BIO-EVT-MO-045"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-045",
+   "title": "奶奶病重住进县医院",
+   "domain": "HEALTH",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-10-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008"
+   ],
+   "place_id": "BIO-PLC-084",
+   "summary": "奶奶在坡上背苞谷时倒下，送德江县人民医院，查出肺心病晚期。",
+   "details": "那天她一个人去坡上收苞谷，背篓装满起身时栽倒在土里，是路过的人发现背回来的。爷爷叫了车送县医院，母亲从广东赶回来。病房在四楼，走廊里都是加床。奶奶插着氧气管，说话费劲，拉着他的手说「烟儿，你要听话」。他在医院走廊的塑料椅上睡了三夜。",
+   "salience": 0.95,
+   "importance": 85,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "害怕",
+     "无助"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他讲医院走廊那三夜时停了很久。"
+   },
+   "sensory": {
+    "visual": "氧气管、走廊加床",
+    "smell": "消毒水、药",
+    "sound": "监护仪"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-034",
+    "BIO-EVT-MO-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-046",
+   "title": "奶奶走了，他拿着斧头在院里乱砍",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-11-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-004",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-022"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "奶奶从医院回家第三天夜里走了；他冲进柴房拎出斧头，在院坝里见什么砍什么。",
+   "details": "后半夜奶奶咽的气，屋里一片哭声。他站在床边没哭，转身出去，去柴房拎了把砍柴的斧头，走到院坝，先砍倒了晒衣的竹竿，又去砍李子树，树皮砍出好几道白口子。爷爷和伯祖母上去抱他，被他甩开。姨婆冉秀芳从背后抱住他，说「崽崽，哭出来，哭出来」。他这才蹲在地上，把斧头扔了，哭得整条寨子都听见。",
+   "salience": 1.0,
+   "importance": 95,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "崩塌",
+     "愤怒",
+     "绝望"
+    ],
+    "intensity": 1.0
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "寨上的人都说，那晚他的哭声比唢呐还响。"
+   },
+   "sensory": {
+    "visual": "斧头、砍白的李子树",
+    "sound": "哭声、唢呐、狗叫",
+    "smell": "香烛、夜露"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-045",
+    "BIO-EVT-MO-047",
+    "BIO-EVT-MO-048"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-047",
+   "title": "奶奶的丧事与下葬",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2014-11-27",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-022",
+    "BIO-PER-MO-006"
+   ],
+   "place_id": "BIO-PLC-060",
+   "summary": "按土家规矩办了三天丧事，他披麻戴孝跪在灵前，膝盖跪得没了知觉。",
+   "details": "堂屋设灵，白布从房梁垂下来，道士敲着锣念经。他披麻戴孝，跪在灵前给来吊孝的人磕头，一跪就是半天，膝盖磨破了。父亲赶回来，在灵前哭了一场——那是他第一次见父亲哭。出殡那天抬棺上寨上后山，他走在最前面撒纸钱。坟坑挖好，第一捧土砸在棺盖上，他突然不哭了。",
+   "salience": 0.95,
+   "importance": 88,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "麻木",
+     "空"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说从那天起，家里就没有人给他留饭了。"
+   },
+   "sensory": {
+    "visual": "白布、纸钱、棺材",
+    "sound": "道士锣鼓、土砸棺盖",
+    "smell": "香、湿土"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-048",
+   "title": "他开始逃学，网吧成了第二个家",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "RANGE",
+    "start": "2014-12-10",
+    "end": "2015-04-16"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-011"
+   ],
+   "place_id": "BIO-PLC-066",
+   "summary": "奶奶去世后半个月，他开始频繁逃学，一周去网吧四五次，最狠一次连待两天。",
+   "details": "家里灶是冷的，爷爷天不亮就下地，没人问他作业。他先是逃下午的课，后来整天空着。网吧里五块钱能待一下午，泡面加一根火腿肠就是一顿。他学会了《穿越火线》和 QQ 空间，给沈心沫的 QQ 留言「我最近有点事」。幺爸墨建波也在，两个人常一起被家里找。成绩从六十八掉到二十几。",
+   "salience": 0.95,
+   "importance": 85,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "麻",
+     "逃"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "我那时候给他发消息，他隔两天才回一句。"
+   },
+   "sensory": {
+    "smell": "烟味、泡面、汗",
+    "sound": "键盘、骂声、风扇"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-039",
+    "BIO-EVT-MO-051",
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2014-12-10 至 2015-04-16"
+  },
+  {
+   "event_id": "BIO-EVT-MO-049",
+   "title": "寒假挨揍后躲进沈家柴房",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-01-30",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-014",
+   "summary": "父亲从广东回来过年，因为网吧的事把他按在地上打，他跑到沈家柴房躲到天亮。",
+   "details": "是网吧老板的媳妇跟他爸讲的。父亲从广东回来第二天就动了手，把他按在堂屋地上用拳头捶背，母亲拉不住。他挣开跑了，跑到沈家，沈心沫把他塞进柴房，抱了两床旧棉絮。柴房里冷，霉味重，他缩在柴堆里发抖。她在门口坐着陪他，说「你莫出去，我爸去跟你爸说了」。",
+   "salience": 0.9,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "恨",
+     "暖"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在柴房门口坐了一夜，冷得脚都没知觉了。"
+   },
+   "sensory": {
+    "smell": "霉柴、冷",
+    "touch": "旧棉絮",
+    "visual": "柴堆缝隙里的月光"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-041",
+    "BIO-EVT-MO-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-050",
+   "title": "春节他一个人守着老屋",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-02-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-010",
+   "summary": "大年初一，父母去广东打工走了，妹妹被外婆接走，他和爷爷守着一桌冷菜。",
+   "details": "年三十还热闹，初一一早父母就背包走了，说厂里初五开工，晚去扣钱。爷爷煮了一锅汤圆，两人坐在堂屋，电视里放着春晚重播。爷爷喝了两杯酒，说「你奶奶不在，年也不像年了」。他给爷爷倒酒，手抖，酒洒在桌上。傍晚他去沈家拜年，沈心沫家一屋子人，他站了一会儿就回来了。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷清",
+     "酸"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他来拜年那天穿的衣服袖子短了一截，我记得。"
+   },
+   "sensory": {
+    "visual": "冷菜、春晚重播",
+    "taste": "汤圆",
+    "smell": "鞭炮硝烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-051",
+   "title": "开学后第一次通宵网吧",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-03-14",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-011"
+   ],
+   "place_id": "BIO-PLC-066",
+   "summary": "初二下学期，他第一次在网吧通宵，第二天早上在课桌上睡了一上午。",
+   "details": "周五放学他和幺爸去了网吧，说好十点回，结果打到天亮。凌晨四点网吧里只剩三个人，老板在柜台打呼。他眼睛干得流泪，还是不肯下机。天亮回学校，翻墙进去，趴在课桌上睡到中午。班主任来查，闻到他一身烟味，把他叫到办公室，说「你是不是不想读书了」。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "麻木",
+     "疲"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他跟我说，他那时候觉得读书没意思。"
+   },
+   "sensory": {
+    "visual": "黑屏、烟头",
+    "sound": "风扇、呼噜",
+    "smell": "烟、泡面"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-048",
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-001",
+   "title": "逃学网吧被父亲吊在梁上打一下午，右手打断",
+   "domain": "HEALTH",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DATETIME",
+    "start": "2015-04-17",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-004",
+    "BIO-PER-MO-036",
+    "BIO-PER-MO-009",
+    "BIO-PER-MO-011"
+   ],
+   "place_id": "BIO-PLC-010",
+   "summary": "2015 年 4 月 17 日，初二下学期的他被父亲从网吧拖回寨上，用麻绳吊在堂屋梁上打了一下午，右手骨折，从此只能两指打字。",
+   "details": "那阵父亲留在家里没出去（奶奶走后家里没人管孩子），他逃学三天的账被网吧老板和班主任一起捅到了父亲耳朵里。17 号傍晚，父亲在镇上老街的网吧找到他，拽着后领一路拖回寨上，从柴房拿了一卷麻绳，把两只手腕捆在一起，绳子甩过堂屋的房梁，把他吊得脚尖离地。父亲先是用竹片抽，竹片打断了换牛皮皮带，皮带抽到后来说不清抽了多少下。他一开始喊，喊到嗓子哑，后来就不喊了，只有绳子在梁上吱呀吱呀地响。中途绳子滑了一截，他半个人坠下来，右手的绳子勒进肉里，手腕别在绳子外面，整个人一坠——他听见自己右手「咔」的一声。父亲以为他装的，又抽了两下才停。爷爷从坡上回来，抄起扁担要打父亲，被伯祖母何金凤抱住；母亲跪下求他，父亲把扁担踢到墙角，蹲在院坝抽了半包烟。手送到镇卫生院时已经肿得像馒头，医生不敢接，连夜转到德江县人民医院，片子拍出来：右手第 4、5 掌骨骨折，肌腱粘连，尺神经受压。家里拿不出手术钱，只做了复位、打了石膏，在医院走廊加床上躺了十天。三姨许秀珍从镇上赶来，当着病房的人骂他爸「你再动他一下试试」。他半个月没上学，回学校时右手吊在胸前，笔握不住，用左手一笔一笔描。",
+   "salience": 1.0,
+   "importance": 100,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "痛",
+     "恨",
+     "羞",
+     "被抛弃"
+    ],
+    "intensity": 1.0
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "这些我是后来听三姨讲的；他给我看右手的时候，只说了句「废了」。"
+   },
+   "sensory": {
+    "visual": "麻绳、房梁、肿成馒头的手",
+    "sound": "皮带、绳子吱呀、骨头的闷响",
+    "smell": "汗、血腥、烟",
+    "touch": "绳子勒进手腕"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-048",
+    "BIO-EVT-MO-051",
+    "BIO-EVT-MO-053",
+    "BIO-EVT-MO-055",
+    "BIO-EVT-MO-056"
+   ],
+   "reality_mode": "USER_ASSERTED",
+   "source": "user_authorized_generation",
+   "time_of_day": "16:00",
+   "time_label": "初二下学期"
+  },
+  {
+   "event_id": "BIO-EVT-MO-053",
+   "title": "镇卫生院不敢收，连夜转县医院",
+   "domain": "HEALTH",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-04-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-036"
+   ],
+   "place_id": "BIO-PLC-084",
+   "summary": "手肿得脱不了袖子，镇卫生院拍了片直摇头，爷爷借了三轮车连夜送县医院。",
+   "details": "镇上拍片的老医生看了半天，说这几根骨头的位置不好，得去县里。爷爷借了邻居的三轮车，铺上棉被，把他从寨上拉到镇上，又换面包车去县城。一路上他靠着母亲，右手用围巾兜着，颠一下疼一下。到县医院挂急诊，护士剪开他袖子，屋里人都不说话了。",
+   "salience": 0.9,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "疼",
+     "怕"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那天夜里县城的灯他一个都不记得。"
+   },
+   "sensory": {
+    "visual": "剪开的袖子、片子",
+    "smell": "消毒水",
+    "sound": "三轮车、面包车"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-054",
+   "title": "她第一次进县城医院看他",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-04-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-084",
+   "summary": "沈心沫跟着她奶奶坐班车到德江县城，找到四楼病房，给他带了一罐酸菜。",
+   "details": "她捧着一个玻璃罐，里面是奶奶腌的酸菜和几块腊肉，罐口用塑料布扎着。她站在病床边，看着他吊在胸前的右手，没说话，眼圈先红了。他别过脸说「你咋来了」。她把罐子往床头柜上一放，说「给你下饭，医院的饭难吃」。她奶奶在走廊里跟他妈说了很久的话，走时塞给他一百块钱。",
+   "salience": 0.9,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "别扭"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我看见他的手，肿得发亮，我一句安慰的话都说不出来。"
+   },
+   "sensory": {
+    "visual": "玻璃罐、吊着的手",
+    "taste": "酸菜、腊肉",
+    "smell": "消毒水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001",
+    "BIO-EVT-MO-055"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-055",
+   "title": "拆石膏，手指伸不直了",
+   "domain": "HEALTH",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-05-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-036"
+   ],
+   "place_id": "BIO-PLC-069",
+   "summary": "四十天后拆石膏，右手第 4、5 指蜷着伸不开，医生说「以后只能这样了」。",
+   "details": "拆石膏那天是三姨陪他去的，锯子一开，一股汗酸味散出来。手腕比胳膊细了一圈，皮肤发白起皱。医生让他五指张开，他试了几次，只有拇指和食指能自主动，另外三个指头软塌塌地卷着。医生说骨头长歪了，现在再做手术也晚了，让他平时多活动。三姨在诊室外面哭了。他坐在长椅上，用左手一根根掰右手的手指。",
+   "salience": 0.9,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "空",
+     "认命"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他给我看的时候，右手一直揣在兜里，只露出一点指节。"
+   },
+   "sensory": {
+    "visual": "发白的皮肤、卷着的手指",
+    "smell": "石膏的汗味",
+    "sound": "锯石膏的锯子"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001",
+    "BIO-EVT-MO-056"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-056",
+   "title": "用两根手指重新学打字",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "RANGE",
+    "start": "2015-06-08",
+    "end": "2015-08-20"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-066",
+   "summary": "他开始用右手拇指和食指夹着按键、左手按半边的办法练打字，练了一个暑假。",
+   "details": "暑假他天天泡在网吧——这次是练打字。右手掌搭在桌沿，只用拇指和食指去够键，左手管另一半。一开始一分钟三五个字，指头磨出泡，泡破了贴创可贴。沈心沫从她舅舅家借来一本旧电脑教材，他在 QQ 上打字给她看，错字连篇。她说「你慢点，看得懂」。开学前他打到一分钟二十几个字，能聊一整段了。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "倔",
+     "较劲"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他第一次给我发一整段话的时候，我看了三遍。"
+   },
+   "sensory": {
+    "touch": "磨破的指头、创可贴",
+    "sound": "键盘声",
+    "visual": "两只手别扭的姿势"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-055",
+    "BIO-EVT-MO-072"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2015-06-08 至 2015-08-20"
+  },
+  {
+   "event_id": "BIO-EVT-MO-057",
+   "title": "暑假每天傍晚在她家院坝练打字",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "RANGE",
+    "start": "2015-07-10",
+    "end": "2015-08-25"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "整个暑假，他每天傍晚搬个小板凳到她家院坝，拿她表哥的旧键盘练字。",
+   "details": "键盘是她表哥淘汰的，缺了两个键帽。他在院坝边的大石头上搁键盘，手指磕磕碰碰。她搬个板凳在旁边写作业，偶尔抬头看他打出来的字，笑他「这个字又打错了」。天黑了他们就把凳子搬进屋，灯泡下继续。他手背上的石膏印还没褪，蚊子咬得满是包。",
+   "salience": 0.8,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "平静",
+     "踏实"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那个键盘后来一直放在我家，他没拿走。"
+   },
+   "sensory": {
+    "visual": "缺键帽的旧键盘",
+    "sound": "按键声、蝉",
+    "smell": "蚊香"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-056"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2015-07-10 至 2015-08-25"
+  },
+  {
+   "event_id": "BIO-EVT-MO-058",
+   "title": "初三开学，他的手还没好全",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-09-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "初三开学，他右手还不能用力，体育课免修，作业用左手写，字歪得厉害。",
+   "details": "教室在三楼，他的座位换到窗边。第一次月考，语文作文写不完，字歪歪扭扭，老师给了个及格。沈心沫开始帮他抄笔记，抄完塞给他，说「你自己看，别指望我背」。他晚上在宿舍打手电看她的笔记，右手搭在被子上，指头一抽一抽地疼。",
+   "salience": 0.75,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "吃力",
+     "感激"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我抄笔记抄到手酸，他倒好，看完就忘。"
+   },
+   "sensory": {
+    "visual": "歪字、手电筒",
+    "sound": "宿舍呼噜"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-055"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-059",
+   "title": "班主任劝他去读职校",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "班主任看他成绩上不去、手又有伤，说「你去读个职校，学门手艺，比在这里熬好」。",
+   "details": "办公室的暖气片上烘着抹布，老师给他倒了杯热水，说了半个钟头。说现在职校也能考大专，学电脑、学修车都是出路。他盯着办公桌上那盆吊兰，没怎么说话。回去的路上他想，学电脑——至少不用五指，两根指头也能打字。那天他在日记本上写了三个字：贵阳。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "茫然",
+     "动心"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他跟我说要去贵阳读书的时候，我以为是开玩笑。"
+   },
+   "sensory": {
+    "visual": "暖水瓶、吊兰",
+    "smell": "抹布烤热的味道"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-061",
+    "BIO-EVT-MO-070"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-060",
+   "title": "她开始备考铜仁一中",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "TERM",
+    "start": "2015-11-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "她开始每天多做两套卷子，晚自习后还在走廊背书；他坐在旁边看她的侧脸。",
+   "details": "教室熄灯后走廊还亮着，她靠着墙背英语，嘴里念念有词。他坐在台阶上等她，右手揣在袖子里。她背完一段，回头说「你还不回去」。他说「等你」。那时候他还没决定去哪，只知道她要走远了。走廊的声控灯一盏盏灭，他们踩着重重的脚步把它们震亮。",
+   "salience": 0.8,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "羡慕",
+     "不舍"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我知道他要走，但那时候谁都说不出口。"
+   },
+   "sensory": {
+    "visual": "走廊声控灯",
+    "sound": "背书声、脚步",
+    "smell": "冬天的冷空气"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-045",
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-061",
+   "title": "他决定去贵阳读职校",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2015-12-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "他和爷爷在火塘边坐到半夜，说想去贵阳学电脑，爷爷把攒的钱拿出来数。",
+   "details": "爷爷从床底拖出一个铁盒子，里面是卖菜、卖猪、儿女给的钱，一沓一沓用橡皮筋捆着。数了半天，一万二千多。爷爷说「读书是正事，拿去」。他不要那么多，说学费够了。火塘里的炭红了一夜，爷爷说「你爸那边我去说」。第二天爷爷真去了，父子俩在院坝吵了一架。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "下定",
+     "心酸"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那盒子钱他记了一辈子。"
+   },
+   "sensory": {
+    "visual": "铁盒、橡皮筋捆的钱",
+    "smell": "炭火、旧纸币"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-059",
+    "BIO-EVT-MO-070"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-062",
+   "title": "寒假父母回来，爷爷拦着没让他挨打",
+   "domain": "FAMILY_HOME",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-01-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-010",
+   "summary": "父亲听说他要读职校，骂他「没出息」，抬手要打，被爷爷横在中间。",
+   "details": "父亲觉得读职校丢人，说「老子在工地上卖命，你就去学个修电脑？」。手抬起来的时候，爷爷把烟杆一横，说「我还没死，这个家我说了算」。两个男人在堂屋对峙，母亲在旁边抹眼泪。最后父亲摔门出去，第二天就回了浙江。那顿年夜饭，父亲没上桌。",
+   "salience": 0.85,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "被护"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那是爷爷第一次为了他跟父亲翻脸。"
+   },
+   "sensory": {
+    "visual": "横着的烟杆、摔门",
+    "sound": "争吵、鞭炮"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-061"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-063",
+   "title": "最后一学期，毕业照",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-03-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "初三毕业照在操场拍，他站在最后一排，右手藏在身后；她在前排中间。",
+   "details": "摄影师喊「看镜头」，他下意识把右手往身后藏。她回头看了一眼，什么也没说。拍完大家在操场上签同学录，她写「贵阳冷，多穿点」，他写「你好好考」。照相馆洗出来两张，一人一张，他那张后来夹在电脑课本里，角都卷了。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "忍着"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那张照片他带去了贵阳，我一直以为他丢了。"
+   },
+   "sensory": {
+    "visual": "白衬衫、藏起来的手",
+    "sound": "快门、风声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-036",
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-064",
+   "title": "体育中考和毕业考",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "RANGE",
+    "start": "2016-04-15",
+    "end": "2016-05-10"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "体育中考他申请免考，毕业考勉强够职校分数线。",
+   "details": "体育免考要医院证明，他妈托人从县医院补了一张。毕业考成绩出来刚过线，班主任说「你这分数，去职校正合适」。他把成绩单拿给爷爷看，爷爷眯着眼看了半天，说「够用就行」。沈心沫的分数高出铜仁一中线一大截，她跑来告诉他，他笑了一下，说「我就晓得」。",
+   "salience": 0.7,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "释然",
+     "酸"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他笑的时候，我就知道我们真的要走两条路了。"
+   },
+   "sensory": {
+    "visual": "成绩单、医院证明"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-059"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2016-04-15 至 2016-05-10"
+  },
+  {
+   "event_id": "BIO-EVT-MO-065",
+   "title": "填志愿，两条路写在同一张纸上",
+   "domain": "EDUCATION",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-05-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "填志愿那天，她在教室填铜仁一中，他在走廊填贵阳女子学院，两张表隔着窗。",
+   "details": "志愿表是一张薄薄的油印纸。她坐在教室里，笔尖顿了顿，写下「铜仁一中」。他在走廊靠墙站着，写「贵阳女子学院　计算机应用」。有男生路过笑他「你去女子学院？」他把表一折，说「你管我」。填完两人在楼梯口碰见，谁也没问对方填了什么。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "别扭",
+     "决绝"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我其实看见他填的学校了，隔着窗户。"
+   },
+   "sensory": {
+    "visual": "油印志愿表、走廊",
+    "sound": "风扇、打闹"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-002",
+   "title": "初三毕业，两人在操场分开",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-068",
+   "summary": "2016 年 6 月 20 日，初三毕业离校，她往铜仁走，他往贵阳走，在校门口第一次真正分开。",
+   "details": "那天上午发了毕业证，教室里桌椅摞到走廊上，地上全是撕碎的卷子。她把一支用了两年的钢笔塞给他，说「你拿去，写字慢就慢慢写」。他从口袋里摸出一个小木牌，是他用爷爷的凿子刻的，刻着歪歪扭扭的「沫」字，边上还划破了手。两人在校门口的梧桐树下站了很久，谁都没说「等我」。她说「你要给我发 QQ」，他说「嗯」。她上了她爸叫来的面包车，他背着蛇皮袋往镇汽车站走，走出去一百多米才回头看一眼，车已经拐过弯了。",
+   "salience": 1.0,
+   "importance": 95,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "空",
+     "倔"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在车上没敢回头，我怕一回头就不想走了。那支笔他后来一直用。"
+   },
+   "sensory": {
+    "visual": "摞起的桌椅、梧桐树、面包车",
+    "sound": "撕卷子、汽车发动",
+    "touch": "钢笔、木牌",
+    "smell": "夏天的灰尘"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-063",
+    "BIO-EVT-MO-067",
+    "BIO-EVT-MO-070",
+    "BIO-EVT-MO-093"
+   ],
+   "reality_mode": "USER_ASSERTED",
+   "source": "user_authorized_generation",
+   "time_label": "初三毕业"
+  },
+  {
+   "event_id": "BIO-EVT-MO-067",
+   "title": "毕业第二天，他把木牌塞给她就跑了",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-06-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "第二天他跑到沈家院坝，把小木牌和一张写满字的信纸塞给她，转身就走。",
+   "details": "信纸是从作业本上撕的，字用左手写的，歪歪扭扭写满两页：说贵阳的学校有计算机，说他手虽然废了但能打字，说让她好好读高中，说「你不要忘了我」。她追到院坝门口喊他，他头也不回，走到路口才抬手挥了一下。那封信她看了很多遍，纸都软了。",
+   "salience": 0.9,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "酸",
+     "郑重"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那两页纸我到现在还留着，字丑得要命。"
+   },
+   "sensory": {
+    "visual": "作业本纸、木牌",
+    "touch": "被汗浸软的纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-068",
+   "title": "暑假最后一次一起赶场",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "MIDDLE",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-08-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-067",
+   "summary": "开学前最后一个赶场天，两人在镇上吃了一碗粉，买了两根冰棍。",
+   "details": "场镇上人挤人，她买了一双白球鞋，他买了一个二手鼠标。粉店老板娘认得他们，说「两个娃儿又一起来」。吃完粉两人蹲在街边啃冰棍，冰棍化得快，滴在手上。她说「到贵阳记得吃饭」，他说「晓得」。那天回家路上谁都没提下次见面是什么时候。",
+   "salience": 0.75,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "舍不得",
+     "装作没事"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天的冰棍是橘子味的，我记了很多年。"
+   },
+   "sensory": {
+    "taste": "牛肉粉、橘子冰棍",
+    "visual": "赶场人潮、二手鼠标"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-070"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-069",
+   "title": "她去铜仁一中报到",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-08-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-093",
+   "summary": "她爸送她去铜仁一中报到，宿舍八人间，她把那支旧钢笔留在了家里。",
+   "details": "铜仁一中比复兴中学大得多，宿舍楼刷着白漆，操场是塑胶的。她爸给她铺床、买暖水瓶，临走塞给她两百块。她站在阳台上往下看，操场上全是新生。晚上她给墨辞烟发消息，打字打了半天，最后只发了「我到了」。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "新鲜",
+     "空落"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那是我第一次觉得，铜仁这么远。"
+   },
+   "sensory": {
+    "visual": "白漆宿舍、塑胶操场",
+    "smell": "新床板"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-070",
+    "BIO-EVT-MO-093"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-070",
+   "title": "他坐绿皮火车去贵阳报到",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-09-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "爷爷送他到铜仁站，他第一次坐火车，蛇皮袋里装着腊肉、糟辣椒和一床旧被子。",
+   "details": "铜仁站不大，绿皮火车开起来哐当哐当，他把脸贴在窗上，看山一座接一座往后退。爷爷送到站台，塞给他一个布包，里面是两千块钱和几个煮鸡蛋，说「到了打电话到村口小卖部」。车开了，爷爷站在站台上没走，越变越小。他摸了摸兜里那支钢笔和小木牌的绳头，没哭。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "兴奋",
+     "心慌"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他讲到爷爷站在站台上那一段，声音就低下去。"
+   },
+   "sensory": {
+    "visual": "绿皮火车、站台",
+    "sound": "哐当、汽笛",
+    "smell": "泡面、汗",
+    "taste": "煮鸡蛋"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002",
+    "BIO-EVT-MO-071"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-071",
+   "title": "贵阳女子学院报到，被叫「院草」",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-09-06",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "报到那天他发现计算机应用综合部有男生班，全班四十个人里七个男的，他被同乡叫「院草」。",
+   "details": "校门口拉着红横幅，迎新的师姐拿喇叭喊。他背着蛇皮袋站在人群里，个子高，特别显眼。宿舍是八人间，同屋的是几个从县里来的男生。晚上有人笑他「你来女子学院干啥」，他说「学电脑嘛」。那晚上他给沈心沫发消息，打了半天字，最后只发「到了，宿舍有电风扇」。",
+   "salience": 0.75,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "尴尬",
+     "好笑"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说他在学校最怕别人问他学校名字。"
+   },
+   "sensory": {
+    "visual": "红横幅、蛇皮袋",
+    "sound": "喇叭、人声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-070"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-072",
+   "title": "第一次摸到学校机房的电脑",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-10-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "机房第一次上机，他开机、打字、装系统，两只手指用得比谁都稳。",
+   "details": "机房在四楼，四十台旧机器，都是别人单位淘汰的。老师让他们练指法，他坐在最里面，右手两指夹着键，左手按半边，屏幕上一个个字母跳出来。老师走过来看了一眼，说「你这个手……打字还挺快」。他第一次觉得，自己不是什么都做不了。那晚他在机房待到熄灯。",
+   "salience": 0.85,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "认真",
+     "被看见"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那是他断手以后第一次觉得自己还有用。"
+   },
+   "sensory": {
+    "visual": "旧机箱、蓝屏",
+    "sound": "风扇、键声",
+    "smell": "机房的塑料味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-056",
+    "BIO-EVT-MO-076"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-073",
+   "title": "十六岁生日，她打来电话",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2016-11-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "他十六岁生日，沈心沫从铜仁一中打来电话，用宿舍楼下的 IC 卡电话亭。",
+   "details": "电话是打到宿舍管理室的，宿管阿姨扯着嗓子喊「墨辞烟，电话」。他跑下楼，听筒里是她喘气的声音，说「你等一下，我卡里钱不多」。她唱了半首生日歌，说「我给你寄了东西，你莫嫌丑」。三天后他收到一个包裹，里面是一条灰色的围巾，针脚一边松一边紧。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "暖",
+     "想家"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那围巾我织了半个月，手指头戳破好几回。"
+   },
+   "sensory": {
+    "visual": "IC 卡电话、灰围巾",
+    "sound": "听筒杂音、宿管喊话"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-069"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-074",
+   "title": "寒假回村，在村口碰见",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-01-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-063",
+   "summary": "寒假他从贵阳回来，在村口候车点下车，她裹着那条灰围巾在等他。",
+   "details": "面包车停在村口，他跳下来，头发剪短了，脸瘦了。她站在黄葛树下，围巾围到下巴。两人愣了一下才走近。她先开口：「你怎么瘦了。」他说：「学校的饭难吃。」两人一起走回寨上，路上他说机房、说老师、说宿舍的男生，她说高中、说物理、说住校。走到岔路口，他说「我先回去看爷爷」。",
+   "salience": 0.8,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "熟",
+     "陌生"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他瘦得下巴都尖了，我在村口站了半个多小时。"
+   },
+   "sensory": {
+    "visual": "灰围巾、黄葛树",
+    "smell": "冬天的柴火味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-073"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-075",
+   "title": "他开始自学写代码",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "MONTH",
+    "start": "2017-03-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "他借来一本《C 语言程序设计》，在机房一页页抄代码，抄了三个月。",
+   "details": "书是从图书馆借的旧书，页边有别人写的笔记。他把每段代码抄在本子上，再敲进电脑里跑。一开始全是报错，一个分号能找半小时。他右手两指敲得慢，就把常用符号的位置背下来。三个月后他写出了第一个能算平均分的小程序，截了图发给沈心沫。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "较劲",
+     "兴奋"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "那张截图她还存着，说看着像外星文。"
+   },
+   "sensory": {
+    "visual": "旧教材、报错",
+    "sound": "键盘、风扇"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-072",
+    "BIO-EVT-MO-080"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-076",
+   "title": "校技能赛拿了个三等奖",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-05-19",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "学校办计算机技能赛，他做了一套办公自动化操作，拿了三等奖。",
+   "details": "比赛在机房，限时两小时，题目是排版、做表、写一段宏。他打字慢，做到最后一分钟才交。成绩出来是三等奖，奖状是打印的红纸。他把奖状拍照发给爷爷，让小卖部老板念给爷爷听，爷爷在电话里说「好，好，我孙娃有出息」。那张奖状贴在寨上堂屋的墙上。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "自豪"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说奖状是爷爷第一次把他的东西贴墙上。"
+   },
+   "sensory": {
+    "visual": "红纸奖状"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-075"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-077",
+   "title": "暑假在贵阳电脑城打工",
+   "domain": "WORK_CAREER",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "MONTH",
+    "start": "2017-07-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "第一个暑假他没回家，在贵阳电脑城给人装机、拉网线，一天五十块。",
+   "details": "电脑城在老火车站附近，铺子里堆满机箱和显示器。老板让他站柜台，装机、装系统、帮客户搬货。有个客户嫌他手慢，老板替他说了句话。他学会了自己拆机箱、认型号、装系统。一个月下来挣了一千五，给爷爷寄了八百，剩下买了人生第一块二手机械键盘。",
+   "salience": 0.8,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "长本事"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那块键盘是他买过最不后悔的东西。"
+   },
+   "sensory": {
+    "visual": "机箱、显示器、灰尘",
+    "smell": "塑料、焊锡"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-092"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-078",
+   "title": "暑假最后一晚，两人通了两小时电话",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-08-06",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "她暑假回家，两人在院坝里用她的手机打电话，聊到手机发烫。",
+   "details": "院坝里凉快，蚊子多，她点了一盘蚊香。手机是诺基亚，屏幕小，通话计时要钱。她妈出来说「打好久咯」，她才挂。挂之前他说「我下个学期想学数据库」，她说「那是啥子」。他说「就是记住很多事的东西」。她笑了半天。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "PARTIAL",
+   "emotional_context": {
+    "emotions": [
+     "闲",
+     "亲近"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "电话里他讲数据库讲得眼睛发亮，我一句没听懂。"
+   },
+   "sensory": {
+    "visual": "诺基亚、蚊香",
+    "sound": "虫鸣、通话电流声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-079"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-079",
+   "title": "第二年，他开始学网络和数据库",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "TERM",
+    "start": "2017-09-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "二年级专业课开了网络和数据库，他是班里少数能自己搭局域网的人。",
+   "details": "老师让他们给两台电脑联机，他一根网线、两个 IP 就搞定，还顺手把宿舍的路由器修好了。数据库课他学得最认真，建表、查数据，觉得像在整理自己的记忆。他在本子上记了一句话：把东西存好，以后就不会忘。",
+   "salience": 0.75,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "入迷"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他后来做认知数据库，根子就在这时候。"
+   },
+   "sensory": {
+    "visual": "网线、IP 配置界面"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-107"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-080",
+   "title": "接第一单，给镇上一家粉店做网页",
+   "domain": "WORK_CAREER",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2017-12-03",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-070",
+   "summary": "寒假前他接了第一单活：给镇上粉店做个网页招牌，收了三百块。",
+   "details": "是沈心沫她舅舅介绍的。他在宿舍里用免费模板改了一个星期，配色土气，但能扫码看菜单。老板不会用，他又手把手教。三百块到手，他给自己买了件冲锋衣，剩下的给妹妹买了双球鞋。那是他第一次靠电脑挣到钱。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "骄傲"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他把那个网页链接发给我，我打开看了，字都是歪的。"
+   },
+   "sensory": {
+    "visual": "网页、模板",
+    "taste": "粉店牛肉粉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-075"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-081",
+   "title": "2018 年寒假，两人去赶场买年货",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-01-27",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-067",
+   "summary": "腊月赶场，两人一起买年货，他抢着拎全部东西，右手拎重了就换左手。",
+   "details": "街上挂满红对联、灯笼，卖糖葫芦的吆喝。她挑了一副对联，他拎着两袋米和一刀肉，右手拎不住就换左手，脸涨得通红。她伸手要接，他不让，说「我拎得起」。回家路上她偷偷帮他分担了一袋，他没发觉。那天他送她到家门口，把一个揣热的烤红苕塞给她。",
+   "salience": 0.75,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "逞强",
+     "暖"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他手都抖了还不肯给我拎，我气得想打他。"
+   },
+   "sensory": {
+    "taste": "烤红苕、糖葫芦",
+    "visual": "红对联、年货"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-074"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-082",
+   "title": "爷爷在坡上摔了，躺了半个月",
+   "domain": "HEALTH",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-03-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-021",
+   "summary": "爷爷背粪上坡时踩滑，腰闪了，在床了躺了半个月。",
+   "details": "他接到村口小卖部的电话，连夜从贵阳赶回来。爷爷躺在床上，翻身都要人扶。他给爷爷擦身、端尿、做饭，用左手笨手笨脚地切菜。爷爷说「你回去读书，我死不了」。他留了三天才走，走前把水缸挑满、柴劈好。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "心疼"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那次他发现爷爷真的老了。"
+   },
+   "sensory": {
+    "visual": "床、膏药",
+    "smell": "药酒、汗"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-098"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-083",
+   "title": "暑假去东莞电子厂上流水线",
+   "domain": "WORK_CAREER",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "RANGE",
+    "start": "2018-07-08",
+    "end": "2018-08-15"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-099",
+   "summary": "二年级暑假，他跟同乡去东莞电子厂做了一个月流水线，站到脚肿。",
+   "details": "车间里常年二十六度，空气里是锡烟味。他站在工位上测板子，一站十一个小时，中间两次十分钟休息。手慢的工位会被线长催，他右手不行，被调到包装岗。宿舍八个人，铁架床，夜里有人打呼。发工资四千二，他给爷爷打了两千。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "忍"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说从那以后他再也不羡慕出去打工的人。"
+   },
+   "sensory": {
+    "visual": "流水线、红灯",
+    "smell": "锡烟、汗",
+    "sound": "流水线提示音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-095"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2018-07-08 至 2018-08-15"
+  },
+  {
+   "event_id": "BIO-EVT-MO-084",
+   "title": "练到一分钟四十个字",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-08-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "他给自己定了个目标：一分钟四十个字，用两指练了半年，终于达标。",
+   "details": "他在网上找了打字测速的网站，每天睡前练二十分钟。右手两指按不太准，他就把常用字练成肌肉记忆。达标那天他截图发给沈心沫，图上显示四十二字/分。她回了一句「比我快」。他把那张截图设成了手机壁纸，用了很久。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "满足"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说四十个字够他写代码了。"
+   },
+   "sensory": {
+    "visual": "测速截图"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-056"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-085",
+   "title": "毕业设计：一个记事的数据库",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "MONTH",
+    "start": "2018-10-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "毕业设计他做了一个「个人记事本」小系统，能存人、事、照片和关系。",
+   "details": "题目是他自己定的，老师看了说「太简单」。他不改，做了三个月：人物表、事件表、关系表，能按时间查，能标「重要的人」。答辩那天他演示到一半程序崩了，他脸都白了，重启后再跑了一遍。老师给了七十八分，说「想法有点意思」。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "执拗"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那个系统是他后来做认知库最早的草稿。"
+   },
+   "sensory": {
+    "visual": "数据库表、崩溃报错",
+    "sound": "答辩教室"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-079",
+    "BIO-EVT-MO-107"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-086",
+   "title": "她说她要去日本读书",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2018-11-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "沈心沫在 QQ 上跟他说，学校有去日本读大学的机会，她想去。",
+   "details": "那天晚上很冷，他坐在宿舍楼下的台阶上，手机屏幕照着脸。她发了一长段，说御茶水女子大学、说信息科学、说四年。他看了很多遍，回了三个字「你去嘛」。她问「你不会不高兴？」他说「我高兴」。然后他把手机扣在膝盖上，坐了很久。",
+   "salience": 0.95,
+   "importance": 85,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "为她高兴",
+     "失落"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说「我高兴」的时候，我知道他在硬撑。"
+   },
+   "sensory": {
+    "visual": "手机蓝光、台阶",
+    "touch": "发凉的膝盖"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-087",
+    "BIO-EVT-MO-089"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-087",
+   "title": "2019 年寒假，两个人都没怎么说话",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-01-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "那年寒假两人见面，话很少，他一直在帮她家劈柴。",
+   "details": "她坐在门槛上看他劈柴，他手上有伤，劈得慢，一根柴要劈三下。她几次想开口说日本的事，最后都没说。他劈完一垛，站起来拍拍手，说「明年我就不在贵阳了」。她说「我也不在铜仁了」。两个人都笑了一下。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "沉",
+     "不舍"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天我们谁都没提日本，像提了就会散。"
+   },
+   "sensory": {
+    "visual": "柴垛、门槛",
+    "sound": "斧头劈柴",
+    "smell": "松木"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-086",
+    "BIO-EVT-MO-089"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-088",
+   "title": "毕业设计答辩通过，他喝了人生第一次酒",
+   "domain": "FRIENDS_SOCIAL",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-03-22",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-011"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "答辩通过那晚，他和幺爸墨建波在校门口小馆子喝了两瓶啤酒，吐了一地。",
+   "details": "幺爸那时候在贵阳修车，跑来找他。两人点了酸汤鱼和炒饭，他喝了半瓶就脸红，喝到第二瓶开始哭。说了很多话：说奶奶、说他爸、说自己的手、说沈心沫要去日本。幺爸拍着他的背说「你比我强」。第二天早上他在出租屋的地板上醒过来。",
+   "salience": 0.8,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "醉",
+     "松"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他后来绝口不提这顿酒，我猜是丢人。"
+   },
+   "sensory": {
+    "taste": "啤酒、酸汤鱼",
+    "smell": "小馆子的油烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-085"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-089",
+   "title": "沈心沫飞东京，他去不了机场",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-10-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-063",
+   "summary": "她出发那天，他因为买不起去贵阳的机票钱，只在村口看着她家的面包车开走。",
+   "details": "她先去贵阳，再飞上海转东京。他说好去送，最后没去——他刚在电脑城上班，请假扣钱，来回车费也够他半个月饭钱。那天早上他站在村口黄葛树下，看她家面包车过来，她摇下车窗，两人看了一眼。车走了，他站在那儿抽了两根烟。",
+   "salience": 0.9,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "酸",
+     "恨自己"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在车上哭了一路，我不敢让他看见。"
+   },
+   "sensory": {
+    "visual": "面包车、黄葛树",
+    "smell": "烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-086",
+    "BIO-EVT-MO-093"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-090",
+   "title": "毕业后在贵阳找工作",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2019-05-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-031"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "毕业前他跑了十几家小公司，因为学历和手，被拒了七八次。",
+   "details": "招聘的人问他「能加班吗」「手影响写代码吗」，他说不影响。有一家做安防的公司愿意要，一个月三千包住。他去看了宿舍，八人间，窗户朝墙。他给沈心沫发消息说「找到工作了」，她回了三个感叹号。那天晚上他在出租屋（表弟许志强那儿）吃了顿酸菜鱼，辣得直喝水。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "焦",
+     "小高兴"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说被拒的感觉跟小时候被他爸打有点像，都是没法还手。"
+   },
+   "sensory": {
+    "visual": "招聘广告、八人间",
+    "taste": "酸菜鱼"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-092"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-091",
+   "title": "职校毕业，他一个人拿了证",
+   "domain": "EDUCATION",
+   "life_stage": "HIGH",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-06-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-105",
+   "summary": "毕业典礼那天没人来，他自己领了毕业证，在校门口吃了一碗粉。",
+   "details": "爷爷在寨上，来不了；父亲在浙江，一句都没问；母亲打电话说「恭喜」。他穿着借来的白衬衫，排队领毕业证，照片拍得拘谨。走出校门他在路边粉店要了碗牛肉粉，加了双份肉。吃完把毕业证夹在电脑书里，坐了当晚的火车回铜仁。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "孤单",
+     "平静"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那天他特别想奶奶。"
+   },
+   "sensory": {
+    "visual": "白衬衫、毕业证",
+    "taste": "牛肉粉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-090"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-092",
+   "title": "在电脑城当装机学徒",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2019-07-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "他正式在贵阳电脑城上班，装一台机器提二十块，一个月能装一百多台。",
+   "details": "夏天机箱烫手，他一天拆装七八台。熟客开始点名找他，因为他装完会把线理整齐。老板给他涨到三千五。他租了个城中村的单间，月租六百，窗户对着别人的墙。晚上他学新东西：Linux、网络、网页后端。桌上贴着一张纸，写着「四十字/分」。",
+   "salience": 0.75,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "踏实"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那时候他每个月最开心的是发工资那天。"
+   },
+   "sensory": {
+    "visual": "机箱、城中村",
+    "smell": "焊锡、潮湿"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-077"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-093",
+   "title": "第一条跨国消息，隔着时差",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-05-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-092",
+   "summary": "她在东京安顿好后第一次视频，画面卡，声音一卡一卡，两人说了四十分钟废话。",
+   "details": "他坐在城中村出租屋的床沿上，手机支在矿泉水瓶上。她那边是榻榻米和白墙，窗外有电车声。他问她吃得好不好，她说便利店的饭团便宜。她把手机转过去给他看窗外，他说「那边的楼好高」。视频卡住的时候，他就盯着定格的画面看。挂断后他一个人坐了很久。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "想念",
+     "新奇"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他第一句话是「你瘦了」，其实屏幕糊得看不清。"
+   },
+   "sensory": {
+    "visual": "卡住的画面、矿泉水瓶支架",
+    "sound": "电车声、电流"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002",
+    "BIO-EVT-MO-094"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-094",
+   "title": "寄腊肉和糟辣椒到东京",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2019-12-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-074",
+   "summary": "他托镇上的邮政所寄了一个包裹：两节腊肉、一瓶糟辣椒、一袋干辣椒面。",
+   "details": "邮政所的人说肉制品可能过不了海关，他还是寄了。填单子的时候他一笔一笔写她的地址，英文字母写得格外慢。包裹在路上走了一个月，到的时候腊肉被扣了，只剩糟辣椒和辣椒面。她拍照发给他，说「够了，够我吃一年」。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "惦记",
+     "笨拙"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那瓶糟辣椒我吃了很久，舍不得。"
+   },
+   "sensory": {
+    "smell": "腊肉、糟辣椒",
+    "visual": "邮政所、包裹单"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-093"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-095",
+   "title": "疫情封村，他困在贵阳",
+   "domain": "MIGRATION",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "RANGE",
+    "start": "2020-02-10",
+    "end": "2020-03-20"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "2020 年初疫情，村路封了，他没能回寨上，只能天天给爷爷打电话。",
+   "details": "出租屋楼下拉着红布条，路口有人守。他每天给村口小卖部打电话，让老板把手机递给爷爷。爷爷说「莫回来，路上危险」，又说「我一个人好得很，就是没人说话」。他挂了电话在窗边站着，对面是别人的墙。那段时间他学会了做饭，先从蛋炒饭开始。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "担心",
+     "闷"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那两个月他学会了做饭，也学会了跟墙说话。"
+   },
+   "sensory": {
+    "visual": "红布条、封路",
+    "smell": "消毒水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-101"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2020-02-10 至 2020-03-20"
+  },
+  {
+   "event_id": "BIO-EVT-MO-096",
+   "title": "她在东京上网课",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2020-04-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-108",
+   "summary": "她开始上网课，每天视频里都有一半时间是她在写作业，他在另一头修电脑。",
+   "details": "两人开着视频各做各的事，她写程序，他修机器，偶尔抬头说一句。她那边是深夜，他这边是傍晚。有一次她写着写着睡着了，脸贴在桌上，他就一直开着视频看，看到手机没电。第二天她问他为什么不挂，他说「挂了怕你醒来看不见人」。",
+   "salience": 0.8,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "陪伴",
+     "安静"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他那句话说得特别土，但我记了很久。"
+   },
+   "sensory": {
+    "visual": "视频里的睡脸、手机电量",
+    "sound": "键盘声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-093"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-097",
+   "title": "换到一家做网络维护的小公司",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2020-08-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "他跳槽去做网络维护，工资四千五，要背工具箱爬楼。",
+   "details": "客户多是网吧、小宾馆、小公司，他去拉线、修路由、装监控。背着二十斤的工具箱爬六楼，右手拎不动就用左手和肩膀扛。有一次在网吧通宵排查断网，天亮才找出是交换机坏了。老板说他「闷头干」，年底给他加了两百。",
+   "salience": 0.7,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "稳"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那几年他攒下的钱都给爷爷看病了。"
+   },
+   "sensory": {
+    "visual": "工具箱、交换机",
+    "smell": "灰尘、电线"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-099"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-098",
+   "title": "爷爷第一次住院，他连夜赶回",
+   "domain": "HEALTH",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2021-01-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008"
+   ],
+   "place_id": "BIO-PLC-084",
+   "summary": "爷爷老慢支加重住院，他从贵阳赶回德江，在医院守了五天。",
+   "details": "夜里两点接到母亲的电话，他第二天一早坐大巴回德江。医院走廊里他靠着墙睡，白天给爷爷打饭、擦身。爷爷说「你回去上班」，他不走。第五天爷爷能下床了，催他走。他把身上剩的三千块塞给母亲，坐夜车回贵阳。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "慌",
+     "孝"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说从那以后他每年都怕接到家里的电话。"
+   },
+   "sensory": {
+    "visual": "走廊、输液瓶",
+    "smell": "消毒水"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-082",
+    "BIO-EVT-MO-134"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-099",
+   "title": "开始在网上接私活",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2021-04-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "他在接单平台上接网站、小程序、数据整理，一个月外快能有两三千。",
+   "details": "第一单是给一个养殖场做进销存表格，五百块，做了三个通宵。客户嫌慢，扣了一百。他没吵，改完交付。后来熟客介绍熟客，他开始有稳定的单子。晚上下班接活，凌晨一两点睡就是从那时候开始的。右手的疼也跟着来了。",
+   "salience": 0.75,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "熬",
+     "盼"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说熬夜的习惯是接私活养出来的。"
+   },
+   "sensory": {
+    "visual": "屏幕、外卖盒",
+    "smell": "烟、泡面"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-101"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-100",
+   "title": "父亲在工地上受伤回家",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-01-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-007"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "父亲从工地架子上摔下来，断了肋骨，回家养了两个月，父子俩一句话没说。",
+   "details": "父亲被老乡送回来，脸色灰，走路扶着腰。他给父亲熬了粥，放在桌上就回自己屋。父亲吃完把碗洗了，两人在堂屋碰见，父亲张了张嘴，最后说「你那个电脑，能挣钱不」。他说「能」。那是几年里他们说得最长的一句。",
+   "salience": 0.8,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "别扭",
+     "松动"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他讲这段时笑了一下，说「他也会老」。"
+   },
+   "sensory": {
+    "visual": "粥、扶腰的手",
+    "smell": "药酒"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-062"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-101",
+   "title": "第一次做酸菜鱼，做砸了",
+   "domain": "DAILY_LIFE",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2022-04-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "他照着视频做酸菜鱼，鱼片散成渣、酸菜太咸、汤发苦，一个人吃完了。",
+   "details": "他在出租屋的小电磁炉上折腾了两个小时。鱼买的是草鱼，片得厚薄不匀，下锅就散。酸菜是超市买的袋装，咸得发苦。他一边吃一边在笔记本上记：鱼要片薄、酸菜要先洗、汤要大火冲白。那本笔记后来记了二十多页，全是失败。",
+   "salience": 0.8,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "挫",
+     "较劲"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说第一次做的时候，他连鱼鳞都刮不干净。"
+   },
+   "sensory": {
+    "taste": "咸、苦",
+    "smell": "鱼腥、酸菜"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-102",
+    "BIO-EVT-MO-103"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-102",
+   "title": "照着视频学八大菜系",
+   "domain": "DAILY_LIFE",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "RANGE",
+    "start": "2022-09-01",
+    "end": "2023-12-31"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "他把八大菜系拆成一道一道菜，川鲁粤苏浙闽湘徽，每系挑三道，一个个练。",
+   "details": "手机里存了两百多个做菜视频，笔记本上按菜系分类记。他学会用左手颠锅，右手只管扶。做坏的就自己吃掉，做好的拍照。那几年他瘦不下来，一半是吃出来的。他常跟沈心沫说「等你回来，我天天做给你吃」。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "沉迷",
+     "盼"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他发给我的菜照片，从惨不忍睹到像模像样。"
+   },
+   "sensory": {
+    "taste": "酸甜苦辣",
+    "smell": "油烟、香料"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-101",
+    "BIO-EVT-MO-103",
+    "BIO-EVT-MO-115"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2022-09-01 至 2023-12-31"
+  },
+  {
+   "event_id": "BIO-EVT-MO-103",
+   "title": "2023 年春节，他做了一桌年夜饭",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-01-21",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017",
+    "BIO-PER-MO-008"
+   ],
+   "place_id": "BIO-PLC-011",
+   "summary": "大年三十他在寨上灶房做了一桌十二个菜，爷爷吃了两碗饭。",
+   "details": "他从早上忙到下午，腊肉炒蕨菜、酸菜鱼、酥肉、扣碗、糟辣椒炒饭。妹妹在旁边打下手，被油溅了手。爷爷坐在灶门口添柴，说「你奶奶要是还在，看到你做饭，要笑死」。那顿年饭吃到天黑，酸菜鱼的汤被爷爷泡了饭。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "暖",
+     "想念"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说爷爷那句「你奶奶要是还在」，让他躲到柴房站了一会儿。"
+   },
+   "sensory": {
+    "taste": "酸菜鱼、腊肉",
+    "smell": "柴火、年饭",
+    "visual": "一桌菜、灶火"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-102",
+    "BIO-EVT-MO-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-104",
+   "title": "她大学毕业了",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2023-09-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-107",
+   "summary": "她发来穿学位服的照片，他那天加班到十一点，回消息说「好看」。",
+   "details": "照片里她站在校门口，头发剪短了。他把照片存下来，设成了聊天背景。那天他在客户那里修监控，梯子上站了三个小时，下来看到消息已经过去两小时。他回「好看」两个字，想了想又加了一句「等我攒够钱」。她回了个「嗯」。",
+   "salience": 0.8,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "高兴",
+     "急"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他那句「等我攒够钱」，我等到 2026 年。"
+   },
+   "sensory": {
+    "visual": "学位服照片",
+    "sound": "梯子、电钻"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-105"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-105",
+   "title": "她在日本开始创业",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2023-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-108",
+   "summary": "她说要做「读不舍手」和 AiopAmo，他听不懂，但说「你缺人我就来」。",
+   "details": "视频里她说得很兴奋，白板上画着架构。他听着，问了几个技术问题：数据怎么存、并发怎么办。她说「你还懂这个」。他笑，说「我天天干这个」。挂了之后他在本子上写了两个名字：读不舍手、AiopAmo。他不知道这两个词后来会变成什么。",
+   "salience": 0.75,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "支持",
+     "茫然"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他问的那些技术问题，是我后来才觉得有用的。"
+   },
+   "sensory": {
+    "visual": "白板、视频",
+    "sound": "电流声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-112"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-106",
+   "title": "2024 年春节，他一个人过年",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-02-09",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017"
+   ],
+   "place_id": "BIO-PLC-011",
+   "summary": "那年爷爷去妹妹学校过年，父母没回来，他一个人在寨上煮了一碗面。",
+   "details": "灶房里冷，他烧了一锅水，下了把挂面，卧了个鸡蛋。电视里春晚很热闹，院子里只有他一个人。他给沈心沫发消息说「新年快乐」，她那边正是除夕夜的东京街头。他端着面站在院坝里看别人家的烟花，看了很久。",
+   "salience": 0.85,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "孤单",
+     "习惯"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他跟我说「今年一个人」，我说那你来东京啊，他笑了。"
+   },
+   "sensory": {
+    "visual": "烟花、一碗面",
+    "sound": "春晚、鞭炮",
+    "taste": "面、鸡蛋"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-050"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-107",
+   "title": "开始做「Amo」",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2024-06-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "他把自己攒了十年的聊天记录、照片、日记往一个数据库里塞，给系统起名「Amo」。",
+   "details": "项目是在出租屋的折叠桌上开始的，一台旧笔记本，两块外接硬盘。他先建人物表，把她、爷爷、奶奶、妹妹、舅舅们一个个录进去。再建事件表，从 2006 年在河边认识那天开始写。他发现自己记得的细节比想象的多，也比他以为的少。他把系统叫 Amo——那是她名字的一半。",
+   "salience": 0.9,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "执拗",
+     "温柔"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他没告诉我那个名字的意思，我自己猜到的。"
+   },
+   "sensory": {
+    "visual": "折叠桌、两块硬盘",
+    "sound": "风扇、键盘"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-085",
+    "BIO-EVT-MO-108"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-108",
+   "title": "他说「我在写一个能记住你的东西」",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2024-11-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-104",
+   "summary": "他生日那晚视频，他说「我在写一个能记住你的东西」，她笑他憨。",
+   "details": "他喝了点酒，脸有点红，把摄像头转过去给她看屏幕：密密麻麻的表，一列一列的名字和日期。他说「以后就算我记性不好，它记得」。她笑着说「你是不是傻」。他说「嗯」。挂了视频，他对着屏幕又坐了一个小时。",
+   "salience": 0.9,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "憨",
+     "心动"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那天晚上我在被子里哭了，说不上为什么。"
+   },
+   "sensory": {
+    "visual": "屏幕上的表、酒杯",
+    "sound": "风扇"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-107"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-109",
+   "title": "爷爷身体一年不如一年",
+   "domain": "HEALTH",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2025-03-12",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "爷爷开始忘事、走路要拄棍，他每月回一次寨上，把药分好装在盒子里。",
+   "details": "爷爷的药有三种，早中晚不一样。他买了个七格的药盒，一周分一次，写上「早」「中」「晚」。爷爷嫌麻烦，说「我吃了一辈子药，还用你分」。他还是分。那阵他每次回去都给爷爷炒一次回锅肉，肥的多，爷爷爱吃。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "习惯"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说爷爷的药盒是他最舍不得扔的东西。"
+   },
+   "sensory": {
+    "visual": "药盒、拐棍",
+    "smell": "药味、腊肉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-098",
+    "BIO-EVT-MO-134"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-110",
+   "title": "他回铜仁接项目",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2025-06-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-090",
+   "summary": "他辞了贵阳的工作回铜仁，接本地的信息化项目，同时全职做 Amo。",
+   "details": "铜仁房租便宜，他把一间卧室改成工作间：两张桌子、三个显示器、一台二手服务器。白天跑客户，晚上写代码。接的项目零零碎碎，钱不多，够吃饭。他开始系统地写「岁月史书」：事件、时间、地点、人物、记忆强度，像给人生建索引。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "专注",
+     "紧"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说回到铜仁，离她近一点，离寨上近一点。"
+   },
+   "sensory": {
+    "visual": "三屏、服务器",
+    "sound": "机箱、风扇"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-111"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-111",
+   "title": "为了攒钱去金华打工",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2025-10-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "项目烧钱，他决定去浙江金华打工一年，包吃住、能攒下钱。",
+   "details": "服务器、硬盘、模型调用都要钱。他算了笔账：铜仁接活一个月四千，金华进厂加加班能拿七千，包住。他跟爷爷说了，爷爷沉默半天，说「去吧，屋里我看着」。走之前他把三个显示器装进箱子，硬盘用衣服裹了三层。",
+   "salience": 0.8,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "舍",
+     "算"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他跟我说去打工一年，我说你别去，他说「很快就回来」。"
+   },
+   "sensory": {
+    "visual": "打包的显示器、硬盘",
+    "smell": "纸箱、旧衣服"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-127"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-112",
+   "title": "公司国内主体注册下来",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-08",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-108",
+   "summary": "智慧幻方的国内主体在铜仁注册下来，她视频里把营业执照举给他看。",
+   "details": "镜头晃得厉害，只看得清「智慧幻方」四个字。她兴奋地念经营范围，说国内落地的事已经谈得差不多，他在另一头一边听一边点头，手里还在改代码。她问「你觉得怎么样」，他说「你做的都对」。她骂他敷衍，他说「我是真心的」。挂了之后他把那张营业执照的截图存进了 Amo 的资料库。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "为她高兴"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他那天特别安静，我以为他不高兴。"
+   },
+   "sensory": {
+    "visual": "营业执照、视频"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-105"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-113",
+   "title": "2026 年春节，视频里拜年",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-02-17",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "大年初一，妹妹举着手机在寨上院子里转，让他隔着屏幕给爷爷磕头。",
+   "details": "院子里挂着红灯笼，妹妹把手机举高，先拍爷爷，再拍灶房里的年饭。他在铜仁的出租屋里，桌上摆着自己做的两个菜。他对着屏幕给爷爷磕了个头，爷爷笑得眼睛都没了，说「莫磕了莫磕了，磕头折寿」。视频那头鞭炮响，他这边窗户外面也在响。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "暖",
+     "酸"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说那天他把视频看了三遍。"
+   },
+   "sensory": {
+    "visual": "红灯笼、年饭",
+    "sound": "鞭炮、视频杂音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-106"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-114",
+   "title": "她说她要回国",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-02-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-108",
+   "summary": "视频里她突然说「我五月回来，不走了」，他手里的杯子掉在地上。",
+   "details": "他说了句「真的？」声音都变了。她把摄像头转开，说「公司国内部分要落地，我也想回来」。那天晚上他没睡着，在笔记本上列了一张表：接机、住处、见爷爷、见父母、登记。列到一半他停下来，趴在桌上笑了很久。",
+   "salience": 0.95,
+   "importance": 88,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "狂喜",
+     "不敢信"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我说「不走了」的时候，他半天没说话，我以为网断了。"
+   },
+   "sensory": {
+    "visual": "掉在地上的杯子",
+    "sound": "电流声、心跳"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-115"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-REL-001",
+   "title": "2026-05-28 沈心沫回国，机场重逢",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-05-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-090",
+   "summary": "沈心沫从东京飞回，在上海转机到铜仁，墨辞烟在到达口等了她三个小时，两人时隔七年重新见面。",
+   "details": "他提前四个小时到机场，穿了件新买的深蓝衬衫，头发理得太短，露出额角一块白。航班晚点，他在到达口来回走，右手一直揣在兜里。她推着行李出来，头发剪短了，人瘦了一圈，先看见的是他抬起来的那只手——手背上有道旧疤。两人隔着几米站住，谁都没动，然后她松开行李车走过去，他伸手想接箱子，被她一把抱住。她的脸埋在他胸口，什么也没说。他站了很久，才抬手拍了拍她的背，说「走，回家」。出机场的时候她拉着他的右手，把三根蜷着的手指一根一根掰开，又慢慢合上，说「还是这样」。他说「还是这样」。",
+   "salience": 1.0,
+   "importance": 100,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "激动",
+     "不敢信",
+     "酸楚"
+    ],
+    "intensity": 1.0
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在出口看到他，第一眼看到的是他的右手。我走过去抱住他，怕一松手这三年就是真的了。"
+   },
+   "sensory": {
+    "visual": "到达口、行李车、新衬衫",
+    "sound": "广播、行李轮子",
+    "smell": "机场的空调味、他身上的烟味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-114",
+    "BIO-EVT-MO-115",
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "USER_ASSERTED",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-115",
+   "title": "重逢当晚，他在灶房里哭了一场",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-05-28",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "回到寨上已经很晚，他在灶房烧水，蹲在灶门口哭了；她站在门边没进去。",
+   "details": "灶膛的火光映在他脸上，他一边添柴一边抹眼睛，袖子湿了一片。她说要进去，他哑着嗓子说「你等一下」。过了几分钟他才出来，眼睛红的，说「火烟熏的」。她没拆穿，递给他一条毛巾。那天夜里两人在堂屋坐到很晚，把三年里没说完的话慢慢说。",
+   "salience": 0.9,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "释放",
+     "心疼"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在门外站着，听他压着声音哭，我自己的眼泪也掉下来。"
+   },
+   "sensory": {
+    "visual": "灶火、红眼睛",
+    "smell": "柴火、水汽"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-116",
+   "title": "领证前一天，他把证件摸了十遍",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-17",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-082",
+   "summary": "登记前一天他住在德江县城的小旅馆，把身份证、户口本、照片摸了十遍，一夜没睡好。",
+   "details": "旅馆房间八十块一晚，床单有肥皂味。他把证件摊在床上：身份证、户口本、三张红底照片、她寄回来的单身证明。他给她发消息问「明天几点到」，问了三遍。她说「你睡不睡」。他说「睡得着」。凌晨两点他还在阳台上抽烟，看县城的灯。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "期待"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他第二天早上眼睛是肿的，我说你像没睡。"
+   },
+   "sensory": {
+    "visual": "证件摊在床上、阳台灯",
+    "smell": "肥皂、烟"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-REL-002",
+   "title": "2026-06-18 两人登记结婚",
+   "domain": "MARRIAGE",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-082",
+   "summary": "2026 年 6 月 18 日上午，两人在德江县婚姻登记处领证，红本子上的照片他笑得有点憨。",
+   "details": "登记处八点半开门，他们七点四十就到了，前面已经排了两对。他穿了那件深蓝衬衫，她穿一条浅色裙子。工作人员让签字，他右手握笔别扭，用左手签的，字写得慢，一笔一画。拍照的时候摄影师让他笑，他咧开嘴，眼睛眯成缝。钢印「咚」地压下去，工作人员说「恭喜」。出门她在台阶上把两个红本子举起来对着太阳看，他在旁边站着，一直看她。中午两人在县城吃了一碗粉，他说「晚上回去给爷爷打电话」。",
+   "salience": 1.0,
+   "importance": 100,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "踏实",
+     "高兴",
+     "恍惚"
+    ],
+    "intensity": 0.95
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "红本子拿到手那一下，我才觉得这三年没有白等。他签字用左手，我看着他写。"
+   },
+   "sensory": {
+    "visual": "红本子、钢印、台阶上的太阳",
+    "sound": "钢印声、工作人员的道喜",
+    "taste": "牛肉粉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-116",
+    "BIO-EVT-MO-117",
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "USER_ASSERTED",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-117",
+   "title": "领证当晚，他第一次把右手完整摊开给她看",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "领证回来的晚上，他坐在门槛上，把右手摊在膝盖上，把三根蜷着的手指掰开给她看。",
+   "details": "指根那里有一道陈年的白疤，手腕内侧一条斜的勒痕。他说「骨头长歪了，医生说不痛就不动手术」。她拿手指顺着那道疤摸，他手缩了一下又停住。他说「以后有人问，你就说我打字慢」。她没接话，把他的手合起来，握在自己两只手中间。院坝里的虫叫得很响。",
+   "salience": 0.9,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "疼",
+     "坦然"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那道勒痕摸上去是凸的。他以前从来不让我碰。"
+   },
+   "sensory": {
+    "visual": "白疤、勒痕",
+    "touch": "凸起的旧疤",
+    "sound": "虫鸣"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001",
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-118",
+   "title": "带她回寨上，给爷爷敬茶",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-017"
+   ],
+   "place_id": "BIO-PLC-010",
+   "summary": "婚后第二天，他带她回寨上，两人给爷爷磕头敬茶，爷爷把红包塞给沈心沫。",
+   "details": "堂屋的桌子擦得发亮，爷爷穿了件干净的中山装，坐在主位。沈心沫端着茶跪下去，说「爷爷喝茶」。爷爷接茶的手在抖，喝完把红包塞到她手里，说「烟娃命苦，你莫嫌他」。她摇头。他在旁边站着，眼圈红了，被妹妹墨辞雨推了一把，才跪下也给爷爷磕头。",
+   "salience": 0.9,
+   "importance": 82,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "酸"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爷爷那句「你莫嫌他」，我到现在都记得。"
+   },
+   "sensory": {
+    "visual": "中山装、茶碗、红包",
+    "smell": "香、新茶"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002",
+    "BIO-EVT-MO-134"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-119",
+   "title": "登记前，去沈家吃饭见父母",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "他提着两瓶酒、一条烟去沈家吃饭，她爸喝了两杯，说「你对我女儿好就行」。",
+   "details": "他紧张得把酒瓶提了一路，手心出汗。饭桌上她妈一个劲给他夹菜，她爸话少，喝了酒才说那句。他站起来敬酒，右手端不稳，用左手扶了一下。她爸看了一眼他的手，什么也没说，把酒喝了。饭后他抢着洗碗，被她妈拦下来，说「第一次正式上门不兴洗碗」。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧张",
+     "被接纳"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我爸那天话很少，晚上他跟我说「这个小伙子实诚」。"
+   },
+   "sensory": {
+    "visual": "酒瓶、一桌菜",
+    "taste": "腊肉、米酒"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-120",
+   "title": "在铜仁租房子，安一个家",
+   "domain": "DAILY_LIFE",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2026-07-15",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-090",
+   "summary": "两人在铜仁市区租了一套两居室，他亲手装了两个书桌和三块显示器。",
+   "details": "房子在六楼，没电梯，搬家具搬了一整天。他把最大的房间留给她办公，自己在阳台隔了个角落。书桌是他从二手市场淘的，桌腿不平，垫了本书。她在墙上贴了一张中国地图和一张贵州地图，用红笔圈了德江和铜仁。晚上两人蹲在地上吃外卖，说以后要买个沙发。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "踏实",
+     "累"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他搬上六楼没喊一声累，晚上手抖得拿不住筷子。"
+   },
+   "sensory": {
+    "visual": "书桌、地图、外卖",
+    "smell": "新油漆、灰尘"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-121",
+   "title": "拍婚纱照，他在镜头前浑身僵硬",
+   "domain": "MARRIAGE",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-092",
+   "summary": "在铜仁拍婚纱照，他穿西装浑身不自在，摄影师让他看她的眼睛，他才笑出来。",
+   "details": "影楼在步行街，化妆化了一个多小时。他穿西装像个站岗的，手不知道往哪放，右手总往身后藏。摄影师喊「看老婆」，他转头看她，愣了一下，笑了。那组照片拍得最好。她穿秀禾服那张，他在旁边站着，眼睛一直没离开她。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "笨拙",
+     "幸福"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他一笑就露馅，眼睛里有光，摄影师都说这张不用修。"
+   },
+   "sensory": {
+    "visual": "西装、秀禾服、影楼灯",
+    "smell": "发胶、化妆品"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-122",
+   "title": "许家湾认亲",
+   "domain": "FAMILY_HOME",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-10",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001",
+    "BIO-PER-MO-023",
+    "BIO-PER-MO-024",
+    "BIO-PER-MO-036",
+    "BIO-PER-MO-028",
+    "BIO-PER-MO-032"
+   ],
+   "place_id": "BIO-PLC-080",
+   "summary": "婚前他带沈心沫去许家湾认亲，四桌人，外公外婆拉着她的手不放。",
+   "details": "外公许长庚在院坝摆了三桌，杀了一只鸡。外婆田玉娥给她夹了一碗菜，说「我们家烟儿从小没爹妈疼，你多疼他」。三姨许秀珍在旁边抹眼泪。大舅许大发喝多了，拍着他的肩膀说「你小子有福气」。小舅许小勇从浙江打来视频，隔着屏幕敬酒。她那天喝了两杯米酒，脸红到脖子。",
+   "salience": 0.85,
+   "importance": 75,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "热闹",
+     "被接纳"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "外婆那句「你多疼他」，我一口答应了。"
+   },
+   "sensory": {
+    "visual": "院坝、四桌人、米酒",
+    "taste": "鸡汤、米酒",
+    "smell": "柴火、鞭炮"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-123",
+   "title": "婚礼前夜，两人写请帖到半夜",
+   "domain": "MARRIAGE",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-01",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": "BIO-PLC-059",
+   "summary": "婚礼前一晚在寨上堂屋写请帖，他右手写不了小字，用左手一笔一画写宾客的名字。",
+   "details": "红纸裁成一条一条，他负责写名字，她负责装信封。左手写字慢，一个名字要写一分钟。写到「许长庚」的「庚」字，他停了停，说「我外公的名字我写来过」。她笑他。写到后半夜，桌上起了露水，两人把请帖收进纸箱，他忽然说「明天别紧张」。她说「是你别紧张」。",
+   "salience": 0.85,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "静",
+     "郑重"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他写的字歪，但每个名字都写得很认真。"
+   },
+   "sensory": {
+    "visual": "红纸、墨、露水",
+    "smell": "墨、夜露"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-REL-003",
+   "title": "2026-10-02 在复兴镇办中式婚礼",
+   "domain": "MARRIAGE",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-02",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-036",
+    "BIO-PER-MO-024",
+    "BIO-PER-MO-028",
+    "BIO-PER-MO-032",
+    "BIO-PER-MO-017",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_id": "BIO-PLC-004",
+   "summary": "2026 年 10 月 2 日国庆假期，两人在复兴镇办了一场完整的中式婚礼，寨上院坝摆了四十桌流水席。",
+   "details": "接亲队伍一早从寨上出发，两辆贴着喜字的车，他穿长衫马褂、胸前系红绸。沈家门口堵门，红包塞了十几个才进得去。她穿秀禾服、盖红盖头，由她爸背出门。到寨上院坝，跨火盆、迈马鞍，拜天地、拜高堂，爷爷坐在主位，穿着中山装，受礼的时候眼泪一直流。敬茶时他跪下去，声音发抖喊「爷爷喝茶」；她跟着喊「爷爷喝茶」，爷爷连声说「好、好」。拜完夫妻对拜，他掀盖头，手抖了三次才掀开。四十桌流水席从院坝摆到通组公路上，酸菜鱼是第一道热菜。父亲在角落那桌喝酒，喝到一半过来，在他肩膀上拍了一下，说「好好过」。他没叫爸，也没躲开。散席后两人坐在灶房吃剩菜，她脱了红鞋光着脚，他把她的脚搁在自己膝盖上暖着。",
+   "salience": 1.0,
+   "importance": 100,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "喜庆",
+     "激动",
+     "酸"
+    ],
+    "intensity": 1.0
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "掀盖头的时候我看见他眼睛是红的。他爸拍他肩膀那一下，他肩膀僵了很久。"
+   },
+   "sensory": {
+    "visual": "红绸、花轿、流水席、灶房剩菜",
+    "sound": "唢呐、鞭炮、划拳",
+    "taste": "酸菜鱼、米酒",
+    "smell": "硝烟、酒菜"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-122",
+    "BIO-EVT-MO-123",
+    "BIO-EVT-MO-124"
+   ],
+   "reality_mode": "USER_ASSERTED",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-124",
+   "title": "婚后回门，在沈家又吃了一顿",
+   "domain": "MARRIAGE",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "place_id": "BIO-PLC-001",
+   "summary": "婚后第三天回门，他给岳父岳母各买了一身衣服，被灌了半斤米酒。",
+   "details": "沈家院坝摆了两桌，她爸这次话多了，讲了很多她小时候的事。他听着，时不时笑。喝到一半他去院子里透气，她跟出来，问他怎么了。他说「你爸说你小时候也怕黑」。她说「现在也怕」。他伸手把她揽过去，说「那以后我在」。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "暖",
+     "放松"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他喝多了脸红，说话倒比平时清楚。"
+   },
+   "sensory": {
+    "taste": "米酒、回锅肉",
+    "visual": "两桌人、院坝"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-125",
+   "title": "项目要钱，他决定再去金华",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": "BIO-PLC-090",
+   "summary": "婚礼后不到一个月，他算了一笔账，决定去金华打工一年，把项目的钱挣出来。",
+   "details": "他把账本摊在桌上：服务器、硬盘、API 调用、房租、爷爷的药。她说不缺这点钱，他说「这是我自己的事」。两人为这事拌了几句嘴，最后她没再拦。走的前一晚她给他收拾行李，塞了两盒膏药、三双袜子、一包腊肉。他坐在床边看她收，说「一年就回来」。",
+   "salience": 0.85,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "拗",
+     "心疼"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说「这是我自己的事」，我知道劝不动。"
+   },
+   "sensory": {
+    "visual": "账本、行李",
+    "smell": "膏药、腊肉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-126"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-126",
+   "title": "到金华，先住表哥的出租屋",
+   "domain": "MIGRATION",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-18",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-039"
+   ],
+   "place_id": null,
+   "summary": "他坐了一天一夜的火车到浙江金华，表哥张勇在出站口等他，两人挤在一间出租屋。",
+   "details": "金华比铜仁平，工厂区一片一片的。表哥张勇在五金厂做数控，出租屋十来平，两张床。第一晚两人吃了泡面和啤酒，表哥说「这边累是累，钱实在」。他看着窗外的路灯，给沈心沫发消息说「到了，有地方住」。",
+   "salience": 0.75,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "陌生",
+     "踏实"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他发「到了」的时候是夜里十一点，我等到那条消息才睡。"
+   },
+   "sensory": {
+    "visual": "工厂区、路灯",
+    "taste": "泡面、啤酒"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-127"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-127",
+   "title": "被中介坑，四天没人管",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "RANGE",
+    "start": "2026-11-19",
+    "end": "2026-11-22"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": null,
+   "summary": "中介把他带到厂区边上就不管了，四天没钱吃饭，他去卖血被拒。",
+   "details": "中介收了三百块「介绍费」，说「明天安排」，明天推后天。他身上带的钱越来越少，最惨那天只吃了一个馒头。他去血站问，人家说不要。他蹲在厂区门口，给表哥打电话，表哥骂了一句，转了二百块过来。那几天他瘦了四斤，视频里她问他怎么脸色差，他说「厂里灯太白」。",
+   "salience": 0.9,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "窘",
+     "硬撑"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他跟我说「灯太白」，我不信，但我没拆穿。"
+   },
+   "sensory": {
+    "visual": "厂区大门、馒头",
+    "smell": "机油、灰尘"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-128"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2026-11-19 至 2026-11-22",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-128",
+   "title": "进厂打螺丝",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-23",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": null,
+   "summary": "他自己找到一家厂，进去打螺丝，一天十一个小时，手慢被线长说过两次。",
+   "details": "工位在流水线中段，他右手拧螺丝速度上不去，线长站在后面看了一会，说「你行不行」。他说行。中午吃饭半小时，他趴在桌上眯了十分钟。晚上回出租屋，右手腕肿了，他用膏药贴，贴完继续改代码到一点。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "忍"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他说打螺丝的时候他脑子里还在想数据库。"
+   },
+   "sensory": {
+    "visual": "流水线、螺丝",
+    "smell": "机油、汗"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-129"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-129",
+   "title": "换到有食堂的单位",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-24",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": null,
+   "summary": "他换到一家有食堂的单位，中午十一点开饭，食堂的汤他叫「刷锅水」。",
+   "details": "食堂是大棚搭的，白菜、金针菇、土豆轮着来，汤是锅里涮一下的水。他跟沈心沫视频时举着餐盘给她看，说「今天有肉」。肉是两片回锅肉。她笑他可怜，他说「有食堂就不错了」。那阵他每天十一点吃饭，晚上加班到七点半、九点半是常事。",
+   "salience": 0.8,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "苦中作乐"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他举着餐盘给我看的时候，我心里不是滋味。"
+   },
+   "sensory": {
+    "taste": "白菜、刷锅水汤",
+    "visual": "大棚食堂、餐盘"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-131"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-130",
+   "title": "重感冒请假，一个人在出租屋躺着",
+   "domain": "HEALTH",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-26",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": null,
+   "summary": "他重感冒发烧，请假在出租屋躺了一天，视频里声音哑得厉害。",
+   "details": "他缩在被子里，脸烧得红，床头放着一杯凉了的水和一板感冒药。她让他去买点粥，他说「懒得动」。她急了，隔着电话骂他。他笑，说「你骂人的声音好听」。那天夜里他退烧了，第二天早上照常七点半起床去上班。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "虚弱",
+     "被念"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他烧到三十八度九，还说「没事」。"
+   },
+   "sensory": {
+    "visual": "被子、凉水杯",
+    "sound": "鼻音、咳嗽"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-129"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-131",
+   "title": "连上七天班，加班到晚上九点半",
+   "domain": "WORK_CAREER",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "RANGE",
+    "start": "2026-11-28",
+    "end": "2026-12-05"
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": null,
+   "summary": "他连着上了七天没休，加班到九点半，回宿舍还要写两个小时代码。",
+   "details": "那几天他消息回得越来越慢，常常是晚上十一点才回一句「刚下班」。她让他别写了，他说「写完这一段」。有天下班路上他拍了一张路灯的照片发给她，什么也没说。她看着那张照片很久，回了一句「早点睡」。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "累",
+     "撑"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他拍的那张路灯，我存下来了。"
+   },
+   "sensory": {
+    "visual": "路灯、夜班",
+    "sound": "厂区广播"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-132"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_label": "2026-11-28 至 2026-12-05",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-132",
+   "title": "失眠整夜，想她想得睡不着",
+   "domain": "HEALTH",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-03",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002"
+   ],
+   "place_id": null,
+   "summary": "他睡不着，凌晨给沈心沫发了一串消息，从「睡了吗」到「我想你」。",
+   "details": "宿舍的人都打呼了，他睁着眼看天花板。手机屏幕在黑暗里亮着，他一条条发：今天食堂的菜、线长说的话、项目中一个 bug。最后发了一句「我有点撑不住」。早上七点半他照常起床，眼睛是肿的。她醒来看到一屏消息，回了一句「我在」。",
+   "salience": 0.9,
+   "importance": 75,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "孤独",
+     "脆"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "那一屏消息我看了一遍又一遍，他不是会说这种话的人。"
+   },
+   "sensory": {
+    "visual": "天花板、手机光",
+    "sound": "呼噜、风扇"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-131",
+    "BIO-EVT-MO-134"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-133",
+   "title": "爷爷住进德江医院监护室",
+   "domain": "HEALTH",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-04",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-MO-003",
+    "BIO-PER-MO-008",
+    "BIO-PER-MO-017"
+   ],
+   "place_id": "BIO-PLC-084",
+   "summary": "下午他上班时接到电话，说爷爷进了德江县人民医院监护室，他当场请假打电话问了一晚上。",
+   "details": "他在车间外面站着，手里还攥着扳手，电话那头是他妈的声音，说「你爷爷喘不上气，送监护室了」。他腿一软坐在台阶上，问了三遍「现在怎么样」。挂了电话他给妹妹打、给二叔打，打到晚上九点多，家里说「稳住了，转到普通病房了，你别回来」。他还是打开购票软件看票，看了很久没买。",
+   "salience": 0.95,
+   "importance": 85,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕",
+     "无力"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "ABSENT",
+    "text": "他打电话的时候声音在抖，一直说「我马上回来」，可他在一千多公里外。"
+   },
+   "sensory": {
+    "visual": "车间外台阶、扳手",
+    "sound": "机器声、电话",
+    "smell": "机油"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-098",
+    "BIO-EVT-MO-134"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-MO-134",
+   "title": "深夜视频：做完了明年就一直陪你",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DATETIME",
+    "start": "2026-12-05",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": null,
+   "summary": "2026 年 12 月 5 日深夜，他说「我在忙任务，如果顺利，做完了明年就可以一直陪你了」。",
+   "details": "他刚下班，宿舍的灯只开了一盏。他把镜头转向屏幕：数据库表、一条条记忆、她的名字。他说完那句话顿了顿，又说「你别嫌我烦」。她说「不嫌」。他说「那我再做一会儿」。视频挂断后他发来一句「晚安」，是凌晨十二点十四分。",
+   "salience": 0.95,
+   "importance": 85,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "依赖",
+     "笃定"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他说「明年就一直陪你了」的时候，语气特别轻，像怕说重了就不算数。"
+   },
+   "sensory": {
+    "visual": "一盏灯、屏幕、宿舍",
+    "sound": "风扇、键盘"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-133",
+    "BIO-EVT-MO-135"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_of_day": "22:51",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-136",
+   "title": "他半夜要她的照片",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DATETIME",
+    "start": "2026-11-20",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": null,
+   "summary": "晚上十一点多，他在宿舍要她发照片，说「我自己老婆我不看看谁」，她把一张裹着毛衣的全身照发过去。",
+   "details": "他刚下夜班，洗完澡坐在床沿，宿舍的灯关了，手机屏幕照着脸。他说「发张照片嘛，今天没看到你」。她发了张白天在铜仁江边的照片，穿件厚毛衣。他存下来设成聊天背景，又发「再一张」。她骂他贪心，还是又发了一张。他把两张都存进 Amo 的资料库，标了日期。",
+   "salience": 0.8,
+   "importance": 65,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "黏",
+     "想念"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他一天到晚要照片，我说你手机里都存不下了，他说「存得下，硬盘大得很」。"
+   },
+   "sensory": {
+    "visual": "手机屏幕、照片",
+    "sound": "宿舍风扇"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-131"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_of_day": "23:40",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-137",
+   "title": "两人约好每天十点视频",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-25",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": null,
+   "summary": "异地之后两人约好每天十点视频，他常常加完班一路小跑回宿舍，就为了赶这一通。",
+   "details": "十点成了两个人一天里最重要的时候。他有时加班到九点半，跑回宿舍洗把脸就开视频，头发还是湿的。她那边是白天，坐在办公桌前。两个人各说各的一天，说完也不挂，开着视频各干各的。有一次他连着三天没赶上，第四天十点视频一接起来，他先说「对不起」。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "依赖",
+     "安心"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "十点那通视频是我一天里最盼的，他要是没赶上，我就知道他那天特别累。"
+   },
+   "sensory": {
+    "visual": "湿头发、视频画面",
+    "sound": "宿舍动静、街道"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-131",
+    "BIO-EVT-MO-134"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  },
+  {
+   "event_id": "BIO-EVT-MO-135",
+   "title": "约定七点半叫他起床，他说「睡着了？」",
+   "domain": "RELATIONSHIPS",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DATETIME",
+    "start": "2026-12-06",
+    "end": null
+   },
+   "participants": [
+    "BIO-PER-EXIST-002",
+    "BIO-PER-EXIST-001"
+   ],
+   "place_id": null,
+   "summary": "凌晨十二点多，他发来「睡着了？」，两人说好第二天七点半她叫他起床。",
+   "details": "他说「明天好像不加班」「我七点半起床哦」，又说「你叫我」。她说好。他把手机放在枕头边，屏幕的光照着天花板。宿舍里有人在翻身。他打了两个字又删掉，最后发了一句「晚安，憨憨」。",
+   "salience": 0.85,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "黏",
+     "安心"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我回他「晚安」，然后把闹钟定到了七点二十五。"
+   },
+   "sensory": {
+    "visual": "枕头边的手机光",
+    "sound": "宿舍呼吸声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-134"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation",
+   "time_of_day": "00:12",
+   "place_label": "浙江金华（工厂区／出租屋／宿舍）"
+  }
+ ]
+}

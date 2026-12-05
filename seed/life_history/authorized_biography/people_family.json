@@ -1,0 +1,1440 @@
+{
+ "people": [
+  {
+   "person_id": "BIO-PER-EXIST-001",
+   "name": "沈心沫",
+   "aliases": [
+    "小沫",
+    "沫沫",
+    "沫酱",
+    "沫儿"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-05-20",
+   "role": "SUBJECT",
+   "generation": "EGO",
+   "family_branch": "SUBJECT",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "学生（梅子小学→复兴中学→铜仁一中）→ 御茶水女子大学学生 → 智慧幻方科技集团创始人、总裁",
+   "personality": "娇蛮要强、嘴硬心软、护短、认死理，对外有距离、对家里人黏",
+   "appearance": "155cm／50kg，骨架小，脸圆眼睛亮；小时候多穿表姐退下来的水红棉袄，袖口洗得发白；说话快，急了会冒德江腔；长大后剪短发、爱穿深色外套和球鞋。",
+   "relationship_to_subject": "本人",
+   "influence_on_subject": "本图谱的中心；她的性格里有爷爷奶奶的纵、母亲的要强和外婆的讲究。",
+   "reality_mode": "USER_ASSERTED",
+   "existing_canonical": true,
+   "attributes": {
+    "ethnicity": "土家族",
+    "dialect_term": "家里人叫她「小沫」「沫儿」，村里长辈叫「沈家妹崽」",
+    "education": "梅子小学、复兴中学、铜仁一中、御茶水女子大学（信息科学/计算机方向）",
+    "notes": "姓名、性别、出生日期、民族、独生女、身高体重、就学与创业经历来自用户确认（USER_ASSERTED）；性格、外貌、方言称呼等细节为授权生成的丰满描写（FICTIONAL_CANON 性质），不是现实取证。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-001",
+   "name": "沈长河",
+   "aliases": [
+    "长河",
+    "河儿",
+    "老沈"
+   ],
+   "gender": "MALE",
+   "birth_date": "1973-03-12",
+   "role": "FATHER",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "1996年起在广东佛山务工：先做电子厂流水线，后做装修小工、工地带班；春节返乡",
+   "personality": "闷、能吃苦、话少、喝了酒才说软话、护女儿",
+   "appearance": "168cm，瘦，背微微驼；回村常穿一件旧皮夹克配迷彩裤，脚上是沾了水泥的胶鞋；左手虎口有一层电钻磨出来的茧。",
+   "relationship_to_subject": "父亲",
+   "influence_on_subject": "一年回来一次，带广东的糖、球鞋和文具；她跟他有点生分，又一直盼他回来。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "心沫当面叫「爸」；他对爷爷喊「爹」，村里人叫他「长河」",
+    "education": "初中肄业（初二后随老乡南下）",
+    "residence": "常住广东佛山；春节回大顶组老屋",
+    "notes": "父母长期在佛山务工、春节返乡的『留守』结构是既定设定；具体工种为授权生成。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-002",
+   "name": "田春燕",
+   "aliases": [
+    "春燕",
+    "燕儿"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1976-08-24",
+   "role": "MOTHER",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳（嫁入贾村村大顶组）",
+   "occupation": "1998年起在广东佛山制衣厂、电子厂做计件工；2018年前后在镇上帮工一段时间，随后又回佛山",
+   "personality": "利落、精明、要强、嘴上不饶人、心里最软",
+   "appearance": "158cm，手脚粗大，皮肤偏黄；喜欢把头发盘起来用黑夹子夹住，穿花衬衫；回村必戴一对细金耳环。",
+   "relationship_to_subject": "母亲",
+   "influence_on_subject": "电话里管她学习、管她穿暖，一箱一箱寄衣服回来；反复说「女娃也要读书」，是她要强的来处。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "心沫叫「妈」；她回田家坳叫自己妈「妈」，叫外婆「嘎婆」",
+    "education": "小学毕业",
+    "residence": "常住广东佛山；春节回大顶组",
+    "notes": "娘家在复兴镇田家坳（虚构小地名），与贾村村同镇，走路约四十分钟山路。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-003",
+   "name": "沈德坤",
+   "aliases": [
+    "德坤",
+    "公",
+    "爹爹",
+    "沈公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1944-01-17",
+   "role": "PATERNAL_GRANDFATHER",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农：苞谷、水稻、红苕，养两头猪；年轻时当过生产队记分员，参加过湘黔公路段修路",
+   "personality": "倔、嘴硬、讲老规矩、疼孙女从不挂在嘴上",
+   "appearance": "170cm，肩宽，耳朵大；一年四季裹白头帕（土家老人习惯），穿对襟蓝布褂；右手小指缺一截，是年轻时打石头砸掉的。",
+   "relationship_to_subject": "爷爷（父系祖父）",
+   "influence_on_subject": "送她上学、背她过涨水的沟、教她认秤和认草药；她怕他，也最服他。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「公」（当面叫公；村里也有人家叫「爹爹」）",
+    "dialect_note": "心沫当面喊「公」，跟外人说「我爷爷」；急了会拖长音喊「公——」",
+    "education": "初小（读过两年私塾，会写自己和家人的名字）",
+    "notes": "0–12岁的主要照料者之一。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-004",
+   "name": "张玉娥",
+   "aliases": [
+    "玉娥",
+    "婆婆",
+    "张婆婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1947-10-05",
+   "role": "PATERNAL_GRANDMOTHER",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农加家务：喂猪、种菜、打猪草、采茶；会做酸鲊肉、霉豆腐、糍粑",
+   "personality": "慈、碎嘴、爱操心、总把好吃的藏起来留给孙女",
+   "appearance": "150cm，圆脸，牙掉了几颗；常系一条蓝布围腰，袖套永远戴着；说话带尾音「嘛」。",
+   "relationship_to_subject": "奶奶（父系祖母）",
+   "influence_on_subject": "0–12岁主要由她带；煮饭、洗澡、背着去赶场；她说的「慢慢来，莫慌」是心沫小时候的安全绳。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「婆婆」（土家对奶奶的叫法，与大城市的「婆婆＝丈夫的母亲」不同）",
+    "dialect_note": "心沫当面喊「婆婆」；她管心沫叫「妹崽」「沫儿」",
+    "education": "未上学（认得几个字，会写自己名字）",
+    "notes": "0–12岁的主要照料者；风湿关节炎、牙口不好。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-005",
+   "name": "田永福",
+   "aliases": [
+    "永福",
+    "嘎公",
+    "田嘎公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1946-04-09",
+   "role": "MATERNAL_GRANDFATHER",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "务农：烤烟、苞谷；会编背篓、养蜂，年轻时上山打过猎",
+   "personality": "和气、爱唱山歌、好客、记性好",
+   "appearance": "165cm，黑瘦，笑起来满脸褶子；缠青布帕子，穿草鞋或旧胶鞋；腰间总别一把小弯刀。",
+   "relationship_to_subject": "外公（母系外祖父）",
+   "influence_on_subject": "每年暑假她最盼去田家坳；嘎公背她过河、掏蜂糖给她吃，教她认山上的野果。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「嘎公」（德江/黔东北土家族对外公的叫法）",
+    "dialect_note": "心沫当面喊「嘎公」；他跟人介绍她说「我屋外孙女」",
+    "education": "未上学，会写自己名字",
+    "notes": "家在复兴镇田家坳（虚构小地名），与贾村村同镇，隔一道山梁。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-006",
+   "name": "陈素英",
+   "aliases": [
+    "素英",
+    "嘎婆",
+    "陈嘎婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1949-11-22",
+   "role": "MATERNAL_GRANDMOTHER",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "务农加家务：做油茶、腌酸菜、酿苞谷酒；村里人生孩子请她帮过忙（接生）",
+   "personality": "干净、讲究、嘴甜手快、护外孙女",
+   "appearance": "153cm，白净，头发梳得一丝不乱；爱穿藏青斜襟衣，手腕上一只老银镯，指甲缝总是干净的。",
+   "relationship_to_subject": "外婆（母系外祖母）",
+   "influence_on_subject": "偶尔来贾村住三五天，把灶房刷得发亮，走时留一坛酸菜；她教心沫认野菜、辨菌子。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「嘎婆」（德江/黔东北土家族对外婆的叫法）",
+    "dialect_note": "心沫当面喊「嘎婆」；她管心沫叫「沫妹崽」",
+    "education": "未上学",
+    "notes": "会接生、会看小儿「受惊吓」，在田家坳一带小有名气。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-007",
+   "name": "沈万山",
+   "aliases": [
+    "万山",
+    "老祖",
+    "老木匠"
+   ],
+   "gender": "MALE",
+   "birth_date": "1927-11-03",
+   "death_date": "1996-04-12",
+   "role": "GREAT_GRANDFATHER",
+   "generation": "GREAT_GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "木匠：起屋、打嫁妆、做棺木；农忙种地",
+   "personality": "手巧、寡言、认死理、敬神",
+   "appearance": "（据爷爷讲述）高个子，总穿青布长衫，腰上别着斧头和墨斗，左手有墨线磨出的黑印。",
+   "relationship_to_subject": "曾祖父（父系曾祖父）",
+   "influence_on_subject": "大顶组那三间木房和堂屋神龛都是他起的；她全部的童年都在这栋房子里。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「老祖」、「老木匠」；心沫没见过他，只听爷爷讲",
+    "education": "未上学，会看鲁班尺",
+    "notes": "1996年4月去世，早于心沫出生；关于他的内容均为爷爷口述。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-008",
+   "name": "冉银翠",
+   "aliases": [
+    "银翠",
+    "老祖婆",
+    "冉婆婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1931-06-18",
+   "death_date": "2009-02-27",
+   "role": "GREAT_GRANDMOTHER",
+   "generation": "GREAT_GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "织西兰卡普和土家腰带、纺线、唱哭嫁歌；操持一大家子的家务",
+   "personality": "刚强、爱干净、会唱、记性好",
+   "appearance": "（心沫幼年印象）矮，背有点驼，包黑帕子，穿靛蓝大襟衣；手背全是褐斑，衣襟上常年别着一根针。",
+   "relationship_to_subject": "曾祖母（父系曾祖母）",
+   "influence_on_subject": "她去世时心沫7岁，第一次见堂屋停丧、听哭丧歌；记得她塞过一颗冰糖，手心糙得像树皮。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「老祖婆」；心沫只叫过她两年有记忆的",
+    "education": "未上学，会唱几十首山歌和哭嫁歌",
+    "notes": "娘家姓冉，嫁入沈家；2009年2月27日去世，葬在贾村村后山的沈家坟山。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-009",
+   "name": "沈万林",
+   "aliases": [
+    "万林",
+    "二老祖"
+   ],
+   "gender": "MALE",
+   "birth_date": "1934-07-21",
+   "death_date": "2012-09-30",
+   "role": "GREAT_GRANDUNCLE",
+   "generation": "GREAT_GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农；年轻时当过民兵，参加过修水库",
+   "personality": "爽直、嗓门大、爱喝两口、护短",
+   "appearance": "（据爷爷说）比曾祖父壮实，络腮胡，冬天戴一顶狗皮帽，走路带风。",
+   "relationship_to_subject": "曾叔祖父（曾祖父的弟弟）",
+   "influence_on_subject": "心沫记得他拄着拐来家里吃饭，掏出皱巴巴的一毛钱塞给她买糖。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「二老祖」",
+    "education": "未上学",
+    "notes": "曾祖父沈万山之弟；2012年9月去世。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-010",
+   "name": "张秀云",
+   "aliases": [
+    "秀云",
+    "二老祖婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1937-02-14",
+   "death_date": "2019-12-08",
+   "role": "GREAT_GRANDUNCLE_WIFE",
+   "generation": "GREAT_GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农、家务；会接生，会看小儿「受惊吓」（叫魂）",
+   "personality": "热心、迷信、嘴碎、手不停",
+   "appearance": "瘦小，蓝布头巾包住头发，拄一根竹拐；晚年眼花还坚持纳鞋底。",
+   "relationship_to_subject": "曾叔祖母（曾叔祖父之妻）",
+   "influence_on_subject": "小时候她给心沫「叫过魂」，心沫半信半疑地记得碗里立起来的鸡蛋和她的念念有词。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「二老祖婆」",
+    "education": "未上学",
+    "notes": "沈万林之妻；2019年12月去世。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-011",
+   "name": "沈德安",
+   "aliases": [
+    "德安",
+    "大公",
+    "大爷爷"
+   ],
+   "gender": "MALE",
+   "birth_date": "1940-06-25",
+   "death_date": "2016-11-19",
+   "role": "PATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农；年轻时跑过挑夫、赶过马帮；当过村民小组长",
+   "personality": "威严、讲排场、重男轻女但到底疼孙女、爱管事",
+   "appearance": "172cm，瘦高，长脸；冬天戴雷锋帽，说话像下命令，咳嗽一声满堂无人敢接话。",
+   "relationship_to_subject": "大爷爷（爷爷的哥哥，伯公）",
+   "influence_on_subject": "家族分家、修谱都由他主持；每年正月初一，父亲要先带她去大公家磕头。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「大公」（爷爷的哥哥）",
+    "dialect_note": "心沫当面叫「大公」；他是那一辈里说话最算数的人",
+    "education": "初小",
+    "notes": "2016年11月去世；葬在沈家坟山，与曾祖父母同一片坡。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-012",
+   "name": "李翠兰",
+   "aliases": [
+    "翠兰",
+    "大婆婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1944-09-02",
+   "role": "PATERNAL_GRANDUNCLE_WIFE",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农、家务；会做甜酒（醪糟），会纳鞋底",
+   "personality": "温、怕事、勤快、见人就笑",
+   "appearance": "圆胖，花头巾，走路慢；围裙口袋里常年揣着几颗水果糖。",
+   "relationship_to_subject": "大婆婆（大爷爷之妻）",
+   "influence_on_subject": "过年给心沫压岁钱总要多塞五块，说「女娃要富养」；心沫记得她家的甜酒冲蛋。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「大婆婆」",
+    "education": "未上学",
+    "notes": "沈德安之妻；沈长英的母亲。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-013",
+   "name": "沈德芬",
+   "aliases": [
+    "德芬",
+    "姑婆",
+    "长英孃"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1951-05-30",
+   "role": "PATERNAL_GRANDAUNT",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇杉木坪（嫁入杨家）",
+   "occupation": "务农；织毛衣、做布鞋拿到镇上卖",
+   "personality": "能干、泼辣、爱管娘家事、嘴上刻薄心不坏",
+   "appearance": "162cm，手脚利落，声音尖亮；回娘家总背一个鼓鼓的蛇皮袋，里面是旧衣服和毛线。",
+   "relationship_to_subject": "姑婆（爷爷的妹妹）",
+   "influence_on_subject": "每年给心沫织一双毛线袜，说「女娃要灵醒，要会读书」；她是心沫见过的第一个「自己挣钱的女人」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「姑婆」",
+    "dialect_note": "心沫当面叫「姑婆」；父亲叫她「孃」",
+    "education": "初小",
+    "notes": "嫁到复兴镇杉木坪（虚构小地名）杨家，与贾村村隔一条河。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-014",
+   "name": "杨光明",
+   "aliases": [
+    "光明",
+    "姑公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1949-12-11",
+   "role": "PATERNAL_GRANDAUNT_HUSBAND",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇杉木坪",
+   "occupation": "务农，兼做木工（年轻时跟沈万山学过几手）",
+   "personality": "老实、寡言、怕老婆、手巧",
+   "appearance": "高个，黑，爱穿军绿胶鞋；笑的时候露出一颗金牙，话没出口先搓手。",
+   "relationship_to_subject": "姑公（姑婆之夫）",
+   "influence_on_subject": "来家里就顺手把松了的凳子腿钉好；心沫的小木凳是他打的。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「姑公」",
+    "education": "初小",
+    "notes": "沈德芬之夫。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-015",
+   "name": "张玉芬",
+   "aliases": [
+    "玉芬",
+    "姨婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1953-03-08",
+   "role": "PATERNAL_GREAT_AUNT",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县煎茶镇（嫁入陈家）",
+   "occupation": "务农；种菜、喂鸡，挑菜到镇上卖",
+   "personality": "嘴快、热心、爱打听、手脚不闲",
+   "appearance": "155cm，皮肤黑红，爱戴银耳环；赶场时背一个竹篓，篓里垫着报纸。",
+   "relationship_to_subject": "姨婆（奶奶的妹妹）",
+   "influence_on_subject": "常来和奶奶坐在火塘边说半天话；走时塞两个煮鸡蛋给心沫。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「姨婆」",
+    "education": "未上学",
+    "notes": "张玉娥的妹妹，嫁到煎茶镇陈家（虚构姻亲家庭）。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-054",
+   "name": "沈德兴",
+   "aliases": [
+    "德兴",
+    "堂公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1942-06-25",
+   "death_date": "2018-07-14",
+   "role": "PATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "石匠：打碑、砌墙、修坟；农闲给人看风水、择日子",
+   "personality": "闷、手稳、嗜烟、认死理",
+   "appearance": "矮壮，手指粗，指甲缝里全是石粉；总叼一根旱烟杆，耳朵上夹着半截烟。",
+   "relationship_to_subject": "堂爷爷（爷爷的堂弟）",
+   "influence_on_subject": "沈家坟山的碑几乎都是他打的；他给曾祖母打碑时，心沫蹲在旁边看火星子。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「堂公」",
+    "education": "初小",
+    "notes": "沈万林与张秀云之子，爷爷沈德坤的堂弟；2018年7月去世。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-016",
+   "name": "沈长林",
+   "aliases": [
+    "长林",
+    "大伯"
+   ],
+   "gender": "MALE",
+   "birth_date": "1969-02-20",
+   "role": "UNCLE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农，兼开村里小卖部；农闲开三轮车帮人拉苞谷、拉砖",
+   "personality": "精明、爱算账、好面子、对侄女不错",
+   "appearance": "168cm，壮实，寸头；爱穿夹克配西裤，腰上挂一串钥匙，走路钥匙叮当响。",
+   "relationship_to_subject": "大伯（父亲的哥哥）",
+   "influence_on_subject": "小卖部的冰棍和辣条是她童年的糖；他借钱给父亲盖过偏房。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「大伯」（父亲的哥哥）",
+    "education": "小学毕业",
+    "notes": "沈德坤长子。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-017",
+   "name": "王秀梅",
+   "aliases": [
+    "秀梅",
+    "伯娘",
+    "大伯娘"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1971-07-16",
+   "role": "UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农，看小卖部；会踩缝纫机改衣服",
+   "personality": "勤快、心细、爱干净、嘴有点碎",
+   "appearance": "156cm，圆脸，头发烫过又扎起来；围裙上别着一支粉笔，给赊账的邻居记账用。",
+   "relationship_to_subject": "大伯母（大伯之妻）",
+   "influence_on_subject": "给心沫改过校服、扎过辫子；她做的糟辣椒心沫能吃两碗饭。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「伯娘」",
+    "education": "小学毕业",
+    "notes": "沈长林之妻。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-018",
+   "name": "沈长秀",
+   "aliases": [
+    "长秀",
+    "大姑",
+    "大孃"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1971-11-28",
+   "role": "AUNT",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇街上（嫁入赵家）",
+   "occupation": "在复兴镇上开粉店（羊肉粉、绿豆粉）；丈夫跑货车",
+   "personality": "爽利、嗓门大、护娘家、会做生意",
+   "appearance": "160cm，微胖，烫卷发，戴金耳环；系围裙，手臂上有被汤锅烫出的旧疤。",
+   "relationship_to_subject": "大姑（父亲的妹妹）",
+   "influence_on_subject": "心沫去镇上赶场必去她店里吃一碗粉，她总多卧一个荷包蛋；心沫第一次知道「女人可以自己开店」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「大孃」（黔东北对姑姑的常见叫法，也叫「姑姑」）",
+    "education": "小学毕业",
+    "notes": "沈德坤次女；嫁到复兴镇街上赵家。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-019",
+   "name": "赵启明",
+   "aliases": [
+    "启明",
+    "姑爷"
+   ],
+   "gender": "MALE",
+   "birth_date": "1969-09-14",
+   "role": "AUNT_HUSBAND",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇街上",
+   "occupation": "跑货车：德江—铜仁—贵阳线，拉建材和农产品",
+   "personality": "豪爽、爱喝、爱开玩笑、讲义气",
+   "appearance": "175cm，壮实，常穿T恤配牛仔裤，手臂晒得黑红；笑起来声音很大。",
+   "relationship_to_subject": "大姑父（大姑之夫）",
+   "influence_on_subject": "从贵阳带回来过一次肯德基给心沫，她记了很多年，说那是「外面的味道」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「姑爷」",
+    "education": "初中毕业",
+    "notes": "沈长秀之夫；赵小勇、赵小燕的父亲。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-020",
+   "name": "沈长贵",
+   "aliases": [
+    "长贵",
+    "幺叔"
+   ],
+   "gender": "MALE",
+   "birth_date": "1978-06-03",
+   "role": "UNCLE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "在德江县城做装修、水电；后来开摩的补贴家用",
+   "personality": "机灵、嘴甜、花钱大手大脚、疼侄女",
+   "appearance": "170cm，瘦，爱梳油头，穿仿名牌外套；手机换得比谁都勤。",
+   "relationship_to_subject": "幺叔（父亲的弟弟）",
+   "influence_on_subject": "每次回村都带城里的发卡、MP3；她第一部手机是他淘汰下来的旧按键机。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「幺叔」（最小的叔叔）",
+    "education": "初中毕业",
+    "notes": "沈德坤幼子；常住德江县城。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-021",
+   "name": "罗小敏",
+   "aliases": [
+    "小敏",
+    "幺婶",
+    "婶娘"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1980-10-27",
+   "role": "UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "县城超市收银员，后来做服装店导购",
+   "personality": "爱漂亮、会打扮、说话直、心热",
+   "appearance": "158cm，化淡妆，染棕色头发；指甲做得亮亮的，走路带一点城里人的派头。",
+   "relationship_to_subject": "幺婶（幺叔之妻）",
+   "influence_on_subject": "教她洗脸、抹香香，说「你长得乖，要走出去看看」；心沫对「变好看」最早的想象来自她。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「幺婶」；也叫「婶娘」",
+    "education": "初中毕业",
+    "notes": "沈长贵之妻，德江县城人。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-055",
+   "name": "沈长英",
+   "aliases": [
+    "长英",
+    "长英孃",
+    "堂孃"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1967-04-08",
+   "role": "PATERNAL_COUSIN_AUNT",
+   "generation": "PARENT",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县煎茶镇（嫁入晏家）",
+   "occupation": "务农，开小卖部；会纳鞋垫",
+   "personality": "和气、会说话、爱走动、爱打听",
+   "appearance": "158cm，圆脸，烫短发；爱戴金戒指，回村穿得比谁都整齐。",
+   "relationship_to_subject": "堂姑（大爷爷的女儿，父亲的堂姐）",
+   "influence_on_subject": "每年正月回大顶组，给心沫带一双自己纳的鞋垫，上面绣着歪歪扭扭的花。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「长英孃」、「堂孃」",
+    "education": "小学毕业",
+    "notes": "沈德安与李翠兰之女；嫁到煎茶镇晏家。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-022",
+   "name": "沈心怡",
+   "aliases": [
+    "心怡",
+    "心怡姐"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1996-12-02",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组（现住德江县城）",
+   "occupation": "初中毕业去广东打工，后回德江县城卖衣服",
+   "personality": "泼辣、能干、护短、嘴不饶人",
+   "appearance": "160cm，微胖，爱笑；回村穿高跟鞋，走在院坝上咯咯响。",
+   "relationship_to_subject": "堂姐（大伯的长女）",
+   "influence_on_subject": "她带心沫第一次进县城、第一次吃炸鸡、第一次买口红；是心沫「外面世界」的引路人。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「心怡姐」",
+    "education": "初中毕业",
+    "notes": "沈长林与王秀梅的长女；2017年前后嫁给陈勇。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-023",
+   "name": "陈勇",
+   "aliases": [
+    "陈勇",
+    "姐夫"
+   ],
+   "gender": "MALE",
+   "birth_date": "1994-03-17",
+   "role": "COUSIN_SPOUSE",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "在县城开五金店，兼做装修",
+   "personality": "憨、实在、怕老婆、肯干活",
+   "appearance": "170cm，壮，寸头，总穿工装；笑起来眼睛眯成一条缝。",
+   "relationship_to_subject": "堂姐夫（堂姐之夫）",
+   "influence_on_subject": "对心沫客客气气，逢年过节给红包；心沫说他「像我大伯的翻版，只是年轻些」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「姐夫」",
+    "education": "初中毕业",
+    "notes": "沈心怡之夫，德江县城人。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-024",
+   "name": "陈一诺",
+   "aliases": [
+    "一诺",
+    "诺诺"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2019-08-15",
+   "role": "COUSIN_CHILD",
+   "generation": "NEXT_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "幼儿",
+   "personality": "皮、爱笑、认生",
+   "appearance": "胖嘟嘟，扎两个小揪揪；穿粉色罩衣，脚上一双会响的凉鞋。",
+   "relationship_to_subject": "堂姐的女儿（心沫的下一辈）",
+   "influence_on_subject": "2026年婚礼上当花童；心沫抱她时手忙脚乱，被墨辞烟笑了半天。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "叫心沫「嬢嬢」",
+    "education": "未入园",
+    "notes": "沈心怡与陈勇之女。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-025",
+   "name": "沈志刚",
+   "aliases": [
+    "志刚",
+    "志刚哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "1999-05-09",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组（现住德江县城）",
+   "occupation": "中职学汽修，在贵阳4S店做过维修；2019年回德江开修车铺",
+   "personality": "闷、实在、爱车、讲义气",
+   "appearance": "172cm，瘦，手上有机油洗不掉的黑；常穿工装背心，脖子上一串车钥匙。",
+   "relationship_to_subject": "堂哥（大伯的长子）",
+   "influence_on_subject": "骑摩托带她兜过村道；她考上大学那年，他包了两百块红包，说「妹妹有出息」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「志刚哥」",
+    "education": "中职（汽修）",
+    "notes": "沈长林与王秀梅的长子；2022年娶周晓梅。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-026",
+   "name": "周晓梅",
+   "aliases": [
+    "晓梅",
+    "嫂子"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1999-11-06",
+   "role": "COUSIN_SPOUSE",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "做过幼儿园保育员，现帮修车铺管账、带孩子",
+   "personality": "温柔、会持家、话少、心细",
+   "appearance": "157cm，扎马尾，素净，常穿围裙；笑起来有两个浅浅的酒窝。",
+   "relationship_to_subject": "堂嫂（堂哥之妻）",
+   "influence_on_subject": "她做的米豆腐心沫爱吃，回村总要打包一盒带走。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「嫂子」",
+    "education": "中职（幼师）",
+    "notes": "沈志刚之妻，德江县城人。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-027",
+   "name": "沈念安",
+   "aliases": [
+    "念安",
+    "安安"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2023-02-18",
+   "role": "COUSIN_CHILD",
+   "generation": "NEXT_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "幼儿",
+   "personality": "刚会说话，嘴甜、爱伸手要抱",
+   "appearance": "圆脸，穿红棉袄，走路一摇一摆；手里总攥着一辆塑料小车。",
+   "relationship_to_subject": "堂哥的女儿（心沫的下一辈）",
+   "influence_on_subject": "2026年婚礼上被抱来抱去，成了全家人的焦点。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "叫心沫「嬢嬢」",
+    "education": "未入园",
+    "notes": "沈志刚与周晓梅之女。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-028",
+   "name": "沈心蕊",
+   "aliases": [
+    "心蕊",
+    "蕊儿"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2007-04-23",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "学生：复兴中学→德江一中；2025年考入铜仁学院",
+   "personality": "腼腆、黏人、爱看小说、心软",
+   "appearance": "155cm，瘦，刘海长到遮住眼睛；多数时候穿校服，书包上挂一串小挂件。",
+   "relationship_to_subject": "堂妹（大伯的小女儿）",
+   "influence_on_subject": "她小时候跟心沫挤一张床睡，喊她「沫姐」；心沫给她讲外面的世界，她把心沫当成「读过书的姐姐」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「心蕊」；她叫心沫「沫姐」",
+    "education": "本科在读（2025年入学）",
+    "notes": "沈长林与王秀梅的次女，与心沫年龄差六岁。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-029",
+   "name": "赵小勇",
+   "aliases": [
+    "小勇",
+    "小勇哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "1998-01-30",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇街上",
+   "occupation": "中职汽修，在铜仁修车，后回镇上摆修车摊、跑网约车",
+   "personality": "滑头、爱吹牛、心不坏、爱凑热闹",
+   "appearance": "175cm，瘦，留一点小胡子；总穿运动外套，脚上是刷得发白的球鞋。",
+   "relationship_to_subject": "表哥（大姑的儿子）",
+   "influence_on_subject": "带她坐过他的第一辆二手面包车，被她在心里嫌弃了很久。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「小勇哥」",
+    "education": "中职（汽修）",
+    "notes": "沈长秀与赵启明之子；2020年前后有一子赵子轩。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-030",
+   "name": "赵小燕",
+   "aliases": [
+    "小燕",
+    "燕儿"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2003-07-12",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇街上",
+   "occupation": "铜仁职院护理专业，后在复兴镇卫生院做护士",
+   "personality": "文静、心细、爱漂亮、有点怕事",
+   "appearance": "158cm，皮肤白，扎低马尾；穿护士服时整个人都挺直了。",
+   "relationship_to_subject": "表妹（大姑的女儿）",
+   "influence_on_subject": "她给心沫讲镇上的八卦；心沫出国前，她送了一支护手霜。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「小燕」",
+    "education": "大专（护理）",
+    "notes": "沈长秀与赵启明之女。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-031",
+   "name": "赵子轩",
+   "aliases": [
+    "子轩",
+    "轩轩"
+   ],
+   "gender": "MALE",
+   "birth_date": "2021-05-04",
+   "role": "COUSIN_CHILD",
+   "generation": "NEXT_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇街上",
+   "occupation": "幼儿",
+   "personality": "虎头虎脑，爱跑，不怕生",
+   "appearance": "胖，穿背带裤，手里总攥着一辆玩具车；跑起来鞋都跟不上。",
+   "relationship_to_subject": "表哥的儿子（心沫的下一辈）",
+   "influence_on_subject": "2026年婚礼上满场跑，被奶奶张玉娥追着喂饭。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "叫心沫「嬢嬢」",
+    "education": "未入园",
+    "notes": "赵小勇之子；母亲为外省媳妇，未单独建档。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-032",
+   "name": "沈志强",
+   "aliases": [
+    "志强",
+    "强强"
+   ],
+   "gender": "MALE",
+   "birth_date": "2004-09-26",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "学生：复兴中学→德江职校汽修（2022级）",
+   "personality": "皮、话多、爱打游戏、嘴硬",
+   "appearance": "172cm，瘦高，头发染过黄；爱穿球鞋，走路带响。",
+   "relationship_to_subject": "堂弟（幺叔的儿子）",
+   "influence_on_subject": "小时候抢电视遥控器，被她打哭过；长大后反而最服这个姐姐。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「志强」",
+    "education": "中职在读",
+    "notes": "沈长贵与罗小敏之子。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-033",
+   "name": "沈心雨",
+   "aliases": [
+    "心雨",
+    "雨儿"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2011-03-15",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "PATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "学生：梅子小学→复兴中学",
+   "personality": "机灵、嘴甜、爱跟着跑",
+   "appearance": "矮小，扎羊角辫，穿花棉袄；见人就笑，露出刚换的门牙。",
+   "relationship_to_subject": "堂妹（幺叔的女儿）",
+   "influence_on_subject": "她是心沫带大的小尾巴之一；心沫放假回来给她辅导过作文。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「心雨」、「雨儿」",
+    "education": "初中在读",
+    "notes": "沈长贵与罗小敏之女。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-034",
+   "name": "田永贵",
+   "aliases": [
+    "永贵",
+    "二嘎公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1950-08-13",
+   "role": "MATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "石匠、砌墙；农忙种地",
+   "personality": "倔、话少、手艺好、护短",
+   "appearance": "166cm，方脸，手上全是石灰烧出的白疤；爱戴一顶旧军帽，走路一步一步很稳。",
+   "relationship_to_subject": "二嘎公（外公的大弟）",
+   "influence_on_subject": "田家坳的猪圈、院墙都是他砌的；他给心沫凿过一个石头小猪，她玩到掉漆。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「二嘎公」",
+    "education": "未上学",
+    "notes": "田永福的大弟。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-035",
+   "name": "周德芬",
+   "aliases": [
+    "德芬",
+    "二嘎婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1952-04-05",
+   "role": "MATERNAL_GRANDUNCLE_WIFE",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "务农、家务；会做甜酒、腌菜",
+   "personality": "和善、爱笑、爱串门",
+   "appearance": "150cm，胖，包白头巾，走路外八字；说话前先笑一声。",
+   "relationship_to_subject": "二嘎婆（二嘎公之妻）",
+   "influence_on_subject": "她家院子里有一棵李子树，夏天心沫去摘，她在树下喊「慢点，莫把枝桠掰断咯」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「二嘎婆」",
+    "education": "未上学",
+    "notes": "田永贵之妻。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-036",
+   "name": "田永财",
+   "aliases": [
+    "永财",
+    "幺嘎公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1954-01-26",
+   "role": "MATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "烤烟大户；买过一台二手拖拉机",
+   "personality": "精明、嗓门大、爱喝酒、爱显摆",
+   "appearance": "170cm，壮，脸黑红；穿汗衫，脖子上搭一条毛巾，拖拉机钥匙挂在裤腰上。",
+   "relationship_to_subject": "幺嘎公（外公的二弟）",
+   "influence_on_subject": "他开拖拉机带心沫去镇上赶场，她在车斗里颠得大笑，是他最得意的「乘客」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「幺嘎公」",
+    "education": "初小",
+    "notes": "田永福的二弟；田家坳烤烟大户。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-037",
+   "name": "安小菊",
+   "aliases": [
+    "小菊",
+    "幺嘎婆"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1957-06-30",
+   "role": "MATERNAL_GRANDUNCLE_WIFE",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "务农、家务；种菜、挑菜到镇上卖",
+   "personality": "利落、嘴厉害、心软",
+   "appearance": "155cm，瘦，爱系蓝布围腰；背篓一上肩，腰板就挺直了。",
+   "relationship_to_subject": "幺嘎婆（幺嘎公之妻）",
+   "influence_on_subject": "她总说「女娃要读书，莫一辈子围着灶头转」，塞给心沫煮苞谷和烤红苕。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「幺嘎婆」",
+    "education": "未上学",
+    "notes": "田永财之妻。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-038",
+   "name": "田永寿",
+   "aliases": [
+    "永寿",
+    "三嘎公"
+   ],
+   "gender": "MALE",
+   "birth_date": "1958-10-09",
+   "death_date": "2004-03-21",
+   "role": "MATERNAL_GRANDUNCLE",
+   "generation": "GRANDPARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "在德江、沿河一带的小煤窑和砂石场做工；也帮人抬丧",
+   "personality": "讲义气、爱唱山歌、命苦、没成家",
+   "appearance": "（照片里）瘦高，眯眼笑，穿一件洗得发白的白衬衫，站在老屋门口。",
+   "relationship_to_subject": "三嘎公（外公的三弟）",
+   "influence_on_subject": "2004年矿上塌方去世，是田家不愿多提的伤；心沫只记得出殡那天满山的白，和外婆哭哑的嗓子。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「三嘎公」",
+    "education": "未上学",
+    "notes": "田永福的三弟，未婚；2004年3月21日矿难去世，葬在田家坳后山。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-039",
+   "name": "田春林",
+   "aliases": [
+    "春林",
+    "大舅"
+   ],
+   "gender": "MALE",
+   "birth_date": "1974-05-18",
+   "role": "UNCLE",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "种烤烟、苞谷；农闲做泥水工；后来养了几头牛",
+   "personality": "厚道、慢性子、疼外甥女、怕老婆",
+   "appearance": "170cm，壮实，晒得黑；常年穿一件旧西装外套干活，裤脚卷到小腿。",
+   "relationship_to_subject": "大舅（母亲的哥哥）",
+   "influence_on_subject": "他背心沫上坡收苞谷；她一放假去田家坳，他就杀鸡，说「城里的娃要补」。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「大舅」（母亲的哥哥）",
+    "education": "小学毕业",
+    "notes": "田永福与陈素英的长子。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-040",
+   "name": "张凤英",
+   "aliases": [
+    "凤英",
+    "大舅妈",
+    "舅娘"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1976-02-11",
+   "role": "UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "务农、家务；会做霉豆腐、灌香肠",
+   "personality": "勤快、嘴碎、计较但心好",
+   "appearance": "155cm，圆脸，戴袖套；说话快，手上永远在择菜或搓苞谷。",
+   "relationship_to_subject": "大舅妈（大舅之妻）",
+   "influence_on_subject": "她做的香肠心沫能惦记一整年，每次走都要塞一截在包里。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「大舅妈」；当面也叫「舅娘」",
+    "education": "小学毕业",
+    "notes": "田春林之妻。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-041",
+   "name": "田春梅",
+   "aliases": [
+    "春梅",
+    "大姨"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1978-09-07",
+   "role": "AUNT",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县县城（嫁入刘家）",
+   "occupation": "嫁到德江县城；先做裁缝，后开小超市",
+   "personality": "要强、爱面子、会来事、手松",
+   "appearance": "160cm，时髦，烫发染成偏红；爱戴项链，说话带一点县城口音。",
+   "relationship_to_subject": "大姨（母亲的妹妹）",
+   "influence_on_subject": "她给心沫买过第一件羽绒服，说「城里的女娃都这样穿」；心沫对「体面」的执念有她的影子。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「大姨」（母亲的妹妹）",
+    "education": "小学毕业",
+    "notes": "田永福与陈素英的次女；嫁到德江县城刘家。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-042",
+   "name": "刘建华",
+   "aliases": [
+    "建华",
+    "大姨父"
+   ],
+   "gender": "MALE",
+   "birth_date": "1976-07-23",
+   "role": "AUNT_HUSBAND",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "开五金店，兼做水电安装",
+   "personality": "精明、话不多、爱打牌、怕老婆",
+   "appearance": "172cm，微胖，爱穿翻领T恤；口袋里总揣着一包烟和一把卷尺。",
+   "relationship_to_subject": "大姨父（大姨之夫）",
+   "influence_on_subject": "给了心沫第一台旧电脑（店里收来的二手），她拿它学会了打字。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「大姨父」",
+    "education": "初中毕业",
+    "notes": "田春梅之夫，德江县城人。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-043",
+   "name": "田春刚",
+   "aliases": [
+    "春刚",
+    "幺舅"
+   ],
+   "gender": "MALE",
+   "birth_date": "1982-12-05",
+   "role": "UNCLE",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳（常年在贵阳/广东）",
+   "occupation": "在广东、贵阳的工地做钢筋工、架子工",
+   "personality": "皮、爱玩、讲义气、没定性",
+   "appearance": "175cm，瘦，手臂上纹过一个小图案；爱戴棒球帽，笑起来牙很白。",
+   "relationship_to_subject": "幺舅（母亲的弟弟）",
+   "influence_on_subject": "他会带广东的零食和耳机回来，教她打游戏；是家族里最像「大孩子」的长辈。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「幺舅」（最小的舅舅）",
+    "education": "初中毕业",
+    "notes": "田永福与陈素英的幼子。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-044",
+   "name": "何小丽",
+   "aliases": [
+    "小丽",
+    "幺舅妈"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1985-03-29",
+   "role": "UNCLE_WIFE",
+   "generation": "PARENT",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省贵阳市（娘家在德江）",
+   "occupation": "在贵阳做家政、超市营业员；爱拍短视频",
+   "personality": "开朗、泼辣、爱美、嘴甜",
+   "appearance": "158cm，染黄发，爱穿亮色外套；指甲总是修得整整齐齐。",
+   "relationship_to_subject": "幺舅妈（幺舅之妻）",
+   "influence_on_subject": "她教心沫扎头发、涂指甲油，说「以后要穿高跟鞋」；心沫第一次知道「打扮」不是坏事。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「幺舅妈」",
+    "education": "初中毕业",
+    "notes": "田春刚之妻。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-045",
+   "name": "田志远",
+   "aliases": [
+    "志远",
+    "志远哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "1997-06-14",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省贵阳市（娘家在田家坳）",
+   "occupation": "在贵阳做装修、送外卖；2022年前后结婚",
+   "personality": "老实、闷、能吃苦、随大流",
+   "appearance": "170cm，瘦，皮肤黑；后来戴一副黑框眼镜，说话总先笑一下。",
+   "relationship_to_subject": "表哥（大舅的儿子）",
+   "influence_on_subject": "他给心沫带过贵阳的丝娃娃，她嫌酸，他笑得直不起腰。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「志远哥」",
+    "education": "初中毕业",
+    "notes": "田春林与张凤英的长子。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-046",
+   "name": "田心兰",
+   "aliases": [
+    "心兰",
+    "兰兰"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2001-10-08",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳（现住德江县城）",
+   "occupation": "铜仁职院毕业，在德江县城幼儿园当老师",
+   "personality": "温柔、细心、有点胆小、爱干净",
+   "appearance": "155cm，白净，齐刘海；爱穿连衣裙，说话轻声细语。",
+   "relationship_to_subject": "表姐（大舅的女儿，与心沫同年）",
+   "influence_on_subject": "她俩同年生，从小被大人比来比去；她是心沫母系最亲的平辈，也是唯一能一起说心里话的表姐。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「心兰」；两人互称「老表」",
+    "education": "大专（学前教育）",
+    "notes": "田春林与张凤英的次女，2001年10月生，比心沫小五个月。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-047",
+   "name": "田志飞",
+   "aliases": [
+    "志飞",
+    "飞飞"
+   ],
+   "gender": "MALE",
+   "birth_date": "2006-04-16",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县复兴镇田家坳",
+   "occupation": "学生：复兴中学",
+   "personality": "皮、嘴硬、爱打球、怕姐姐",
+   "appearance": "168cm，瘦高，晒得黑；总穿球衣，膝盖上贴着创可贴。",
+   "relationship_to_subject": "表弟（大舅的次子）",
+   "influence_on_subject": "她给他补过英语，他给她摘过山上的野果；两人见面就拌嘴。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「志飞」",
+    "education": "初中在读",
+    "notes": "田春林与张凤英的幼子。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-048",
+   "name": "刘欢欢",
+   "aliases": [
+    "欢欢",
+    "欢欢姐"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2000-02-27",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "铜仁学院护理专业毕业，在德江县医院做护士",
+   "personality": "直爽、爱笑、热心、有点八卦",
+   "appearance": "160cm，微胖，爱笑；穿护士服，头发永远盘得一丝不乱。",
+   "relationship_to_subject": "表姐（大姨的女儿）",
+   "influence_on_subject": "她带心沫去县城逛过唯一一次KTV，两人唱跑调到半夜。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「欢欢姐」",
+    "education": "本科（护理）",
+    "notes": "田春梅与刘建华之女。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-049",
+   "name": "刘洋",
+   "aliases": [
+    "刘洋",
+    "洋洋"
+   ],
+   "gender": "MALE",
+   "birth_date": "2004-12-19",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省铜仁市德江县县城",
+   "occupation": "学生：德江一中→2023年考入贵阳学院计算机专业",
+   "personality": "闷、聪明、爱打游戏、不爱说话",
+   "appearance": "175cm，胖，戴黑框眼镜；校服袖口磨得起毛。",
+   "relationship_to_subject": "表弟（大姨的儿子）",
+   "influence_on_subject": "他是家里第一个学计算机的，被心沫问过许多电脑问题；后来反过来问她日本的事。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「刘洋」",
+    "education": "本科在读（计算机）",
+    "notes": "田春梅与刘建华之子。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-050",
+   "name": "田志豪",
+   "aliases": [
+    "志豪",
+    "豪豪"
+   ],
+   "gender": "MALE",
+   "birth_date": "2008-08-21",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省贵阳市（娘家在田家坳）",
+   "occupation": "学生：贵阳读初中、后读职校",
+   "personality": "皮、话多、爱拍视频、爱显摆",
+   "appearance": "170cm，瘦，发型时髦；手机不离手，拍照总要先找光。",
+   "relationship_to_subject": "表弟（幺舅的儿子）",
+   "influence_on_subject": "他在短视频里刷到过心沫的公司，跑来问她「是不是真的」，被她笑了一顿。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「志豪」",
+    "education": "中职在读",
+    "notes": "田春刚与何小丽之子。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-051",
+   "name": "田心月",
+   "aliases": [
+    "心月",
+    "月月"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "2014-06-02",
+   "role": "COUSIN",
+   "generation": "SAME_GENERATION",
+   "family_branch": "MATERNAL",
+   "hometown": "贵州省贵阳市（娘家在田家坳）",
+   "occupation": "学生：小学",
+   "personality": "黏人、爱哭、爱漂亮",
+   "appearance": "小个子，扎小辫，穿公主裙；一到人多的地方就往大人腿后躲。",
+   "relationship_to_subject": "表妹（幺舅的女儿）",
+   "influence_on_subject": "2026年婚礼上她是小花童，抱着心沫的婚纱裙摆不撒手。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「心月」、「月月」",
+    "education": "小学在读",
+    "notes": "田春刚与何小丽之女。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-052",
+   "name": "罗永芝",
+   "aliases": [
+    "罗永芝",
+    "罗婆婆",
+    "罗孃"
+   ],
+   "gender": "FEMALE",
+   "birth_date": "1953-05-11",
+   "role": "NEIGHBOR",
+   "generation": "VILLAGE",
+   "family_branch": "VILLAGE",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "务农、家务；丈夫早逝，独居；常帮邻里看孩子",
+   "personality": "热心、爱管闲事、嘴碎、心肠软",
+   "appearance": "150cm，瘦小，包黑帕子；爱穿灰蓝布衣，手里常有一把蒲扇。",
+   "relationship_to_subject": "同组邻居（隔三户）",
+   "influence_on_subject": "奶奶下地时把她托给罗婆婆看；她在灶膛里给心沫烤过红苕，皮焦了掰开满屋香。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「罗婆婆」；心沫也叫「罗孃」",
+    "education": "未上学",
+    "notes": "大顶组邻居，独居；是心沫童年临时的看护人之一。"
+   }
+  },
+  {
+   "person_id": "BIO-PER-FAM-053",
+   "name": "何老五",
+   "aliases": [
+    "何老五",
+    "何五叔",
+    "五哥"
+   ],
+   "gender": "MALE",
+   "birth_date": "1966-01-24",
+   "role": "NEIGHBOR",
+   "generation": "VILLAGE",
+   "family_branch": "VILLAGE",
+   "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组",
+   "occupation": "屠户（杀年猪），兼务农；会吹唢呐，村里丧事帮忙",
+   "personality": "粗、爽、爱开玩笑、讲义气",
+   "appearance": "170cm，壮，络腮胡；杀猪时穿皮围裙，身上一股烟味和酒味。",
+   "relationship_to_subject": "同组邻居（何家院子）",
+   "influence_on_subject": "每年杀年猪，她躲在他家灶房门口看；他把猪尿包吹成球给她玩，是她最野的童年记忆。",
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "dialect_term": "「何五叔」",
+    "education": "小学毕业",
+    "notes": "大顶组邻居、屠户；红白喜事都请他吹唢呐。"
+   }
+  }
+ ]
+}

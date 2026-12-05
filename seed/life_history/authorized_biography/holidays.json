@@ -1,0 +1,800 @@
+{
+ "schema_version": 1,
+ "record_kind": "CHILDHOOD_HOLIDAY_ROUTINES",
+ "subject": "沈心沫",
+ "owner": "childhood",
+ "reality_mode": "FICTIONAL_CANON",
+ "count": 27,
+ "routines": [
+  {
+   "routine_id": "BIO-HOL-001",
+   "name": "腊月备年货",
+   "period": "每年腊月二十至二十八（逢赶场日去镇上）",
+   "place_id": "BIO-PLC-067",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-002"
+   ],
+   "ritual_steps": [
+    "腊月二十后第一个赶场天去镇上办年货",
+    "买红纸、鞭炮、糖果、粉条、海带、两瓶白酒",
+    "给娃扯布做新衣或买成衣",
+    "割几斤猪肉、买一副猪肝",
+    "回家把年货锁进柜子，糖果藏到娃够不着的地方"
+   ],
+   "foods": [
+    "水果糖",
+    "瓜子花生",
+    "粉条",
+    "海带",
+    "腊肉",
+    "白酒"
+   ],
+   "childhood_memory": "腊月的场最挤，母亲或者奶奶拉着我的手在人堆里挤，我盯着摊子上的水果糖看，她就买一小包，说「过年再吃」，回家锁进柜子。我偷偷开过柜子，被奶奶发现，她说「年还没到」。",
+   "childhood_tone": "盼头。一年里最理直气壮的馋，都在腊月里。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-002",
+   "name": "杀年猪",
+   "period": "每年腊月二十几（选属相不犯冲的日子）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-053",
+    "BIO-PER-FAM-016",
+    "BIO-PER-FAM-001"
+   ],
+   "ritual_steps": [
+    "提前一天约好屠户何五叔",
+    "天没亮烧一大锅滚水",
+    "院坝里摆长凳和大木盆",
+    "抓猪、按猪、放血，血接在搪瓷盆里加盐",
+    "烫毛、刮毛、挂在梯子上开膛",
+    "割一块热肉做杀猪饭，请帮忙的人和邻居",
+    "余下的肉腌渍、熏腊肉、灌香肠"
+   ],
+   "foods": [
+    "杀猪饭",
+    "回锅肉",
+    "血豆腐",
+    "炒猪肝",
+    "粉蒸肉",
+    "刨汤"
+   ],
+   "childhood_memory": "我五岁那年躲在奶奶身后，从她的围裙缝里看，猪叫得整个院子都在抖。十二岁那年我不躲了，还伸手去按猪尾巴，一手血也没松。晚上那顿杀猪饭，我吃了两碗。",
+   "childhood_tone": "又怕又馋。血腥气混着回锅肉的香，是过年前最响的一天。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-003",
+   "name": "打糍粑",
+   "period": "每年腊月二十七至二十九",
+   "place_id": "BIO-PLC-015",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-016"
+   ],
+   "ritual_steps": [
+    "前一天泡糯米",
+    "大甑子蒸糯米蒸到满屋白汽",
+    "石碓摆在院坝，两人轮流举槌，一人翻",
+    "槌落一下翻一下，打到不见米粒",
+    "趁热揪团吃，或压成圆饼撒黄豆面",
+    "晾在竹筛上，泡在水缸里，能吃到正月"
+   ],
+   "foods": [
+    "热糯米团",
+    "糍粑蘸黄豆面",
+    "糍粑蘸白糖"
+   ],
+   "childhood_memory": "木槌砸下去「咚」一声，整个院坝都响。奶奶揪一团热的塞给我，烫得我在两只手之间倒来倒去，最后还是塞进嘴里，黏得张不开嘴。十三岁那年我举过一次槌，举三下就砸不动了。",
+   "childhood_tone": "热闹。听见「咚、咚」，就知道年要到了。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-004",
+   "name": "扫尘与贴对联",
+   "period": "腊月二十八到三十",
+   "place_id": "BIO-PLC-010",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-001"
+   ],
+   "ritual_steps": [
+    "扫房梁、扫墙角，把一年的灰扫出去",
+    "洗被单、洗窗帘、抹门窗",
+    "裁红纸，研墨，父亲或爷爷写春联",
+    "用米汤把对联、门神、福字贴上",
+    "贴完退到院坝中间看正不正"
+   ],
+   "foods": [
+    "米汤（当浆糊）",
+    "炒米糖"
+   ],
+   "childhood_memory": "我爸毛笔字不好看，「寿」字最后一笔拖得老长，爷爷说歪了，他说「歪就歪，是自己写的」。我负责磨墨，墨汁溅了一袖子。贴完爷爷站在院坝里看，说「右边高了」，我爸就踩凳子上挪。",
+   "childhood_tone": "郑重。一年才算真正翻篇。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-005",
+   "name": "年夜饭",
+   "period": "每年腊月最后一天（沈家因过赶年提前一天）",
+   "place_id": "BIO-PLC-010",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "ritual_steps": [
+    "下午开始炖肉、蒸菜、煮鱼",
+    "先祭祖：方桌摆腊肉、米饭、酒，点三炷香，爷爷磕头",
+    "全家围桌，长辈先动筷",
+    "必须有鱼，寓意年年有余",
+    "父亲给爷爷敬酒，母亲给奶奶夹菜",
+    "饭后把门关早，说「守年」"
+   ],
+   "foods": [
+    "酸菜鱼",
+    "坨子肉",
+    "腊肉炒折耳根",
+    "血豆腐",
+    "粉蒸肉",
+    "米饭"
+   ],
+   "childhood_memory": "我妈不在家的那几年，桌上就少一双筷子，奶奶会多摆一副碗筷，说「给你妈留的」。酸菜鱼是我爸在佛山跟工友学的，那汤我拿来泡了三碗饭。",
+   "childhood_tone": "团圆里带着缺。碗筷摆齐了，人没齐。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-006",
+   "name": "守岁与开门炮",
+   "period": "除夕夜到正月初一天没亮",
+   "place_id": "BIO-PLC-012",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-001"
+   ],
+   "ritual_steps": [
+    "火塘烧旺，火铺上摆瓜子、花生、橘子、糍粑",
+    "一家人坐到十二点，长辈给娃讲古",
+    "十二点放鞭炮，全村此起彼伏",
+    "初一四点多起床，先开堂屋门",
+    "开门时说「开门大吉」，放一挂短鞭",
+    "初一早上吃汤圆，一天不扫地"
+   ],
+   "foods": [
+    "汤圆（红糖芝麻馅）",
+    "瓜子花生",
+    "橘子"
+   ],
+   "childhood_memory": "八岁那年我第一次守岁，守到十一点半靠在奶奶肩上睡着了，第二天听说十二点的炮放得特别响，我气得哭了半天。初一清早的开门炮，我裹着被子站门口看，火星子溅到地上又跳起来。",
+   "childhood_tone": "又困又兴奋。一年的开头，声音最大。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-007",
+   "name": "初一磕头拿红包",
+   "period": "每年正月初一清早",
+   "place_id": "BIO-PLC-010",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "ritual_steps": [
+    "堂屋摆供品、点香",
+    "父亲先给爷爷奶奶磕头",
+    "娃跪在蒲团上磕三个，额头磕响",
+    "爷爷奶奶给红纸包（两块、五块、二十块不等）",
+    "红包压在枕头底下，不许马上花"
+   ],
+   "foods": [
+    "红糖汤圆",
+    "糍粑",
+    "糖果"
+   ],
+   "childhood_memory": "奶奶的红包用线缠两道，里头是两张一块的新票子，有油墨味。爷爷那年给了二十，红纸是他自己折的，用米粒粘的口。我把红包压在枕头底下，一直舍不得花。",
+   "childhood_tone": "郑重。一年里唯一一次名正言顺地要钱。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-008",
+   "name": "走亲戚拜年",
+   "period": "每年正月初二至初六",
+   "place_id": "BIO-PLC-025",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-016",
+    "BIO-PER-FAM-018"
+   ],
+   "ritual_steps": [
+    "初二回外婆家，雷打不动",
+    "初三去大伯家",
+    "初四去姑姑家",
+    "初五以后走远亲",
+    "年礼：一瓶酒、两斤白糖、一块腊肉、一包糖食",
+    "进门先放小鞭，长辈给娃红包和糖"
+   ],
+   "foods": [
+    "酥糖",
+    "奶糖",
+    "水果糖",
+    "年礼里的白糖",
+    "各家不同的席面"
+   ],
+   "childhood_memory": "我记住的不是亲戚的脸，是各家的糖：大伯家的酥糖硬壳的，姑姑家的奶糖软，外婆家那种水果糖硬得咬不动。走到初五腿都软了，可一听要去谁家还是会问「那家有啥子糖」。",
+   "childhood_tone": "甜。走一路，收一路的糖和红包。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-009",
+   "name": "初二回外婆家",
+   "period": "每年正月初二",
+   "place_id": "BIO-PLC-057",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-005",
+    "BIO-PER-FAM-006"
+   ],
+   "ritual_steps": [
+    "清早收拾年礼",
+    "翻坳走一个半小时，过跳石河",
+    "外公在院坝口放小鞭接",
+    "外婆接过礼品，先摸娃的头说「又长高了」",
+    "吃午饭，桌上有腊肉、鸡、自家酿的米酒",
+    "住一晚或当天回，回来时外婆往包里塞干豇豆、阴米子"
+   ],
+   "foods": [
+    "腊肉",
+    "炖鸡",
+    "米酒",
+    "阴米子",
+    "干豇豆"
+   ],
+   "childhood_memory": "有一年我穿新鞋走了一半脚后跟磨破，我爸蹲下来让我趴到他背上，他脖子后面全是汗。外婆在院坝口放了一挂小鞭，接过年礼先摸我的头，说「又长高了」。",
+   "childhood_tone": "暖。外婆家总有一口留给我的糖。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-010",
+   "name": "过赶年",
+   "period": "每年腊月二十九（比汉族提前一天）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "ritual_steps": [
+    "腊月二十八开始备菜",
+    "爷爷讲祖上出征、提前过年的来历",
+    "堂屋祭祖，摆腊肉、米饭、酒",
+    "全家提前吃年夜饭",
+    "饭后早早关门，叫「守年」",
+    "隔壁汉族人家还在忙，我们家已经吃完了"
+   ],
+   "foods": [
+    "坨子肉",
+    "酸菜",
+    "糍粑",
+    "腊肉"
+   ],
+   "childhood_memory": "小时候我以为全村都提前一天过年，后来才知道只有土家族过赶年。爷爷说祖上那年要出征，等不到三十，就提前一天把年过了。他讲这话的时候，火塘里的柴刚好爆了一声。",
+   "childhood_tone": "骄傲。我家比别人家早一天过年。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-011",
+   "name": "摆手舞",
+   "period": "每年正月（村里或学校组织）",
+   "place_id": "BIO-PLC-015",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "ritual_steps": [
+    "锣鼓队先起，围成大圈",
+    "领舞的老汉头缠青布，先起手",
+    "众人跟着摆手、屈膝、转身",
+    "小孩在圈外跟着学，常常同手同脚",
+    "跳完吃一顿合席"
+   ],
+   "foods": [
+    "糍粑",
+    "米酒",
+    "腊肉"
+   ],
+   "childhood_memory": "人家出左脚我出右脚，被旁边的大人笑。奶奶说「摆手要顺，左摆左，右摆右」。我到现在都跳不好，可那个锣鼓声一响，我心里就热。",
+   "childhood_tone": "笨拙又快活。土家的东西，是从脚下认来的。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-012",
+   "name": "元宵",
+   "period": "每年正月十五",
+   "place_id": "BIO-PLC-025",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "ritual_steps": [
+    "早上吃汤圆",
+    "村里有时耍龙灯，挨家挨户放鞭炮接",
+    "晚上看灯笼、放冲天炮",
+    "龙灯转到村小操场，小孩跟着跑半个村子"
+   ],
+   "foods": [
+    "汤圆",
+    "糯米粑"
+   ],
+   "childhood_memory": "锣鼓一响，胸口跟着震。冲天炮在头顶炸开，我吓得把爷爷的头发抓疼了。回家路上我趴在他背上就睡着了。父母返工以后，元宵就只剩我和爷爷奶奶。",
+   "childhood_tone": "热闹过后有点空。年过完了。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-013",
+   "name": "清明挂青",
+   "period": "每年清明前后（公历四月四日至六日）",
+   "place_id": "BIO-PLC-053",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-001"
+   ],
+   "ritual_steps": [
+    "准备香、纸、白纸、腊肉、酒",
+    "走二十分钟上山到祖坟山",
+    "用镰刀砍坟头杂柴，露出黄土",
+    "把白纸条挂在竹竿上插进坟头",
+    "摆供、点香、磕头，爷爷念祖先的名字",
+    "放一挂小鞭，下山时采蕨菜"
+   ],
+   "foods": [
+    "腊肉",
+    "白酒",
+    "蕨菜炒腊肉"
+   ],
+   "childhood_memory": "坟头的白纸在风里哗哗响，爷爷说「那是祖先在走路」。我小时候要人拉一把才上得去，六年级那年我走在爷爷前面，回头看见他头发白了好多。",
+   "childhood_tone": "肃穆。山里人对死人的事，比对活人的事还认真。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-014",
+   "name": "端午包粽子",
+   "period": "每年农历五月初五",
+   "place_id": "BIO-PLC-011",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-006"
+   ],
+   "ritual_steps": [
+    "提前一天泡糯米、洗粽叶",
+    "粽叶叠成漏斗，放米、塞一颗红枣",
+    "手腕一翻一绕，绳子系紧",
+    "大锅煮两三个钟头，满屋粽叶香",
+    "门口挂艾草菖蒲",
+    "给外婆家送几个"
+   ],
+   "foods": [
+    "红枣粽",
+    "白粽蘸糖",
+    "咸鸭蛋"
+   ],
+   "childhood_memory": "我包的全散了，米撒了一地，奶奶说「包的是散沙」。最后我包出一个歪歪扭扭的，她用红线单独系上，说「这个留给你自己吃」。煮出来有点夹生，可我觉得比奶奶包的好吃。",
+   "childhood_tone": "手笨也要包。包坏的那个才是我的。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-015",
+   "name": "中秋",
+   "period": "每年农历八月十五",
+   "place_id": "BIO-PLC-015",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-002"
+   ],
+   "ritual_steps": [
+    "镇上买一块月饼（五仁或豆沙）",
+    "把桌子搬到院坝，摆月饼、炒花生、青橘子",
+    "月饼切成几牙，一人一牙",
+    "对着月亮吃，爷爷讲嫦娥",
+    "母亲在广东会打电话回来问「吃月饼没」"
+   ],
+   "foods": [
+    "五仁月饼",
+    "炒花生",
+    "青橘子",
+    "板栗"
+   ],
+   "childhood_memory": "一块月饼切六牙，我那牙最大。我举着它对着月亮看，想找里面的冰糖，云一来月亮就暗了，我急得跺脚。爷爷说「云在给月亮洗脸」。",
+   "childhood_tone": "小而完整。一块月饼也能分出一个家。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-016",
+   "name": "六月六（土家晒龙袍/过半年）",
+   "period": "每年农历六月初六",
+   "place_id": "BIO-PLC-010",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "ritual_steps": [
+    "把家里的棉衣、被子、粮食搬出来晒",
+    "爷爷说这天晒了不生虫",
+    "中午吃一顿比平常好的饭",
+    "给祖先烧纸上香"
+   ],
+   "foods": [
+    "腊肉",
+    "新米饭",
+    "豆花"
+   ],
+   "childhood_memory": "那天要把柜子里的棉衣全搬出来晒，院坝里挂得满满当当，像过家家。爷爷说「六月六，晒龙袍」，我问龙袍在哪，他指着我的小花被子说「这就是」。",
+   "childhood_tone": "晒。一年里阳光最好的一天。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-017",
+   "name": "暑假农忙（插秧与收稻）",
+   "period": "每年暑假前后：农历四月底插秧，九月收稻",
+   "place_id": "BIO-PLC-032",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-016",
+    "BIO-PER-FAM-052"
+   ],
+   "ritual_steps": [
+    "换工：几家互相帮忙，今天你家明天我家",
+    "天不亮下田，中午在田埂上吃饭",
+    "插秧：分秧、按泥、退着走",
+    "收稻：割稻、捆把、打谷机脱粒",
+    "晒谷：摊薄、翻耙、守麻雀",
+    "晚上吃一顿好的，喝米酒"
+   ],
+   "foods": [
+    "腊肉炒豆角",
+    "凉茶",
+    "米酒",
+    "新米饭"
+   ],
+   "childhood_memory": "插秧时蚂蟥爬上小腿，我尖叫着跑上田埂摔了一身泥；打谷机轰隆响一天，谷芒扎得脖子全是红印。中午在田埂上吃饭，一大盆腊肉炒豆角，我吃得比谁都香。",
+   "childhood_tone": "累。但一年到头的饭，都在这几天里。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-018",
+   "name": "暑假放牛与看电视",
+   "period": "每年七至八月",
+   "place_id": "BIO-PLC-037",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "ritual_steps": [
+    "早上把牛赶上后山坡",
+    "找阴凉处坐着看牛、看云、看连环画",
+    "中午牵牛回家喝水",
+    "下午再去，太阳落山前赶回",
+    "傍晚跑到大伯家小卖部看两集动画片",
+    "天黑前回家吃饭"
+   ],
+   "foods": [
+    "烤洋芋",
+    "冰袋",
+    "辣条",
+    "西瓜"
+   ],
+   "childhood_memory": "牛在坡上吃草，我躺在草里看云，把云看成狗、看成老太太。傍晚跑去小卖部看《喜羊羊》，看到奶奶站我背后半集我才发现，她说「那个懒羊羊，跟你一样懒」。",
+   "childhood_tone": "慢。一个暑假长到能把一朵云从头看到尾。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-019",
+   "name": "寒假烤火写作业",
+   "period": "每年腊月至正月（寒假）",
+   "place_id": "BIO-PLC-012",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "ritual_steps": [
+    "火塘一天到晚不熄",
+    "把作业本摊在火铺棉絮上写",
+    "写两笔就把手伸到火上烤",
+    "奶奶在旁边纳鞋底、缝衣服",
+    "快开学时赶作业，字越写越大"
+   ],
+   "foods": [
+    "烤洋芋",
+    "烤糍粑",
+    "烤红薯",
+    "瓜子"
+   ],
+   "childhood_memory": "写一笔烤一下手，一页纸写一个钟头。奶奶嫌我慢，说「你这样写到开学都写不完」。本子离火太近，边角被烤黄卷起来。最后两天赶三十几页，字都飞起来。",
+   "childhood_tone": "懒。冷天里最舒服的地方就是火边。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-020",
+   "name": "寒假等父母返乡",
+   "period": "每年腊月二十到腊月二十九",
+   "place_id": "BIO-PLC-063",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "ritual_steps": [
+    "母亲打电话回来说到哪一站了",
+    "爷爷带娃去镇上老街或者村口候车点等",
+    "长途车到，人从车上往下挤，扛着大包小包",
+    "接行李，走回家",
+    "母亲从包里掏出新衣服、糖、鞋",
+    "村里人来看，说「回来了哦」"
+   ],
+   "foods": [
+    "粉店的米粉",
+    "路上的饼干",
+    "带回的广东糖果"
+   ],
+   "childhood_memory": "有一年我认不出我妈，躲到爷爷腿后面，她蹲下来张开手，我往后缩。她眼睛一下就红了。后来她从包里摸出一件带帽子的羽绒服，我抱着不撒手，才让人抱。",
+   "childhood_tone": "又盼又怕。怕的是那个人变得不像记忆里的样子。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-021",
+   "name": "父母返工（正月初六到初十）",
+   "period": "每年正月初六到初十",
+   "place_id": "BIO-PLC-072",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "ritual_steps": [
+    "前一天晚上收拾蛇皮袋",
+    "母亲给娃洗一次澡、剪一次指甲",
+    "清早四点多起床",
+    "走到村口候车点或镇上坐车",
+    "娃追到院坝坎上，或者被按在门槛里",
+    "车走了，家里安静好几天"
+   ],
+   "foods": [
+    "临走前煮的一锅鸡蛋",
+    "路上吃的方便面"
+   ],
+   "childhood_memory": "天还黑着，堂屋灯是黄的，我妈身上那股甜得发腻的香水味。她走到院坝坎上回头看了一眼，我挣开奶奶的手追过去抓住她的裤脚。她没有再回头抱我。",
+   "childhood_tone": "空。一年里最难过的不是过年，是年后。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-022",
+   "name": "生日（五月二十）",
+   "period": "每年公历五月二十",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-002"
+   ],
+   "ritual_steps": [
+    "奶奶煮两个荷包蛋",
+    "下一碗长寿面，留一根不切断",
+    "父母从广东打电话回来",
+    "十二岁那年母亲寄回一张蛋糕券，去镇上领一个小蛋糕",
+    "家人分着吃，奶奶说不如糍粑"
+   ],
+   "foods": [
+    "荷包蛋",
+    "长寿面",
+    "小蛋糕",
+    "鸡汤"
+   ],
+   "childhood_memory": "长寿面那根不切断的，我吸得太用力，一头弹到脸上，一桌子人笑。奶奶说这样不算长寿，得重来。十二岁那年我第一次吃到自己的生日蛋糕，上面有一朵粉色的花。",
+   "childhood_tone": "简单。没有蛋糕的年月，荷包蛋就是仪式。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-023",
+   "name": "赶场日",
+   "period": "每月农历初二、初五、初八、十二、十五、十八、二十二、二十五、二十八",
+   "place_id": "BIO-PLC-067",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "ritual_steps": [
+    "清早背背篓出门，篓里装鸡蛋、干菌子、药材",
+    "走四十分钟盘山路到镇上",
+    "先卖东西，讨价还价",
+    "买盐、买油、买胶鞋、买本子",
+    "吃一碗米豆腐或米粉",
+    "下午背着东西走回家，天快黑"
+   ],
+   "foods": [
+    "米豆腐",
+    "牛肉粉",
+    "油条",
+    "油炸粑"
+   ],
+   "childhood_memory": "卖完鸡蛋奶奶舍得给我买一碗米豆腐，辣得我眼泪直流还要吃。我坐在背篓里被背去，后来自己走，再后来帮奶奶算账。",
+   "childhood_tone": "见世面。镇上就是小时候的远方。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-024",
+   "name": "村里的红白事",
+   "period": "不定期（婚丧嫁娶、满月、立房）",
+   "place_id": "BIO-PLC-002",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-053",
+    "BIO-PER-FAM-052"
+   ],
+   "ritual_steps": [
+    "白事：搭灵堂、挂白布、唢呐从早吹到晚",
+    "白事：孝子跪灵、撒纸钱、吃豆腐席",
+    "红事：贴红对联、放鞭炮、迎亲",
+    "红事：新媳妇进门，小孩抢喜糖",
+    "全村帮忙：择菜、洗碗、借桌椅",
+    "娃跟着大人吃席，被嘱咐「莫乱说话」"
+   ],
+   "foods": [
+    "豆腐",
+    "粉蒸肉",
+    "白菜",
+    "喜糖",
+    "坨子肉"
+   ],
+   "childhood_memory": "唢呐的声音很高，拐弯的时候像人在哭，我那天不敢大声说话，连吃饭都轻轻的。红事就热闹，我们挤在门口抢喜糖，抢到一颗能高兴半天。",
+   "childhood_tone": "规矩。山里人一辈子的两件大事，全村都要到场。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-025",
+   "name": "春季采茶与挖药材",
+   "period": "每年三月至五月",
+   "place_id": "BIO-PLC-056",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-006"
+   ],
+   "ritual_steps": [
+    "清明前后采春茶，一芽一叶",
+    "背小背篓上茶山，采一天得几斤鲜叶",
+    "卖给镇上的收购点",
+    "上山挖天麻、采蕨菜、摘香椿",
+    "换来的钱给娃买本子、买糖"
+   ],
+   "foods": [
+    "蕨菜炒腊肉",
+    "香椿炒蛋",
+    "天麻炖鸡"
+   ],
+   "childhood_memory": "跟外婆上山挖天麻，我只挖到一根还挖断了，收购的人说「留着自己吃」。外婆还是给了我六块钱，说「你出了力」，那根断天麻切片炖了鸡。",
+   "childhood_tone": "泥土换钱。山里的东西，能换成学费。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-026",
+   "name": "打猪草与喂猪（日常循环）",
+   "period": "全年，春夏最勤",
+   "place_id": "BIO-PLC-034",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "ritual_steps": [
+    "放学后背背篓上坡打猪草",
+    "认草：灰灰菜、马齿苋、野苋菜",
+    "回家剁碎，和淘米水、剩饭一起下锅煮",
+    "端到猪圈，敲盆喊「啰啰啰」",
+    "看着猪吃完才回屋"
+   ],
+   "foods": [
+    "猪食（人不吃）",
+    "年猪的肉（年底）"
+   ],
+   "childhood_memory": "背篓带子勒得肩膀一道红印。猪鼻子隔着栏杆拱我的膝盖，凉的、湿的、软的。喂了一整年的猪，过年杀了，那天的肉我一口没吃。",
+   "childhood_tone": "日常。一天里最固定的一件小事。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "routine_id": "BIO-HOL-027",
+   "name": "开学前的准备",
+   "period": "每年八月下旬与二月下旬",
+   "place_id": "BIO-PLC-010",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "ritual_steps": [
+    "把暑假作业赶完",
+    "用挂历纸包书皮",
+    "削铅笔、买本子、买橡皮",
+    "奶奶把书包带缝结实",
+    "清点学杂费（后来两免一补，只交本子费）"
+   ],
+   "foods": [
+    "鸡蛋",
+    "炒米糖"
+   ],
+   "childhood_memory": "奶奶用挂历纸给我包书皮，四角折成三角，包得比我好。我在封面写「沈心沫 一年级」，字写得大，占了一半地方。第二天到学校，同学的书皮有明星画报的，我的最素。",
+   "childhood_tone": "新的开始。每学期都像重新做人。",
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  }
+ ]
+}

@@ -1,0 +1,3011 @@
+{
+ "schema_version": 1,
+ "record_kind": "CHILDHOOD_MEMORIES",
+ "subject": "沈心沫",
+ "owner": "childhood",
+ "reality_mode": "FICTIONAL_CANON",
+ "memories": [
+  {
+   "memory_id": "BIO-MEM-CH-001",
+   "event_id": "BIO-EVT-CH-001",
+   "memory_type": "TRANSMITTED",
+   "domain": "life_history.childhood",
+   "title": "五斤八两",
+   "summary": "她说我生下来只有五斤八两，哭声细得像猫叫。",
+   "content": "我自己当然不记得。奶奶说我生在复兴镇卫生院，五斤八两，哭声细得像猫叫，接生的何医生讲「这娃轻，好带」。她说那天凌晨下过雨，走廊的白炽灯一直嗡嗡响。我每次听她讲这一段，脑子里会自己长出一幅画：走廊很窄，灯很黄，她的旧棉被有一股肥皂味。可能都是假的，可我一直当真的记着。",
+   "precision": "DAY",
+   "start": "2001-05-20",
+   "end": "2001-05-20",
+   "clarity": "VAGUE",
+   "importance": 88,
+   "emotions": [
+    "被讲述的温暖",
+    "不确定"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3-10KM",
+   "place_id": "BIO-PLC-069",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-002",
+   "event_id": "BIO-EVT-CH-002",
+   "memory_type": "TRANSMITTED",
+   "domain": "life_history.childhood",
+   "title": "满月酒的四张八仙桌",
+   "summary": "满月酒借了邻居四张八仙桌，桌腿都垫着石头。",
+   "content": "满月酒我没印象。奶奶说摆了六七桌，桌子是从邻居家借的，院坝是斜的，所以每条桌腿底下都垫了石头。她说那天来的人谁抱我我都不哭。我长大后见过那块院坝，确实是斜的，走上去一脚高一脚低，我就信了。",
+   "precision": "MONTH",
+   "start": "2001-06",
+   "end": null,
+   "clarity": "VAGUE",
+   "importance": 52,
+   "emotions": [
+    "热闹"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-003",
+   "event_id": "BIO-EVT-CH-006",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "晒席上的那支铅笔",
+   "summary": "抓周抓了铅笔，爷爷说这是读书的命。",
+   "content": "抓周的事我记得一点，也可能只是照片看多了。晒席上摆着鸡蛋、算盘、一杆秤，还有一支削尖的铅笔。我先去摸鸡蛋，又去够秤砣，最后攥住了铅笔。爷爷拍大腿的声音特别响，说「要读书的命」。奶奶后来老拿这事说我从小就该读书，我每次都装没听见。",
+   "precision": "MONTH",
+   "start": "2002-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 70,
+   "emotions": [
+    "好奇",
+    "被期待"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-004",
+   "event_id": "BIO-EVT-CH-007",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "摸耳朵才肯睡",
+   "summary": "断奶后我改跟爷爷奶奶睡，要摸着奶奶的耳朵才肯闭眼。",
+   "content": "断奶那几夜我一点都不记得。我记得的是另一件事：跟奶奶睡，必须摸着她的耳垂。耳垂是软的、凉的，我一摸就能睡着。奶奶嫌我烦，把我的手拿开，我就哭，她就又让我摸。这个习惯一直到我上小学才断。后来我上大学，宿舍的床很宽，我有时候半夜醒来，手会往旁边摸一下。",
+   "precision": "RANGE",
+   "start": "2002-09",
+   "end": "2002-12",
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "依恋",
+    "安心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-005",
+   "event_id": "BIO-EVT-CH-005",
+   "memory_type": "TRANSMITTED",
+   "domain": "life_history.childhood",
+   "title": "先会叫的是「婆」",
+   "summary": "我先会叫奶奶，隔了很久才会叫妈。",
+   "content": "奶奶说我先会叫「婆」，就是土家话的婆婆，后来才会叫爷爷、爸爸。叫「妈」快两岁了。我妈从来没跟我提过这件事，我也不敢问。我猜她心里是有个结的。我自己当妈之前，大概不会懂那种结。",
+   "precision": "YEAR",
+   "start": "2002",
+   "end": null,
+   "clarity": "VAGUE",
+   "importance": 60,
+   "emotions": [
+    "说不清的亏欠"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-006",
+   "event_id": "BIO-EVT-CH-008",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "灶房门框",
+   "summary": "我扶着灶房的黑门框学会了走路。",
+   "content": "灶房的门框是黑的，摸上去一层滑腻的油烟，我到现在都记得那个手感。我扶着它往前挪，脚底下一凉，是踩到水了。奶奶在灶台前回头，火钳掉在地上，当啷一声。我扑过去抱住她的腿，那一步迈得特别大，其实是在摔，只是刚好摔进她怀里。她后来说，那天的水壶烧干了，壶盖被顶得啪啪响。",
+   "precision": "YEAR",
+   "start": "2003",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "兴奋",
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-007",
+   "event_id": "BIO-EVT-CH-009",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "背篓里看见云在走路",
+   "summary": "坐在背篓里，我看见山坳里的雾慢慢漫上来，奶奶说那是云在走路。",
+   "content": "那个背篓是爷爷编的，底上垫了一件旧棉袄，有樟脑丸的味道，也有汗味。奶奶背着我上坡收苞谷，走到半山歇气，把背篓靠在土坎上。我趴在篓口往下看，山坳里有一团白雾正在往上漫，把田一口一口吃掉。我伸手去抓，抓到一把凉气。奶奶说「那是云在走路」。我一直以为云是活的，会走路，会歇脚。",
+   "precision": "YEAR",
+   "start": "2003",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "惊奇",
+    "安稳"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-052",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-008",
+   "event_id": "BIO-EVT-CH-010",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "姜汤和烧酒",
+   "summary": "半夜发烧，奶奶用烧酒给我擦身，喂我姜汤。",
+   "content": "姜汤又辣又甜，我含在嘴里不肯吞，奶奶说「吞了就不疼了」。她拿烧酒兑热水擦我的手心脚心，擦得我直哆嗦。我记得她的手掌一直按在我额头上，粗糙，凉，很舒服。爷爷在堂屋点香，念念有词。第二天爷爷用摩托把我送到镇卫生院，路上我被裹在两层棉被里，只露出眼睛。",
+   "precision": "YEAR",
+   "start": "2003",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 80,
+   "emotions": [
+    "难受",
+    "被护着"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-009",
+   "event_id": "BIO-EVT-CH-015",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "母亲裤脚上的泥",
+   "summary": "父母正月十五后南下那天，我追到院坝坎上抓她的裤脚。",
+   "content": "天还没亮，堂屋的灯是昏黄的。母亲把我从被窝里挖出来穿衣服，穿了三件。她身上有一股甜得发腻的廉价香水味，我后来在任何地方闻到那种味道都会心里一紧。走到院坝坎上她回头看了一眼，我挣开奶奶的手追过去，抓住了她的裤脚，上面有泥点。奶奶把我抱起来，我哭着喊，隔壁的狗都叫了。她没有再回头抱我。这件事我记了二十几年，细节一点没少。",
+   "precision": "MONTH",
+   "start": "2004-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 98,
+   "emotions": [
+    "被抛下",
+    "惊惶",
+    "依恋"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-010",
+   "event_id": "BIO-EVT-CH-016",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "电话里的妈是扁的",
+   "summary": "第一次接父母电话，声音带电，不像我妈。",
+   "content": "小卖部的电话是红色的，听筒被很多人摸得发亮。奶奶把我抱起来，把听筒凑到我嘴边。电话里的声音很远，夹着沙沙的杂音，像被压扁了。母亲问「小沫吃饭没得」，我喊了一声妈就说不出来了。奶奶在旁边抹眼泪，嘴里还说「哭啥子」。那通电话打了两分多钟，后来奶奶才知道要一块二一分钟。",
+   "precision": "MONTH",
+   "start": "2004-03",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 72,
+   "emotions": [
+    "陌生",
+    "想哭"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-045",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-011",
+   "event_id": "BIO-EVT-CH-012",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "赶场那天的声音",
+   "summary": "我坐在背篓里被背到镇上赶场，第一次见那么多人。",
+   "content": "背篓前面装我，脚边塞了一块石头，怕翻。下坡的时候奶奶一步一步探着走，嘴里「莫动，莫动」。场坝上的声音是糊的：卖猪仔的叫、喇叭里的「好消息」、有人喊价钱。奶奶把二十个鸡蛋一个一个摆在摊子上，怕破了，摆得特别慢。我坐在背篓里，看她的后颈，汗从头发根往下流。",
+   "precision": "YEAR",
+   "start": "2004",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "眼花",
+    "累"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3-10KM",
+   "place_id": "BIO-PLC-067",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-012",
+   "event_id": "BIO-EVT-CH-013",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "一碗米豆腐",
+   "summary": "卖完鸡蛋，奶奶给我买了一碗米豆腐，我辣得哭还要吃。",
+   "content": "摊子是塑料布搭的，蒸气把布顶得鼓鼓的。老板娘拿一把薄刀在手上切米豆腐，切得飞快。我看见她加辣椒，两下，我说少辣，奶奶也说少辣，她还是抖了两下。第一口下去我眼泪就出来了，可我把碗搂在怀里不肯放。奶奶又买了一根油条给我压辣。那碗一块五，她说「今天蛋卖得好，舍得」。",
+   "precision": "YEAR",
+   "start": "2004",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "馋",
+    "辣得发慌"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3-10KM",
+   "place_id": "BIO-PLC-067",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-013",
+   "event_id": "BIO-EVT-CH-017",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "田坎下的烂泥",
+   "summary": "被狗追，我滚进水田，膝盖磕在石头上。",
+   "content": "那条狗叫大黄，平时拴着的，那天绳子松了。它一叫，我转身就跑，田坎是湿的，脚一滑就滚下去了。泥是凉的、滑的，我坐在水田里不敢动，裤子全湿，膝盖磕在石头上，疼得我发不出声。奶奶拿竹竿赶来，一边赶狗一边骂我。膝盖上那道疤留了好多年。",
+   "precision": "YEAR",
+   "start": "2005",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "恐惧",
+    "难堪"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-025",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-014",
+   "event_id": "BIO-EVT-CH-018",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "火钳是先凉后疼",
+   "summary": "抢火钳烫了手背，奶奶给我抹酱油。",
+   "content": "灶膛里的烟闷出来的时候，整个灶房都是灰的。我非要抢火钳，掌根蹭到前端，先是一凉，然后才疼，疼得我一下就哭了。奶奶抓过我的手往水缸边浸，又跑去拿酱油瓶往上淋。那天晚饭我一只手举着碗吃，谁也不让碰。我舔过手背上的酱油，咸的。",
+   "precision": "YEAR",
+   "start": "2005",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "疼",
+    "逞强"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-015",
+   "event_id": "BIO-EVT-CH-020",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "外婆的糖纸",
+   "summary": "外婆从布口袋底摸出一把水果糖，糖纸我一直留着。",
+   "content": "外婆来总是背着一个小布口袋，进门先跟奶奶客气两句，然后从袋底摸东西：炒黄豆、阴米子、几颗水果糖。糖纸是透明的，印着红字，我舍不得拆，先捏在手里搓。她身上有艾草味。晚上我非要跟她睡，她的被子是自己带来的。走的那天我被奶奶按在门槛里，只能看她的背影拐过竹林。",
+   "precision": "YEAR",
+   "start": "2005",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 70,
+   "emotions": [
+    "甜",
+    "舍不得"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-006"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-016",
+   "event_id": "BIO-EVT-CH-021",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "过河的跳石",
+   "summary": "去外婆家过河，一只鞋掉进水里被冲走，外公捞了回来。",
+   "content": "过河的地方没有桥，只有一排大石头，水从石缝里冲过去。奶奶一手提鸡蛋，一手牵我。我脚一滑，鞋就掉了，眼看着被水卷走，卡在下面的石缝里。外公在下游等着，跳进水里捞，鞋里灌满了水。到了外婆家，鞋在灶门口烤了一夜，第二天穿还是潮的，脚趾头冰凉。",
+   "precision": "YEAR",
+   "start": "2005",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "兴奋",
+    "湿冷"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-005"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-057",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-017",
+   "event_id": "BIO-EVT-CH-023",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "一牙月饼对着月亮",
+   "summary": "中秋只有一块月饼，奶奶切成六牙，我那牙最大。",
+   "content": "月饼是油纸包的，五仁馅，咬到冰糖会咯吱响。桌子搬到院坝里，摆着月饼、炒花生、几个青橘子。奶奶拿刀切六牙，说六六大顺。我举着自己那牙对着月亮看，想找里面的冰糖，云一来月亮就暗了，我急得跺脚。爷爷说「云在给月亮洗脸」。那天他第一次跟我讲嫦娥，讲完我问「她咋个不回屋」，他说「她家在月亮上」。",
+   "precision": "MONTH",
+   "start": "2005-09",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "满足",
+    "好奇"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-018",
+   "event_id": "BIO-EVT-CH-024",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "打糍粑的咚、咚声",
+   "summary": "我一听打糍粑的声音就知道要过年了。",
+   "content": "糯米蒸到满屋白汽，石碓摆在院坝里，两个男人轮流举槌。槌落下去「咚」，整个院坝都在响，我在旁边跳。奶奶揪一团热的塞给我，烫得我在两只手之间倒来倒去，最后还是塞进嘴。那团糯米黏得张不开嘴。糍粑压成圆饼，撒黄豆面，晾在竹筛上，能吃到正月。",
+   "precision": "MONTH",
+   "start": "2005-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "欢腾",
+    "烫"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-019",
+   "event_id": "BIO-EVT-CH-025",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "躲在奶奶身后看杀猪",
+   "summary": "猪叫的那一声我记到现在，可晚上吃回锅肉我很高兴。",
+   "content": "天没亮就烧了一大锅开水，院坝里摆长凳和木盆。猪叫起来的时候整个院子都在抖，我耳朵嗡嗡的。奶奶用手捂我的眼睛，我从她指缝里看，看见血接在搪瓷盆里。晚上吃杀猪饭，一大锅回锅肉，隔壁几家都端碗来。我吃了两碗饭，心里觉得杀猪是件好事，又觉得不该这么想。",
+   "precision": "MONTH",
+   "start": "2006-01",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 78,
+   "emotions": [
+    "恐惧",
+    "馋",
+    "矛盾"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-020",
+   "event_id": "BIO-EVT-CH-026",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "我认不出她",
+   "summary": "父母回家过年，我躲在爷爷腿后面，不叫妈。",
+   "content": "汽车站对面有家粉店，爷爷带我在那儿坐了两个钟头，柴油味和尘土味混在一起。母亲从车上下来，瘦了，头发剪短，穿红棉袄。奶奶推我「叫妈」，我不叫。她蹲下来张开手，我哭了，往后缩。后来她从包里摸出一件带帽子的羽绒服，我抱着不撒手，才让人抱。她眼睛红的时候我看见了。这件事我想到今天还难受。",
+   "precision": "RANGE",
+   "start": "2006-01",
+   "end": "2006-02",
+   "clarity": "CLEAR",
+   "importance": 95,
+   "emotions": [
+    "陌生",
+    "委屈",
+    "欢喜"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "3-10KM",
+   "place_id": "BIO-PLC-072",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-021",
+   "event_id": "BIO-EVT-CH-036",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "磕头磕红了额头",
+   "summary": "初一给爷爷奶奶磕头，拿到两块钱的红包。",
+   "content": "蒲团是旧棉袄改的，磕下去额头咚咚响。奶奶赶紧把我扶起来，从怀里摸出红纸包，用线缠了两道，里头是两张一块的，票子很新，有油墨味。爷爷给了五块。我把红包压在枕头底下，一直舍不得花。初一不能扫地，说是扫了就把财气扫走，院坝里那层红纸屑一直到初三才扫。",
+   "precision": "MONTH",
+   "start": "2006-02",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 66,
+   "emotions": [
+    "郑重",
+    "高兴"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-022",
+   "event_id": "BIO-EVT-CH-037",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "各家的糖",
+   "summary": "走亲戚我记住的不是脸，是各家的糖。",
+   "content": "初二回外婆家，初三去大伯家，初四去姑姑家。父亲背着年礼：一瓶酒、两斤白糖、一块腊肉、一包糖食。我记住的不是亲戚的脸，是糖：大伯家的酥糖硬壳的，姑姑家的奶糖软，外婆家那种水果糖硬得咬不动。走到初五我腿都软了，可一听要去谁家还是会问「那家有啥子糖」。",
+   "precision": "MONTH",
+   "start": "2006-02",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "期待",
+    "走累了"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-025",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-023",
+   "event_id": "BIO-EVT-CH-038",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "架在爷爷肩上追龙灯",
+   "summary": "元宵耍龙灯，我架在爷爷肩膀上看，冲天炮把我吓一跳。",
+   "content": "龙灯是竹子扎的，糊红纸，里面点蜡烛，十几个人举着。锣鼓一响，我胸口跟着震。爷爷怕我被踩，把我架到肩膀上。龙灯转到村小操场，有人放冲天炮，在头顶炸开，我吓得一缩，把爷爷的头发抓疼了。回家路上我困得走不动，趴在他背上就睡着了。",
+   "precision": "MONTH",
+   "start": "2006-02",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "兴奋",
+    "困"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-025",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-024",
+   "event_id": "BIO-EVT-CH-039",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "祖先在走路",
+   "summary": "清明挂青，爷爷说坟头白纸响是祖先在走路。",
+   "content": "祖坟山在屋后那道梁子上，走二十分钟。爷爷背篓里装香、纸、一小块腊肉、一瓶酒、一卷白纸。他砍坟头的杂柴，砍得坟包露出黄土，再把白纸挂到竹竿上插进坟头，风一吹哗哗响。他说「听得见，风就是他们走路的声音」。这句话我记了很多年，上大学还梦见过那道梁子。",
+   "precision": "MONTH",
+   "start": "2006-04",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 64,
+   "emotions": [
+    "肃穆",
+    "好奇"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-053",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-025",
+   "event_id": "BIO-EVT-CH-040",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "不咬断的长寿面",
+   "summary": "五岁生日奶奶煮了荷包蛋和一根不切断的长寿面，我吸呛了。",
+   "content": "生日在五月，正忙插秧。没有蛋糕，奶奶煎两个荷包蛋卧在面上，特意留一根挂面不切断。爷爷说「吃了长寿面，要活一百岁」。我吸面条故意不咬断，吸到一半呛了，面条一头弹到脸上。一桌子人笑，奶奶说这样不算长寿，得重来。",
+   "precision": "MONTH",
+   "start": "2006-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "温暖",
+    "得意"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-026",
+   "event_id": "BIO-EVT-CH-027",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "肩膀上的红印",
+   "summary": "第一次背猪草，带子勒得肩膀一道红，我还挺得意。",
+   "content": "打猪草要趁露水没干，猪草才嫩。奶奶教认：叶子像小手掌的是灰灰菜，开小紫花的是马齿苋，带刺的藤不能要。我蹲在地里掐，指甲缝全是绿汁。回来时背篓装到一半，走到半坡带子往肉里勒，我一声不吭。到家肩膀一道红印，第二天还特意给二丫看。",
+   "precision": "YEAR",
+   "start": "2006",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "逞强",
+    "累"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-034",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-027",
+   "event_id": "BIO-EVT-CH-028",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "牛比我聪明",
+   "summary": "放牛时牛跑进别人家苞谷地，我站在坡上哭。",
+   "content": "那头黄牛是爷爷用一头猪换的，性子温，嘴馋。我牵着它走田埂，绳子一松它就钻进苞谷地，啃倒两三棵。我拉不动，站在坡上哭。罗婆婆听见了，把牛牵出来，还替我讲了两句好话。回家爷爷没骂我，只说「牛比人精，绳要收短」，第二天在绳上打了个结。",
+   "precision": "YEAR",
+   "start": "2006",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 56,
+   "emotions": [
+    "慌张",
+    "丢脸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-052"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-037",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-028",
+   "event_id": "BIO-EVT-CH-030",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "粪水的功劳",
+   "summary": "浇粪水我捏着鼻子跑开，冬天那棵大白菜我吃得最多。",
+   "content": "菜在屋坎下，白菜、萝卜、辣椒、几窝葱。奶奶用长柄木勺把粪水舀进桶，一窝一窝浇。我提水的时候胳膊伸得直直的，人往后仰，捏着鼻子。奶奶说「嫌臭就莫吃菜」。那年冬天那棵白菜长得特别大，我吃得最多，她每次拿这个笑我。",
+   "precision": "YEAR",
+   "start": "2006",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 44,
+   "emotions": [
+    "嫌恶",
+    "好笑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-021",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-029",
+   "event_id": "BIO-EVT-CH-031",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "刺里的甜",
+   "summary": "刺泡熟了，我摘一颗吃一颗，嘴唇都是紫的。",
+   "content": "刺泡长在带刺的灌木上，红透了才甜。奶奶手上有茧，一捋一把；我没有茧，指头被细刺扎了七八处。摘一颗吃一颗，吃到嘴唇发紫。回来的路上还看见八月瓜，藤缠在树上，要等秋天裂开才好吃。奶奶说「嘴馋的东西长在刺里」，这句话我记了一辈子。",
+   "precision": "YEAR",
+   "start": "2006",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 48,
+   "emotions": [
+    "甜",
+    "疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-037",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-030",
+   "event_id": "BIO-EVT-CH-032",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "鱼在手心里打滑",
+   "summary": "跟爷爷下河捉鱼，鱼一滑就没影了。",
+   "content": "河水不深，最深的地方刚过大人的膝盖。爷爷卷起裤腿，用竹簸箕在石头下面兜，我从上游踩着石头往下赶。鱼一闪就进了簸箕。我第一次伸手去抓，鱼在手里一滑就跑了，还甩我一脸水。最后抓了七八条小鲫鱼，爷爷说「够熬一碗汤」。回家我抱着装鱼的搪瓷缸一路晃，晃得鱼都翻了白。",
+   "precision": "YEAR",
+   "start": "2006",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 52,
+   "emotions": [
+    "快活",
+    "着急"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-048",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-031",
+   "event_id": "BIO-EVT-CH-041",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "蚂蟥爬上小腿",
+   "summary": "第一次插秧，秧苗插得东倒西歪，蚂蟥上了腿。",
+   "content": "水田的泥很深，一脚踩下去没到小腿肚，凉气往上蹿。奶奶分秧，一把一把递给我。我两根手指夹着秧苗往泥里按，按浅了浮起来，按深了叶子埋进泥。插了半个钟头，一排秧苗像喝醉了。然后我觉得小腿痒，低头一看一条黑褐色的蚂蟥贴着。奶奶撒了一把盐，它才卷着掉下去。",
+   "precision": "MONTH",
+   "start": "2006-05",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "惊慌",
+    "狼狈"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-032",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-032",
+   "event_id": "BIO-EVT-CH-042",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "光脚踩谷子",
+   "summary": "秋收打谷机响了一天，我光脚在晒谷坝上推谷子。",
+   "content": "打谷机是脚踏的，铁皮外壳，滚筒一转，稻把往里一送，谷粒哗哗往下掉。我站在旁边递稻把，谷芒和碎叶飞得满头满脸，脖子上一片红痒。中午在田埂上吃饭，一大盆腊肉炒豆角。下午我把谷子摊薄，光着脚在上面走，谷子硌脚底板，是温的。",
+   "precision": "MONTH",
+   "start": "2006-09",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "劳累",
+    "热闹"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-032",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-033",
+   "event_id": "BIO-EVT-CH-044",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "挖破的那个红苕",
+   "summary": "一锄头把最大的红苕挖成两半，奶奶念了一路。",
+   "content": "先割藤，再顺垄挖。奶奶挖得稳，一锄一窝，红苕完整翻出来，红皮上带泥。我抢过锄头砸下去，正中间，一个比拳头还大的红苕裂成两半，白生生的断面渗着浆。奶奶「哎哟」一声，说这是最大的一窝，留着过年蒸。我把两半捧在手里一路啃，说「那我吃了就不算浪费」。生红苕是脆的，有土味。",
+   "precision": "MONTH",
+   "start": "2006-11",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 46,
+   "emotions": [
+    "闯祸",
+    "嘴硬"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-052",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-034",
+   "event_id": "BIO-EVT-CH-033",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "猪鼻子是凉的",
+   "summary": "每天喂猪，猪鼻子隔着栏杆拱我的膝盖。",
+   "content": "猪食是淘米水、剩饭、猪草一起煮的，有股酸味。我端木盆走到猪圈，两头黑猪已经挤在圈门口，鼻子拱栏杆。我敲盆喊「啰啰啰」，一倒下去，两头猪头挤头，石槽都拱歪。有一回我被挤得蹲下，猪鼻子隔着栏杆拱我膝盖，凉、湿、软。我笑着往后一屁股坐进草堆。",
+   "precision": "YEAR",
+   "start": "2006",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 50,
+   "emotions": [
+    "日常的安稳",
+    "好笑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-013",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-035",
+   "event_id": "BIO-EVT-CH-034",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "半块水果糖",
+   "summary": "跟二丫抢毽子吵起来，最后分半块糖就和好了。",
+   "content": "二丫比我大一岁，扎两个冲天炮，嗓门大。那个毽子是旧作业本剪成条扎在铜钱上做的。我们抢，纸条扯散了，都说是对方的错。她骂我「独苗苗，娇气」，我骂她「野丫头」，然后两个人背对背蹲着哭。哭了半天没意思，我摸出一颗水果糖掰成两半，她接了，含在嘴里说「明天我给你扎个新的」。",
+   "precision": "YEAR",
+   "start": "2006",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 46,
+   "emotions": [
+    "生气",
+    "和解"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-015",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-036",
+   "event_id": "BIO-EVT-CH-035",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "白骨精变成老太婆",
+   "summary": "跑到大伯家小卖部看电视，《西游记》三打白骨精。",
+   "content": "电视 21 寸，摆在柜台后面的高柜上，上面搭一块绣花布。看的时候店里坐满人，小板凳不够，小的坐门槛。信号靠屋顶天线，雪花一多，大伯的儿子就上房转杆子，屋里有人喊「有了」「又没得了」。白骨精变成老太婆的时候我真的吓到了，筷子停在半空，饭凉透了也没吃。",
+   "precision": "YEAR",
+   "start": "2006",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 52,
+   "emotions": [
+    "入迷",
+    "舍不得"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-045",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-037",
+   "event_id": "BIO-EVT-CH-046",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "煤油灯的鼻孔",
+   "summary": "停电点煤油灯写作业，第二天擤出来是黑的。",
+   "content": "那时候电不稳，一刮风下雨就停，有时停一整夜。煤油灯是玻璃的，肚子大，灯芯冒黑烟，灯罩很快积一层黑。我趴在灯下写作业，写完一页，鼻子里全是煤油味。爷爷说他们小时候连煤油灯都没有，点松明子。他从柴堆里翻出一块带油的松木点给我看，火苗红得发亮，噼啪冒油。",
+   "precision": "YEAR",
+   "start": "2007",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 46,
+   "emotions": [
+    "安静",
+    "好奇"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-010",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-038",
+   "event_id": "BIO-EVT-CH-047",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "红纸上的名字",
+   "summary": "2007年9月1日报到，我的名字被写在红纸上。",
+   "content": "那天我穿了一件新的确良白衬衫，领子硬得刮脖子。爷爷背着母亲从广东寄回来的塑料书包。梅子小学只有一栋两层的旧楼，操场是泥地。报名处一张长桌，戴眼镜的男老师问「叫啥名字」，我说「沈心沫」，声音小得他让我再说一遍。分班名单贴在教室门口，我的名字在第二行，毛笔写的。",
+   "precision": "DAY",
+   "start": "2007-09-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 88,
+   "emotions": [
+    "紧张",
+    "新鲜"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-039",
+   "event_id": "BIO-EVT-CH-048",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "王老师的蓝布外套",
+   "summary": "班主任姓王，说话慢，把我排在第二排靠墙。",
+   "content": "王老师教语文也教数学，一件蓝布外套穿一整个学期，头发在脑后挽个髻。排座位按高矮站成一排，我个子小，站在第二排靠墙。同桌是个流鼻涕的男娃，第一天就把我的橡皮掰成两半。王老师上课喜欢用教鞭点黑板，说「横平竖直，字是人的脸」。我怕她，可我喜欢她念课文的声音，会慢下来，像唱歌。",
+   "precision": "TERM",
+   "start": "2007-09",
+   "end": "2008-01",
+   "clarity": "PARTIAL",
+   "importance": 60,
+   "emotions": [
+    "敬畏",
+    "新鲜"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-040",
+   "event_id": "BIO-EVT-CH-050",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "陷入黄泥的胶鞋",
+   "summary": "雨天走四十分钟山路上学，鞋陷进泥里拔不出来。",
+   "content": "近路穿田埂、过水渠、跨村口那道石桥。雨天最难走，胶鞋踩进黄泥，拔出来「啵」一声。冬天天没亮就出门，手里拎一个小手电，光柱在雾里照不远。爷爷送到石桥就回去，说「剩下的路自己走」。有一次我鞋陷在泥里拔不出来，是后面的高年级哥哥帮我拔的，我谢了他一学期。",
+   "precision": "TERM",
+   "start": "2007-09",
+   "end": "2008-01",
+   "clarity": "CLEAR",
+   "importance": 58,
+   "emotions": [
+    "辛苦",
+    "自立"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-062",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-041",
+   "event_id": "BIO-EVT-CH-065",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "红领巾勒着脖子",
+   "summary": "入队那天念誓词忘词，红领巾结成死结。",
+   "content": "入队名额分两批，我在第一批。前一天奶奶把红领巾洗了，用搪瓷缸装热水烫平。系的时候一个五年级女生在我脖子上绕两圈，打了个结，特别紧，勒着脖子。念誓词念到「准备着」后面就卡住了，只能张嘴假念，被旁边同学看见笑了一下。回家我没敢跟奶奶说。",
+   "precision": "MONTH",
+   "start": "2008-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "紧张",
+    "自豪"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-042",
+   "event_id": "BIO-EVT-CH-063",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "像瓦片一样的作业本",
+   "summary": "雨天滑进水沟，作业本泡了水，烤干后卷成波浪。",
+   "content": "胶鞋是母亲寄回来的，大了两码，说「长得快，能穿两年」，我里面塞了两双旧袜子。梅雨天放学，几个孩子跑着回家，我跑到水渠拐弯的地方鞋底一滑，整个人侧着滑进沟里，书包先着地。作业本泡了水，字都晕开。奶奶用火烤，纸页卷成波浪。第二天老师看了看，说「重写一遍」。",
+   "precision": "TERM",
+   "start": "2008-04",
+   "end": "2008-07",
+   "clarity": "CLEAR",
+   "importance": 50,
+   "emotions": [
+    "狼狈",
+    "委屈"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-062",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-043",
+   "event_id": "BIO-EVT-CH-056",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "窗台上的搪瓷碗",
+   "summary": "冬天带饭上学，中午饭吃冷的，油凝成白花。",
+   "content": "搪瓷碗白底蓝花，缺了一小块瓷，摸上去是黑的铁。奶奶五点起来煮饭，菜是头天的剩菜，多半是酸菜炒腊肉或炒土豆。冬天到中午就凉透，油在面上凝成白花花一层。我把碗放窗台晒太阳，其实晒不热。后来学校烧开水，我就着开水把饭泡软，泡出来一股酸菜味。",
+   "precision": "TERM",
+   "start": "2007-11",
+   "end": "2008-01",
+   "clarity": "CLEAR",
+   "importance": 48,
+   "emotions": [
+    "将就",
+    "想家"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-044",
+   "event_id": "BIO-EVT-CH-053",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "后黑板上的八个字",
+   "summary": "上课吃炒黄豆被罚站，我数了一节课的笔画。",
+   "content": "同桌带了一把炒黄豆，我们在桌子底下传着吃，咔嚓声在安静教室里特别响。数学老师走下来，看见我嘴角的豆渣。罚站要面对后墙，两手贴裤缝。我站了四十分钟，盯着后黑板上「好好学习 天天向上」八个字，数了一节课的笔画。下课同桌把剩下的黄豆全塞给我，说「是我带的」，我没要。",
+   "precision": "TERM",
+   "start": "2007-10",
+   "end": "2007-12",
+   "clarity": "CLEAR",
+   "importance": 48,
+   "emotions": [
+    "羞",
+    "倔"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-045",
+   "event_id": "BIO-EVT-CH-061",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "冲进草垛",
+   "summary": "学骑二八大杠，冲进路边的干草垛，只露出两只脚。",
+   "content": "自行车是黑色的 28 寸，爷爷的宝贝，链条上永远抹着油。我够不着座，只能斜跨在三角架里半圈半圈地蹬。爷爷在后面扶着后座跑。我学会了一道非要自己骑，骑出去二十米看见前面有人，一慌忘了捏闸，直接冲进干草垛。爷爷笑得蹲在地上，说「喊你捏闸捏闸」。",
+   "precision": "RANGE",
+   "start": "2008-03",
+   "end": "2008-08",
+   "clarity": "CLEAR",
+   "importance": 56,
+   "emotions": [
+    "快活",
+    "挫败"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-036",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-046",
+   "event_id": "BIO-EVT-CH-058",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "往骨头里钻的冷",
+   "summary": "2008年凝冻，停电半个多月，水缸结了冰。",
+   "content": "先是下雨，雨在空中就变成冰，落在电线、树枝、瓦片上，一层一层加厚。电线上挂着拇指粗的冰棱，晚上「嘣」一声断一根，火花在黑里一闪。第三天就停电了，一直停到大年二十九。水缸冻住，要用火钳砸开一个洞舀水。被子是潮的，脚一整夜暖不过来。奶奶拿她的脚给我焐，焐了半天还是凉的。",
+   "precision": "RANGE",
+   "start": "2008-01",
+   "end": "2008-02",
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "冷",
+    "害怕",
+    "等待"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-047",
+   "event_id": "BIO-EVT-CH-060",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "新衣服没穿成",
+   "summary": "2008年冰灾封路，父母没回来，年初一我站在院坝坎上望。",
+   "content": "腊月二十八母亲打电话到小卖部，说车站挤得水泄不通，路也封了。那年没杀年猪，年货也办得少。除夕我坐在火铺上等，等到十一点，问奶奶「妈今天回来不」，她说「路断了，车进不来」。我把新衣服翻出来看了两遍又放回去，说「等妈回来再穿」。后来长高了，穿不下了。",
+   "precision": "MONTH",
+   "start": "2008-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 88,
+   "emotions": [
+    "失望",
+    "想念",
+    "懂事"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-048",
+   "event_id": "BIO-EVT-CH-064",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "操场上突然的安静",
+   "summary": "汶川地震默哀，我捐了攒了一个月的两块钱。",
+   "content": "那几天老师的收音机里全是灾区的消息。周一早上全校集合，国旗升到一半停住，操场上一百多个孩子低头站着。我不知道汶川在哪里，只知道很远，只知道很多娃没了学校。默哀的时候风很大，吹得旗子啪啪响。捐款箱是个纸箱，我排队把两块钱捏得发皱塞进去，手在抖。那两块钱本来想买冰袋。",
+   "precision": "DAY",
+   "start": "2008-05-19",
+   "end": "2008-05-21",
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "沉重",
+    "懵懂"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-049",
+   "event_id": "BIO-EVT-CH-068",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "烟花脚印",
+   "summary": "奥运开幕式，二十几个人挤在电视前，烟花从天上踩下来。",
+   "content": "大伯把电视搬到店门口，好让过路的人也能看。那天挤了二十几个人，有人自带板凳，有人站着。屏幕上烟花脚印从天上一个一个踩过来的时候，全场「哟」了一声，我起了一身鸡皮疙瘩。我坐在最前面仰着头，看到十二点还不困。回家路上爷爷牵着我，说「我们国家现在厉害了」。",
+   "precision": "DAY",
+   "start": "2008-08-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "自豪",
+    "兴奋"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-016"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-045",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-050",
+   "event_id": "BIO-EVT-CH-069",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "裂口的冻疮",
+   "summary": "手背冻疮裂口，碰热水像针扎。",
+   "content": "教室里没有取暖的东西，写字写到手指僵，就往口袋里塞。冻疮先是痒，后是疼，最后裂口。奶奶把萝卜切片在灶灰里烤热，贴在我手背上，烫得我直抽气。最严重的时候握不住笔，作业写得歪歪扭扭，老师问「手怎么了」，我把手缩到桌子底下。那时候我特别怕伸手。",
+   "precision": "TERM",
+   "start": "2008-12",
+   "end": "2009-01",
+   "clarity": "CLEAR",
+   "importance": 52,
+   "emotions": [
+    "难受",
+    "自卑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-051",
+   "event_id": "BIO-EVT-CH-054",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "火塘上的谷子",
+   "summary": "爷爷用谷子教我数数，数到一百就用苞谷秆扎捆。",
+   "content": "火铺上铺旧棉絮，火塘里的柴烧得通红。爷爷抓一把谷子撒在棉絮上，让我一颗一颗数，数错了重来。十颗一堆，十堆一排，教「十、二十、三十」。我数到五十九就往六十上错，他不催，只说「慢慢数」。后来我用苞谷秆折成一样长，十根扎一捆，学会了以后帮奶奶数鸡蛋，数得又快又得意。",
+   "precision": "TERM",
+   "start": "2007-10",
+   "end": "2007-12",
+   "clarity": "CLEAR",
+   "importance": 56,
+   "emotions": [
+    "专注",
+    "被耐心对待"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-012",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-052",
+   "event_id": "BIO-EVT-CH-052",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "三点水，三滴",
+   "summary": "奶奶用粉笔在木板上教我写「沈心沫」，我写成四个点。",
+   "content": "奶奶只念过两年书，会写的字不多，可「沈心沫」三个字是特意练过的。她从灶房找出一截粉笔，在一条洗衣服的旧木板上写，一笔一划，写一个念一个。我趴在旁边描，把「沫」的三点水写成四个点。她拿手指点了点，说「三点水，三滴，多一滴就漏了」。那条木板后来还在灶房后头，字迹被水冲淡了。",
+   "precision": "TERM",
+   "start": "2007-09",
+   "end": "2008-01",
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "温暖",
+    "被寄望"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-010",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-053",
+   "event_id": "BIO-EVT-CH-057",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "老槐树后面",
+   "summary": "第一次用普通话念课文被笑，我躲在树后念了十几遍。",
+   "content": "在家里全讲土家话和德江话，上学才学着说普通话。老师让我朗读，我站起来，「吃饭」念成「ci fan」，「老师」念成「lao si」。后排的男娃笑出声，还学我。我站着不说话，眼泪在眼眶里打转。老师说「笑啥子，哪个不是从不会到会」。下课我躲在老槐树后头，把那段课文念了十几遍，第二天自己举手要念。",
+   "precision": "TERM",
+   "start": "2007-11",
+   "end": "2008-01",
+   "clarity": "CLEAR",
+   "importance": 58,
+   "emotions": [
+    "羞耻",
+    "倔强"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-054",
+   "event_id": "BIO-EVT-CH-062",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "掉进柴堆缝的牙",
+   "summary": "第一颗牙啃苞谷时掉了，我扔上房顶没扔上去。",
+   "content": "那颗牙松了半个月，我天天用舌头顶。晚饭啃煮苞谷，一口下去牙就掉了，混在苞谷渣里找了半天。奶奶说下牙要扔上屋顶，新牙才长得正。我站在院坝里背对着房往身后一抛，牙太小，没扔上去，落在柴堆上。我哭着说新牙会长歪，奶奶又陪我找了半天，说「扔上去的是个意思」。",
+   "precision": "TERM",
+   "start": "2008-03",
+   "end": "2008-06",
+   "clarity": "CLEAR",
+   "importance": 46,
+   "emotions": [
+    "认真",
+    "失落"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-015",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-055",
+   "event_id": "BIO-EVT-CH-070",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "火铺上的洋芋",
+   "summary": "冬夜围着火铺烤火，爷爷讲他修路的事，我听着听着睡着了。",
+   "content": "火铺是木头的，离地半尺，上头铺棉絮和旧毯子。火塘里烧柴，火苗舔着吊在上头的铁壶。奶奶把洋芋埋进火灰，烤熟了扒出来，拍掉灰，掰开，撒一点盐。爷爷的旱烟袋吧嗒吧嗒，讲他十八岁去修公路，讲在哪个垭口背过石头。我缩在奶奶的棉被里，火光一晃一晃，讲到一半就睡着了。",
+   "precision": "TERM",
+   "start": "2008-12",
+   "end": "2009-02",
+   "clarity": "CLEAR",
+   "importance": 60,
+   "emotions": [
+    "安稳",
+    "困倦"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-012",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-056",
+   "event_id": "BIO-EVT-CH-066",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "浑黄的水",
+   "summary": "暴雨后山洪下来，河面一夜宽了一倍，水撞石头翻白沫。",
+   "content": "那雨下了整整一夜，屋顶的瓦被砸得像撒豆子。第二天沟里全是浑黄的水，冲下来树枝、苞谷秆、一只淹死的鸡。河面比平时宽了一倍，桥墩被淹了一半。村里人都到坎上看，有人拿竹竿捞漂下来的柴。爷爷抱着我，说「水大莫近」。我看着水面上一起一伏的东西，问「要是人在里头咋办」，他半天没说话。",
+   "precision": "RANGE",
+   "start": "2008-06",
+   "end": "2008-08",
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "震撼",
+    "怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-048",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-057",
+   "event_id": "BIO-EVT-CH-067",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "把云看成老太太",
+   "summary": "暑假放牛，我躺在草里看云，把云看成各种东西。",
+   "content": "早上把牛赶到后山坡，牛自己找草吃，我找个阴凉地方坐着。草很深，躺下去能把自己埋住，只看见天。云从山这头走到那头，一会儿像狗，一会儿像老太太。我带一本从表哥那儿借的旧连环画，看两页就去看牛在不在。一个暑假下来，脸上脱了一层皮。",
+   "precision": "RANGE",
+   "start": "2008-07",
+   "end": "2008-08",
+   "clarity": "CLEAR",
+   "importance": 52,
+   "emotions": [
+    "懒散",
+    "自由"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-037",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-058",
+   "event_id": "BIO-EVT-CH-072",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "鬼画符",
+   "summary": "寒假作业拖到最后两天，在火铺上赶，字都飞起来。",
+   "content": "打开学还有两天，奶奶翻我的书包，把作业本拿出来一数，还剩三十几页。我趴在火铺上写，一只手写字一只手烤火。数学应用题不认识的字就空着。奶奶说「你妈回来要打你」，我写得更快，字都飞起来。开学交上去，老师翻两页说「前头认真，后头像鬼画符」。最后两页我抄了同学的。",
+   "precision": "MONTH",
+   "start": "2009-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 42,
+   "emotions": [
+    "着急",
+    "心虚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-012",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-059",
+   "event_id": "BIO-EVT-CH-074",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "蹲下捡石头",
+   "summary": "又被狗追，我想起爷爷的话，蹲下抓了把泥巴，狗退了。",
+   "content": "那条狗没拴，看见人就叫着扑。我跑，鞋掉了一只，脚踩在碎石上生疼。跑到田埂上我想起爷爷说过「狗追你莫跑，蹲下捡石头」，就停下来蹲下，手往地上抓，抓了一把泥巴。狗在两步远的地方刹住，叫了两声，退了。我举着那把泥巴站了很久，腿在抖。那是我最早觉得自己「有办法」的一次。",
+   "precision": "TERM",
+   "start": "2009-04",
+   "end": "2009-05",
+   "clarity": "CLEAR",
+   "importance": 56,
+   "emotions": [
+    "恐惧",
+    "机灵"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-025",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-060",
+   "event_id": "BIO-EVT-CH-071",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "米汤贴的奖状",
+   "summary": "第一张奖状是奶奶用米汤贴在堂屋墙上的。",
+   "content": "奖状红底金字，纸很薄，边上印稻穗。我一路捏着回家，怕折。奶奶不识字，让我一个字一个字念给她听。她去灶房舀了一点米汤，用手指抹在奖状背面，贴在毛主席像旁边，用手掌拍平，退后两步看，说「正了」。后来那面墙贴了九张，从下往上贴，贴到我小学毕业。",
+   "precision": "TERM",
+   "start": "2009-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "骄傲",
+    "被认可"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-010",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-061",
+   "event_id": "BIO-EVT-CH-073",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "那个纸箱的味道",
+   "summary": "母亲寄回的包裹，樟脑丸、塑料和糖混在一起。",
+   "content": "包裹是大伯用三轮车从镇上拉回来的，胶带缠了好几圈，上面用圆珠笔写着我的名字。拆开有一股樟脑丸和塑料的味道。两件外套、一双白球鞋、一袋大白兔、一包没见过的饼干，最底下压着一封信，字写得很大，错别字不少。奶奶不识字，让我念，我念到「妈妈想你」就低了声音，她就把糖塞给我。",
+   "precision": "MONTH",
+   "start": "2009-03",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "欢喜",
+    "想念"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-045",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-062",
+   "event_id": "BIO-EVT-CH-075",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "跑调的生日歌",
+   "summary": "八岁生日，父母在电话里唱生日歌，唱到一半我哭了。",
+   "content": "奶奶照样煮荷包蛋，还蒸了一碗米饭，上面卧一个蛋。晚上八点父母打电话到小卖部，大伯来喊我。父亲先说了几句「好好学习」，母亲接过电话唱「祝你生日快乐」，唱到一半跑调，父亲在旁边笑。我把听筒贴在耳朵上，眼泪掉在柜台上，问「你们明年回来不」。她说「回，一定回」。",
+   "precision": "MONTH",
+   "start": "2009-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "酸楚",
+    "温暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-063",
+   "event_id": "BIO-EVT-CH-081",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "银灰色的复读机",
+   "summary": "父母带回一台复读机，说学英语用，我抱着睡着。",
+   "content": "这次我认得母亲了，跑出去抱着她的腿不放。她瘦，头发烫过，穿黑羽绒服，身上还是那股甜得发腻的香水味。复读机是银灰色的，两个磁带盒，一本英语磁带。放磁带要先按两个键，磁带转起来「咔」一声。我把它放在枕头边，听着听着就睡着了。后来磁带被听出「滋啦滋啦」的杂音。",
+   "precision": "MONTH",
+   "start": "2010-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "欢喜",
+    "珍惜"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-064",
+   "event_id": "BIO-EVT-CH-082",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "那件红羽绒服",
+   "summary": "腊月二十八赶场买新衣，我挑了件红羽绒服，帽子上一圈假毛。",
+   "content": "年前的场最挤，卖衣服的摊子从街头排到街尾，塑料布棚被风掀得啪啪响。母亲一件一件往我身上比，我自己挑了件红的，帽子上有假毛。她还价还了十分钟，从一百二砍到八十五，摊主说「亏本了」，她拉着我就走，摊主又喊「回来回来」。那件衣服我穿了三年，袖子短了接一截，帽子上的毛掉光了，我还留着。",
+   "precision": "MONTH",
+   "start": "2010-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "高兴",
+    "被宠爱"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3-10KM",
+   "place_id": "BIO-PLC-067",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-065",
+   "event_id": "BIO-EVT-CH-085",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "汤泡三碗饭",
+   "summary": "父亲在佛山学的酸菜鱼，我拿汤泡了三碗饭。",
+   "content": "鱼是镇上买的草鱼，三斤多，父亲在灶房忙了一下午。酸菜是奶奶坛子里的，泡椒自家泡的。鱼片切得厚，下锅一滚就卷起来，汤是酸辣的，上面浮一层红油。我拿汤泡饭，吃了三碗，辣得鼻尖冒汗。他问「好吃不」，我一边吃一边点头。后来很多年，酸菜鱼都是我最爱吃的一道菜。",
+   "precision": "DAY",
+   "start": "2010-02-13",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "满足",
+    "温暖"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-066",
+   "event_id": "BIO-EVT-CH-088",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "父亲脖子上的汗",
+   "summary": "初二回外婆家，我走不动，父亲背我翻坳。",
+   "content": "年礼是两瓶酒、两斤白糖、一块腊肉、一包糖食，用红纸包着。翻坳那段路是石头台阶，被踩得发亮。我穿新鞋，走了一半脚后跟磨破。父亲把年礼换到一只手上，蹲下来让我趴到背上。他脖子后面全是汗，衣服湿了一块。那是我很少有的、跟他贴得那么近的记忆。",
+   "precision": "DAY",
+   "start": "2010-02-15",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "累",
+    "被疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-057",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-067",
+   "event_id": "BIO-EVT-CH-083",
+   "memory_type": "TRANSMITTED",
+   "domain": "life_history.childhood",
+   "title": "哭嫁歌",
+   "summary": "外婆在火塘边哼哭嫁歌，说她十三岁就会唱。",
+   "content": "外婆家的火塘比我家深，上头吊一口黑铁锅。她一边烤火一边哼，调子拖得长长的，中间夹着抽气的声音。我问是什么歌，她说「哭嫁歌，姑娘出门要唱的」，说她嫁过来那天唱了半夜。我让她教，教了两句我学不像，笑得她直拍腿。外公在旁边说「现在哪个还唱这个」。",
+   "precision": "MONTH",
+   "start": "2010-02",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "好奇",
+    "温柔"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-006",
+    "BIO-PER-FAM-005"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-058",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-068",
+   "event_id": "BIO-EVT-CH-079",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "半页作文",
+   "summary": "写《我的妈妈》，我写「我妈妈在广东，一年回来一次」。",
+   "content": "老师发方格本，说「写你熟悉的人」。我咬着笔杆，脑子里全是母亲的脸，可一句都写不出来。写了撕，撕了写，最后交了半页：「我妈妈在广东打工，一年回来一次。她给我买了一件红衣服。我很想她。」老师批了「真情」两个字，还念给全班听。念的时候我低着头，指甲抠着桌角的木刺。",
+   "precision": "TERM",
+   "start": "2009-10",
+   "end": "2009-12",
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "难过",
+    "被看见"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-069",
+   "event_id": "BIO-EVT-CH-076",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "躲到河湾另一头",
+   "summary": "在河里洗澡被奶奶拿竹竿赶，第二天我又去了。",
+   "content": "夏天的河是全村孩子的乐园。我在齐腰深的地方站着，男孩在上游扎猛子。奶奶听人说「沈家那个女娃在河里」，抄起竹竿就来，一边走一边骂「淹死你」。我赤脚跑，被她揪着耳朵拎回家。到家她又烧姜汤逼我喝，说喝了不感冒。第二天我又去了，只是躲到河湾另一头。",
+   "precision": "RANGE",
+   "start": "2009-07",
+   "end": "2009-08",
+   "clarity": "CLEAR",
+   "importance": 56,
+   "emotions": [
+    "怕",
+    "自在"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-050",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-070",
+   "event_id": "BIO-EVT-CH-094",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "数不清的窗户",
+   "summary": "跟幺叔去德江县城，第一次看见七层的楼，仰头数了三遍。",
+   "content": "路是盘山路，弯多，我坐摩托后座抱着幺叔的腰，风把眼睛吹得睁不开。进县城我愣住了：柏油路，两边都是楼。我仰着头数窗户，数到第三遍还是数不清。幺叔说「那是宾馆」。我第一次坐电梯，门一关我吓了一跳，以为要出事，出来说「头有点晕」。",
+   "precision": "MONTH",
+   "start": "2010-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "震撼",
+    "兴奋"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-020"
+   ],
+   "decay_band": "10-40KM",
+   "place_id": "BIO-PLC-082",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-071",
+   "event_id": "BIO-EVT-CH-095",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "两勺辣椒",
+   "summary": "在县城吃牛肉粉，自己加两勺辣椒，辣得喝了两瓶水。",
+   "content": "粉店在车站旁边，一口大锅从早煮到晚，汤是牛骨熬的，上面浮一层油。我学幺叔的样子加辣椒，加了两勺，辣得说不出话，眼泪汪汪。他笑我「逞能」，又叫了一瓶水。我还是把粉吃完了，连汤都喝了。回家路上坐在摩托后座打了个饱嗝。",
+   "precision": "MONTH",
+   "start": "2010-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 55,
+   "emotions": [
+    "馋",
+    "辣"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-020"
+   ],
+   "decay_band": "10-40KM",
+   "place_id": "BIO-PLC-082",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-072",
+   "event_id": "BIO-EVT-CH-096",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "挡风玻璃上的「广东」",
+   "summary": "在县车站看见写着「广东」的大巴，幺叔说我爸坐两天两夜。",
+   "content": "车站里停着几辆大巴，挡风玻璃上用白字写着终点：贵阳、铜仁、广东。我站在写着「广东」那辆车前面看了很久，车厢里有人躺在上铺睡觉，脚上盖着报纸。幺叔说「你爸坐的就是这种，两天两夜」。我问「坐两天两夜屁股不疼」，他笑了，说「疼，可省下的钱给你买衣服」。回家我在本子上写了一句「爸爸坐两天的车」。",
+   "precision": "MONTH",
+   "start": "2010-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "酸",
+    "懂事"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-020"
+   ],
+   "decay_band": "10-40KM",
+   "place_id": "BIO-PLC-083",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-073",
+   "event_id": "BIO-EVT-CH-089",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "井底舀水",
+   "summary": "2010年大旱，爷爷下井舀水，我在井口拉绳。",
+   "content": "一整个春天没下一场透雨，坡上的麦子黄得像被火燎过。水井平时水面离井口两三米，那年落到只剩一汪。爷爷腰上绑绳子下到井里，一瓢一瓢舀，我在井口拉绳，把桶提上来倒进大盆。一天三四趟，够人和猪喝，菜地顾不上。奶奶把洗菜水留着洗碗，洗碗水再喂猪。我在井口提水提得胳膊酸，不敢喊累，因为井里的人更累。",
+   "precision": "RANGE",
+   "start": "2010-03",
+   "end": "2010-04",
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "焦灼",
+    "懂事"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-023",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-074",
+   "event_id": "BIO-EVT-CH-090",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "「滋」一声就没了",
+   "summary": "旱天奶奶把洗脸水攒着浇菜，水浇下去一声就没了。",
+   "content": "菜地里的白菜蔫得贴在地上，辣椒苗卷着叶。奶奶每天傍晚挑一担水去浇，水是洗脸水、洗菜水、洗衣服最后一遍的水，攒在木盆里。我提小桶跟着去，浇在最干的几窝。水浇下去「滋」一声就渗没了，土还是干。奶奶蹲在地边看了一会儿，说「今年要缺菜吃了」。那年冬天家里吃了整冬的萝卜和干酸菜。",
+   "precision": "MONTH",
+   "start": "2010-04",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 50,
+   "emotions": [
+    "无力",
+    "心疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-021",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-075",
+   "event_id": "BIO-EVT-CH-102",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "赤一只脚跳完",
+   "summary": "六一上台跳舞，鞋掉了，我赤着一只脚跳完，忘了谢幕。",
+   "content": "排练了两周，每天放学后在操场上练半个钟头。裙子是音乐老师拿一块红布改的，腰上缝了一圈黄亮片，扎皮肤。演出那天在水泥台子上，下面全是家长和同学，灯光是两盏白炽灯。跳到一半鞋掉了，我硬是赤着一只脚跳完。音乐停了，我站着不动，被老师在后头推了一把才想起鞠躬。下台我哭了一场，其实大家都说跳得好。",
+   "precision": "DAY",
+   "start": "2011-06-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 66,
+   "emotions": [
+    "紧张",
+    "丢脸",
+    "得意"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-076",
+   "event_id": "BIO-EVT-CH-104",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "卡住的脸",
+   "summary": "第一次视频通话，母亲的脸卡在屏幕上一动不动。",
+   "content": "大伯家装了村里第一条宽带，配一台旧电脑，摄像头单独买的。母亲那头在佛山的出租屋，背景是一块塑料布，光很差。屏幕上的脸被卡成一块一块，声音慢半拍。我对着麦克风喊「妈」，她说「胖了」，我说「没有」。聊了十几分钟网断了，画面停在母亲笑到一半的样子。我伸手去摸，摸到的是冰凉的屏幕。",
+   "precision": "MONTH",
+   "start": "2011-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "惊喜",
+    "酸楚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-016"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-045",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-077",
+   "event_id": "BIO-EVT-CH-105",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "我把所有灯都开了",
+   "summary": "奶奶胆结石发作被送去卫生院，我一个人在家把所有灯开着。",
+   "content": "奶奶疼起来脸是白的，嘴唇发青，蜷成一团，说「像有人拿刀子绞」。爷爷去喊幺叔，摩托送人去镇卫生院。我一个人留在家，把堂屋、灶房、厨房的灯全开了，坐在门槛上等。天快亮爷爷回来拿东西，我问「奶奶会不会死」，他说「咋个说话，胆结石，割了就好」。那五天我每天数日子。",
+   "precision": "MONTH",
+   "start": "2011-11",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "恐惧",
+    "懂事"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-078",
+   "event_id": "BIO-EVT-CH-106",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "一桶鸡蛋汤",
+   "summary": "奶奶住院，我提一桶鸡蛋汤走一个钟头去卫生院。",
+   "content": "汤是爷爷煮的，两个蛋，一点猪油和葱花。保温桶是旧的，盖子拧不严，我用毛巾裹着。从大顶组到镇上走四十分钟，我走了有一个钟头，怕洒，一步一停。到医院奶奶靠在床头，看见我就哭了，说「哪个喊你来的」。我倒汤给她，她喝了半碗，说「咸了」。我在病房坐了一下午，看护士换药。",
+   "precision": "MONTH",
+   "start": "2011-11",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "心疼",
+    "被需要"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "3-10KM",
+   "place_id": "BIO-PLC-069",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-079",
+   "event_id": "BIO-EVT-CH-107",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "针在头发里蹭一下",
+   "summary": "奶奶给我缝棉袄，针脚密得像芝麻。",
+   "content": "棉袄面是旧的，里子是新蓝布。旧棉花弹松了，一层一层铺。奶奶晚上在灯下缝，针在头发里蹭一下再扎下去，一针一针，针脚密得看不清。我坐在旁边写作业，时不时把手伸进去试厚薄。缝完她把棉袄抖开让我试，袖子长一截，她说「长点好，明年还能穿」。那件棉袄我穿了两个冬天，袖口磨破了，她再补。",
+   "precision": "MONTH",
+   "start": "2011-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "暖",
+    "被疼"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-080",
+   "event_id": "BIO-EVT-CH-108",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "皱得像抹布的五块钱",
+   "summary": "外婆走的时候塞给我五块钱，说莫跟奶奶讲。",
+   "content": "外婆来住了四天，每天晚上跟我挤一张床，讲田家坳的事。走的那天早上，她在院坝坎上把我拉到一边，从内衣口袋里摸出五块钱，皱得像块抹布，塞进我手心，说「莫跟你奶奶讲，自己买本子」。我把钱压在书里，买了两个作业本一支圆珠笔，剩下的攒着。外婆的钱都是这样来的：皱的、热的、藏在贴身的口袋里。",
+   "precision": "MONTH",
+   "start": "2011-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "暖",
+    "偷偷的高兴"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-006"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-081",
+   "event_id": "BIO-EVT-CH-112",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "歪了一笔的春联",
+   "summary": "父亲自己写春联，写到「寿」字拖长了，还是贴上了。",
+   "content": "红纸两毛钱一张，裁成三条。父亲毛笔字不好，写「天增岁月人增寿」，写到「寿」字最后一笔拖得太长，爷爷在旁边说「歪了」。他说「歪就歪，是自己写的」，重写一张。我磨墨，墨汁溅到袖子上。贴对联用米汤，贴完爷爷退到院坝中间看，说「右边高了」，父亲踩凳子上去挪。那副对联贴到初三才撕。",
+   "precision": "DAY",
+   "start": "2012-01-22",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "郑重",
+    "好笑"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-010",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-082",
+   "event_id": "BIO-EVT-CH-111",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "比隔壁早一天",
+   "summary": "我们家腊月二十八就过年，爷爷说是祖上要出征。",
+   "content": "土家族过赶年，比别家早一天。爷爷说祖上那年要出征，等不到三十，就提前一天把年过了，后来成了规矩。那天照样祭祖：堂屋方桌上摆一块腊肉、一碗饭、一杯酒，点三炷香，爷爷磕头，嘴里念祖先的名字，念得很慢。饭桌上有坨子肉、酸菜、糍粑。吃完饭把门关早，说是「守年」。隔壁汉族人家还在忙，我们家已经吃完了。",
+   "precision": "DAY",
+   "start": "2012-01-21",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 74,
+   "emotions": [
+    "庄重",
+    "好奇"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-083",
+   "event_id": "BIO-EVT-CH-110",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "同手同脚",
+   "summary": "正月里看摆手舞，我跟着摆，摆得同手同脚。",
+   "content": "锣鼓一响，几十个人围成圈，摆手、屈膝、转身。领舞的是村里七十多岁的老汉，头上缠青布。我挤在圈子外头跟着摆，人家出左脚我出右脚，被旁边大人笑。奶奶说「摆手要顺，左摆左，右摆右」。我学了半年还是不会转身。可那个锣鼓声一响，我心里就热。",
+   "precision": "MONTH",
+   "start": "2012-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "热闹",
+    "笨拙"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-025",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-084",
+   "event_id": "BIO-EVT-CH-113",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "月亮光光",
+   "summary": "外婆教我念「月亮光光，照到田家坳」，我三天就会了。",
+   "content": "外婆不识字，会念的童谣却很多。晚上躺在床上，她拍着我的背念：「月亮光光，照到田家坳，田家坳的狗儿叫，婆婆开门笑。」我跟着念，把「坳」念成「凹」，她纠正三遍。三天我就整首背下来，还自己编了两句：「小沫吃饭，婆婆洗碗。」外婆笑得喘不上气。这首童谣我现在还能一字不落背出来。",
+   "precision": "MONTH",
+   "start": "2012-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "温柔",
+    "依恋"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-006"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-085",
+   "event_id": "BIO-EVT-CH-100",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "我们组第一辆摩托",
+   "summary": "幺叔买回红色摩托，半个组的人围着看到天黑。",
+   "content": "嘉陵牌，红色油箱，后座绑一块红布，车把上挂着塑料袋。幺叔从镇上骑回来，还没到村口狗就叫了。人陆陆续续往院坝聚，有人摸油箱，有人按喇叭，有人问多少钱。价钱一说，人群里「啧啧」一片。爷爷蹲在边上抽烟，一句话没说。晚上幺叔非要载我兜一圈，我坐在后座，风把头发全吹到后面，觉得自己在飞。",
+   "precision": "MONTH",
+   "start": "2011-04",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 58,
+   "emotions": [
+    "稀罕",
+    "兴奋"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-020"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-002",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-086",
+   "event_id": "BIO-EVT-CH-116",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "挖断的那根天麻",
+   "summary": "跟外公上山挖天麻，我只挖到一根还挖断了，外婆炖了鸡。",
+   "content": "天麻长在阴湿的林子里，叶子发暗，茎秆带紫斑。外公眼尖，一找一个准，锄头下去挖出一窝。我跟在后面，学了半天只挖到一根小的，还挖断了。晒干拿到镇上收购点，我那根太小，收购的人笑着说「留着自己吃」。外婆还是给我六块钱，说「你出了力」，把那根断的天麻切片炖了鸡，汤微苦，我喝了三碗。",
+   "precision": "MONTH",
+   "start": "2012-07",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 54,
+   "emotions": [
+    "新奇",
+    "被肯定"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-006",
+    "BIO-PER-FAM-005"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-057",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-087",
+   "event_id": "BIO-EVT-CH-118",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "下巴上的疤",
+   "summary": "爬李子树摔下来，下巴缝了两针，笑起来有点歪。",
+   "content": "那棵李子树几十年了，主干歪，结的李子青里透红，酸得很。我爬到第二个杈上够最上面那串，脚下一根枯枝「咔」地断了。我摔在树下石头上，下巴先着地，血立刻流到脖子里。奶奶听见声音跑出来，用手巾按住，背起我就往村卫生室跑。缝针的时候我咬着毛巾，能感觉到线在皮里穿，一针一针。",
+   "precision": "MONTH",
+   "start": "2012-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "剧痛",
+    "后怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-019",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-088",
+   "event_id": "BIO-EVT-CH-119",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "地在抖，风是热的",
+   "summary": "跟大姑父的货车去铜仁，第一次看见真火车。",
+   "content": "货车是蓝色的，副驾上铺一张旧报纸，我一路趴着车窗看。到铜仁已是下午，货场在火车站附近。我远远看见铁轨上停着一列绿皮车，比电视里看见的长得多，一眼看不到尾。我站在围栏外数车厢，数到十几就乱了。一列货车过去的时候，整个地面都在抖，风把我头发吹起来。大姑父说「等你长大了，坐这个去外地」。",
+   "precision": "MONTH",
+   "start": "2012-08",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "震撼",
+    "向往"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-019"
+   ],
+   "decay_band": "40-150KM",
+   "place_id": "BIO-PLC-091",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-089",
+   "event_id": "BIO-EVT-CH-120",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "黑板上的三个字",
+   "summary": "六年级开学，班主任在黑板写「小升初」，说考不上就回家放牛。",
+   "content": "换了班主任，姓陈，嗓门大，教数学。开学第一节课没上新课，在黑板正中写了「小升初」三个大字，说「你们这一届，考不上初中就回家放牛」。教室里没人笑。从那天起每天下午多一节课，星期六上午也补。我的座位调到第三排中间，同桌换成班里成绩最好的女生。那天放学回家，我第一次主动把作业拿出来写。",
+   "precision": "TERM",
+   "start": "2012-09",
+   "end": "2013-01",
+   "clarity": "CLEAR",
+   "importance": 62,
+   "emotions": [
+    "紧张",
+    "被推着走"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-090",
+   "event_id": "BIO-EVT-CH-123",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "两只鸡腿",
+   "summary": "奶奶把两只鸡腿都夹给堂弟，我把碗放下说「我不饿」。",
+   "content": "堂弟比我小两岁，瘦，来家里总被奶奶塞吃的。那天炖了一只鸡，奶奶把两只鸡腿都夹到他碗里，说「男娃长得快」。我看着自己碗里的鸡脖子，把筷子放下了，说「我不饿」。她喊了两声我没应，回屋躺着看房梁。过了一个钟头，奶奶端一碗鸡汤进来，放在床头，什么也没说就出去。那碗汤我最后还是喝了，喝的时候有点想哭。",
+   "precision": "MONTH",
+   "start": "2012-10",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 70,
+   "emotions": [
+    "委屈",
+    "嫉妒",
+    "后悔"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-032"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-091",
+   "event_id": "BIO-EVT-CH-124",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "一句一句地骂",
+   "summary": "打碎四只碗，爷爷一句一句地数落，比吼还难受。",
+   "content": "那摞碗是过年新买的，四只，叠在一起有点滑。我从灶房往堂屋端，脚在门槛上一绊，整摞摔在石头地上。爷爷从火铺上站起来，声音一下高了，说「四只碗！你晓得多少钱一只不」。我站在碎片中间不敢动，眼泪在眼眶里。奶奶一边扫一边说「碎了就碎了」。爷爷还在念，念到睡觉。爷爷骂人不是吼，是一句一句地说，比吼还难受。",
+   "precision": "MONTH",
+   "start": "2012-11",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 60,
+   "emotions": [
+    "害怕",
+    "内疚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-092",
+   "event_id": "BIO-EVT-CH-125",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "一毛钱一包",
+   "summary": "攒两个月零花钱买辣条和冰袋，蹲在路边吃完。",
+   "content": "零花钱靠帮奶奶卖鸡蛋，一个鸡蛋赚一毛，攒了两个月，六块多。辣条一毛一包，冰袋两毛一袋。我买了五包，撕开一人一根，辣得直吸气，再咬一口冰袋。吃完手上全是油和辣椒，就在衣服上擦。回家奶奶闻见味，说「又吃那些脏东西」，我狡辩说「是同学请的」。现在我能吃一整包不眨眼，可再没有那种香了。",
+   "precision": "MONTH",
+   "start": "2012-11",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 46,
+   "emotions": [
+    "满足",
+    "心虚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-045",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-093",
+   "event_id": "BIO-EVT-CH-127",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "光柱里的灰尘",
+   "summary": "村里放露天电影，放映机的光柱里全是灰尘在飞。",
+   "content": "幕布是两块白布拼的，绑在两根竹竿上。放映员从镇上骑摩托来，带一台老放映机，机器一开嗡嗡响，光柱穿过空气里的灰尘。放的是一部打仗的老片，枪声一响，晒谷坝上的娃都叫。我坐第二排，脚边放着奶奶塞的烤洋芋。放到一半胶片断了，放映员拿胶带接，全场等几分钟，有人喊「快点」。看完脚都冻麻了。",
+   "precision": "MONTH",
+   "start": "2012-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 56,
+   "emotions": [
+    "新奇",
+    "冷"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-015",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-094",
+   "event_id": "BIO-EVT-CH-129",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "烫醒三次",
+   "summary": "奶奶灌的热水袋，半夜烫得我伸脚又缩脚。",
+   "content": "热水袋是红色橡胶的，灌满开水，拧紧塞子，外面裹一层旧毛巾。奶奶说「脚暖了全身都暖」。头一晚我被烫醒三次，脚一碰就缩回来。后来我把热水袋推到被子中间，人也往下缩，抱着睡。第二天早上水凉了，我又不想出被窝。那个热水袋用了好多年，后来补过一次，补丁是自行车内胎。",
+   "precision": "MONTH",
+   "start": "2013-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 46,
+   "emotions": [
+    "暖",
+    "烦"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-095",
+   "event_id": "BIO-EVT-CH-130",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "数学一百",
+   "summary": "六年级期末考了全年级第一，数学满分，手心全是汗。",
+   "content": "考前一天我复习到十点。数学卷最后一道应用题我做了两遍，验算时发现第一次错了。成绩出来那天，陈老师从高到低念名字，念到「沈心沫，语文九十一，数学一百」，班上安静了一下，然后有人鼓掌。我低着头，手心全是汗，把卷子捏出印子。回家路上我一直在想怎么跟奶奶说，走到院坝才想起来要跳一下。",
+   "precision": "TERM",
+   "start": "2013-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "紧张",
+    "狂喜"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-096",
+   "event_id": "BIO-EVT-CH-132",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "擦得能照出人影",
+   "summary": "父母带回一台旧平板，我抱着睡了一夜。",
+   "content": "那年他们回来得早，腊月二十五就到。行李里有一台七寸平板，白色边框，屏幕上有指纹印。母亲说「厂里同事不要了，便宜收的」。我把屏幕擦得能照出人影，下了几首歌。母亲教我怎么连小卖部的 wifi，连上了，屏幕跳出微信的图标。那台平板后来成了我跟她联系的主要方式。那是我拥有过最贵的东西。",
+   "precision": "MONTH",
+   "start": "2013-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "雀跃",
+    "珍惜"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-002",
+    "BIO-PER-FAM-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-097",
+   "event_id": "BIO-EVT-CH-133",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "举不动的木槌",
+   "summary": "打糍粑第一次举木槌，举了三下就砸不动，父亲说「女娃家」。",
+   "content": "木槌是硬木的，比我胳膊还粗。父亲举起来砸，一下一下，节奏稳。我非要试，他把槌交给我。我举起来，第一下砸偏，第二下砸在碓沿上，第三下就没力气，槌头垂下来。父亲接过槌说「女娃家」。这三个字我不高兴，可手上确实没劲。我在旁边翻糯米，趁热揪一小团塞进嘴里。",
+   "precision": "MONTH",
+   "start": "2013-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 52,
+   "emotions": [
+    "不服",
+    "高兴"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-015",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-098",
+   "event_id": "BIO-EVT-CH-134",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "按着猪尾巴",
+   "summary": "最后一年杀年猪，我不再躲，帮忙按猪尾巴，一手血。",
+   "content": "何五叔照例来杀猪，天没亮就烧上开水。我站在旁边看，不再躲到奶奶身后，还伸手去按猪尾巴。猪挣扎的时候尾巴甩得我一手血，我也没松手。放完血，何五叔说「这女娃胆子大」。晚上杀猪饭有回锅肉、血豆腐、炒猪肝，我吃了两碗。五岁那年我躲在奶奶身后，十二岁那年我按着猪尾巴。",
+   "precision": "MONTH",
+   "start": "2013-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "勇敢",
+    "有点难过"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-053"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-099",
+   "event_id": "BIO-EVT-CH-137",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "一个人等月亮",
+   "summary": "元宵夜父母已返工，我蹲在老核桃树下看月亮升上来。",
+   "content": "父母正月初八就走了，走的时候母亲在院坝坎上抱了我一下，说「好好读书」。元宵那天村里没办龙灯，家家门口挂一个红灯笼。我吃过汤圆，一个人走到村口，蹲在老核桃树下。天没黑透，月亮从山背后慢慢上来，白白的。我数着月亮从树杈间往上爬，想到去年元宵他们还在家，眼泪就下来了，又赶紧抹掉。",
+   "precision": "DAY",
+   "start": "2013-02-24",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "孤独",
+    "想念"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-026",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-100",
+   "event_id": "BIO-EVT-CH-135",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "挤一张床说悄悄话",
+   "summary": "跟同岁的表姐挤一张床，说到两点钟。",
+   "content": "表姐田心兰比我大五个月，长得像她妈，说话快。我们挤在偏屋小床上，被子不够宽，就侧着睡。她讲镇上初中的事，讲她们班的男生，讲她偷偷喜欢的那个。我听着，也讲自己的事：数学考了满分，想考县一中。她说「你肯定行，你从小就聪明」。外婆在门外喊「还不睡」，我们才闭眼。",
+   "precision": "MONTH",
+   "start": "2013-02",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "亲密",
+    "憧憬"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-046"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-057",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-101",
+   "event_id": "BIO-EVT-CH-138",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "比电视里的风景好看",
+   "summary": "油菜花开的时候，我坐在田埂上写作业，写了一篇作文。",
+   "content": "那年油菜花开得特别齐，从山脚铺到对面坡，黄得刺眼。我放学不回家，坐在田埂上把作业写完，风一吹，花粉扑在脸上。蜜蜂在花里钻，嗡嗡的。我写过一篇作文叫《油菜花》，写「我们家门口的油菜花，比电视里的风景还好看」，被老师当范文念。那片花田后来改成烤烟地，再没有那么黄过。",
+   "precision": "MONTH",
+   "start": "2013-03",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 54,
+   "emotions": [
+    "宁静",
+    "喜欢"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-033",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-102",
+   "event_id": "BIO-EVT-CH-139",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "走在爷爷前面",
+   "summary": "清明挂青，我第一次走在爷爷前面，回头看见他头发白了。",
+   "content": "祖坟山那条路我从小走到大，小时候是爷爷背，后来自己走总要人拉一把。那年我走在前面，背篓里装香、纸、白纸和一块腊肉。爷爷在后面喊「慢点，路滑」，我回头说「我晓得」。到了坟前，我照他的样子砍杂柴、挂白纸、磕头，动作已经很熟。下山采了一把蕨菜，说回去炒腊肉。",
+   "precision": "MONTH",
+   "start": "2013-04",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 56,
+   "emotions": [
+    "平静",
+    "长大"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-053",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-103",
+   "event_id": "BIO-EVT-CH-140",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "教室里摆着盆",
+   "summary": "梅雨天教室漏雨，摆了三四个盆，课本边角泡软了。",
+   "content": "老教学楼是砖木结构，屋顶的瓦破了好几处。一连下几天雨，教室中间滴答滴答，摆了三四个盆。老师让我们把桌子往墙角挪，挪完一边另一边又漏。我的语文课本放在桌角，泡软一角，晾干以后字都花了。陈老师站在漏雨的地方上课，一边讲一边抬头看瓦。那年学校说要建新楼，一直没建。",
+   "precision": "TERM",
+   "start": "2013-04",
+   "end": "2013-05",
+   "clarity": "CLEAR",
+   "importance": 48,
+   "emotions": [
+    "烦",
+    "无可奈何"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-104",
+   "event_id": "BIO-EVT-CH-141",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "粉色的蛋糕券",
+   "summary": "十二岁生日母亲寄回一张蛋糕券，奶奶带我去镇上领了个小蛋糕。",
+   "content": "券是粉色的，上面印着「祝女儿生日快乐」，是母亲让佛山的同事写好寄回来的。奶奶看不懂，我念了一遍。我们走四十分钟到镇上那家糕点店，领了一个六寸的奶油蛋糕，上面有一朵粉色的花。奶奶说「这么小一点，够哪个吃」。回家切开一家人分，她吃一口说「太甜，不如糍粑」。那朵粉花我留到最后。",
+   "precision": "MONTH",
+   "start": "2013-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "惊喜",
+    "酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-105",
+   "event_id": "BIO-EVT-CH-142",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "最后一个六一",
+   "summary": "小学最后一个六一，我主持联欢会，念到一半声音抖了。",
+   "content": "联欢会在教室里办，桌子靠墙围成一圈。串词是我自己写的，三页纸，字写得特别工整。我站在黑板前念：「六年的时光像一条小河……」念到「这是我们最后一个六一」，声音抖了一下，赶紧低头看稿。下面有同学在笑，也有同学低着头。最后一个节目是全场合唱《明天会更好》，唱到一半就乱了。",
+   "precision": "DAY",
+   "start": "2013-06-01",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 72,
+   "emotions": [
+    "不舍",
+    "紧张"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-106",
+   "event_id": "BIO-EVT-CH-143",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "装了一瓶星星",
+   "summary": "捉了七八只萤火虫装瓶放床头，第二天全都不亮了。",
+   "content": "那天晚上热，我拿一个空罐头瓶，抓了七八只萤火虫，瓶底垫了点草。回屋放在床头，关了灯，瓶子里一闪一闪，像装了一瓶星星。我看着看着睡着了。第二天早上打开瓶盖，萤火虫都趴在瓶底，不动了。我把它们倒在草丛里，心里空了一下，后来再没捉过。",
+   "precision": "MONTH",
+   "start": "2013-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 54,
+   "emotions": [
+    "惊喜",
+    "自责"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-019",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-107",
+   "event_id": "BIO-EVT-CH-147",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "兜里碎掉的蛋",
+   "summary": "毕业考试早上奶奶煮了两个红鸡蛋，考完蛋黄糊了一裤兜。",
+   "content": "红鸡蛋是奶奶用红纸在蛋壳上染的，染得不匀。她说「吃一个，另一个揣兜里，考完再吃」。我把红鸡蛋揣在裤兜走进考场，蛋壳硌着大腿。作文题是《难忘的一件事》，我写了那年父母没回来过年的春节。写到一半鼻子酸，抬头看了一眼窗外。考完发现兜里的蛋碎了，蛋黄糊了一裤兜，我笑了一下，又有点想哭。",
+   "precision": "DAY",
+   "start": "2013-06-20",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 82,
+   "emotions": [
+    "紧张",
+    "郑重"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-108",
+   "event_id": "BIO-EVT-CH-148",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "想记住那个操场",
+   "summary": "毕业照拍完，我一个人站在操场边上看那栋旧楼。",
+   "content": "拍照那天太阳大，班主任让大家站好，前排坐，后排站。摄影师喊「一二三，笑」，我咧开嘴，笑得脸都僵。拍完大家散开，有人已经在收书包。我一个人站在操场边上，看了看那栋两层的旧楼，看了看老槐树，看了看地上的裂缝。我那时候就知道，有些东西是记不住的。",
+   "precision": "DAY",
+   "start": "2013-06-25",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "不舍",
+    "茫然"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "1-3KM",
+   "place_id": "BIO-PLC-061",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-109",
+   "event_id": "BIO-EVT-CH-149",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "踩掉的地上的字",
+   "summary": "毕业前两天，我和玩伴在老核桃树下约定上初中还一起走读。",
+   "content": "那天下午放学，三个人坐在老核桃树下，树荫能把半条路盖住。我们用石头在地上写「复兴中学」，写完了用脚踩掉，说「踩掉了就不许变」。其中一个说家里想让她读完初中就去广东，我说「你敢去我就去你家找你妈」。三个人拉钩。后来一个去了广东，一个考到县里，我去了复兴中学，再没同班过。",
+   "precision": "DAY",
+   "start": "2013-06-26",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 68,
+   "emotions": [
+    "郑重",
+    "不安"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-026",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-110",
+   "event_id": "BIO-EVT-CH-145",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "缝结实一点",
+   "summary": "毕业前一晚，奶奶在灯下缝书包带，一边缝一边交代话。",
+   "content": "书包是五年级买的，带子磨断过一次。奶奶用一股尼龙线，一针一针缝，缝完还拉两下试试。我在旁边写作业，其实偷偷看她。她一边缝一边说：住校要自己洗衣服，要记得吃饭，莫跟人打架，受了委屈就打电话。我「晓得了」说了好几遍。灯下她头发白了一大半，手上青筋鼓着。",
+   "precision": "MONTH",
+   "start": "2013-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 80,
+   "emotions": [
+    "不舍",
+    "被牵住"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-010",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-111",
+   "event_id": "BIO-EVT-CH-146",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "二十三块的胶鞋",
+   "summary": "毕业前最后一个赶场天，我给奶奶买了双胶鞋，她骂我乱花钱。",
+   "content": "钱是我攒了半年的，加上外婆给的，一共二十七块。鞋在小摊上挑的，黑色短筒，摊主说二十五，我还到二十三。回家奶奶看见先骂「哪个喊你买」，又说「我的鞋还能穿」。可第二天她就穿上了，穿着去喂猪、去菜地。那双鞋她穿到鞋底磨穿还舍不得扔，说「这是我孙买的」。",
+   "precision": "MONTH",
+   "start": "2013-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 76,
+   "emotions": [
+    "骄傲",
+    "酸"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3-10KM",
+   "place_id": "BIO-PLC-067",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-112",
+   "event_id": "BIO-EVT-CH-150",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "空书包",
+   "summary": "小学最后一天，我坐在院坝坎上看对面那道山梁。",
+   "content": "那天没有作业，书包是空的。我走回家，把书包放在院坝坎上，坐下，脚垂在坎下。对面那道山梁上有一片苞谷地，绿得发黑。奶奶在灶房喊「洗手吃饭」，我应了一声，没动。我想起六年前第一天上学穿的的确良白衬衫，想起奖状贴满的那面墙，想起冬天手上裂的口子。天快黑我才起身，拍了拍裤子上的灰。",
+   "precision": "DAY",
+   "start": "2013-06-28",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 86,
+   "emotions": [
+    "空落",
+    "平静"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-015",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-113",
+   "event_id": "BIO-EVT-CH-014",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "喊我名字的尖嗓子",
+   "summary": "四岁那年受惊，张婆婆在堂屋门口喊我的魂。",
+   "content": "那阵子我夜里总哭，说看见黑影。奶奶说这是「吓掉了魂」，去请了同组的张婆婆。她在堂屋门口摆一碗米、一碗水，点三炷香，抓一把米往门外撒，拖着嗓子喊「沈心沫——回来哦——」，奶奶在门口应「回来了」。喊了七遍，米撒了一地。最后给我喝一小口符水，苦得很。我记得那晚睡得特别好。",
+   "precision": "YEAR",
+   "start": "2004",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 58,
+   "emotions": [
+    "懵懂",
+    "被安抚"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-010"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-010",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-114",
+   "event_id": "BIO-EVT-CH-078",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "半包辣条",
+   "summary": "放学路上阿墨把半包辣条塞进我书包，我耳朵红了。",
+   "content": "他是隔壁寨上的，跟我同级不同班，放学常常走同一段路。那天他从书包里掏出一包辣条，自己吃了几根，把剩下的半包塞给我，说「你上次给我抄作业」。我不要，他直接塞进我书包。我们蹲在路边吃，辣得吸气。后面赶上来的同学起哄「哦——」，我把辣条往身后藏，他站起来说「吃辣条咋个了」。我低着头走开。",
+   "precision": "TERM",
+   "start": "2009-09",
+   "end": "2010-01",
+   "clarity": "CLEAR",
+   "importance": 64,
+   "emotions": [
+    "不好意思",
+    "高兴"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-025",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-115",
+   "event_id": "BIO-EVT-CH-080",
+   "memory_type": "TRANSMITTED",
+   "domain": "life_history.childhood",
+   "title": "江西填湖广",
+   "summary": "爷爷在火塘边讲沈家从江西迁来，讲祖上给土司当差。",
+   "content": "他抽着旱烟，说沈家的老根在江西，明朝迁到贵州，先住思南，后来一支搬到德江。他念「江西填湖广，湖广填四川」，念得很郑重。讲到祖上给土司当差，说「你太公的太公，在衙门里管过粮」。我问土司是什么，他说「就是这地方的王」。火塘里的柴响了一声，他就没再讲，说「这些事现在没人爱听了」。",
+   "precision": "MONTH",
+   "start": "2009-12",
+   "end": null,
+   "clarity": "PARTIAL",
+   "importance": 62,
+   "emotions": [
+    "好奇",
+    "郑重"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-012",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-116",
+   "event_id": "BIO-EVT-CH-092",
+   "memory_type": "FLASHBULB",
+   "domain": "life_history.childhood",
+   "title": "吐湿的后背",
+   "summary": "高烧四十度，爷爷背我下坡去镇卫生院，我吐了他一脖子。",
+   "content": "先在村卫生室拿退烧药，吃了没用，晚上烧到四十度，人都在打摆子。天没亮爷爷就背我出门，走下坡的盘山路，走到一半我吐了，吐在他后颈上。卫生院验血，医生说是扁桃体化脓，要输液。针扎进去我哭，他按着我的手。两瓶液输了三个钟头，奶奶在旁边打了一路瞌睡。他后背湿了一片，一句都没说。",
+   "precision": "MONTH",
+   "start": "2010-05",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 78,
+   "emotions": [
+    "昏沉",
+    "害怕",
+    "被护着"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "3-10KM",
+   "place_id": "BIO-PLC-069",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-117",
+   "event_id": "BIO-EVT-CH-093",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "黄黑相间的一闪",
+   "summary": "菜花蛇从脚边窜过去，我尖叫着跳上田埂。",
+   "content": "那天我蹲在坡上摘野葱，手指刚碰到一丛草，草里「唰」一声，一条黄黑相间的蛇从脚边窜过去。我尖叫一声往后跳，跳上田埂，鞋都掉了一只。蛇也慌，转头钻进石缝。爷爷赶来，看我脸色发白，说「菜花蛇不咬人，它比你还怕」。我站在田埂上抖了半天，那天再也不肯下坡。",
+   "precision": "MONTH",
+   "start": "2010-07",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 50,
+   "emotions": [
+    "惊吓",
+    "后怕"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-037",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-118",
+   "event_id": "BIO-EVT-CH-099",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "唢呐像人在哭",
+   "summary": "村里老人过世，唢呐从早吹到晚，我跟着吃了白事席。",
+   "content": "老人是村里辈分最高的，走的时候八十几。灵堂设堂屋，门口挂白布，唢呐从早吹到晚，调子又高又颤，拐弯的时候像人在哭。何五叔帮忙张罗，杀了一头猪。我跟着奶奶择菜，看见孝子跪在灵前，头上戴白布。出殡那天撒纸钱，白纸片在风里飞，落了一路。席上吃豆腐、粉蒸肉、白菜。那天我不敢大声说话。",
+   "precision": "MONTH",
+   "start": "2010-12",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 58,
+   "emotions": [
+    "肃穆",
+    "好奇"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-053"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-002",
+   "reality_mode": "FICTIONAL_CANON"
+  },
+  {
+   "memory_id": "BIO-MEM-CH-119",
+   "event_id": "BIO-EVT-CH-114",
+   "memory_type": "EPISODIC",
+   "domain": "life_history.childhood",
+   "title": "雷打的是高树",
+   "summary": "打雷夜我抱着奶奶的胳膊，她说雷打的是高树。",
+   "content": "那夜雷特别近，一道白光把屋里照得雪亮，接着炸响，窗户纸都在抖。我从小就怕打雷，一响就往被子里缩。奶奶把我的头按在她胳膊上，说「雷打的是高树，打不着我们」。我问「那要是打到房顶呢」，她说「房顶有爷爷在」。我数着雷声等它远，数到十几声就睡着了，醒来雷停了，雨还在下。",
+   "precision": "MONTH",
+   "start": "2012-06",
+   "end": null,
+   "clarity": "CLEAR",
+   "importance": 60,
+   "emotions": [
+    "害怕",
+    "安心"
+   ],
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "decay_band": "0-1KM",
+   "place_id": "BIO-PLC-001",
+   "reality_mode": "FICTIONAL_CANON"
+  }
+ ]
+}

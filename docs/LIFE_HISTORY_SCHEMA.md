@@ -220,3 +220,7 @@ These distinctions describe who acquired the information, not whether the underl
 规范事实注册表现为26条：23条与经历账本事件一一对应，另有3条无事件ID的背景属性（土家族、普通家庭、独生女）。这3条只作为未定年背景事实，不伪装成某一天或某个年龄发生的事件。
 
 年龄范围边界：青梅竹马关系、共同阅读和童年期间偶尔参加亲戚家酒席目前均只确认属于童年/成长背景，具体年龄范围未知；不得自动归入0—5岁或任何具体年龄年。该记录保留在全局经历账本，并通过家庭事件来源映射去重。
+
+## Authorized fictional biography dataset (B11, 2026-12-06)
+
+`seed/life_history/authorized_biography/` holds the user-authorized fictional biography, separate from the evidence-backed seeds. Entities become `PERSON`/`PLACE`/`ORGANIZATION`/`SOFTWARE_PRODUCT` rows in GROWTH partition with `reality_mode=FICTIONAL_CANON` or `USER_ASSERTED`; events become `timeline_events` plus `life_history_event_people`, `life_history_event_time_bounds` and `life_history_day_event_links`; memories become `memory_items`; every record also gets a `retrieval_documents` projection with `source_type` `LIFE_HISTORY_EVENT`/`LIFE_HISTORY_MEMORY`/`ENTITY`/`PLACE`/`BIOGRAPHY_DOCUMENT`. Coverage cells are only upgraded one way (`UNKNOWN/PARTIAL` → `PARTIAL/SOURCED`), never silently downgraded. The loader is `python -m amo_data.bootstrap_authorized_biography` and is idempotent. See `seed/life_history/authorized_biography/SCHEMA.md` and `memory_decay_model.json` for the distance- and time-decay rules.

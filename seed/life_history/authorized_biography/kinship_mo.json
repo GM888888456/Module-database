@@ -1,0 +1,1162 @@
+{
+ "edges": [
+  {
+   "from": "BIO-PER-MO-001",
+   "to": "BIO-PER-MO-003",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父墨正山；老石匠，1998 年冬去世，墨辞烟没赶上见"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-001",
+   "to": "BIO-PER-MO-005",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父；伯祖父墨正福也是他儿子"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-001",
+   "to": "BIO-PER-MO-021",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父；姑婆墨正英"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-002",
+   "to": "BIO-PER-MO-003",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖母冉桂芝；半裹脚、会织土布"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-002",
+   "to": "BIO-PER-MO-005",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-002",
+   "to": "BIO-PER-MO-021",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-003",
+   "to": "BIO-PER-MO-007",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "爷爷；三个儿子里的老大墨建华"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-003",
+   "to": "BIO-PER-MO-013",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-003",
+   "to": "BIO-PER-MO-015",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-004",
+   "to": "BIO-PER-MO-007",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "奶奶；把墨辞烟带到初二"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-004",
+   "to": "BIO-PER-MO-013",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-004",
+   "to": "BIO-PER-MO-015",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-005",
+   "to": "BIO-PER-MO-009",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "伯祖父；2003 年煤窑塌方走时墨建平已二十五"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-005",
+   "to": "BIO-PER-MO-011",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "伯祖父；走时墨建波才两岁，是遗腹子之外的「老来子」"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-006",
+   "to": "BIO-PER-MO-009",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "伯祖母何金凤；守寡带大"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-006",
+   "to": "BIO-PER-MO-011",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "伯祖母何金凤；守寡带大，最疼这个小崽"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-007",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "USER_ASSERTED",
+   "attributes": {
+    "note": "父亲；常年在外打工，每次回来都找由头打他；2015-04-17 吊打致右手骨折，此后十年他不叫「爸」；每年春节回来同住十来天，是冲突最集中的时候"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-008",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "USER_ASSERTED",
+   "attributes": {
+    "note": "母亲；拦不住丈夫，事后偷偷煮鸡蛋、塞钱；2026 年爷爷住院时是她在医院守着"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-007",
+   "to": "BIO-PER-MO-017",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-008",
+   "to": "BIO-PER-MO-017",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-013",
+   "to": "BIO-PER-MO-018",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-014",
+   "to": "BIO-PER-MO-018",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-013",
+   "to": "BIO-PER-MO-019",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-014",
+   "to": "BIO-PER-MO-019",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-015",
+   "to": "BIO-PER-MO-020",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-016",
+   "to": "BIO-PER-MO-020",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-009",
+   "to": "BIO-PER-MO-012",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-010",
+   "to": "BIO-PER-MO-012",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-028",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外公；大舅许大发"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-042",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外公；二姨许秀芬远嫁湖南"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-036",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外公；三姨许秀珍"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-008",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外公；母亲许秀兰"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-032",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外公；小舅许小勇"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-024",
+   "to": "BIO-PER-MO-028",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-024",
+   "to": "BIO-PER-MO-042",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-024",
+   "to": "BIO-PER-MO-036",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-024",
+   "to": "BIO-PER-MO-008",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-024",
+   "to": "BIO-PER-MO-032",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-028",
+   "to": "BIO-PER-MO-030",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-029",
+   "to": "BIO-PER-MO-030",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-028",
+   "to": "BIO-PER-MO-031",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-029",
+   "to": "BIO-PER-MO-031",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-032",
+   "to": "BIO-PER-MO-034",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-033",
+   "to": "BIO-PER-MO-034",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-032",
+   "to": "BIO-PER-MO-035",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-033",
+   "to": "BIO-PER-MO-035",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-036",
+   "to": "BIO-PER-MO-038",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-037",
+   "to": "BIO-PER-MO-038",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-036",
+   "to": "BIO-PER-MO-039",
+   "relation": "MOTHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-037",
+   "to": "BIO-PER-MO-039",
+   "relation": "FATHER_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-003",
+   "to": "BIO-PER-MO-005",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "亲兄弟；墨正福小爷爷五岁"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-003",
+   "to": "BIO-PER-MO-021",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "兄妹；爷爷唯一的妹妹"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-004",
+   "to": "BIO-PER-MO-022",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "姐妹；奶奶与姨婆冉秀芳"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-025",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外公兄弟数人之一（大外公）；到底几兄弟他自己也记不清"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-026",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "二外公"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-027",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "三外公"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-024",
+   "to": "BIO-PER-MO-040",
+   "relation": "SIBLING_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "姐妹；外婆与姨婆田玉香"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-001",
+   "to": "BIO-PER-MO-002",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父母"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-003",
+   "to": "BIO-PER-MO-004",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "爷爷奶奶；1968 年结婚，一起把孙娃带大"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-005",
+   "to": "BIO-PER-MO-006",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "伯祖父与伯祖母"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-007",
+   "to": "BIO-PER-MO-008",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "父母；1999 年结婚，婚后第二年他出生，孩子半岁两人就南下打工"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-013",
+   "to": "BIO-PER-MO-014",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-015",
+   "to": "BIO-PER-MO-016",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-009",
+   "to": "BIO-PER-MO-010",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-MO-024",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外公外婆；1968 年结婚"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-028",
+   "to": "BIO-PER-MO-029",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-032",
+   "to": "BIO-PER-MO-033",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-MO-036",
+   "to": "BIO-PER-MO-037",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {}
+  },
+  {
+   "from": "BIO-PER-EXIST-002",
+   "to": "BIO-PER-EXIST-001",
+   "relation": "SPOUSE_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "USER_ASSERTED",
+   "attributes": {
+    "note": "2026-06-18 登记，2026-10-02 在德江/复兴办中式婚礼；青梅竹马走到夫妻"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-003",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "GRANDFATHER_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "爷爷：主要照料者，从小把他带大；接送上下学、杀年猪把坐墩肉留给他、2016 年拦住父亲不让他再打；从出生到 2016 年去贵阳读书一直和爷爷奶奶同住寨上墨家院子；2026-12-04 住德江医院监护室后好转"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-004",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "GRANDMOTHER_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "奶奶：一手把他带到初二；做饭、缝衣、偷偷塞钱；2014-11-26 肺心病去世，他拿斧头在院里乱砍——他人生第一次崩塌"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-023",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "GRANDFATHER_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外公：话少手巧的篾匠，许家湾；他小时候偶尔去住，外公给他编过一只小背篼"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-024",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "GRANDMOTHER_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外婆：给他缝蓝布棉袄、总说「男娃娃要吃饭」；2026 年婚礼上她坐在女方长辈席旁边，拉着沈心沫的手哭了"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-001",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "GREAT_GRANDPARENT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖父；只在家训和爷爷嘴里存在"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-002",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "GREAT_GRANDPARENT_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.99,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "曾祖母；他三岁那年冬天去世，记得白布和锣声"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-009",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂伯：2015 年那回是他把梁上的绳子解开的；后来常说「你爸那脾气早晚出事」"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-011",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "UNCLE_OF",
+   "dimension": "EMOTION",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "幺爸：辈分是叔，年纪比他小一个多月；一起逃学、一起挨揍，长大后反而劝他「别学你爸」；沈心沫第一次听他说「我幺爸比我小」时笑出声"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-013",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "二叔：老实怕老婆，年年帮他家按年猪"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-015",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "UNCLE_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "三叔：会来事，给他介绍过贵阳的活儿、借过两千块；沈心沫说「你三叔的笑不落实」"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-028",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "UNCLE_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "大舅：大嗓门包工头，2017–2019 在贵阳工地去看过他两回、塞过钱"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-032",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "UNCLE_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "小舅：手断后从浙江寄回一瓶药酒，说「擦，莫怕痛」；他擦了半年"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-036",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "AUNT_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "三姨：最护他；2015 年从镇上跑回寨上给他换药、当面骂他爸「你再动他一下试试」；沈心沫嫁过来后她第一个送了一篮土鸡蛋"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-042",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "AUNT_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "二姨：远嫁湖南，十年回来一次；每次塞红包，他记不住她的脸只记得红包的厚度"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-021",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "AUNT_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "姑婆：爷爷的妹妹，嫁稳坪；回娘家带甜酒，二十来岁时要给他说媒被爷爷拦下"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-022",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "AUNT_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "姨婆：奶奶的妹妹，四五岁时背过他；奶奶去世守了两夜灵，说「我姐走得不甘心，孙娃还没成人」"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-040",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "AUNT_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.85,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "外婆的妹妹田玉香：他积食时拿铜钱蘸菜油给他刮背，刮得一条条红印"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-006",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "AUNT_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "伯祖母何金凤：守寡带大两个儿子，常来墨家帮忙；沈心沫第一次上门，她拉着沈心沫的手说「烟娃命苦，你莫嫌」"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-041",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "FRIEND_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 0.9,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "干爹冉光明：父亲酒桌结拜兄弟，村口小卖部；他赊过方便面，初二逃学时在通组公路上把他拦住送回家，没告状"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-012",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂弟；想学计算机，他寄过一本旧教材"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-018",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂弟；一起下河摸鱼；2026 年都在浙江打工，隔几十公里没约上饭"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-019",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂妹；他用两指给她打过一篇作文"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-020",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "堂弟；2015 年还在穿开裆裤"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-030",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表姐；他小时候的旧棉袄有一半是她传下来的"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-031",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表弟；2019 年他在贵阳挤过他的出租屋半个月，两人吃过一锅酸菜鱼"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-034",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表妹；2026 年听说他要结婚，第一个在家族群起哄"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-035",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表弟；2026 年暑假缠着问电脑怎么装系统"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-038",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "LINEAGE",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表姐；2026 年婚礼上帮忙带女方的小孩"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-039",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "COUSIN_OF",
+   "dimension": "CONTACT",
+   "status": "ACTIVE",
+   "confidence": 0.95,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "表哥；2026 年 11 月他到金华时先收留他两晚、带他找中介，后来打听到有食堂的单位在招人"
+   }
+  },
+  {
+   "from": "BIO-PER-MO-017",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "SIBLING_OF",
+   "dimension": "CARE",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "妹妹：比他小四岁十个月；小时候是他背着长大的，2026 年常替他去德江看爷爷，视频里举着手机让爷爷看他"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "FRIEND_OF",
+   "dimension": "EMOTION",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "USER_ASSERTED",
+   "attributes": {
+    "note": "青梅竹马：四五岁在河边认识，一起读到初三毕业；她给他留过无数次饭，他挨打后往她家跑"
+   }
+  },
+  {
+   "from": "BIO-PER-EXIST-001",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "CLASSMATE_OF",
+   "dimension": "EMOTION",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "USER_ASSERTED",
+   "attributes": {
+    "note": "梅子小学、复兴中学同校同届；2016-06-20 毕业分开，此后三年只在寒暑假见"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-001",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "岳父沈长河；2026 年婚事上话不多，喝了两杯说「你对我女儿好就行」"
+   }
+  },
+  {
+   "from": "BIO-PER-FAM-002",
+   "to": "BIO-PER-EXIST-002",
+   "relation": "IN_LAW_OF",
+   "dimension": "AFFINAL",
+   "status": "ACTIVE",
+   "confidence": 1.0,
+   "reality_mode": "FICTIONAL_CANON",
+   "attributes": {
+    "note": "岳母田春燕；婚礼上替他理了理衣领"
+   }
+  }
+ ]
+}
