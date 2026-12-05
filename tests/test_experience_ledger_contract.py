@@ -34,3 +34,19 @@ def test_ledger_uses_canonical_life_stage_enum_and_source_seed_paths():
     assert all(event["life_stage"] in allowed for event in data["events"])
     assert all(event["source_seed_ref"].startswith("seed/life_history/") for event in data["events"])
     assert next(e for e in data["events"] if e["event_id"] == "EXP-008")["life_stage"] == "POST_25"
+
+
+def test_experience_events_have_rich_but_empty_when_unreported_recollection_slots():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).parents[1]
+    data = json.loads((root / "seed/life_history/shen_xinmo_experience_ledger.json").read_text())
+    for event in data["events"]:
+        assert event["visibility"] == "PRIVATE"
+        assert event["revision"] == 1
+        assert event["first_person_recollection"] == {"status": "UNKNOWN", "text": None}
+        assert event["scene"]["sensory_details"]["status"] == "UNKNOWN"
+        assert event["emotional_context"]["status"] == "UNKNOWN"
+        assert event["personal_meaning"]["text"] is None
+        assert event["artifacts"] == []
