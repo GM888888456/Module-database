@@ -669,11 +669,15 @@ async def _bootstrap_monthly_retrieval_grid(
     owner_id,
     timeline_seed: dict[str, Any],
 ) -> tuple[int, int]:
-    """Persist 312 relative-age months and 5,616 deterministic retrieval prompts."""
+    """Persist the seed's in-scope relative-age months and their deterministic retrieval prompts."""
     months = timeline_seed.get("monthly_slots", [])
     dimensions = timeline_seed.get("retrieval_dimensions", [])
-    if len(months) != 312 or len(dimensions) != 18:
-        raise RuntimeError("monthly scaffold must contain 312 months and 18 retrieval dimensions")
+    expected_months = timeline_seed.get("monthly_period_slots")
+    expected_points = timeline_seed.get("total_retrieval_points")
+    if expected_months != len(months) or len(dimensions) != 18:
+        raise RuntimeError("monthly scaffold counts do not match the reviewed seed contract")
+    if expected_points != len(months) * len(dimensions):
+        raise RuntimeError("monthly retrieval point count does not match the reviewed seed contract")
     created_months = 0
     created_points = 0
     source_ref = "seed:shen_xinmo_timeline_0_25:v3"
@@ -745,7 +749,7 @@ async def _bootstrap_monthly_retrieval_grid(
                 owner_id, month_id, key, dimension["dimension"], _dump(point_data), source_ref,
             )
             created_points += 1
-    if len(months) * len(dimensions) != 5616:
+    if len(months) * len(dimensions) != expected_points:
         raise RuntimeError("retrieval point count invariant failed")
     return created_months, created_points
 
