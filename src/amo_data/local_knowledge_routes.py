@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from amo_data.auth import Principal, require_scope
 from amo_data.db import database
-from amo_data.local_document_ingest import MAX_DOCUMENT_BYTES, chunk_document, extract_document
+from amo_data.local_document_ingest import MAX_DOCUMENT_BYTES, chunk_document, extract_document, tokenize_local_text
 from amo_data.permissions import check_write_labels, require_domain_scope, resolve_read_visibility
 
 
@@ -146,15 +146,15 @@ async def import_local_document(
                 INSERT INTO knowledge_document_chunks(
                     document_id, source_id, domain, chunk_index, section_title,
                     page_start, page_end, character_start, character_end,
-                    content, visibility, source_ref
-                ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+                    content, search_text, visibility, source_ref
+                ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
                 """,
                 [
                     (
                         document["id"], source["id"], domain, chunk["chunk_index"],
                         chunk["section_title"], chunk["page_start"], chunk["page_end"],
                         chunk["character_start"], chunk["character_end"],
-                        chunk["content"], visibility, source_ref,
+                        chunk["content"], chunk["search_text"], visibility, source_ref,
                     )
                     for chunk in chunks
                 ],
@@ -184,6 +184,7 @@ async def search_local_documents(
     allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
     pattern = f"%{query}%"
     async with database.connection() as conn:
+        query_terms = tokenize_local_text(query) or [query]
         alias_rows = await conn.fetch(
             """
             SELECT DISTINCT canonical_term, alias_term, weight
@@ -191,22 +192,23 @@ async def search_local_documents(
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
               AND visibility = ANY($2::text[])
               AND (
-                  lower(alias_term) = lower($3)
-                  OR lower(canonical_term) = lower($3)
+                  lower(alias_term) = ANY($3::text[])
+                  OR lower(canonical_term) = ANY($3::text[])
               )
             ORDER BY weight DESC
             LIMIT 24
             """,
-            domain, allowed_visibility, query,
+            domain, allowed_visibility, [term.lower() for term in query_terms],
         )
         search_terms = list(dict.fromkeys(
-            [query] + [
+            [query] + query_terms + [
                 term
                 for row in alias_rows
                 for term in (row["canonical_term"], row["alias_term"])
             ]
         ))
         patterns = [f"%{term}%" for term in search_terms]
+        fts_query = " ".join(query_terms)
         rows = await conn.fetch(
             """
             SELECT c.id AS chunk_id, d.id AS document_id, c.source_id,
@@ -219,7 +221,7 @@ async def search_local_documents(
                    CASE WHEN c.search_vector @@ plainto_tsquery('simple',$3)
                         THEN ts_rank_cd(c.search_vector, plainto_tsquery('simple',$3))
                         ELSE 0 END
-                   + similarity(c.content, $3)
+                   + similarity(c.content, $5)
                    + CASE WHEN c.content ILIKE ANY($4::text[]) THEN 0.25 ELSE 0 END
                    AS local_score
             FROM knowledge_document_chunks c
@@ -231,14 +233,15 @@ async def search_local_documents(
               AND (c.content ILIKE ANY($4::text[])
                    OR c.search_vector @@ plainto_tsquery('simple',$3))
             ORDER BY local_score DESC, d.imported_at DESC, c.chunk_index
-            LIMIT $5
+            LIMIT $6
             """,
-            domain, allowed_visibility, query, patterns, limit,
+            domain, allowed_visibility, fts_query, patterns, query, limit,
         )
     return {
         "items": [dict(row) for row in rows],
         "count": len(rows),
-        "retrieval": "LOCAL_POSTGRES_FTS_TRIGRAM_LEXICON",
+        "retrieval": "LOCAL_POSTGRES_FTS_TRIGRAM_JIEBA_LEXICON",
+        "query_terms": query_terms,
         "expanded_terms": search_terms,
         "llm_calls": 0,
         "remote_fetches": 0,
