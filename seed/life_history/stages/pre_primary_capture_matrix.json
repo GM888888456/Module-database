@@ -51,7 +51,9 @@
         "外祖父母接触",
         "是否同住",
         "探访往来",
-        "祖辈讲述"
+        "祖辈讲述",
+        "父系祖辈暑假带去外祖父母家",
+        "外祖父母主动来贾村看望"
       ],
       "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在"
     },
@@ -223,7 +225,9 @@
         "赶集/办事同行",
         "村外出行",
         "自然地点",
-        "首次远行"
+        "首次远行",
+        "暑假由爷爷奶奶带去外公外婆家",
+        "春节由父母带去亲戚家拜年"
       ],
       "evidence_requirement": "地点、时间、同行人和亲历者分别记录"
     },
@@ -428,6 +432,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父系祖辈暑假带去外祖父母家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "外祖父母主动来贾村看望",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
@@ -1057,6 +1081,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "暑假由爷爷奶奶带去外公外婆家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "春节由父母带去亲戚家拜年",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-NEWYEAR-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -1360,6 +1404,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父系祖辈暑假带去外祖父母家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "外祖父母主动来贾村看望",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
@@ -1989,6 +2053,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "暑假由爷爷奶奶带去外公外婆家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "春节由父母带去亲戚家拜年",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-NEWYEAR-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -2292,6 +2376,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父系祖辈暑假带去外祖父母家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "外祖父母主动来贾村看望",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
@@ -2921,6 +3025,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "暑假由爷爷奶奶带去外公外婆家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "春节由父母带去亲戚家拜年",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-NEWYEAR-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -3224,6 +3348,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父系祖辈暑假带去外祖父母家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "外祖父母主动来贾村看望",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
@@ -3853,6 +3997,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "暑假由爷爷奶奶带去外公外婆家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "春节由父母带去亲戚家拜年",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-NEWYEAR-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -4156,6 +4320,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父系祖辈暑假带去外祖父母家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "外祖父母主动来贾村看望",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
@@ -4785,6 +4969,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "暑假由爷爷奶奶带去外公外婆家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "春节由父母带去亲戚家拜年",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-NEWYEAR-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -5088,6 +5292,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "父系祖辈暑假带去外祖父母家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "外祖父母主动来贾村看望",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "先确认人物存在、身份与接触事实；未知不等于不存在",
@@ -5717,6 +5941,26 @@
               "status": "UNKNOWN",
               "fact_refs": [],
               "evidence_refs": []
+            },
+            {
+              "name": "暑假由爷爷奶奶带去外公外婆家",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-SUMMER-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
+            },
+            {
+              "name": "春节由父母带去亲戚家拜年",
+              "status": "USER_CONFIRMED",
+              "fact_refs": [
+                "FACT-FAMILY-NEWYEAR-VISITS-001"
+              ],
+              "evidence_refs": [
+                "conversation:2026-12-05"
+              ]
             }
           ],
           "evidence_requirement": "地点、时间、同行人和亲历者分别记录",
@@ -6001,8 +6245,8 @@
     "unknown_cells": 114,
     "dated_childhood_anchors": 1,
     "unassigned_confirmed_anchors": 5,
-    "unknown_dimension_prompts": 588,
-    "note": "采集提示总量按19个领域、六个年龄槽及各领域维度统计；新增节庆维度后为588。新增的春节返家、拜年和亲戚酒席均为跨0–5岁阶段背景，不代表六个年龄年各自都有独立场景记忆；UNKNOWN仍表示尚无该年龄年具体证据。"
+    "unknown_dimension_prompts": 612,
+    "note": "新增暑假爷爷奶奶带去外公外婆家、外公外婆主动来访两个维度，并在祖辈接触与出行领域中分别映射；均为0–5岁跨阶段偶发背景，不表示六个年龄年各自都有独立场景。"
   },
   "retrieval": {
     "route_by_question": {
