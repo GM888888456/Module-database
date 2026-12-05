@@ -8,7 +8,7 @@ from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
 from amo_data.db import database
 from amo_data.permissions import (
-    check_write_labels, require_domain_scope, resolve_read_visibility,
+    check_write_labels, domain_scope_covers, require_domain_scope, resolve_read_visibility,
     resolve_retrieval_entity_ids,
 )
 from amo_data.schemas import (
@@ -58,14 +58,21 @@ async def retrieve_context(
         }
         if not allowed_domains:
             raise HTTPException(status_code=403, detail="read_domain_scope_required")
-        if request.domains and not set(request.domains).issubset(allowed_domains):
+        if request.domains and not all(
+            any(domain_scope_covers(scope, requested) for scope in allowed_domains)
+            for requested in request.domains
+        ):
             raise HTTPException(status_code=403, detail="requested_domain_not_allowed")
         domains_to_query = request.domains or sorted(allowed_domains)
     else:
         domains_to_query = request.domains
 
     if domains_to_query:
-        conditions.append(f"d.domain = ANY(${next_arg}::text[])")
+        conditions.append(
+            f"(d.domain = ANY(${next_arg}::text[]) OR EXISTS ("
+            f"SELECT 1 FROM unnest(${next_arg}::text[]) AS granted(domain_scope) "
+            f"WHERE left(d.domain, length(granted.domain_scope) + 1) = granted.domain_scope || '.'))"
+        )
         args.append(domains_to_query)
         next_arg += 1
     if retrieval_entity_ids:
