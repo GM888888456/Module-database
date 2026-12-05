@@ -287,7 +287,7 @@
     "verified_village_boundary": false,
     "google_maps_visual_review": "NOT_PERFORMED_LINKS_ADDED_FOR_MANUAL_REFERENCE",
     "confirmed_subject_visits": 1,
-    "status": "GEOSPATIAL_LAYER_MODEL_EXPANDED_NO_VERIFIED_VILLAGE_GEOMETRY_OR_SUBJECT_VISITS",
+    "status": "SUBJECT_VISIT_CONFIRMED_TOWNSHIP_SPATIAL_FAMILIARITY_MODEL_CREATED_SPECIFIC_LANDMARKS_AND_ROUTES_PENDING",
     "historical_admin_events": 6,
     "village_subarea_name_candidates": 3,
     "geographic_feature_layers": 4,
