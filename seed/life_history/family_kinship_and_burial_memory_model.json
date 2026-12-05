@@ -329,57 +329,94 @@
       {
         "fact_id": "FAM-FACT-001",
         "fact": "沈心沫是独生女，没有亲兄弟姐妹。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-CONTEXT-003"
+        ]
       },
       {
         "fact_id": "FAM-FACT-002",
         "fact": "爷爷奶奶属于父系祖父母。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "KINSHIP_GRAPH_CANONICAL_ONLY",
+        "canonical_fact_refs": []
       },
       {
         "fact_id": "FAM-FACT-003",
         "fact": "外公外婆属于母系外祖父母。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "KINSHIP_GRAPH_CANONICAL_ONLY",
+        "canonical_fact_refs": []
       },
       {
         "fact_id": "FAM-FACT-004",
         "fact": "0—5岁主要由爷爷奶奶照顾。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-CARE-001"
+        ]
       },
       {
         "fact_id": "FAM-FACT-005",
         "fact": "父母在广东佛山务工。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-WORK-001"
+        ]
       },
       {
         "fact_id": "FAM-FACT-006",
         "fact": "父母春节返家，并由父母带沈心沫去外公外婆及其他亲戚家拜年。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "SPLIT_COMPOSITE_SOURCE",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-NEWYEAR-RETURN-001",
+          "FACT-FAMILY-NEWYEAR-VISITS-001"
+        ]
       },
       {
         "fact_id": "FAM-FACT-007",
         "fact": "暑假爷爷奶奶偶尔带沈心沫去外公外婆家。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-SUMMER-VISITS-001"
+        ]
       },
       {
         "fact_id": "FAM-FACT-008",
         "fact": "外公外婆偶尔到贾村看望沈心沫。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+        ]
       },
       {
         "fact_id": "FAM-FACT-009",
         "fact": "童年期间偶尔参加亲戚家酒席，酒席具体类型未知。",
-        "source": "USER_CONFIRMED"
+        "source": "USER_CONFIRMED",
+        "canonical_mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-BANQUETS-001"
+        ]
       },
       {
         "fact_id": "FAM-FACT-010",
         "fact": "父系祖先记忆范围以父、爷、老祖/上三代为界，更高代不默认记得。",
-        "source": "USER_SUPPLIED_MEMORY_BOUNDARY"
+        "source": "USER_SUPPLIED_MEMORY_BOUNDARY",
+        "canonical_mapping_type": "MEMORY_SCOPE_POLICY_ONLY",
+        "canonical_fact_refs": []
       },
       {
         "fact_id": "FAM-FACT-011",
         "fact": "母系接触相对较少，重点扩展外公同辈兄弟姐妹及其分支。",
-        "source": "USER_SUPPLIED_MEMORY_BOUNDARY"
+        "source": "USER_SUPPLIED_MEMORY_BOUNDARY",
+        "canonical_mapping_type": "MEMORY_SCOPE_POLICY_ONLY",
+        "canonical_fact_refs": []
       }
     ],
     "explicitly_unknown": [
@@ -3500,5 +3537,93 @@
       "branches_expanded": 8,
       "rule": "每位已登记的爷爷/奶奶/外公同辈兄弟姐妹增加配偶与一子一女的合成示例；不是现实人数统计，不表示每支现实中确有两个子女。"
     }
+  },
+  "cross_model_fact_mapping": {
+    "target_model": "seed/life_history/canonical_fact_registry.json",
+    "source_fact_model": "family_kinship_and_burial_memory_model.json#known_facts.confirmed",
+    "mappings": [
+      {
+        "source_fact_id": "FAM-FACT-001",
+        "mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-CONTEXT-003"
+        ],
+        "note": "独生女背景事实；canonical registry只保留一条规范事实。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-002",
+        "mapping_type": "KINSHIP_GRAPH_CANONICAL_ONLY",
+        "canonical_fact_refs": [],
+        "note": "父系祖父母称谓/关系结构由family_kinship模型自身的父系谱系和关系边表达，不重复创建个人经历事件。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-003",
+        "mapping_type": "KINSHIP_GRAPH_CANONICAL_ONLY",
+        "canonical_fact_refs": [],
+        "note": "母系外祖父母称谓/关系结构由family_kinship模型自身的母系谱系和关系边表达，不重复创建个人经历事件。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-004",
+        "mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-CARE-001"
+        ],
+        "note": "0—5岁主要照料者背景；canonical registry只保留一条规范事实。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-005",
+        "mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-WORK-001"
+        ],
+        "note": "父母佛山务工背景；canonical registry只保留一条规范事实。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-006",
+        "mapping_type": "SPLIT_COMPOSITE_SOURCE",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-NEWYEAR-RETURN-001",
+          "FACT-FAMILY-NEWYEAR-VISITS-001"
+        ],
+        "note": "复合来源事实拆为父母春节返家与春节拜年两个原子事实。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-007",
+        "mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-SUMMER-VISITS-001"
+        ],
+        "note": "暑假探亲背景只计一次。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-008",
+        "mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+        ],
+        "note": "外公外婆到贾村来访背景只计一次。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-009",
+        "mapping_type": "SAME_FACT_ALIAS",
+        "canonical_fact_refs": [
+          "FACT-FAMILY-BANQUETS-001"
+        ],
+        "note": "童年酒席事实年龄未知，不归入B01。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-010",
+        "mapping_type": "MEMORY_SCOPE_POLICY_ONLY",
+        "canonical_fact_refs": [],
+        "note": "父系祖先记忆边界规则，不是沈心沫的一次人生事件。"
+      },
+      {
+        "source_fact_id": "FAM-FACT-011",
+        "mapping_type": "MEMORY_SCOPE_POLICY_ONLY",
+        "canonical_fact_refs": [],
+        "note": "母系熟悉范围规则，不是沈心沫的一次人生事件。"
+      }
+    ],
+    "rule": "FAM-FACT IDs are source fact identities. Where a canonical life-history fact exists, map to it and do not count twice. Kinship graph structure and memory-scope policy remain canonical in this family model and are not forced into biography event records."
   }
 }
