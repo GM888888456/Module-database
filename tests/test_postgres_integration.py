@@ -2124,3 +2124,117 @@ async def test_informant_original_witness_and_subject_role_remain_distinct():
             )
     finally:
         await owner.close()
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_source_lineage_graph_enforces_owner_privacy_and_independence():
+    owner = await asyncpg.connect(OWNER_DSN)
+    suffix = uuid4().hex
+    try:
+        async def create_owner(label: str):
+            return await owner.fetchval(
+                """
+                INSERT INTO entities(
+                    entity_type,canonical_name,partition,visibility,
+                    verification,source_type,mutability
+                ) VALUES ('PERSON',$1,'GROWTH','PRIVATE','UNCONFIRMED',
+                          'INTEGRATION_TEST','APPEND_ONLY')
+                RETURNING id
+                """,
+                f"{label}-{suffix}",
+            )
+
+        async def create_source(owner_id, label: str, visibility: str = "PRIVATE"):
+            return await owner.fetchval(
+                """
+                INSERT INTO life_history_knowledge_sources(
+                    owner_entity_id,source_kind,display_name,verification,
+                    partition,visibility,mutability
+                ) VALUES ($1,'OTHER_PERSON_ACCOUNT',$2,'UNCONFIRMED',
+                          'GROWTH',$3,'APPEND_ONLY')
+                RETURNING id
+                """,
+                owner_id, f"{label}-{suffix}", visibility,
+            )
+
+        subject_a = await create_owner("lineage-owner-a")
+        subject_b = await create_owner("lineage-owner-b")
+        source_a = await create_source(subject_a, "lineage-source-a")
+        source_b = await create_source(subject_a, "lineage-source-b")
+        source_public = await create_source(subject_a, "lineage-source-public", "PUBLIC")
+        source_other_owner = await create_source(subject_b, "lineage-source-other-owner")
+
+        before_usage = await owner.fetchval(
+            "SELECT used_bytes FROM knowledge_partition_usage WHERE partition='GROWTH'"
+        )
+        edge_id = await owner.fetchval(
+            """
+            INSERT INTO life_history_source_lineage_edges(
+                owner_entity_id,source_id,related_source_id,relation_type,
+                independence_assessment,independence_rationale,evidence_refs,
+                partition,visibility,mutability
+            ) VALUES ($1,$2,$3,'COPIED_FROM','DERIVED_FROM_SAME_SOURCE',
+                      'copied from the same upstream account',$4,
+                      'GROWTH','PRIVATE','APPEND_ONLY')
+            RETURNING id
+            """,
+            subject_a, source_a, source_b, [f"lineage:{suffix}"],
+        )
+        after_usage = await owner.fetchval(
+            "SELECT used_bytes FROM knowledge_partition_usage WHERE partition='GROWTH'"
+        )
+        edge = await owner.fetchrow(
+            """
+            SELECT partition,visibility,relation_type,independence_assessment
+            FROM life_history_source_lineage_edges WHERE id=$1
+            """,
+            edge_id,
+        )
+        assert after_usage > before_usage
+        assert edge["partition"] == "GROWTH"
+        assert edge["visibility"] == "PRIVATE"
+        assert edge["relation_type"] == "COPIED_FROM"
+        assert edge["independence_assessment"] == "DERIVED_FROM_SAME_SOURCE"
+
+        with pytest.raises(asyncpg.PostgresError, match="source lineage endpoints must share the declared owner"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_source_lineage_edges(
+                    owner_entity_id,source_id,related_source_id,relation_type
+                ) VALUES ($1,$2,$3,'RETOLD_FROM')
+                """,
+                subject_a, source_a, source_other_owner,
+            )
+
+        with pytest.raises(asyncpg.PostgresError, match="source lineage visibility cannot exceed either endpoint visibility"):
+            await owner.execute(
+                """
+                INSERT INTO life_history_source_lineage_edges(
+                    owner_entity_id,source_id,related_source_id,relation_type,
+                    partition,visibility
+                ) VALUES ($1,$2,$3,'QUOTED_FROM','GROWTH','PUBLIC')
+                """,
+                subject_a, source_a, source_public,
+            )
+
+        await owner.execute(
+            """
+            INSERT INTO life_history_source_lineage_edges(
+                owner_entity_id,source_id,related_source_id,relation_type,
+                independence_assessment
+            ) VALUES ($1,$2,$3,'SAME_ORIGINAL_WITNESS_AS','SAME_WITNESS_REPEAT')
+            """,
+            subject_a, source_a, source_b,
+        )
+        with pytest.raises(asyncpg.UniqueViolationError):
+            await owner.execute(
+                """
+                INSERT INTO life_history_source_lineage_edges(
+                    owner_entity_id,source_id,related_source_id,relation_type,
+                    independence_assessment
+                ) VALUES ($1,$2,$3,'SAME_ORIGINAL_WITNESS_AS','SAME_WITNESS_REPEAT')
+                """,
+                subject_a, source_b, source_a,
+            )
+    finally:
+        await owner.close()
