@@ -538,6 +538,24 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             """,
             person_id,
         )
+        confirmed_period_cells = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_period_coverage c
+            JOIN life_history_periods p ON p.id = c.period_id
+            WHERE p.owner_entity_id = $1 AND c.coverage_status = 'USER_CONFIRMED'
+            """,
+            person_id,
+        )
+        marriage_period_event_links = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_period_coverage c
+            JOIN life_history_periods p ON p.id = c.period_id
+            JOIN memory_items m ON m.id = ANY(c.event_ids)
+            WHERE p.owner_entity_id = $1 AND p.slot_id = 'EARLY-ADULT-25'
+              AND m.idempotency_key = 'shen-xinmo:REL-005'
+            """,
+            person_id,
+        )
         timeline_count = await owner.fetchval(
             "SELECT count(*) FROM timeline_events WHERE owner_entity_id = $1",
             person_id,
@@ -589,7 +607,9 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert coverage_count == 63
         assert period_count == 81
         assert period_track_count == 729
-        assert unknown_period_cells == 729
+        assert unknown_period_cells == 727
+        assert confirmed_period_cells == 2
+        assert marriage_period_event_links == 2
         assert timeline_count == 0
         assert memory_count == 10
         assert personality_count == 14
