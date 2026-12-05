@@ -201,3 +201,4 @@ The 16 current ledger records include one compound summary (EXP-008) plus its tw
 The bootstrap is idempotent and rejects seed drift rather than silently overwriting existing event/source records. Unknown dates remain null; age-only milestones retain an age label. The 034 migration makes causal-cycle validation safe for INSERT and UPDATE operations.
 
 知识归属另有独立字段：`knowledge_holder=PROJECT` 与 `acquisition_context=PROJECT_INGESTION` 表示 Amo/项目从用户聊天获得这条资料，不代表沈心沫本人当时知道或经历了“被告知”。将来只有在确认她本人从朋友处获知、自己搜索或阅读资料时，才建立 `knowledge_holder=SUBJECT` 的相应 acquisition；信息提供者、事件见证者和主体本人必须分别标记。
+已知精确日期的经历（当前为出生日期）会在日历行建立 `life_history_day_event_links` 关联；年龄级、学期级或日期未知的经历不会被强行挂到某一天。公开网页研究同样标记为 `knowledge_holder=PROJECT` / `PROJECT_INGESTION`，不代表主体本人搜索、阅读或知道这些资料。
