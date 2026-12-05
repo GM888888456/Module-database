@@ -9,11 +9,13 @@ def test_confirmed_skill_and_company_product_anchors_are_stored_without_invented
         "shen-xinmo:skill:japanese-fluent",
         "shen-xinmo:career:founder-wisdom-hypercube",
         "shen-xinmo:product:read-unwilling-to-put-down",
+        "shen-xinmo:education:academic-performance",
     ):
         assert key in source
     assert 'event_precision="UNKNOWN", life_stage="UNKNOWN"' in source
     assert '"unknowns": ["创立日期", "创立地点", "早期团队与发展过程"]' in source
     assert '"unknowns": ["立项与上线日期", "产品功能细节", "沈心沫个人参与的具体环节"]' in source
+    assert '"unknowns": ["具体分数和排名", "各学校、各学期的成绩差异", "是否获得过奖项或荣誉"]' in source
 
 
 def test_life_history_retrieval_is_topic_routed_and_keeps_unknown_distinct():
