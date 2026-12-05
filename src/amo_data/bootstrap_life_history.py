@@ -985,7 +985,8 @@ async def _bootstrap_experience_ledger(
         allowed_precision = {"YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"}
         if precision not in allowed_precision:
             precision = "UNKNOWN"
-        tz = timezone(timedelta(hours=8))
+        # Date-only values use UTC as a neutral calendar anchor, not as an event timezone or time-of-day claim.
+        tz = timezone.utc
         start_at = None
         end_at = None
         start_text = temporal.get("start")
