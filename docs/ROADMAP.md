@@ -158,5 +158,6 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Persist 9 parallel life tracks per period (729 auditable coverage cells).
 - [x] Keep fixed period definitions in FOUNDATION and progress metadata in audited GROWTH.
 - [x] Make bootstrap idempotent without resetting any already populated coverage cell.
-- [ ] Add authenticated read/update APIs for period-level coverage and connect them to Terminal retrieval/curation.
+- [x] Add authenticated read/update APIs for period-level coverage with owner validation, confirmation scopes and append-only audit history.
+- [ ] Connect period-level coverage reads and updates to Terminal's memory curation pipeline.
 - [ ] Validate migration 016 and the 81/729 bootstrap in disposable PostgreSQL CI.
