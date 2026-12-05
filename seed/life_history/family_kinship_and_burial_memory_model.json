@@ -158,6 +158,7 @@
       "privacy_level"
     ],
     "relation_edge_types": [
+      "PARENT_OF",
       "BIOLOGICAL_PARENT_OF",
       "ADOPTIVE_PARENT_OF",
       "STEP_PARENT_OF",
@@ -188,7 +189,8 @@
       "堂亲/表亲不能只按姓氏推断，必须通过父母双方的亲属边计算。",
       "姻亲称谓（姑父、舅妈、姨父、伯母、婶婶等）从对应亲属的配偶关系推导，不作为血缘关系。",
       "排行、长幼、同父异母/同母异父、收养、继亲等关系未知时，不得擅自套用具体称谓。",
-      "同一个人可有多个称谓，称谓取决于说话者视角、场景、方言和家庭习惯。"
+      "同一个人可有多个称谓，称谓取决于说话者视角、场景、方言和家庭习惯。",
+      "PARENT_OF表示已确认的父母亲属身份关系，但在没有额外证据时不自动细分为生物学、收养或继亲关系；需要细分时再使用对应专用边类型。"
     ],
     "identity_resolution": {
       "identity_key": "person_id",
@@ -435,7 +437,7 @@
     "schema_defined": true,
     "confirmed_person_nodes": 6,
     "confirmed_person_relationship_edges": 6,
-    "confirmed_kinship_address_aliases": 4,
+    "confirmed_kinship_address_aliases": 6,
     "confirmed_grave_sites": 0,
     "confirmed_grave_visits": 0,
     "unknown_personal_details_preserved": true,
