@@ -427,8 +427,8 @@ async def create_knowledge_claim(
 async def search_knowledge(
     q: str,
     domain: str,
-    limit: int = 12,
     principal: Annotated[Principal, Depends(require_scope("data:read"))],
+    limit: int = 12,
 ) -> dict[str, Any]:
     if not q.strip():
         raise HTTPException(status_code=422, detail="query_required")
