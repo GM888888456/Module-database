@@ -3,10 +3,11 @@ from __future__ import annotations
 import asyncio
 import json
 from pathlib import PurePath
+from urllib.parse import quote
 from uuid import UUID
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
 from amo_data.auth import Principal, require_scope
@@ -352,3 +353,30 @@ async def create_local_term(
                 raise HTTPException(status_code=409, detail="local_term_already_exists") from exc
             raise
     return {**dict(row), "llm_calls": 0, "remote_fetches": 0}
+
+
+
+@router.get("/local-documents/{document_id}/download")
+async def download_local_document(
+    document_id: UUID,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
+) -> Response:
+    """Return the exact locally stored original bytes with visibility enforcement."""
+    async with database.connection() as conn:
+        row = await conn.fetchrow(
+            """
+            SELECT original_bytes, media_type, file_name, domain
+            FROM knowledge_documents
+            WHERE id = $1 AND visibility = ANY($2::text[])
+            """,
+            document_id, resolve_read_visibility(principal, scope_type="PRIVATE"),
+        )
+    if row is None:
+        raise HTTPException(status_code=404, detail="local_document_not_found")
+    require_domain_scope(principal, "read", row["domain"])
+    filename = quote(row["file_name"], safe="")
+    return Response(
+        content=bytes(row["original_bytes"]),
+        media_type=row["media_type"],
+        headers={"Content-Disposition": f"attachment; filename*=UTF-8''{filename}"},
+    )
