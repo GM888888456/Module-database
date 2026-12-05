@@ -109,9 +109,9 @@ BEGIN
         bytes_used := 0;
         FOREACH table_name IN ARRAY tracked_tables LOOP
             EXECUTE format(
-                'SELECT coalesce(sum(pg_column_size(t)), 0)::bigint FROM %I t WHERE partition = $1',
-                table_name
-            ) INTO bytes_used USING partition_name;
+                'SELECT coalesce(sum(pg_column_size(t)), 0)::bigint FROM %I t WHERE partition = %L',
+                table_name, partition_name
+            ) INTO bytes_used;
             UPDATE knowledge_partition_usage
                SET used_bytes = used_bytes + bytes_used, updated_at = now()
              WHERE partition = partition_name;
