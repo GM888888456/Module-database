@@ -3,7 +3,9 @@
 
 ALTER TABLE knowledge_learning_logs
     ADD COLUMN visibility text NOT NULL DEFAULT 'PRIVATE'
-        CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC'));
+        CHECK (visibility IN ('PRIVATE','RELATIONSHIP','GROUP','PUBLIC')),
+    ADD COLUMN partition text NOT NULL DEFAULT 'GROWTH'
+        CHECK (partition IN ('FOUNDATION','GROWTH'));
 CREATE INDEX idx_knowledge_learning_visibility
     ON knowledge_learning_logs(learner_entity_id, visibility, created_at DESC);
 
