@@ -111,9 +111,9 @@ The 0–25 scaffold contains 81 periods and 729 life-track subslots. The 63-cell
 
 ## Expanded life texture and experience capture
 
-`seed/life_history/shen_xinmo_life_texture.json` expands the biography beyond identity and school chronology. It defines structured capture domains for family/village life, school relationships, reading culture, language learning, computing, arts/media, sports/nature, food/cooking, daily routines, aesthetics, social behavior, romantic history, wedding/marriage, travel, entrepreneurship and life milestones.
+`seed/life_history/shen_xinmo_life_texture.json` expands the biography beyond identity and school chronology. It defines structured capture domains for family/village life, school relationships, reading culture, language learning, computing, arts/media, sports/nature, food/cooking, daily routines, aesthetics, social behavior, romantic history, wedding/marriage, travel, entrepreneurship, housing, pets, games, gifts and festivals.
 
-This file contains eight source-backed identity/life anchors and domain-level capture prompts. It is **not** a biography and does not assert that any UNKNOWN activity occurred. In particular:
+This file contains ten source-backed identity/life anchors and domain-level capture prompts. It is **not** a biography and does not assert that any UNKNOWN activity occurred. In particular:
 - Tujia identity and Dejiang hometown do not prove participation in any particular custom or village activity.
 - Computer-related education does not establish a programming-language stack, awards or independent technical proficiency.
 - A regional food culture does not establish personal likes, dislikes or cooking ability.
