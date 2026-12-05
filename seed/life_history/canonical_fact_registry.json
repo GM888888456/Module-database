@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "record_kind": "CANONICAL_LIFE_HISTORY_FACT_REGISTRY",
+  "subject": "沈心沫",
+  "generated_from": "seed/life_history/shen_xinmo_experience_ledger.json",
+  "source_policy": "本注册表是经历账本的分类与检索投影，不新增事实，不替代来源账本。每条事实保留原始event_id、source_ref、source_seed_ref、验证状态与时间精度。",
+  "classification_vocabulary": {
+    "EVENT": "有明确发生语义的单次事件",
+    "LONGITUDINAL_ATTRIBUTE": "跨时间持续的属性、能力或表现，不伪装成单次事件",
+    "LIFE_STAGE": "教育或人生阶段经历，起止日期未知时不强制绑定日期",
+    "RELATIONSHIP": "持续关系或关系状态",
+    "RELATIONSHIP_MILESTONE": "关系中的独立里程碑",
+    "PROJECT": "项目/产品生命周期锚点，后续需拆分有证据的真实里程碑",
+    "PROJECT_ORGANIZATION": "组织创立、身份或持续经营状态",
+    "COMPOSITE_SUMMARY": "聚合多个独立事实的摘要，只作导航，不计为独立事件"
+  },
+  "facts": [
+    {
+      "fact_id": "FACT-EXP-001",
+      "source_event_id": "EXP-001",
+      "title": "与墨辞烟青梅竹马、一起长大",
+      "classification": "RELATIONSHIP",
+      "fact_nature": "CONTINUOUS_RELATIONSHIP",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "RELATIONSHIPS",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "CHILDHOOD_FRIEND",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-001",
+      "handling_rule": "关系持续存在；无起止日期，不展开成每日事件。",
+      "unresolved_details": [
+        "初次相识的年龄、日期和地点",
+        "童年共同活动的具体内容",
+        "最早能清楚回忆的一件事"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-002",
+      "source_event_id": "EXP-002",
+      "title": "与墨辞烟共同阅读",
+      "classification": "LONGITUDINAL_ACTIVITY",
+      "fact_nature": "SHARED_ACTIVITY",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "READING_AND_RELATIONSHIPS",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "SHARED_READING_PARTNER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-002",
+      "handling_rule": "共同阅读是持续/重复活动锚点；书目与频率未知。",
+      "unresolved_details": [
+        "第一本共同阅读的书",
+        "书目、作者和题材",
+        "阅读地点、频率以及讨论内容"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-003",
+      "source_event_id": "EXP-003",
+      "title": "初中毕业后分别升学",
+      "classification": "LIFE_STAGE_MILESTONE",
+      "fact_nature": "TRANSITION_EVENT",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "EDUCATION_AND_RELATIONSHIPS",
+      "life_stage": "MIDDLE",
+      "time": {
+        "precision": "TERM",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "CO_PARTICIPANT_IN_EDUCATION_DIVERGENCE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-003",
+      "handling_rule": "初中毕业后的升学分流；具体学期与日期未知。",
+      "unresolved_details": [
+        "墨辞烟所读职校名称与专业",
+        "分别时的具体场景",
+        "之后如何保持联系"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-004",
+      "source_event_id": "EXP-004",
+      "title": "在御茶水女子大学学习信息科学/计算机方向",
+      "classification": "LIFE_STAGE",
+      "fact_nature": "EDUCATION_PERIOD",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "EDUCATION_AND_COMPUTING",
+      "life_stage": "UNIVERSITY",
+      "time": {
+        "precision": "MONTH",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[3]",
+      "handling_rule": "大学就读阶段；仅月级规划精度，公历起止月未知。",
+      "unresolved_details": [
+        "正式专业名称",
+        "入学与毕业年月",
+        "导师、研究室、课程和同学",
+        "具体项目与实习"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-005",
+      "source_event_id": "EXP-005",
+      "title": "日语达到熟练程度",
+      "classification": "LONGITUDINAL_ATTRIBUTE",
+      "fact_nature": "SKILL_ATTRIBUTE",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "LANGUAGE_LEARNING",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#subject.languages",
+      "handling_rule": "日语熟练是能力属性，不是单次事件；形成时间未知。",
+      "unresolved_details": [
+        "开始学习日语的时间",
+        "学习方式和持续时间",
+        "是否取得语言考试证书",
+        "实际使用场景"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-006",
+      "source_event_id": "EXP-006",
+      "title": "创办智慧幻方科技集团",
+      "classification": "PROJECT_ORGANIZATION",
+      "fact_nature": "FOUNDING_AND_ROLE",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "ENTREPRENEURSHIP",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        },
+        {
+          "name": "沈心沫",
+          "role": "FOUNDER",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo_interests.json#confirmed[3]",
+      "handling_rule": "创办集团及创始人/总裁身份；创办日期与里程碑未知。",
+      "unresolved_details": [
+        "创办时间与地点",
+        "创业动机和最初构想",
+        "创始团队与早期组织",
+        "融资、经营和发展节点"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-007",
+      "source_event_id": "EXP-007",
+      "title": "智慧幻方开发读不舍手",
+      "classification": "PROJECT",
+      "fact_nature": "PRODUCT_PROJECT",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "PRODUCT_BUILDING",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "智慧幻方科技集团"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "智慧幻方科技集团",
+          "role": "ORGANIZATION",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_interests.json#confirmed_experiences[4]",
+      "handling_rule": "集团产品项目；立项、研发、上线等节点未确认。",
+      "unresolved_details": [
+        "产品构想提出者",
+        "沈心沫在产品中的具体职责",
+        "立项、研发和上线时间",
+        "核心功能与版本历史"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-008",
+      "source_event_id": "EXP-008",
+      "title": "25岁回国并与墨辞烟结婚",
+      "classification": "COMPOSITE_SUMMARY",
+      "fact_nature": "COMPOSITE_SUMMARY_ONLY",
+      "canonicality": "NON_CANONICAL_COMPOSITE",
+      "domain": "MARRIAGE_AND_LIFE_TURNING_POINT",
+      "life_stage": "EARLY_ADULT",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "SPOUSE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-005",
+      "handling_rule": "回国与结婚的合并摘要；只作聚合入口，不计为独立现实事件。",
+      "unresolved_details": [
+        "回国具体日期与抵达地点",
+        "重逢场景",
+        "登记日期",
+        "婚礼日期、地点及实际执行细节"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-009",
+      "source_event_id": "EXP-009",
+      "title": "求学阶段学习成绩很好",
+      "classification": "LONGITUDINAL_ATTRIBUTE",
+      "fact_nature": "ACADEMIC_PERFORMANCE_ATTRIBUTE",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "EDUCATION_PERFORMANCE",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education",
+      "handling_rule": "求学阶段成绩表现属性；无具体分数、排名或单次奖项。",
+      "unresolved_details": [
+        "具体分数和排名",
+        "各学校、各学期的成绩差异",
+        "是否获得过奖项或荣誉"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-010",
+      "source_event_id": "EXP-010",
+      "title": "出生",
+      "classification": "EVENT",
+      "fact_nature": "BIRTH_EVENT",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "IDENTITY_AND_LIFE_ORIGIN",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "DAY",
+        "start": "2001-05-20",
+        "end": "2001-05-20"
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#subject.birth_date",
+      "handling_rule": "已确认的出生日期单日事件。",
+      "unresolved_details": [
+        "出生时刻",
+        "出生医院或具体地点",
+        "接生与照料人员"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-011",
+      "source_event_id": "EXP-011",
+      "title": "在贵州德江县复兴镇贾村村成长",
+      "classification": "LONGITUDINAL_ATTRIBUTE",
+      "fact_nature": "ORIGIN_AND_HOME_CONTEXT",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "FAMILY_HOME_AND_CULTURAL_BACKGROUND",
+      "life_stage": "PRE_PRIMARY",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#subject.birthplace_and_home_village",
+      "handling_rule": "出生/成长地、民族、家庭结构等背景锚点；不代表持续每日居住。",
+      "unresolved_details": [
+        "父母及祖辈姓名",
+        "三代亲属与旁系亲缘",
+        "家庭住房和居住变化",
+        "主要照料者及家庭日常"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-012",
+      "source_event_id": "EXP-012",
+      "title": "就读梅子小学",
+      "classification": "LIFE_STAGE",
+      "fact_nature": "SCHOOL_ATTENDANCE_PERIOD",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "PRIMARY",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[0]",
+      "handling_rule": "小学就读阶段；具体年月与学期未知。",
+      "unresolved_details": [
+        "入学和毕业年月",
+        "各学期班级与班主任",
+        "任课老师、同桌、同学、闺蜜",
+        "校园活动、学习细节和日常生活"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-013",
+      "source_event_id": "EXP-013",
+      "title": "就读复兴中学",
+      "classification": "LIFE_STAGE",
+      "fact_nature": "SCHOOL_ATTENDANCE_PERIOD",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "MIDDLE",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[1]",
+      "handling_rule": "初中就读阶段；具体年月与学期未知。",
+      "unresolved_details": [
+        "入学和毕业年月",
+        "各学期班级与班主任",
+        "任课老师、同桌、同学、闺蜜",
+        "初中阶段具体事件和升学准备"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-014",
+      "source_event_id": "EXP-014",
+      "title": "就读铜仁一中",
+      "classification": "LIFE_STAGE",
+      "fact_nature": "SCHOOL_ATTENDANCE_PERIOD",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "EDUCATION_ATTENDANCE",
+      "life_stage": "HIGH",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04;conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education_sequence[2]",
+      "handling_rule": "高中就读阶段；具体年月与学期未知。",
+      "unresolved_details": [
+        "入学和毕业年月",
+        "班级、班主任、任课老师、同桌、同学和闺蜜",
+        "成绩、排名、优势学科、竞赛与奖项",
+        "高中生活、升学准备和毕业经历"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-015",
+      "source_event_id": "EXP-015",
+      "title": "25岁回国",
+      "classification": "EVENT",
+      "fact_nature": "RETURN_EVENT",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "RETURN_TO_HOME_COUNTRY",
+      "life_stage": "EARLY_ADULT",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-005",
+      "handling_rule": "25岁回国事件；具体日期与地点未知。",
+      "unresolved_details": [
+        "回国具体日期",
+        "出发城市与抵达城市",
+        "回国原因与决定过程",
+        "同行者、抵达场景及后续安排"
+      ]
+    },
+    {
+      "fact_id": "FACT-EXP-016",
+      "source_event_id": "EXP-016",
+      "title": "与墨辞烟结婚并举行完整中式婚礼",
+      "classification": "RELATIONSHIP_MILESTONE",
+      "fact_nature": "MARRIAGE_EVENT",
+      "canonicality": "CANONICAL_SOURCE_RECORD",
+      "domain": "MARRIAGE",
+      "life_stage": "EARLY_ADULT",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫",
+        "墨辞烟"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        },
+        {
+          "name": "墨辞烟",
+          "role": "SPOUSE",
+          "involvement": "ROLE_ASSERTED_IN_USER_SUPPLIED_ACCOUNT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-05"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "source_seed_ref": "seed/life_history/shen_xinmo_relationship.json#REL-005",
+      "handling_rule": "25岁结婚里程碑；登记日与婚礼日期地点未知。",
+      "unresolved_details": [
+        "结婚登记日期和地点",
+        "婚礼日期与地点",
+        "双方家庭成员及宾客名单",
+        "实际举行的仪式、流程、服饰、宴席与影像记录"
+      ]
+    }
+  ],
+  "integrity_rules": [
+    "UNKNOWN时间不得通过年龄、学制或常识推算为日期。",
+    "来源账本的USER_CONFIRMED表示用户确认该设定/事实，不表示沈心沫本人第一人称回忆。",
+    "长期属性、关系和阶段经历不得转换为逐日事件。",
+    "合并摘要不得与其子事件重复计数。",
+    "公开学校背景不得证明主体本人参加课程、活动或假期。",
+    "原始EXP记录保留；规范化只增加分类与链接，不删除、不覆盖原始来源。"
+  ]
+}
