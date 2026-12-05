@@ -19,7 +19,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
 - [x] Add memory revision lineage columns and an audited, idempotent memory-create API (migration 011; duplicate-key payload mismatch is rejected).
-- [x] Run migrations against PostgreSQL 16 and add migration integration tests (13 migrations were previously validated; migrations 014–016 require the current CI release gate).
+- [x] Run migrations against PostgreSQL 16 and add migration integration tests (13 migrations were previously validated; migrations 014–017 require the current CI release gate).
 - [ ] Add backup/restore automation and restore verification.
 - [ ] Add conflict-safe concurrent writes and retention/compaction policy.
 
@@ -149,7 +149,7 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Add baseline accounting for existing canonical records and retrieval projections.
 - [x] Enforce per-partition capacity inside the write transaction and append immutable accounting events.
 - [x] Prevent runtime quota changes and partition reassignment.
-- [ ] Validate migration 015 and capacity-trigger behavior in a disposable PostgreSQL instance.
+- [x] Validate migration 015 and capacity-trigger behavior in disposable PostgreSQL CI.
 - [ ] Add an authenticated storage-usage reporting endpoint and operational alerts before production rollout.
 
 
@@ -160,7 +160,7 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Make bootstrap idempotent without resetting any already populated coverage cell.
 - [x] Add authenticated read/update APIs for period-level coverage with owner validation, confirmation scopes and append-only audit history.
 - [ ] Connect period-level coverage reads and updates to Terminal's memory curation pipeline.
-- [ ] Validate migration 016 and the 81/729 bootstrap in disposable PostgreSQL CI.
+- [x] Validate migration 016 and the 81/729 bootstrap in disposable PostgreSQL CI.
 
 
 ## P4.8 — Fixed personality and chat-voice foundation
