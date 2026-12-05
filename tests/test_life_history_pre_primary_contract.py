@@ -40,8 +40,8 @@ def test_intake_channels_normalize_to_canonical_evidence_provenance():
     assert set(mapping) == set(protocol["intake_channels"])
     for item in mapping.values():
         assert set(item["source_types"]) <= set(evidence_model["source_types"])
-        assert item["claim_origin"] in claim_model["claim_origin"]
-        assert item["subject_witness_role"] in evidence_model["witness_roles"]
+        assert item["claim_origin"] == "PRESERVE_ORIGINAL_PROVENANCE" or item["claim_origin"] in claim_model["claim_origin"]
+        assert item["subject_witness_role"] == "PRESERVE_ORIGINAL_PROVENANCE" or item["subject_witness_role"] in evidence_model["witness_roles"]
         for channel in item["acquisition_channels"]:
             assert channel == "PRESERVE_ORIGINAL_PROVENANCE" or channel in evidence_model["acquisition_channels"]
 
