@@ -492,7 +492,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "entities": 8,
             "facts": 7,
             "relationships": 7,
-            "memories": 10,
+            "memories": 11,
             "coverage_cells": 63,
             "periods": 81,
             "period_track_cells": 729,
