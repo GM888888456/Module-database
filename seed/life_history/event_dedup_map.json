@@ -67,28 +67,7 @@
     }
   ],
   "standalone_event_ids": [
-    "EXP-001",
-    "EXP-002",
-    "EXP-003",
-    "EXP-004",
-    "EXP-005",
-    "EXP-006",
-    "EXP-007",
-    "EXP-009",
-    "EXP-010",
-    "EXP-011",
-    "EXP-012",
-    "EXP-013",
-    "EXP-014",
-    "EXP-015",
-    "EXP-016",
-    "EXP-017",
-    "EXP-018",
-    "EXP-019",
-    "EXP-020",
-    "EXP-021",
-    "EXP-022",
-    "EXP-023"
+    "EXP-010"
   ],
   "unresolved_duplicate_review": [],
   "safeguards": [
@@ -133,5 +112,5 @@
       "counting_rule": "FAM-EVT-004与EXP-021描述同一童年酒席背景；年龄范围未知，不得投影到0—5岁。"
     }
   ],
-  "standalone_event_semantics": "所有非复合摘要经历记录均保留独立规范记录身份；RELATED_NOT_DUPLICATE关系组中的成员仍分别计数。EXP-008仅是EXP-015与EXP-016的复合摘要，不作为额外独立事实。"
+  "standalone_event_semantics": "仅列出不属于复合摘要、关系/属性关联组且作为独立单次事件处理的事件；当前只有有明确日期的出生事件EXP-010。长期属性、学校阶段、关系锚点和0—5岁重复/偶发背景记录不列为单次独立事件。"
 }
