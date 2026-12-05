@@ -19,7 +19,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
 - [x] Add memory revision lineage columns and an audited, idempotent memory-create API (migration 011; duplicate-key payload mismatch is rejected).
-- [x] Run migrations against PostgreSQL 16 and add migration integration tests (13 migrations applied in CI).
+- [x] Run migrations against PostgreSQL 16 and add migration integration tests (13 migrations were previously validated; migrations 014–016 require the current CI release gate).
 - [ ] Add backup/restore automation and restore verification.
 - [ ] Add conflict-safe concurrent writes and retention/compaction policy.
 
