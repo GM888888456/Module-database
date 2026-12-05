@@ -1,6 +1,5 @@
 -- Separate event chronology/association from causal explanation.
 -- Legacy non-causal relation rows are preserved in the dedicated relation table.
-BEGIN;
 
 CREATE TABLE life_history_event_relations (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -163,4 +162,3 @@ COMMENT ON TABLE life_history_event_causality IS
 COMMENT ON TABLE life_history_event_relations IS
 'Temporal and non-causal relations between events; precedence is acyclic, overlap/co-occurrence is undirected, and association never implies causation.';
 
-COMMIT;
