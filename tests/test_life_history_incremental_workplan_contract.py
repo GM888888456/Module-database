@@ -53,10 +53,25 @@ def test_workplan_records_latest_continuous_execution_and_blockers():
     assert snapshot["stage_progress"]["B01"] == "IN_PROGRESS"
     assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_INTAKE_PENDING")
     assert snapshot["stage_progress"]["B01_15"] == "NOT_STARTED"
-    assert snapshot["validation"]["passed"] == 383
+    assert snapshot["validation"]["passed"] == 398
     assert snapshot["validation"]["failed"] == 0
-    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–043"
+    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–046"
     assert snapshot["verified_inventory"]["age_0_5_personal_scene_memories"] == 0
     assert snapshot["verified_inventory"]["age_0_5_unknown_track_cells"] == 54
     assert plan["database_validation"]["production_migration_status"] == "NOT_EXECUTED"
     assert any("真实来源资料" in item for item in snapshot["unresolved"])
+
+def test_workplan_records_canonical_fact_mapping_and_evidence_intake_completion():
+    plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
+    snapshot = plan["current_execution_snapshot"]
+    assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_ACQUISITION_PENDING")
+    inventory = snapshot["verified_inventory"]
+    assert inventory["canonical_facts"] == 26
+    assert inventory["canonical_fact_database_mappings"] == 26
+    assert inventory["canonical_event_targets"] == 23
+    assert inventory["canonical_context_fact_targets"] == 3
+    assert inventory["canonical_context_source_links"] == 3
+    assert inventory["canonical_context_acquisitions"] == 3
+    assert inventory["total_bootstrapped_memory_acquisitions"] == 33
+    assert plan["database_validation"]["migration_count"] == 46
+    assert plan["database_validation"]["validated"]["permissioned_evidence_intake_api"] is True
