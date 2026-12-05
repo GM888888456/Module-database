@@ -14,3 +14,7 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - `shen_xinmo_experience_ledger.json`: source-backed index of nine already-confirmed life experiences, with time precision, participants, source pointers, unknown details and topic-based retrieval hints. It is a projection/index, not a new independent source of truth.
 
 - `shen_xinmo_personality.json`: 14 user-confirmed, context-sensitive personality and voice rules. It is immutable Foundation seed data; it is not a fixed phrase script. Real style examples are not fabricated.
+- `shen_xinmo_family_network.json` v2: identity resolution, three-generation kinship slots, village social categories, family-event and kinship-term capture contracts.
+- `shen_xinmo_interests.json` v2: separates preference, one-time trial, ongoing interest and skill progression; adds a broad interest taxonomy and daily-life capture dimensions without asserting any unknown hobby.
+- `shen_xinmo_school_network.json` v2: explicit 12+6+6+48 period-slot mapping, teacher/classmate entity rules and semester/month record contracts.
+- `shen_xinmo_timeline_0_25.json` v2: nine detailed life-track capture schemas, period invariants, retrieval rules and honest completeness metrics.
