@@ -1,0 +1,1385 @@
+{
+  "schema_version": 1,
+  "record_kind": "CHILDHOOD_SPATIAL_ACTIVITY_AND_LOCAL_ENVIRONMENT_MODEL",
+  "subject": "沈心沫",
+  "purpose": "把童年生活空间、自然地貌、家庭活动地点、日常路径和主观空间认知连接起来。当前建立空间类型、活动模板、关系边和采集维度；没有证据的地点、路线和活动不实例化为真实记忆。",
+  "linked_models": [
+    "seed/life_history/geospatial_place_context_capture.json",
+    "seed/life_history/early_childhood_caregiving_and_daily_life_model.json",
+    "seed/life_history/family_residence_and_village_network_ledger.json",
+    "seed/life_history/family_interaction_event_ledger_model.json"
+  ],
+  "scope": {
+    "primary_window": {
+      "start": "2001-05-20",
+      "end": "2007-05-19",
+      "label": "0—5岁"
+    },
+    "adjacent_window": {
+      "start": "2007-05-20",
+      "end": "2013-05-19",
+      "label": "6—12岁，仅保留兼容扩展"
+    },
+    "spatial_pattern": "以贾村村及复兴镇为核心，日常活动范围偏本地；出镇低频但不设为零",
+    "evidence": "USER_SUPPLIED_GENERAL_LIFE_PATTERN_AND_GROWTH_PLACE",
+    "warning": "活动范围模式不是某次具体活动或路线记录"
+  },
+  "established_anchors": [
+    {
+      "anchor_id": "SPACE-ANCHOR-001",
+      "name": "贾村村",
+      "type": "VILLAGE",
+      "status": "USER_CONFIRMED_GROWTH_PLACE_CONTEXT",
+      "subject_familiarity": "GENERAL_AREA_FAMILIARITY_EXPECTED",
+      "exact_home": "UNKNOWN",
+      "village_group": "UNKNOWN"
+    },
+    {
+      "anchor_id": "SPACE-ANCHOR-002",
+      "name": "复兴镇",
+      "type": "TOWNSHIP",
+      "status": "ADMINISTRATIVE_AND_LIFE_CONTEXT_ANCHOR",
+      "subject_familiarity": "COARSE_REGIONAL_REFERENCE",
+      "specific_town_center_visit": "NOT_INDIVIDUALLY_CONFIRMED"
+    },
+    {
+      "anchor_id": "SPACE-ANCHOR-003",
+      "name": "广东佛山",
+      "type": "REMOTE_PARENT_WORK_REGION",
+      "status": "PARENTS_WORKED_THERE_USER_CONFIRMED",
+      "subject_childhood_visit": "UNKNOWN"
+    }
+  ],
+  "spatial_node_types": [
+    {
+      "type": "HOUSEHOLD_INTERIOR",
+      "examples": [
+        "堂屋",
+        "卧室",
+        "厨房",
+        "灶屋",
+        "储物空间"
+      ],
+      "rule": "仅为采集类别；不表示沈家房屋确有这些独立房间"
+    },
+    {
+      "type": "HOUSEHOLD_EDGE",
+      "examples": [
+        "门口",
+        "屋檐下",
+        "台阶",
+        "门前空地"
+      ],
+      "rule": "具体结构待口述/影像确认"
+    },
+    {
+      "type": "COURTYARD_OR_SHARED_YARD",
+      "examples": [
+        "院坝",
+        "晒场",
+        "共用空地"
+      ],
+      "rule": "不得预设家庭拥有独立院坝"
+    },
+    {
+      "type": "SETTLEMENT_MICROSPACE",
+      "examples": [
+        "邻近房屋群",
+        "巷道",
+        "村组道路",
+        "小路口"
+      ],
+      "rule": "地点和邻里关系必须分别确认"
+    },
+    {
+      "type": "AGRICULTURAL_SPACE",
+      "examples": [
+        "菜地",
+        "旱地",
+        "稻田",
+        "田坝",
+        "梯田",
+        "果树地"
+      ],
+      "rule": "地类、产权/使用关系及儿童是否到访分别记录"
+    },
+    {
+      "type": "LANDFORM",
+      "examples": [
+        "山脚",
+        "山坡",
+        "山脊",
+        "山坳",
+        "沟谷",
+        "岩壁"
+      ],
+      "rule": "可先用匿名地貌ID，不擅自命名"
+    },
+    {
+      "type": "HYDROGRAPHY",
+      "examples": [
+        "溪沟",
+        "小河",
+        "泉眼",
+        "水塘",
+        "水渠",
+        "河滩"
+      ],
+      "rule": "区分常年/季节性/人工水体，需证据"
+    },
+    {
+      "type": "COMMUNITY_SPACE",
+      "examples": [
+        "村级公共场地",
+        "活动场地",
+        "集体建筑周边"
+      ],
+      "rule": "公共空间存在不等于主体到访"
+    },
+    {
+      "type": "TOWNSHIP_SERVICE_SPACE",
+      "examples": [
+        "集市",
+        "商店",
+        "卫生服务点",
+        "学校",
+        "车站/乘车点"
+      ],
+      "rule": "具体名称、历史存在时间和主体访问需独立验证"
+    },
+    {
+      "type": "TRANSIT_CORRIDOR",
+      "examples": [
+        "步行小路",
+        "机耕道",
+        "村道",
+        "乡道",
+        "公路",
+        "桥梁"
+      ],
+      "rule": "道路几何、历史存在时间和主体实际走过分别记录"
+    },
+    {
+      "type": "FAMILY_VISIT_SPACE",
+      "examples": [
+        "外公外婆家",
+        "亲戚家",
+        "酒席举办地"
+      ],
+      "rule": "只有亲属家访问事件可建立关联；不得从关系图谱自动定位"
+    }
+  ],
+  "spatial_edge_types": [
+    "INSIDE",
+    "AT_EDGE_OF",
+    "NEXT_TO",
+    "ABOVE",
+    "BELOW",
+    "NORTH_OF",
+    "SOUTH_OF",
+    "EAST_OF",
+    "WEST_OF",
+    "VISIBLE_FROM",
+    "OVERLOOKS",
+    "CONNECTED_BY_PATH",
+    "REACHED_VIA",
+    "CROSSES",
+    "BESIDE_WATER",
+    "UPHILL_FROM",
+    "DOWNHILL_FROM",
+    "BETWEEN",
+    "SAME_SETTLEMENT_AS",
+    "HISTORICALLY_CHANGED_TO",
+    "SUBJECT_RECOGNIZES",
+    "SUBJECT_REMEMBERS_ROUTE",
+    "SUBJECT_VISITED",
+    "SUBJECT_LIVED_NEAR"
+  ],
+  "activity_families": [
+    {
+      "family": "HOME_ROUTINE",
+      "activities": [
+        "起床后活动",
+        "吃饭",
+        "午休",
+        "睡前活动",
+        "室内玩耍",
+        "家人交谈"
+      ],
+      "locations": [
+        "HOUSEHOLD_INTERIOR",
+        "HOUSEHOLD_EDGE"
+      ],
+      "people": [
+        "爷爷",
+        "奶奶",
+        "父母",
+        "其他实际在场者"
+      ]
+    },
+    {
+      "family": "YARD_AND_NEAR_HOME",
+      "activities": [
+        "门口停留",
+        "院坝玩耍",
+        "看家人做事",
+        "短距离走动",
+        "与来访者接触"
+      ],
+      "locations": [
+        "HOUSEHOLD_EDGE",
+        "COURTYARD_OR_SHARED_YARD",
+        "SETTLEMENT_MICROSPACE"
+      ],
+      "people": [
+        "照料者",
+        "邻里",
+        "亲属",
+        "玩伴"
+      ]
+    },
+    {
+      "family": "LAND_AND_NATURE",
+      "activities": [
+        "看田地",
+        "在田边活动",
+        "接触山坡/沟谷",
+        "观察动物植物",
+        "接触溪水/水塘"
+      ],
+      "locations": [
+        "AGRICULTURAL_SPACE",
+        "LANDFORM",
+        "HYDROGRAPHY"
+      ],
+      "people": [
+        "照料者",
+        "家人",
+        "玩伴"
+      ]
+    },
+    {
+      "family": "ERRANDS_AND_MARKET",
+      "activities": [
+        "赶集",
+        "买东西",
+        "办事",
+        "陪同采购"
+      ],
+      "locations": [
+        "SETTLEMENT_MICROSPACE",
+        "TOWNSHIP_SERVICE_SPACE",
+        "TRANSIT_CORRIDOR"
+      ],
+      "people": [
+        "同行照料者",
+        "商贩/服务人员"
+      ]
+    },
+    {
+      "family": "KIN_VISITS",
+      "activities": [
+        "去外公外婆家",
+        "亲戚来访",
+        "春节拜年",
+        "参加酒席"
+      ],
+      "locations": [
+        "FAMILY_VISIT_SPACE",
+        "TRANSIT_CORRIDOR"
+      ],
+      "people": [
+        "已确认同行者和具体接待者"
+      ]
+    },
+    {
+      "family": "CARE_AND_HEALTH",
+      "activities": [
+        "就医",
+        "临时照看",
+        "照料者交接",
+        "休息恢复"
+      ],
+      "locations": [
+        "HOUSEHOLD_INTERIOR",
+        "TOWNSHIP_SERVICE_SPACE",
+        "TRANSIT_CORRIDOR"
+      ],
+      "people": [
+        "实际照料者和陪同者"
+      ]
+    },
+    {
+      "family": "COMMUNITY_AND_FESTIVAL",
+      "activities": [
+        "节庆活动",
+        "公共聚集",
+        "村中仪式",
+        "红白喜事"
+      ],
+      "locations": [
+        "COMMUNITY_SPACE",
+        "FAMILY_VISIT_SPACE",
+        "TRANSIT_CORRIDOR"
+      ],
+      "people": [
+        "经证据确认的参与者"
+      ]
+    },
+    {
+      "family": "OUT_OF_TOWNSHIP",
+      "activities": [
+        "探亲",
+        "就医",
+        "旅行/办事"
+      ],
+      "locations": [
+        "TRANSIT_CORRIDOR",
+        "FAMILY_VISIT_SPACE",
+        "TOWNSHIP_SERVICE_SPACE"
+      ],
+      "people": [
+        "同行者未知时保持空值"
+      ],
+      "rule": "低频但允许；每次单独证实，不生成默认目的地"
+    }
+  ],
+  "activity_instance_schema": {
+    "required": [
+      "activity_id",
+      "activity_family",
+      "activity_type",
+      "time_window",
+      "time_precision",
+      "start_space_ref",
+      "end_space_ref",
+      "intermediate_space_refs",
+      "participant_refs",
+      "subject_role",
+      "movement_mode",
+      "source_type",
+      "source_ref",
+      "learned_at",
+      "recorded_at",
+      "evidence_refs",
+      "confidence",
+      "status",
+      "privacy_level"
+    ],
+    "optional": [
+      "parent_activity_id",
+      "parallel_group_id",
+      "interruption_links",
+      "route_ref",
+      "sensory_details",
+      "weather_or_season",
+      "duration_estimate",
+      "repetition_pattern",
+      "memory_fragment",
+      "uncertainty_notes"
+    ],
+    "statuses": [
+      "CONFIRMED",
+      "PARTIALLY_CONFIRMED",
+      "REPORTED_UNVERIFIED",
+      "CANDIDATE_ONLY",
+      "DISPUTED",
+      "UNKNOWN"
+    ],
+    "time_precision": [
+      "EXACT_DATETIME",
+      "DATE",
+      "MONTH",
+      "SEASON",
+      "YEAR",
+      "AGE_RANGE",
+      "RECURRING_UNDATED",
+      "UNKNOWN"
+    ],
+    "source_types": [
+      "SUBJECT_RECOLLECTION",
+      "USER_SUPPLIED_LIFE_HISTORY",
+      "PARENT_REPORT",
+      "GRANDPARENT_REPORT",
+      "RELATIVE_REPORT",
+      "PHOTO_OR_VIDEO",
+      "DOCUMENT",
+      "HISTORICAL_MAP",
+      "CURRENT_MAP",
+      "REMOTE_SENSING",
+      "PUBLIC_SOURCE",
+      "INFERENCE"
+    ],
+    "subject_roles": [
+      "DIRECT_PARTICIPANT",
+      "ACCOMPANIED_BY",
+      "OBSERVER",
+      "RECIPIENT_OF_CARE",
+      "HEARD_ABOUT_LATER",
+      "NOT_INVOLVED_OR_UNKNOWN"
+    ]
+  },
+  "route_model": {
+    "required": [
+      "route_id",
+      "origin_space_ref",
+      "destination_space_ref",
+      "valid_time",
+      "route_segments",
+      "movement_mode",
+      "subject_route_familiarity",
+      "source_type",
+      "evidence_refs",
+      "confidence",
+      "privacy_level"
+    ],
+    "segment_fields": [
+      "segment_order",
+      "from_node",
+      "to_node",
+      "terrain_change",
+      "direction",
+      "landmark_ref_or_anonymous_id",
+      "surface_or_path_type",
+      "time_period",
+      "certainty"
+    ],
+    "route_states": [
+      "MAP_ONLY_CANDIDATE",
+      "HEARD_ABOUT_ROUTE",
+      "SUBJECT_KNOWS_GENERAL_DIRECTION",
+      "SUBJECT_RECALLS_PARTIAL_SEGMENTS",
+      "SUBJECT_RECALLS_SEQUENCE",
+      "SUBJECT_CONFIRMED_ROUTE"
+    ],
+    "rules": [
+      "地图可生成候选路线，不能生成主体走过的路线。",
+      "允许路线只有起点/终点明确，中间段断裂。",
+      "上坡、下坡、过沟、过桥等地形感受可独立于地名记录。",
+      "童年路线必须使用当时道路版本；当前道路仅作为对照。",
+      "路线记忆、地点熟悉度、实际到访事件分开存储。",
+      "同一对地点可能存在多条路线，按季节、交通方式和年份分别记录。"
+    ]
+  },
+  "spatial_cognition_model": {
+    "dimensions": [
+      "PLACE_NAME_RECOGNITION",
+      "PLACE_HIERARCHY",
+      "COARSE_DIRECTION",
+      "RELATIVE_POSITION",
+      "LANDFORM_PROFILE",
+      "WATER_FEATURE_RECOGNITION",
+      "LANDMARK_RECOGNITION",
+      "ROUTE_FRAGMENT",
+      "ROUTE_SEQUENCE",
+      "TRAVEL_EFFORT",
+      "TEMPORAL_CHANGE_AWARENESS",
+      "MEMORY_GAP"
+    ],
+    "output_policy": [
+      "允许说得出大概在哪个方向，但不知道正式地名。",
+      "允许只记得坡、沟、桥、田坝等形态，不知道其名称。",
+      "允许不同年龄形成不同甚至不完全一致的空间版本。",
+      "主体不记得不等于地点不存在；地图上存在也不等于主体记得。",
+      "不得为了让回答流畅而补齐路线缺口。"
+    ],
+    "subject_voice_policy": "仅在有主体回忆/可靠旁证时，才生成第一人称空间记忆；项目推理和地图信息必须以外部知识标记。"
+  },
+  "temporal_layer_rules": [
+    {
+      "period": "2001-05-20/2007-05-19",
+      "rule": "0—5岁空间背景；优先家庭、院落、村组和贾村村级生活空间，不预设具体认知能力或出行事件"
+    },
+    {
+      "period": "2007-05-20/2013-05-19",
+      "rule": "小学阶段可逐步增加学校、集镇和独立活动范围，但必须有年龄匹配证据"
+    },
+    {
+      "period": "2013-05-20/2026-12-05",
+      "rule": "后续道路、建筑、村界和地貌变化另层保存，不覆盖童年空间"
+    }
+  ],
+  "evidence_and_inference_guards": [
+    "沈心沫成长于贾村村是已确认的宽泛空间锚点；其精确住址和村民组仍未知。",
+    "大顶组、茶园、田家等用户提供的本地称呼不能直接当作沈心沫住所或童年活动地点。",
+    "花院子、寨上、下坎土的二手地名线索不能自动分配给沈心沫。",
+    "亲属居住地点未确认前，不能创建去亲戚家的路线。",
+    "地图上有道路/溪流/学校，不代表2001—2007年已经存在或沈心沫接触过。",
+    "同一村、相邻地块、道路相连都不证明串门、共同玩耍或熟悉。",
+    "不根据农村常见生活方式推断她喂鸡、放牛、挑水、下田、赶场或玩水。",
+    "不根据父母外出务工推断她缺少亲情、产生分离焦虑或特定心理后果。",
+    "精确家庭地址、墓地坐标、儿童活动轨迹默认RESTRICTED。"
+  ],
+  "capture_matrix": {
+    "total_dimensions": 100,
+    "domains": [
+      {
+        "domain_id": "HOME_MICROSPACE",
+        "dimensions": [
+          {
+            "dimension_id": "HOME_MICROSPACE-Q01",
+            "prompt": "房屋内可确认的空间名称",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q02",
+            "prompt": "房间之间的大致相对位置",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q03",
+            "prompt": "主要出入口位置",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q04",
+            "prompt": "是否有堂屋及其用途",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q05",
+            "prompt": "厨房/灶屋是否独立",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q06",
+            "prompt": "睡眠空间与其他成员关系",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q07",
+            "prompt": "门口/台阶/屋檐等边缘空间",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q08",
+            "prompt": "室内外过渡路径",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q09",
+            "prompt": "空间随翻修/搬迁的变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HOME_MICROSPACE-Q10",
+            "prompt": "主体对房屋的视觉印象",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "YARD_AND_SETTLEMENT",
+        "dimensions": [
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q01",
+            "prompt": "是否有院坝或共用空地",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q02",
+            "prompt": "院坝与房屋的相对位置",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q03",
+            "prompt": "房屋周边可见的其他建筑",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q04",
+            "prompt": "最近的村组道路或小路",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q05",
+            "prompt": "附近路口及方向感",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q06",
+            "prompt": "邻居是否实际相识",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q07",
+            "prompt": "是否去过邻居家",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q08",
+            "prompt": "是否有公共活动空地",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q09",
+            "prompt": "房屋到村组公共空间的路线",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "YARD_AND_SETTLEMENT-Q10",
+            "prompt": "村组空间名称及来源",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "FIELDS_AND_LAND_USE",
+        "dimensions": [
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q01",
+            "prompt": "附近是否有田地/菜地",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q02",
+            "prompt": "田地相对住所的方向",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q03",
+            "prompt": "田地地形为平地/坡地/梯田",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q04",
+            "prompt": "田坝与沟谷的相对位置",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q05",
+            "prompt": "是否亲自到过田地",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q06",
+            "prompt": "到田地的同行者",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q07",
+            "prompt": "土地是否为家庭使用（证据）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q08",
+            "prompt": "季节性耕作景象是否亲见",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q09",
+            "prompt": "田地边缘道路/小径",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "FIELDS_AND_LAND_USE-Q10",
+            "prompt": "对农田空间的主观熟悉程度",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "HILLS_AND_LANDFORMS",
+        "dimensions": [
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q01",
+            "prompt": "可见山体数量或轮廓印象",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q02",
+            "prompt": "最近山坡的相对方向",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q03",
+            "prompt": "是否记得山脊线",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q04",
+            "prompt": "是否有山坳/垭口",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q05",
+            "prompt": "上坡与下坡的路径片段",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q06",
+            "prompt": "山体是否遮挡视线",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q07",
+            "prompt": "是否记得裸岩/林地等表面",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q08",
+            "prompt": "山坡与田地的关系",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q09",
+            "prompt": "是否亲自到达山坡",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "HILLS_AND_LANDFORMS-Q10",
+            "prompt": "匿名山体的辨认线索",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "STREAMS_AND_WATER",
+        "dimensions": [
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q01",
+            "prompt": "附近是否有溪沟/河流",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q02",
+            "prompt": "水体为常年还是季节性（待证）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q03",
+            "prompt": "水体相对住所的方向",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q04",
+            "prompt": "是否有桥/便道跨越",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q05",
+            "prompt": "是否亲自到过水边",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q06",
+            "prompt": "是否接触/使用过水体",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q07",
+            "prompt": "水塘/水渠/泉眼是否存在",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q08",
+            "prompt": "水体与田坝/沟谷的关系",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q09",
+            "prompt": "雨季与旱季变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "STREAMS_AND_WATER-Q10",
+            "prompt": "对水声/水面/岸边的感官记忆",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "ROUTES_AND_MOVEMENT",
+        "dimensions": [
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q01",
+            "prompt": "从家到村组道路的路线",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q02",
+            "prompt": "从家到亲属家的路线（身份与地点先确认）",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q03",
+            "prompt": "从家到集镇是否去过",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q04",
+            "prompt": "常用步行/乘车方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q05",
+            "prompt": "是否记得上坡下坡段",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q06",
+            "prompt": "是否记得桥/路口/沟渠等锚点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q07",
+            "prompt": "路线是否有季节性变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q08",
+            "prompt": "是否有替代路线",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q09",
+            "prompt": "儿童由谁陪同",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "ROUTES_AND_MOVEMENT-Q10",
+            "prompt": "路线记忆的断点与不确定处",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "MARKET_AND_SERVICES",
+        "dimensions": [
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q01",
+            "prompt": "是否曾到复兴集镇中心",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q02",
+            "prompt": "是否去过集市及其历史位置",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q03",
+            "prompt": "是否进过商店及大致位置",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q04",
+            "prompt": "是否去过卫生服务点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q05",
+            "prompt": "是否去过幼儿园或其他机构",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q06",
+            "prompt": "同行者与出行目的",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q07",
+            "prompt": "是否在老场组历史场址活动",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q08",
+            "prompt": "活动发生时的年龄/年份",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q09",
+            "prompt": "当时道路与交通方式",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "MARKET_AND_SERVICES-Q10",
+            "prompt": "主体是否能辨认相关地点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "KIN_AND_SOCIAL_SPACES",
+        "dimensions": [
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q01",
+            "prompt": "外公外婆家所在地点层级",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q02",
+            "prompt": "是否知道外公外婆家周边地貌",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q03",
+            "prompt": "春节拜年涉及的具体亲属家",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q04",
+            "prompt": "亲戚家是否留宿",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q05",
+            "prompt": "亲属来访时的接待空间",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q06",
+            "prompt": "酒席举办地点类型",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q07",
+            "prompt": "是否去过祖坟或祭扫地点",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q08",
+            "prompt": "祖坟所属支系与墓主",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q09",
+            "prompt": "是否认识亲属住宅外观",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "KIN_AND_SOCIAL_SPACES-Q10",
+            "prompt": "亲属空间熟悉度与到访证据",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "TEMPORAL_AND_HISTORICAL_CHANGE",
+        "dimensions": [
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q01",
+            "prompt": "童年房屋与当前房屋是否一致",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q02",
+            "prompt": "道路何时修建/拓宽",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q03",
+            "prompt": "桥梁/水渠是否发生变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q04",
+            "prompt": "土地利用是否改变",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q05",
+            "prompt": "村民组/村界名称是否变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q06",
+            "prompt": "旧场址与新集镇的区别",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q07",
+            "prompt": "高速施工是否亲眼见过",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q08",
+            "prompt": "地貌变化是否有前后照片",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q09",
+            "prompt": "记忆对应的具体年龄层",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "TEMPORAL_AND_HISTORICAL_CHANGE-Q10",
+            "prompt": "当前地图与童年记忆冲突的处理",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      },
+      {
+        "domain_id": "SENSORY_AND_ORIENTATION",
+        "dimensions": [
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q01",
+            "prompt": "早晨/夜晚可听到的环境声音",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q02",
+            "prompt": "雨季/旱季气味差异",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q03",
+            "prompt": "屋外可见的山体或天际线",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q04",
+            "prompt": "日照方向和阴影印象",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q05",
+            "prompt": "上坡/下坡的身体感受",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q06",
+            "prompt": "走路距离的主观比较",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q07",
+            "prompt": "容易迷路或容易辨认的区域",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q08",
+            "prompt": "方向判断依赖的地标",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q09",
+            "prompt": "季节性环境变化",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          },
+          {
+            "dimension_id": "SENSORY_AND_ORIENTATION-Q10",
+            "prompt": "哪些感官细节只是猜测而非记忆",
+            "status": "NOT_YET_COLLECTED",
+            "answer": null,
+            "evidence_refs": [],
+            "guard": "采集提示，不代表该地点/活动/感官经历确实存在"
+          }
+        ]
+      }
+    ]
+  },
+  "empty_registries": {
+    "spatial_nodes": [],
+    "spatial_edges": [],
+    "activity_instances": [],
+    "route_instances": [],
+    "anonymous_landmarks": [],
+    "subject_spatial_memories": []
+  },
+  "validation": {
+    "expected_capture_dimensions": 100,
+    "capture_dimensions_initially_unanswered": true,
+    "instantiated_real_activity_count": 0,
+    "instantiated_subject_route_count": 0,
+    "instantiated_landmark_memory_count": 0,
+    "synthetic_geography_count": 0,
+    "note": "结构与采集提示，不是地理实测成果或主体已回忆的童年内容"
+  }
+}
