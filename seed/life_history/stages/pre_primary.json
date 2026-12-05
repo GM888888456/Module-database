@@ -24,12 +24,13 @@
       },
       "source_ref": "conversation:2026-12-04",
       "verification": "USER_CONFIRMED",
-      "period_assignment": "AGE_0"
+      "period_assignment": "AGE_0",
+      "canonical_fact_ref": "FACT-EXP-010"
     },
     {
       "anchor_id": "FACT-EXP-011",
-      "kind": "ORIGIN_AND_HOME_CONTEXT",
-      "fact": "出生/成长地为贵州省铜仁市德江县复兴镇贾村村；土家族；普通家庭；独生女",
+      "kind": "ORIGIN_AND_GROWTH_CONTEXT",
+      "fact": "出生/成长地为贵州省铜仁市德江县复兴镇贾村村",
       "time": {
         "precision": "UNKNOWN",
         "start": null,
@@ -38,7 +39,52 @@
       "source_ref": "conversation:2026-12-04",
       "verification": "USER_CONFIRMED",
       "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
-      "note": "未确认各项背景属性的具体生效时间、居住起止或家庭成员细节，不复制到六个年龄年作为逐年事实。"
+      "canonical_fact_ref": "FACT-EXP-011",
+      "note": "不推断0–5岁全程居住或具体搬迁时间。"
+    },
+    {
+      "anchor_id": "FACT-CONTEXT-001",
+      "kind": "ETHNICITY_CONTEXT",
+      "fact": "土家族",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
+      "canonical_fact_ref": "FACT-CONTEXT-001"
+    },
+    {
+      "anchor_id": "FACT-CONTEXT-002",
+      "kind": "FAMILY_BACKGROUND_CONTEXT",
+      "fact": "普通家庭",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
+      "canonical_fact_ref": "FACT-CONTEXT-002",
+      "note": "不推断家庭收入、职业、住房或家庭氛围。"
+    },
+    {
+      "anchor_id": "FACT-CONTEXT-003",
+      "kind": "ONLY_CHILD_CONTEXT",
+      "fact": "独生女",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
+      "canonical_fact_ref": "FACT-CONTEXT-003",
+      "note": "不推断旁系亲属数量或同住成员。"
     }
   ],
   "unassigned_childhood_anchors": [
@@ -527,7 +573,8 @@
     "不虚构父母、祖辈、邻居、玩伴、老师、同学姓名。",
     "不虚构饮食、作息、兴趣、疾病、成长节点或感官记忆。",
     "用户后来补充的回忆必须保留原话、来源时间、知情者/见证者身份和验证状态。",
-    "如某个事件只知道发生在童年但不知道具体年龄，保持未分配状态，不能平均或猜测分配。"
+    "如某个事件只知道发生在童年但不知道具体年龄，保持未分配状态，不能平均或猜测分配。",
+    "每个confirmed_context_anchor必须对应canonical_fact_registry中的唯一fact_id；复合背景必须拆分。"
   ],
   "historical_conversation_audit": {
     "searched_on": "2026-12-05",
@@ -557,5 +604,6 @@
     "capture_cells": 114,
     "purpose": "九条人生轨迹下钻为18个0–5岁子领域；按年龄检索最小相关单元。",
     "status": "STRUCTURE_CREATED_FACTS_STILL_UNKNOWN"
-  }
+  },
+  "handoff_contract_ref": "seed/life_history/b00_b01_handoff_contract.json"
 }
