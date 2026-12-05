@@ -573,6 +573,8 @@ def test_memory_revision_contract_is_append_only_and_source_bound():
     assert "revision_source_ref_required" in route
     assert "memory_owner_mismatch" in route
     assert "memory_revision_not_active" in route
+    assert "revision_must_start_proposed" in route
+    assert "record_verification_events" not in route
     assert "old[\"revision\"] + 1" in route
     assert "revision_must_start_proposed" in route
     verification = (root / "src" / "amo_data" / "verification_routes.py").read_text()
