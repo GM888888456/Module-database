@@ -776,9 +776,9 @@
   "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
   "postgres_version": 16,
   "database_image": "pgvector/pgvector:pg16",
-  "latest_ci_run_id": null,
-  "latest_ci_commit": null,
-  "latest_ci_status": "PENDING_AFTER_MAINLINE_PUSH",
+  "latest_ci_run_id": 47535881434,
+  "latest_ci_commit": "a35325d07b157222a0a353afdd9573474ac858a3",
+  "latest_ci_status": "SUCCESS",
   "latest_test_result": {
    "passed": 477,
    "failed": 0,
@@ -823,12 +823,18 @@
   "validated_for_latest_migrations": true,
   "static_contract_test": "EXECUTED_PASS",
   "static_contract_test_path": "tests/test_life_history_database_semantics_contract.py",
-  "latest_ci_pr_run_id": 47518316736
+  "latest_ci_pr_run_id": 47518316736,
+  "latest_ci_workflow": "CI (.github/workflows/ci.yml) on pull_request for PR #6",
+  "latest_ci_test_result": {
+   "passed": 477,
+   "failed": 0,
+   "skipped": 0
+  }
  },
  "current_execution_snapshot": {
   "recorded_at": "2026-12-05T23:22:00+08:00",
   "branch": "mainline/db-2026-12-05",
-  "head": "PENDING_MAINLINE_COMMIT",
+  "head": "a35325d07b157222a0a353afdd9573474ac858a3",
   "stage_progress": {
    "B00": "COMPLETED",
    "B01": "IN_PROGRESS",
@@ -870,7 +876,9 @@
    "migrations_applied_in_ephemeral_ci": "001–051",
    "python_compile": true,
    "postgres_integration": true,
-   "note": "2026-12-05 本地 mainline/db-2026-12-05：一次性 PostgreSQL 16 从零应用 001–051（重复执行 0 新增），grant_runtime 修复运行角色权限，bootstrap 二次运行全为 0；完整 pytest 477 passed / 0 failed / 0 skipped。CI run id 在推送后回填。"
+   "note": "2026-12-05：mainline/db-2026-12-05 提交 a35325d 的 GitHub Actions CI（PR #6）成功——迁移 001–051 从零应用、grant_runtime 授权、pytest 477 passed / 0 failed / 0 skipped；本地一次性 PostgreSQL 16 复跑同样 477 passed。",
+   "push_run_id": 47535881434,
+   "ci_status": "SUCCESS"
   },
   "verified_inventory": {
    "experience_ledger_events": 23,
@@ -970,7 +978,16 @@
     "second_run_counts_all_zero": true
    },
    "production_migration": "DEPLOYED_046_UPGRADE_TO_051_PENDING",
-   "note": "B08/B09/B10 采集契约与完整性报告完成；新增迁移发现修复与运行角色授权模块；fresh DB 全链路（迁移→授权→测试）477 项通过。"
+   "note": "B08/B09/B10 采集契约与完整性报告完成；新增迁移发现修复与运行角色授权模块；fresh DB 全链路（迁移→授权→测试）477 项通过。",
+   "ci": {
+    "run_id": 47535881434,
+    "commit": "a35325d07b157222a0a353afdd9573474ac858a3",
+    "passed": 477,
+    "failed": 0,
+    "skipped": 0,
+    "status": "SUCCESS",
+    "migrations": "001–051"
+   }
   }
  ]
 }
