@@ -528,6 +528,8 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
             "SELECT object_value FROM facts WHERE subject_id = $1 AND predicate = 'architecture_reference' AND domain = 'company.architecture'",
             company_id,
         )
+        if isinstance(architecture_fact, str):
+            architecture_fact = json.loads(architecture_fact)
         assert brand["entity_type"] == "AI_MODEL_BRAND"
         assert brand_relation == 1
         assert architecture_fact["reference"] == "幻方量化"
