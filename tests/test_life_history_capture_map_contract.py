@@ -86,3 +86,17 @@ def test_bootstrap_indexes_public_sources_as_context_not_personal_events():
     assert '"no_personal_inference": True' in bootstrap
     assert "shen_xinmo_public_context_sources.json" in bootstrap
     assert 'created["public_context_sources"] = await _bootstrap_public_context_sources' in bootstrap
+
+def test_public_context_sources_are_normalized_with_web_acquisition_and_not_personal_event_links():
+    bootstrap = (ROOT / "src/amo_data/bootstrap_life_history.py").read_text(encoding="utf-8")
+    helper_start = bootstrap.index("async def _bootstrap_public_context_sources(")
+    helper_end = bootstrap.index("async def bootstrap_life_history(", helper_start)
+    helper = bootstrap[helper_start:helper_end]
+    assert "INSERT INTO life_history_knowledge_sources" in helper
+    assert "INSERT INTO life_history_memory_acquisitions" in helper
+    assert "'WEB_SEARCH','PUBLIC_INFORMATION'" in helper
+    assert "'OBSERVED'" in helper
+    assert "PUBLIC_INSTITUTIONAL_CONTEXT_NOT_SUBJECT_PERSONAL_EXPERIENCE" in helper
+    assert "no_personal_inference" in helper
+    assert "INSERT INTO timeline_events" not in helper
+    assert "return created_sources, created_acquisitions, created_documents" in helper
