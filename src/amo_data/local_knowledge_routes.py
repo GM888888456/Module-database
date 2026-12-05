@@ -182,7 +182,6 @@ async def search_local_documents(
         raise HTTPException(status_code=422, detail="query_required")
     require_domain_scope(principal, "read", domain)
     allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
-    pattern = f"%{query}%"
     async with database.connection() as conn:
         query_terms = tokenize_local_text(query) or [query]
         alias_rows = await conn.fetch(
