@@ -76,6 +76,21 @@ class AmoDataClient:
             "POST", f"/v1/memories/{memory_id}/revisions", json=revision
         )
 
+    async def get_life_history_coverage(self, owner_entity_id: str) -> dict[str, Any]:
+        return await self._request(
+            "GET", f"/v1/life-history/coverage/{owner_entity_id}"
+        )
+
+    async def get_period_coverage(self, owner_entity_id: str) -> dict[str, Any]:
+        return await self._request(
+            "GET", f"/v1/life-history/period-coverage/{owner_entity_id}"
+        )
+
+    async def update_period_coverage(self, **coverage: Any) -> dict[str, Any]:
+        return await self._request(
+            "PUT", "/v1/life-history/period-coverage", json=coverage
+        )
+
     async def verify_record(
         self, record_type: str, record_id: str, **verification: Any
     ) -> dict[str, Any]:
