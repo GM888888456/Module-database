@@ -27,6 +27,7 @@ CREATE TABLE life_history_event_relations (
     mutability text NOT NULL DEFAULT 'APPEND_ONLY'
         CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
     legacy_causality_id uuid UNIQUE,
+    legacy_metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
     created_at timestamptz NOT NULL DEFAULT now(),
     CHECK (from_event_id <> to_event_id),
     CHECK (
@@ -43,14 +44,14 @@ CREATE TABLE life_history_event_relations (
 INSERT INTO life_history_event_relations(
     owner_entity_id, from_event_id, to_event_id, relation_type,
     directionality, source_refs, verification, confidence, partition,
-    visibility, mutability, legacy_causality_id, created_at
+    visibility, mutability, legacy_causality_id, legacy_metadata, created_at
 )
 SELECT owner_entity_id, cause_event_id, effect_event_id, relation_type,
        CASE WHEN relation_type IN (
            'CO_OCCURS_WITH','CORRELATED_WITH','CONTRADICTS'
        ) THEN 'UNDIRECTED' ELSE 'DIRECTED' END,
        source_refs, verification, confidence, partition, visibility,
-       mutability, id, created_at
+       mutability, id, jsonb_build_object('legacy_causal_strength', causal_strength), created_at
 FROM life_history_event_causality
 WHERE relation_type NOT IN (
     'DIRECT_CAUSE','CONTRIBUTING_CAUSE','TRIGGERED','ENABLES',
