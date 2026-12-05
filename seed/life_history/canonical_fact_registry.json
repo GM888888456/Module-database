@@ -708,6 +708,108 @@
       "summary": "沈心沫在25岁时与青梅竹马墨辞烟结婚；婚礼设定为完整中式婚礼。具体登记日期、婚礼日期地点、宾客和实际仪式执行情况尚未确认。",
       "knowledge_holder": "PROJECT",
       "acquisition_context": "PROJECT_INGESTION"
+    },
+    {
+      "fact_id": "FACT-CONTEXT-001",
+      "source_event_id": null,
+      "title": "土家族",
+      "classification": "IDENTITY_ATTRIBUTE",
+      "fact_nature": "CONFIRMED_CONTEXT_ATTRIBUTE",
+      "canonicality": "CANONICAL_CONTEXT_RECORD",
+      "domain": "ETHNICITY",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo_family_network.json#confirmed_context",
+      "handling_rule": "仅作未定年背景属性；不推断具体生活场景、收入、家庭氛围或居住成员。",
+      "unresolved_details": [],
+      "summary": "土家族",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
+    },
+    {
+      "fact_id": "FACT-CONTEXT-002",
+      "source_event_id": null,
+      "title": "普通家庭",
+      "classification": "FAMILY_CONTEXT_ATTRIBUTE",
+      "fact_nature": "CONFIRMED_CONTEXT_ATTRIBUTE",
+      "canonicality": "CANONICAL_CONTEXT_RECORD",
+      "domain": "FAMILY_BACKGROUND",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo_family_network.json#confirmed_context",
+      "handling_rule": "仅作未定年背景属性；不推断具体生活场景、收入、家庭氛围或居住成员。",
+      "unresolved_details": [],
+      "summary": "普通家庭",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
+    },
+    {
+      "fact_id": "FACT-CONTEXT-003",
+      "source_event_id": null,
+      "title": "独生女",
+      "classification": "FAMILY_STRUCTURE_ATTRIBUTE",
+      "fact_nature": "CONFIRMED_CONTEXT_ATTRIBUTE",
+      "canonicality": "CANONICAL_CONTEXT_RECORD",
+      "domain": "SIBLING_STATUS",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "people_roles": [
+        {
+          "name": "沈心沫",
+          "role": "SUBJECT",
+          "verification": "USER_CONFIRMED",
+          "source_ref": "conversation:2026-12-04"
+        }
+      ],
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo_family_network.json#confirmed_context",
+      "handling_rule": "仅作未定年背景属性；不推断具体生活场景、收入、家庭氛围或居住成员。",
+      "unresolved_details": [],
+      "summary": "独生女",
+      "knowledge_holder": "PROJECT",
+      "acquisition_context": "PROJECT_INGESTION"
     }
   ],
   "integrity_rules": [
@@ -716,7 +818,10 @@
     "长期属性、关系和阶段经历不得转换为逐日事件。",
     "合并摘要不得与其子事件重复计数。",
     "公开学校背景不得证明主体本人参加课程、活动或假期。",
-    "原始EXP记录保留；规范化只增加分类与链接，不删除、不覆盖原始来源。"
+    "原始EXP记录保留；规范化只增加分类与链接，不删除、不覆盖原始来源。",
+    "除经历账本EXP记录外，明确确认的基础背景属性可用FACT-CONTEXT-*独立稳定ID登记；不得伪造EXP编号。",
+    "上下文属性的用户确认不代表主体本人亲历回忆；仍须按knowledge_holder与acquisition_channel标记。",
+    "复合背景句必须拆成最小可验证事实，避免一个锚点捆绑多个不同属性。"
   ],
   "source_ledger_blob_sha": "8dd2dac506e470c8cac440f20b2cab4e0bd541af"
 }
