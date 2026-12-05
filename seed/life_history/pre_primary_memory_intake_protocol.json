@@ -667,7 +667,7 @@
     "registration": "src/amo_data/main.py",
     "authorization": {
       "required_scope": "data:write:timeline",
-      "required_domain_scope": "life_history:write",
+      "required_domain_scope": "data:write:domain:life_history",
       "confirmation": "CONFIRMED_BY_USER requires data:verify:domain:life_history + data:confirm:user; CONFIRMED_BY_ADMIN requires admin:*",
       "default_partition": "GROWTH",
       "default_visibility": "PRIVATE",
