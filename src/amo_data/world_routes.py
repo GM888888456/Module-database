@@ -275,6 +275,8 @@ class WorldProfileCreate(BaseModel):
     def validate_validity(self):
         if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
             raise ValueError("valid_to must be greater than or equal to valid_from")
+        if self.verification in {"OBSERVED", "INFERRED"} and not self.source_ids:
+            raise ValueError("observed_or_inferred_world_profile_requires_sources")
         return self
 
 
@@ -295,6 +297,12 @@ class KnowledgeConceptCreate(BaseModel):
     supersedes_id: UUID | None = None
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
 
+    @model_validator(mode="after")
+    def validate_evidence(self):
+        if self.verification in {"OBSERVED", "INFERRED"} and not self.source_ids:
+            raise ValueError("observed_or_inferred_concept_requires_sources")
+        return self
+
 
 class KnowledgeClaimCreate(BaseModel):
     domain: str = Field(min_length=1, max_length=100)
@@ -312,6 +320,14 @@ class KnowledgeClaimCreate(BaseModel):
     source_ref: str = Field(min_length=1, max_length=500)
     supersedes_id: UUID | None = None
 
+    @model_validator(mode="after")
+    def validate_evidence(self):
+        if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
+            raise ValueError("valid_to must be greater than or equal to valid_from")
+        if self.verification in {"OBSERVED", "INFERRED"} and not self.source_ids:
+            raise ValueError("observed_or_inferred_claim_requires_sources")
+        return self
+
 
 @router.post("/world/profiles")
 async def create_world_profile(
@@ -325,7 +341,7 @@ async def create_world_profile(
     async with database.connection() as conn:
         async with conn.transaction():
             ids = [request.entity_id] + ([request.parent_entity_id] if request.parent_entity_id else [])
-            found = await conn.fetchval("SELECT count(*) FROM entities WHERE id = ANY($1::uuid[])", ids)
+            found = await conn.fetchval("SELECT count(*) FROM entities WHERE id = ANY($1::uuid[]) AND deleted_at IS NULL", ids)
             if found != len(set(ids)):
                 raise HTTPException(status_code=404, detail="world_profile_entity_missing")
             if request.source_ids:
