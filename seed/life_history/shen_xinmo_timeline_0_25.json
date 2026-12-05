@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "record_kind": "AGE_0_25_MONTHLY_LIFE_MEMORY_SCAFFOLD",
   "subject": "沈心沫",
   "purpose": "出生至26周岁生日之前的312个相对年龄月，每月18个可检索维度；保留原81个宏观阶段槽位。",
@@ -5691,7 +5691,8 @@
     ],
     "monthly_period_slots": 312,
     "monthly_retrieval_points": 5616,
-    "note": "结构规模统计不等于事实覆盖率；只有带来源且经确认的记录才计入事实覆盖。"
+    "note": "结构规模统计不等于事实覆盖率；日历日期索引、节假日注释、个人事件是三种独立数据。只有带来源且经确认的个人事实才计入事实覆盖。",
+    "daily_calendar_days": 9131
   },
   "legacy_macro_period_slots": 81,
   "monthly_period_slots": 312,
@@ -11410,10 +11411,11 @@
     "monthly_age_axis": "312个相对年龄月，覆盖0岁至25岁全年",
     "legacy_stage_axis": "保留既有81个年/学期/月度宏观槽位",
     "school_axis": "小学12学期、初中6学期、高中6学期、大学48个月独立关联；未确认入学年月前不绑定年龄月",
-    "total_capture_positions": 393,
+    "total_capture_positions": 9524,
     "retrieval_points": 5616,
     "retrieval_points_per_month": 18,
-    "semantics": "检索点是问题入口/采集字段，不是已经发生的事实。"
+    "semantics": "检索点是问题入口/采集字段，不是已经发生的事实。",
+    "daily_calendar_axis": "9131个连续公历日索引，2001-05-20至2026-05-19"
   },
   "monthly_retrieval_contract": {
     "point_id_format": "RP-{1-based-month-order-3digits}-{DIMENSION}",
@@ -11434,5 +11436,50 @@
       "不根据常见成长规律、学校学制或生日推导具体经历"
     ]
   },
-  "total_capture_positions": 393
+  "total_capture_positions": 393,
+  "daily_calendar": {
+    "coverage_start": "2001-05-20",
+    "coverage_end": "2026-05-19",
+    "coverage_rule": "出生日期至26周岁生日的前一日，覆盖0至25周岁；日期范围只依据已确认生日计算。",
+    "day_slots": 9131,
+    "calendar_systems": [
+      "中国公历",
+      "中国农历（需历法来源核验）",
+      "贵州省/铜仁市/德江县学校校历（待来源核验）",
+      "日本国定假日与御茶水女子大学校历（待来源核验）"
+    ],
+    "daily_capture_channels": [
+      "PERSONAL_EVENTS",
+      "BIRTHDAYS_ANNIVERSARIES",
+      "PUBLIC_HOLIDAYS",
+      "TRADITIONAL_FESTIVALS",
+      "SCHOOL_TERMS_BREAKS",
+      "UNIVERSITY_TERMS_BREAKS",
+      "EXAMS_AND_APPLICATIONS",
+      "TRAVEL_AND_MOVEMENT",
+      "RELATIONSHIP_MILESTONES",
+      "FAMILY_GATHERINGS",
+      "HEALTH_AND_INCIDENTS",
+      "DAILY_ROUTINE_EXCEPTIONS"
+    ],
+    "precision_policy": [
+      "DAY",
+      "MINUTE",
+      "SECOND",
+      "DATE_RANGE",
+      "MONTH_ONLY",
+      "YEAR_ONLY",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "每个公历日期都有日历索引行，但没有个人事件时仍为UNKNOWN",
+      "节日/法定假期/调休/学校假期必须分别标注类型、地区、适用机构、来源与核验状态",
+      "日历上存在假期不代表沈心沫实际放假、返乡、旅行或参加活动",
+      "学校和大学校历按学校、校区、学年分别记录，不能把中国学校假期套用到日本大学",
+      "农历日期与农历节日必须由可信历法数据核验，不可按固定公历日期猜测",
+      "同一事件只保存一个事件本体，通过日期关联表连接多个日期，避免重复记忆",
+      "不确定具体日期时保留日期范围或更粗精度，不强行填入某一天"
+    ],
+    "status": "STRUCTURE_DEFINED_CALENDAR_ANNOTATIONS_PENDING_VERIFIED_SOURCES"
+  }
 }
