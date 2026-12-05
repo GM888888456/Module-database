@@ -985,12 +985,12 @@ async def _bootstrap_experience_ledger(
             end_at = datetime.combine(date.fromisoformat(end_text), time.max, tzinfo=tz)
         if precision == "DAY" and start_at is not None and end_at is None:
             end_at = datetime.combine(date.fromisoformat(start_text), time.max, tzinfo=tz)
-        if temporal.get("age_year") is not None:
-            label = f"{temporal['age_year']}岁（具体日期未知）"
-        elif start_text and end_text and start_text != end_text:
+        if start_text and end_text and start_text != end_text:
             label = f"{start_text}至{end_text}"
         elif start_text:
             label = f"{start_text}（日期精度；具体时刻未知）"
+        elif temporal.get("age_year") is not None:
+            label = f"{temporal['age_year']}岁（具体日期未知）"
         else:
             label = "时间未知"
         age_start = temporal.get("age_start_month")
