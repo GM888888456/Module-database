@@ -51,12 +51,12 @@ def test_workplan_records_latest_continuous_execution_and_blockers():
     snapshot = plan["current_execution_snapshot"]
     assert snapshot["stage_progress"]["B00"] == "COMPLETED"
     assert snapshot["stage_progress"]["B01"] == "IN_PROGRESS"
-    assert snapshot["stage_progress"]["B01_13"].endswith("REAL_EVIDENCE_PENDING")
+    assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_INTAKE_PENDING")
     assert snapshot["stage_progress"]["B01_15"] == "NOT_STARTED"
-    assert snapshot["validation"]["passed"] == 379
+    assert snapshot["validation"]["passed"] == 383
     assert snapshot["validation"]["failed"] == 0
-    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–042"
-    assert snapshot["verified_inventory"]["confirmed_personal_scene_memories_age_0_5"] == 0
-    assert snapshot["verified_inventory"]["intake_records"] == 0
+    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–043"
+    assert snapshot["verified_inventory"]["age_0_5_personal_scene_memories"] == 0
+    assert snapshot["verified_inventory"]["age_0_5_unknown_track_cells"] == 54
     assert plan["database_validation"]["production_migration_status"] == "NOT_EXECUTED"
     assert any("真实来源资料" in item for item in snapshot["unresolved"])
