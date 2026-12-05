@@ -511,10 +511,10 @@ async def search_knowledge(
               AND visibility = ANY($2::text[])
               AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
               AND (
-                  to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(publisher,'')) @@ plainto_tsquery('simple',$4)
-                  OR title ILIKE $5 OR coalesce(publisher,'') ILIKE $5
+                  to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(publisher,'')) @@ plainto_tsquery('simple',$3)
+                  OR title ILIKE $4 OR coalesce(publisher,'') ILIKE $5
               )
-            ORDER BY accessed_at DESC LIMIT $6
+            ORDER BY accessed_at DESC LIMIT $5
             """,
             domain, allowed_visibility, query, pattern, limit,
         )
