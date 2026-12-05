@@ -211,3 +211,6 @@ The bootstrap is idempotent and rejects seed drift rather than silently overwrit
 - User provides a biography fact to the project: `knowledge_holder=PROJECT`, `acquisition_context=PROJECT_INGESTION`, `acquisition_channel=CHAT_MESSAGE`, `perspective=SECOND_HAND`; source contributor and witness status are separate.
 
 These distinctions describe who acquired the information, not whether the underlying claim is true. Claim verification, source reliability, source independence and knowledge-holder scope remain separate fields.
+
+
+0–5岁另有专门的逐年龄采集矩阵：6个年龄年度 × 19个生活领域 = 114个采集单元，每个单元5个证据维度，共570个待核实提示。它们全部是UNKNOWN采集位置，不是114条真实经历；bootstrap只将其作为检索模板写入，不会生成个人事实。
