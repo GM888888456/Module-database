@@ -2,7 +2,7 @@
   "schema_version": 4,
   "record_kind": "AGE_0_25_MONTHLY_LIFE_MEMORY_SCAFFOLD",
   "subject": "沈心沫",
-  "purpose": "出生至26周岁生日之前的312个相对年龄月，每月18个可检索维度；保留原81个宏观阶段槽位。",
+  "purpose": "0至25岁人生记忆的多精度时间轴：81个宏观阶段槽位、312个相对年龄月与18维度月度检索点；每日历索引严格截止2026-12-01。日历槽位不代表个人事件已经发生。",
   "precision_policy": {
     "pre_primary": "YEAR",
     "primary": "TERM",
@@ -27,7 +27,7 @@
     "REL-004",
     "REL-005"
   ],
-  "total_period_slots": 9889,
+  "total_period_slots": 9720,
   "life_tracks": [
     "FAMILY_HOME",
     "EDUCATION",
@@ -5691,9 +5691,9 @@
     ],
     "monthly_period_slots": 312,
     "monthly_retrieval_points": 5616,
-    "note": "结构规模统计不等于事实覆盖率；日历日期索引、节假日注释、个人事件是三种独立数据。只有带来源且经确认的个人事实才计入事实覆盖。",
-    "daily_calendar_days": 9496,
-    "total_capture_positions": 9889,
+    "note": "结构规模不等于事实覆盖率；日历日期索引、节假日注释、学校校历和个人事件分开保存。日历存在不代表沈心沫实际放假、返乡、出游或参与活动。仅带来源并经确认的个人事实才计入事实覆盖。",
+    "daily_calendar_days": 9327,
+    "total_capture_positions": 9720,
     "legacy_macro_period_slots": 81
   },
   "legacy_macro_period_slots": 81,
@@ -11438,12 +11438,12 @@
       "不根据常见成长规律、学校学制或生日推导具体经历"
     ]
   },
-  "total_capture_positions": 9889,
+  "total_capture_positions": 9720,
   "daily_calendar": {
     "coverage_start": "2001-05-20",
-    "coverage_end": "2027-05-19",
-    "coverage_rule": "出生日期至26周岁生日的前一日，覆盖0至25周岁完整年龄段；日期范围只依据已确认生日计算。",
-    "day_slots": 9496,
+    "coverage_end": "2026-12-01",
+    "coverage_rule": "出生日期至用户明确指定的记忆截止日期2026-12-01，首尾均包含；不延伸至26周岁生日。",
+    "day_slots": 9327,
     "calendar_systems": [
       "中国公历",
       "中国农历（需历法来源核验）",
@@ -11481,7 +11481,9 @@
       "同一事件只保存一个事件本体，通过日期关联表连接多个日期，避免重复记忆",
       "不确定具体日期时保留日期范围或更粗精度，不强行填入某一天"
     ],
-    "status": "STRUCTURE_DEFINED_CALENDAR_ANNOTATIONS_PENDING_VERIFIED_SOURCES",
-    "time_detail_policy": "DATETIME事件可在事件details中保留小时、分钟、秒及时区；日期精度与时刻精度分开保存。"
+    "status": "DAILY_INDEX_SCOPE_CONFIRMED_CALENDAR_ANNOTATIONS_PENDING_VERIFIED_SOURCES",
+    "time_detail_policy": "DATETIME事件可在事件details中保留小时、分钟、秒及时区；日期精度与时刻精度分开保存。",
+    "memory_cutoff_date": "2026-12-01",
+    "cutoff_semantics": "2026-12-02及之后不属于本批0-25岁历史记忆；后续由聊天增量追加。"
   }
 }
