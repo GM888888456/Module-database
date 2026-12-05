@@ -7,9 +7,10 @@ CREATE TABLE life_history_event_relations (
     from_event_id uuid NOT NULL REFERENCES timeline_events(id),
     to_event_id uuid NOT NULL REFERENCES timeline_events(id),
     relation_type text NOT NULL CHECK (relation_type IN (
-        'BEFORE','PRECEDES','OVERLAPS','CONCURRENT_WITH','CO_OCCURS_WITH',
-        'DURING','CONTAINS','ALTERNATES_WITH','INTERRUPTS','RESUMES',
-        'PART_OF','CONTEXT_FOR','CORRELATED_WITH','CONTRADICTS'
+        'BEFORE','AFTER','MEETS','PRECEDES','OVERLAPS','STARTS','STARTED_BY',
+        'FINISHES','FINISHED_BY','DURING','CONTAINS','EQUALS','ALTERNATES_WITH',
+        'REPEATS','INTERRUPTS','RESUMES','CONCURRENT_WITH','CO_OCCURS_WITH',
+        'PART_OF','CONTEXT_FOR','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS','UNKNOWN'
     )),
     directionality text NOT NULL CHECK (directionality IN ('DIRECTED','UNDIRECTED')),
     source_refs text[] NOT NULL DEFAULT '{}',
@@ -26,14 +27,16 @@ CREATE TABLE life_history_event_relations (
     mutability text NOT NULL DEFAULT 'APPEND_ONLY'
         CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE')),
     legacy_causality_id uuid UNIQUE,
+    explanation text NOT NULL DEFAULT '',
     legacy_metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
     created_at timestamptz NOT NULL DEFAULT now(),
     CHECK (from_event_id <> to_event_id),
     CHECK (
-        (relation_type IN ('CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS')
+        (relation_type IN ('CO_OCCURS_WITH','CONCURRENT_WITH','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS')
             AND directionality = 'UNDIRECTED')
+        OR (relation_type = 'UNKNOWN' AND directionality = 'UNKNOWN')
         OR
-        (relation_type NOT IN ('CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS')
+        (relation_type NOT IN ('CO_OCCURS_WITH','CONCURRENT_WITH','EQUALS','CORRELATED_WITH','CORRELATES_WITH','CONTRADICTS','UNKNOWN')
             AND directionality = 'DIRECTED')
     )
 );
@@ -48,7 +51,7 @@ CREATE UNIQUE INDEX uq_life_history_event_relations_new_edge
 INSERT INTO life_history_event_relations(
     owner_entity_id, from_event_id, to_event_id, relation_type,
     directionality, source_refs, verification, confidence, partition,
-    visibility, mutability, legacy_causality_id, legacy_metadata, created_at
+    visibility, mutability, legacy_causality_id, explanation, legacy_metadata, created_at
 )
 SELECT owner_entity_id,
        CASE WHEN relation_type IN (
@@ -62,7 +65,8 @@ SELECT owner_entity_id,
            'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'
        ) THEN 'UNDIRECTED' ELSE 'DIRECTED' END,
        source_refs, verification, confidence, partition, visibility,
-       mutability, id, jsonb_build_object('legacy_causal_strength', causal_strength), created_at
+       mutability, id, explanation,
+       jsonb_build_object('legacy_causal_strength', causal_strength), created_at
 FROM life_history_event_causality
 WHERE relation_type NOT IN (
     'DIRECT_CAUSE','CONTRIBUTING_CAUSE','TRIGGERED','ENABLES',
@@ -82,7 +86,8 @@ ALTER TABLE life_history_event_causality
     ADD CONSTRAINT life_history_event_causality_relation_type_check
     CHECK (relation_type IN (
         'DIRECT_CAUSE','CONTRIBUTING_CAUSE','TRIGGERED','ENABLES',
-        'PREVENTS','LEADS_TO','RESULTS_IN'
+        'PREVENTS','LEADS_TO','RESULTS_IN','CAUSES','CONTRIBUTES_TO',
+        'TRIGGERS','MAINTAINS','MEDIATES'
     ));
 
 CREATE FUNCTION validate_life_history_event_relation()
@@ -108,20 +113,22 @@ BEGIN
         NEW.to_event_id := (SELECT greatest(NEW.from_event_id, NEW.to_event_id));
     END IF;
 
-    IF NEW.relation_type IN ('BEFORE','PRECEDES') THEN
+    IF NEW.relation_type IN ('BEFORE','AFTER','MEETS','PRECEDES') THEN
         WITH RECURSIVE reachable(event_id) AS (
-            SELECT NEW.to_event_id
+            SELECT CASE WHEN NEW.relation_type = 'AFTER' THEN NEW.from_event_id ELSE NEW.to_event_id END
             UNION
-            SELECT r.to_event_id
+            SELECT CASE WHEN r.relation_type = 'AFTER' THEN r.from_event_id ELSE r.to_event_id END
               FROM life_history_event_relations r
-              JOIN reachable x ON r.from_event_id = x.event_id
+              JOIN reachable x ON
+                   (CASE WHEN r.relation_type = 'AFTER' THEN r.to_event_id ELSE r.from_event_id END) = x.event_id
              WHERE r.owner_entity_id = NEW.owner_entity_id
-               AND r.relation_type IN ('BEFORE','PRECEDES')
+               AND r.relation_type IN ('BEFORE','AFTER','MEETS','PRECEDES')
                AND r.directionality = 'DIRECTED'
                AND (TG_OP <> 'UPDATE' OR r.id <> NEW.id)
         )
         SELECT EXISTS(
-            SELECT 1 FROM reachable WHERE event_id = NEW.from_event_id
+            SELECT 1 FROM reachable
+             WHERE event_id = CASE WHEN NEW.relation_type = 'AFTER' THEN NEW.to_event_id ELSE NEW.from_event_id END
         ) INTO creates_cycle;
 
         IF creates_cycle THEN
@@ -178,5 +185,5 @@ $$;
 COMMENT ON TABLE life_history_event_causality IS
 'Mechanistic/explanatory causal edges only; chronology and non-causal associations live in life_history_event_relations.';
 COMMENT ON TABLE life_history_event_relations IS
-'Temporal and non-causal relations between events; precedence is acyclic, overlap/co-occurrence is undirected, and association never implies causation.';
+'Allen interval relations and non-causal event associations; precedence is acyclic, undirected relations are explicitly symmetric, and association never implies causation.';
 
