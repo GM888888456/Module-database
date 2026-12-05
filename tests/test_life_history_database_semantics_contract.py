@@ -46,9 +46,10 @@ def test_undirected_legacy_relations_are_normalized_without_losing_rows():
     assert "NEW.from_event_id > NEW.to_event_id" in temporal
     assert "original_from := NEW.from_event_id" in temporal
     assert "original_to := NEW.to_event_id" in temporal
-    assert "'CO_OCCURS_WITH','CONCURRENT_WITH','OVERLAPS','CORRELATED_WITH','CONTRADICTS'" in temporal
-    assert "original_from := NEW.from_event_id" in temporal
-    assert "original_to := NEW.to_event_id" in temporal
+    relation_check = temporal.split("CREATE TABLE life_history_event_relations", 1)[1].split(");", 1)[0]
+    for relation in ("CO_OCCURS_WITH", "CONCURRENT_WITH", "OVERLAPS", "EQUALS", "CORRELATED_WITH", "CORRELATES_WITH", "CONTRADICTS"):
+        assert f"'{relation}'" in relation_check
+    assert "directionality = 'UNDIRECTED'" in relation_check
 
 
 def test_knowledge_holder_scope_preserves_unknown_and_blocks_known_mismatch():
