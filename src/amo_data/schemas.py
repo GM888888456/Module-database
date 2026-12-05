@@ -130,6 +130,28 @@ class MemoryCreateRequest(BaseModel):
         return self
 
 
+class MemoryFoundationPromotionRequest(BaseModel):
+    owner_entity_id: UUID
+    slot_id: str = Field(min_length=1, max_length=40)
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"]
+    source_ref: str = Field(min_length=1, max_length=500)
+    idempotency_key: str = Field(min_length=1, max_length=200)
+    review_note: str = Field(min_length=1, max_length=2000)
+    event_start: datetime | None = None
+    event_end: datetime | None = None
+    age_start_month: int | None = Field(default=None, ge=0)
+    age_end_month: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def validate_promotion_anchor(self):
+        _require_aware_timestamps(self.event_start, self.event_end)
+        if self.event_start and self.event_end and self.event_end < self.event_start:
+            raise ValueError("event_end must be greater than or equal to event_start")
+        if self.age_start_month is not None and self.age_end_month is not None and self.age_end_month < self.age_start_month:
+            raise ValueError("age_end_month must be greater than or equal to age_start_month")
+        return self
+
+
 class FactCreateRequest(BaseModel):
     subject_id: UUID
     predicate: str = Field(min_length=1, max_length=100)
