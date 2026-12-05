@@ -61,6 +61,7 @@ class LifeHistoryEvidenceIntakeRequest(BaseModel):
     owner_entity_id: UUID
     event_id: UUID | None = None
     fact_id: UUID | None = None
+    canonical_fact_ref: str | None = Field(default=None, min_length=1, max_length=120)
     source_ref: str = Field(min_length=1, max_length=1000)
     source_kind: SOURCE_KINDS
     source_entity_id: UUID | None = None
@@ -111,8 +112,9 @@ class LifeHistoryEvidenceIntakeRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_evidence_chain(self):
-        if (self.event_id is None) == (self.fact_id is None):
-            raise ValueError("exactly_one_event_id_or_fact_id_required")
+        target_count = sum(value is not None for value in (self.event_id, self.fact_id, self.canonical_fact_ref))
+        if target_count != 1:
+            raise ValueError("exactly_one_event_fact_or_canonical_fact_ref_required")
         if self.source_kind == "PROJECT_EXISTING_RECORD":
             raise ValueError("project_existing_record_must_preserve_original_provenance")
         if self.original_witness_status == "RESOLVED" and self.original_witness_entity_id is None:
@@ -260,17 +262,33 @@ async def intake_life_history_evidence(
                 if source_entity_type != "PERSON":
                     raise HTTPException(status_code=422, detail="person_source_kind_requires_person_entity")
 
-            if request.event_id:
+            target_event_id = request.event_id
+            target_fact_id = request.fact_id
+            if request.canonical_fact_ref:
+                canonical_target = await conn.fetchrow(
+                    """
+                    SELECT timeline_event_id,fact_id
+                    FROM life_history_canonical_fact_registry
+                    WHERE owner_entity_id=$1 AND canonical_fact_ref=$2
+                    """,
+                    request.owner_entity_id, request.canonical_fact_ref,
+                )
+                if canonical_target is None:
+                    raise HTTPException(status_code=404, detail="canonical_fact_ref_not_found")
+                target_event_id = canonical_target["timeline_event_id"]
+                target_fact_id = canonical_target["fact_id"]
+
+            if target_event_id:
                 linked = await conn.fetchval(
                     "SELECT EXISTS(SELECT 1 FROM timeline_events WHERE id=$1 AND owner_entity_id=$2)",
-                    request.event_id, request.owner_entity_id,
+                    target_event_id, request.owner_entity_id,
                 )
                 if not linked:
                     raise HTTPException(status_code=404, detail="life_history_event_not_found")
             else:
                 linked = await conn.fetchval(
                     "SELECT EXISTS(SELECT 1 FROM facts WHERE id=$1 AND subject_id=$2)",
-                    request.fact_id, request.owner_entity_id,
+                    target_fact_id, request.owner_entity_id,
                 )
                 if not linked:
                     raise HTTPException(status_code=404, detail="life_history_fact_not_found")
@@ -451,7 +469,7 @@ async def intake_life_history_evidence(
                 )
                 lineage_created = lineage_created or lineage_row is not None
 
-            if request.event_id:
+            if target_event_id:
                 link_row = await conn.fetchrow(
                     """
                     INSERT INTO life_history_event_source_links(
@@ -461,7 +479,7 @@ async def intake_life_history_evidence(
                     ON CONFLICT(event_id,acquisition_id,support_role) DO NOTHING
                     RETURNING id
                     """,
-                    request.owner_entity_id, request.event_id, acquisition_id,
+                    request.owner_entity_id, target_event_id, acquisition_id,
                     request.support_role, request.claim_scope, request.link_notes,
                 )
                 link_created = link_row is not None
@@ -475,7 +493,7 @@ async def intake_life_history_evidence(
                     ON CONFLICT(fact_id,acquisition_id,support_role) DO NOTHING
                     RETURNING id
                     """,
-                    request.owner_entity_id, request.fact_id, acquisition_id,
+                    request.owner_entity_id, target_fact_id, acquisition_id,
                     request.support_role, request.claim_scope, request.link_notes,
                 )
                 link_created = link_row is not None
@@ -488,8 +506,9 @@ async def intake_life_history_evidence(
                 """,
                 principal.id, str(acquisition_id), request_id,
                 json.dumps({
-                    "source_id": str(source_id), "event_id": str(request.event_id) if request.event_id else None,
-                    "fact_id": str(request.fact_id) if request.fact_id else None,
+                    "source_id": str(source_id), "event_id": str(target_event_id) if target_event_id else None,
+                    "fact_id": str(target_fact_id) if target_fact_id else None,
+                    "canonical_fact_ref": request.canonical_fact_ref,
                     "acquisition_channel": request.acquisition_channel,
                     "knowledge_holder": request.knowledge_holder,
                     "acquisition_context": request.acquisition_context,
@@ -503,7 +522,8 @@ async def intake_life_history_evidence(
     return {
         "source_id": str(source_id),
         "acquisition_id": str(acquisition_id),
-        "event_id": str(request.event_id) if request.event_id else "",
-        "fact_id": str(request.fact_id) if request.fact_id else "",
+        "event_id": str(target_event_id) if target_event_id else "",
+        "fact_id": str(target_fact_id) if target_fact_id else "",
+        "canonical_fact_ref": request.canonical_fact_ref or "",
         "status": "created" if source_created or acquisition_created or link_created or lineage_created else "reused",
     }
