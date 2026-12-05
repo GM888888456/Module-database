@@ -592,7 +592,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_creates_n
         assert proposed_wedding["verification"] == "PROPOSED"
         assert proposed_wedding["visibility"] == "PRIVATE"
         assert proposed_wedding["partition"] == "GROWTH"
-        assert proposed_wedding["life_stage"] == "POST_25"
+        assert proposed_wedding["life_stage"] == "EARLY_ADULT"
         assert proposed_wedding["life_track"] == "RELATIONSHIPS"
         assert retrieval_count >= 20
     finally:
