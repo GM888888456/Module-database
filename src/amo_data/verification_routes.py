@@ -156,7 +156,7 @@ async def verify_record(
                     record_id,
                 )
                 for ancestor in ancestors:
-                    if ancestor["current_status"] in {"SUPERSEDED", "REJECTED", "DISPUTED"}:
+                    if ancestor["current_status"] in {"SUPERSEDED", "REJECTED"}:
                         continue
                     await conn.execute(
                         """
