@@ -41,12 +41,12 @@ $$;
 
 CREATE INDEX idx_knowledge_concepts_fts
     ON knowledge_concepts USING gin (
-        to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(definition,'') || ' ' || array_to_string(aliases,' '))
+        to_tsvector('simple'::regconfig, coalesce(title,'') || ' ' || coalesce(definition,'') || ' ' || array_to_string(aliases,' '))
     );
 CREATE INDEX idx_knowledge_claims_fts
-    ON knowledge_claims USING gin (to_tsvector('simple', claim_text));
+    ON knowledge_claims USING gin (to_tsvector('simple'::regconfig, claim_text));
 CREATE INDEX idx_knowledge_sources_fts
-    ON knowledge_source_registry USING gin (to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(publisher,'')));
+    ON knowledge_source_registry USING gin (to_tsvector('simple'::regconfig, coalesce(title,'') || ' ' || coalesce(publisher,'')));
 
 COMMENT ON TABLE world_entity_profiles IS
     'Append-only, source-backed spatial and institutional profiles linked to canonical entities.';
