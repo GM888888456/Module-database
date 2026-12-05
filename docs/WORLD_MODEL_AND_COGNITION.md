@@ -107,3 +107,16 @@ Migrations 018–023 are development-only. It must be validated against a fresh 
 - Local search requires data:read and the requested domain read scope; it applies the caller's visibility envelope and excludes PROPOSED, REJECTED and SUPERSEDED records.
 - Learning logs default to PRIVATE. Group retrieval must never widen into private learning records.
 - Corrections append a successor record; the API never edits an existing source, claim, concept, world profile or interpretation in place.
+
+
+## Retrieval semantics
+
+The local knowledge search endpoint returns distinct record types rather than flattening everything into one undifferentiated answer:
+- CONCEPT: curriculum and prerequisite structure.
+- CLAIM: atomic assertion with source IDs, validity and conflict key.
+- SOURCE: source metadata and retrieval pointer; registration is not proof that every statement in the source is correct.
+- WORLD_PROFILE: spatial/institutional facts with time range and source references.
+- INTERPRETATION: learner-authored synthesis with evidence claim IDs, confidence and uncertainty.
+- ACQUISITION_ROUTE: instructions for where and how to search; never factual evidence.
+
+Ordinary retrieval excludes PROPOSED, UNCONFIRMED, REJECTED and SUPERSEDED source/concept/claim/world-profile records. INFERRED and DISPUTED items remain explicitly labelled. Interpretation records retain their epistemic status. Visibility is resolved before querying every record family; GROUP-only records are never included in private-scope retrieval and private records are never included in group-scope retrieval.
