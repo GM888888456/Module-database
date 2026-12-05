@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "record_kind": "AKC_ECOSYSTEM_ARCHITECTURE_REQUIREMENTS",
+  "canonical_system": "AKC统一知识中心",
+  "verification": "USER_CONFIRMED",
+  "source_ref": "conversation:2026-12-04",
+  "purpose": "将人格、人生记忆、关系、公司、医院、银行及通用知识统一纳入同一知识中心；Amo运行时仅保留少量检索钩子。",
+  "single_source_of_truth": {
+    "storage": "shared PostgreSQL data platform",
+    "total_capacity_mb": 1000,
+    "partitions": [
+      {
+        "name": "FOUNDATION",
+        "capacity_mb": 300,
+        "share_percent": 30,
+        "scope": [
+          "人格核心",
+          "0-25岁人生记忆",
+          "家庭与三代亲属关系",
+          "教育成长线",
+          "稳定关系",
+          "经确认的组织身份与核心事实"
+        ]
+      },
+      {
+        "name": "GROWTH",
+        "capacity_mb": 700,
+        "share_percent": 70,
+        "scope": [
+          "25岁以后持续记忆",
+          "聊天增量",
+          "日常状态与事件",
+          "通用知识",
+          "公司业务动态",
+          "医院业务记录",
+          "银行业务记录"
+        ]
+      }
+    ],
+    "rule": "所有领域共用实体、事实、关系、记忆、来源、验证、权限和检索模型；不得为公司、医院、银行或插件另建互相竞争的知识数据库。"
+  },
+  "organization": {
+    "canonical_name": "智慧幻方科技集团",
+    "verification": "USER_CONFIRMED",
+    "source_ref": "conversation:2026-12-04",
+    "founder": "沈心沫",
+    "founder_title": "创始人、总裁",
+    "architecture_reference": {
+      "organization": "幻方量化",
+      "person": "梁文锋",
+      "nature": "架构设计参考",
+      "is_affiliation_or_partnership": false,
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "model_brand": {
+      "name": "AiopAmo",
+      "category": "大模型品牌",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "product": {
+      "name": "读不舍手",
+      "category": "阅读软件",
+      "relationship": "智慧幻方科技集团开发的阅读软件",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05"
+    }
+  },
+  "integrated_domains": [
+    {
+      "domain": "persona",
+      "module": "Terminal",
+      "status": "INTEGRATION_REQUIRED",
+      "description": "人格核心与少量运行时检索钩子"
+    },
+    {
+      "domain": "life_history",
+      "module": "Terminal",
+      "status": "INTEGRATION_REQUIRED",
+      "description": "0-25岁基础人生记忆、成长线和日常增量"
+    },
+    {
+      "domain": "relationships",
+      "module": "Relationship",
+      "status": "INTEGRATION_REQUIRED",
+      "description": "人物、家庭、关系和关系事件"
+    },
+    {
+      "domain": "company",
+      "module": "Company",
+      "status": "INTEGRATION_REQUIRED",
+      "description": "智慧幻方科技集团、AiopAmo、读不舍手及后续企业业务知识"
+    },
+    {
+      "domain": "healthcare",
+      "module": "Medical/Hospital",
+      "status": "INTEGRATION_REQUIRED",
+      "description": "医院业务域；具体医院、机构、业务字段和数据源尚未由用户指定"
+    },
+    {
+      "domain": "banking",
+      "module": "Finance/Bank",
+      "status": "INTEGRATION_REQUIRED",
+      "description": "银行业务域；具体银行、机构、业务字段和数据源尚未由用户指定"
+    },
+    {
+      "domain": "knowledge.general",
+      "module": "Terminal",
+      "status": "INTEGRATION_REQUIRED",
+      "description": "跨领域可复用通用知识"
+    }
+  ],
+  "integration_contract": {
+    "shared_primitives": [
+      "entities",
+      "facts",
+      "relationships",
+      "memory_items",
+      "timeline_events",
+      "personality_traits",
+      "retrieval_documents",
+      "source_provenance",
+      "verification_events",
+      "audit_events"
+    ],
+    "domain_isolation": "各领域通过 domain namespace 和最小权限 scopes 隔离；跨域关联使用稳定 entity_id 和显式 relationship，不复制多份权威记录。",
+    "privacy": "医疗、银行和个人关系默认 PRIVATE；群聊检索不得读取私聊或医疗/银行私有记录。",
+    "verification": "来源、时间精度、验证状态和修订链必须保留；未知不得推断为事实。",
+    "lifecycle": "普通新增内容先进入 GROWTH；只有满足授权和确认条件的稳定人格/人生事实才可进入 FOUNDATION。",
+    "amo_runtime": "Amo本体只保留检索钩子、路由规则和少量必要配置；长人格、人生档案、公司/医院/银行知识全部由知识中心按需检索。",
+    "prompt_budget": "禁止每轮常驻注入完整人格和全量知识；按当前话题、关系、领域和权限返回少量相关片段。"
+  },
+  "exclusions": [
+    "不得虚构医院或银行的具体名称、账户、人员、科室、产品或业务数据。",
+    "不得把幻方量化写成智慧幻方科技集团的母公司、合作方或投资方；目前只确认其为架构设计参考。",
+    "不得把AiopAmo误写成独立公司；当前确认身份为智慧幻方科技集团的大模型品牌。",
+    "不得把读不舍手与AiopAmo混为同一产品；前者是阅读软件，后者是大模型品牌。"
+  ]
+}
