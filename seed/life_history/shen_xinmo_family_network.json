@@ -88,13 +88,13 @@
       "label": "旁系亲属",
       "slots": [
         {
-          "role": "PATERNAL_UNcles_AUNTS",
+          "role": "PATERNAL_AUNTS_UNCLES",
           "name": null,
           "status": "UNKNOWN",
           "cardinality": "UNKNOWN"
         },
         {
-          "role": "MATERNAL_UNcles_AUNTS",
+          "role": "MATERNAL_AUNTS_UNCLES",
           "name": null,
           "status": "UNKNOWN",
           "cardinality": "UNKNOWN"
