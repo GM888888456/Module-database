@@ -150,3 +150,18 @@ def test_contact_profiles_link_only_supported_family_fact_sources():
             assert profile["familiarity_level"] == "UNKNOWN"
             assert profile["knows_face_status"] == "UNKNOWN"
             assert profile["contact_frequency"] == "UNKNOWN"
+
+
+
+def test_undated_relationship_and_reading_memories_remain_outside_pre_primary():
+    ledger = load("shen_xinmo_experience_ledger.json")
+    stage = load("stages/pre_primary.json")
+    matrix = load("stages/pre_primary_capture_matrix.json")
+    handoff = load("b00_b01_handoff_contract.json")["current_handoff"]
+    events = {x["event_id"]: x for x in ledger["events"]}
+    for event_id in ("EXP-001", "EXP-002"):
+        assert events[event_id]["life_stage"] == "UNKNOWN"
+        assert events[event_id]["time"]["precision"] == "UNKNOWN"
+        assert event_id not in {x["source_event_id"] for x in stage["unassigned_childhood_anchors"]}
+        assert event_id not in {x["source_event_id"] for x in matrix["shared_unassigned_anchors"]}
+        assert event_id in handoff["childhood_age_unknown_source_event_ids"]
