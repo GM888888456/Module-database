@@ -203,7 +203,11 @@
       "time_precision": "AGE_RANGE",
       "time_window": "0—5岁阶段；具体年份和日期未知",
       "place_ref": null,
-      "participant_person_refs": [],
+      "participant_person_refs": [
+        "PERSON-SHEN-XINMO-FATHER",
+        "PERSON-SHEN-XINMO-MOTHER",
+        "PERSON-SHEN-XINMO"
+      ],
       "subject_role": "PARTICIPANT",
       "event_status": "CONFIRMED",
       "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
@@ -223,6 +227,11 @@
         "拜访顺序",
         "停留时长",
         "每年是否都发生"
+      ],
+      "participant_link_status": "CONFIRMED_ROLE_ANCHORS_LINKED",
+      "related_family_branch_refs": [
+        "LINEAGE-MATERNAL-SHENXINMO",
+        "PATERNAL_SIDE_UNSPECIFIED"
       ]
     },
     {
@@ -234,7 +243,11 @@
       "time_precision": "AGE_RANGE",
       "time_window": "0—5岁阶段；具体年份和日期未知",
       "place_ref": null,
-      "participant_person_refs": [],
+      "participant_person_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
+        "PERSON-SHEN-XINMO"
+      ],
       "subject_role": "ACCOMPANIED_BY",
       "event_status": "CONFIRMED",
       "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
@@ -253,6 +266,11 @@
         "是否留宿",
         "同行者是否固定",
         "当时见到的其他亲属"
+      ],
+      "participant_link_status": "CONFIRMED_ROLE_ANCHORS_LINKED",
+      "related_family_branch_refs": [
+        "LINEAGE-PATERNAL-SHENXINMO",
+        "LINEAGE-MATERNAL-SHENXINMO"
       ]
     },
     {
@@ -264,7 +282,11 @@
       "time_precision": "AGE_RANGE",
       "time_window": "0—5岁阶段；具体年份和日期未知",
       "place_ref": null,
-      "participant_person_refs": [],
+      "participant_person_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+        "PERSON-SHEN-XINMO"
+      ],
       "subject_role": "HOSTED",
       "event_status": "CONFIRMED",
       "knowledge_source": "USER_SUPPLIED_LIFE_HISTORY",
@@ -283,6 +305,10 @@
         "是否留宿",
         "接待地点细节",
         "共同活动"
+      ],
+      "participant_link_status": "CONFIRMED_ROLE_ANCHORS_LINKED",
+      "related_family_branch_refs": [
+        "LINEAGE-MATERNAL-SHENXINMO"
       ]
     },
     {
@@ -313,7 +339,8 @@
         "年份",
         "参加人员",
         "是否涉及婚礼/寿宴/乔迁/丧事等"
-      ]
+      ],
+      "participant_link_status": "RELATIVE_IDENTITIES_UNKNOWN_NO_PERSON_NODES_CREATED"
     }
   ],
   "family_branch_linkage": {
@@ -375,9 +402,10 @@
     "event_schema_defined": true,
     "confirmed_event_records": 4,
     "exact_dates_known": 0,
-    "named_relative_participants_linked": 0,
+    "named_relative_participants_linked": 6,
     "verified_event_place_links": 0,
     "grave_ritual_events_confirmed": 0,
-    "status": "EVENT_FRAMEWORK_DEFINED_FOUR_BROAD_CHILDHOOD_EVENT_FACTS_CAPTURED_DETAILS_PENDING"
+    "status": "FOUR_BROAD_CHILDHOOD_EVENTS_CAPTURED_THREE_LINKED_TO_CONFIRMED_FAMILY_ANCHORS_DETAILS_PENDING",
+    "event_person_links": 3
   }
 }
