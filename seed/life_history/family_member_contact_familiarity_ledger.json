@@ -210,8 +210,6 @@
       "familiarity_level": "UNKNOWN",
       "has_confirmed_direct_contact_event": true,
       "linked_event_refs": [
-        "FAM-EVT-001",
-        "FAM-EVT-002",
         "FAM-EVT-003"
       ],
       "contact_evidence_status": "BROAD_CHILDHOOD_EVENT_LINK_ONLY_DETAILS_UNRESOLVED",
@@ -222,14 +220,10 @@
       "last_contact_time": "UNKNOWN",
       "contact_frequency": "UNKNOWN",
       "contact_modes": [
-        "NEW_YEAR_VISIT_TARGET",
-        "SUMMER_VISIT_TARGET",
         "VISIT_TO_JIACUN"
       ],
       "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE",
       "linked_fact_refs": [
-        "FAM-FACT-006",
-        "FAM-FACT-007",
         "FAM-FACT-008"
       ]
     },
@@ -240,8 +234,6 @@
       "familiarity_level": "UNKNOWN",
       "has_confirmed_direct_contact_event": true,
       "linked_event_refs": [
-        "FAM-EVT-001",
-        "FAM-EVT-002",
         "FAM-EVT-003"
       ],
       "contact_evidence_status": "BROAD_CHILDHOOD_EVENT_LINK_ONLY_DETAILS_UNRESOLVED",
@@ -252,14 +244,10 @@
       "last_contact_time": "UNKNOWN",
       "contact_frequency": "UNKNOWN",
       "contact_modes": [
-        "NEW_YEAR_VISIT_TARGET",
-        "SUMMER_VISIT_TARGET",
         "VISIT_TO_JIACUN"
       ],
       "subject_memory_scope": "NO_AUTOBIOGRAPHICAL_SCENE_CAN_BE_GENERATED_FROM_KINSHIP_EDGE_ALONE",
       "linked_fact_refs": [
-        "FAM-FACT-006",
-        "FAM-FACT-007",
         "FAM-FACT-008"
       ]
     },
