@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "record_kind": "PRE_PRIMARY_YEARLY_LIFE_HISTORY",
+  "subject": "沈心沫",
+  "coverage": {
+    "birth_date": "2001-05-20",
+    "age_years": [
+      0,
+      5
+    ],
+    "period_count": 6,
+    "calendar_rule": "每个年龄年从生日当天开始，至下一生日的前一日结束。"
+  },
+  "source_policy": "本文件仅把已确认事实放入有证据支持的时间位置；未能确定具体年龄的童年关系、生活细节和背景属性不强行分配到某一年。",
+  "confirmed_context_anchors": [
+    {
+      "anchor_id": "FACT-EXP-010",
+      "kind": "BIRTH_EVENT",
+      "fact": "沈心沫出生",
+      "time": {
+        "precision": "DAY",
+        "start": "2001-05-20",
+        "end": "2001-05-20"
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "AGE_0"
+    },
+    {
+      "anchor_id": "FACT-EXP-011",
+      "kind": "ORIGIN_AND_HOME_CONTEXT",
+      "fact": "出生/成长地为贵州省铜仁市德江县复兴镇贾村村；土家族；普通家庭；独生女",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "source_ref": "conversation:2026-12-04",
+      "verification": "USER_CONFIRMED",
+      "period_assignment": "UNPERIODIZED_CONTEXT_ONLY",
+      "note": "未确认各项背景属性的具体生效时间、居住起止或家庭成员细节，不复制到六个年龄年作为逐年事实。"
+    }
+  ],
+  "unassigned_childhood_anchors": [
+    {
+      "source_event_id": "EXP-001",
+      "reason": "青梅竹马关系已确认，但初识年龄、日期和具体共同活动未知；不分配到特定年龄年。"
+    },
+    {
+      "source_event_id": "EXP-002",
+      "reason": "共同阅读已确认，但开始年龄、书目和阅读场景未知；不分配到特定年龄年。"
+    }
+  ],
+  "periods": [
+    {
+      "period_id": "PRE-00",
+      "age_year": 0,
+      "label": "0岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2001-05-20",
+        "end": "2002-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": [
+        "FACT-EXP-010"
+      ]
+    },
+    {
+      "period_id": "PRE-01",
+      "age_year": 1,
+      "label": "1岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2002-05-20",
+        "end": "2003-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    },
+    {
+      "period_id": "PRE-02",
+      "age_year": 2,
+      "label": "2岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2003-05-20",
+        "end": "2004-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    },
+    {
+      "period_id": "PRE-03",
+      "age_year": 3,
+      "label": "3岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2004-05-20",
+        "end": "2005-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    },
+    {
+      "period_id": "PRE-04",
+      "age_year": 4,
+      "label": "4岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2005-05-20",
+        "end": "2006-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    },
+    {
+      "period_id": "PRE-05",
+      "age_year": 5,
+      "label": "5岁",
+      "time": {
+        "precision": "YEAR_OF_AGE",
+        "start": "2006-05-20",
+        "end": "2007-05-19"
+      },
+      "tracks": [
+        {
+          "track": "FAMILY_HOME",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "EDUCATION",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "FRIENDS_SOCIAL",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "INTERESTS_SKILLS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "WORK_INDEPENDENCE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "RELATIONSHIPS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "DAILY_LIFE",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "HEALTH_DEVELOPMENT",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        },
+        {
+          "track": "MAJOR_TURNING_POINTS",
+          "status": "UNKNOWN",
+          "facts": [],
+          "source_refs": [],
+          "note": "尚无可核验的该年龄年个人经历资料；UNKNOWN不代表没有发生。"
+        }
+      ],
+      "known_event_refs": []
+    }
+  ],
+  "completeness": {
+    "confirmed_dated_events": 1,
+    "confirmed_unperiodized_context_anchors": 1,
+    "unknown_track_cells": 54,
+    "known_event_refs": 1,
+    "personal_scene_memories": 0,
+    "note": "六个年龄年×九条轨迹=54个待采集格；这是采集覆盖，不是已发生事件数。"
+  },
+  "integrity_rules": [
+    "年龄年边界由已确认出生日期计算，不能据此推算入学日期或其他事件日期。",
+    "不将贵州、德江、贾村或土家族的一般文化背景写成沈心沫亲历的具体场景。",
+    "不虚构父母、祖辈、邻居、玩伴、老师、同学姓名。",
+    "不虚构饮食、作息、兴趣、疾病、成长节点或感官记忆。",
+    "用户后来补充的回忆必须保留原话、来源时间、知情者/见证者身份和验证状态。",
+    "如某个事件只知道发生在童年但不知道具体年龄，保持未分配状态，不能平均或猜测分配。"
+  ]
+}
