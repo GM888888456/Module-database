@@ -1,0 +1,289 @@
+{
+ "schema_version": 1,
+ "record_kind": "LIFE_HISTORY_INTEGRITY_REPORT",
+ "subject": "沈心沫",
+ "batch": "B10_INTEGRATION",
+ "generated_at": "2026-12-05",
+ "branch": "mainline/db-2026-12-05",
+ "purpose": "B10全量整合的完整性快照：所有数字从seed文件实际统计得出，可由 tests/test_life_history_retrieval_integration_contract.py 重新统计比对。",
+ "count_verification": {
+  "method": "报告数字与seed文件实际内容一致；结构测试在脚本内重新统计并逐项比对。",
+  "counted_from": [
+   "seed/life_history/canonical_fact_registry.json",
+   "seed/life_history/shen_xinmo_experience_ledger.json",
+   "seed/life_history/event_dedup_map.json",
+   "seed/life_history/shen_xinmo_timeline_0_25.json",
+   "seed/life_history/stages/pre_primary.json",
+   "seed/life_history/stages/primary.json",
+   "seed/life_history/stages/middle.json",
+   "seed/life_history/stages/high.json",
+   "seed/life_history/stages/university.json",
+   "seed/life_history/stages/age_23_24.json",
+   "seed/life_history/stages/age_25_daily.json"
+  ]
+ },
+ "verified_state_counts": {
+  "canonical_fact_registry_records": {
+   "value": 26,
+   "source": "seed/life_history/canonical_fact_registry.json",
+   "counted_as": "len(facts)；23条与经历账本一一对应，另3条FACT-CONTEXT背景属性。"
+  },
+  "experience_ledger_events": {
+   "value": 23,
+   "source": "seed/life_history/shen_xinmo_experience_ledger.json",
+   "counted_as": "len(events)，与event_count字段一致；EXP-001至EXP-023。"
+  },
+  "event_dedup_groups": {
+   "value": 5,
+   "source": "seed/life_history/event_dedup_map.json",
+   "counted_as": "len(groups)；EXP-008仅作EXP-015+EXP-016组合摘要，不重复计数。"
+  },
+  "macro_stage_slots": {
+   "value": 81,
+   "source": "seed/life_history/shen_xinmo_timeline_0_25.json",
+   "counted_as": "len(slots)，与legacy_macro_period_slots及completeness_metrics一致。"
+  },
+  "monthly_slots": {
+   "value": 307,
+   "source": "seed/life_history/shen_xinmo_timeline_0_25.json",
+   "counted_as": "len(monthly_slots)，与completeness_metrics.monthly_period_slots一致。"
+  },
+  "monthly_retrieval_points": {
+   "value": 5526,
+   "source": "seed/life_history/shen_xinmo_timeline_0_25.json",
+   "counted_as": "total_retrieval_points，与completeness_metrics一致。"
+  },
+  "daily_calendar_days": {
+   "value": 9327,
+   "source": "seed/life_history/shen_xinmo_timeline_0_25.json",
+   "counted_as": "daily_calendar.day_slots，与completeness_metrics.daily_calendar_days一致。"
+  },
+  "age_25_daily_capture_days": {
+   "value": 196,
+   "source": "seed/life_history/stages/age_25_daily.json",
+   "counted_as": "daily_capture_index.day_count与completeness.daily_capture_days；窗口2026-05-20至2026-12-01，全部UNKNOWN。"
+  },
+  "stage_projection_files": {
+   "value": 7,
+   "source": "seed/life_history/stages/",
+   "files": [
+    "pre_primary.json",
+    "primary.json",
+    "middle.json",
+    "high.json",
+    "university.json",
+    "age_23_24.json",
+    "age_25_daily.json"
+   ],
+   "counted_as": "七个阶段投影文件；stages/pre_primary_capture_matrix.json是采集矩阵，不计入阶段投影。"
+  },
+  "total_capture_positions": {
+   "value": 9715,
+   "source": "seed/life_history/shen_xinmo_timeline_0_25.json",
+   "counted_as": "total_capture_positions（completeness_metrics）。"
+  }
+ },
+ "stage_completeness": {
+  "pre_primary": {
+   "period_slots": 6,
+   "confirmed_dated_events": 1,
+   "confirmed_unperiodized_context_anchors": 4,
+   "known_event_refs": 7,
+   "unknown_track_cells": 54,
+   "fine_grained_capture_cells": 114,
+   "personal_scene_memories": 0
+  },
+  "primary": {
+   "period_slots": 12,
+   "unknown_period_slots": 12,
+   "confirmed_dated_events": 0,
+   "confirmed_unperiodized_stage_anchors": 1,
+   "personal_scene_memories": 0
+  },
+  "middle": {
+   "period_slots": 6,
+   "unknown_period_slots": 6,
+   "confirmed_dated_events": 0,
+   "confirmed_unperiodized_stage_anchors": 1,
+   "confirmed_stage_exit_transitions": 1,
+   "personal_scene_memories": 0
+  },
+  "high": {
+   "period_slots": 6,
+   "unknown_period_slots": 6,
+   "confirmed_dated_events": 0,
+   "confirmed_unperiodized_stage_anchors": 1,
+   "personal_scene_memories": 0
+  },
+  "university": {
+   "period_slots": 48,
+   "unknown_period_slots": 48,
+   "confirmed_dated_events": 0,
+   "confirmed_unperiodized_stage_anchors": 1,
+   "personal_scene_memories": 0
+  },
+  "age_23_24": {
+   "period_slots": 2,
+   "unknown_period_slots": 2,
+   "confirmed_dated_events": 0,
+   "unassigned_project_contexts": 2,
+   "personal_scene_memories": 0
+  },
+  "age_25_daily": {
+   "period_slots": 1,
+   "unknown_period_slots": 1,
+   "confirmed_dated_events": 0,
+   "confirmed_age_year_anchors": 1,
+   "confirmed_undated_milestones": 3,
+   "daily_capture_days": 196,
+   "personal_scene_memories": 0
+  },
+  "totals": {
+   "stage_period_slots": 81,
+   "personal_scene_memories": 0,
+   "note": "各阶段槽位合计81，与宏观槽位一致；所有阶段personal_scene_memories均为0。"
+  }
+ },
+ "overall_assessment": {
+  "structure": "STRUCTURE_ESTABLISHED",
+  "personal_scene_memories": 0,
+  "statement": "结构已建立：81宏观槽位、307月槽、5526检索点、9327日历日、196个25岁逐日索引、7个阶段投影、26条规范事实、23条经历账本均已就位且带来源与UNKNOWN语义。个人场景记忆为0：所有采集槽位保持UNKNOWN，等待真实来源（用户回忆、原始材料、公开资料）后逐槽补充。UNKNOWN不等于没有发生；结构规模不等于事实覆盖率。",
+  "forbidden_claims": [
+   "不得把槽位或格子的存在称为人生记忆已完成。",
+   "UNKNOWN不能计为已覆盖。",
+   "候选内容不能计入确认覆盖率。",
+   "无资料与明确不存在必须分别统计。"
+  ]
+ },
+ "batch_status": [
+  {
+   "id": "B00_FOUNDATION_AUDIT",
+   "label": "事实底座与重复项审计",
+   "status": "COMPLETED",
+   "tests": [
+    "tests/test_life_history_canonical_fact_registry.py",
+    "tests/test_life_history_b00_b01_handoff_contract.py"
+   ]
+  },
+  {
+   "id": "B01_PRE_PRIMARY",
+   "label": "出生至入学前（0–5岁）",
+   "status": "IN_PROGRESS",
+   "tests": [
+    "tests/test_life_history_pre_primary_contract.py",
+    "tests/test_life_history_pre_primary_matrix_contract.py",
+    "tests/test_life_history_pre_primary_intake_geospatial_contracts.py",
+    "tests/test_life_history_b00_b01_handoff_contract.py",
+    "tests/test_life_history_b00_b01_family_crossrefs.py"
+   ]
+  },
+  {
+   "id": "B02_PRIMARY",
+   "label": "梅子小学（小学六年十二学期）",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
+   "tests": [
+    "tests/test_life_history_stage_files_contract.py"
+   ]
+  },
+  {
+   "id": "B03_MIDDLE",
+   "label": "复兴中学（初中三年六学期）",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
+   "tests": [
+    "tests/test_life_history_stage_files_contract.py"
+   ]
+  },
+  {
+   "id": "B04_HIGH",
+   "label": "铜仁一中（高中三年六学期）",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
+   "tests": [
+    "tests/test_life_history_stage_files_contract.py"
+   ]
+  },
+  {
+   "id": "B05_UNIVERSITY",
+   "label": "御茶水女子大学（48个月）",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
+   "tests": [
+    "tests/test_life_history_stage_files_contract.py"
+   ]
+  },
+  {
+   "id": "B06_AGE_23_24",
+   "label": "23–24岁（毕业后、创业前后）",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
+   "tests": [
+    "tests/test_life_history_stage_files_contract.py"
+   ]
+  },
+  {
+   "id": "B07_AGE_25",
+   "label": "25岁（2026-05-20至2026-12-01）",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
+   "tests": [
+    "tests/test_life_history_stage_files_contract.py",
+    "tests/test_age25_temporal_precision_contract.py"
+   ]
+  },
+  {
+   "id": "B08_FAMILY_VILLAGE",
+   "label": "三代家庭与贾村社会网络",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
+   "tests": [
+    "tests/test_life_history_village_social_network_capture_contract.py",
+    "tests/test_life_history_village_social_network_crossrefs.py",
+    "tests/test_life_history_family_village_contract.py"
+   ],
+   "note": "三代家庭图与贾村社会网络采集模型已建立并通过结构测试；真实姓名与关系边等待用户来源资料。"
+  },
+  {
+   "id": "B09_LIFE_TEXTURE",
+   "label": "兴趣、习惯、审美与生活质感",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
+   "tests": [
+    "tests/test_life_texture_contract.py",
+    "tests/test_life_history_interests_habits_contract.py"
+   ],
+   "note": "兴趣四态模型与习惯重复观察规则已建立并通过结构测试；具体爱好/饮食/作息事实等待用户来源资料。"
+  },
+  {
+   "id": "B10_INTEGRATION",
+   "label": "全量整合、检索与人物记忆表达",
+   "status": "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING",
+   "tests": [
+    "tests/test_life_history_retrieval_integration_contract.py"
+   ],
+   "note": "memory_retrieval_contract.json 与 life_history_integrity_report.json 已建立并通过结构测试；运行时接入与真实问答验收未执行。"
+  }
+ ],
+ "b10_acceptance_check": {
+  "能回答我经历/我看见/朋友告诉我/我查到/我推测的区别": {
+   "status": "CONTRACT_DEFINED_RUNTIME_PENDING",
+   "evidence": "memory_retrieval_contract.json#retrieval_viewpoints与question_form_routing：SELF_RECOLLECTION/DIRECT_WITNESS/FAMILY_REPORTED/FRIEND_REPORTED/PUBLIC_WEB/DOCUMENT/PROJECT_RETRIEVAL/MODEL_INFERENCE八视角，映射recall_engine四视角与fusion获知渠道。"
+  },
+  "冲突版本并存且可追溯": {
+   "status": "RULES_DEFINED_NO_CURRENT_CONFLICT_INSTANCES",
+   "evidence": "memory_retrieval_contract.json#conflict_coexistence_rules引用fusion conflict_model；当前multi_source_evidence_fusion.json capture_status.open_conflicts=0。"
+  },
+  "不因摘要压缩丢失关键关系和细节": {
+   "status": "RULES_DEFINED",
+   "evidence": "memory_retrieval_contract.json#summary_compression_protection：关键关系、日期精度、来源链、UNKNOWN标记为受保护字段。"
+  },
+  "所有批次有自动化结构测试": {
+   "status": "SATISFIED_FOR_B00_B10_STRUCTURE_LAYER",
+   "evidence": "B00–B10 均有 tests/ 下的结构契约测试；B02–B09 的采集结构与 B10 检索契约已建立，个人事实采集仍等待真实来源。"
+  }
+ },
+ "database_and_runtime_state": {
+  "runtime_connection": "NOT_CONNECTED",
+  "database_verification": "VERIFIED_ON_DISPOSABLE_POSTGRES_16",
+  "verification_evidence": "一次性 PostgreSQL 16 从零应用 001–051，重复执行 applied_this_run=0；grant_runtime 补齐运行角色权限；bootstrap 二次运行全为 0；完整 pytest 477 passed / 0 failed / 0 skipped。",
+  "note": "本仓库为 seed 与契约层；生产部署状态以 workplan.database_validation 为准，不因 Git 提交推断已部署。"
+ },
+ "integrity_rules": [
+  "所有数字从seed文件实际统计，测试脚本重新统计比对。",
+  "结构已建立、个人场景记忆为0、等待真实来源是本报告的核心结论。",
+  "不得虚构来源、日期、人物或事件以填充UNKNOWN槽位。"
+ ]
+}

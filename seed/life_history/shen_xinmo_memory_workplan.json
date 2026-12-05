@@ -19,7 +19,7 @@
   "validate_json_and_cross_references_before_commit": true,
   "preserve_unknown_and_conflicts": true,
   "no_claim_of_pytest_or_database_success_without_execution": true,
-  "branch": "feature/shen-xinmo-world-model-cognition",
+  "branch": "mainline/db-2026-12-05",
   "continue_until_blocked": true,
   "reassess_remaining_after_each_subtask": true,
   "record_phase_results_and_next_steps": true
@@ -676,7 +676,7 @@
   {
    "id": "B08_FAMILY_VILLAGE",
    "label": "三代家庭与贾村社会网络",
-   "status": "PENDING",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
    "scope": [
     "父母和四位祖辈",
     "父系母系旁系亲属",
@@ -691,19 +691,21 @@
    ],
    "deliverables": [
     "family/family_graph.json",
-    "family/village_network.json"
+    "family/village_network.json",
+    "tests/test_life_history_family_village_contract.py"
    ],
    "acceptance": [
     "姓名和关系有来源",
     "血缘、姻亲、邻里分开",
     "讲述者与亲历者分开",
     "未知成员不推断不存在"
-   ]
+   ],
+   "note": "三代家庭图槽位与贾村社会网络采集模型已建立并通过结构测试；真实亲属姓名、血缘/姻亲边和村庄关系仍为UNKNOWN，等待用户来源资料。"
   },
   {
    "id": "B09_LIFE_TEXTURE",
    "label": "兴趣、习惯、审美与生活质感",
-   "status": "PENDING",
+   "status": "STRUCTURE_CREATED_FACTS_PENDING",
    "scope": [
     "共同阅读书单",
     "音乐影视动漫与游戏",
@@ -718,18 +720,20 @@
    ],
    "deliverables": [
     "interests/interest_timeline.json",
-    "daily_life/habit_timeline.json"
+    "daily_life/habit_timeline.json",
+    "tests/test_life_history_interests_habits_contract.py"
    ],
    "acceptance": [
     "兴趣标签不等于真实经历",
     "单次行为不推断长期习惯",
     "技能水平必须有实例或明确确认"
-   ]
+   ],
+   "note": "兴趣四态模型与日常习惯重复观察规则已建立并通过结构测试；具体书目、爱好、饮食和作息事实仍为UNKNOWN，单次行为不推断长期习惯。"
   },
   {
    "id": "B10_INTEGRATION",
    "label": "全量整合、检索与人物记忆表达",
-   "status": "PENDING",
+   "status": "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING",
    "scope": [
     "统一事件ID和人物实体",
     "跨阶段关系与因果图",
@@ -745,14 +749,16 @@
    ],
    "deliverables": [
     "memory_retrieval_contract.json",
-    "life_history_integrity_report.json"
+    "life_history_integrity_report.json",
+    "tests/test_life_history_retrieval_integration_contract.py"
    ],
    "acceptance": [
     "能回答我经历/我看见/朋友告诉我/我查到/我推测的区别",
     "冲突版本并存且可追溯",
     "不因摘要压缩丢失关键关系和细节",
     "所有批次有自动化结构测试"
-   ]
+   ],
+   "note": "八视角检索契约、冲突并存与摘要压缩保护规则、完整性报告和结构测试已完成；Terminal/AstrBot运行时接入与真实问答验收尚未执行。"
   }
  ],
  "context_budget_policy": {
@@ -764,19 +770,21 @@
  },
  "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。",
  "database_validation": {
-  "branch": "feature/shen-xinmo-world-model-cognition",
-  "latest_migration": "046_canonical_fact_registry_identity_map.sql",
-  "migration_count": 46,
+  "branch": "mainline/db-2026-12-05",
+  "latest_migration": "051_protect_capacity_policy.sql",
+  "migration_count": 51,
   "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
   "postgres_version": 16,
   "database_image": "pgvector/pgvector:pg16",
-  "latest_ci_run_id": 47518314640,
-  "latest_ci_commit": "a65418aff3cb333cbb1f40981c4f6c04bb9e71e4",
-  "latest_ci_status": "SUCCESS",
+  "latest_ci_run_id": null,
+  "latest_ci_commit": null,
+  "latest_ci_status": "PENDING_AFTER_MAINLINE_PUSH",
   "latest_test_result": {
-   "passed": 398,
+   "passed": 477,
    "failed": 0,
-   "warning_count": 1
+   "skipped": 0,
+   "scope": "mainline/db-2026-12-05 full pytest incl. PostgreSQL 16 integration on a disposable database",
+   "executed_at": "2026-12-05T23:28:00+08:00"
   },
   "validated": {
    "all_migrations_apply": true,
@@ -801,11 +809,15 @@
    "permissioned_evidence_intake_api": true,
    "evidence_intake_retry_idempotency": true,
    "canonical_fact_registry_identity_mapping": true,
-   "canonical_context_fact_source_links": true
+   "canonical_context_fact_source_links": true,
+   "migration_runner_discovery_and_checksum": true,
+   "fresh_database_001_051_idempotent": true,
+   "full_suite_with_postgres_integration": true,
+   "runtime_role_privilege_provisioning": true
   },
   "production_migration_status": "EXECUTED_ON_MAINLINE",
   "terminal_runtime_integration_status": "NOT_EXECUTED",
-  "note": "2026-12-05：mainline/db-2026-12-05 的 001–051 已在本地生产部署 /data/amo-data-platform 应用（pgvector:pg16，schema_migrations=51）。",
+  "note": "2026-12-05：在一次性 PostgreSQL 16 (pgvector/pgvector:pg16) 数据库上按生产路径验证——先应用 001–051（第二次 applied_this_run=0），再执行 python -m amo_data.grant_runtime 补齐运行角色权限，随后完整 pytest 477 passed / 0 failed / 0 skipped。bootstrap 幂等另测：首次 27 项计数非零，二次运行全部为 0。生产部署 /data/amo-data-platform 当前为 046，升级到 051 的步骤与证据另行记录。",
   "latest_code_commit": "4d33e1fc39ab48c4524b6f72b028908bf0d9cf0c",
   "automated_test_execution": "CI_EXECUTED_SUCCESS",
   "validated_for_latest_migrations": true,
@@ -814,25 +826,25 @@
   "latest_ci_pr_run_id": 47518316736
  },
  "current_execution_snapshot": {
-  "recorded_at": "2026-12-05T12:12:40Z",
-  "branch": "feature/shen-xinmo-world-model-cognition",
-  "head": "a65418aff3cb333cbb1f40981c4f6c04bb9e71e4",
+  "recorded_at": "2026-12-05T23:22:00+08:00",
+  "branch": "mainline/db-2026-12-05",
+  "head": "PENDING_MAINLINE_COMMIT",
   "stage_progress": {
    "B00": "COMPLETED",
    "B01": "IN_PROGRESS",
    "B01_13": "EVIDENCE_INTAKE_API_AND_CANONICAL_FACT_IDENTITY_COMPLETE_REAL_SCENE_ACQUISITION_PENDING",
    "B01_14": "CI_PASS_398_0_1",
    "B01_15": "NOT_STARTED",
-   "B02_TO_B10": "PENDING",
+   "B02_TO_B10": "STRUCTURE_CREATED_FACTS_PENDING",
    "B02": "STRUCTURE_CREATED_FACTS_PENDING",
    "B03": "STRUCTURE_CREATED_FACTS_PENDING",
    "B04": "STRUCTURE_CREATED_FACTS_PENDING",
    "B05": "STRUCTURE_CREATED_FACTS_PENDING",
    "B06": "STRUCTURE_CREATED_FACTS_PENDING",
    "B07": "STRUCTURE_CREATED_FACTS_PENDING",
-   "B08": "PENDING",
-   "B09": "PENDING",
-   "B10": "PENDING"
+   "B08": "STRUCTURE_CREATED_FACTS_PENDING",
+   "B09": "STRUCTURE_CREATED_FACTS_PENDING",
+   "B10": "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING"
   },
   "completed_subtasks": [
    "完成跨模型家庭事件参与者与接触档案引用审计；外公外婆直接接触仅关联其到访贾村事件，不推断每次春节/暑假均在场。",
@@ -843,18 +855,22 @@
    "实现并注册受权限控制的POST /v1/life-history/evidence/intake，支持来源、获知、事件/事实链接、来源谱系、幂等重试和审计记录。",
    "新增迁移046建立稳定FACT-*身份映射；23条事件事实映射到timeline_events，3条上下文事实映射到独立facts记录。",
    "bootstrap为3条上下文事实建立PROJECT/PROJECT_INGESTION来源采集记录和事实来源链接；bootstrap二次运行不重复创建。",
-   "补充规范事实身份、证据入口、来源独立性、见证视角、重试幂等和数据库集成测试。"
+   "补充规范事实身份、证据入口、来源独立性、见证视角、重试幂等和数据库集成测试。",
+   "B08：建立 family/family_graph.json 三代家庭图槽位与 family/village_network.json 贾村社会网络采集模型；未知成员保留UNKNOWN采集位，血缘/姻亲/照料/同住/联系/情感分维度，配套契约测试。",
+   "B09：建立 interests/interest_timeline.json 兴趣四态时间线与 daily_life/habit_timeline.json 日常习惯采集结构；确认项引用FACT/EXP，未确认项全部UNKNOWN，配套契约测试。",
+   "B10：建立 memory_retrieval_contract.json 八视角检索契约与 life_history_integrity_report.json 完整性快照；数字由测试从seed重新统计比对。",
+   "在一次性 PostgreSQL 16 上从零验证 001–051 迁移、运行角色权限、bootstrap 幂等与完整测试套件（477 passed）。",
+   "修复镜像内迁移目录发现缺陷（site-packages 下 parents[2]/migrations 解析错误会静默应用 0 个迁移）；新增 tests/test_migrate_discovery.py。",
+   "新增 python -m amo_data.grant_runtime：升级后为 runtime 角色补齐新对象权限并把 schema_migrations 收紧为只读；接入 docker-compose 与 CI。"
   ],
   "validation": {
-   "push_run_id": 47518314640,
-   "pull_request_run_id": 47518316736,
-   "passed": 400,
+   "passed": 477,
    "failed": 0,
-   "warning_count": 1,
+   "skipped": 0,
    "migrations_applied_in_ephemeral_ci": "001–051",
    "python_compile": true,
    "postgres_integration": true,
-   "note": "2026-12-05 本地复跑 mainline/db-2026-12-05：400 passed, 21 skipped（含新增 9 个阶段投影契约测试）；生产迁移已应用至 051。"
+   "note": "2026-12-05 本地 mainline/db-2026-12-05：一次性 PostgreSQL 16 从零应用 001–051（重复执行 0 新增），grant_runtime 修复运行角色权限，bootstrap 二次运行全为 0；完整 pytest 477 passed / 0 failed / 0 skipped。CI run id 在推送后回填。"
   },
   "verified_inventory": {
    "experience_ledger_events": 23,
@@ -879,10 +895,12 @@
    "0–5岁具体年份、亲属真实姓名、拜年顺序、探亲次数/路线、酒席类型和单次场景仍未知。",
    "来源谱系与原始见证人信息目前只在字段/入口层可表达，真实人物与独立来源仍需实际证据后录入。",
    "B01.15尚未执行Terminal/AstrBot运行时接入验收。",
-   "生产数据库迁移未执行；CI仅验证临时PostgreSQL数据库。",
-   "B02–B07 阶段投影文件已建立结构（槽位映射+已确认锚点），但个人场景记忆仍为 0，等待真实来源资料逐学期/逐月/逐日补充。"
+   "B02–B07 阶段投影文件已建立结构（槽位映射+已确认锚点），但个人场景记忆仍为 0，等待真实来源资料逐学期/逐月/逐日补充。",
+   "B02–B10 的采集结构均已建立且有自动化结构测试，但个人场景记忆仍为 0，必须等待真实来源资料逐槽补充。",
+   "Terminal/AstrBot 运行时接入与真实问答验收（B01.15/B10）尚未执行。",
+   "生产部署 /data/amo-data-platform 当前迁移到 046，需升级到 051 并修正运行角色对新建表的权限后重新验收。"
   ],
-  "next_step": "继续审计证据入口的来源谱系持久化、canonical FACT映射与bootstrap重复执行边界；随后检查0–5岁阶段资料是否可以按已有事实拆成原子主张，但不制造未获证实的场景。"
+  "next_step": "提交并推送 mainline/db-2026-12-05，等待 GitHub Actions 通过后回填 CI 证据；随后将 /data/amo-data-platform 升级到 051（先备份、迁移、补运行角色授权、bootstrap 幂等复跑、健康检查）。"
  },
  "execution_journal": [
   {
@@ -931,6 +949,28 @@
    },
    "production_migration": "NOT_EXECUTED",
    "note": "Stable canonical FACT-* references now resolve to timeline event or structured context fact targets; 3 context facts have separate source acquisitions and fact-source links."
+  },
+  {
+   "date": "2026-12-05",
+   "result": "B08_B09_B10_STRUCTURE_CONTRACTS_AND_FRESH_POSTGRES_VERIFICATION_COMPLETE",
+   "tests": {
+    "passed": 477,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "full suite with disposable PostgreSQL 16"
+   },
+   "migrations": {
+    "applied": "001–051",
+    "second_run_applied": 0,
+    "checksum_mismatch": 0,
+    "orphaned_ledger": 0
+   },
+   "bootstrap": {
+    "first_run_counted_items": 27,
+    "second_run_counts_all_zero": true
+   },
+   "production_migration": "DEPLOYED_046_UPGRADE_TO_051_PENDING",
+   "note": "B08/B09/B10 采集契约与完整性报告完成；新增迁移发现修复与运行角色授权模块；fresh DB 全链路（迁移→授权→测试）477 项通过。"
   }
  ]
 }

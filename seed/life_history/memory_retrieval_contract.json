@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "record_kind": "LIFE_HISTORY_MEMORY_RETRIEVAL_CONTRACT",
+  "subject": "沈心沫",
+  "batch": "B10_INTEGRATION",
+  "generated_at": "2026-12-05",
+  "purpose": "整合B00–B09已建立的检索管线、证据融合与实体图契约，定义统一检索视角、权限与可见性过滤、冲突并存、摘要压缩保护与审计字段。本文件只定义契约与引用，不复制任何个人事实，不新增事实来源。",
+  "references": {
+    "recall_engine": "seed/life_history/memory_retrieval_recall_engine.json",
+    "evidence_fusion": "seed/life_history/multi_source_evidence_fusion.json",
+    "entity_graph": "seed/life_history/unified_entity_identity_relationship_graph.json",
+    "event_dedup_map": "seed/life_history/event_dedup_map.json",
+    "canonical_fact_registry": "seed/life_history/canonical_fact_registry.json",
+    "experience_ledger": "seed/life_history/shen_xinmo_experience_ledger.json",
+    "timeline": "seed/life_history/shen_xinmo_timeline_0_25.json",
+    "stage_projections": "seed/life_history/stages/",
+    "workplan": "seed/life_history/shen_xinmo_memory_workplan.json",
+    "integrity_report": "seed/life_history/life_history_integrity_report.json",
+    "rule": "事实、证据、冲突与实体只从上述权威文件读取；本契约不得成为第二事实源。"
+  },
+  "retrieval_viewpoints": [
+    {
+      "viewpoint_id": "SELF_RECOLLECTION",
+      "label_zh": "我经历的 / 我回忆的",
+      "question_forms": ["我经历", "我记得", "我小时候", "那时候我", "你还记得吗"],
+      "knowledge_holder": "SUBJECT",
+      "acquisition_channel": "SELF_RECOLLECTION",
+      "recall_engine_viewpoint": "SUBJECT_FIRST_PERSON_MEMORY",
+      "first_person_allowed": true,
+      "rules": [
+        "仅SUBJECT持有且来源为本人亲历/回忆的内容可用第一人称输出（recall_engine viewpoint规则）。",
+        "记忆内容仍需绑定canonical fact或evidence引用；模糊回忆保持时间UNKNOWN。",
+        "无命中时回答‘目前没有可靠记录’，不得用常识补写。"
+      ]
+    },
+    {
+      "viewpoint_id": "DIRECT_WITNESS",
+      "label_zh": "我看见的 / 我亲眼看到的",
+      "question_forms": ["我看见", "我亲眼看到", "我当时在场"],
+      "knowledge_holder": "SUBJECT",
+      "acquisition_channel": "DIRECT_OBSERVATION",
+      "recall_engine_viewpoint": "SUBJECT_FIRST_PERSON_MEMORY",
+      "first_person_allowed": true,
+      "rules": [
+        "主体直接观察到的内容可用第一人称，但观察范围、时间与距离必须如实标注。",
+        "旁观者动作记录不能替代主观感受主张（fusion claim_model规则）。",
+        "观察到的他人事件不得扩展为对该他人内心的断言。"
+      ]
+    },
+    {
+      "viewpoint_id": "FAMILY_REPORTED",
+      "label_zh": "家里人告诉我的",
+      "question_forms": ["我妈说", "家里人告诉我", "听家里讲", "外婆说"],
+      "knowledge_holder": "SUBJECT",
+      "acquisition_channel": "FAMILY_TOLD",
+      "recall_engine_viewpoint": "SUBJECT_KNOWLEDGE_WITH_SOURCE",
+      "first_person_allowed": true,
+      "hearsay_marker_required": true,
+      "rules": [
+        "转述必须标注信息提供者（informant）及其是否亲历（original_witness）。",
+        "第一人称仅表示‘主体知道这一说法’，不表示主体亲历。",
+        "家人重复同一位长辈的说法且来源不独立时，不按多份证据加权（fusion source_lineage规则）。"
+      ]
+    },
+    {
+      "viewpoint_id": "FRIEND_REPORTED",
+      "label_zh": "朋友告诉我的",
+      "question_forms": ["朋友告诉我", "同学说", "听墨辞烟讲", "闺蜜说"],
+      "knowledge_holder": "SUBJECT",
+      "acquisition_channel": "FRIEND_TOLD",
+      "recall_engine_viewpoint": "SUBJECT_KNOWLEDGE_WITH_SOURCE",
+      "first_person_allowed": true,
+      "hearsay_marker_required": true,
+      "rules": [
+        "与FAMILY_REPORTED同一转述规则：标注提供者、是否亲历、记录时间。",
+        "第三方讲述不得进入‘我经历/我看见’视角的输出。",
+        "朋友讲述与家人讲述来源独立时才可作为交叉印证。"
+      ]
+    },
+    {
+      "viewpoint_id": "PUBLIC_WEB",
+      "label_zh": "我查到的 / 网上看到的",
+      "question_forms": ["我查到", "网上说", "我搜到"],
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "WEB_SEARCH",
+      "recall_engine_viewpoint": "PROJECT_RETRIEVED_INFORMATION",
+      "first_person_allowed": false,
+      "rules": [
+        "默认knowledge_holder=PROJECT：项目检索到的公开资料，不得表述为‘我记得’。",
+        "仅当确认主体本人曾搜索/阅读并知晓时，才可改挂SUBJECT持有并另建acquisition记录。",
+        "网页来源必须保存URL、访问时间、可靠性与可支持主张（public_context_sources规则）。",
+        "公共背景不能升级为主体参与主张（fusion claim_model规则）。"
+      ]
+    },
+    {
+      "viewpoint_id": "DOCUMENT",
+      "label_zh": "文档 / 照片 / 信件里记录的",
+      "question_forms": ["照片里", "日记里", "档案显示", "证书上"],
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "DOCUMENT_REVIEW",
+      "recall_engine_viewpoint": "PROJECT_RETRIEVED_INFORMATION",
+      "first_person_allowed": false,
+      "rules": [
+        "照片/视频的拍摄时间、上传时间与事件发生时间分开记录（fusion evidence_record_model）。",
+        "摘录、OCR、转录是派生材料，必须引用原始source_object_id。",
+        "确认主体本人持有并知晓某文档时，才允许SUBJECT_KNOWLEDGE_WITH_SOURCE视角。"
+      ]
+    },
+    {
+      "viewpoint_id": "PROJECT_RETRIEVAL",
+      "label_zh": "项目资料里检索到的",
+      "question_forms": ["资料里", "档案里", "项目记录", "你查到的"],
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "recall_engine_viewpoint": "PROJECT_RETRIEVED_INFORMATION",
+      "first_person_allowed": false,
+      "rules": [
+        "只表述项目检索到的资料，不得使用‘我记得/我经历过’（recall_engine viewpoint规则）。",
+        "用户聊天供给的信息默认PROJECT_INGESTION，不代表主体当时知道。",
+        "knowledge_holder=SUBJECT的acquisition只在确认主体本人获知后建立。"
+      ]
+    },
+    {
+      "viewpoint_id": "MODEL_INFERENCE",
+      "label_zh": "推测 / 合理推断",
+      "question_forms": ["我推测", "你猜", "可能是", "我猜"],
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "INFERENCE",
+      "recall_engine_viewpoint": "NEUTRAL_EVIDENCE_SUMMARY",
+      "first_person_allowed": false,
+      "rules": [
+        "推断必须标注INFERENCE，不得写回主体亲历记忆，不得第一人称化（fusion principles）。",
+        "推断叙事区分CONFIRMED_FACTS、SUPPORTED_DETAILS、UNRESOLVED_DETAILS、CONFLICTING_ACCOUNTS与INFERENCES。",
+        "只有时间先后关系时不输出因果结论；因果扩展只返回有证据的因果边。"
+      ]
+    }
+  ],
+  "question_form_routing": {
+    "我经历/我记得/我小时候": "SELF_RECOLLECTION",
+    "我看见/我亲眼看到": "DIRECT_WITNESS",
+    "家里人告诉我": "FAMILY_REPORTED",
+    "朋友告诉我": "FRIEND_REPORTED",
+    "我查到/网上说": "PUBLIC_WEB",
+    "照片/日记/档案里": "DOCUMENT",
+    "项目资料里/你查到的": "PROJECT_RETRIEVAL",
+    "我推测/你猜/可能是": "MODEL_INFERENCE",
+    "rule": "提问无法确定视角时并列候选视角，不强行单选（recall_engine QUERY_PARSE规则）。"
+  },
+  "access_and_visibility_filter": {
+    "position": "召回之前执行（recall_engine pipeline step 2 ACCESS_AND_VISIBILITY_FILTER）。",
+    "visibility_levels": ["PRIVATE_SUBJECT_ONLY", "PRIVATE_PROJECT", "SHAREABLE_WITH_PERMISSION", "PUBLIC"],
+    "rules": [
+      "先权限、隐私和可见性过滤，再召回；不得先召回后把敏感内容送入LLM。",
+      "家庭、未成年人、健康、亲密关系及第三方隐私最小必要记录（fusion privacy_and_visibility）。",
+      "未确认姓名的人使用匿名槽，不通过公开资料猜测私人身份。",
+      "第三方敏感身份不进入普通回忆卡（recall_engine audit privacy_rules）。",
+      "视角不允许的内容按VIEWPOINT_NOT_ALLOWED排除并记入审计。"
+    ]
+  },
+  "conflict_coexistence_rules": {
+    "authority": "seed/life_history/multi_source_evidence_fusion.json#conflict_model",
+    "rules": [
+      "冲突未解决时各版本并存保留，整体主张标记DISPUTED或UNRESOLVED，不压成单一叙事。",
+      "不得用多数票裁决；先检查来源独立性、见证位置、时间距离、记录完整性和主张范围。",
+      "两种说法适用于不同时间段/场景时，优先拆分适用范围而不是强行判冲突。",
+      "每个冲突必须可追溯：conflict_id、claim_refs、evidence_refs、version_a/version_b、resolution_status。",
+      "来源被证伪时标记SOURCE_INVALIDATED并保留审计记录，不物理删除。",
+      "用户纠正形成新证据和新版本，不静默覆盖历史版本（recall_engine incremental_update_contract）。",
+      "争议记录不得因排名低而从冲突摘要中消失（recall_engine tie_break_rules）。",
+      "回答中含争议内容时并列呈现不同说法及来源，进入answer_sections的uncertainties_and_conflicts。"
+    ],
+    "current_state_note": "当前fusion capture_status记录open_conflicts=0；本规则为契约约束，不代表已存在冲突实例。"
+  },
+  "summary_compression_protection": {
+    "authority": "seed/life_history/memory_retrieval_recall_engine.json#context_budget_policy",
+    "protected_fields": [
+      "canonical_ref",
+      "event_id",
+      "entity_refs",
+      "participants",
+      "kinship_and_relationship_edges",
+      "time_expression",
+      "time_precision",
+      "source_evidence_refs",
+      "source_lineage",
+      "knowledge_holder",
+      "acquisition_channel",
+      "verification_status",
+      "conflict_refs",
+      "unknown_markers"
+    ],
+    "rules": [
+      "关键关系（参与者、亲属、照料、同住）、日期与时间精度、来源链在压缩中不可丢失。",
+      "优先删除重复摘要和重复领域入口，不删除证据ID、知识持有人、时间精度、验证状态或冲突标记。",
+      "同一事件多来源压缩为事件主卡+来源清单，不把来源链压成一句‘多方证实’。",
+      "UNKNOWN标记与‘没有可靠记录’语义不得被摘要消除；未知不等于没有发生。",
+      "高风险身份/亲属/健康/心理主张不因预算紧张省略不确定性。",
+      "超预算时返回分段检索游标，不静默截断冲突和来源。"
+    ]
+  },
+  "retrieval_audit_fields": {
+    "authority": "seed/life_history/memory_retrieval_recall_engine.json#retrieval_audit_model",
+    "fields": [
+      "trace_id",
+      "query_hash",
+      "parsed_intent",
+      "applied_filters",
+      "viewpoint",
+      "candidate_sources",
+      "candidate_count",
+      "deduplicated_count",
+      "excluded_count_by_reason",
+      "selected_memory_card_ids",
+      "omitted_card_ids",
+      "budget_used",
+      "answer_claim_refs",
+      "created_at"
+    ],
+    "exclusion_reasons": [
+      "VISIBILITY_DENIED",
+      "VIEWPOINT_NOT_ALLOWED",
+      "UNVERIFIED_IDENTITY",
+      "DUPLICATE_EVENT",
+      "OUT_OF_TIME_SCOPE",
+      "LOW_RELEVANCE",
+      "SOURCE_UNTRACEABLE",
+      "CONFLICT_REQUIRES_REVIEW",
+      "BUDGET_LIMIT",
+      "NOT_APPLICABLE"
+    ],
+    "rules": [
+      "每次检索回答必须可回溯到audit记录：命中来源、过滤原因、未命中与用户纠正。",
+      "回答中每个具体个人事实必须可追溯到规范事实或证据ID。",
+      "默认记录查询哈希和必要审计元数据，不保存不必要的完整私人原始提问。",
+      "用户纠正先进入候选证据流程，不直接覆盖规范事实。"
+    ]
+  },
+  "empty_state": {
+    "status": "CONTRACT_ONLY_NOT_CONNECTED_TO_RUNTIME",
+    "personal_scene_memories_indexed": 0,
+    "note": "本契约只建立检索视角与规则，不代表运行代码、数据库索引或线上提示词已接入；当前个人场景记忆为0，等待真实来源。"
+  },
+  "integrity_rules": [
+    "检索视角由契约授权，第一人称语气不得由LLM自行选择。",
+    "转述不伪装亲历，项目知识不伪装主体回忆，推断不伪装事实。",
+    "冲突版本并存且可追溯，不以票数或排名裁决。",
+    "摘要压缩不丢失关键关系、日期精度、来源链与未知标记。",
+    "本契约引用既有权威文件，不复制事实、不新增个人记忆。"
+  ]
+}

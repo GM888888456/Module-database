@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "record_kind": "INTEREST_AND_SKILL_TIMELINE_CAPTURE",
+  "subject": "沈心沫",
+  "batch": "B09",
+  "purpose": "把已确认的兴趣与技能映射到生命史时间线槽位，并为未确认领域保留 UNKNOWN 采集位。本文件不是兴趣传记：兴趣标签不等于真实经历，采集位数量不代表真实兴趣数量。",
+  "canonical_sources": {
+    "interests_v2": "seed/life_history/shen_xinmo_interests.json",
+    "life_texture": "seed/life_history/shen_xinmo_life_texture.json",
+    "canonical_fact_registry": "seed/life_history/canonical_fact_registry.json",
+    "experience_ledger": "seed/life_history/shen_xinmo_experience_ledger.json",
+    "daily_life_capture": "seed/life_history/daily_life_timeline_capture.json"
+  },
+  "four_state_model": {
+    "states": [
+      "PREFERENCE",
+      "ONE_TIME_TRIAL",
+      "ONGOING_INTEREST",
+      "SKILL_PROGRESSION"
+    ],
+    "definitions": {
+      "PREFERENCE": "用户明确表示喜欢，但尚无具体实例；只记录偏好，不推断熟练度、频率或持续时长。",
+      "ONE_TIME_TRIAL": "仅有单次或个别实例的尝试；只能记录为一次性经历，不得升级为长期兴趣。",
+      "ONGOING_INTEREST": "持续兴趣；必须绑定至少一个可追溯实例和时间范围，并注明是否仍在持续。",
+      "SKILL_PROGRESSION": "技能进阶；等级必须由实际行为实例或用户明确确认支撑，不能由学历、专业名称或职位推定。"
+    },
+    "rules": [
+      "喜欢、尝试过、持续参与、擅长是四种不同结论，必须分别落在 PREFERENCE、ONE_TIME_TRIAL、ONGOING_INTEREST、SKILL_PROGRESSION。",
+      "兴趣标签不等于真实经历；每个非 UNKNOWN 结论至少绑定一个规范事实、经历编号或用户明确确认。",
+      "专业方向不自动等于兴趣爱好；创办公司不自动证明具体技术栈或编程熟练度。",
+      "技能水平必须有实例或明确确认；缺少证据时技能状态保持 UNKNOWN。",
+      "未确认的兴趣一律停留在采集位（UNKNOWN），UNKNOWN 不等于没有。"
+    ]
+  },
+  "time_slot_policy": {
+    "note": "确认项只挂到阶段级时间锚（如童年阶段、大学阶段）；入学、创办、学习起始等具体年月未知时保持 UNKNOWN，不分配到具体日期。",
+    "precision_levels": [
+      "EXACT_DATE",
+      "YEAR",
+      "STAGE",
+      "UNKNOWN"
+    ]
+  },
+  "confirmed_entries": [
+    {
+      "entry_id": "INT-CONF-001",
+      "domain": "READING",
+      "item": "与墨辞烟一起读书（共同阅读）",
+      "interest_state": "ONGOING_INTEREST",
+      "state_note": "已确认童年/成长阶段的共同阅读经历；是否延续到后续阶段、阅读频率与书目均未知，不推断当前阅读习惯。",
+      "fact_refs": ["FACT-EXP-002"],
+      "event_refs": ["EXP-002"],
+      "anchor_refs": ["ANCHOR-005"],
+      "time_slot": {
+        "precision": "STAGE",
+        "anchor": "童年/成长阶段（青梅竹马时期）",
+        "start": null,
+        "end": null
+      },
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "evidence_instances": ["与墨辞烟共同阅读（EXP-002）"],
+      "unknown_details": [
+        "共同书目与作者",
+        "偏好题材",
+        "阅读频率",
+        "是否做摘抄、收藏或讨论",
+        "该兴趣是否延续到中学、大学阶段"
+      ]
+    },
+    {
+      "entry_id": "INT-CONF-002",
+      "domain": "LANGUAGE",
+      "item": "日语熟练",
+      "interest_state": "SKILL_PROGRESSION",
+      "state_note": "用户明确确认日语达到熟练程度；证书、考试、学习起点与过程未知。",
+      "skill_level": "PROFICIENT（用户明确确认「熟练」；无证书或作品佐证）",
+      "fact_refs": ["FACT-EXP-005"],
+      "event_refs": ["EXP-005"],
+      "anchor_refs": ["ANCHOR-006"],
+      "time_slot": {
+        "precision": "UNKNOWN",
+        "anchor": "学习起始时间与过程未知",
+        "start": null,
+        "end": null
+      },
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "evidence_instances": ["用户明确确认日语熟练（FACT-EXP-005）"],
+      "unknown_details": [
+        "日语学习起点（国内或赴日后）",
+        "学习方法与时长",
+        "考试或证书",
+        "日常使用场景",
+        "口语与书面能力差异"
+      ]
+    },
+    {
+      "entry_id": "INT-CONF-003",
+      "domain": "COMPUTING",
+      "item": "接受计算机相关专业教育（御茶水女子大学，信息科学/计算机方向）",
+      "interest_state": "UNKNOWN",
+      "state_note": "教育事实已确认，但专业方向不自动等于兴趣爱好；本人对计算机的兴趣状态、具体技术栈与编程熟练度均未确认，保留 UNKNOWN 采集位。",
+      "fact_refs": ["FACT-EXP-004"],
+      "event_refs": ["EXP-004"],
+      "anchor_refs": ["ANCHOR-004", "ANCHOR-010"],
+      "time_slot": {
+        "precision": "STAGE",
+        "anchor": "大学阶段（入学与毕业年月未知）",
+        "start": null,
+        "end": null
+      },
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "evidence_instances": ["在御茶水女子大学学习计算机相关专业（FACT-EXP-004）"],
+      "unknown_details": [
+        "本人对计算机的兴趣强度与动机",
+        "编程语言与开发工具",
+        "课程项目、研究方向与实验室",
+        "实习与技术社群参与"
+      ]
+    },
+    {
+      "entry_id": "INT-CONF-004",
+      "domain": "ENTREPRENEURSHIP",
+      "item": "创办智慧幻方科技集团并担任创始人、总裁",
+      "interest_state": "UNKNOWN",
+      "state_note": "职业事实已确认，但创办公司不自动证明创业是其持续兴趣或具体技术能力；兴趣与技能状态保留 UNKNOWN 采集位。",
+      "fact_refs": ["FACT-EXP-006"],
+      "event_refs": ["EXP-006"],
+      "anchor_refs": ["ANCHOR-007"],
+      "time_slot": {
+        "precision": "UNKNOWN",
+        "anchor": "创办日期与早期发展阶段未知",
+        "start": null,
+        "end": null
+      },
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "evidence_instances": ["创办智慧幻方科技集团并担任创始人、总裁（FACT-EXP-006）"],
+      "unknown_details": [
+        "创业动机与最初构想",
+        "创始团队与早期办公地点",
+        "创业前是否有团队协作或产品尝试经历",
+        "对创业本身的兴趣变化"
+      ]
+    },
+    {
+      "entry_id": "INT-CONF-005",
+      "domain": "PRODUCT",
+      "item": "智慧幻方开发阅读软件读不舍手",
+      "interest_state": "UNKNOWN",
+      "state_note": "产品事实已确认；沈心沫在产品中的具体角色、投入程度与个人兴趣关联未知，不从公司事实推断个人爱好。",
+      "fact_refs": ["FACT-EXP-007"],
+      "event_refs": ["EXP-007"],
+      "anchor_refs": ["ANCHOR-007"],
+      "time_slot": {
+        "precision": "UNKNOWN",
+        "anchor": "立项、开发、上线时间未知",
+        "start": null,
+        "end": null
+      },
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-05",
+      "evidence_instances": ["智慧幻方开发阅读软件读不舍手（FACT-EXP-007）"],
+      "unknown_details": [
+        "读不舍手由谁提出构想",
+        "沈心沫具体负责的工作",
+        "版本节点与研发协作细节"
+      ]
+    }
+  ],
+  "capture_slots": [
+    {
+      "slot_id": "INT-SLOT-001",
+      "domain": "阅读偏好与书单",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "两人第一次一起读的书是什么？各阶段书单、偏好题材与喜欢的作者是什么？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-002",
+      "domain": "写作/日记/摘抄",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她是否写日记、随笔或做摘抄？是否有持续写作？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-003",
+      "domain": "编程语言与开发方向",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "除专业教育外，她本人对编程的兴趣、常用语言与个人项目是什么？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-004",
+      "domain": "数学/逻辑/科研",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她是否对数学、逻辑或科研有持续兴趣？有无具体实例？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-005",
+      "domain": "音乐与乐器",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她喜欢怎样的音乐？是否学过乐器？能否给出具体作品或行为作为证据？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-006",
+      "domain": "影视与动漫",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她喜欢哪些电影、电视剧或动漫？能否给出具体作品？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-007",
+      "domain": "绘画/摄影/设计",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她是否绘画、摄影或参与设计？有无作品或持续经历？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-008",
+      "domain": "运动与户外",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她有哪些运动或户外活动经历？是单次尝试还是持续参与？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-009",
+      "domain": "旅行与自然",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她喜欢旅行吗？去过哪些地方、和谁一起？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-010",
+      "domain": "烹饪与家务",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她会哪些生活技能：做饭、整理、维修、规划？分别达到什么程度？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-011",
+      "domain": "手工与收藏",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她是否做手工或收藏？收集什么、持续多久？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-012",
+      "domain": "游戏与数字娱乐",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她玩什么游戏（电子/手机/桌游）？具体名称、时期与同伴是什么？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-013",
+      "domain": "社交与公益",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她是否参加志愿服务、社群或公益？是否有持续参与？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-014",
+      "domain": "个人审美与穿搭",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她的颜色偏好、服装风格与个人审美是什么？不把单次穿搭泛化为长期审美。",
+      "source_ref": "seed/life_history/shen_xinmo_life_texture.json#AESTHETICS_STYLE"
+    },
+    {
+      "slot_id": "INT-SLOT-015",
+      "domain": "生活作息与独处方式",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她如何安排独处与休息？（日常习惯见 daily_life/habit_timeline.json 采集位）",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-016",
+      "domain": "校园活动与学生组织",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她在小学、初中和高中分别参加过什么活动或担任过什么角色？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#experience_inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-017",
+      "domain": "竞赛与奖项",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她参加过哪些学科、科技竞赛或获得奖项？等待可追溯经历，不生成虚构奖项。",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#experience_inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-018",
+      "domain": "大学研究与实习",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她在御茶水女子大学做过哪些课程项目、研究或实习？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#experience_inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-019",
+      "domain": "创业前尝试与团队经历",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "创业前她有过哪些团队协作或产品尝试？",
+      "source_ref": "seed/life_history/shen_xinmo_interests.json#experience_inventory"
+    },
+    {
+      "slot_id": "INT-SLOT-020",
+      "domain": "宠物与动物",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她养过或长期照料过什么动物？喜欢某种动物不等于养过。",
+      "source_ref": "seed/life_history/shen_xinmo_life_texture.json#PETS_ANIMALS"
+    },
+    {
+      "slot_id": "INT-SLOT-021",
+      "domain": "节庆与地方文化体验",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她实际参加过哪些节庆或仪式？民族身份与籍贯不自动证明参加过某种习俗。",
+      "source_ref": "seed/life_history/shen_xinmo_life_texture.json#FESTIVALS_CUSTOMS"
+    },
+    {
+      "slot_id": "INT-SLOT-022",
+      "domain": "居住空间与生活质感",
+      "interest_state": "UNKNOWN",
+      "status": "UNKNOWN",
+      "records": [],
+      "capture_prompt": "她的居住空间、房间布置与常用物品是什么？不根据籍贯或留学经历推断居住条件。",
+      "source_ref": "seed/life_history/shen_xinmo_life_texture.json#HOME_ENVIRONMENT"
+    }
+  ],
+  "integrity_rules": [
+    "确认项必须引用规范事实注册表中的 fact_id 或经历账本中的 EXP 编号，且验证状态为 USER_CONFIRMED。",
+    "interest_state 只能取 PREFERENCE、ONE_TIME_TRIAL、ONGOING_INTEREST、SKILL_PROGRESSION 或 UNKNOWN。",
+    "职业、专业或职位事实不自动转换兴趣或技能结论；此类条目 interest_state 保持 UNKNOWN。",
+    "采集位全部为 UNKNOWN，数量不代表真实兴趣数量；UNKNOWN 不等于没有。",
+    "不得为采集位生成姓名、日期、作品或奖项等虚构细节。",
+    "兴趣会变化；未来确认新兴趣时须记录开始、活跃、淡出或重提的时间线。"
+  ]
+}

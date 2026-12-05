@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import hashlib
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -9,7 +10,38 @@ import asyncpg
 from amo_data.config import get_settings
 
 
-MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "migrations"
+def _resolve_migrations_dir(candidates: list[Path] | None = None) -> Path:
+    """定位 migrations 目录，按优先级回退。
+
+    2026-12-05 实测：镜像里 `pip install .` 之后本模块位于 site-packages，
+    `parents[2]/migrations` 会解析到 `<sys.prefix>/migrations`（不存在），
+    于是 `docker compose run migrate` **静默应用 0 个迁移并退出 0**。
+    这里改成显式回退，并且找不到就让调用方直接报错。
+    """
+    if candidates is None:
+        candidates = []
+        env = os.environ.get("AMO_DATA_MIGRATIONS_DIR")
+        if env:
+            candidates.append(Path(env))
+        # 源码树布局：<repo>/src/amo_data/migrate.py -> <repo>/migrations
+        candidates.append(Path(__file__).resolve().parents[2] / "migrations")
+        # 容器/安装布局：镜像里迁移被 COPY 到 /app/migrations
+        candidates.append(Path("/app/migrations"))
+        candidates.append(Path.cwd() / "migrations")
+    for candidate in candidates:
+        try:
+            if candidate.is_dir() and any(candidate.glob("[0-9][0-9][0-9]_*.sql")):
+                return candidate
+        except OSError:
+            continue
+    raise RuntimeError(
+        "migrations directory not found; tried: "
+        + ", ".join(str(c) for c in candidates)
+        + " (set AMO_DATA_MIGRATIONS_DIR to override)"
+    )
+
+
+MIGRATIONS_DIR = _resolve_migrations_dir()
 # Serializes migration runners connected to the same PostgreSQL database.
 # The lock is session-scoped and is automatically released if the connection dies.
 MIGRATION_ADVISORY_LOCK_KEY = 7_421_036_035
@@ -126,7 +158,11 @@ async def migrate() -> None:
             raise RuntimeError(f"migration ledger contains unknown versions: {names}")
 
         pending = set(initial.pending)
-        for path in sorted(MIGRATIONS_DIR.glob("[0-9][0-9][0-9]_*.sql")):
+        migration_paths = sorted(MIGRATIONS_DIR.glob("[0-9][0-9][0-9]_*.sql"))
+        if not migration_paths:
+            raise RuntimeError(f"no migrations found in {MIGRATIONS_DIR}")
+        print(f"migrations dir: {MIGRATIONS_DIR} ({len(migration_paths)} files)")
+        for path in migration_paths:
             if path.name not in pending:
                 continue
             raw = path.read_bytes()

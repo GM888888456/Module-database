@@ -29,7 +29,7 @@ def test_workplan_limits_context_and_requires_safe_incremental_writes():
     assert policy["never_rewrite_large_timeline_for_small_changes"] is True
     assert policy["each_batch_must_add_contract_test"] is True
     assert policy["preserve_unknown_and_conflicts"] is True
-    assert policy["branch"] == "feature/shen-xinmo-world-model-cognition"
+    assert policy["branch"] == "mainline/db-2026-12-05"
 
 
 def test_workplan_distinguishes_capture_slots_from_confirmed_events():
@@ -53,7 +53,7 @@ def test_workplan_records_latest_continuous_execution_and_blockers():
     assert snapshot["stage_progress"]["B01"] == "IN_PROGRESS"
     assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_ACQUISITION_PENDING")
     assert snapshot["stage_progress"]["B01_15"] == "NOT_STARTED"
-    assert snapshot["validation"]["passed"] == 400
+    assert snapshot["validation"]["passed"] == 477
     assert snapshot["validation"]["failed"] == 0
     assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–051"
     assert snapshot["verified_inventory"]["age_0_5_personal_scene_memories"] == 0
@@ -73,5 +73,25 @@ def test_workplan_records_canonical_fact_mapping_and_evidence_intake_completion(
     assert inventory["canonical_context_source_links"] == 3
     assert inventory["canonical_context_acquisitions"] == 3
     assert inventory["total_bootstrapped_memory_acquisitions"] == 33
-    assert plan["database_validation"]["migration_count"] == 46
+    assert plan["database_validation"]["migration_count"] == 51
     assert plan["database_validation"]["validated"]["permissioned_evidence_intake_api"] is True
+    assert plan["database_validation"]["validated"]["fresh_database_001_051_idempotent"] is True
+    assert plan["database_validation"]["validated"]["full_suite_with_postgres_integration"] is True
+
+
+def test_workplan_records_b08_b09_b10_contract_delivery():
+    plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
+    batches = {b["id"]: b for b in plan["batches"]}
+    assert batches["B08_FAMILY_VILLAGE"]["status"] == "STRUCTURE_CREATED_FACTS_PENDING"
+    assert batches["B09_LIFE_TEXTURE"]["status"] == "STRUCTURE_CREATED_FACTS_PENDING"
+    assert batches["B10_INTEGRATION"]["status"] == "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING"
+    for batch_id in ("B08_FAMILY_VILLAGE", "B09_LIFE_TEXTURE", "B10_INTEGRATION"):
+        deliverables = batches[batch_id]["deliverables"]
+        assert deliverables, batch_id
+        for item in deliverables:
+            candidate = LIFE / item
+            assert candidate.exists() or (ROOT / item).exists(), item
+    snapshot = plan["current_execution_snapshot"]
+    assert snapshot["stage_progress"]["B08"] == "STRUCTURE_CREATED_FACTS_PENDING"
+    assert snapshot["stage_progress"]["B10"] == "CONTRACTS_AND_AUDIT_CREATED_RUNTIME_PENDING"
+    assert len(plan["execution_journal"]) >= 4

@@ -91,3 +91,10 @@ Bootstrap 将其作为 `PUBLIC_CONTEXT_SOURCE` 检索文档写入，验证标记
 此外，bootstrap会索引规范事实注册表、事件去重图、三代家庭网络、兴趣清单、生活质感目录和校园人物/学期合同共6份参考文档。它们是事实分类与采集路由，不会自动把未知亲属、爱好、老师或同学变成真实人物/经历。
 
 规范事实注册表现为26条：23条与经历账本事件一一对应，另有3条无事件ID的背景属性（土家族、普通家庭、独生女）。这3条只作为未定年背景事实，不伪装成某一天或某个年龄发生的事件。
+
+## B08–B10 采集契约与整合层
+
+- B08：`family/family_graph.json` 与 `family/village_network.json` 建立三代家庭图槽位与贾村社会网络采集模型。人物节点复用 `FAM-PER-*` 命名空间，血缘、姻亲、照料、同住、联系、情感分维度记录，未知成员保留 UNKNOWN 采集位、不推断不存在；契约测试见 `tests/test_life_history_family_village_contract.py`。
+- B09：`interests/interest_timeline.json`（四态区分：偏好/一次性尝试/持续兴趣/技能进阶，确认项引用规范 fact_id/EXP，未确认项全部 UNKNOWN 采集位）与 `daily_life/habit_timeline.json`（全部为 UNKNOWN 采集提示，单次行为不推断长期习惯，重复观察才构成习惯；已确认家庭背景仅作 CONTEXT_ONLY 上下文引用），契约测试见 `tests/test_life_history_interests_habits_contract.py`。
+- B10：`memory_retrieval_contract.json` 定义检索视角（我经历/我看见/朋友告诉我/我查到/我推测）、权限过滤、冲突并存、摘要压缩保护与审计字段；`life_history_integrity_report.json` 为全量完整性快照（结构已建立、个人场景记忆为0、等待真实来源），结构测试见 `tests/test_life_history_retrieval_integration_contract.py`。
+- B08–B10 只建立采集结构、检索契约和完整性审计，不产生任何个人事实；三者状态与数字记录在 `shen_xinmo_memory_workplan.json`。

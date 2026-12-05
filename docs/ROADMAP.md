@@ -19,7 +19,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
 - [x] Add memory revision lineage columns and an audited, idempotent memory-create API (migration 011; duplicate-key payload mismatch is rejected).
-- [x] Run migrations against PostgreSQL 16 and add migration integration tests (13 migrations were previously validated; migrations 014–017 require the current CI release gate).
+- [x] Run migrations against PostgreSQL 16 and add migration integration tests (001–051 apply from zero on `pgvector/pgvector:pg16`; the second run is a no-op and the ledger reports `checksum_mismatch=0 orphaned_ledger=0`; validated 2026-12-05).
 - [ ] Add backup/restore automation and restore verification.
 - [ ] Add conflict-safe concurrent writes and retention/compaction policy.
 
@@ -184,11 +184,11 @@ These items are not complete merely because this section exists. The 0–25 biog
 ## P4.10 — World model and autonomous knowledge cognition
 
 - [x] Define the graph-oriented world model, acquisition/verification workflow and own-voice expression contract.
-- [ ] Validate migration 018 world profiles, source registry, concept graph, atomic claims, learner interpretations and learning logs on PostgreSQL 16.
-- [ ] Validate migrations 019–021: Foundation protection, full-text indexes, visibility and storage accounting reconciliation.
-- [ ] Validate migrations 022–023: everyday-life source routes and subject-level textbook acquisition routes.
-- [ ] Execute API contract tests for world profiles, source registration, concepts, claims, interpretations, learning logs and visibility-aware search.
-- [ ] Execute SDK tests and full existing regression suite.
+- [x] Validate migration 018 world profiles, source registry, concept graph, atomic claims, learner interpretations and learning logs on PostgreSQL 16.
+- [x] Validate migrations 019–021: Foundation protection, full-text indexes, visibility and storage accounting reconciliation.
+- [x] Validate migrations 022–023: everyday-life source routes and subject-level textbook acquisition routes.
+- [x] Execute API contract tests for world profiles, source registration, concepts, claims, interpretations, learning logs and visibility-aware search.
+- [x] Execute SDK tests and full existing regression suite (477 tests pass with a disposable PostgreSQL 16 database).
 - [ ] Review API permission behavior with actual least-privilege tokens and private/group boundary tests.
 - [ ] Add claim confirmation, conflict-resolution and supersession workflows with append-only audit history.
 - [ ] Add source fetch adapters, licensed document extraction, PDF/object-store references and checksum validation.
@@ -211,7 +211,7 @@ The schema, route handlers, SDK methods and tests are drafted on the world-model
 - [ ] Integrate the protocol into Terminal context assembly and tool orchestration.
 - [ ] Add automated answer evaluations for evidence fidelity, independent synthesis, citation fidelity, jurisdiction/time correctness and natural conversational expression.
 - [ ] Add real source-fetch adapters with access date, canonical URL, page/section locators and checksums.
-- [ ] Validate all new and existing tests on a disposable PostgreSQL 16 database before considering merge or production rollout.
+- [x] Validate all new and existing tests on a disposable PostgreSQL 16 database before considering merge or production rollout.
 
 
 ## P4.12 — Local-first knowledge engine
@@ -238,6 +238,17 @@ The schema, route handlers, SDK methods and tests are drafted on the world-model
 - [ ] Provision the BGE-small-zh-v1.5 model directory on the target host and validate model loading in offline mode.
 - [ ] Apply migration 026 against PostgreSQL 16 with pgvector installed.
 - [ ] Run semantic retrieval quality benchmarks against paraphrase and concept-level Chinese queries; tune hybrid lexical/vector ranking from measured results.
-- [ ] Run the full test suite and migration integration tests before merge/deployment.
+- [x] Run the full test suite and migration integration tests before merge/deployment.
 
 Semantic retrieval code is committed, but it is not operational until the model files and pgvector extension are provisioned and the migration is applied.
+
+## P4.14 — Mainline DB integration and deployment hardening (2026-12-05)
+
+- [x] Merge the Akc-only migrations into the mainline numbering as 047–051 without creating duplicate tables, views or a second source of truth.
+- [x] Keep the migration runner's session advisory lock, SHA-256 checksums, per-migration transaction and dynamic discovered/applied/pending/orphaned ledger.
+- [x] Fix container migration discovery: after `pip install .` the package lives in site-packages and `parents[2]/migrations` resolves outside the image, so `python -m amo_data.migrate` silently applied 0 migrations. Discovery now falls back through `AMO_DATA_MIGRATIONS_DIR`, the source tree, `/app/migrations` and the working directory, and fails loudly when none exists.
+- [x] Provision least-privilege runtime-role privileges after migrations (`python -m amo_data.grant_runtime`): grant business tables/views/sequences, keep `schema_migrations` read-only for the runtime role, and set default privileges for future objects.
+- [x] Wire the privilege provisioning into `docker-compose.yml` and CI so deployment and CI exercise the same path.
+- [x] Validate the whole chain on a disposable PostgreSQL 16 database: migrate from zero (twice), grant, bootstrap twice (second run all zero), 477 tests passing including PostgreSQL integration.
+- [ ] Add automated backup/restore verification for the deployment host.
+- [ ] Add Ruff and Docker image build checks in CI.

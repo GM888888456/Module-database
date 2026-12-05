@@ -1,0 +1,627 @@
+{
+  "schema_version": 1,
+  "record_kind": "THREE_GENERATION_FAMILY_GRAPH_SLOT_MODEL",
+  "batch": "B08",
+  "subject": "沈心沫",
+  "purpose": "三代家庭关系图的可审计槽位模型：祖辈/父辈/同辈分槽，血缘、姻亲、照料、同住、联系、情感分维度建边；未知成员保留采集位，不推断不存在，不新造已确认之外的姓名。",
+  "authority": {
+    "person_registry": "seed/life_history/shen_xinmo_family_network.json",
+    "handoff_contract": "seed/life_history/b00_b01_handoff_contract.json",
+    "canonical_facts": "seed/life_history/canonical_fact_registry.json",
+    "rule": "本文件只引用canonical fact_id与FAM-EVD-*证据编号，不复制事实正文。"
+  },
+  "id_contract": {
+    "person_node": "FAM-PER-*；仅用于已解析身份人物，与shen_xinmo_family_network.json的person_entities一致。",
+    "slot_node": "FAM-SLOT-*；关系槽位占位，不是人物实体，永不分配真实姓名。",
+    "edge": "FAM-EDGE-B08-*；人物关系边独立编号。",
+    "slot_context": "FAM-CTX-B08-*；槽位级事实上下文，不建立人物实体边。",
+    "rules": [
+      "FAM-SLOT-*节点不是FAM-PER-*人物实体，两者命名空间不得混用。",
+      "只有身份已确认的人物才能作为关系边端点；未知亲属只保留槽位。",
+      "不得创建已确认人物（沈心沫、墨辞烟）之外的任何真实姓名。"
+    ]
+  },
+  "dimension_vocabulary": {
+    "LINEAGE": "血缘亲属身份",
+    "AFFINAL": "姻亲/婚姻关系",
+    "CARE": "照料职责",
+    "CO_RESIDENCE": "共同居住",
+    "CONTACT": "联系/往来",
+    "EMOTION": "情感亲疏"
+  },
+  "dimension_rules": [
+    "血缘、姻亲、邻里、社会性亲属必须分开建槽建边。",
+    "血缘边只表达亲属身份，不自动代表照料、同住、联系或亲密；后者必须使用独立维度的边。",
+    "照料、同住、联系、情感是独立维度；同一对人物允许多条不同维度的边，但每条边需独立证据。",
+    "频率与亲疏不能由亲属称谓、同村身份或一次见面推断。"
+  ],
+  "acquisition_channel_extension": {
+    "NOT_ACQUIRED": "在shen_xinmo_family_network.json渠道词表基础上的扩展值：表示该槽位尚未采集到任何信息，仅用于UNKNOWN槽位，不表示来源类型。"
+  },
+  "narrator_contract": {
+    "fields": ["knowledge_holder", "acquisition_channel", "informant_or_source", "subject_witness_role"],
+    "rules": [
+      "讲述者/信息提供者（informant_or_source）与事件见证者/主体亲历角色（subject_witness_role）分开记录。",
+      "用户提供项目人物设定时knowledge_holder=PROJECT、acquisition_channel=USER_SUPPLIED_ACCOUNT，不冒充主体本人回忆。",
+      "subject_witness_role=UNKNOWN时，不推断主体是否亲历。"
+    ]
+  },
+  "status_vocabulary": {
+    "CONFIRMED": "身份与姓名均已确认的人物节点",
+    "UNRESOLVED_SLOT": "角色/存在性有事实依据，但姓名与身份未解析的槽位",
+    "UNKNOWN": "无任何可靠资料的采集位；不代表该成员不存在"
+  },
+  "person_nodes": [
+    {
+      "node_id": "FAM-PER-001",
+      "kind": "PERSON",
+      "generation": "G0_SUBJECT",
+      "slot_role": "SELF",
+      "canonical_name": "沈心沫",
+      "status": "CONFIRMED",
+      "existence_status": "CONFIRMED",
+      "name_status": "USER_CONFIRMED",
+      "lineage_side": "SELF",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#entity_registry_contract.person_entities",
+        "conversation:2026-12-04"
+      ],
+      "fact_refs": ["FACT-EXP-010"],
+      "evidence_refs": ["FAM-EVD-001"],
+      "verification": "USER_CONFIRMED",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE"
+    },
+    {
+      "node_id": "FAM-PER-002",
+      "kind": "PERSON",
+      "generation": "G1_PARENTS",
+      "slot_role": "SPOUSE",
+      "canonical_name": "墨辞烟",
+      "status": "CONFIRMED",
+      "existence_status": "CONFIRMED",
+      "name_status": "USER_CONFIRMED",
+      "lineage_side": "AFFINAL",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#entity_registry_contract.person_entities",
+        "conversation:2026-12-05"
+      ],
+      "fact_refs": ["FACT-EXP-016"],
+      "evidence_refs": ["FAM-EVD-002"],
+      "verification": "USER_CONFIRMED",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE"
+    }
+  ],
+  "slot_nodes": [
+    {
+      "node_id": "FAM-SLOT-FATHER",
+      "kind": "SLOT",
+      "generation": "G1_PARENTS",
+      "slot_role": "FATHER",
+      "canonical_name": null,
+      "status": "UNRESOLVED_SLOT",
+      "existence_status": "CONFIRMED",
+      "name_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "cardinality": "0_OR_1",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": ["FACT-FAMILY-WORK-001"],
+      "verification": "CANDIDATE",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "父母务工背景事实确认父亲角色存在；姓名与身份未提供，不得创建空姓名人物实体。"
+    },
+    {
+      "node_id": "FAM-SLOT-MOTHER",
+      "kind": "SLOT",
+      "generation": "G1_PARENTS",
+      "slot_role": "MOTHER",
+      "canonical_name": null,
+      "status": "UNRESOLVED_SLOT",
+      "existence_status": "CONFIRMED",
+      "name_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "cardinality": "0_OR_1",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": ["FACT-FAMILY-WORK-001"],
+      "verification": "CANDIDATE",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "父母务工背景事实确认母亲角色存在；姓名与身份未提供。"
+    },
+    {
+      "node_id": "FAM-SLOT-FATHER-SIBLINGS",
+      "kind": "SLOT",
+      "generation": "G1_PARENTS",
+      "slot_role": "FATHER_SIBLINGS",
+      "canonical_name": null,
+      "status": "UNKNOWN",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "cardinality": "UNKNOWN",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": [],
+      "verification": "UNKNOWN",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "NOT_ACQUIRED",
+      "informant_or_source": null,
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "未知不代表不存在。"
+    },
+    {
+      "node_id": "FAM-SLOT-MOTHER-SIBLINGS",
+      "kind": "SLOT",
+      "generation": "G1_PARENTS",
+      "slot_role": "MOTHER_SIBLINGS",
+      "canonical_name": null,
+      "status": "UNKNOWN",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "cardinality": "UNKNOWN",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": [],
+      "verification": "UNKNOWN",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "NOT_ACQUIRED",
+      "informant_or_source": null,
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "未知不代表不存在。"
+    },
+    {
+      "node_id": "FAM-SLOT-SPOUSE-PARENTS",
+      "kind": "SLOT",
+      "generation": "G1_PARENTS",
+      "slot_role": "SPOUSE_PARENTS",
+      "canonical_name": null,
+      "status": "UNKNOWN",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "lineage_side": "AFFINAL",
+      "cardinality": "UNKNOWN",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": [],
+      "verification": "UNKNOWN",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "NOT_ACQUIRED",
+      "informant_or_source": null,
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "仅确认丈夫墨辞烟；其父母及其他姻亲未知，姻亲槽与血缘槽分开。"
+    },
+    {
+      "node_id": "FAM-SLOT-PATERNAL-GRANDFATHER",
+      "kind": "SLOT",
+      "generation": "G2_GRANDPARENTS",
+      "slot_role": "PATERNAL_GRANDFATHER",
+      "canonical_name": null,
+      "status": "UNRESOLVED_SLOT",
+      "existence_status": "CONFIRMED",
+      "name_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "cardinality": "0_OR_1",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": ["FACT-FAMILY-CARE-001", "FACT-FAMILY-SUMMER-VISITS-001"],
+      "verification": "CANDIDATE",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "0–5岁照料事实确认父系祖父角色存在并承担照料；姓名未提供。照料关系不推断同住或情感。"
+    },
+    {
+      "node_id": "FAM-SLOT-PATERNAL-GRANDMOTHER",
+      "kind": "SLOT",
+      "generation": "G2_GRANDPARENTS",
+      "slot_role": "PATERNAL_GRANDMOTHER",
+      "canonical_name": null,
+      "status": "UNRESOLVED_SLOT",
+      "existence_status": "CONFIRMED",
+      "name_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "cardinality": "0_OR_1",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": ["FACT-FAMILY-CARE-001", "FACT-FAMILY-SUMMER-VISITS-001"],
+      "verification": "CANDIDATE",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "0–5岁照料事实确认父系祖母角色存在并承担照料；姓名未提供。"
+    },
+    {
+      "node_id": "FAM-SLOT-MATERNAL-GRANDFATHER",
+      "kind": "SLOT",
+      "generation": "G2_GRANDPARENTS",
+      "slot_role": "MATERNAL_GRANDFATHER",
+      "canonical_name": null,
+      "status": "UNRESOLVED_SLOT",
+      "existence_status": "CONFIRMED",
+      "name_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "cardinality": "0_OR_1",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": ["FACT-FAMILY-NEWYEAR-VISITS-001", "FACT-FAMILY-SUMMER-VISITS-001", "FACT-FAMILY-MATERNAL-GP-VISITS-001"],
+      "verification": "CANDIDATE",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "拜年与探视事实确认外祖父角色存在；姓名与居住地未知，不定位到任何村组。"
+    },
+    {
+      "node_id": "FAM-SLOT-MATERNAL-GRANDMOTHER",
+      "kind": "SLOT",
+      "generation": "G2_GRANDPARENTS",
+      "slot_role": "MATERNAL_GRANDMOTHER",
+      "canonical_name": null,
+      "status": "UNRESOLVED_SLOT",
+      "existence_status": "CONFIRMED",
+      "name_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "cardinality": "0_OR_1",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": ["FACT-FAMILY-NEWYEAR-VISITS-001", "FACT-FAMILY-SUMMER-VISITS-001", "FACT-FAMILY-MATERNAL-GP-VISITS-001"],
+      "verification": "CANDIDATE",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "拜年与探视事实确认外祖母角色存在；姓名与居住地未知。"
+    },
+    {
+      "node_id": "FAM-SLOT-PATERNAL-AUNTS-UNCLES",
+      "kind": "SLOT",
+      "generation": "G3_COLLATERAL",
+      "slot_role": "PATERNAL_AUNTS_UNCLES",
+      "canonical_name": null,
+      "status": "UNKNOWN",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "cardinality": "UNKNOWN",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": [],
+      "verification": "UNKNOWN",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "NOT_ACQUIRED",
+      "informant_or_source": null,
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "未知不代表不存在；血缘旁系槽独立于姻亲和邻里槽。"
+    },
+    {
+      "node_id": "FAM-SLOT-MATERNAL-AUNTS-UNCLES",
+      "kind": "SLOT",
+      "generation": "G3_COLLATERAL",
+      "slot_role": "MATERNAL_AUNTS_UNCLES",
+      "canonical_name": null,
+      "status": "UNKNOWN",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "cardinality": "UNKNOWN",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": [],
+      "verification": "UNKNOWN",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "NOT_ACQUIRED",
+      "informant_or_source": null,
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "未知不代表不存在。"
+    },
+    {
+      "node_id": "FAM-SLOT-PATERNAL-COUSINS",
+      "kind": "SLOT",
+      "generation": "G3_COLLATERAL",
+      "slot_role": "PATERNAL_COUSINS",
+      "canonical_name": null,
+      "status": "UNKNOWN",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "cardinality": "UNKNOWN",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": [],
+      "verification": "UNKNOWN",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "NOT_ACQUIRED",
+      "informant_or_source": null,
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "堂亲与表亲分开建槽，不得由同村或同姓推断。"
+    },
+    {
+      "node_id": "FAM-SLOT-MATERNAL-COUSINS",
+      "kind": "SLOT",
+      "generation": "G3_COLLATERAL",
+      "slot_role": "MATERNAL_COUSINS",
+      "canonical_name": null,
+      "status": "UNKNOWN",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "cardinality": "UNKNOWN",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": [],
+      "verification": "UNKNOWN",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "NOT_ACQUIRED",
+      "informant_or_source": null,
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "未知不代表不存在。"
+    },
+    {
+      "node_id": "FAM-SLOT-OTHER-RELATIVES",
+      "kind": "SLOT",
+      "generation": "G3_COLLATERAL",
+      "slot_role": "OTHER_RELATIVES",
+      "canonical_name": null,
+      "status": "UNKNOWN",
+      "existence_status": "UNKNOWN",
+      "name_status": "UNKNOWN",
+      "lineage_side": "MIXED",
+      "cardinality": "UNKNOWN",
+      "source_refs": [
+        "seed/life_history/shen_xinmo_family_network.json#family_slot_catalog"
+      ],
+      "fact_refs": ["FACT-FAMILY-NEWYEAR-VISITS-001"],
+      "verification": "UNKNOWN",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "拜年事实只确认‘其他亲戚家’作为拜访类别存在；具体是谁未知，不得绑定到任一合成槽位。"
+    }
+  ],
+  "resolved_absences": [
+    {
+      "slot_role": "SIBLINGS",
+      "resolution": "ABSENT_CONFIRMED",
+      "fact_refs": ["FACT-CONTEXT-003"],
+      "evidence_refs": ["FAM-EVD-005"],
+      "source_refs": ["conversation:2026-12-04"],
+      "note": "独生女为用户确认事实；仅确认没有兄弟姐妹，不推断堂表亲或其他共同生活成员不存在。"
+    }
+  ],
+  "relationship_edges": [
+    {
+      "edge_id": "FAM-EDGE-B08-001",
+      "from_entity": "FAM-PER-001",
+      "to_entity": "FAM-PER-002",
+      "direction": "SYMMETRIC",
+      "relation_type": "SPOUSE",
+      "dimension": "AFFINAL",
+      "lineage_side": "AFFINAL",
+      "valid_time": {
+        "precision": "AGE_RANGE",
+        "age_year_start": 25,
+        "start": "2026-05-20",
+        "end": null
+      },
+      "recorded_time": {
+        "precision": "DAY",
+        "date": "2026-12-05"
+      },
+      "fact_refs": ["FACT-EXP-016"],
+      "evidence_refs": ["FAM-EVD-002"],
+      "verification": "USER_CONFIRMED",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "stage_projection": "AGE_25_ONLY",
+      "visibility": "PRIVATE",
+      "note": "姻亲维度婚姻边；FACT-EXP-008为回国结婚合并摘要，按event_dedup_map不重复计边。不向0–5岁童年投影。"
+    },
+    {
+      "edge_id": "FAM-EDGE-B08-002",
+      "from_entity": "FAM-PER-001",
+      "to_entity": "FAM-PER-002",
+      "direction": "SYMMETRIC",
+      "relation_type": "CHILDHOOD_COMPANION",
+      "dimension": "CONTACT",
+      "lineage_side": "NON_KIN",
+      "valid_time": {
+        "precision": "UNKNOWN",
+        "time_label": "童年/一起长大；初识年龄未知",
+        "start": null,
+        "end": null
+      },
+      "recorded_time": {
+        "precision": "DAY",
+        "date": "2026-12-04"
+      },
+      "fact_refs": ["FACT-EXP-001"],
+      "evidence_refs": [],
+      "verification": "USER_CONFIRMED",
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "stage_projection": "CHILDHOOD_AGE_UNKNOWN",
+      "visibility": "PRIVATE",
+      "note": "联系维度边；青梅竹马只确认童年共同成长的接触事实，不推断情感维度，也不归入0–5岁（初识年龄未知）。"
+    }
+  ],
+  "edge_contract": {
+    "required": [
+      "edge_id",
+      "from_entity",
+      "to_entity",
+      "direction",
+      "relation_type",
+      "dimension",
+      "valid_time",
+      "recorded_time",
+      "fact_refs",
+      "verification",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "subject_witness_role",
+      "visibility"
+    ],
+    "rules": [
+      "每条边两端必须是kind=PERSON的已解析节点；槽位节点不得作为人物边端点。",
+      "每条边只允许一个dimension；血缘、姻亲、照料、同住、联系、情感不可互相推断。",
+      "每条边至少引用一个fact_id或一条FAM-EVD-*证据；无来源的边禁止入库。",
+      "valid_time与recorded_time分开；获知时间不能代替事件时间。",
+      "关系变化以新边或边状态修订记录，不覆盖历史。"
+    ]
+  },
+  "slot_level_fact_contexts": [
+    {
+      "context_id": "FAM-CTX-B08-001",
+      "dimension": "CARE",
+      "secondary_dimensions": [],
+      "slot_refs": ["FAM-SLOT-PATERNAL-GRANDFATHER", "FAM-SLOT-PATERNAL-GRANDMOTHER"],
+      "person_refs": ["FAM-PER-001"],
+      "fact_refs": ["FACT-FAMILY-CARE-001"],
+      "valid_time": {"precision": "AGE_RANGE", "age_year_start": 0, "age_year_end": 5, "start": "2001-05-20", "end": "2007-05-19"},
+      "recorded_time": {"precision": "DAY", "date": "2026-12-04"},
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "verification": "USER_CONFIRMED",
+      "note": "照料维度事实：0–5岁主要由父系祖父母照顾。祖父母身份未解析，故不建立人物实体边；照料不推断同住或情感。"
+    },
+    {
+      "context_id": "FAM-CTX-B08-002",
+      "dimension": "CONTACT",
+      "secondary_dimensions": [],
+      "slot_refs": ["FAM-SLOT-MATERNAL-GRANDFATHER", "FAM-SLOT-MATERNAL-GRANDMOTHER", "FAM-SLOT-OTHER-RELATIVES"],
+      "person_refs": ["FAM-PER-001"],
+      "fact_refs": ["FACT-FAMILY-NEWYEAR-VISITS-001"],
+      "valid_time": {"precision": "AGE_RANGE", "age_year_start": 0, "age_year_end": 5, "start": "2001-05-20", "end": "2007-05-19", "season": "春节"},
+      "recorded_time": {"precision": "DAY", "date": "2026-12-04"},
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "verification": "USER_CONFIRMED",
+      "note": "联系维度事实：春节期间到外公外婆及其他亲戚家拜年。拜访对象类别确认，具体人物身份未知。"
+    },
+    {
+      "context_id": "FAM-CTX-B08-003",
+      "dimension": "CARE",
+      "secondary_dimensions": ["CONTACT"],
+      "slot_refs": ["FAM-SLOT-PATERNAL-GRANDFATHER", "FAM-SLOT-PATERNAL-GRANDMOTHER", "FAM-SLOT-MATERNAL-GRANDFATHER", "FAM-SLOT-MATERNAL-GRANDMOTHER"],
+      "person_refs": ["FAM-PER-001"],
+      "fact_refs": ["FACT-FAMILY-SUMMER-VISITS-001"],
+      "valid_time": {"precision": "AGE_RANGE", "age_year_start": 0, "age_year_end": 5, "start": "2001-05-20", "end": "2007-05-19", "season": "暑假"},
+      "recorded_time": {"precision": "DAY", "date": "2026-12-04"},
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "verification": "USER_CONFIRMED",
+      "note": "主维度照料、次维度联系：暑假爷爷奶奶偶尔带沈心沫去外公外婆家。探访频率为‘偶尔’，不推断为固定习惯。"
+    },
+    {
+      "context_id": "FAM-CTX-B08-004",
+      "dimension": "CONTACT",
+      "secondary_dimensions": [],
+      "slot_refs": ["FAM-SLOT-MATERNAL-GRANDFATHER", "FAM-SLOT-MATERNAL-GRANDMOTHER"],
+      "person_refs": ["FAM-PER-001"],
+      "fact_refs": ["FACT-FAMILY-MATERNAL-GP-VISITS-001"],
+      "valid_time": {"precision": "AGE_RANGE", "age_year_start": 0, "age_year_end": 5, "start": "2001-05-20", "end": "2007-05-19"},
+      "recorded_time": {"precision": "DAY", "date": "2026-12-04"},
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "verification": "USER_CONFIRMED",
+      "note": "联系维度事实：外公外婆偶尔到贾村看望沈心沫。地点锚点为贾村村，具体住址未知。"
+    },
+    {
+      "context_id": "FAM-CTX-B08-005",
+      "dimension": "CONTACT",
+      "secondary_dimensions": [],
+      "slot_refs": ["FAM-SLOT-OTHER-RELATIVES"],
+      "person_refs": ["FAM-PER-001"],
+      "fact_refs": ["FACT-FAMILY-BANQUETS-001"],
+      "valid_time": {"precision": "UNKNOWN", "time_label": "童年；具体年龄段未知"},
+      "recorded_time": {"precision": "DAY", "date": "2026-12-04"},
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "verification": "USER_CONFIRMED",
+      "note": "联系维度事实：童年偶尔参加亲戚家酒席。只确认活动类别；具体亲属、年份未知，不归入0–5岁。"
+    }
+  ],
+  "household_context_facts": [
+    {
+      "context_id": "FAM-CTX-B08-006",
+      "kind": "NON_RELATIONAL_HOUSEHOLD_CONTEXT",
+      "fact_refs": ["FACT-FAMILY-WORK-001", "FACT-FAMILY-NEWYEAR-RETURN-001"],
+      "slot_refs": ["FAM-SLOT-FATHER", "FAM-SLOT-MOTHER"],
+      "valid_time": {"precision": "AGE_RANGE", "age_year_start": 0, "age_year_end": 5, "start": "2001-05-20", "end": "2007-05-19"},
+      "knowledge_holder": "PROJECT",
+      "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+      "informant_or_source": "用户提供的项目人物设定",
+      "subject_witness_role": "UNKNOWN",
+      "verification": "USER_CONFIRMED",
+      "note": "父母在广东佛山务工、春节返家。这是家庭务工/居住背景，不是关系边；不据此推断具体工厂、住址或与主体的同住/照料细节。"
+    }
+  ],
+  "integrity_rules": [
+    "人物节点复用FAM-PER-*命名空间，且仅限shen_xinmo_family_network.json已注册人物；不得新造已确认之外的真实姓名。",
+    "FAM-SLOT-*槽位不是人物实体；姓名未知不等于人物不存在。",
+    "血缘、姻亲、照料、同住、联系、情感分维度；任何维度不得由其他维度推导。",
+    "三代结构（祖辈G2/父辈G1/同辈G3）与姻亲、邻里分开建槽；邻里与村庄关系见village_network.json。",
+    "讲述者（informant_or_source）与主体亲历角色（subject_witness_role）分开记录；UNKNOWN时不推断亲历。",
+    "本文件只引用fact_id与FAM-EVD-*编号，不复制事实正文。"
+  ]
+}
