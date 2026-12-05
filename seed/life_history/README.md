@@ -18,3 +18,6 @@ The life-texture file is a capture and retrieval contract, not a list of experie
 - `shen_xinmo_interests.json` v2: separates preference, one-time trial, ongoing interest and skill progression; adds a broad interest taxonomy and daily-life capture dimensions without asserting any unknown hobby.
 - `shen_xinmo_school_network.json` v2: explicit 12+6+6+48 period-slot mapping, teacher/classmate entity rules and semester/month record contracts.
 - `shen_xinmo_timeline_0_25.json` v2: nine detailed life-track capture schemas, period invariants, retrieval rules and honest completeness metrics.
+
+- `shen_xinmo_timeline_0_25.json` v3: retains 81 macro periods and adds 312 relative-age monthly slots (age 0 through 25 inclusive) plus 5,616 retrieval points across 18 life dimensions per month. The monthly layer is persisted separately so existing immutable period rows are not overwritten.
+- `migrations/017_life_history_monthly_retrieval_grid.sql`: additive monthly-period and retrieval-point tables with partition accounting and Foundation/Growth mutability controls.
