@@ -72,6 +72,7 @@ async def list_acquisition_routes(
     principal: Annotated[Principal, Depends(require_scope("data:read"))],
 ) -> dict[str, Any]:
     require_domain_scope(principal, "read", domain)
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
     async with database.connection() as conn:
         rows = await conn.fetch(
             """
@@ -80,11 +81,12 @@ async def list_acquisition_routes(
                    language_codes, priority
             FROM knowledge_source_routes
             WHERE active = true
+              AND visibility = ANY($2::text[])
               AND (domain = $1 OR domain LIKE $1 || '.%')
             ORDER BY priority DESC, topic_pattern
             LIMIT 100
             """,
-            domain,
+            domain, allowed_visibility,
         )
     return {"items": [dict(row) for row in rows], "count": len(rows)}
 
@@ -501,19 +503,20 @@ async def search_knowledge(
                    verification,
                    CASE WHEN verification = 'DISPUTED' THEN 'DISPUTED'
                         WHEN verification = 'INFERRED' THEN 'INFERENCE'
+                        WHEN verification = 'UNCONFIRMED' THEN 'SOURCE_METADATA_UNVERIFIED'
                         ELSE 'SOURCE_METADATA' END AS epistemic_status,
                    source_ref, created_at
             FROM knowledge_source_registry
             WHERE (domain = $1 OR domain LIKE $1 || '.%')
               AND visibility = ANY($2::text[])
-              AND verification = ANY($3::text[])
+              AND verification NOT IN ('PROPOSED','REJECTED','SUPERSEDED')
               AND (
                   to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(publisher,'')) @@ plainto_tsquery('simple',$4)
                   OR title ILIKE $5 OR coalesce(publisher,'') ILIKE $5
               )
             ORDER BY accessed_at DESC LIMIT $6
             """,
-            domain, allowed_visibility, list(eligible), query, pattern, limit,
+            domain, allowed_visibility, query, pattern, limit,
         )
         world_profiles = await conn.fetch(
             """
