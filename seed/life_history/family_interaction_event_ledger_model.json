@@ -75,7 +75,8 @@
       "DOCUMENT_OR_ARCHIVE",
       "PUBLIC_WEB_SOURCE",
       "PROJECT_RESEARCH",
-      "INFERENCE"
+      "INFERENCE",
+      "USER_SUPPLIED_LIFE_HISTORY"
     ],
     "statuses": [
       "CONFIRMED",
