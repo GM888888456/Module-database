@@ -16,7 +16,7 @@ async def test_migration_ledger_and_foundation_guards():
     owner = await asyncpg.connect(OWNER_DSN)
     try:
         versions = await runtime.fetchval("SELECT count(*) FROM schema_migrations")
-        assert versions == 14
+        assert versions == 15
 
         growth_id = await runtime.fetchval(
             """
