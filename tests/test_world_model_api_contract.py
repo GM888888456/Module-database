@@ -6,7 +6,7 @@ import pytest
 from pydantic import ValidationError
 
 from amo_data.main import app
-from amo_data.local_document_ingest import chunk_document, extract_document
+from amo_data.local_document_ingest import chunk_document, extract_document, tokenize_local_text
 from amo_data.auth import Principal
 from amo_data.permissions import resolve_read_visibility
 from amo_data.world_routes import KnowledgeClaimCreate, KnowledgeConceptCreate, WorldProfileCreate, _LINKABLE_VISIBILITY
@@ -207,6 +207,9 @@ def test_local_document_ingestion_is_deterministic_and_does_not_need_an_llm():
     assert extracted.parser_name == "python-stdlib-text"
     assert len(chunks) == 1
     assert "长江和嘉陵江" in chunks[0]["content"]
+    assert "search_text" in chunks[0]
+    assert "重庆" in chunks[0]["search_text"]
+    assert "中国" in chunks[0]["search_text"]
 
 
 def test_local_document_parser_rejects_unsupported_and_oversized_inputs():
@@ -220,6 +223,8 @@ def test_local_corpus_migration_has_originals_chunks_and_local_indexes():
     migration = (ROOT / "migrations/024_local_knowledge_corpus.sql").read_text(encoding="utf-8")
     assert "original_bytes bytea NOT NULL" in migration
     assert "knowledge_document_chunks" in migration
+    assert "search_text text NOT NULL" in migration
+    assert "search_vector" in migration
     assert "USING gin(search_vector)" in migration
     assert "gin_trgm_ops" in migration
     assert "account_knowledge_storage()" in migration
@@ -289,3 +294,15 @@ def test_local_corpus_migrations_include_synonym_lexicon():
     assert "lower(alias_term)" in migration
     assert "lower(canonical_term)" in migration
     assert "UNIQUE(domain, canonical_term, alias_term, visibility)" in migration
+
+
+
+def test_chinese_query_segmentation_runs_locally_without_model_services():
+    terms = tokenize_local_text("重庆的长江和嘉陵江")
+    assert "重庆" in terms
+    assert "长江" in terms
+    assert "嘉陵江" in terms
+    parser = (ROOT / "src/amo_data/local_document_ingest.py").read_text(encoding="utf-8")
+    assert "jieba.cut_for_search" in parser
+    assert "HMM=False" in parser
+    assert "httpx" not in parser
