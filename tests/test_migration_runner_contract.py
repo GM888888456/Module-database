@@ -22,3 +22,11 @@ def test_migration_runner_keeps_checksum_drift_protection():
     assert "hashlib.sha256(raw).hexdigest()" in source
     assert "applied migration was modified" in source
     assert "async with conn.transaction()" in source
+
+
+def test_world_knowledge_fts_indexes_use_immutable_regconfig_overload():
+    migration = (
+        ROOT / "migrations/019_world_knowledge_foundation_and_search.sql"
+    ).read_text(encoding="utf-8")
+    assert migration.count("to_tsvector('simple'::regconfig,") == 3
+    assert "to_tsvector('simple'," not in migration
