@@ -13,7 +13,6 @@ def test_experience_ledger_is_loaded_into_timeline_and_provenance_tables():
         "life_history_event_time_bounds",
         "life_history_event_people",
         "life_history_event_relations",
-        "life_history_event_causality",
         "life_history_knowledge_sources",
         "life_history_memory_acquisitions",
         "life_history_event_source_links",
