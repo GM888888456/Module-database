@@ -402,10 +402,12 @@
     "event_schema_defined": true,
     "confirmed_event_records": 4,
     "exact_dates_known": 0,
-    "named_relative_participants_linked": 6,
+    "named_relative_participants_linked": 0,
     "verified_event_place_links": 0,
     "grave_ritual_events_confirmed": 0,
     "status": "FOUR_BROAD_CHILDHOOD_EVENTS_CAPTURED_THREE_LINKED_TO_CONFIRMED_FAMILY_ANCHORS_DETAILS_PENDING",
-    "event_person_links": 3
+    "event_person_links": 3,
+    "confirmed_family_anchor_participants_linked": 6,
+    "note": "已关联父亲、母亲、爷爷、奶奶、外公、外婆六个关系身份锚点；六人的姓名仍未知，因此named_relative_participants_linked保持0。三类家庭往来事件已关联对应人物节点。"
   }
 }
