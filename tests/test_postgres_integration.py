@@ -2238,3 +2238,99 @@ async def test_source_lineage_graph_enforces_owner_privacy_and_independence():
             )
     finally:
         await owner.close()
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_life_history_evidence_intake_persists_and_reuses_provenance():
+    from amo_data.auth import Principal
+    from amo_data.db import database
+    from amo_data.life_history_evidence_routes import (
+        LifeHistoryEvidenceIntakeRequest,
+        intake_life_history_evidence,
+    )
+
+    pool = await asyncpg.create_pool(OWNER_DSN)
+    previous_pool = database.pool
+    database.pool = pool
+    suffix = uuid4().hex
+    try:
+        async with pool.acquire() as owner:
+            principal_id = await owner.fetchval(
+                """
+                INSERT INTO principals(code,display_name,principal_type)
+                VALUES ($1,'Evidence Intake Integration Test','SYSTEM')
+                RETURNING id
+                """,
+                f"evidence-intake-test-{suffix}",
+            )
+            owner_id = await owner.fetchval(
+                """
+                INSERT INTO entities(
+                    entity_type,canonical_name,partition,visibility,
+                    verification,source_type
+                ) VALUES ('PERSON',$1,'GROWTH','PRIVATE','UNCONFIRMED','INTEGRATION_TEST')
+                RETURNING id
+                """,
+                f"evidence-intake-owner-{suffix}",
+            )
+            fact_id = await owner.fetchval(
+                """
+                INSERT INTO facts(
+                    subject_id,predicate,object_value,domain,partition,visibility,
+                    mutability,verification,source_type,source_ref,created_by
+                ) VALUES ($1,'childhood_context',$2::jsonb,'life_history.family','GROWTH',
+                          'PRIVATE','APPEND_ONLY','UNCONFIRMED','INTEGRATION_TEST',$3,$4)
+                RETURNING id
+                """,
+                owner_id, json.dumps({"status": "test"}), f"fact:{suffix}", principal_id,
+            )
+
+        principal = Principal(
+            id=principal_id,
+            code=f"evidence-intake-test-{suffix}",
+            principal_type="SYSTEM",
+            scopes=frozenset({
+                "data:write:timeline",
+                "data:write:domain:life_history",
+            }),
+        )
+        request = LifeHistoryEvidenceIntakeRequest(
+            owner_entity_id=owner_id,
+            fact_id=fact_id,
+            source_ref=f"conversation:intake-test:{suffix}",
+            source_kind="CHAT",
+            display_name="Integration test conversation source",
+            acquisition_channel="USER_SUPPLIED_ACCOUNT",
+            perspective="SECOND_HAND",
+            knowledge_holder="PROJECT",
+            acquisition_context="PROJECT_INGESTION",
+            acquisition_note="Test-only source acquisition",
+        )
+
+        first = await intake_life_history_evidence(request, principal)
+        second = await intake_life_history_evidence(request, principal)
+        assert first["status"] == "created"
+        assert second["status"] == "reused"
+        assert first["source_id"] == second["source_id"]
+        assert first["acquisition_id"] == second["acquisition_id"]
+
+        async with pool.acquire() as owner:
+            assert await owner.fetchval(
+                "SELECT count(*) FROM life_history_knowledge_sources WHERE id=$1",
+                UUID(first["source_id"]),
+            ) == 1
+            assert await owner.fetchval(
+                "SELECT count(*) FROM life_history_memory_acquisitions WHERE id=$1",
+                UUID(first["acquisition_id"]),
+            ) == 1
+            assert await owner.fetchval(
+                "SELECT count(*) FROM life_history_fact_source_links WHERE fact_id=$1 AND acquisition_id=$2",
+                fact_id, UUID(first["acquisition_id"]),
+            ) == 1
+            assert await owner.fetchval(
+                "SELECT count(*) FROM audit_events WHERE resource_type='LIFE_HISTORY_EVIDENCE' AND resource_id=$1",
+                first["acquisition_id"],
+            ) == 1
+    finally:
+        database.pool = previous_pool
+        await pool.close()
