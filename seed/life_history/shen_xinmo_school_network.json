@@ -1,0 +1,394 @@
+{
+  "schema_version": 2,
+  "record_kind": "SCHOOL_AND_EDUCATION_NETWORK_CAPTURE_MODEL",
+  "subject": "沈心沫",
+  "purpose": "按用户要求以学期/月份粒度补全学校、班级、老师、同桌、同学、闺蜜和真实校园经历；只建立采集结构，不虚构名册。",
+  "confirmed_sequence": [
+    {
+      "stage": "PRIMARY",
+      "school": "梅子小学",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "precision": "TERM",
+      "period_count": 12
+    },
+    {
+      "stage": "MIDDLE",
+      "school": "复兴中学",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "precision": "TERM",
+      "period_count": 6
+    },
+    {
+      "stage": "HIGH",
+      "school": "铜仁一中",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "precision": "TERM",
+      "period_count": 6
+    },
+    {
+      "stage": "UNIVERSITY",
+      "school": "御茶水女子大学",
+      "original_name": "お茶の水女子大学",
+      "major_direction": "信息科学/计算机方向",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
+      "precision": "MONTH",
+      "period_count": 48
+    }
+  ],
+  "school_record_template": {
+    "school_identity": [
+      "school_name",
+      "campus_or_address",
+      "attendance_start",
+      "attendance_end",
+      "boarding_or_day_student",
+      "commute_route"
+    ],
+    "cohort": [
+      "grade",
+      "class_name_or_number",
+      "class_teacher",
+      "subject_teachers",
+      "classmates",
+      "desk_mates",
+      "close_friends",
+      "friendship_groups"
+    ],
+    "learning": [
+      "subjects",
+      "strengths_and_difficulties",
+      "study_methods",
+      "exams",
+      "projects",
+      "competitions",
+      "awards",
+      "homework_and_revision"
+    ],
+    "campus_life": [
+      "daily_schedule",
+      "classroom_and_seat",
+      "break_time",
+      "lunch",
+      "sports",
+      "clubs",
+      "school_events",
+      "school_trips",
+      "dormitory_life"
+    ],
+    "social_memories": [
+      "first_close_friend",
+      "best_friend_or_girlfriend",
+      "shared_events",
+      "conflicts_and_reconciliation",
+      "teacher_influence",
+      "graduation_memories"
+    ],
+    "evidence": [
+      "time_precision",
+      "source_ref",
+      "verification",
+      "confidence",
+      "visibility",
+      "related_memory_ids"
+    ]
+  },
+  "stage_capture_rules": [
+    {
+      "stage": "PRIMARY",
+      "granularity": "TERM",
+      "required_focus": [
+        "班级与班主任",
+        "每学期任课老师",
+        "同桌与好友变化",
+        "校园日常与活动",
+        "升年级和毕业节点"
+      ],
+      "capture_sequence": [
+        "学期/月份定位",
+        "班级或课程环境",
+        "老师与同学",
+        "学习与成绩",
+        "课间/午餐/通勤/住宿等日常",
+        "活动/事件",
+        "关系变化",
+        "离校后的延续",
+        "来源与确认"
+      ]
+    },
+    {
+      "stage": "MIDDLE",
+      "granularity": "TERM",
+      "required_focus": [
+        "班级与班主任",
+        "任课老师",
+        "同桌/好友/闺蜜",
+        "青春期校园生活",
+        "升学准备与毕业分流"
+      ],
+      "capture_sequence": [
+        "学期/月份定位",
+        "班级或课程环境",
+        "老师与同学",
+        "学习与成绩",
+        "课间/午餐/通勤/住宿等日常",
+        "活动/事件",
+        "关系变化",
+        "离校后的延续",
+        "来源与确认"
+      ]
+    },
+    {
+      "stage": "HIGH",
+      "granularity": "TERM",
+      "required_focus": [
+        "班级与班主任",
+        "任课老师",
+        "同桌/好友/闺蜜",
+        "课程与考试经历",
+        "校园生活和升学选择"
+      ],
+      "capture_sequence": [
+        "学期/月份定位",
+        "班级或课程环境",
+        "老师与同学",
+        "学习与成绩",
+        "课间/午餐/通勤/住宿等日常",
+        "活动/事件",
+        "关系变化",
+        "离校后的延续",
+        "来源与确认"
+      ]
+    },
+    {
+      "stage": "UNIVERSITY",
+      "granularity": "MONTH",
+      "required_focus": [
+        "课程与学分",
+        "研究方向与实验室",
+        "导师与同学",
+        "社团/项目/实习",
+        "生活适应与重要事件"
+      ],
+      "capture_sequence": [
+        "学期/月份定位",
+        "班级或课程环境",
+        "老师与同学",
+        "学习与成绩",
+        "课间/午餐/通勤/住宿等日常",
+        "活动/事件",
+        "关系变化",
+        "离校后的延续",
+        "来源与确认"
+      ]
+    }
+  ],
+  "current_known_gaps": [
+    "所有学校的具体入学/毕业日期",
+    "小学/初中/高中每学期班级",
+    "班主任与任课老师姓名",
+    "同桌、同学、好友和闺蜜姓名",
+    "校园活动、竞赛、成绩和奖项",
+    "御茶水女子大学正式专业名称、课程、研究室、导师、同学与实习"
+  ],
+  "no_fabrication_rules": [
+    "学校名已确认不代表班级、老师和同学已知。",
+    "不得依据出生日期推算入学年份或班级。",
+    "不得为了填满每学期而生成校园事件。",
+    "同学姓名必须由用户提供或从可追溯资料中提取并确认。",
+    "闺蜜是具体关系角色，不可用模糊的‘朋友们’替代；但未提供姓名时保持UNKNOWN。",
+    "每个校园事件独立记录时间、参与者、地点、来源和验证状态。"
+  ],
+  "current_status": "SCHOOL_NAMES_CONFIRMED_ROSTER_UNKNOWN；已建立12+6+6+48个学期/月度槽位与学校映射，所有名册和具体经历仍为UNKNOWN。",
+  "academic_performance": {
+    "status": "PARTIAL",
+    "confirmed_summary": "用户确认沈心沫求学阶段学习成绩很好",
+    "source_ref": "conversation:2026-12-04",
+    "unknowns": [
+      "各学段及各学期成绩",
+      "年级/班级排名",
+      "单科强弱",
+      "竞赛奖项",
+      "学习方法和考试经历"
+    ],
+    "rule": "不得根据成绩好推导具体排名、奖项或学科特长。"
+  },
+  "stage_status": "SCHOOL_NAMES_AND_OVERALL_GOOD_ACADEMIC_PERFORMANCE_CONFIRMED; TERM_LEVEL_ROSTERS_AND_EVENTS_UNKNOWN",
+  "period_index": {
+    "source_timeline": "seed/life_history/shen_xinmo_timeline_0_25.json",
+    "period_counts": {
+      "PRIMARY": 12,
+      "MIDDLE": 6,
+      "HIGH": 6,
+      "UNIVERSITY": 48
+    },
+    "periods": [
+      {
+        "stage": "PRIMARY",
+        "school": "梅子小学",
+        "period_slot_ids": [
+          "PRI-1-T1",
+          "PRI-1-T2",
+          "PRI-2-T1",
+          "PRI-2-T2",
+          "PRI-3-T1",
+          "PRI-3-T2",
+          "PRI-4-T1",
+          "PRI-4-T2",
+          "PRI-5-T1",
+          "PRI-5-T2",
+          "PRI-6-T1",
+          "PRI-6-T2"
+        ],
+        "precision": "TERM",
+        "attendance_dates_status": "UNKNOWN",
+        "roster_status": "UNKNOWN",
+        "events_status": "UNKNOWN"
+      },
+      {
+        "stage": "MIDDLE",
+        "school": "复兴中学",
+        "period_slot_ids": [
+          "MID-1-T1",
+          "MID-1-T2",
+          "MID-2-T1",
+          "MID-2-T2",
+          "MID-3-T1",
+          "MID-3-T2"
+        ],
+        "precision": "TERM",
+        "attendance_dates_status": "UNKNOWN",
+        "roster_status": "UNKNOWN",
+        "events_status": "UNKNOWN"
+      },
+      {
+        "stage": "HIGH",
+        "school": "铜仁一中",
+        "period_slot_ids": [
+          "HIGH-1-T1",
+          "HIGH-1-T2",
+          "HIGH-2-T1",
+          "HIGH-2-T2",
+          "HIGH-3-T1",
+          "HIGH-3-T2"
+        ],
+        "precision": "TERM",
+        "attendance_dates_status": "UNKNOWN",
+        "roster_status": "UNKNOWN",
+        "events_status": "UNKNOWN"
+      },
+      {
+        "stage": "UNIVERSITY",
+        "school": "御茶水女子大学",
+        "period_slot_ids": [
+          "UNI-M01",
+          "UNI-M02",
+          "UNI-M03",
+          "UNI-M04",
+          "UNI-M05",
+          "UNI-M06",
+          "UNI-M07",
+          "UNI-M08",
+          "UNI-M09",
+          "UNI-M10",
+          "UNI-M11",
+          "UNI-M12",
+          "UNI-M13",
+          "UNI-M14",
+          "UNI-M15",
+          "UNI-M16",
+          "UNI-M17",
+          "UNI-M18",
+          "UNI-M19",
+          "UNI-M20",
+          "UNI-M21",
+          "UNI-M22",
+          "UNI-M23",
+          "UNI-M24",
+          "UNI-M25",
+          "UNI-M26",
+          "UNI-M27",
+          "UNI-M28",
+          "UNI-M29",
+          "UNI-M30",
+          "UNI-M31",
+          "UNI-M32",
+          "UNI-M33",
+          "UNI-M34",
+          "UNI-M35",
+          "UNI-M36",
+          "UNI-M37",
+          "UNI-M38",
+          "UNI-M39",
+          "UNI-M40",
+          "UNI-M41",
+          "UNI-M42",
+          "UNI-M43",
+          "UNI-M44",
+          "UNI-M45",
+          "UNI-M46",
+          "UNI-M47",
+          "UNI-M48"
+        ],
+        "precision": "MONTH",
+        "attendance_dates_status": "UNKNOWN",
+        "roster_status": "UNKNOWN",
+        "events_status": "UNKNOWN"
+      }
+    ]
+  },
+  "person_record_contract": {
+    "required": [
+      "person_id",
+      "canonical_name_or_null",
+      "role",
+      "school_stage",
+      "period_slot_ids",
+      "relationship_to_subject",
+      "verification",
+      "source_ref",
+      "visibility"
+    ],
+    "roles": [
+      "CLASS_TEACHER",
+      "SUBJECT_TEACHER",
+      "DESK_MATE",
+      "CLASSMATE",
+      "CLOSE_FRIEND",
+      "BEST_FRIEND",
+      "ROOMMATE",
+      "CLUBMATE",
+      "MENTOR",
+      "UNIVERSITY_ADVISOR"
+    ],
+    "rules": [
+      "同一老师跨学期任教应复用同一人物实体并关联多个period_slot_ids",
+      "同名同学不得自动合并",
+      "闺蜜/好友是关系强度，不是单纯同班关系",
+      "同桌关系必须绑定学期，不能默认整个学年不变",
+      "毕业后仍联系需另建持续关系记录",
+      "姓名不确定时可以保留角色槽位，但不得生成虚构姓名"
+    ]
+  },
+  "period_record_contract": {
+    "required": [
+      "slot_id",
+      "school_stage",
+      "school_name",
+      "grade_or_month_index",
+      "class_ref",
+      "teachers",
+      "desk_mates",
+      "friends",
+      "courses_or_activities",
+      "memories",
+      "status",
+      "evidence_refs"
+    ],
+    "default_status": "UNKNOWN",
+    "no_event_generation": true
+  }
+}

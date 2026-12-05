@@ -1,0 +1,92 @@
+{
+ "schema_version": 1,
+ "record_kind": "PRIMARY_TERM_LIFE_HISTORY",
+ "subject": "沈心沫",
+ "coverage": {
+  "birth_date": "2001-05-20",
+  "age_years": [6, 11],
+  "stage_slots": 12,
+  "calendar_rule": "学期槽位按 1–6 年级 × 上/下学期编号（PRI-<年级>-T<1|2>）；具体入学与毕业年份未经确认，不按年龄推算。",
+  "period_count": 12
+ },
+ "source_policy": "本文件仅把已确认事实放入有证据支持的时间位置；学校名称、同学、老师、成绩、活动和具体日期未确认前保持 UNKNOWN，不平均、不猜测分配到学期。",
+ "confirmed_context_anchors": [
+  {
+   "anchor_id": "EDU-001",
+   "kind": "EDUCATION_STAGE",
+   "fact": "沈心沫就读梅子小学",
+   "time": {"precision": "UNKNOWN", "start": null, "end": null},
+   "source_ref": "conversation:2026-12-04",
+   "verification": "USER_CONFIRMED",
+   "period_assignment": "UNPERIODIZED_STAGE_CONTEXT",
+   "canonical_fact_ref": "FACT-EXP-012",
+   "experience_event_ids": ["EXP-012"]
+  }
+ ],
+ "unassigned_childhood_anchors": [
+  {
+   "source_event_id": "EXP-001",
+   "reason": "青梅竹马关系已确认属于童年/成长背景，但初次相识年龄、日期与地点未确认，不分配到具体学期。",
+   "canonical_fact_ref": "FACT-EXP-001",
+   "status": "CONFIRMED_CHILDHOOD_CONTEXT_UNASSIGNED",
+   "time_precision": "UNKNOWN",
+   "period_assignment": "CHILDHOOD_CONTEXT_ONLY"
+  },
+  {
+   "source_event_id": "EXP-002",
+   "reason": "共同阅读已确认属于童年/成长背景，但书目、地点与频率未确认，不分配到具体学期。",
+   "canonical_fact_ref": "FACT-EXP-002",
+   "status": "CONFIRMED_CHILDHOOD_CONTEXT_UNASSIGNED",
+   "time_precision": "UNKNOWN",
+   "period_assignment": "CHILDHOOD_CONTEXT_ONLY"
+  },
+  {
+   "source_event_id": "EXP-009",
+   "reason": "求学阶段成绩很好是跨阶段纵向属性，不能拆成小学阶段的具体成绩事件。",
+   "canonical_fact_ref": "FACT-EXP-009",
+   "status": "CONFIRMED_LONGITUDINAL_ATTRIBUTE_UNASSIGNED",
+   "time_precision": "UNKNOWN",
+   "period_assignment": "LONGITUDINAL_ATTRIBUTE_ONLY"
+  },
+  {
+   "source_event_id": "EXP-021",
+   "reason": "亲戚家酒席只确认发生于童年，年龄范围未知，不归入小学学期。",
+   "canonical_fact_ref": "FACT-FAMILY-BANQUETS-001",
+   "status": "CONFIRMED_CHILDHOOD_CONTEXT_UNASSIGNED",
+   "time_precision": "UNKNOWN",
+   "period_assignment": "CHILDHOOD_CONTEXT_ONLY"
+  }
+ ],
+ "periods": [
+  {"period_id": "PRI-1-T1", "slot_ref": "PRI-1-T1", "grade": 1, "term": 1, "label": "小学1年级第1学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-1-T2", "slot_ref": "PRI-1-T2", "grade": 1, "term": 2, "label": "小学1年级第2学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-2-T1", "slot_ref": "PRI-2-T1", "grade": 2, "term": 1, "label": "小学2年级第1学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-2-T2", "slot_ref": "PRI-2-T2", "grade": 2, "term": 2, "label": "小学2年级第2学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-3-T1", "slot_ref": "PRI-3-T1", "grade": 3, "term": 1, "label": "小学3年级第1学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-3-T2", "slot_ref": "PRI-3-T2", "grade": 3, "term": 2, "label": "小学3年级第2学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-4-T1", "slot_ref": "PRI-4-T1", "grade": 4, "term": 1, "label": "小学4年级第1学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-4-T2", "slot_ref": "PRI-4-T2", "grade": 4, "term": 2, "label": "小学4年级第2学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-5-T1", "slot_ref": "PRI-5-T1", "grade": 5, "term": 1, "label": "小学5年级第1学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-5-T2", "slot_ref": "PRI-5-T2", "grade": 5, "term": 2, "label": "小学5年级第2学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-6-T1", "slot_ref": "PRI-6-T1", "grade": 6, "term": 1, "label": "小学6年级第1学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"},
+  {"period_id": "PRI-6-T2", "slot_ref": "PRI-6-T2", "grade": 6, "term": 2, "label": "小学6年级第2学期", "institution": "梅子小学", "tracks": "UNKNOWN_CAPTURE", "note": "班级、班主任、同桌、课程与活动均未确认。"}
+ ],
+ "completeness": {
+  "confirmed_dated_events": 0,
+  "confirmed_unperiodized_stage_anchors": 1,
+  "unassigned_childhood_contexts": 4,
+  "period_slots": 12,
+  "unknown_period_slots": 12,
+  "personal_scene_memories": 0,
+  "note": "小学阶段只确认学校名称「梅子小学」与青梅竹马/共同阅读背景；12 个学期槽位全部保持 UNKNOWN，不代表没有发生。具体入学年份、班级、人物、成绩与活动待用户提供来源后逐学期补充。"
+ },
+ "integrity_rules": [
+  "学期槽位编号固定为 PRI-<年级>-T<学期>，与 shen_xinmo_timeline_0_25.json 的 slots 一一对应。",
+  "不得按年龄、常见学制或文化背景推算入学/毕业日期。",
+  "不虚构同学、老师、班主任姓名与具体课堂、活动、成绩。",
+  "未确认的学期内容保持 UNKNOWN；UNKNOWN 不代表没有发生。",
+  "用户后续补充的回忆必须保留原话、来源时间与验证状态。",
+  "青梅竹马、共同阅读、成绩属性、亲戚酒席等未定年童年背景保持未分配状态，不强行塞进学期。"
+ ],
+ "handoff_contract_ref": "seed/life_history/b00_b01_handoff_contract.json"
+}

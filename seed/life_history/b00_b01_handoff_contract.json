@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "record_kind": "B00_B01_HANDOFF_CONTRACT",
+  "subject": "沈心沫",
+  "purpose": "把B00规范事实底座与B01 0–5岁阶段记忆连接为可验证的单向投影；B01只能引用或提出新证据，不能静默复制、改写或降级B00事实。",
+  "authority": {
+    "source_of_truth": "seed/life_history/canonical_fact_registry.json",
+    "raw_history": "seed/life_history/shen_xinmo_experience_ledger.json",
+    "dedup_semantics": "seed/life_history/event_dedup_map.json",
+    "stage_projection": "seed/life_history/stages/pre_primary.json",
+    "fine_grained_capture": "seed/life_history/stages/pre_primary_capture_matrix.json",
+    "people_and_relationships": "seed/life_history/shen_xinmo_family_network.json",
+    "family_identity_and_evidence": "seed/life_history/shen_xinmo_family_network.json"
+  },
+  "identity_contract": {
+    "canonical_fact_id": "FACT-EXP-*用于账本事实；FACT-CONTEXT-*用于已确认但不在EXP账本中的背景属性。禁止伪造EXP编号。",
+    "source_event_id": "只在原始经历账本中真实存在时填写；上下文属性为null。",
+    "person_id": "FAM-PER-*仅为已解析人物；关系槽位不是人物实体。",
+    "evidence_id": "FAM-EVD-*每条独立来源/证词；同一事实可多来源。",
+    "edge_id": "人物关系边独立编号；血缘、照料、同住、联系、情感关系不可互相推断。"
+  },
+  "time_contract": {
+    "valid_time": "事实或关系在现实世界中成立的时间。",
+    "acquisition_time": "主体或项目获得该信息的时间。",
+    "recorded_time": "本仓库将信息写入系统的时间。",
+    "precision": "SECOND/MINUTE/HOUR/DAY/MONTH/YEAR/AGE_RANGE/SCHOOL_TERM/APPROXIMATE_RANGE/UNKNOWN。",
+    "no_backdating": "获知时间不能代替事件时间；当前属性不能倒推到0–5岁。",
+    "no_calendar_inference": "不得用生日、学制、地域常识或常见成长规律推算未确认日期。"
+  },
+  "projection_rules": [
+    "B01每个已确认锚点必须指向canonical_fact_registry中的一个且仅一个fact_id。",
+    "B01是阶段投影，不是第二份事实源；不得复制事实正文后脱离canonical_fact_id维护。",
+    "B00中的关系、长期活动和跨阶段属性，只有时间范围证据支持时才进入某个年龄槽；否则放入unassigned_childhood_anchors。",
+    "一个锚点只表达一个可验证事实；复合背景必须拆为多个FACT-CONTEXT记录。",
+    "只有真实发生时间落入年龄段且精度足够的事件，才可写入该年龄段known_event_refs。",
+    "跨越多个年龄段的持续关系可使用跨段链接，不可拆成六条虚构年度事件。",
+    "摘要/组合事实必须遵守event_dedup_map；摘要不重复计数，子事件保持独立。",
+    "新证据先写入evidence/acquisition记录，再提出canonical fact修订；不得直接覆盖旧来源。",
+    "用户确认的设定/事实不等于沈心沫本人第一人称回忆；knowledge_holder和acquisition_channel不可省略。",
+    "项目网络检索默认knowledge_holder=PROJECT；不得据此生成主体曾经搜索、阅读或亲历的记忆。",
+    "冲突证据并存并标记DISPUTED；未知、未发生、已否定是三种不同状态。",
+    "B01空采集单元继续UNKNOWN；不得为填满矩阵而制造人物、场景、感官细节或对话。",
+    "成年阶段人物或关系必须标记stage_projection；不得仅因其是配偶/亲属而投影进B01童年关系图。",
+    "未知亲属槽位不生成person entity；只有身份确认后才分配稳定person_id。",
+    "每条关系边必须引用两端已解析人物和至少一条独立证据；缺任一项不得建边。",
+    "用户提供的人物设定默认knowledge_holder=PROJECT、acquisition_channel=USER_SUPPLIED_ACCOUNT，不冒充沈心沫本人回忆。",
+    "B01童年人物和关系必须具备落在2001-05-20至2007-05-19的有效时间证据；只有成年阶段确认的配偶关系不满足该条件。",
+    "事件发生时间、信息获知时间与项目记录时间分别记录；获知时间不能代替事件时间。"
+  ],
+  "age_partition": {
+    "birth_date": "2001-05-20",
+    "rule": "年龄n从出生日期+n年开始，到出生日期+(n+1)年前一日结束。",
+    "periods": [
+      {
+        "id": "PRE-00",
+        "age": 0,
+        "start": "2001-05-20",
+        "end": "2002-05-19"
+      },
+      {
+        "id": "PRE-01",
+        "age": 1,
+        "start": "2002-05-20",
+        "end": "2003-05-19"
+      },
+      {
+        "id": "PRE-02",
+        "age": 2,
+        "start": "2003-05-20",
+        "end": "2004-05-19"
+      },
+      {
+        "id": "PRE-03",
+        "age": 3,
+        "start": "2004-05-20",
+        "end": "2005-05-19"
+      },
+      {
+        "id": "PRE-04",
+        "age": 4,
+        "start": "2005-05-20",
+        "end": "2006-05-19"
+      },
+      {
+        "id": "PRE-05",
+        "age": 5,
+        "start": "2006-05-20",
+        "end": "2007-05-19"
+      }
+    ]
+  },
+  "current_handoff": {
+    "canonical_registry_records": 26,
+    "experience_ledger_records": 23,
+    "context_only_fact_ids": [
+      "FACT-CONTEXT-001",
+      "FACT-CONTEXT-002",
+      "FACT-CONTEXT-003"
+    ],
+    "age_0_5_confirmed_dated_events": [
+      "FACT-EXP-010"
+    ],
+    "unperiodized_context_ids": [
+      "FACT-EXP-011",
+      "FACT-CONTEXT-001",
+      "FACT-CONTEXT-002",
+      "FACT-CONTEXT-003",
+      "FACT-FAMILY-CARE-001",
+      "FACT-FAMILY-WORK-001",
+      "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "FACT-FAMILY-SUMMER-VISITS-001",
+      "FACT-FAMILY-MATERNAL-GP-VISITS-001"
+    ],
+    "unassigned_childhood_source_event_ids": [
+      "EXP-001",
+      "EXP-002",
+      "EXP-017",
+      "EXP-018",
+      "EXP-019",
+      "EXP-020",
+      "EXP-021",
+      "EXP-022",
+      "EXP-023"
+    ],
+    "known_childhood_scene_memories": 0,
+    "capture_cells": 114,
+    "prompt_dimensions": 720,
+    "status": "B00_CANONICALIZED_B01_LINKED_CONTEXT_UNASSIGNED_NO_UNSUPPORTED_SCENES",
+    "family_person_entities": 2,
+    "family_evidence_records": 5,
+    "family_relationship_edges": 1,
+    "confirmed_pre_primary_person_entities": 0,
+    "confirmed_pre_primary_relationship_edges": 0,
+    "note": "本handoff中的家庭人物实体统计仅针对shen_xinmo_family_network.json：该文件当前仅有沈心沫本人及成年阶段配偶墨辞烟两个人物实体和一条成年配偶关系。父母、祖辈及旁系亲属的真实身份仍未核实；family_kinship_and_burial_memory_model.json另含明确标注为合成设定的亲属角色，不得将其视为现实亲属事实或导入为已确认人物。 另有EXP-021/FACT-FAMILY-BANQUETS-001只确认发生于童年，具体年龄范围未知，单独保留在全局童年经历中，不归入B01。 EXP-001青梅竹马和EXP-002共同阅读也只确认属于童年/成长背景，初识年龄和开始阅读年龄未知，不纳入B01；三条年龄未知的童年记录分别是EXP-001、EXP-002、EXP-021。",
+    "childhood_age_unknown_source_event_ids": [
+      "EXP-021",
+      "EXP-001",
+      "EXP-002"
+    ],
+    "childhood_age_unknown_fact_ids": [
+      "FACT-FAMILY-BANQUETS-001",
+      "FACT-EXP-001",
+      "FACT-EXP-002"
+    ],
+    "b01_age_range_confirmed_source_event_ids": [
+      "EXP-017",
+      "EXP-018",
+      "EXP-019",
+      "EXP-020",
+      "EXP-022",
+      "EXP-023"
+    ]
+  },
+  "batch_gate": {
+    "B01_may_close_only_when": [
+      "所有阶段锚点通过B00规范事实引用完整性检查",
+      "所有新增事实均有来源、获知渠道、主体见证角色和时间精度",
+      "人物关系边的两端均为已解析实体，且时间/来源字段完整",
+      "未知项保留UNKNOWN，未将文化背景推断为个人经历",
+      "重复/摘要规则与B00一致",
+      "测试执行成功且数据库bootstrap/迁移状态如实记录"
+    ],
+    "next_batch": "B02_PRIMARY",
+    "next_batch_prerequisite": "B01验收通过后才能把小学经历写入B02；不得将B01未知项自动迁移为小学事实。"
+  }
+}

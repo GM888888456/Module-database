@@ -114,3 +114,55 @@ Retrieval returns evidence and applicability metadata. The LLM chooses what is r
 Migration 012 adds explicit life stage, life track, event category and age-month coordinates to timeline and memory records. The `life_history_coverage` table tracks each age-band × life-track cell independently from actual events; coverage changes are copied to an append-only history table. The Python vocabulary is centralized in `amo_data.life_history`. User precision rules are PRE_PRIMARY=YEAR, PRIMARY/MIDDLE/HIGH=TERM, UNIVERSITY=MONTH and POST_25=DAY. Ages 23–25 remain unspecified until the user defines their precision; no precision is extrapolated.
 
 The initial profile seed is `seed/life_history/shen_xinmo.json`; the separate 63-cell checklist is `seed/life_history/shen_xinmo_coverage.json`. These are controlled bootstrap inputs, not automatic production writes. The profile seed records only confirmed facts and leaves unknown school years, classes, teachers, classmates, best friends, family members and official university major name empty. The coverage ledger's UNKNOWN cells are not memories.
+
+
+## Append-only memory revisions
+
+Growth memory corrections use a new `memory_items` row with `revision = previous.revision + 1` and `supersedes_id = previous.id`. The previous row is never rewritten. The new revision must start as `PROPOSED`, so ordinary retrieval continues using the last confirmed version while the correction is reviewed. Only after explicit confirmation does the verification workflow append `SUPERSEDED` events for the confirmed ancestors in the same transaction. Retrieval resolves the latest verification event, excludes superseded records and excludes proposed candidates by default.
+
+Revision writes require:
+- the same owner entity and domain as the source memory;
+- a non-empty source reference and stable idempotency key;
+- a Growth source record that is active (a rejected candidate may be revised again, while its active ancestor remains available);
+- a single-successor constraint to prevent branching revision chains.
+
+Retries with the same idempotency key and identical payload return the original candidate. A candidate is not activated and does not retire its predecessor until it is explicitly confirmed. Reusing the key with a different payload or predecessor returns a conflict. A correction is not automatically confirmed: the new record retains its submitted verification state and must pass the explicit confirmation workflow when needed.
+
+
+## Rich experience capture fields
+
+The confirmed experience ledger keeps the factual event summary separate from subjective recollection. Each event has explicit slots for first-person recollection, scene, sensory details, emotional context, personal meaning, before/after changes, artifacts and related events. Empty slots are intentionally UNKNOWN/null; they are not prompts for the model to improvise. Life-history records default to PRIVATE visibility. Only a user's supplied recollection or an explicitly confirmed account may populate the first-person narrative.
+
+
+## Knowledge capacity and protected partitions
+
+The agreed logical knowledge budget is 1,000,000,000 bytes (decimal 1 GB), split into:
+- FOUNDATION: 300,000,000 bytes (30%).
+- GROWTH: 700,000,000 bytes (70%).
+
+Migration 015 adds transactional accounting and write-time capacity enforcement for canonical PostgreSQL knowledge rows and their retrieval projections: entities, facts, relationships, timeline events, memories, personality traits, style examples and retrieval documents. Existing rows are baseline-counted during migration. Every insert/update/delete changes the usage ledger and appends an immutable storage event in the same transaction. Partition reassignment is rejected. The policy table is bootstrap-managed; runtime callers cannot increase their own quota.
+
+The byte counter measures each tracked record as `pg_column_size(to_jsonb(row))`, so it includes the full logical field payload even when PostgreSQL stores large text/JSON values out-of-line. It is still a logical knowledge-payload budget, not a promise about total disk consumption: indexes, WAL, vacuum bloat, operational audit/history tables, backups and external object-store media are tracked separately. Keep reserve capacity for those overheads. FOUNDATION remains immutable-by-default and is populated only through controlled bootstrap; GROWTH is the appendable/revisable 70% area.
+
+
+## Period-level life-history coverage
+
+The coarse age-band coverage table is retained as a summary view. Migration 016 adds the exact 0–25 capture grid as 81 immutable Foundation period definitions and 729 Growth coverage cells (9 parallel life tracks per period). The period seed is loaded idempotently by the controlled bootstrap. Period definitions cannot be rewritten; progress cells can be updated with evidence and append-only audit history. The 81 slots remain capture positions, not assertions that an event occurred. Post-25 daily experiences are appended as Growth events at day precision rather than pre-generating empty future days.
+
+
+## Fixed personality and voice foundation
+
+The user-confirmed personality and chat-style rules are stored in seed/life_history/shen_xinmo_personality.json and bootstrapped into personality_traits as immutable FOUNDATION records. The 14 traits cover temperament, conflict repair, protectiveness (explicitly not blind defense), independence, private spouse interaction, public distance/courtesy, serious-work mode, concise QQ-style Mandarin, optional rhetorical/playful language, low-frequency Guizhou dialect, formatting prohibitions, group-chat privacy and truthfulness/uncertainty. These rules are context-sensitive tendencies, not mandatory behaviors on every turn.
+
+The prompt must remain minimal: canonical identity, gender, age and a small set of retrieval hooks only. The full personality, biography, relationships and style rules are retrieved from the unified knowledge base by context. Private spouse context must not be injected into group chats. Growth may append later personality changes as new records; it cannot overwrite the fixed Foundation profile. No synthetic dialogue is stored as a real style example; actual style examples require user-provided or explicitly confirmed text.
+
+
+Temporal partition rule: records explicitly anchored to the 0–25 life-history foundation are stored in immutable FOUNDATION. Confirmed facts whose age/time has not been established (for example, the exact timing of Japanese-language proficiency or company/product milestones) remain append-only GROWTH records until a source anchors them to a Foundation period. UNKNOWN is never silently treated as pre-25 or post-25. Once a date/period is confirmed, the system adds a linked, source-backed Foundation record through controlled review; it does not move or rewrite the original Growth record.
+
+
+## Verified promotion of new childhood memories
+
+Migration 017 adds a narrowly scoped SECURITY DEFINER operation for Growth-to-Foundation promotion. A chat-created memory remains in append-only GROWTH until its effective verification status is CONFIRMED_BY_USER or CONFIRMED_BY_ADMIN. Promotion requires a specific Foundation period and life track, an evidence source, an idempotency key and an authorized principal. The database function checks active credential scopes, owner, source status, source visibility, temporal-stage compatibility and target cell. It creates a new immutable Foundation revision linked through supersedes_id, marks the Growth source SUPERSEDED, updates the period coverage cell and writes audit history. The original Growth row is never edited or moved.
+
+
+The full source capture-slot JSON is retained in `life_history_periods.period_data`; normalized `label`, `institution`, `life_stage`, `precision` and ordering fields remain separately indexed for queries. The bootstrap rejects drift against an existing immutable period instead of silently rewriting the Foundation scaffold. University capture slots use the confirmed direction label `信息科学/计算机方向`; the official Japanese program/major name remains UNKNOWN.

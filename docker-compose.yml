@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
       POSTGRES_DB: amo_data
@@ -19,12 +19,18 @@ services:
       - amo_data_internal
 
   migrate:
+    # 迁移由 owner 执行；随后立即给 runtime 角色补齐新建对象权限。
+    # 只跑 migrate 会让 runtime 在 047+ 新表上得到 permission denied。
     build: .
-    command: ["python", "-m", "amo_data.migrate"]
+    command:
+      - sh
+      - -c
+      - python -m amo_data.migrate && python -m amo_data.grant_runtime
     restart: "no"
     environment:
       AMO_DATA_ENV: production
       AMO_DATA_MIGRATION_DATABASE_URL: postgresql://amo_data:${POSTGRES_PASSWORD}@postgres:5432/amo_data
+      AMO_DATA_RUNTIME_ROLE: amo_data_runtime
     depends_on:
       postgres:
         condition: service_healthy

@@ -33,7 +33,7 @@ def test_life_history_seed_contains_only_confirmed_core_facts():
         "御茶水女子大学",
     ]
     university = education[-1]
-    assert university["major_direction"] == "计算机相关专业"
+    assert university["major_direction"] == "信息科学/计算机方向"
     assert university["major_official_name"] is None
     assert seed["organization_and_product"]["organization"]["name"] == "智慧幻方科技集团"
     assert seed["organization_and_product"]["organization"]["title"] == "创始人、总裁"
@@ -69,7 +69,7 @@ def test_coverage_ledger_has_all_age_band_track_cells_and_no_fabricated_events()
     ledger = json.loads((ROOT / "seed/life_history/shen_xinmo_coverage.json").read_text())
     assert len(ledger["cells"]) == 7 * 9
     confirmed = [cell for cell in ledger["cells"] if cell["status"] == "USER_CONFIRMED"]
-    assert {(c["age_band"], c["life_track"]) for c in confirmed} == {("23_25", "RELATIONSHIPS"), ("23_25", "MAJOR_TURNING_POINTS")}
+    assert {(c["age_band"], c["life_track"]) for c in confirmed} == {("0_2", "FAMILY_HOME"), ("3_5", "FAMILY_HOME"), ("23_25", "RELATIONSHIPS"), ("23_25", "MAJOR_TURNING_POINTS")}
     assert all(cell["status"] == "UNKNOWN" for cell in ledger["cells"] if cell not in confirmed)
     assert all(cell["evidence_refs"] == [] for cell in ledger["cells"] if cell["status"] == "UNKNOWN")
     assert all(cell["evidence_refs"] == ["conversation:2026-12-05"] for cell in confirmed)
@@ -241,7 +241,7 @@ def test_zero_to_twenty_five_timeline_has_81_period_slots_and_729_unknown_track_
     assert sum(x["life_stage"] == "UNIVERSITY" for x in timeline["slots"]) == 48
     assert sum(x["life_stage"] == "EARLY_ADULT" for x in timeline["slots"]) == 3
     age_25 = next(x for x in timeline["slots"] if x["slot_id"] == "EARLY-ADULT-25")
-    assert age_25["precision"] == "DAY"
+    assert age_25["precision"] == "UNSPECIFIED"
     assert all(next(x for x in timeline["slots"] if x["slot_id"] == f"EARLY-ADULT-{age}")["precision"] == "UNSPECIFIED" for age in (23, 24))
     assert all(slot["status"] == "UNKNOWN" for slot in timeline["slots"])
     assert all(track["status"] == "UNKNOWN" for slot in timeline["slots"] for track in slot["tracks"])

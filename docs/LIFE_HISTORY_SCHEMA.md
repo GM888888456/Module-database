@@ -107,3 +107,116 @@ Every period has nine life-track subslots (729 in total) for family/home, educat
 The current seed contains five confirmed relationship milestones: childhood friendship, shared reading, post-middle-school education divergence, Japanese university study and age-25 return/marriage. It also contains one confirmed complete-Chinese-wedding style memory and a separate PROPOSED ceremony framework. The interests file records Japanese proficiency, computer-related education, entrepreneurship and shared reading; all other interest/habit/cooking categories remain UNKNOWN.
 
 The 0–25 scaffold contains 81 periods and 729 life-track subslots. The 63-cell age-band coverage ledger has two USER_CONFIRMED cells for age-25 relationships and major turning points; 61 cells remain UNKNOWN. This is a capture framework, not a claim that 0–25 memories are complete.
+
+
+## Expanded life texture and experience capture
+
+`seed/life_history/shen_xinmo_life_texture.json` expands the biography beyond identity and school chronology. It defines structured capture domains for family/village life, school relationships, reading culture, language learning, computing, arts/media, sports/nature, food/cooking, daily routines, aesthetics, social behavior, romantic history, wedding/marriage, travel, entrepreneurship, housing, pets, games, gifts and festivals.
+
+This file contains ten source-backed identity/life anchors and domain-level capture prompts. It is **not** a biography and does not assert that any UNKNOWN activity occurred. In particular:
+- Tujia identity and Dejiang hometown do not prove participation in any particular custom or village activity.
+- Computer-related education does not establish a programming-language stack, awards or independent technical proficiency.
+- A regional food culture does not establish personal likes, dislikes or cooking ability.
+- One observed action does not establish a stable habit or personality trait.
+- The wedding's complete Chinese style is confirmed; individual rites, guests, clothes, vows and menu remain unconfirmed until supplied.
+- Interests require concrete works, repeated behavior or specific experiences; empty domain prompts are not memories.
+
+The record contract separates event facts from first-person recollection, requires source/time/participant/visibility metadata, distinguishes learning from independent skill and proficiency, and preserves append-only revisions and conflicts. Retrieval is intent-routed: inject only a small set of relevant domains and evidence rather than the full biography. When no evidence exists, answer naturally that the detail is not yet known; never turn UNKNOWN into a negative claim.
+
+
+## Family, village and school-network capture models
+
+Two additional structured capture models are provided:
+- `seed/life_history/shen_xinmo_family_network.json` covers the subject, parents, four grandparents, paternal/maternal aunts and uncles, cousins, in-laws, village kin and neighbors. It distinguishes blood relatives, in-laws, village kin and social ties. Only the ordinary-family/only-child/Tujia/hometown context is currently confirmed; individual relatives remain unknown.
+- `seed/life_history/shen_xinmo_school_network.json` preserves the confirmed sequence 梅子小学 → 复兴中学 → 铜仁一中 → 御茶水女子大学. It specifies term-level capture for primary/middle/high school and month-level capture for university, including class, teachers, desk mates, classmates, close friends, coursework, clubs and campus life. No roster names or school events are invented.
+
+These files are structured capture models, not completed family trees or school yearbooks. A missing relative, teacher, classmate or best friend must remain UNKNOWN until supported by a source. The only-child fact specifically prohibits creating sibling entities. Paternal cousins and maternal cousins are distinct relationship paths; village neighbors are not automatically relatives.
+
+
+## Confirmed experience ledger
+
+`seed/life_history/shen_xinmo_experience_ledger.json` consolidates nine already-confirmed experiences from the identity, relationship and interests seeds:
+1. Childhood friendship and growing up with 墨辞烟.
+2. Shared reading with 墨辞烟.
+3. Different education paths after middle school.
+4. Study at 御茶水女子大学 in the information-science/computing direction.
+5. Japanese proficiency.
+6. Founding 智慧幻方科技集团.
+7. 智慧幻方 developing the reading software 读不舍手.
+8. Returning to China at age 25 and marrying 墨辞烟 in a complete Chinese-style wedding.
+9. Strong academic performance during her studies; exact scores, rankings and school-by-school differences remain unknown.
+
+This is a retrieval-oriented projection. Each item points back to its source seed and conversation provenance; it does not replace those records. The age-25 marriage is EARLY_ADULT with UNKNOWN exact date; it is not a POST_25 day-precision event. The ledger deliberately leaves dates and concrete details unknown when the user has not supplied them. It must not be treated as permission to invent first-meeting scenes, book titles, class rosters, technical stacks, business milestones or wedding details.
+
+
+## Persisted 81-period / 729-cell grid
+
+The timeline scaffold is no longer only a JSON template. Migration 016 creates:
+- `life_history_periods`: the 81 ordered age/school/university period definitions, stored in immutable FOUNDATION with the exact period precision and institution labels.
+- `life_history_period_coverage`: 9 track cells for each period (729 total), stored as auditable GROWTH metadata so new evidence can update coverage without rewriting the fixed period structure.
+- `life_history_period_coverage_history`: append-only before/after audit records for every cell creation or update.
+
+The controlled bootstrap imports the grid idempotently. Existing cell progress is never reset on rerun. All 729 cells start UNKNOWN; they are not autobiographical memories. The coarse 63-cell age-band ledger remains as a summary layer. After age 25, actual events are appended at day precision; the system does not generate thousands of empty daily placeholders.
+
+
+### Temporal placement and age-25 mapping
+
+Only memories known to belong to the 0–25 life history enter FOUNDATION. Undated current capabilities or company/product milestones stay in append-only GROWTH until their age/period is sourced; this prevents the storage partition from implying an unconfirmed date. The 25-year-old return/marriage anchor is mapped to the EARLY-ADULT-25 capture period, whose scaffold precision is UNSPECIFIED. The event itself is EARLY_ADULT with UNKNOWN exact date; it is not a post-25 daily event. Only RELATIONSHIPS and MAJOR_TURNING_POINTS are marked USER_CONFIRMED for that period. The other seven tracks for that period and all cells in the other periods remain UNKNOWN unless separately sourced.
+
+
+Each persisted period row now retains the complete original capture-slot object in `period_data`, not just its label. That preserves the stage-specific metadata (school-year/term or relative university month, institution, major direction, evidence placeholders, track labels and capture note) alongside the normalized indexed columns. The 729 coverage cells remain separate mutable Growth metadata. This avoids losing the school/university capture contract when the JSON seed is bootstrapped into PostgreSQL.
+
+
+## Multi-perspective memory, event people, time, and causality
+
+A life-history memory is not restricted to an event the subject personally experienced. Store the event or claim separately from the path by which the subject learned it.
+
+- `life_history_knowledge_sources` records people, web pages, books, news, official records, photos/videos/audio, direct observations, and personal experiences as sources.
+- `life_history_memory_acquisitions` records how and when the subject learned the information: personal experience, direct observation, a person telling them, web search, reading, news, documents, messages, or later synthesis/inference.
+- `perspective` distinguishes first-person, second-hand, third-party report, public information, documentary, inferred, mixed, and unknown perspectives.
+- `life_history_event_source_links` and `life_history_fact_source_links` allow multiple sources to support, contradict, contextualize, corroborate, or derive a memory/fact. Conflicting sources remain traceable; do not silently overwrite them.
+- A person who informed the subject is stored as an informant entity. Do not claim the subject attended or witnessed an event merely because they remember being told about it.
+- Web research should retain canonical URL, publisher/author when known, source date, access/capture time, content hash where available, and a short excerpt or summary. Do not treat search snippets as equivalent to reading the full source.
+- `life_history_event_people` stores event roles such as subject, participant, initiator, witness, teacher, friend, and affected person.
+- `life_history_event_time_bounds` stores uncertain date windows and natural-language time expressions. Missing timestamps remain missing; do not invent clock times.
+- `life_history_event_causality` stores typed causal, enabling, preventing, temporal, contextual, and contradictory relations. Correlation or sequence alone is not proof of causation.
+- Each claim's verification/confidence is separate from the source reliability and acquisition channel. A high-reliability source does not automatically make every interpretation true.
+
+Retrieval should present the memory content together with its perspective and provenance, so the model can phrase it correctly (e.g. “I was there”, “X told me”, “I read about it”, “I found a public record”, or “I infer this from several clues”).
+
+
+## Confirmed experience-ledger ingestion
+
+`seed/life_history/shen_xinmo_experience_ledger.json` is the source-backed event index for the confirmed 0–25 biography anchors. The bootstrap now projects each record into `timeline_events` and its derived retrieval document, then links:
+
+- event time bounds in `life_history_event_time_bounds`;
+- person-only participation roles in `life_history_event_people` (organizations/products remain ordinary event participants);
+- chronology/context relations in `life_history_event_causality`, with `causal_strength=UNKNOWN` unless actual causal evidence is supplied;
+- chat source records in `life_history_knowledge_sources`;
+- per-event, per-source acquisition records in `life_history_memory_acquisitions`;
+- support links in `life_history_event_source_links`.
+
+The 16 current ledger records include one compound summary (EXP-008) plus its two separately retrievable age-25 components (EXP-015 return, EXP-016 marriage). This is a record count, not 16 independent real-world occurrences. Chat-sourced information is SECOND_HAND relative to 沈心沫; the informant is not automatically a witness, and no first-person recollection is fabricated. Source reliability and user-confirmation status remain separate dimensions.
+
+The bootstrap is idempotent and rejects seed drift rather than silently overwriting existing event/source records. Unknown dates remain null; age-only milestones retain an age label. The 034 migration makes causal-cycle validation safe for INSERT and UPDATE operations.
+
+知识归属另有独立字段：`knowledge_holder=PROJECT` 与 `acquisition_context=PROJECT_INGESTION` 表示 Amo/项目从用户聊天获得这条资料，不代表沈心沫本人当时知道或经历了“被告知”。将来只有在确认她本人从朋友处获知、自己搜索或阅读资料时，才建立 `knowledge_holder=SUBJECT` 的相应 acquisition；信息提供者、事件见证者和主体本人必须分别标记。
+已知精确日期的经历（当前为出生日期）会在日历行建立 `life_history_day_event_links` 关联；年龄级、学期级或日期未知的经历不会被强行挂到某一天。公开网页研究同样标记为 `knowledge_holder=PROJECT` / `PROJECT_INGESTION`，不代表主体本人搜索、阅读或知道这些资料。
+
+### Acquisition scope examples
+
+- Friend tells Shen Xinmo: `knowledge_holder=SUBJECT`, `acquisition_context=SUBJECT_LEARNING`, `acquisition_channel=TOLD_BY_PERSON`, `informant_entity_id=<friend entity>`, `perspective=SECOND_HAND`.
+- Shen Xinmo searches the web herself: `knowledge_holder=SUBJECT`, `acquisition_context=SUBJECT_LEARNING`, `acquisition_channel=WEB_SEARCH`; record whether the result was only seen in search snippets or the full page was opened/read in source metadata.
+- Amo/project researches a public source: `knowledge_holder=PROJECT`, `acquisition_context=PROJECT_INGESTION`, `acquisition_channel=WEB_SEARCH`, `perspective=PUBLIC_INFORMATION`. This must never be rendered as “she searched/read/knew it”.
+- User provides a biography fact to the project: `knowledge_holder=PROJECT`, `acquisition_context=PROJECT_INGESTION`, `acquisition_channel=CHAT_MESSAGE`, `perspective=SECOND_HAND`; source contributor and witness status are separate.
+
+These distinctions describe who acquired the information, not whether the underlying claim is true. Claim verification, source reliability, source independence and knowledge-holder scope remain separate fields.
+
+
+0–5岁另有专门的逐年龄采集矩阵：6个年龄年度 × 19个生活领域 = 114个采集单元，每个单元按领域细分采集维度，当前共720个待核实提示。它们全部是UNKNOWN采集位置，不是114条真实经历；bootstrap只将其作为检索模板写入，不会生成个人事实。
+
+此外，bootstrap会索引规范事实注册表、事件去重图、三代家庭网络、兴趣清单、生活质感目录和校园人物/学期合同共6份参考文档。它们是事实分类与采集路由，不会自动把未知亲属、爱好、老师或同学变成真实人物/经历。
+
+规范事实注册表现为26条：23条与经历账本事件一一对应，另有3条无事件ID的背景属性（土家族、普通家庭、独生女）。这3条只作为未定年背景事实，不伪装成某一天或某个年龄发生的事件。
+
+年龄范围边界：青梅竹马关系、共同阅读和童年期间偶尔参加亲戚家酒席目前均只确认属于童年/成长背景，具体年龄范围未知；不得自动归入0—5岁或任何具体年龄年。该记录保留在全局经历账本，并通过家庭事件来源映射去重。

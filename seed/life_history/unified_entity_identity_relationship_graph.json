@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "record_kind": "UNIFIED_LIFE_HISTORY_ENTITY_IDENTITY_AND_RELATIONSHIP_GRAPH",
+  "subject": "沈心沫",
+  "scope": {
+    "life_history": "0–25岁及持续追加",
+    "current_batch": "B01_PRE_PRIMARY",
+    "design_goal": "一个人/地点/组织/事件在所有生命史领域中保持统一身份"
+  },
+  "purpose": "为家庭、村庄、校园、社交、事件、生活和未来工作经历建立统一实体身份解析与关系网络。此文件定义统一身份与关系图契约，不复制各领域事实，也不自动创建未经证实的个人经历。",
+  "authority_model": {
+    "person_identity_authority": "seed/life_history/shen_xinmo_family_network.json",
+    "place_and_social_context_authorities": [
+      "seed/life_history/village_social_network_capture.json",
+      "seed/life_history/canonical_fact_registry.json"
+    ],
+    "event_identity_authority": "seed/life_history/temporal_event_orchestration_graph.json",
+    "evidence_authority": "seed/life_history/multi_source_evidence_fusion.json",
+    "retrieval_contract": "seed/life_history/memory_retrieval_recall_engine.json",
+    "rules": [
+      "统一图保存稳定实体ID、实体解析决策、关系边和跨域引用；领域文件仍保存领域事实。",
+      "已存在的FAM-PER-*人物ID作为当前统一人物身份的兼容主键，不批量重编号、不制造双重身份。",
+      "只有经过证据确认的实体进入confirmed_entities；候选实体与匿名参与者槽位分开保存。",
+      "同一现实对象跨家庭/村庄/学校/工作/社交等领域复用同一entity_id；不同对象即使同名也不得自动合并。",
+      "身份解析只解决‘是不是同一个对象’，关系解析只解决‘对象之间是什么关系’，事件参与只解决‘是否参与某事件’，三者独立。"
+    ]
+  },
+  "entity_model": {
+    "entity_types": [
+      "PERSON",
+      "PLACE",
+      "HOUSEHOLD",
+      "FAMILY",
+      "SCHOOL",
+      "CLASS_GROUP",
+      "ORGANIZATION",
+      "BUSINESS",
+      "PRODUCT",
+      "EVENT",
+      "OBJECT",
+      "ANIMAL",
+      "DIGITAL_ACCOUNT",
+      "UNKNOWN_ENTITY_CANDIDATE"
+    ],
+    "id_namespaces": {
+      "PERSON": "FAM-PER-*（兼容既有ID）",
+      "PLACE": "ENT-LOC-*",
+      "HOUSEHOLD": "ENT-HOU-*",
+      "FAMILY": "ENT-FAM-*",
+      "SCHOOL": "ENT-SCH-*",
+      "CLASS_GROUP": "ENT-GRP-*",
+      "ORGANIZATION": "ENT-ORG-*",
+      "BUSINESS": "ENT-BIZ-*",
+      "PRODUCT": "ENT-PRD-*",
+      "EVENT": "EVT-*（由事件编排图分配）",
+      "OBJECT": "ENT-OBJ-*",
+      "ANIMAL": "ENT-ANI-*",
+      "DIGITAL_ACCOUNT": "ENT-DIG-*",
+      "UNKNOWN_ENTITY_CANDIDATE": "CAND-*"
+    },
+    "required_fields": [
+      "entity_id",
+      "entity_type",
+      "entity_status",
+      "identity_resolution_status",
+      "canonical_label",
+      "name_variants",
+      "valid_time",
+      "recorded_time",
+      "evidence_refs",
+      "knowledge_holder",
+      "visibility",
+      "source_domain_refs"
+    ],
+    "entity_statuses": [
+      "CONFIRMED",
+      "PROVISIONAL",
+      "ANONYMOUS_LOCAL",
+      "MERGED_REDIRECT",
+      "SPLIT_RETIRED",
+      "REJECTED_CANDIDATE",
+      "UNKNOWN"
+    ],
+    "identity_resolution_statuses": [
+      "USER_CONFIRMED",
+      "DOCUMENT_CONFIRMED",
+      "MULTI_SOURCE_CONFIRMED",
+      "SINGLE_SOURCE_SUPPORTED",
+      "AMBIGUOUS",
+      "UNRESOLVED",
+      "DISPUTED",
+      "NOT_APPLICABLE"
+    ],
+    "rules": [
+      "姓名、称谓、网名、昵称、身份角色和实体ID分别存储；称谓不作为主键。",
+      "同一个人的姓名变更、曾用名、昵称、日文名、误写名作为带来源和有效时间的name_variants，不创建新人物。",
+      "同名不同人保持独立实体；必须有额外身份线索和证据才可合并。",
+      "匿名实体仅在事件或来源上下文中临时使用，默认不进入全局confirmed_entities。",
+      "未知人物不因关系槽位存在而自动创建；人物存在、姓名、关系和接触时间独立判断。",
+      "已合并实体保留旧ID并设置redirect_to，历史引用可解析；禁止物理抹除身份解析历史。",
+      "发现错误合并时建立SPLIT决策和新实体，旧事件引用保留并进入待重新解析队列。",
+      "实体有效时间和项目记录时间必须分离；当前角色不能倒推过去角色。"
+    ]
+  },
+  "current_confirmed_entities": {
+    "person_entities_ref": "seed/life_history/shen_xinmo_family_network.json#entity_registry_contract.person_entities",
+    "known_person_count": 2,
+    "known_person_ids": [
+      "FAM-PER-001",
+      "FAM-PER-002"
+    ],
+    "known_person_status": "仅复用既有已确认人物实体；不在本文件复制人物资料。",
+    "additional_confirmed_entity_count": 0,
+    "note": "当前已知人物仅有沈心沫与墨辞烟。其他人物、地点、学校、组织等即使在设定中出现，也必须经过统一实体解析和来源验证后再注册；学校或地点名称作为背景锚点不等于确认了个人到访、就读或参与事件。"
+  },
+  "identity_resolution_pipeline": [
+    {
+      "step": 1,
+      "name": "MENTION_EXTRACTION",
+      "description": "从对话、文档、事件和证据中提取人物/地点/组织等提及，保留原文位置和来源。"
+    },
+    {
+      "step": 2,
+      "name": "TYPE_CLASSIFICATION",
+      "description": "判断实体类型；无法区分人名/地名/组织名时保持候选。"
+    },
+    {
+      "step": 3,
+      "name": "CANDIDATE_RECALL",
+      "description": "按精确ID、规范名、别名、时间、地点、关系和来源上下文召回候选。"
+    },
+    {
+      "step": 4,
+      "name": "FEATURE_COMPARISON",
+      "description": "比较稳定身份特征、时间连续性、共同关系、共同事件、地理/机构上下文和反向矛盾。"
+    },
+    {
+      "step": 5,
+      "name": "EVIDENCE_INDEPENDENCE_CHECK",
+      "description": "识别共同上游转述、重复转载和同一见证者重复陈述，避免伪造多源印证。"
+    },
+    {
+      "step": 6,
+      "name": "DECISION",
+      "description": "输出MATCH_CONFIRMED、KEEP_SEPARATE、PROVISIONAL_LINK、AMBIGUOUS或REJECT_MATCH，不以名字相似度单独决定。"
+    },
+    {
+      "step": 7,
+      "name": "REDIRECT_AND_REINDEX",
+      "description": "只有授权确认后才建立合并/拆分决策，更新引用映射并重建受影响索引。"
+    }
+  ],
+  "resolution_decision_model": {
+    "decision_types": [
+      "MATCH_CONFIRMED",
+      "KEEP_SEPARATE",
+      "PROVISIONAL_LINK",
+      "AMBIGUOUS",
+      "REJECT_MATCH",
+      "MERGE",
+      "SPLIT",
+      "REOPEN"
+    ],
+    "required_fields": [
+      "decision_id",
+      "candidate_entity_ids",
+      "decision_type",
+      "evidence_refs",
+      "supporting_features",
+      "contradicting_features",
+      "review_status",
+      "decided_by",
+      "decision_time",
+      "effective_time",
+      "previous_decision_ref",
+      "affected_record_refs"
+    ],
+    "rules": [
+      "相似度仅生成候选，不可直接MERGE。",
+      "缺乏身份唯一性证据时选择AMBIGUOUS或KEEP_SEPARATE。",
+      "合并必须记录理由、反证检查、旧ID重定向和受影响引用清单。",
+      "拆分必须保留历史合并决策并标记受影响事件/关系需要重新解析。",
+      "身份决策不能自动确认人物之间的亲属、友谊、婚姻或童年接触关系。"
+    ]
+  },
+  "name_and_alias_model": {
+    "alias_types": [
+      "LEGAL_NAME",
+      "FORMER_NAME",
+      "NICKNAME",
+      "CHILDHOOD_NICKNAME",
+      "COURTESY_NAME",
+      "ONLINE_HANDLE",
+      "JAPANESE_NAME",
+      "ROMANIZATION",
+      "TRANSCRIPTION_VARIANT",
+      "TYPO",
+      "TITLE_OR_ROLE",
+      "KINSHIP_ADDRESS",
+      "UNKNOWN"
+    ],
+    "fields": [
+      "alias_id",
+      "entity_id",
+      "alias_text",
+      "alias_type",
+      "language",
+      "valid_time",
+      "recorded_time",
+      "used_by",
+      "source_evidence_refs",
+      "verification_status",
+      "visibility"
+    ],
+    "rules": [
+      "亲属称谓如叔叔、姐姐、老师可能指关系角色，不直接视为姓名。",
+      "一个昵称可能被多人使用，必须结合时间/场景/关系消歧。",
+      "日文名、罗马字和汉字写法作为别名映射，不自动产生新实体。",
+      "别名被纠正时保留历史版本和来源。"
+    ]
+  },
+  "place_model": {
+    "place_types": [
+      "COUNTRY",
+      "PROVINCE",
+      "CITY",
+      "COUNTY",
+      "TOWNSHIP",
+      "VILLAGE",
+      "NEIGHBORHOOD",
+      "ADDRESS",
+      "CAMPUS",
+      "BUILDING",
+      "ROOM",
+      "PUBLIC_SPACE",
+      "ONLINE_SPACE",
+      "UNKNOWN_PLACE"
+    ],
+    "fields": [
+      "place_entity_id",
+      "canonical_name",
+      "place_type",
+      "parent_place_ref",
+      "alternate_names",
+      "geometry_or_address_ref",
+      "valid_time",
+      "recorded_time",
+      "evidence_refs",
+      "verification_status",
+      "visibility"
+    ],
+    "rules": [
+      "地点层级关系不等于个人到访关系。",
+      "同一地点的旧称/新称作为别名和有效时间记录。",
+      "地点搬迁、边界变化或同名异地需保留独立时空实体。",
+      "精确住址等敏感位置默认限制访问，不进入普通LLM上下文。",
+      "地点实体可用于聚合事件，但只有事件参与证据才能证明主体到访。"
+    ]
+  },
+  "relationship_graph": {
+    "edge_id_format": "REL-*",
+    "edge_families": [
+      "KINSHIP",
+      "AFFINAL_KINSHIP",
+      "MARRIAGE_OR_PARTNERSHIP",
+      "CAREGIVING",
+      "CO_RESIDENCE",
+      "FRIENDSHIP",
+      "PLAYMATE",
+      "CLASSMATE",
+      "TEACHER_STUDENT",
+      "COLLEAGUE",
+      "SUPERVISOR_REPORT",
+      "NEIGHBOR",
+      "SAME_VILLAGE",
+      "SAME_SCHOOL",
+      "MEMBERSHIP",
+      "OWNERSHIP",
+      "COLLABORATION",
+      "CONTACT",
+      "CONFLICT",
+      "SUPPORT",
+      "ACQUAINTANCE",
+      "OTHER"
+    ],
+    "required_fields": [
+      "edge_id",
+      "source_entity_id",
+      "target_entity_id",
+      "relation_type",
+      "directionality",
+      "valid_time",
+      "recorded_time",
+      "status",
+      "evidence_refs",
+      "knowledge_holder",
+      "acquisition_channel",
+      "informant_or_source",
+      "confidence_dimensions",
+      "visibility",
+      "source_domain_refs"
+    ],
+    "edge_statuses": [
+      "CANDIDATE",
+      "CONFIRMED",
+      "DISPUTED",
+      "ENDED",
+      "REVOKED",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "关系边必须有两个已解析实体；尚未解析人物使用局部匿名参与者槽，不创建伪全局关系边。",
+      "关系类型必须具体；同村、邻居、亲戚、同学、朋友、玩伴、同住、照料者不能互相替代。",
+      "方向性关系按双方视角分别可查询，但底层保留原始方向和角色。",
+      "关系边有开始/结束有效时间和记录时间；时间未知保持UNKNOWN。",
+      "关系可随时间变化、暂停、恢复、结束；旧关系状态不得被新状态覆盖。",
+      "同一对人物可在同一时期拥有多种关系，不能强行合并成一个标签。",
+      "共同参与事件不自动建立稳定关系边；关系必须有独立关系证据或重复互动证据。",
+      "成年配偶/朋友/同事关系不得自动投影到童年；必须有童年有效时间证据。",
+      "关系强度、联系频率、信任、亲密、冲突史和互动模式是独立维度，不从关系名称推断。"
+    ]
+  },
+  "role_history_model": {
+    "role_types": [
+      "CHILD",
+      "STUDENT",
+      "CLASS_MONITOR",
+      "FRIEND",
+      "CAREGIVER",
+      "DEPENDENT",
+      "TEACHER",
+      "PARENT",
+      "SPOUSE",
+      "FOUNDER",
+      "EMPLOYEE",
+      "MANAGER",
+      "OWNER",
+      "MEMBER",
+      "WITNESS",
+      "ORGANIZER",
+      "OTHER"
+    ],
+    "fields": [
+      "role_record_id",
+      "entity_id",
+      "role_type",
+      "organization_or_group_ref",
+      "valid_time",
+      "recorded_time",
+      "evidence_refs",
+      "status",
+      "visibility"
+    ],
+    "rules": [
+      "同一人物可在同一时期并行拥有多个角色。",
+      "角色是时间化记录，不是永久身份标签。",
+      "角色存在不证明某一具体事件发生；具体事件仍需独立记录。",
+      "家庭身份、学校身份、工作身份、社交身份使用同一人物实体，但各自保留来源和有效期。"
+    ]
+  },
+  "event_participation_model": {
+    "participant_edge_fields": [
+      "participation_id",
+      "event_id",
+      "entity_id_or_local_anonymous_ref",
+      "participant_role",
+      "participation_status",
+      "valid_time",
+      "evidence_refs",
+      "knowledge_holder",
+      "witness_role",
+      "visibility"
+    ],
+    "participant_roles": [
+      "SUBJECT",
+      "INITIATOR",
+      "RESPONDER",
+      "CAREGIVER",
+      "HELPER",
+      "OBSERVER",
+      "MEDIATOR",
+      "AFFECTED_PARTY",
+      "ORGANIZER",
+      "ATTENDEE",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "事件参与边与社会关系边独立；共同出席不自动成为朋友/亲属。",
+      "事件主体参与状态区分CONFIRMED、SUPPORTED、CANDIDATE、DISPUTED、UNKNOWN。",
+      "事件中匿名人物后续解析成功时，追加身份解析记录并更新反向索引，不覆盖原始证据。",
+      "多事件并行时分别建立参与边，不能将群体事件误合并成单人经历。"
+    ]
+  },
+  "cross_domain_linking": {
+    "domain_refs": [
+      "seed/life_history/canonical_fact_registry.json",
+      "seed/life_history/shen_xinmo_family_network.json",
+      "seed/life_history/village_social_network_capture.json",
+      "seed/life_history/daily_life_timeline_capture.json",
+      "seed/life_history/developmental_growth_timeline_capture.json",
+      "seed/life_history/personality_psychological_growth_capture.json",
+      "seed/life_history/interpersonal_interaction_episode_capture.json",
+      "seed/life_history/temporal_event_orchestration_graph.json",
+      "seed/life_history/multi_source_evidence_fusion.json",
+      "seed/life_history/memory_retrieval_recall_engine.json"
+    ],
+    "link_fields": [
+      "entity_id",
+      "domain_ref",
+      "domain_record_id",
+      "link_role",
+      "valid_time",
+      "evidence_refs",
+      "link_status"
+    ],
+    "rules": [
+      "领域文件引用统一entity_id，不在领域内另建人物主身份。",
+      "旧FAM-PER-*引用保持兼容；新领域优先通过统一注册表解析。",
+      "跨域引用只建立连接，不复制领域事实正文。",
+      "关系、事件参与和地点访问必须使用不同link_role。",
+      "任何失效引用都进入待修复队列，不静默删除。"
+    ]
+  },
+  "query_contract": {
+    "entry_points": [
+      "PERSON_TO_ALL_EVENTS",
+      "PERSON_TO_RELATIONSHIPS",
+      "PERSON_TO_PLACES",
+      "PERSON_TO_ROLES",
+      "PLACE_TO_VISITS_AND_EVENTS",
+      "EVENT_TO_ALL_PARTICIPANTS",
+      "ENTITY_TO_ALIASES",
+      "RELATIONSHIP_HISTORY",
+      "IDENTITY_RESOLUTION_AUDIT",
+      "CROSS_DOMAIN_TIMELINE"
+    ],
+    "filters": [
+      "time_window",
+      "valid_at",
+      "entity_type",
+      "relation_type",
+      "domain",
+      "source",
+      "knowledge_holder",
+      "verification_status",
+      "visibility",
+      "participant_role"
+    ],
+    "rules": [
+      "人物→事件检索只返回有参与证据的事件，不把同地点或同学籍背景当作参与。",
+      "地点→事件检索区分主体到访、他人活动、公开背景和项目推断。",
+      "实体→关系历史按有效时间排序，未知时间单独列出。",
+      "身份合并/拆分后查询历史引用时返回重定向轨迹。",
+      "同一事件跨域命中按event_id去重，展示关联领域。"
+    ]
+  },
+  "privacy_and_access": {
+    "levels": [
+      "PUBLIC",
+      "PROJECT_INTERNAL",
+      "PRIVATE",
+      "SENSITIVE",
+      "RESTRICTED"
+    ],
+    "rules": [
+      "第三方未成年人、家庭成员、健康和亲密关系信息按最小必要原则记录。",
+      "精确住址、联系方式、证件号码和账户凭据不得进入普通记忆卡或公开检索结果。",
+      "不同用户/平台会话之间共享实体图前必须检查身份绑定和访问权限。",
+      "隐私权限变化要写入审计记录，并使缓存和索引失效。"
+    ]
+  },
+  "current_graph_state": {
+    "confirmed_person_entities": 2,
+    "confirmed_person_entity_refs": [
+      "FAM-PER-001",
+      "FAM-PER-002"
+    ],
+    "additional_confirmed_entities": 0,
+    "confirmed_relationship_edges": 1,
+    "confirmed_childhood_relationship_edges": 0,
+    "identity_decisions": 0,
+    "alias_records": 0,
+    "place_entities": 0,
+    "event_participation_edges": 0,
+    "status": "CONTRACT_CREATED_EXISTING_PERSON_IDS_REUSED_NO_NEW_PERSONAL_FACTS",
+    "note": "以上数字来自当前家庭网络已确认状态。统一图尚未迁移或接管现有关系边；本文件未新增姓名、亲属、学校到访、村庄交往或童年事件。"
+  },
+  "integrity_rules": [
+    "一个现实对象在所有领域只对应一个稳定实体身份；未证实前保持候选，不强行合并。",
+    "身份、别名、关系、角色、事件参与、地点访问是不同类型的事实。",
+    "身份合并与拆分必须可审计、可逆向追踪。",
+    "关系和角色均有有效时间，当前状态不得覆盖历史状态。",
+    "所有实体、关系、角色和参与边都必须可追溯到证据或明确标记为候选。",
+    "地点存在不等于主体到访；共同出现不等于朋友或亲属。",
+    "未知人物可以在局部事件中匿名存在，不能因此虚构姓名或全局身份。",
+    "现有FAM-PER-*作为兼容身份主键，禁止无迁移计划地重编号。",
+    "统一图是索引和关系层，不成为第二份规范事实数据库。",
+    "没有数据库迁移或运行时接入证据时，不得宣称统一图已在线生效。"
+  ]
+}

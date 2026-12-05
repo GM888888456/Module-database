@@ -19,7 +19,7 @@ Status is evidence-based: a checkbox is completed only after executable verifica
 - [x] PostgreSQL full-text retrieval projection and entity/time filters.
 - [ ] Add full provenance/revision semantics to every record family.
 - [x] Add memory revision lineage columns and an audited, idempotent memory-create API (migration 011; duplicate-key payload mismatch is rejected).
-- [x] Run migrations against PostgreSQL 16 and add migration integration tests (13 migrations applied in CI).
+- [x] Run migrations against PostgreSQL 16 and add migration integration tests (001–051 apply from zero on `pgvector/pgvector:pg16`; the second run is a no-op and the ledger reports `checksum_mismatch=0 orphaned_ledger=0`; validated 2026-12-05).
 - [ ] Add backup/restore automation and restore verification.
 - [ ] Add conflict-safe concurrent writes and retention/compaction policy.
 
@@ -106,3 +106,149 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [ ] Populate remaining childhood, family/village network, school classes/teachers/classmates/close friends, food, cooking, habits and interests from actual source memories.
 - [ ] Build chat-to-memory extraction, duplicate/conflict detection, user confirmation, append-only revision and transactional coverage updates.
 - [ ] Connect Terminal context assembly and the five plugins to life-history retrieval; do not inject the full biography into every prompt.
+
+
+## P4.2 — Life texture and experience depth
+- [x] Add a structured life-domain capture model spanning family/village, school, reading, language, computing, arts, sports, food, routines, aesthetics, social behavior, relationships, marriage, travel and entrepreneurship.
+- [x] Separate confirmed identity/life anchors from unknown experience domains; preserve evidence status and source references.
+- [x] Define experience-record requirements for time precision, participants, location, first-person recollection, source, confidence, visibility and revision lineage.
+- [x] Define retrieval routing so questions about childhood, interests, education, relationships, daily life and company history retrieve only relevant domain evidence.
+- [ ] Populate concrete hobbies, food preferences, cooking, daily habits, personality behaviors and lived experiences only from user-confirmed recollections.
+- [ ] Add candidate extraction, confirmation UI/workflow and transactional writes from chat into canonical PostgreSQL.
+- [ ] Add a completeness report separating confirmed event counts from domain coverage and unresolved unknowns.
+
+
+## P4.3 — Family and school social graph capture
+- [x] Add a three-generation family-network scaffold for parents, grandparents, collateral relatives, in-laws, village kin and neighbors.
+- [x] Distinguish paternal/maternal branches, blood relations, in-laws, village kin and non-kin social ties.
+- [x] Add school-network capture for the four confirmed institutions, with term precision through high school and month precision at university.
+- [x] Add capture fields for class teachers, subject teachers, desk mates, classmates, close friends, clubs, coursework and campus experiences.
+- [ ] Populate actual family names, kinship edges, village ties, class rosters, teachers, desk mates and close friends only from user-confirmed sources.
+
+
+## P4.4 — Source-backed experience ledger
+- [x] Consolidate the currently confirmed childhood, shared-reading, education, language, entrepreneurship, product and marriage experiences into a source-linked event ledger.
+- [x] Preserve event-specific time precision, participants, source-seed pointers and unresolved details.
+- [x] Add topic retrieval hints so relevant experiences can be retrieved without injecting the full biography.
+- [ ] Connect the ledger to the canonical PostgreSQL bootstrap/retrieval projection and verify idempotent loading.
+- [ ] Add an incremental memory-write path that turns newly confirmed chat details into append-only events and coverage updates.
+
+
+## P4.5 — Append-only memory correction lifecycle
+- [x] Add a revision endpoint for Growth memories; preserve prior payloads and keep the prior confirmed memory active until the candidate is explicitly confirmed.
+- [x] Enforce same-owner/same-domain revisions, source references, PROPOSED-only candidates, stable idempotency keys and one successor per revision.
+- [x] Add Python SDK support, PostgreSQL-backed confirmation-flow tests and request-contract tests.
+- [x] Extend migration ledger to 014 and document revision/retrieval behavior.
+- [ ] Confirm latest CI including PostgreSQL integration and revision endpoint tests.
+- [ ] Integrate the revision flow into Terminal's memory curation pipeline; corrections must be explicitly distinguished from new unrelated memories.
+- [ ] Run migration 014 and integration tests in a disposable PostgreSQL environment before any production rollout.
+
+
+## P4.6 — Fixed/growth capacity enforcement
+- [x] Encode the agreed 1 GB decimal allocation as 300 MB FOUNDATION and 700 MB GROWTH.
+- [x] Add baseline accounting for existing canonical records and retrieval projections.
+- [x] Enforce per-partition capacity inside the write transaction and append immutable accounting events.
+- [x] Prevent runtime quota changes and partition reassignment.
+- [x] Validate migration 015 and capacity-trigger behavior in disposable PostgreSQL CI.
+- [ ] Add an authenticated storage-usage reporting endpoint and operational alerts before production rollout.
+
+
+## P4.7 — Persisted period-level timeline
+- [x] Preserve the exact 81-period scaffold from birth through age 25.
+- [x] Persist 9 parallel life tracks per period (729 auditable coverage cells).
+- [x] Keep fixed period definitions in FOUNDATION and progress metadata in audited GROWTH.
+- [x] Make bootstrap idempotent without resetting any already populated coverage cell.
+- [x] Add authenticated read/update APIs for period-level coverage with owner validation, confirmation scopes and append-only audit history.
+- [ ] Connect period-level coverage reads and updates to Terminal's memory curation pipeline.
+- [x] Validate migration 016 and the 81/729 bootstrap in disposable PostgreSQL CI.
+
+
+## P4.8 — Fixed personality and chat-voice foundation
+- [x] Recover the user's previously confirmed 沈心沫 temperament, relationship mode, public/work modes, voice and privacy constraints.
+- [x] Store 14 context-sensitive personality/voice traits as immutable FOUNDATION records with provenance.
+- [x] Bootstrap traits idempotently into personality_traits and retrieval_documents.
+- [x] Keep prompt payload minimal and route detailed personality through context retrieval.
+- [ ] Add Terminal-side context selection for private spouse chat, group chat and serious work mode.
+- [ ] Collect real, user-confirmed style examples; do not fabricate sample chat history.
+
+
+## P4.9 — Verified Growth-to-Foundation promotion
+- [x] Keep all ordinary chat-created memories in append-only GROWTH until explicitly verified.
+- [x] Add a scope-checked, idempotent promotion endpoint targeting a specific 0–25 period and life track.
+- [x] Promote by creating a new immutable Foundation revision; preserve and supersede the Growth source rather than mutating it.
+- [x] Link the new record to period coverage and append audit history.
+- [x] Validate migrations 001–017 and end-to-end confirmation/promotion in disposable PostgreSQL CI (96 tests passed on commit af57e2aa).
+- [ ] Wire Terminal memory curation to call verification and promotion only after explicit user confirmation.
+
+
+## P4.10 — World model and autonomous knowledge cognition
+
+- [x] Define the graph-oriented world model, acquisition/verification workflow and own-voice expression contract.
+- [x] Validate migration 018 world profiles, source registry, concept graph, atomic claims, learner interpretations and learning logs on PostgreSQL 16.
+- [x] Validate migrations 019–021: Foundation protection, full-text indexes, visibility and storage accounting reconciliation.
+- [x] Validate migrations 022–023: everyday-life source routes and subject-level textbook acquisition routes.
+- [x] Execute API contract tests for world profiles, source registration, concepts, claims, interpretations, learning logs and visibility-aware search.
+- [x] Execute SDK tests and full existing regression suite (477 tests pass with a disposable PostgreSQL 16 database).
+- [ ] Review API permission behavior with actual least-privilege tokens and private/group boundary tests.
+- [ ] Add claim confirmation, conflict-resolution and supersession workflows with append-only audit history.
+- [ ] Add source fetch adapters, licensed document extraction, PDF/object-store references and checksum validation.
+- [ ] Add curriculum concept-map ingestion by country, grade, subject and edition; do not bulk-copy complete textbooks.
+- [ ] Populate real geography/history/world entities incrementally from authoritative sources with time-scoped facts.
+- [ ] Integrate topic-routed world/knowledge retrieval into Terminal context assembly with a strict token budget.
+- [ ] Add own-voice synthesis evaluations: evidence fidelity, source attribution, no verbatim copying, fact/inference separation, uncertainty calibration and no invented personal experience.
+- [ ] Add source freshness checks and correction workflows for changing administrative divisions, laws, policies, statistics and current events.
+
+The schema, route handlers, SDK methods and tests are drafted on the world-model branch. No CI run or PostgreSQL 16 execution has yet been observed for this branch, so these implementation checkboxes remain open until executable verification.
+
+
+## P4.11 — Runtime knowledge reading and synthesis
+
+- [x] Specify question classification across stable, jurisdiction-bound, time-sensitive, autobiographical and interpretive knowledge.
+- [x] Specify source-route selection, source metadata, atomic claim extraction and conflict handling.
+- [x] Specify teach-back checks: simple explanation, mechanism, novel example, boundary/counterexample and uncertainty.
+- [x] Specify own-voice expression rules and prohibit invented personal experience or fabricated reading history.
+- [x] Specify persistence boundaries for sources, concepts, claims, world profiles, interpretations and learning logs.
+- [ ] Integrate the protocol into Terminal context assembly and tool orchestration.
+- [ ] Add automated answer evaluations for evidence fidelity, independent synthesis, citation fidelity, jurisdiction/time correctness and natural conversational expression.
+- [ ] Add real source-fetch adapters with access date, canonical URL, page/section locators and checksums.
+- [x] Validate all new and existing tests on a disposable PostgreSQL 16 database before considering merge or production rollout.
+
+
+## P4.12 — Local-first knowledge engine
+
+- [x] Add original document storage with SHA-256 and parser provenance.
+- [x] Add deterministic local parsers for TXT/Markdown/CSV/JSON/XML/HTML/PDF text layer/DOCX/EPUB.
+- [x] Add deterministic chunks with page/section/character locators.
+- [x] Add PostgreSQL FTS/trigram local search with explicit zero-LLM/zero-remote-fetch contract.
+- [x] Add local, source-backed synonym lexicon and permission-scoped management.
+- [x] Add document chunk retrieval for source verification.\n- [x] Add permission-scoped download of original source bytes.
+- [ ] Add bounded local OCR for scanned PDFs/images.
+- [x] Add local Jieba Chinese tokenizer for import and query segmentation.\n- [ ] Build a Chinese search-quality benchmark corpus and tune ranking.
+- [ ] Evaluate optional self-hosted embedding model without outbound query traffic.
+- [ ] Add Terminal UI for import, search, source preview and index health.
+- [ ] Run migrations and API tests on disposable PostgreSQL 16 before merge/deployment.
+
+
+
+## P4.13 — Local semantic retrieval
+- [x] Add an optional CPU-only sentence-transformers encoder that loads from a pre-provisioned local directory with network downloads disabled.
+- [x] Add a separate append-only pgvector table so semantic vectors never mutate source chunks.
+- [x] Add scoped batch indexing and cosine-neighbour search endpoints with explicit zero-LLM/zero-remote-fetch contracts.
+- [x] Keep semantic dependencies optional; lexical Jieba/FTS/trigram retrieval remains available independently.
+- [ ] Provision the BGE-small-zh-v1.5 model directory on the target host and validate model loading in offline mode.
+- [ ] Apply migration 026 against PostgreSQL 16 with pgvector installed.
+- [ ] Run semantic retrieval quality benchmarks against paraphrase and concept-level Chinese queries; tune hybrid lexical/vector ranking from measured results.
+- [x] Run the full test suite and migration integration tests before merge/deployment.
+
+Semantic retrieval code is committed, but it is not operational until the model files and pgvector extension are provisioned and the migration is applied.
+
+## P4.14 — Mainline DB integration and deployment hardening (2026-12-05)
+
+- [x] Merge the Akc-only migrations into the mainline numbering as 047–051 without creating duplicate tables, views or a second source of truth.
+- [x] Keep the migration runner's session advisory lock, SHA-256 checksums, per-migration transaction and dynamic discovered/applied/pending/orphaned ledger.
+- [x] Fix container migration discovery: after `pip install .` the package lives in site-packages and `parents[2]/migrations` resolves outside the image, so `python -m amo_data.migrate` silently applied 0 migrations. Discovery now falls back through `AMO_DATA_MIGRATIONS_DIR`, the source tree, `/app/migrations` and the working directory, and fails loudly when none exists.
+- [x] Provision least-privilege runtime-role privileges after migrations (`python -m amo_data.grant_runtime`): grant business tables/views/sequences, keep `schema_migrations` read-only for the runtime role, and set default privileges for future objects.
+- [x] Wire the privilege provisioning into `docker-compose.yml` and CI so deployment and CI exercise the same path.
+- [x] Validate the whole chain on a disposable PostgreSQL 16 database: migrate from zero (twice), grant, bootstrap twice (second run all zero), 477 tests passing including PostgreSQL integration.
+- [ ] Add automated backup/restore verification for the deployment host.
+- [ ] Add Ruff and Docker image build checks in CI.

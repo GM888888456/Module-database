@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "record_kind": "JIACUN_VILLAGE_NETWORK_AND_PLACE_SLOT_MODEL",
+  "batch": "B08",
+  "subject": "沈心沫",
+  "purpose": "贾村及周边社会网络与地理层级的采集位模型：邻里、玩伴家庭、亲戚家、村庄公共空间等全部为UNKNOWN采集位；地理层级只做结构，不编造坐标。UNKNOWN表示尚未采集，不表示不存在。",
+  "authority": {
+    "canonical_facts": "seed/life_history/canonical_fact_registry.json",
+    "village_capture_model": "seed/life_history/village_social_network_capture.json",
+    "residence_ledger": "seed/life_history/family_residence_and_village_network_ledger.json",
+    "family_graph": "seed/life_history/family/family_graph.json",
+    "rule": "本文件只引用fact_id，不复制事实正文；亲属人物实体只在family_graph.json维护。"
+  },
+  "place_anchor": {
+    "anchor_id": "PLACE-ANCHOR-JIACUN-001",
+    "place_name": "贵州省铜仁市德江县复兴镇贾村村",
+    "status": "CONFIRMED",
+    "fact_refs": ["FACT-EXP-011"],
+    "evidence_refs": ["FAM-EVD-006"],
+    "source_refs": ["conversation:2026-12-04"],
+    "verification": "USER_CONFIRMED",
+    "knowledge_holder": "PROJECT",
+    "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+    "informant_or_source": "用户提供的项目人物设定",
+    "subject_witness_role": "UNKNOWN",
+    "hierarchy": [
+      {"level": "PROVINCE", "name": "贵州省", "status": "CONFIRMED", "fact_refs": ["FACT-EXP-011"]},
+      {"level": "CITY", "name": "铜仁市", "status": "CONFIRMED", "fact_refs": ["FACT-EXP-011"]},
+      {"level": "COUNTY", "name": "德江县", "status": "CONFIRMED", "fact_refs": ["FACT-EXP-011"]},
+      {"level": "TOWN", "name": "复兴镇", "status": "CONFIRMED", "fact_refs": ["FACT-EXP-011"]},
+      {"level": "VILLAGE", "name": "贾村村", "status": "CONFIRMED", "fact_refs": ["FACT-EXP-011"]}
+    ],
+    "hierarchy_rule": "层级顺序固定为省→市→县→镇→村，只表达行政包含结构；不得插入未经核实的中间层级。",
+    "coordinates_policy": "NOT_COLLECTED_NO_FABRICATED_COORDINATES",
+    "coordinates_rule": "不编造经纬度、距离、方位或步行时间；村以下层级（村民组、自然村、寨子、院落）全部UNKNOWN，候选地名未核验前不得分配。"
+  },
+  "sub_village_units": {
+    "village_group": "UNKNOWN",
+    "natural_village_or_zhai": "UNKNOWN",
+    "household_or_courtyard": "UNKNOWN",
+    "candidate_place_notes": "花院子、寨上、下坎土等线索只存在于residence ledger的候选组，未经本地地图或口述核验，不得写入本文件为已确认地点。"
+  },
+  "surrounding_area": {
+    "nearby_villages": "UNKNOWN",
+    "township_center": "UNKNOWN",
+    "county_town": "UNKNOWN",
+    "note": "贾村周边的村与集镇只做采集位，不命名、不定位；不得从公开资料反推主体曾到访。"
+  },
+  "social_category_slots": [
+    {
+      "slot_id": "VN-SLOT-NEIGHBOR-HOUSEHOLDS",
+      "category": "NEIGHBOR_HOUSEHOLDS",
+      "meaning": "相邻住户与院坝空间相邻家庭",
+      "status": "UNKNOWN",
+      "fact_refs": [],
+      "person_refs": [],
+      "prompts": ["相邻住户是谁", "空间距离与相对方向", "实际串门往来及发生时期", "信息来源与讲述者"],
+      "rules": ["同村不等于邻居；邻里关系需地址/空间/见证证据，单独建边。"]
+    },
+    {
+      "slot_id": "VN-SLOT-PLAYMATE-FAMILIES",
+      "category": "CHILDHOOD_PLAYMATE_FAMILIES",
+      "meaning": "童年玩伴及其家庭",
+      "status": "UNKNOWN",
+      "fact_refs": [],
+      "person_refs": [],
+      "prompts": ["是否有同龄玩伴", "如何认识", "何时一起玩", "玩伴家庭与本人家的往来"],
+      "rules": ["单次共同活动不证明稳定友谊；玩伴身份解析前不创建人物实体。"]
+    },
+    {
+      "slot_id": "VN-SLOT-KIN-HOUSEHOLDS-IN-VILLAGE",
+      "category": "KIN_HOUSEHOLDS_IN_VILLAGE",
+      "meaning": "住在贾村村内或村域的父系/母系亲戚家",
+      "status": "UNKNOWN",
+      "fact_refs": [],
+      "person_refs": [],
+      "prompts": ["哪些亲戚住在村内", "亲属链与村组归属", "与主体家的实际往来"],
+      "rules": ["同村同宗不等于直接交往；不得由姓氏、同宗或同村推断住在同一自然村。"]
+    },
+    {
+      "slot_id": "VN-SLOT-VISITED-KIN-HOUSEHOLDS",
+      "category": "VISITED_KIN_HOUSEHOLDS",
+      "meaning": "春节拜年、酒席等场合到访的亲戚家（可能在村外）",
+      "status": "UNKNOWN",
+      "fact_refs": ["FACT-FAMILY-NEWYEAR-VISITS-001", "FACT-FAMILY-BANQUETS-001"],
+      "person_refs": [],
+      "prompts": ["拜年具体去了哪些人家", "酒席地点与主家", "与村内/村外亲戚家的对应"],
+      "rules": ["拜访活动类别已确认，但具体人户身份、位置全部未知；不得绑定到family_graph中的合成槽位或任何虚构姓名。"]
+    },
+    {
+      "slot_id": "VN-SLOT-VILLAGE-PUBLIC-SPACES",
+      "category": "VILLAGE_PUBLIC_SPACES",
+      "meaning": "院坝、道路、田地、商店、集会场地等村庄公共空间",
+      "status": "UNKNOWN",
+      "fact_refs": [],
+      "person_refs": [],
+      "prompts": ["实际去过哪些公共地点", "去的时间和同伴", "地点名称与俗称"],
+      "rules": ["地点客观存在、主体知道该地点、主体到访过是三个独立判断；不得由村庄背景推断个人活动。"]
+    },
+    {
+      "slot_id": "VN-SLOT-SAME-CLAN-LINEAGE",
+      "category": "SAME_CLAN_LINEAGE",
+      "meaning": "同村同宗但非直系亲属的亲缘网络",
+      "status": "UNKNOWN",
+      "fact_refs": [],
+      "person_refs": [],
+      "prompts": ["是否知道宗族归属", "同宗长辈称谓", "红白事中的宗族角色"],
+      "rules": ["不能仅凭同姓或同村推断同宗；宗族归属需明确证据。"]
+    },
+    {
+      "slot_id": "VN-SLOT-FREQUENT-VISIT-HOUSEHOLDS",
+      "category": "FREQUENT_VISIT_HOUSEHOLDS",
+      "meaning": "经常串门、互相帮忙、共同劳作的人家",
+      "status": "UNKNOWN",
+      "fact_refs": [],
+      "person_refs": [],
+      "prompts": ["哪些家庭经常串门", "互助与共同劳动经历", "频率证据"],
+      "rules": ["同村不等于经常串门；串门、借物、共同劳作需事件证据。"]
+    },
+    {
+      "slot_id": "VN-SLOT-FESTIVAL-MARKET-CONTACTS",
+      "category": "FESTIVAL_MARKET_CONTACTS",
+      "meaning": "赶集、节庆、红白事中往来的人",
+      "status": "UNKNOWN",
+      "fact_refs": [],
+      "person_refs": [],
+      "prompts": ["赶集与节庆中的具体交往", "见过哪些称谓人物"],
+      "rules": ["不以地方习俗代替个人经历；节庆背景不证明主体参与。"]
+    },
+    {
+      "slot_id": "VN-SLOT-SCHOOL-ROUTE-CONTACTS",
+      "category": "SCHOOL_ROUTE_CONTACTS",
+      "meaning": "上学路上或同路的熟人",
+      "status": "UNKNOWN",
+      "fact_refs": [],
+      "person_refs": [],
+      "prompts": ["上学路线上的熟人", "同路伙伴"],
+      "rules": ["同路不等于玩伴或朋友；需独立证据。"]
+    }
+  ],
+  "confirmed_activity_anchors": [
+    {
+      "anchor_id": "VN-ACT-001",
+      "fact_refs": ["FACT-FAMILY-NEWYEAR-VISITS-001"],
+      "meaning": "春节期间到外公外婆及其他亲戚家拜年（0–5岁，年龄段内活动）",
+      "person_resolution": "UNKNOWN",
+      "place_resolution": "UNKNOWN",
+      "note": "只确认拜年活动类别；具体人家、路线与年份未知。"
+    },
+    {
+      "anchor_id": "VN-ACT-002",
+      "fact_refs": ["FACT-FAMILY-BANQUETS-001"],
+      "meaning": "童年期间偶尔参加亲戚家酒席（具体年龄段未知）",
+      "person_resolution": "UNKNOWN",
+      "place_resolution": "UNKNOWN",
+      "note": "不归入0–5岁；不得绑定虚构主家。"
+    },
+    {
+      "anchor_id": "VN-ACT-003",
+      "fact_refs": ["FACT-FAMILY-MATERNAL-GP-VISITS-001"],
+      "meaning": "外公外婆偶尔到贾村看望沈心沫（0–5岁）",
+      "person_resolution": "SLOT_ONLY",
+      "place_resolution": "PLACE-ANCHOR-JIACUN-001",
+      "note": "人物仅解析到family_graph槽位（FAM-SLOT-MATERNAL-GRANDFATHER/MOTHER），地点只到贾村村锚点，住址未知。"
+    }
+  ],
+  "integrity_rules": [
+    "全部社会类别槽位初始为UNKNOWN采集位；UNKNOWN不表示不存在，也不得被补成故事。",
+    "地理层级只做结构（省→市→县→镇→村）；不编造坐标、距离、方位或步行时间。",
+    "唯一有来源的地点锚点是‘贵州省铜仁市德江县复兴镇贾村村’（FACT-EXP-011）；其他地点未核验前保持UNKNOWN。",
+    "同村不等于邻居、亲戚、朋友或玩伴；邻里、玩伴、亲戚、公共空间分别建槽。",
+    "不得按地域、民族、姓氏、村庄习俗推断个人关系或活动。",
+    "讲述者与亲历者分开：informant_or_source与subject_witness_role独立记录，UNKNOWN时不推断亲历。",
+    "本文件不创建人物实体；人物只在family_graph.json按FAM-PER-*注册。"
+  ]
+}

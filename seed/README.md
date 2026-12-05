@@ -24,8 +24,17 @@ A future seed manifest should be versioned JSON/YAML with stable IDs and schema 
 
 ## Controlled bootstrap command
 
-After migrations 001–013 have been applied, an operator with the `amo_data_bootstrap` database role can load the confirmed profile seed:
+After all current migrations (001–017) have been applied, an operator with the `amo_data_bootstrap` database role can load the confirmed profile seed:
 
     AMO_DATA_MIGRATION_DATABASE_URL=postgresql://... python -m amo_data.bootstrap_life_history
 
-The command is transactional and idempotent. It creates the person/spouse/school/company/product entities; confirmed facts and relationship edges; six confirmed memories plus one PROPOSED wedding-ceremony framework; retrieval projections; and 63 coverage cells (two confirmed, 61 UNKNOWN). It does not create fabricated dated timeline_events; relationship memories retain the supplied age/stage anchors and unknown date fields. Re-running against unchanged data creates no duplicates; conflicting foundation data stops with an error and requires a reviewed revision. This command is not run automatically and has not been executed against production.
+The command is transactional and idempotent. It creates the person/spouse/school/company/product/AiopAmo entities; eight confirmed facts and eight relationship edges; ten confirmed memories plus one PROPOSED wedding-ceremony framework; 14 personality traits; retrieval projections; and 63 coverage cells (two confirmed, 61 UNKNOWN). It does not create fabricated dated timeline_events; relationship memories retain the supplied age/stage anchors and unknown date fields. Re-running against unchanged data creates no duplicates; conflicting foundation data stops with an error and requires a reviewed revision. This command is not run automatically and has not been executed against production.
+
+
+## Unified ecosystem architecture
+
+- `ecosystem/amo_knowledge_center_architecture.json` records the user-confirmed requirement that persona, life history, relationships, company, hospital, bank and general knowledge share one PostgreSQL knowledge center.
+- `智慧幻方科技集团` is the confirmed group; `AiopAmo` is its model brand; `读不舍手` is its reading software.
+- `幻方量化` / `梁文锋` is stored only as an architecture design reference, not as ownership, partnership or affiliation.
+- Healthcare and banking are reserved integrated domains. No specific hospital, bank, account, employee or medical record is fabricated.
+- Amo keeps minimal retrieval hooks; full domain content is fetched only when relevant.

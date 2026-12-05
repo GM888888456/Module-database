@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 from typing import Any, Literal
 
@@ -115,6 +115,8 @@ class MemoryCreateRequest(BaseModel):
             raise ValueError("age_end_month must be greater than or equal to age_start_month")
         if self.event_precision == "UNKNOWN" and (self.event_start or self.event_end):
             raise ValueError("UNKNOWN event precision cannot include exact timestamps")
+        if self.event_precision in {"DAY", "DATETIME"} and self.event_start is None:
+            raise ValueError("DAY and DATETIME memory precision require an exact event_start")
         expected = {
             "PRE_PRIMARY": "YEAR",
             "PRIMARY": "TERM",
@@ -125,6 +127,28 @@ class MemoryCreateRequest(BaseModel):
         }.get(self.life_stage)
         if expected and self.event_precision not in {expected, "UNKNOWN"}:
             raise ValueError(f"{self.life_stage} capture precision should be {expected} or UNKNOWN")
+        return self
+
+
+class MemoryFoundationPromotionRequest(BaseModel):
+    owner_entity_id: UUID
+    slot_id: str = Field(min_length=1, max_length=40)
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"]
+    source_ref: str = Field(min_length=1, max_length=500)
+    idempotency_key: str = Field(min_length=1, max_length=200)
+    review_note: str = Field(min_length=1, max_length=2000)
+    event_start: datetime | None = None
+    event_end: datetime | None = None
+    age_start_month: int | None = Field(default=None, ge=0)
+    age_end_month: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def validate_promotion_anchor(self):
+        _require_aware_timestamps(self.event_start, self.event_end)
+        if self.event_start and self.event_end and self.event_end < self.event_start:
+            raise ValueError("event_end must be greater than or equal to event_start")
+        if self.age_start_month is not None and self.age_end_month is not None and self.age_end_month < self.age_start_month:
+            raise ValueError("age_end_month must be greater than or equal to age_start_month")
         return self
 
 
@@ -198,6 +222,8 @@ class TimelineEventCreateRequest(BaseModel):
     precision: Literal["YEAR", "TERM", "MONTH", "DAY", "DATETIME", "RANGE", "UNKNOWN"]
     start_at: datetime | None = None
     end_at: datetime | None = None
+    calendar_date: date | None = None
+    calendar_link_role: Literal["OCCURRED_ON", "STARTED_ON", "ENDED_ON", "DURING", "ANNIVERSARY_OF", "OBSERVED_ON"] = "OCCURRED_ON"
     time_label: str | None = Field(default=None, max_length=120)
     clarity: Literal["VAGUE", "PARTIAL", "CLEAR", "PRECISE", "UNKNOWN"] = "UNKNOWN"
     participants: list[UUID] = Field(default_factory=list, max_length=100)
@@ -221,6 +247,10 @@ class TimelineEventCreateRequest(BaseModel):
             raise ValueError("age_end_month must be greater than or equal to age_start_month")
         if self.precision == "UNKNOWN" and (self.start_at or self.end_at):
             raise ValueError("UNKNOWN timeline precision cannot include exact timestamps")
+        if self.calendar_date is not None and self.precision not in {"DAY", "DATETIME"}:
+            raise ValueError("calendar_date requires DAY or DATETIME precision")
+        if self.precision in {"DAY", "DATETIME"} and self.start_at is None:
+            raise ValueError("DAY and DATETIME timeline precision require an exact start_at")
         expected = {
             "PRE_PRIMARY": "YEAR",
             "PRIMARY": "TERM",
@@ -356,6 +386,26 @@ class LifeHistoryCoverageUpsertRequest(BaseModel):
             raise ValueError("SOURCED and USER_CONFIRMED coverage require evidence_refs")
         if self.coverage_status == "NOT_APPLICABLE" and not self.review_note.strip():
             raise ValueError("NOT_APPLICABLE coverage requires a reason in review_note")
+        return self
+
+
+class LifeHistoryPeriodCoverageUpsertRequest(BaseModel):
+    owner_entity_id: UUID
+    slot_id: str = Field(min_length=1, max_length=40)
+    life_track: Literal["FAMILY_HOME", "EDUCATION", "FRIENDS_SOCIAL", "INTERESTS_SKILLS", "WORK_INDEPENDENCE", "RELATIONSHIPS", "DAILY_LIFE", "HEALTH_DEVELOPMENT", "MAJOR_TURNING_POINTS"]
+    coverage_status: Literal["UNKNOWN", "NOT_APPLICABLE", "PARTIAL", "SOURCED", "USER_CONFIRMED"] = "UNKNOWN"
+    evidence_refs: list[str] = Field(default_factory=list, max_length=50)
+    event_ids: list[UUID] = Field(default_factory=list, max_length=50)
+    review_note: str = Field(default="", max_length=2000)
+
+    @model_validator(mode="after")
+    def validate_period_coverage_evidence(self):
+        if self.coverage_status in {"SOURCED", "USER_CONFIRMED"} and not self.evidence_refs:
+            raise ValueError("SOURCED and USER_CONFIRMED period coverage require evidence_refs")
+        if self.coverage_status == "NOT_APPLICABLE" and not self.review_note.strip():
+            raise ValueError("NOT_APPLICABLE period coverage requires a reason in review_note")
+        if len(set(self.event_ids)) != len(self.event_ids):
+            raise ValueError("event_ids must be unique")
         return self
 
 

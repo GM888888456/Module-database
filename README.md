@@ -39,10 +39,31 @@ User event → Amo orchestration → scoped retrieval from this platform → LLM
 
 ## Current verified baseline
 
-Latest verified life-history checkpoint: commit `adee794b0aa8db89e5e03d9401b276a1461afbf8`. GitHub Actions run `47450551272` passed: PostgreSQL 16 applied migrations 001–013, Python compile passed, and **48 tests passed** (one non-failing warning). These are CI results only; migrations and seed data have not been applied to production.
+Latest verified mainline checkpoint: branch `mainline/db-2026-12-05`. On a disposable `pgvector/pgvector:pg16` PostgreSQL 16 database the migrations 001–051 apply from zero (`discovered=51 applied=51 pending=0 checksum_mismatch=0 orphaned_ledger=0`), a second run reports `applied_this_run=0`, and the life-history bootstrap is idempotent (the second run returns zero for every collection). The complete pytest suite — including the PostgreSQL integration tests — reports **477 passed, 0 failed, 0 skipped**. The exact CI run for the pushed commit is recorded in `seed/life_history/shen_xinmo_memory_workplan.json`, which is the single evidence ledger for migration, test and deployment state.
 
-The initial confirmed profile, relationship history and wedding memory framework are represented in versioned seed files. The 0–25 capture scaffold has 81 periods and 729 life-track cells. Of the 63 age-band × track coverage cells, two (age 25 relationships and major turning points) are user-confirmed; the remaining 61 are UNKNOWN. The bootstrap command can load the confirmed profile, relationship and wedding memories idempotently, but it has not been run against production.
+The 0–25 life-history work plan B00–B10 is structurally complete: 81 immutable age/school/university period slots, 729 Growth coverage cells across 9 life tracks, 307 monthly slots with 5,526 monthly retrieval prompts, 9,327 daily calendar positions from 2001-05-20 to 2026-12-01, 196 age-25 daily indices, 26 canonical facts and 23 source-linked experience records. B08 adds the three-generation family graph and village social-network capture model; B09 adds the four-state interest timeline and the habit repeat-observation contract; B10 adds the eight-viewpoint retrieval contract and the integrity report. **The personal scene memory count is still 0**: every capture slot remains UNKNOWN until real source material is supplied. Scaffolding volume is not coverage, and empty slots are not autobiographical facts.
 
-This is a verified development baseline, **not yet a production-ready cognitive platform**. The detailed 0–25 life-history corpus remains incomplete. Food/cooking, habits, family network, classmates, teachers, close friends and specific school memories still need source-backed detail. Chat-to-memory extraction, conflict review, user confirmation/revision workflow, Terminal retrieval integration and five-plugin integration remain outstanding.
+The database now includes the 300 MB FOUNDATION / 700 MB GROWTH logical allocation, immutable period scaffold, audited coverage cells, append-only memory revisions and a scoped Growth-to-Foundation promotion path. The promotion SQL function is executable only by `amo_data_runtime`; user confirmation and API scopes are checked before promotion. The Python/API path is exercised by PostgreSQL integration tests.
+
+This remains a **development checkpoint, not a production deployment**. The biography is intentionally incomplete: specific relatives, classmates, teachers, close friends, first shared book, hobbies, food preferences, cooking, daily habits, exact school dates, university course/lab details, company milestones and wedding execution details still require source-backed recollection. The next major integration step is wiring Terminal's chat-to-memory curation and topic-routed retrieval to these APIs. Do not deploy or run migrations against production until the migration plan, database role setup, backups and rollout are explicitly reviewed.
 
 See docs/ARCHITECTURE.md, docs/DATA_MODEL.md, docs/PLUGIN_INTEGRATION.md and docs/ROADMAP.md.
+
+
+## World model and autonomous knowledge cognition
+
+Development branch: `feature/shen-xinmo-world-model-cognition`, based on the life-history expansion branch. Migrations 018–023 add typed world profiles, acquisition routes, source registry, curriculum concepts, atomic claims, learner interpretations and learning logs. Initial acquisition routes cover geography, history, curriculum, core sciences, law, statistics, culture, computing, medicine fundamentals, engineering, philosophy, literature, climate and agriculture.
+
+The API exposes scoped endpoints for acquisition routes, source registration, world profiles, concepts, claims, interpretation revisions, learning logs and local concept/claim search. The Python SDK exposes corresponding methods. Search enforces visibility and excludes proposed, rejected and superseded candidates. World and knowledge records are append-only; corrections use superseding records. Foundation writes are bootstrap-protected and all records are included in the existing 300 MB / 700 MB storage accounting.
+
+The seed contains acquisition guidance only, not an invented world encyclopedia or autobiographical travel history. Acquired sources, claims and concepts are added incrementally with jurisdiction, time applicability and provenance. The LLM must synthesize evidence in its own voice, separate fact from inference and interpretation, preserve uncertainty, and never turn knowledge about a place into a claim of personal experience.
+
+This branch's world-model, knowledge and local-knowledge migrations (018–051) are now merged into the `mainline/db-2026-12-05` integration line and validated from zero on PostgreSQL 16 with the pgvector extension package; the Docker Compose and CI database images use `pgvector/pgvector:pg16`. Production rollout and Terminal runtime integration are still separate, explicit steps.
+
+
+Runtime reading and own-voice synthesis are specified in `docs/KNOWLEDGE_LEARNING_PROTOCOL.md`. The Terminal orchestrator must follow this protocol when it searches, reads, extracts evidence, reconciles disagreement, performs teach-back and writes a learner interpretation.
+
+
+## Local knowledge engine
+
+The local document corpus, zero-LLM lexical search, local synonym expansion and page/section chunk retrieval are described in [LOCAL_KNOWLEDGE_ENGINE.md](docs/LOCAL_KNOWLEDGE_ENGINE.md). The engine is self-hosted and does not fetch remote pages or call a model during import/search.

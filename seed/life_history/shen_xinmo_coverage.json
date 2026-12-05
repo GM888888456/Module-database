@@ -33,9 +33,11 @@
     {
       "age_band": "0_2",
       "life_track": "FAMILY_HOME",
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": ""
+      "status": "USER_CONFIRMED",
+      "evidence_refs": [
+        "conversation:2026-12-05"
+      ],
+      "note": "主要照料者为爷爷奶奶；父母在广东佛山务工。具体场景与时间细节仍待补充。"
     },
     {
       "age_band": "0_2",
@@ -96,9 +98,11 @@
     {
       "age_band": "3_5",
       "life_track": "FAMILY_HOME",
-      "status": "UNKNOWN",
-      "evidence_refs": [],
-      "note": ""
+      "status": "USER_CONFIRMED",
+      "evidence_refs": [
+        "conversation:2026-12-05"
+      ],
+      "note": "主要照料者为爷爷奶奶；父母在广东佛山务工。具体场景与时间细节仍待补充。"
     },
     {
       "age_band": "3_5",

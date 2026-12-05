@@ -36,7 +36,19 @@
         "verification": "CONFIRMED_BY_USER",
         "source_ref": "conversation:2026-12-04"
       }
-    ]
+    ],
+    "physical_profile": {
+      "height_cm": {
+        "value": 155,
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      },
+      "weight_kg": {
+        "value": 50,
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04"
+      }
+    }
   },
   "education_sequence": [
     {
@@ -121,11 +133,11 @@
       "stage": "UNIVERSITY",
       "institution": "御茶水女子大学",
       "institution_original_name": "お茶の水女子大学",
-      "major_direction": "计算机相关专业",
+      "major_direction": "信息科学/计算机方向",
       "major_official_name": null,
       "sequence_order": 4,
       "verification": "CONFIRMED_BY_USER",
-      "source_ref": "conversation:2026-12-05",
+      "source_ref": "conversation:2026-12-04;conversation:2026-12-05",
       "attendance_dates": null,
       "class_and_staff": {
         "seminar_or_lab": {
@@ -161,6 +173,21 @@
       "relationship": "智慧幻方开发的阅读软件",
       "verification": "CONFIRMED_BY_USER",
       "source_ref": "conversation:2026-12-05"
+    },
+    "ai_model_brand": {
+      "name": "AiopAmo",
+      "category": "大模型品牌",
+      "relationship": "智慧幻方科技集团的大模型品牌",
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
+    },
+    "architecture_reference": {
+      "reference": "幻方量化",
+      "reference_person": "梁文锋",
+      "nature": "集团架构设计参考",
+      "is_affiliation_or_partnership": false,
+      "verification": "CONFIRMED_BY_USER",
+      "source_ref": "conversation:2026-12-04"
     }
   },
   "timeline_precision_policy": {
@@ -273,6 +300,13 @@
         "verification": "CONFIRMED_BY_USER",
         "source_ref": "conversation:2026-12-05",
         "details": "共同读过书；书名、类型、阅读场景待补充"
+      },
+      {
+        "item": "求学阶段学习成绩很好",
+        "category": "ACADEMIC_PERFORMANCE",
+        "verification": "CONFIRMED_BY_USER",
+        "source_ref": "conversation:2026-12-04",
+        "details": "未确认具体分数、排名、奖项或优势学科"
       }
     ],
     "confirmed_capabilities": [
@@ -298,5 +332,17 @@
     "other_interests_status": "UNKNOWN",
     "skills_status": "PARTIAL",
     "work_history_status": "PARTIAL"
+  },
+  "academic_performance": {
+    "summary": "求学阶段学习成绩很好",
+    "verification": "CONFIRMED_BY_USER",
+    "source_ref": "conversation:2026-12-04",
+    "unknown_details": [
+      "各学段具体成绩",
+      "班级/年级排名",
+      "单科优势",
+      "奖项与竞赛",
+      "成绩变化及学习方法"
+    ]
   }
 }

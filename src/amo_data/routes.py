@@ -8,7 +8,7 @@ from amo_data.auth import Principal, require_scope
 from amo_data.config import get_settings
 from amo_data.db import database
 from amo_data.permissions import (
-    check_write_labels, require_domain_scope, resolve_read_visibility,
+    check_write_labels, domain_scope_covers, require_domain_scope, resolve_read_visibility,
     resolve_retrieval_entity_ids,
 )
 from amo_data.schemas import (
@@ -58,14 +58,21 @@ async def retrieve_context(
         }
         if not allowed_domains:
             raise HTTPException(status_code=403, detail="read_domain_scope_required")
-        if request.domains and not set(request.domains).issubset(allowed_domains):
+        if request.domains and not all(
+            any(domain_scope_covers(scope, requested) for scope in allowed_domains)
+            for requested in request.domains
+        ):
             raise HTTPException(status_code=403, detail="requested_domain_not_allowed")
         domains_to_query = request.domains or sorted(allowed_domains)
     else:
         domains_to_query = request.domains
 
     if domains_to_query:
-        conditions.append(f"d.domain = ANY(${next_arg}::text[])")
+        conditions.append(
+            f"(d.domain = ANY(${next_arg}::text[]) OR EXISTS ("
+            f"SELECT 1 FROM unnest(${next_arg}::text[]) AS granted(domain_scope) "
+            f"WHERE left(d.domain, length(granted.domain_scope) + 1) = granted.domain_scope || '.'))"
+        )
         args.append(domains_to_query)
         next_arg += 1
     if retrieval_entity_ids:
@@ -222,3 +229,49 @@ async def create_fact(
         id=fact_id, verification=request.verification, partition="GROWTH",
         created_at=row["recorded_at"],
     )
+
+
+@router.get("/entities/resolve")
+async def resolve_entity(
+    canonical_name: str,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
+) -> dict[str, object]:
+    """Resolve one exact canonical entity name without exposing the full entity directory."""
+    name = str(canonical_name or "").strip()
+    if not name or len(name) > 160:
+        raise HTTPException(status_code=422, detail="invalid_canonical_name")
+    if "admin:*" not in principal.scopes and "data:read:private" not in principal.scopes:
+        raise HTTPException(status_code=403, detail="private_read_scope_required")
+    require_domain_scope(principal, "read", "life_history")
+    async with database.connection() as conn:
+        rows = await conn.fetch(
+            """
+            SELECT id, entity_type, canonical_name, aliases
+            FROM entities
+            WHERE canonical_name = $1 AND visibility = 'PRIVATE'
+              AND verification NOT IN ('REJECTED','SUPERSEDED')
+            LIMIT 2
+            """,
+            name,
+        )
+        if not rows:
+            raise HTTPException(status_code=404, detail="entity_not_found")
+        if len(rows) > 1:
+            raise HTTPException(status_code=409, detail="canonical_name_not_unique")
+        row = rows[0]
+        await conn.execute(
+            """
+            INSERT INTO audit_events(
+                principal_id, action, resource_type, resource_id,
+                outcome, request_id, metadata
+            ) VALUES ($1,'RESOLVE','ENTITY',$2,'ALLOW',$3,$4::jsonb)
+            """,
+            principal.id, str(row["id"]), str(uuid4()),
+            json.dumps({"canonical_name": name}),
+        )
+    return {
+        "id": str(row["id"]),
+        "entity_type": row["entity_type"],
+        "canonical_name": row["canonical_name"],
+        "aliases": row["aliases"],
+    }

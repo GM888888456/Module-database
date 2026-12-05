@@ -3,11 +3,17 @@ from fastapi import HTTPException
 from amo_data.auth import Principal
 
 
+def domain_scope_covers(granted_domain: str, requested_domain: str) -> bool:
+    """A parent domain grants only its exact domain and dot-delimited descendants."""
+    return requested_domain == granted_domain or requested_domain.startswith(granted_domain + ".")
+
+
 def require_domain_scope(principal: Principal, action: str, domain: str) -> None:
     if "admin:*" in principal.scopes or f"data:{action}:all" in principal.scopes:
         return
-    required = f"data:{action}:domain:{domain}"
-    if required not in principal.scopes:
+    prefix = f"data:{action}:domain:"
+    granted = [scope[len(prefix):] for scope in principal.scopes if scope.startswith(prefix)]
+    if not any(domain_scope_covers(scope, domain) for scope in granted):
         raise HTTPException(status_code=403, detail="domain_scope_required")
 
 

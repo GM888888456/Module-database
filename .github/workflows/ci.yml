@@ -2,16 +2,15 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/shen-xinmo-world-model-cognition]
   pull_request:
-    branches: [main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_DB: amo_data
           POSTGRES_USER: amo_data
@@ -53,6 +52,8 @@ jobs:
           SQL
       - name: Apply migrations
         run: python -m amo_data.migrate
+      - name: Grant runtime role privileges
+        run: python -m amo_data.grant_runtime
       - name: Compile
         run: python -m compileall -q src tests
       - name: Unit and database integration tests

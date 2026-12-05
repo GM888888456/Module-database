@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "record_kind": "PRE_PRIMARY_MEMORY_INTAKE_AND_PROVENANCE_PROTOCOL",
+  "subject": "沈心沫",
+  "scope": {
+    "stage": "B01_PRE_PRIMARY",
+    "birth_date": "2001-05-20",
+    "age_window_end": "2007-05-19",
+    "coverage": "0–5岁"
+  },
+  "purpose": "将后续聊天回忆、本人回忆、他人讲述、文档影像和公开资料安全导入既有证据融合、事件编排、实体图及检索体系；本协议本身不新增个人经历。",
+  "authority_refs": {
+    "canonical_facts": "seed/life_history/canonical_fact_registry.json",
+    "evidence": "seed/life_history/multi_source_evidence_fusion.json",
+    "events": "seed/life_history/temporal_event_orchestration_graph.json",
+    "entities": "seed/life_history/unified_entity_identity_relationship_graph.json",
+    "retrieval": "seed/life_history/memory_retrieval_recall_engine.json",
+    "capture_matrix": "seed/life_history/stages/pre_primary_capture_matrix.json",
+    "geospatial": "seed/life_history/geospatial_place_context_capture.json"
+  },
+  "intake_channels": [
+    "USER_CURRENT_CHAT",
+    "SUBJECT_SELF_RECOLLECTION",
+    "FAMILY_TOLD",
+    "FRIEND_TOLD",
+    "OTHER_PERSON_TOLD",
+    "PHOTO_REVIEW",
+    "VIDEO_REVIEW",
+    "AUDIO_REVIEW",
+    "DIARY_OR_LETTER",
+    "SCHOOL_OR_OFFICIAL_DOCUMENT",
+    "PUBLIC_RECORD",
+    "WEB_SEARCH",
+    "BOOK_OR_ARCHIVE",
+    "PROJECT_EXISTING_RECORD",
+    "INFERENCE"
+  ],
+  "knowledge_perspectives": [
+    "SUBJECT_PERSONALLY_REMEMBERS",
+    "SUBJECT_DIRECTLY_WITNESSED",
+    "SUBJECT_PARTICIPATED",
+    "SUBJECT_LEARNED_LATER",
+    "PROJECT_RETRIEVED",
+    "PROJECT_INFERRED",
+    "UNKNOWN"
+  ],
+  "required_separation": [
+    "event_time",
+    "acquired_time",
+    "recorded_time",
+    "knowledge_holder",
+    "acquisition_channel",
+    "informant_or_source",
+    "original_witness",
+    "subject_witness_role",
+    "source_ref",
+    "source_independence",
+    "verification_status",
+    "visibility"
+  ],
+  "non_inductive_interview_rules": [
+    "先开放式询问，不在问题中预设人物、地点、行为、情绪或结局。",
+    "先记录用户原话，再拆分原子主张；不得用模型润色后的叙事替代原始表述。",
+    "允许不知道、记不清、不确定、可能、听说过等回答；不强迫补齐时间线。",
+    "追问只用于澄清用户已主动提及的线索，不用地域习俗、民族文化或常见童年模式暗示个人经历。",
+    "将记得的画面、后来听说的故事、根据照片推测的内容分开。",
+    "不得把模型提出的候选答案写成用户确认；用户明确确认前只保留为问题或候选。"
+  ],
+  "atomic_claim_pipeline": [
+    "保存原始输入及其来源定位，不覆盖原件。",
+    "拆分人物身份、关系、参与、行为、原话、时间、地点、重复频率、主观体验和因果解释等原子主张。",
+    "每条主张分别标注知识持有人、获知渠道、信息提供者、原始见证者及主体是否亲历。",
+    "分别解析事件发生时间、信息获得时间和项目录入时间；未知精度保持UNKNOWN。",
+    "先创建候选事件/实体匹配，再经证据审查决定是否关联或合并。",
+    "证据确认后追加事件、关系或地点访问边；规范事实变更须经过审查并保留版本。"
+  ],
+  "source_independence": {
+    "levels": [
+      "INDEPENDENT_ORIGIN",
+      "PARTIALLY_DEPENDENT",
+      "DERIVED_FROM_SAME_SOURCE",
+      "SAME_WITNESS_REPEAT",
+      "UNKNOWN"
+    ],
+    "rules": [
+      "同一人多次讲述不自动视为多个独立来源。",
+      "多人转述同一上游讲述者只算一个来源链。",
+      "网页转载、聚合站复制和搜索摘要不能当作独立印证。",
+      "照片的不同裁剪、压缩或转发版本仍追溯到同一原件。",
+      "无法判断来源独立性时标记UNKNOWN，不累加证据权重。"
+    ]
+  },
+  "event_reconstruction": {
+    "candidate_matching": [
+      "人物或匿名参与者",
+      "时间范围与精度",
+      "地点及地理层级",
+      "可观察行为/原话",
+      "上下文和独特细节",
+      "来源链及矛盾点"
+    ],
+    "output_buckets": [
+      "CONFIRMED_FACTS",
+      "SUPPORTED_DETAILS",
+      "UNRESOLVED_DETAILS",
+      "CONFLICTING_ACCOUNTS",
+      "INFERENCES"
+    ],
+    "temporal_rules": [
+      "时间先后不等于因果。",
+      "并行、交替、嵌套、重复、中断和恢复分别建模。",
+      "时间未知时不强制排序。",
+      "重复模式必须有观察窗口、频率和例外证据。",
+      "因果边需要机制证据并保留替代解释与反证。"
+    ],
+    "conflict_rules": [
+      "冲突版本并存，不以多数票覆盖。",
+      "用户纠正追加为新证据并建立修订关系，不静默覆盖旧记录。",
+      "证据不足时降低验证状态，不通过叙事流畅度补齐空白。"
+    ]
+  },
+  "media_evidence_rules": [
+    "照片只证明可见画面内容；除非有独立证据，不证明拍摄日期、画外人物、关系、活动前因后果或主体身份。",
+    "视频只证明可观察片段，不自动证明片段前后事件、地点身份或持续习惯。",
+    "OCR、语音转写、翻译、摘要均为派生材料，必须保留原始文件引用和处理版本。",
+    "EXIF等元数据可作为时间/设备线索，但需检查时区、设备时钟和文件转存影响。"
+  ],
+  "privacy_and_batch_rules": {
+    "visibility_levels": [
+      "PUBLIC",
+      "PROJECT_INTERNAL",
+      "PRIVATE",
+      "SENSITIVE",
+      "RESTRICTED"
+    ],
+    "rules": [
+      "第三方未成年人和家庭成员信息最小必要采集。",
+      "证件号码、精确住址、联系方式和账户凭据不进入普通记忆卡。",
+      "批量导入先暂存和校验，全部校验通过后再提交；失败整批回滚。",
+      "原始证据不可变；删除/撤回通过访问控制和派生索引失效处理，不伪造原件从未存在。",
+      "缺少资料不构成事件不存在的证据。",
+      "空采集槽保持UNKNOWN；不得自动填入默认童年故事。"
+    ]
+  },
+  "ingest_record_minimum_fields": [
+    "intake_id",
+    "raw_source_ref",
+    "raw_excerpt_or_pointer",
+    "claim_id",
+    "claim_type",
+    "claim_text_verbatim",
+    "event_time",
+    "acquired_time",
+    "recorded_time",
+    "knowledge_holder",
+    "acquisition_channel",
+    "informant_or_source",
+    "original_witness",
+    "subject_witness_role",
+    "source_independence",
+    "verification_status",
+    "confidence_dimensions",
+    "visibility",
+    "candidate_event_ref",
+    "entity_refs",
+    "place_refs",
+    "review_status",
+    "reviewed_by",
+    "reviewed_at"
+  ],
+  "acceptance_checks": [
+    "每条主张可回溯原始来源。",
+    "主体知识与项目知识不可混淆。",
+    "信息提供者与原始见证者不可混淆。",
+    "每个时间字段独立，未知精度不被强制补齐。",
+    "事件候选匹配不自动合并。",
+    "时间边与因果边独立。",
+    "冲突和反证保留。",
+    "图片/视频不越权证明画外事实。",
+    "隐私等级在检索前执行过滤。",
+    "规范事实更新有审查记录和版本轨迹。"
+  ],
+  "current_state": {
+    "intake_records": 0,
+    "atomic_claims": 0,
+    "verified_childhood_events": 0,
+    "unresolved_questions": 0,
+    "status": "PROTOCOL_ONLY_NO_NEW_PERSONAL_MEMORY"
+  },
+  "intake_channel_normalization": {
+    "purpose": "将原始资料进入渠道映射到multi_source_evidence_fusion.json的规范source_type、acquisition_channel及claim_origin；原始intake_channel必须保留，不得直接把它写入规范acquisition_channel字段。",
+    "authority_ref": "seed/life_history/multi_source_evidence_fusion.json",
+    "mapping": {
+      "USER_CURRENT_CHAT": {
+        "source_types": [
+          "OTHER_PERSON_ACCOUNT"
+        ],
+        "acquisition_channels": [
+          "USER_SUPPLIED_ACCOUNT"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "当前对话是项目接收的用户提供叙述；不得推断用户是原始事件见证者，也不得写成主体本人回忆。"
+      },
+      "SUBJECT_SELF_RECOLLECTION": {
+        "source_types": [
+          "SUBJECT_RECOLLECTION"
+        ],
+        "acquisition_channels": [
+          "SELF_RECOLLECTION"
+        ],
+        "default_knowledge_holder": "SUBJECT",
+        "claim_origin": "SUBJECT_LATER_RECOLLECTION",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "主体本人回忆不自动证明其参与每个被描述事件；事件级见证角色仍需逐条判定。"
+      },
+      "FAMILY_TOLD": {
+        "source_types": [
+          "FAMILY_ORAL_ACCOUNT"
+        ],
+        "acquisition_channels": [
+          "FAMILY_TOLD"
+        ],
+        "default_knowledge_holder": "UNRESOLVED_BY_INTAKE_CHANNEL",
+        "claim_origin": "THIRD_PARTY_TESTIMONY",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "必须区分家人直接向主体讲述、向项目用户讲述或经他人转述；仅凭渠道名不能确定知识持有人或主体是否间接获知。"
+      },
+      "FRIEND_TOLD": {
+        "source_types": [
+          "FRIEND_ORAL_ACCOUNT"
+        ],
+        "acquisition_channels": [
+          "FRIEND_TOLD"
+        ],
+        "default_knowledge_holder": "UNRESOLVED_BY_INTAKE_CHANNEL",
+        "claim_origin": "THIRD_PARTY_TESTIMONY",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "必须记录朋友向谁讲述及原始见证者；渠道名本身不证明主体本人听过。"
+      },
+      "OTHER_PERSON_TOLD": {
+        "source_types": [
+          "OTHER_PERSON_ACCOUNT"
+        ],
+        "acquisition_channels": [
+          "OTHER_PERSON_TOLD"
+        ],
+        "default_knowledge_holder": "UNRESOLVED_BY_INTAKE_CHANNEL",
+        "claim_origin": "THIRD_PARTY_TESTIMONY",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "必须记录信息传递链；不得把信息提供者自动设为原始见证者。"
+      },
+      "PHOTO_REVIEW": {
+        "source_types": [
+          "PHOTO"
+        ],
+        "acquisition_channels": [
+          "PHOTO_VIDEO_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "记录实际查看者；照片仅支持可见画面，不证明拍摄日期、画外人物、关系或事件前后因果。"
+      },
+      "VIDEO_REVIEW": {
+        "source_types": [
+          "VIDEO"
+        ],
+        "acquisition_channels": [
+          "PHOTO_VIDEO_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "记录实际查看者；视频仅支持可观察片段，不证明片段之外的活动或持续习惯。"
+      },
+      "AUDIO_REVIEW": {
+        "source_types": [
+          "AUDIO"
+        ],
+        "acquisition_channels": [
+          "AUDIO_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "记录实际听取者及原始录音来源；转写是派生材料，必须保留原始音频引用。"
+      },
+      "DIARY_OR_LETTER": {
+        "source_types": [
+          "LETTER_OR_DIARY"
+        ],
+        "acquisition_channels": [
+          "DOCUMENT_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "DOCUMENTED_RECORD",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "区分作者、收件人、保管者和查看者；文档内容不自动证明作者本人亲历。"
+      },
+      "SCHOOL_OR_OFFICIAL_DOCUMENT": {
+        "source_types": [
+          "SCHOOL_OR_OFFICIAL_DOCUMENT"
+        ],
+        "acquisition_channels": [
+          "DOCUMENT_REVIEW"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "DOCUMENTED_RECORD",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "文档可支持其明确记载的事实；不得扩展为文档未记载的体验或参与。"
+      },
+      "PUBLIC_RECORD": {
+        "source_types": [
+          "PUBLIC_RECORD"
+        ],
+        "acquisition_channels": [
+          "PUBLIC_RECORD"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "PUBLIC_CONTEXT",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "公共记录只支持记录范围内的公共事实；不能证明主体个人参与。"
+      },
+      "WEB_SEARCH": {
+        "source_types": [
+          "WEB_PAGE"
+        ],
+        "acquisition_channels": [
+          "WEB_SEARCH"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "PUBLIC_CONTEXT",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "保存页面URL、标题、访问时间和段落定位；搜索摘要不能代替原文，也不能证明主体本人搜索过。"
+      },
+      "BOOK_OR_ARCHIVE": {
+        "source_types": [
+          "BOOK_OR_PUBLICATION"
+        ],
+        "acquisition_channels": [
+          "READING",
+          "DOCUMENT_REVIEW"
+        ],
+        "default_knowledge_holder": "REVIEWER_MUST_BE_IDENTIFIED",
+        "claim_origin": "PUBLIC_CONTEXT",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "区分主体本人阅读与项目人员查阅；未确认阅读者时不得写成主体读过。"
+      },
+      "PROJECT_EXISTING_RECORD": {
+        "source_types": [
+          "PROJECT_EXISTING_RECORD"
+        ],
+        "acquisition_channels": [
+          "PRESERVE_ORIGINAL_PROVENANCE"
+        ],
+        "default_knowledge_holder": "PRESERVE_ORIGINAL_PROVENANCE",
+        "claim_origin": "PRESERVE_ORIGINAL_PROVENANCE",
+        "subject_witness_role": "PRESERVE_ORIGINAL_PROVENANCE",
+        "rule": "不得用本次导入渠道覆盖原始证据的知识持有人、获知渠道、见证角色和来源链；缺失字段保持UNKNOWN并登记迁移缺口。"
+      },
+      "INFERENCE": {
+        "source_types": [
+          "INFERENCE_NOTE"
+        ],
+        "acquisition_channels": [
+          "INFERENCE"
+        ],
+        "default_knowledge_holder": "PROJECT",
+        "claim_origin": "PROJECT_INFERENCE",
+        "subject_witness_role": "UNKNOWN",
+        "rule": "推断只能创建候选主张；不得直接升级为已确认事件或主体记忆。"
+      }
+    },
+    "sentinel_values_are_not_persistable": [
+      "UNRESOLVED_BY_INTAKE_CHANNEL",
+      "REVIEWER_MUST_BE_IDENTIFIED",
+      "PRESERVE_ORIGINAL_PROVENANCE"
+    ],
+    "rules": [
+      "mapping中的sentinel不是multi_source_evidence_fusion的合法枚举值，不能直接写入规范记录；必须先根据实际信息链解决，或保存UNKNOWN并标记待审。",
+      "knowledge_holder表示谁持有信息，不等于信息由谁提供，也不等于原始事件见证者。",
+      "intake_channel表示本次资料进入协议的入口；acquisition_channel表示主体或项目获得原始信息的方式，两者不得混为一列。",
+      "同一资料可能有不同查看者和不同信息持有人；必须按实际获取过程记录，不按文件类型自动推断。",
+      "PROJECT_EXISTING_RECORD必须继承原记录来源链；缺失的来源字段不能在迁移时补猜。"
+    ]
+  },
+  "database_persistence_mapping": {
+    "purpose": "将规范证据模型映射到PostgreSQL life_history_knowledge_sources.source_kind 与 life_history_memory_acquisitions.acquisition_channel/perspective/knowledge_holder/acquisition_context。数据库字段不是上层枚举的原样复制；映射必须显式且保留旧值兼容。",
+    "authority_refs": {
+      "source_kind": "migrations/043_align_memory_acquisition_channels_with_intake_contract.sql",
+      "acquisition_channel": "migrations/043_align_memory_acquisition_channels_with_intake_contract.sql",
+      "knowledge_holder_and_context": "migrations/035_memory_knowledge_holder_scope.sql",
+      "perspective": "migrations/033_life_history_multi_perspective_memory.sql",
+      "canonical_fact_identity": "migrations/046_canonical_fact_registry_identity_map.sql",
+      "canonical_fact_bootstrap": "src/amo_data/bootstrap_life_history.py::_bootstrap_canonical_fact_registry"
+    },
+    "mapping": {
+      "USER_CURRENT_CHAT": {
+        "source_kind": "CHAT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "perspective": "SECOND_HAND",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "rule": "用户在当前对话提供的叙述由项目接收；不表示沈心沫本人当时知道或回忆。 来源载体是当前对话记录，因此source_kind保留CHAT；提供者身份由source_entity_id/author_label描述，获知渠道使用USER_SUPPLIED_ACCOUNT。"
+      },
+      "SUBJECT_SELF_RECOLLECTION": {
+        "source_kind": "SUBJECT_RECOLLECTION",
+        "acquisition_channel": "SELF_RECOLLECTION",
+        "perspective": "FIRST_PERSON",
+        "knowledge_holder": "SUBJECT",
+        "acquisition_context": "SUBJECT_LEARNING",
+        "rule": "主体本人回忆；事件级参与/目击角色仍需逐项判断，不能只凭回忆渠道认定参与。"
+      },
+      "FAMILY_TOLD": {
+        "source_kind": "FAMILY_ORAL_ACCOUNT",
+        "acquisition_channel": "FAMILY_TOLD",
+        "perspective": "THIRD_PARTY_REPORT",
+        "knowledge_holder": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "acquisition_context": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "rule": "若家人讲给主体，使用SUBJECT/SUBJECT_LEARNING；若讲给项目，使用PROJECT/PROJECT_INGESTION；若该记录表示信息仍由告知者持有，使用INFORMANT/INFORMANT_REPORT。信息提供者实体未知时允许informant_entity_id为空。"
+      },
+      "FRIEND_TOLD": {
+        "source_kind": "FRIEND_ORAL_ACCOUNT",
+        "acquisition_channel": "FRIEND_TOLD",
+        "perspective": "THIRD_PARTY_REPORT",
+        "knowledge_holder": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "acquisition_context": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "rule": "按实际接收者确定知识持有人与获知上下文；朋友不是默认原始事件见证者。"
+      },
+      "OTHER_PERSON_TOLD": {
+        "source_kind": "OTHER_PERSON_ACCOUNT",
+        "acquisition_channel": "OTHER_PERSON_TOLD",
+        "perspective": "THIRD_PARTY_REPORT",
+        "knowledge_holder": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "acquisition_context": "RESOLVE_FROM_RECIPIENT_CHAIN",
+        "rule": "记录完整转述链；不得把提供者、原始见证者和知识持有人混为一人。"
+      },
+      "PHOTO_REVIEW": {
+        "source_kind": "PHOTO",
+        "acquisition_channel": "PHOTO_VIDEO_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "主体查看时为SUBJECT/SUBJECT_LEARNING，项目查看时为PROJECT/PROJECT_INGESTION；只记录照片可见事实。"
+      },
+      "VIDEO_REVIEW": {
+        "source_kind": "VIDEO",
+        "acquisition_channel": "PHOTO_VIDEO_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "主体查看时为SUBJECT/SUBJECT_LEARNING，项目查看时为PROJECT/PROJECT_INGESTION；只记录可观察片段。"
+      },
+      "AUDIO_REVIEW": {
+        "source_kind": "AUDIO",
+        "acquisition_channel": "AUDIO_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "记录实际听取者；转写/摘要保留原始音频来源链。"
+      },
+      "DIARY_OR_LETTER": {
+        "source_kind": "LETTER_OR_DIARY",
+        "acquisition_channel": "DOCUMENT_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "区分作者、收件人、保管者、查看者；文档作者不自动等于主体。"
+      },
+      "SCHOOL_OR_OFFICIAL_DOCUMENT": {
+        "source_kind": "SCHOOL_OR_OFFICIAL_DOCUMENT",
+        "acquisition_channel": "DOCUMENT_REVIEW",
+        "perspective": "DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_REVIEWER",
+        "rule": "只支持文档明确记载的内容；不能扩展成主体的主观体验。"
+      },
+      "PUBLIC_RECORD": {
+        "source_kind": "PUBLIC_RECORD",
+        "acquisition_channel": "PUBLIC_RECORD",
+        "perspective": "PUBLIC_INFORMATION",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "rule": "公共记录仅支持其范围内公共事实，不证明主体个人参与。"
+      },
+      "WEB_SEARCH": {
+        "source_kind": "WEB_PAGE",
+        "acquisition_channel": "WEB_SEARCH",
+        "perspective": "PUBLIC_INFORMATION",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "rule": "保存URL、页面标题、访问时间和段落定位；不推断主体本人搜索或阅读。"
+      },
+      "BOOK_OR_ARCHIVE": {
+        "source_kind": "BOOK_OR_PUBLICATION",
+        "acquisition_channel": "RESOLVE_READING_OR_DOCUMENT_REVIEW",
+        "perspective": "RESOLVE_PUBLIC_INFORMATION_OR_DOCUMENTARY",
+        "knowledge_holder": "RESOLVE_FROM_ACTUAL_READER",
+        "acquisition_context": "RESOLVE_FROM_ACTUAL_READER",
+        "rule": "主体本人阅读时使用READING与SUBJECT/SUBJECT_LEARNING；项目查阅时使用DOCUMENT_REVIEW或READING与PROJECT/PROJECT_INGESTION；未确认阅读者不得写成主体读过。"
+      },
+      "PROJECT_EXISTING_RECORD": {
+        "source_kind": "PROJECT_EXISTING_RECORD",
+        "acquisition_channel": "PRESERVE_ORIGINAL_PROVENANCE",
+        "perspective": "PRESERVE_ORIGINAL_PROVENANCE",
+        "knowledge_holder": "PRESERVE_ORIGINAL_PROVENANCE",
+        "acquisition_context": "PRESERVE_ORIGINAL_PROVENANCE",
+        "rule": "不创建新的替代来源记录；继承原始source/acquisition/knowledge_holder上下文。"
+      },
+      "INFERENCE": {
+        "source_kind": "INFERENCE_NOTE",
+        "acquisition_channel": "INFERENCE",
+        "perspective": "INFERRED",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+        "rule": "推断只生成候选主张，不能直接升级为确认事件或主体记忆。"
+      }
+    },
+    "recipient_resolution": {
+      "allowed_pairs": [
+        {
+          "knowledge_holder": "SUBJECT",
+          "acquisition_context": "SUBJECT_LEARNING"
+        },
+        {
+          "knowledge_holder": "PROJECT",
+          "acquisition_context": "PROJECT_INGESTION"
+        },
+        {
+          "knowledge_holder": "INFORMANT",
+          "acquisition_context": "INFORMANT_REPORT"
+        },
+        {
+          "knowledge_holder": "UNKNOWN",
+          "acquisition_context": "UNKNOWN"
+        }
+      ],
+      "rule": "knowledge_holder与acquisition_context必须成对使用；所有RESOLVE_*值均为协议占位，不得写入数据库。"
+    },
+    "legacy_compatibility": {
+      "retained_channels": [
+        "PERSONAL_EXPERIENCE",
+        "DIRECT_OBSERVATION",
+        "TOLD_BY_PERSON",
+        "WITNESSED_BY_OTHER",
+        "WEB_SEARCH",
+        "READING",
+        "NEWS_MEDIA",
+        "OFFICIAL_DOCUMENT",
+        "PHOTO_VIDEO_AUDIO",
+        "CHAT_MESSAGE",
+        "SOCIAL_MEDIA",
+        "DATABASE_LOOKUP",
+        "LLM_INFERENCE",
+        "CROSS_SOURCE_SYNTHESIS",
+        "UNKNOWN"
+      ],
+      "rule": "旧数据和旧调用方可继续使用原枚举；新资料按本映射写入更精确的规范值，不静默重写历史记录。"
+    },
+    "non_persistable_placeholders": [
+      "RESOLVE_FROM_RECIPIENT_CHAIN",
+      "RESOLVE_FROM_ACTUAL_REVIEWER",
+      "RESOLVE_READING_OR_DOCUMENT_REVIEW",
+      "RESOLVE_PUBLIC_INFORMATION_OR_DOCUMENTARY",
+      "RESOLVE_FROM_ACTUAL_READER",
+      "PRESERVE_ORIGINAL_PROVENANCE"
+    ],
+    "rules": [
+      "上层intake_channel、规范source_type/acquisition_channel与数据库source_kind/acquisition_channel分别保存，禁止直接复用同一字段值。",
+      "数据库perspective表示资料视角，不等同于subject_witness_role。",
+      "知识持有人与获知上下文按实际接收链确定；未知时使用UNKNOWN/UNKNOWN，不得把协议占位写入数据库。",
+      "FAMILY_TOLD/FRIEND_TOLD/OTHER_PERSON_TOLD允许告知者身份尚未解析；已解析时保留informant_entity_id，未解析时不创建虚构人物实体。",
+      "旧TOLD_BY_PERSON渠道仍按原约束要求已解析informant；新规范渠道不强制虚构informant实体。",
+      "项目既有记录沿用原始来源链，不通过新的导入渠道覆盖。"
+    ],
+    "witness_and_independence_storage": {
+      "authority_ref": "migrations/044_persist_witness_and_source_independence_provenance.sql",
+      "fields": {
+        "informant_entity_id": "仅当信息提供者已解析为有效PERSON实体时填写；不得与original_witness_entity_id互相代替。",
+        "informant_label": "保存未解析信息提供者的原始称谓/匿名标签；不创建虚构人物实体。",
+        "original_witness_entity_id": "仅当原始事件见证者已解析为有效PERSON实体时填写；与informant_entity_id独立。",
+        "original_witness_label": "原始见证者身份未解析但有可保留描述时填写，例如匿名角色标签。",
+        "original_witness_status": [
+          "RESOLVED",
+          "UNRESOLVED",
+          "UNKNOWN",
+          "NOT_APPLICABLE"
+        ],
+        "subject_witness_role": [
+          "PARTICIPANT",
+          "DIRECT_WITNESS",
+          "INDIRECTLY_INFORMED",
+          "NOT_INVOLVED",
+          "UNKNOWN"
+        ],
+        "source_independence": [
+          "INDEPENDENT_ORIGIN",
+          "PARTIALLY_DEPENDENT",
+          "DERIVED_FROM_SAME_SOURCE",
+          "SAME_WITNESS_REPEAT",
+          "UNKNOWN"
+        ],
+        "source_lineage_note": "记录来源共同上游、转载/转述/派生关系及独立性判断理由；不能确认时保持UNKNOWN。"
+      },
+      "defaults": {
+        "informant_label": "",
+        "original_witness_entity_id": null,
+        "original_witness_label": "",
+        "original_witness_status": "UNKNOWN",
+        "subject_witness_role": "UNKNOWN",
+        "source_independence": "UNKNOWN",
+        "source_lineage_note": ""
+      },
+      "rules": [
+        "informant_entity_id表示向主体/项目提供信息的人；original_witness_entity_id表示原始事件的见证者，二者可以相同，也可以不同，不得自动复制。",
+        "身份未解析时允许informant_entity_id或original_witness_entity_id为空；通过label和status保留有限描述，不生成全局人物实体。",
+        "original_witness_status=RESOLVED必须有original_witness_entity_id；UNRESOLVED必须有非空original_witness_label；UNKNOWN/NOT_APPLICABLE不得伪造实体ID。",
+        "subject_witness_role必须依据事件证据独立判定；本人回忆、家人转述或照片查看渠道本身都不足以推断其参与身份。",
+        "source_independence没有来源链证据时保持UNKNOWN，不按来源条数推断独立性。",
+        "同一讲述者多次复述、多个转述者来自同一上游、网页转载同一记录，均应记录共同来源依赖而非独立佐证。"
+      ]
+    },
+    "source_lineage_graph_storage": {
+      "authority_ref": "migrations/045_create_source_lineage_graph.sql",
+      "table": "life_history_source_lineage_edges",
+      "relation_types": [
+        "COPIED_FROM",
+        "QUOTED_FROM",
+        "RETOLD_FROM",
+        "DERIVED_FROM",
+        "SAME_ORIGINAL_WITNESS_AS",
+        "SAME_SOURCE_OBJECT_AS"
+      ],
+      "independence_assessments": [
+        "INDEPENDENT_ORIGIN",
+        "PARTIALLY_DEPENDENT",
+        "DERIVED_FROM_SAME_SOURCE",
+        "SAME_WITNESS_REPEAT",
+        "UNKNOWN"
+      ],
+      "fields": [
+        "owner_entity_id",
+        "source_id",
+        "related_source_id",
+        "relation_type",
+        "independence_assessment",
+        "independence_rationale",
+        "evidence_refs",
+        "partition",
+        "visibility",
+        "mutability",
+        "created_at"
+      ],
+      "rules": [
+        "source_id和related_source_id必须指向同一主体、同一存储分区下的已登记来源。",
+        "COPIED_FROM、QUOTED_FROM、RETOLD_FROM、DERIVED_FROM表示有方向的来源依赖。",
+        "SAME_ORIGINAL_WITNESS_AS和SAME_SOURCE_OBJECT_AS按无向关系去重，不能反向重复计数。",
+        "来源关系边的可见范围不得高于任一端点来源的可见范围。",
+        "source_independence是单个采集记录的摘要判断；source_lineage_edges保存可检索的来源依赖关系和理由。",
+        "同源转载、同一原始见证者重复讲述及派生材料不能累计为独立来源数。"
+      ]
+    }
+  },
+  "evidence_intake_api": {
+    "endpoint": "POST /v1/life-history/evidence/intake",
+    "implementation": "src/amo_data/life_history_evidence_routes.py",
+    "registration": "src/amo_data/main.py",
+    "authorization": {
+      "required_scope": "data:write:timeline",
+      "required_domain_scope": "data:write:domain:life_history",
+      "confirmation": "CONFIRMED_BY_USER requires data:verify:domain:life_history + data:confirm:user; CONFIRMED_BY_ADMIN requires admin:*",
+      "default_partition": "GROWTH",
+      "default_visibility": "PRIVATE",
+      "mutability": "APPEND_ONLY"
+    },
+    "target_rule": "event_id、fact_id、canonical_fact_ref三者必须且只能提供一个；canonical_fact_ref通过life_history_canonical_fact_registry解析为唯一timeline_event_id或fact_id，再执行归属校验和证据关联。",
+    "persistence": [
+      "按owner_entity_id+source_ref查找或创建life_history_knowledge_sources；同source_ref不同payload返回409，不覆盖来源。",
+      "按source、acquisition_channel、source_refs、acquisition_note、perspective、knowledge_holder、acquisition_context、informant与获知时间查找或创建life_history_memory_acquisitions；同一来源可保留不同接收者/视角的多条获知记录。",
+      "分别写入life_history_event_source_links或life_history_fact_source_links；保留SUPPORTS/CONTRADICTS/CONTEXT/DERIVED_FROM/CORROBORATES关系。",
+      "使用事务级advisory lock串行化同一owner/source_ref的并发重试；source_ref复用但payload不一致时拒绝。",
+      "所有写入写入audit_events；来源、获知和证据链接按append-only方式保存。",
+      "canonical FACT-*稳定引用通过life_history_canonical_fact_registry解析；23条事件事实映射到timeline_events，3条上下文事实映射到独立facts行。"
+    ],
+    "safety_rules": [
+      "不允许把项目持有的用户叙述写成主体第一人称回忆。",
+      "USER_SUPPLIED_ACCOUNT必须使用PROJECT/PROJECT_INGESTION/SECOND_HAND。",
+      "SUBJECT持有的知识必须是FIRST_PERSON、DOCUMENTARY或UNKNOWN视角；事件参与者/见证角色仍需独立判断。",
+      "FAMILY_TOLD/FRIEND_TOLD/OTHER_PERSON_TOLD允许告知者未知；旧TOLD_BY_PERSON仍要求告知者实体。",
+      "INFORMANT持有知识必须能解析到informant_entity_id；未知时使用UNKNOWN/UNKNOWN。",
+      "知识持有人与获知上下文必须使用允许组合，禁止RESOLVE_*占位符进入数据库。",
+      "精确时间必须带时区；不接受无时区的获知/查看/采集时间。",
+      "来源载体作者、来源贡献者、告知者、原始见证者和知识持有人不得混为一人。"
+    ],
+    "idempotency": "source_ref作为稳定来源键；相同来源与获知payload重试复用记录，不同payload冲突返回409。不同perspective/knowledge_holder/acquisition_context的获知路径不会被错误合并。",
+    "current_state": "API已实现并注册；canonical FACT-*身份映射已纳入bootstrap；CI正在验证当前分支。尚未部署到生产数据库，也没有执行生产写入。"
+  }
+}

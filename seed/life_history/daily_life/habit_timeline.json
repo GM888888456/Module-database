@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "record_kind": "DAILY_HABIT_TIMELINE_CAPTURE",
+  "subject": "沈心沫",
+  "batch": "B09",
+  "purpose": "建立日常习惯（作息、饮食、家务、出行、娱乐等）的纵向采集结构。本文件全部为采集提示（UNKNOWN），不是习惯事实记录；采集位数量不代表真实习惯数量。",
+  "canonical_sources": {
+    "interests_v2": "seed/life_history/shen_xinmo_interests.json",
+    "life_texture": "seed/life_history/shen_xinmo_life_texture.json",
+    "daily_life_capture": "seed/life_history/daily_life_timeline_capture.json",
+    "experience_ledger": "seed/life_history/shen_xinmo_experience_ledger.json",
+    "canonical_fact_registry": "seed/life_history/canonical_fact_registry.json"
+  },
+  "habit_rules": {
+    "single_action_rule": "单次行为不推断长期习惯；单次行为只记录为一次性事件（SINGLE_EVENT）。",
+    "repetition_rule": "重复观察才构成习惯；稳定习惯需要跨时间重复证据，或用户明确确认。",
+    "promotion_rule": "单次事件升级为 RECURRING_HABIT 必须有跨时间重复证据或用户明确确认；否则保持 SINGLE_EVENT。",
+    "unknown_rule": "UNKNOWN 不等于没有；不得为了填满时间线而制造每日记录或默认习惯。",
+    "context_rule": "已确认的家庭背景只作上下文引用，不拆解为个人日常习惯。"
+  },
+  "confirmed_context": [
+    {
+      "context_id": "HAB-CTX-001",
+      "fact": "0–5岁主要由父系祖父母照顾",
+      "fact_id": "FACT-FAMILY-CARE-001",
+      "event_ref": "EXP-017",
+      "use": "CONTEXT_ONLY",
+      "note": "照料安排背景；不据此推断沈心沫本人的作息、饮食或任何日常习惯。"
+    },
+    {
+      "context_id": "HAB-CTX-002",
+      "fact": "父母在广东佛山务工",
+      "fact_id": "FACT-FAMILY-WORK-001",
+      "event_ref": "EXP-018",
+      "use": "CONTEXT_ONLY",
+      "note": "家庭务工背景；不据此推断亲子陪伴频率、居住安排或儿童日常习惯等生活模式。"
+    }
+  ],
+  "habit_dimensions": [
+    {
+      "dimension_id": "HAB-DIM-001",
+      "domain": "SLEEP_AND_WAKE",
+      "label": "作息与睡眠",
+      "subdimensions": ["入睡时间", "起床时间", "午睡", "睡前流程", "睡眠地点"],
+      "capture_prompts": [
+        "不同人生阶段通常几点睡、几点起？",
+        "是否有午睡或睡前固定流程？",
+        "睡眠地点与陪伴情况随阶段如何变化？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "需要跨时间重复证据或用户明确确认后才可登记为习惯。"
+    },
+    {
+      "dimension_id": "HAB-DIM-002",
+      "domain": "MEALS",
+      "label": "饮食",
+      "subdimensions": ["进餐时间", "主食与菜肴", "零食点心", "饮品", "忌口与偏好", "用餐场景"],
+      "capture_prompts": [
+        "各阶段一天几餐、通常什么时间吃？",
+        "有没有明确喜欢或忌口的食物？",
+        "谁准备食物、在哪吃、和谁吃？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "区分喜欢吃、经常吃和某次吃过；单次饮食行为不推断长期口味。"
+    },
+    {
+      "dimension_id": "HAB-DIM-003",
+      "domain": "HOUSEKEEPING",
+      "label": "家务",
+      "subdimensions": ["整理与清洁", "洗衣做饭", "照看物品", "协助家人", "任务开始年龄"],
+      "capture_prompts": [
+        "她从小是否做家务？哪些是主动做、被要求做还是旁观？",
+        "哪些家务是她独立完成的？",
+        "婚后家务如何分工？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "单次帮忙不等于家务习惯；需重复观察或明确确认。"
+    },
+    {
+      "dimension_id": "HAB-DIM-004",
+      "domain": "COMMUTE_AND_MOVEMENT",
+      "label": "出行与通勤",
+      "subdimensions": ["上下学路线", "通勤方式", "出行频率", "目的地类型", "交通偏好"],
+      "capture_prompts": [
+        "各阶段如何往返学校或单位？",
+        "日常出行常用什么交通方式？",
+        "是否有固定的出行路线或习惯？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "单次出行记录为事件；重复路线证据才构成通勤习惯。"
+    },
+    {
+      "dimension_id": "HAB-DIM-005",
+      "domain": "ENTERTAINMENT_AND_DIGITAL",
+      "label": "娱乐与数字生活",
+      "subdimensions": ["手机与软件使用", "影音娱乐", "游戏", "网络浏览", "常用应用"],
+      "capture_prompts": [
+        "她平时用什么方式放松娱乐？",
+        "手机常用哪些应用、使用强度如何？",
+        "娱乐偏好随阶段有什么变化？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "单次娱乐行为不推断长期娱乐习惯。"
+    },
+    {
+      "dimension_id": "HAB-DIM-006",
+      "domain": "STUDY_WORK_RHYTHM",
+      "label": "学习与工作节奏",
+      "subdimensions": ["学习时段", "工作节奏", "时间管理", "专注方式", "拖延与截止应对"],
+      "capture_prompts": [
+        "她习惯在什么时段学习或工作？",
+        "如何安排任务与休息？",
+        "节奏随小学、中学、大学、工作阶段如何变化？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "需要多阶段重复观察或本人明确描述。"
+    },
+    {
+      "dimension_id": "HAB-DIM-007",
+      "domain": "EXERCISE",
+      "label": "运动与体能",
+      "subdimensions": ["日常运动", "锻炼频率", "运动类型", "户外活动"],
+      "capture_prompts": [
+        "她是否有规律运动？什么类型、什么频率？",
+        "不从外貌、身材或籍贯推断运动习惯。"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "单次运动不推断锻炼习惯。"
+    },
+    {
+      "dimension_id": "HAB-DIM-008",
+      "domain": "REST_AND_SOLITUDE",
+      "label": "休息与独处",
+      "subdimensions": ["休息方式", "独处方式", "恢复精力途径", "周末模式"],
+      "capture_prompts": [
+        "她如何休息和恢复精力？",
+        "喜欢独处还是热闹？周末通常怎么过？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "单次休息方式描述不足以登记为习惯。"
+    },
+    {
+      "dimension_id": "HAB-DIM-009",
+      "domain": "SOCIAL_ENERGY",
+      "label": "社交能量",
+      "subdimensions": ["社交频率", "熟人相处", "社交后恢复", "群体与独处偏好"],
+      "capture_prompts": [
+        "她主动社交还是被动社交？",
+        "社交频率与精力恢复方式是什么？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "社交偏好需多次行为或本人明确描述支撑。"
+    },
+    {
+      "dimension_id": "HAB-DIM-010",
+      "domain": "SHOPPING_AND_CONSUMPTION",
+      "label": "购物与消费",
+      "subdimensions": ["购物方式", "购物频率", "消费偏好", "理财习惯"],
+      "capture_prompts": [
+        "她如何采购日常物品？",
+        "消费上有什么稳定偏好或习惯？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "单次购物行为不推断消费习惯。"
+    },
+    {
+      "dimension_id": "HAB-DIM-011",
+      "domain": "SEASONAL_AND_STAGE_CHANGES",
+      "label": "季节与阶段变化",
+      "subdimensions": ["季节性作息变化", "假期模式", "升学/迁移后的适应", "习惯断裂与重建"],
+      "capture_prompts": [
+        "她的日常习惯是否随季节、假期或升学迁移变化？",
+        "哪些习惯在阶段转换中保持或中断？"
+      ],
+      "status": "UNKNOWN",
+      "records": [],
+      "confirmation_threshold": "变化本身需要前后两阶段的重复观察支撑。"
+    }
+  ],
+  "integrity_rules": [
+    "本文件所有维度与记录均为 UNKNOWN 采集提示，不构成任何已确认习惯。",
+    "单次行为不推断长期习惯；重复观察或用户明确确认才构成习惯。",
+    "已确认背景（如祖父母照料、父母务工）只作上下文引用，use 必须为 CONTEXT_ONLY，不拆解为个人习惯。",
+    "上下文引用必须使用规范事实注册表中的有效 fact_id 或经历账本 EXP 编号。",
+    "不得为采集位生成姓名、日期、频率或场景等虚构细节；未知不等于没有。"
+  ]
+}
