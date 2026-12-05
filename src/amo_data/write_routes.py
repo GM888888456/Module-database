@@ -340,7 +340,7 @@ async def revise_memory(
     request: MemoryCreateRequest,
     principal: Annotated[Principal, Depends(require_scope("data:write:memory"))],
 ) -> CreatedRecordResponse:
-    """Append a corrected memory revision and retire the previous revision atomically."""
+    """Append a proposed correction; activate it only after explicit verification."""
     import hashlib
     from uuid import UUID
 
@@ -353,6 +353,8 @@ async def revise_memory(
         raise HTTPException(status_code=422, detail="revision_idempotency_key_required")
     if not request.source_ref:
         raise HTTPException(status_code=422, detail="revision_source_ref_required")
+    if request.verification != "PROPOSED":
+        raise HTTPException(status_code=422, detail="revision_must_start_proposed")
 
     check_write_labels(principal, request.visibility, request.verification)
     require_domain_scope(principal, "write", request.domain)
@@ -403,7 +405,9 @@ async def revise_memory(
                     id=existing["id"], verification=existing["verification"],
                     partition="GROWTH", created_at=existing["recorded_at"],
                 )
-            if old["effective_verification"] in {"SUPERSEDED", "REJECTED", "DISPUTED"}:
+            if old["effective_verification"] in {"SUPERSEDED", "DISPUTED"}:
+                raise HTTPException(status_code=409, detail="memory_revision_not_active")
+            if old["effective_verification"] == "REJECTED" and old["supersedes_id"] is None:
                 raise HTTPException(status_code=409, detail="memory_revision_not_active")
 
             participants = list(dict.fromkeys([request.owner_entity_id, *request.participants]))
@@ -452,22 +456,16 @@ async def revise_memory(
             )
             await conn.execute(
                 """
-                INSERT INTO record_verification_events(
-                    source_type, source_id, previous_status, new_status,
-                    actor_id, reason, source_ref
-                ) VALUES ('MEMORY',$1,$2,'SUPERSEDED',$3,$4,$5)
-                """,
-                previous_id, old["effective_verification"], principal.id,
-                f"Superseded by memory revision {new_id}", request.source_ref,
-            )
-            await conn.execute(
-                """
                 INSERT INTO audit_events
                     (principal_id, action, resource_type, resource_id, outcome, request_id, metadata)
                 VALUES ($1,'REVISE','MEMORY',$2,'ALLOW',$3,$4::jsonb)
                 """,
                 principal.id, str(new_id), request_id,
-                json.dumps({"supersedes_id": str(previous_id), "revision": old["revision"] + 1}),
+                json.dumps({
+                    "supersedes_id": str(previous_id),
+                    "revision": old["revision"] + 1,
+                    "activation": "PENDING_EXPLICIT_CONFIRMATION",
+                }),
             )
 
     return CreatedRecordResponse(
