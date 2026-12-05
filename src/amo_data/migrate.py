@@ -10,35 +10,64 @@ import asyncpg
 from amo_data.config import get_settings
 
 
+def _migration_fingerprint(directory: Path) -> tuple[tuple[str, str], ...]:
+    """迁移文件名 + 内容摘要，用于识别同名但内容不同的候选目录。"""
+    try:
+        if not directory.is_dir():
+            return ()
+    except OSError:
+        return ()
+    return tuple(
+        (path.name, hashlib.sha256(path.read_bytes()).hexdigest())
+        for path in sorted(directory.glob("[0-9][0-9][0-9]_*.sql"))
+    )
+
+
 def _resolve_migrations_dir(candidates: list[Path] | None = None) -> Path:
-    """定位 migrations 目录，按优先级回退。
+    """定位 migrations 目录，按优先级回退，并在候选不一致时报错。
 
     2026-12-05 实测：镜像里 `pip install .` 之后本模块位于 site-packages，
     `parents[2]/migrations` 会解析到 `<sys.prefix>/migrations`（不存在），
     于是 `docker compose run migrate` **静默应用 0 个迁移并退出 0**。
-    这里改成显式回退，并且找不到就让调用方直接报错。
+    这里改成显式回退，并且：
+    - 显式设置的 AMO_DATA_MIGRATIONS_DIR 无效时立刻报错，不再静默回退；
+    - 多个候选目录同时存在且迁移文件集合不一致时报歧义错误，
+      避免从 cwd 或旧镜像目录只应用部分迁移。
     """
     if candidates is None:
-        candidates = []
-        env = os.environ.get("AMO_DATA_MIGRATIONS_DIR")
-        if env:
-            candidates.append(Path(env))
-        # 源码树布局：<repo>/src/amo_data/migrate.py -> <repo>/migrations
-        candidates.append(Path(__file__).resolve().parents[2] / "migrations")
-        # 容器/安装布局：镜像里迁移被 COPY 到 /app/migrations
-        candidates.append(Path("/app/migrations"))
-        candidates.append(Path.cwd() / "migrations")
-    for candidate in candidates:
-        try:
-            if candidate.is_dir() and any(candidate.glob("[0-9][0-9][0-9]_*.sql")):
-                return candidate
-        except OSError:
-            continue
-    raise RuntimeError(
-        "migrations directory not found; tried: "
-        + ", ".join(str(c) for c in candidates)
-        + " (set AMO_DATA_MIGRATIONS_DIR to override)"
-    )
+        override = os.environ.get("AMO_DATA_MIGRATIONS_DIR")
+        if override:
+            override_dir = Path(override)
+            names = _migration_fingerprint(override_dir)
+            if not names:
+                raise RuntimeError(
+                    f"AMO_DATA_MIGRATIONS_DIR is set but contains no migrations: {override_dir}"
+                )
+            return override_dir
+        candidates = [
+            # 源码树布局：<repo>/src/amo_data/migrate.py -> <repo>/migrations
+            Path(__file__).resolve().parents[2] / "migrations",
+            # 容器/安装布局：镜像里迁移被 COPY 到 /app/migrations
+            Path("/app/migrations"),
+            Path.cwd() / "migrations",
+        ]
+    valid = [(candidate, _migration_fingerprint(candidate)) for candidate in candidates]
+    valid = [(candidate, names) for candidate, names in valid if names]
+    if not valid:
+        raise RuntimeError(
+            "migrations directory not found; tried: "
+            + ", ".join(str(c) for c in candidates)
+            + " (set AMO_DATA_MIGRATIONS_DIR to override)"
+        )
+    distinct = {names for _, names in valid}
+    if len(distinct) > 1:
+        description = "; ".join(f"{c}: {len(n)} files" for c, n in valid)
+        raise RuntimeError(
+            "ambiguous migrations directories (different file sets): "
+            + description
+            + "; set AMO_DATA_MIGRATIONS_DIR to choose one"
+        )
+    return valid[0][0]
 
 
 MIGRATIONS_DIR = _resolve_migrations_dir()

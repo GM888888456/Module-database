@@ -33,6 +33,12 @@ The platform is not placed in the critical path as a synchronous dependency for 
 - Optional vector index: adapter behind the retrieval interface. It is additive; relational and full-text retrieval must work without embeddings.
 - Object storage: binary images/audio/documents. Store object keys and metadata in PostgreSQL, not large binary payloads in Git.
 
+Current subsystems built on these boundaries:
+- World model / knowledge cognition: migrations 018–023, documented in WORLD_MODEL_AND_COGNITION.md and KNOWLEDGE_LEARNING_PROTOCOL.md.
+- Local knowledge engine and optional local semantic retrieval: migrations 024–026, documented in LOCAL_KNOWLEDGE_ENGINE.md.
+- Unified AKC domain integration: documented in AKC_ARCHITECTURE.md.
+- Life-history provenance and evidence intake: migrations 027–051, documented in LIFE_HISTORY_SCHEMA.md.
+
 ## Core design rules
 
 1. One canonical data model and one migration history.

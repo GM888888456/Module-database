@@ -97,7 +97,7 @@ Each actual memory/event must retain:
 
 Generated reconstructions, plausible details and LLM-completed gaps stay PROPOSED or UNCONFIRMED. They must not enter Foundation as confirmed history. If the user corrects a memory, append a revision and preserve the prior value and audit trail. Contradictory versions become DISPUTED until resolved. Do not silently choose one.
 
-Completeness reporting must show both coverage by age band/track and evidence quality. It must not report 100% because every age band has a placeholder. A band is complete only when all applicable tracks have sufficient sourced/confirmed coverage and unresolved conflicts are zero. The current project baseline has no populated, confirmed 0–25 life-history corpus; it must be reported as INCOMPLETE until source memories are collected and confirmed.
+Completeness reporting must show both coverage by age band/track and evidence quality. It must not report 100% because every age band has a placeholder. A band is complete only when all applicable tracks have sufficient sourced/confirmed coverage and unresolved conflicts are zero. The current project baseline has 23 source-backed experience/background records but no populated, complete 0–25 life-history corpus; it must be reported as INCOMPLETE until the remaining capture positions have sourced, confirmed evidence.
 
 ## Product knowledge and natural conversation
 
@@ -113,7 +113,7 @@ Retrieval returns evidence and applicability metadata. The LLM chooses what is r
 
 Migration 012 adds explicit life stage, life track, event category and age-month coordinates to timeline and memory records. The `life_history_coverage` table tracks each age-band × life-track cell independently from actual events; coverage changes are copied to an append-only history table. The Python vocabulary is centralized in `amo_data.life_history`. User precision rules are PRE_PRIMARY=YEAR, PRIMARY/MIDDLE/HIGH=TERM, UNIVERSITY=MONTH and POST_25=DAY. Ages 23–25 remain unspecified until the user defines their precision; no precision is extrapolated.
 
-The initial profile seed is `seed/life_history/shen_xinmo.json`; the separate 63-cell checklist is `seed/life_history/shen_xinmo_coverage.json`. These are controlled bootstrap inputs, not automatic production writes. The profile seed records only confirmed facts and leaves unknown school years, classes, teachers, classmates, best friends, family members and official university major name empty. The coverage ledger's UNKNOWN cells are not memories.
+The initial profile seed is `seed/life_history/shen_xinmo.json`; the separate 63-cell checklist is `seed/life_history/shen_xinmo_coverage.json`. Both are controlled bootstrap inputs, not automatic production writes: the bootstrap reads the checklist and persists all of its USER_CONFIRMED cells (currently 4), so the seed ledger and the fresh database agree. The profile seed records only confirmed facts and leaves unknown school years, classes, teachers, classmates, best friends, family members and official university major name empty. The coverage ledger's UNKNOWN cells are not memories.
 
 
 ## Append-only memory revisions
@@ -154,7 +154,7 @@ The coarse age-band coverage table is retained as a summary view. Migration 016 
 
 The user-confirmed personality and chat-style rules are stored in seed/life_history/shen_xinmo_personality.json and bootstrapped into personality_traits as immutable FOUNDATION records. The 14 traits cover temperament, conflict repair, protectiveness (explicitly not blind defense), independence, private spouse interaction, public distance/courtesy, serious-work mode, concise QQ-style Mandarin, optional rhetorical/playful language, low-frequency Guizhou dialect, formatting prohibitions, group-chat privacy and truthfulness/uncertainty. These rules are context-sensitive tendencies, not mandatory behaviors on every turn.
 
-The prompt must remain minimal: canonical identity, gender, age and a small set of retrieval hooks only. The full personality, biography, relationships and style rules are retrieved from the unified knowledge base by context. Private spouse context must not be injected into group chats. Growth may append later personality changes as new records; it cannot overwrite the fixed Foundation profile. No synthetic dialogue is stored as a real style example; actual style examples require user-provided or explicitly confirmed text.
+The prompt must remain minimal: canonical identity, age (derived from the confirmed birth date) and a small set of retrieval hooks only. Gender is not stored or asserted until a user-confirmed value with a source reference exists. The full personality, biography, relationships and style rules are retrieved from the unified knowledge base by context. Private spouse context must not be injected into group chats. Growth may append later personality changes as new records; it cannot overwrite the fixed Foundation profile. No synthetic dialogue is stored as a real style example; actual style examples require user-provided or explicitly confirmed text.
 
 
 Temporal partition rule: records explicitly anchored to the 0–25 life-history foundation are stored in immutable FOUNDATION. Confirmed facts whose age/time has not been established (for example, the exact timing of Japanese-language proficiency or company/product milestones) remain append-only GROWTH records until a source anchors them to a Foundation period. UNKNOWN is never silently treated as pre-25 or post-25. Once a date/period is confirmed, the system adds a linked, source-backed Foundation record through controlled review; it does not move or rewrite the original Growth record.
@@ -166,3 +166,32 @@ Migration 017 adds a narrowly scoped SECURITY DEFINER operation for Growth-to-Fo
 
 
 The full source capture-slot JSON is retained in `life_history_periods.period_data`; normalized `label`, `institution`, `life_stage`, `precision` and ordering fields remain separately indexed for queries. The bootstrap rejects drift against an existing immutable period instead of silently rewriting the Foundation scaffold. University capture slots use the confirmed direction label `信息科学/计算机方向`; the official Japanese program/major name remains UNKNOWN.
+
+## Knowledge and world-model tables (migrations 018–026)
+
+| Migration | Tables | Purpose |
+|---|---|---|
+| 018 | `world_entity_profiles`, `knowledge_source_routes`, `knowledge_source_registry`, `knowledge_concepts`, `knowledge_claims`, `knowledge_interpretations`, `knowledge_learning_logs` | Typed world profiles, acquisition routes, source registry, concept graph, atomic claims, learner interpretations and learning logs. |
+| 019–023 | (no new tables) | Foundation protection, full-text indexes, visibility and storage accounting (019); learning-log storage reconciliation (021); acquisition routes for everyday life (022) and curriculum subjects (023). |
+| 024 | `knowledge_documents`, `knowledge_document_chunks` | Local document corpus: original bytes/checksum plus deterministic page/section chunks. |
+| 025 | `knowledge_local_terms` | Local, source-backed synonym/alias lexicon. |
+| 026 | `knowledge_chunk_embeddings` | Append-only pgvector table for optional local semantic retrieval; requires the `vector` extension. |
+
+## Life-history and knowledge-provenance tables (migrations 027–051)
+
+| Migration | Tables | Purpose |
+|---|---|---|
+| 027 | `life_history_monthly_periods`, `life_history_retrieval_points` | 307 relative-age monthly slots and 5,526 monthly retrieval prompts. |
+| 028 | `life_history_calendar_days`, `life_history_day_event_links`, `life_history_calendar_sources`, `life_history_calendar_periods`, `life_history_calendar_day_periods` | Daily calendar positions, dated-event links and source-verified calendar periods without inventing participation. |
+| 029 | `life_history_threads`, `life_history_thread_updates`, `life_history_activity_segments`, `life_history_daily_activity_stream`, `life_history_event_continuity` | Continuity model: persistent threads, activity segments and day-close progress. |
+| 030 | (no new tables) | Continuity integrity constraints. |
+| 031 | `life_history_progress_batches`, `life_history_activity_segment_threads`, `life_history_progress_batch_threads` | Multi-thread progress batches. |
+| 032 | `life_history_event_time_bounds`, `life_history_event_people`, `life_history_event_causality`, `life_history_thread_dependencies` | Event time windows, participant roles, typed causality and thread dependencies. |
+| 033 | `life_history_knowledge_sources`, `life_history_memory_acquisitions`, `life_history_event_source_links`, `life_history_fact_source_links` | Multi-perspective memory: who knew what, how it was learned and which sources support or contradict it. |
+| 034–036 | (no new tables) | Causal-cycle trigger safety, knowledge-holder scope and participant-identity constraints. |
+| 037 | `life_history_event_relations` | Temporal relations kept separate from causal relations. |
+| 038–044 | (no new tables) | Source identity/knowledge scope constraints, event-graph cycle serialization, storage-accounting completion, schedule-verification partition routing, acquisition-channel alignment and witness/source-independence provenance. |
+| 045 | `life_history_source_lineage_edges` | Source lineage graph distinguishing copies, quotations, retellings and repeated statements. |
+| 046 | `life_history_canonical_fact_registry` | Stable canonical fact identities (23 event-linked facts plus 3 context facts) mapped to their records. |
+| 047–049 | (no new tables; added columns/constraints) | Reality-mode provenance, relationship domains, and knowledge source/chunk provenance fields on the existing corpus tables. |
+| 050–051 | (no new tables; altered `knowledge_partition_usage`) | Partition capacity budget and protection of the capacity policy for the 300 MB / 700 MB allocation. |

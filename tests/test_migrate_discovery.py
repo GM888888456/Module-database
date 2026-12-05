@@ -52,3 +52,44 @@ def test_missing_directory_raises(tmp_path):
     empty.mkdir()
     with pytest.raises(RuntimeError):
         module._resolve_migrations_dir([empty, tmp_path / "also-missing"])
+
+def test_env_override_without_migrations_fails_loudly(monkeypatch, tmp_path):
+    """显式设置的目录无效时必须报错，不能静默回退到 /app/migrations 或 cwd。"""
+    import importlib
+
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    monkeypatch.setenv("AMO_DATA_MIGRATIONS_DIR", str(empty))
+    import amo_data.migrate as module
+
+    with pytest.raises(RuntimeError):
+        importlib.reload(module)
+
+
+def test_ambiguous_candidate_directories_fail_loudly(tmp_path):
+    """多个候选目录迁移集合不一致时必须报错，避免只应用部分迁移。"""
+    import amo_data.migrate as module
+
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    (first / "001_initial.sql").write_text("SELECT 1;", encoding="utf-8")
+    (second / "001_initial.sql").write_text("SELECT 1;", encoding="utf-8")
+    (second / "002_extra.sql").write_text("SELECT 2;", encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="ambiguous migrations directories"):
+        module._resolve_migrations_dir([first, second])
+
+
+def test_identical_candidate_directories_are_accepted(tmp_path):
+    import amo_data.migrate as module
+
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    for directory in (first, second):
+        (directory / "001_initial.sql").write_text("SELECT 1;", encoding="utf-8")
+
+    assert module._resolve_migrations_dir([first, second]) == first

@@ -40,25 +40,40 @@ def runtime_role_name() -> str:
 
 
 def grant_statements(role: str) -> list[str]:
-    """返回幂等的授权语句；调用前必须已经执行过迁移。"""
+    """返回幂等的最小权限授权语句；调用前必须已经执行过迁移。
+
+    权限策略（2026-12-05 独立审计后收紧）：
+    - 业务表/视图：SELECT + INSERT + UPDATE；
+    - 任何表都不给 DELETE / TRUNCATE：应用代码没有任何 ``DELETE FROM`` /
+      ``TRUNCATE``，删除类操作只能由 owner 在受控运维中执行；
+    - 追加型表（audit_events、record_verification_events、
+      life_history_coverage_history）不给 UPDATE，防止篡改审计链；
+    - ``principals`` 只允许 SELECT + INSERT（凭证发放属于 owner 的 provision 流程）；
+    - ``api_credentials`` 只允许 SELECT + UPDATE（认证时更新 last_used_at），
+      不允许运行角色自建或删除凭证；
+    - ``schema_migrations`` 对运行角色只读。
+    """
     if not _IDENTIFIER_RE.match(role):
         raise ValueError(f"invalid runtime role name: {role!r}")
     quoted = f'"{role}"'
     return [
         f"GRANT USAGE ON SCHEMA public TO {quoted}",
-        f"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO {quoted}",
+        f"GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO {quoted}",
+        f"REVOKE DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public FROM {quoted}",
+        (
+            "REVOKE UPDATE ON audit_events, record_verification_events, "
+            f"life_history_coverage_history, principals, schema_migrations FROM {quoted}"
+        ),
+        f"REVOKE INSERT ON api_credentials, schema_migrations FROM {quoted}",
         f"GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {quoted}",
         (
             "ALTER DEFAULT PRIVILEGES IN SCHEMA public "
-            f"GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO {quoted}"
+            f"GRANT SELECT, INSERT, UPDATE ON TABLES TO {quoted}"
         ),
         (
             "ALTER DEFAULT PRIVILEGES IN SCHEMA public "
             f"GRANT USAGE, SELECT ON SEQUENCES TO {quoted}"
         ),
-        # 迁移账本对运行角色只读：API 需要读版本号，但绝不能改账本。
-        f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON schema_migrations FROM {quoted}",
-        f"GRANT SELECT ON schema_migrations TO {quoted}",
     ]
 
 
@@ -88,7 +103,19 @@ async def grant_runtime() -> None:
                 WHERE table_schema = 'public'
                   AND table_name = 'schema_migrations'
                   AND grantee = $1
+                  AND privilege_type = 'SELECT'
             )
+            """,
+            role,
+        )
+        ledger_write_privileges = await conn.fetchval(
+            """
+            SELECT count(*)
+            FROM information_schema.role_table_grants
+            WHERE table_schema = 'public'
+              AND table_name = 'schema_migrations'
+              AND grantee = $1
+              AND privilege_type IN ('INSERT','UPDATE','DELETE','TRUNCATE')
             """,
             role,
         )
@@ -96,7 +123,8 @@ async def grant_runtime() -> None:
         await conn.close()
     print(
         f"runtime privileges: role={role} statements={len(statements)} "
-        f"ledger_granted={bool(ledger_grants)}"
+        f"ledger_granted={bool(ledger_grants)} "
+        f"ledger_write_privileges={ledger_write_privileges}"
     )
 
 

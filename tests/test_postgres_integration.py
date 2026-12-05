@@ -518,6 +518,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "retrieval_points": 5526,
             "daily_calendar_days": 9327,
             "calendar_sources": 0,
+            "confirmed_coverage_cells": 4,
         }
 
         second = await bootstrap_life_history(owner, seed)
@@ -549,6 +550,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "retrieval_points": 0,
             "daily_calendar_days": 0,
             "calendar_sources": 0,
+            "confirmed_coverage_cells": 0,
         }
 
         person_id = await owner.fetchval(
@@ -722,6 +724,24 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             person_id,
         )
         assert confirmed_coverage_count == 2
+        total_confirmed_coverage = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_coverage
+            WHERE owner_entity_id = $1 AND coverage_status = 'USER_CONFIRMED'
+            """,
+            person_id,
+        )
+        early_family_confirmed = await owner.fetchval(
+            """
+            SELECT count(*) FROM life_history_coverage
+            WHERE owner_entity_id = $1 AND life_track = 'FAMILY_HOME'
+              AND age_band IN ('0_2','3_5') AND coverage_status = 'USER_CONFIRMED'
+            """,
+            person_id,
+        )
+        # seed 的 4 个已确认格必须全部落库，不能只落 23_25 的两格。
+        assert total_confirmed_coverage == 4
+        assert early_family_confirmed == 2
         assert coverage_count == 63
         assert period_count == 81
         university_period_data = university_period["period_data"]
@@ -882,7 +902,7 @@ def test_memory_revision_contract_is_append_only_and_source_bound():
 
 
 @pytest.mark.asyncio
-@pytest.mark.skipif(not RUNTIME_DSN, reason="PostgreSQL runtime DSN not configured")
+@pytest.mark.skipif(not RUNTIME_DSN or not OWNER_DSN, reason="PostgreSQL integration DSNs not configured")
 async def test_memory_revision_waits_for_confirmation_then_supersedes_ancestor():
     import hashlib
     from uuid import uuid4
@@ -907,14 +927,17 @@ async def test_memory_revision_waits_for_confirmation_then_supersedes_ancestor()
                 """,
                 f"memory-revision-{uuid4()}",
             )
-            await conn.execute(
-                """
-                INSERT INTO api_credentials(principal_id, token_hash, scopes)
-                VALUES ($1,$2,$3)
-                """,
-                principal_id,
-                hashlib.sha256(token.encode("utf-8")).digest(),
-                [
+            # 凭证发放属于 owner 的 provision 流程；runtime 角色只能读/更新 last_used_at。
+            provisioner = await asyncpg.connect(OWNER_DSN)
+            try:
+                await provisioner.execute(
+                    """
+                    INSERT INTO api_credentials(principal_id, token_hash, scopes)
+                    VALUES ($1,$2,$3)
+                    """,
+                    principal_id,
+                    hashlib.sha256(token.encode("utf-8")).digest(),
+                    [
                     "data:write:memory",
                     "data:write:domain:life_history.relationships",
                     "data:verify",
@@ -926,7 +949,9 @@ async def test_memory_revision_waits_for_confirmation_then_supersedes_ancestor()
                     "data:verify:domain:life_history",
                     "data:promote:foundation",
                 ],
-            )
+                )
+            finally:
+                await provisioner.close()
             await conn.execute(
                 """
                 INSERT INTO entities(
@@ -1094,14 +1119,17 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
                 """,
                 f"period-coverage-api-{uuid4()}",
             )
-            await conn.execute(
-                """
-                INSERT INTO api_credentials(principal_id, token_hash, scopes)
-                VALUES ($1,$2,$3)
-                """,
-                principal_id,
-                hashlib.sha256(token.encode("utf-8")).digest(),
-                [
+            # 凭证发放属于 owner 的 provision 流程；runtime 角色只能读/更新 last_used_at。
+            provisioner = await asyncpg.connect(OWNER_DSN)
+            try:
+                await provisioner.execute(
+                    """
+                    INSERT INTO api_credentials(principal_id, token_hash, scopes)
+                    VALUES ($1,$2,$3)
+                    """,
+                    principal_id,
+                    hashlib.sha256(token.encode("utf-8")).digest(),
+                    [
                     "data:read",
                     "data:read:private",
                     "data:read:domain:life_history",
@@ -1113,7 +1141,9 @@ async def test_period_coverage_api_reads_and_updates_growth_cells_without_rewrit
                     "data:confirm:user",
                     "data:promote:foundation",
                 ],
-            )
+                )
+            finally:
+                await provisioner.close()
 
         owner = await asyncpg.connect(OWNER_DSN)
         try:

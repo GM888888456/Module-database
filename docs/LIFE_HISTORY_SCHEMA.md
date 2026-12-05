@@ -67,7 +67,7 @@ Coverage reads require private read scope and the life_history domain read scope
 
 ## Controlled seed bootstrap
 
-`python -m amo_data.bootstrap_life_history` loads the confirmed JSON seed through the migration/bootstrap database credential. It checks bootstrap-role membership, writes FOUNDATION entities/facts/relationships and retrieval projections in one transaction, initializes the 63 UNKNOWN coverage cells, and records an audit event. It is idempotent and fails closed on seed drift. It deliberately creates no timeline event where a date or actual remembered event is unknown. The CI integration test runs it twice against PostgreSQL 16 and verifies no duplicate records and no invented timeline events.
+`python -m amo_data.bootstrap_life_history` loads the confirmed JSON seed through the migration/bootstrap database credential. It checks bootstrap-role membership, writes FOUNDATION entities/facts/relationships and retrieval projections in one transaction, initializes the 63 coverage cells and marks the seed's USER_CONFIRMED cells (currently 4), and records an audit event. It is idempotent and fails closed on seed drift. It deliberately creates no timeline event where a date or actual remembered event is unknown. The CI integration test runs it twice against PostgreSQL 16 and verifies no duplicate records and no invented timeline events.
 
 
 ## Relationship, shared reading and marriage memory
@@ -106,14 +106,14 @@ Every period has nine life-track subslots (729 in total) for family/home, educat
 
 The current seed contains five confirmed relationship milestones: childhood friendship, shared reading, post-middle-school education divergence, Japanese university study and age-25 return/marriage. It also contains one confirmed complete-Chinese-wedding style memory and a separate PROPOSED ceremony framework. The interests file records Japanese proficiency, computer-related education, entrepreneurship and shared reading; all other interest/habit/cooking categories remain UNKNOWN.
 
-The 0–25 scaffold contains 81 periods and 729 life-track subslots. The 63-cell age-band coverage ledger has two USER_CONFIRMED cells for age-25 relationships and major turning points; 61 cells remain UNKNOWN. This is a capture framework, not a claim that 0–25 memories are complete.
+The 0–25 scaffold contains 81 periods and 729 life-track subslots. The seed-side 63-cell age-band ledger has 4 USER_CONFIRMED cells (0–2 and 3–5 FAMILY_HOME; age-25 RELATIONSHIPS and MAJOR_TURNING_POINTS); 59 cells remain UNKNOWN. The bootstrap reads this ledger and persists all four confirmations, so a freshly bootstrapped database reports the same 4 confirmed / 59 UNKNOWN. This is a capture framework, not a claim that 0–25 memories are complete.
 
 
 ## Expanded life texture and experience capture
 
 `seed/life_history/shen_xinmo_life_texture.json` expands the biography beyond identity and school chronology. It defines structured capture domains for family/village life, school relationships, reading culture, language learning, computing, arts/media, sports/nature, food/cooking, daily routines, aesthetics, social behavior, romantic history, wedding/marriage, travel, entrepreneurship, housing, pets, games, gifts and festivals.
 
-This file contains ten source-backed identity/life anchors and domain-level capture prompts. It is **not** a biography and does not assert that any UNKNOWN activity occurred. In particular:
+This file contains eleven source-backed identity/life anchors and domain-level capture prompts. It is **not** a biography and does not assert that any UNKNOWN activity occurred. In particular:
 - Tujia identity and Dejiang hometown do not prove participation in any particular custom or village activity.
 - Computer-related education does not establish a programming-language stack, awards or independent technical proficiency.
 - A regional food culture does not establish personal likes, dislikes or cooking ability.
@@ -135,7 +135,7 @@ These files are structured capture models, not completed family trees or school 
 
 ## Confirmed experience ledger
 
-`seed/life_history/shen_xinmo_experience_ledger.json` consolidates nine already-confirmed experiences from the identity, relationship and interests seeds:
+`seed/life_history/shen_xinmo_experience_ledger.json` consolidates 23 already-confirmed experience/background records (EXP-001–EXP-023) from the identity, relationship and interests seeds plus later family/childhood context. The nine core entries are:
 1. Childhood friendship and growing up with 墨辞烟.
 2. Shared reading with 墨辞烟.
 3. Different education paths after middle school.
@@ -146,7 +146,7 @@ These files are structured capture models, not completed family trees or school 
 8. Returning to China at age 25 and marrying 墨辞烟 in a complete Chinese-style wedding.
 9. Strong academic performance during her studies; exact scores, rankings and school-by-school differences remain unknown.
 
-This is a retrieval-oriented projection. Each item points back to its source seed and conversation provenance; it does not replace those records. The age-25 marriage is EARLY_ADULT with UNKNOWN exact date; it is not a POST_25 day-precision event. The ledger deliberately leaves dates and concrete details unknown when the user has not supplied them. It must not be treated as permission to invent first-meeting scenes, book titles, class rosters, technical stacks, business milestones or wedding details.
+The remaining fourteen records (EXP-010–EXP-023) add birth/growth context, the four school stages and family/childhood care and relative-visit background; EXP-008 is a compound summary and EXP-015/EXP-016 are its separately retrievable age-25 components. This is a retrieval-oriented projection. Each item points back to its source seed and conversation provenance; it does not replace those records. The age-25 marriage is EARLY_ADULT with UNKNOWN exact date; it is not a POST_25 day-precision event. The ledger deliberately leaves dates and concrete details unknown when the user has not supplied them. It must not be treated as permission to invent first-meeting scenes, book titles, class rosters, technical stacks, business milestones or wedding details.
 
 
 ## Persisted 81-period / 729-cell grid
@@ -156,7 +156,7 @@ The timeline scaffold is no longer only a JSON template. Migration 016 creates:
 - `life_history_period_coverage`: 9 track cells for each period (729 total), stored as auditable GROWTH metadata so new evidence can update coverage without rewriting the fixed period structure.
 - `life_history_period_coverage_history`: append-only before/after audit records for every cell creation or update.
 
-The controlled bootstrap imports the grid idempotently. Existing cell progress is never reset on rerun. All 729 cells start UNKNOWN; they are not autobiographical memories. The coarse 63-cell age-band ledger remains as a summary layer. After age 25, actual events are appended at day precision; the system does not generate thousands of empty daily placeholders.
+The controlled bootstrap imports the grid idempotently. Existing cell progress is never reset on rerun. All 729 cells start UNKNOWN; the bootstrap then marks the two age-25 cells (RELATIONSHIPS and MAJOR_TURNING_POINTS) USER_CONFIRMED when the confirmed anchors are loaded. The cells themselves are not autobiographical memories. The coarse 63-cell age-band ledger remains as a summary layer. After age 25, actual events are appended at day precision; the system does not generate thousands of empty daily placeholders.
 
 
 ### Temporal placement and age-25 mapping
@@ -196,7 +196,7 @@ Retrieval should present the memory content together with its perspective and pr
 - per-event, per-source acquisition records in `life_history_memory_acquisitions`;
 - support links in `life_history_event_source_links`.
 
-The 16 current ledger records include one compound summary (EXP-008) plus its two separately retrievable age-25 components (EXP-015 return, EXP-016 marriage). This is a record count, not 16 independent real-world occurrences. Chat-sourced information is SECOND_HAND relative to 沈心沫; the informant is not automatically a witness, and no first-person recollection is fabricated. Source reliability and user-confirmation status remain separate dimensions.
+The 23 current ledger records include one compound summary (EXP-008) plus its two separately retrievable age-25 components (EXP-015 return, EXP-016 marriage) and seven family/childhood context records (EXP-017–EXP-023). This is a record count, not 23 independent real-world occurrences. Chat-sourced information is SECOND_HAND relative to 沈心沫; the informant is not automatically a witness, and no first-person recollection is fabricated. Source reliability and user-confirmation status remain separate dimensions.
 
 The bootstrap is idempotent and rejects seed drift rather than silently overwriting existing event/source records. Unknown dates remain null; age-only milestones retain an age label. The 034 migration makes causal-cycle validation safe for INSERT and UPDATE operations.
 

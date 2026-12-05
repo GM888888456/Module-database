@@ -780,11 +780,11 @@
   "latest_ci_commit": "a35325d07b157222a0a353afdd9573474ac858a3",
   "latest_ci_status": "SUCCESS",
   "latest_test_result": {
-   "passed": 477,
+   "passed": 481,
    "failed": 0,
    "skipped": 0,
-   "scope": "mainline/db-2026-12-05 full pytest incl. PostgreSQL 16 integration on a disposable database",
-   "executed_at": "2026-12-05T23:28:00+08:00"
+   "scope": "mainline hardening: full pytest incl. PostgreSQL 16 integration on a disposable database",
+   "executed_at": "2026-12-05T23:53:00+08:00"
   },
   "validated": {
    "all_migrations_apply": true,
@@ -815,10 +815,10 @@
    "full_suite_with_postgres_integration": true,
    "runtime_role_privilege_provisioning": true
   },
-  "production_migration_status": "EXECUTED_ON_MAINLINE",
+  "production_migration_status": "EXECUTED_ON_MAINLINE_AND_DEPLOYED_051",
   "terminal_runtime_integration_status": "NOT_EXECUTED",
-  "note": "2026-12-05：在一次性 PostgreSQL 16 (pgvector/pgvector:pg16) 数据库上按生产路径验证——先应用 001–051（第二次 applied_this_run=0），再执行 python -m amo_data.grant_runtime 补齐运行角色权限，随后完整 pytest 477 passed / 0 failed / 0 skipped。bootstrap 幂等另测：首次 27 项计数非零，二次运行全部为 0。生产部署 /data/amo-data-platform 当前为 046，升级到 051 的步骤与证据另行记录。",
-  "latest_code_commit": "4d33e1fc39ab48c4524b6f72b028908bf0d9cf0c",
+  "note": "2026-12-05：一次性 PostgreSQL 16 从零验证 001–051（二次 applied_this_run=0）+ 最小权限 grant_runtime + bootstrap 幂等，审计修复后 pytest 481 passed；PR #6 已合并到 main（b501f11），main push CI 47536433853 为修复前 477 passed。生产部署 /data/amo-data-platform 已升级到 051，运行角色账本写被拒绝；审计修复（覆盖账本4格、最小权限、迁移歧义fail-loud）正在随修复提交部署。",
+  "latest_code_commit": "PENDING_FINAL_FIX_COMMIT",
   "automated_test_execution": "CI_EXECUTED_SUCCESS",
   "validated_for_latest_migrations": true,
   "static_contract_test": "EXECUTED_PASS",
@@ -829,17 +829,46 @@
    "passed": 477,
    "failed": 0,
    "skipped": 0
+  },
+  "main_ci_run_id": 47536433853,
+  "main_ci_commit": "b501f11570b6df6f96d5e82b4c7040772d8da703",
+  "main_ci_status": "SUCCESS",
+  "main_ci_test_result": {
+   "passed": 477,
+   "failed": 0,
+   "skipped": 0
+  },
+  "pull_request": {
+   "number": 6,
+   "merged": true,
+   "merge_commit": "b501f11570b6df6f96d5e82b4c7040772d8da703",
+   "url": "https://github.com/GM888888456/DeepSeek_Harness_Amo_data/pull/6"
+  },
+  "production_deployment": {
+   "location": "/data/amo-data-platform",
+   "deployed_commit": "3cbb207",
+   "deployed_image": "amo-cognitive-data:mainline-3cbb207",
+   "migrations_applied": 51,
+   "max_migration": "051_protect_capacity_policy.sql",
+   "runtime_role_ledger_write": "DENIED_AS_EXPECTED",
+   "runtime_role_ledger_read": 51,
+   "runtime_role_business_tables": 68,
+   "api_health_ready": true,
+   "openapi_paths": 43,
+   "bootstrap": "ALREADY_BOOTSTRAPPED_IDEMPOTENT_SECOND_RUN_ALL_ZERO",
+   "backup": "backups/amo_data_pre_upgrade_051_20261205_232924.dump",
+   "verified_at": "2026-12-05T23:34:00+08:00"
   }
  },
  "current_execution_snapshot": {
   "recorded_at": "2026-12-05T23:22:00+08:00",
   "branch": "mainline/db-2026-12-05",
-  "head": "a35325d07b157222a0a353afdd9573474ac858a3",
+  "head": "PENDING_FINAL_FIX_COMMIT",
   "stage_progress": {
    "B00": "COMPLETED",
    "B01": "IN_PROGRESS",
    "B01_13": "EVIDENCE_INTAKE_API_AND_CANONICAL_FACT_IDENTITY_COMPLETE_REAL_SCENE_ACQUISITION_PENDING",
-   "B01_14": "CI_PASS_398_0_1",
+   "B01_14": "CI_PASS_477_0_0",
    "B01_15": "NOT_STARTED",
    "B02_TO_B10": "STRUCTURE_CREATED_FACTS_PENDING",
    "B02": "STRUCTURE_CREATED_FACTS_PENDING",
@@ -867,18 +896,41 @@
    "B10：建立 memory_retrieval_contract.json 八视角检索契约与 life_history_integrity_report.json 完整性快照；数字由测试从seed重新统计比对。",
    "在一次性 PostgreSQL 16 上从零验证 001–051 迁移、运行角色权限、bootstrap 幂等与完整测试套件（477 passed）。",
    "修复镜像内迁移目录发现缺陷（site-packages 下 parents[2]/migrations 解析错误会静默应用 0 个迁移）；新增 tests/test_migrate_discovery.py。",
-   "新增 python -m amo_data.grant_runtime：升级后为 runtime 角色补齐新对象权限并把 schema_migrations 收紧为只读；接入 docker-compose 与 CI。"
+   "新增 python -m amo_data.grant_runtime：升级后为 runtime 角色补齐新对象权限并把 schema_migrations 收紧为只读；接入 docker-compose 与 CI。",
+   "将 mainline/db-2026-12-05 合并入 main（PR #6，merge commit b501f11）并在 main push CI 上复核 477 passed；生产 /data/amo-data-platform 从 046 升级到 051（备份→重建镜像→migrate+grant_runtime→健康检查），运行角色账本写权限已收敛为只读。",
+   "修复覆盖账本 seed 与数据库不一致：bootstrap 改为从 shen_xinmo_coverage.json 读取全部 USER_CONFIRMED 格（4格：0_2/3_5 FAMILY_HOME、23_25 RELATIONSHIPS/MAJOR_TURNING_POINTS），不再硬编码2格；集成测试断言总确认数=4。",
+   "按独立审计收紧运行角色权限：任何表不给 DELETE/TRUNCATE；追加型审计表禁止 UPDATE；api_credentials 只允许 SELECT+UPDATE；principals 只允许 SELECT+INSERT；schema_migrations 只读。",
+   "迁移目录发现 fail-loud：AMO_DATA_MIGRATIONS_DIR 无效立即报错；多个候选目录迁移内容指纹不一致时报歧义错误，避免静默部分迁移。",
+   "按文档审计修复 12 份文档的过期数字/状态矛盾/字面\\n；合成亲属与已核实事实分栏标注。",
+   "修复后完整验证：fresh PG16 → migrate ×2（applied_this_run=0）→ grant_runtime（8 条语句/ledger_write=0）→ pytest 481 passed；覆盖账本落库 4 格已确认、runtime 删除 audit_events 被拒绝。"
   ],
   "validation": {
-   "passed": 477,
+   "passed": 481,
    "failed": 0,
    "skipped": 0,
    "migrations_applied_in_ephemeral_ci": "001–051",
    "python_compile": true,
    "postgres_integration": true,
-   "note": "2026-12-05：mainline/db-2026-12-05 提交 a35325d 的 GitHub Actions CI（PR #6）成功——迁移 001–051 从零应用、grant_runtime 授权、pytest 477 passed / 0 failed / 0 skipped；本地一次性 PostgreSQL 16 复跑同样 477 passed。",
-   "push_run_id": 47535881434,
-   "ci_status": "SUCCESS"
+   "note": "2026-12-05 本地 mainline 修复轮：一次性 PostgreSQL 16 从零应用 001–051（重复 0 新增），最小权限 grant_runtime（8 条语句、账本写权限 0），bootstrap 二次全 0；完整 pytest 481 passed / 0 failed / 0 skipped。CI run id 在推送后回填。",
+   "ci_status": "SUCCESS",
+   "main_ci_run_id": 47536433853,
+   "production_deployment": {
+    "location": "/data/amo-data-platform",
+    "deployed_commit": "3cbb207",
+    "deployed_image": "amo-cognitive-data:mainline-3cbb207",
+    "migrations_applied": 51,
+    "max_migration": "051_protect_capacity_policy.sql",
+    "runtime_role_ledger_write": "DENIED_AS_EXPECTED",
+    "runtime_role_ledger_read": 51,
+    "runtime_role_business_tables": 68,
+    "api_health_ready": true,
+    "openapi_paths": 43,
+    "bootstrap": "ALREADY_BOOTSTRAPPED_IDEMPOTENT_SECOND_RUN_ALL_ZERO",
+    "backup": "backups/amo_data_pre_upgrade_051_20261205_232924.dump",
+    "verified_at": "2026-12-05T23:34:00+08:00"
+   },
+   "pr_run_id": 47536110356,
+   "main_push_run_id": 47536433853
   },
   "verified_inventory": {
    "experience_ledger_events": 23,
@@ -894,9 +946,11 @@
    "age_0_5_confirmed_unperiodized_context_anchors": 4,
    "age_0_5_personal_scene_memories": 0,
    "age_0_5_unknown_track_cells": 54,
-   "family_person_nodes": 54,
-   "family_relationship_edges": 98,
-   "family_event_records": 4
+   "family_event_records": 4,
+   "synthetic_family_capture_nodes": 54,
+   "synthetic_family_capture_edges": 98,
+   "confirmed_family_event_records": 4,
+   "synthetic_family_note": "family_kinship_and_burial_memory_model.json 的 54 个节点/98 条边是明确标记的合成亲属设定（synthetic_family_expansion，real_world_verified_names=0），不是现实家谱核实结果；不得计入已确认事实覆盖率。"
   },
   "unresolved": [
    "B01.13仍需新增真实来源资料与逐条原子主张；目前没有新增任何0–5岁具体个人场景记忆。",
@@ -906,9 +960,17 @@
    "B02–B07 阶段投影文件已建立结构（槽位映射+已确认锚点），但个人场景记忆仍为 0，等待真实来源资料逐学期/逐月/逐日补充。",
    "B02–B10 的采集结构均已建立且有自动化结构测试，但个人场景记忆仍为 0，必须等待真实来源资料逐槽补充。",
    "Terminal/AstrBot 运行时接入与真实问答验收（B01.15/B10）尚未执行。",
-   "生产部署 /data/amo-data-platform 当前迁移到 046，需升级到 051 并修正运行角色对新建表的权限后重新验收。"
+   "Terminal/AstrBot 运行时接入与真实问答验收（B01.15/B10）尚未执行。",
+   "world/knowledge 端点目前只有静态契约测试，缺少 live HTTP+PG 集成测试。",
+   "生产网络 amo_data_internal 实测 Internal=false，与仓库 compose 的 internal:true 声明存在配置漂移，待运维决定是否收敛。"
   ],
-  "next_step": "提交并推送 mainline/db-2026-12-05，等待 GitHub Actions 通过后回填 CI 证据；随后将 /data/amo-data-platform 升级到 051（先备份、迁移、补运行角色授权、bootstrap 幂等复跑、健康检查）。"
+  "next_step": "提交并推送本轮修复（覆盖账本seed→DB一致性、运行角色最小权限、迁移目录歧义fail-loud、文档真实性），在一次性 PostgreSQL 16 上复跑全量测试；合并到 main 后重建部署镜像并复跑 bootstrap（预期新增 2 个早期 FAMILY_HOME 确认格）。",
+  "independent_audit": {
+   "mainline": "amo/reports/E1_mainline_independent_audit.md",
+   "docs": "amo/reports/E2_docs_truth_audit.md",
+   "integration": "amo/reports/E3_data_integration_readiness.md",
+   "note": "三份独立审计报告在仓库外 amo/reports/；HIGH 项（运行角色过度授权、合成亲属被列为已核实库存）已在本轮修复。"
+  }
  },
  "execution_journal": [
   {
@@ -988,6 +1050,46 @@
     "status": "SUCCESS",
     "migrations": "001–051"
    }
+  },
+  {
+   "date": "2026-12-05",
+   "result": "MAIN_MERGE_AND_PRODUCTION_DEPLOYMENT_051_VERIFIED",
+   "ci": {
+    "pr_run_id": 47536110356,
+    "main_push_run_id": 47536433853,
+    "passed": 477,
+    "failed": 0,
+    "status": "SUCCESS"
+   },
+   "production": {
+    "location": "/data/amo-data-platform",
+    "migrations": 51,
+    "max_migration": "051_protect_capacity_policy.sql",
+    "image": "amo-cognitive-data:mainline-3cbb207",
+    "api_health": "READY",
+    "openapi_paths": 43,
+    "backup": "backups/amo_data_pre_upgrade_051_20261205_232924.dump"
+   },
+   "note": "B08/B09/B10 采集契约与完整性报告完成；新增迁移发现修复与运行角色授权模块；fresh DB 全链路（迁移→授权→测试）477 项通过。随后的独立审计发现运行角色过度授权与覆盖账本 seed/DB 不一致，已在本轮修复，详见当前快照。"
+  },
+  {
+   "date": "2026-12-05",
+   "result": "AUDIT_HARDENING_COMPLETE_FRESH_POSTGRES_481_PASSED",
+   "tests": {
+    "passed": 481,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "full suite with disposable PostgreSQL 16"
+   },
+   "hardening": {
+    "coverage_seed_to_db": "4 confirmed cells persisted from shen_xinmo_coverage.json (was hardcoded 2)",
+    "runtime_least_privilege": "no DELETE/TRUNCATE on any table; append-only audit tables no UPDATE; api_credentials/principals/schema_migrations tightened",
+    "migration_discovery": "env override fail-loud + ambiguous candidate fingerprints rejected",
+    "synthetic_family_inventory": "54 nodes/98 edges relabeled as synthetic capture scaffold, not verified inventory",
+    "docs": "12 documentation files corrected per independent docs audit"
+   },
+   "production_migration": "051_APPLIED_HARDENING_REDEPLOY_PENDING",
+   "note": "三项独立审计（mainline/docs/integration）的 HIGH 项已修复并复验；待推送合并后再做生产镜像重建与 bootstrap 复跑。"
   }
  ]
 }
