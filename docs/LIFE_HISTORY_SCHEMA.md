@@ -131,3 +131,18 @@ Two additional structured capture models are provided:
 - `seed/life_history/shen_xinmo_school_network.json` preserves the confirmed sequence 梅子小学 → 复兴中学 → 铜仁一中 → 御茶水女子大学. It specifies term-level capture for primary/middle/high school and month-level capture for university, including class, teachers, desk mates, classmates, close friends, coursework, clubs and campus life. No roster names or school events are invented.
 
 These files are structured capture models, not completed family trees or school yearbooks. A missing relative, teacher, classmate or best friend must remain UNKNOWN until supported by a source. The only-child fact specifically prohibits creating sibling entities. Paternal cousins and maternal cousins are distinct relationship paths; village neighbors are not automatically relatives.
+
+
+## Confirmed experience ledger
+
+`seed/life_history/shen_xinmo_experience_ledger.json` consolidates eight already-confirmed experiences from the identity, relationship and interests seeds:
+1. Childhood friendship and growing up with 墨辞烟.
+2. Shared reading with 墨辞烟.
+3. Different education paths after middle school.
+4. Study at 御茶水女子大学 in the information-science/computing direction.
+5. Japanese proficiency.
+6. Founding 智慧幻方科技集团.
+7. 智慧幻方 developing the reading software 读不舍手.
+8. Returning to China at age 25 and marrying 墨辞烟 in a complete Chinese-style wedding.
+
+This is a retrieval-oriented projection. Each item points back to its source seed and conversation provenance; it does not replace those records. The ledger deliberately leaves dates and concrete details unknown when the user has not supplied them. It must not be treated as permission to invent first-meeting scenes, book titles, class rosters, technical stacks, business milestones or wedding details.
