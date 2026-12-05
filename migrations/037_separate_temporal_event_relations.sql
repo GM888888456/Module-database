@@ -96,6 +96,8 @@ DECLARE
     from_owner uuid;
     to_owner uuid;
     creates_cycle boolean := false;
+    original_from uuid;
+    original_to uuid;
 BEGIN
     SELECT owner_entity_id INTO from_owner
       FROM timeline_events WHERE id = NEW.from_event_id;
@@ -109,8 +111,10 @@ BEGIN
 
     IF NEW.directionality = 'UNDIRECTED' AND NEW.from_event_id > NEW.to_event_id THEN
         -- Normalize undirected pairs so reverse duplicates cannot be stored.
-        NEW.from_event_id := (SELECT least(NEW.from_event_id, NEW.to_event_id));
-        NEW.to_event_id := (SELECT greatest(NEW.from_event_id, NEW.to_event_id));
+        original_from := NEW.from_event_id;
+        original_to := NEW.to_event_id;
+        NEW.from_event_id := original_to;
+        NEW.to_event_id := original_from;
     END IF;
 
     IF NEW.relation_type IN ('BEFORE','AFTER','MEETS','PRECEDES') THEN
