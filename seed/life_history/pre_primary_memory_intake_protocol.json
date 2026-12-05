@@ -619,6 +619,46 @@
         "source_independence没有来源链证据时保持UNKNOWN，不按来源条数推断独立性。",
         "同一讲述者多次复述、多个转述者来自同一上游、网页转载同一记录，均应记录共同来源依赖而非独立佐证。"
       ]
+    },
+    "source_lineage_graph_storage": {
+      "authority_ref": "migrations/045_create_source_lineage_graph.sql",
+      "table": "life_history_source_lineage_edges",
+      "relation_types": [
+        "COPIED_FROM",
+        "QUOTED_FROM",
+        "RETOLD_FROM",
+        "DERIVED_FROM",
+        "SAME_ORIGINAL_WITNESS_AS",
+        "SAME_SOURCE_OBJECT_AS"
+      ],
+      "independence_assessments": [
+        "INDEPENDENT_ORIGIN",
+        "PARTIALLY_DEPENDENT",
+        "DERIVED_FROM_SAME_SOURCE",
+        "SAME_WITNESS_REPEAT",
+        "UNKNOWN"
+      ],
+      "fields": [
+        "owner_entity_id",
+        "source_id",
+        "related_source_id",
+        "relation_type",
+        "independence_assessment",
+        "independence_rationale",
+        "evidence_refs",
+        "partition",
+        "visibility",
+        "mutability",
+        "created_at"
+      ],
+      "rules": [
+        "source_id和related_source_id必须指向同一主体、同一存储分区下的已登记来源。",
+        "COPIED_FROM、QUOTED_FROM、RETOLD_FROM、DERIVED_FROM表示有方向的来源依赖。",
+        "SAME_ORIGINAL_WITNESS_AS和SAME_SOURCE_OBJECT_AS按无向关系去重，不能反向重复计数。",
+        "来源关系边的可见范围不得高于任一端点来源的可见范围。",
+        "source_independence是单个采集记录的摘要判断；source_lineage_edges保存可检索的来源依赖关系和理由。",
+        "同源转载、同一原始见证者重复讲述及派生材料不能累计为独立来源数。"
+      ]
     }
   }
 }
