@@ -8,15 +8,15 @@ ALTER TABLE life_history_coverage
         CHECK (mutability IN ('IMMUTABLE','ADMIN_ONLY','APPEND_ONLY','MUTABLE'));
 
 -- Include any pre-existing coarse coverage rows in the Growth allocation before enabling triggers.
-UPDATE knowledge_partition_usage usage
-SET used_bytes = usage.used_bytes + measured.bytes,
+UPDATE knowledge_partition_usage AS u
+SET used_bytes = u.used_bytes + measured.bytes,
     updated_at = now()
 FROM (
     SELECT partition, coalesce(sum(pg_column_size(c)), 0)::bigint AS bytes
     FROM life_history_coverage c
     GROUP BY partition
 ) measured
-WHERE usage.partition = measured.partition;
+WHERE u.partition = measured.partition;
 
 INSERT INTO knowledge_storage_events(partition, table_name, operation, delta_bytes)
 SELECT partition, 'life_history_coverage', 'MIGRATION_SNAPSHOT',
