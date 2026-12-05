@@ -301,7 +301,14 @@
     "subject_spatial_familiarity_records": 1,
     "subject_places_with_lived_experience_context": 1,
     "subject_spatial_familiarity_status": "GENERAL_AREA_FAMILIARITY_EXPECTED_SPECIFIC_MENTAL_MAP_DETAILS_PENDING_RECALL",
-    "confirmed_subject_visit_note": "用户明确确认主体去过/成长于贾村村；具体访问事件日期、路线和地标未提供。"
+    "confirmed_subject_visit_note": "用户明确确认主体去过/成长于贾村村；具体访问事件日期、路线和地标未提供。",
+    "childhood_spatial_model": "TOWNSHIP_CENTRIC_AGE_0_12_RARE_OUT_OF_TOWNSHIP_EXCURSIONS_ALLOWED",
+    "town_spatial_reference_model": "CREATED_WITH_SECONDARY_SOURCE_RELATIVE_RELATIONS",
+    "town_center_named_anchors": 4,
+    "town_subarea_named_anchors": 10,
+    "town_center_coordinate_verified": false,
+    "subject_town_center_visit_status": "NOT_INDIVIDUALLY_CONFIRMED",
+    "spatial_modeling_note": "用户确认0—12岁日常活动以镇域为主、较少出镇但并非绝不出镇；此为活动范围模式，不是具体出行事件。"
   },
   "administrative_history_timeline": [
     {
@@ -879,5 +886,290 @@
       "空间记忆可通过反复对照地图、照片、旧地图和回忆逐步细化；每次更新保留来源和旧版本。",
       "熟悉程度与坐标精度独立：空间熟悉可以很高而坐标精度很低。"
     ]
+  },
+  "childhood_spatial_activity_model": {
+    "model_id": "CHILDHOOD-SPATIAL-0-12",
+    "subject": "沈心沫",
+    "time_windows": [
+      {
+        "id": "AGE-0-5",
+        "start": "2001-05-20",
+        "end": "2007-05-19",
+        "development_stage": "PRE_PRIMARY"
+      },
+      {
+        "id": "AGE-6-12",
+        "start": "2007-05-20",
+        "end": "2013-05-19",
+        "development_stage": "PRIMARY_AND_PRETEEN"
+      }
+    ],
+    "user_supplied_spatial_pattern": {
+      "pattern": "TOWNSHIP_CENTRIC_WITH_RARE_OUT_OF_TOWNSHIP_EXCURSIONS",
+      "summary": "0—12岁日常生活和活动范围以贾村村及复兴镇为核心，通常不需要频繁出镇；但允许少量、具体、由证据支持的跨镇出行，不设置绝对封闭边界。",
+      "frequency_profile": {
+        "within_home_village": "EXPECTED_PRIMARY_DAILY_RANGE",
+        "within_township": "EXPECTED_REGULAR_LOCAL_RANGE",
+        "outside_township": "LOW_FREQUENCY_NOT_ZERO",
+        "outside_county": "UNKNOWN_RARE_EVENT_CANDIDATE"
+      },
+      "evidence_type": "USER_SUPPLIED_GENERAL_LIFE_PATTERN",
+      "must_not_become": "不得将该模式扩展为某次具体出行、目的地、同行人、交通工具或日期。"
+    },
+    "spatial_scales": {
+      "home_micro_area": {
+        "scale": "HOUSEHOLD_AND_NEARBY_VILLAGE_GROUP",
+        "status": "UNRESOLVED_NO_HOME_ADDRESS_OR_GROUP_ASSIGNED"
+      },
+      "home_village": {
+        "scale": "JIA_CUN_VILLAGE",
+        "status": "LIVED_AND_VISITED_CONTEXT_SUPPORTED_BY_USER",
+        "expected_familiarity": "HIGH_LEVEL_GENERAL_FAMILIARITY"
+      },
+      "township": {
+        "scale": "FUXING_TOWNSHIP_TOWN_AND_MARKET_CENTER",
+        "status": "PRIMARY_REGIONAL_REFERENCE_FRAME",
+        "expected_familiarity": "COARSE_TO_MODERATE_FAMILIARITY_SUBJECT_DETAILS_PENDING"
+      },
+      "outside_township": {
+        "scale": "ADJACENT_TOWNSHIPS_AND_COUNTY_SEAT",
+        "status": "LOW_FREQUENCY_EXCURSIONS_POSSIBLE_BUT_UNRECORDED"
+      }
+    },
+    "age_dependent_rules": [
+      "0—5岁优先建立家庭—村民组—贾村村—复兴集镇的嵌套空间认知，不要求儿童能说出行政区划名称。",
+      "6—12岁可逐渐形成村庄、集镇中心、学校/集市/公共服务点之间的相对位置认知；具体认知内容必须有回忆或可靠证据。",
+      "日常活动默认以村庄和复兴镇域为核心，不默认安排跨镇旅行；但不得把跨镇活动设为不可能。",
+      "一次跨镇活动可以发生在某个具体日期或节日，不因此改变日常活动范围的低频特征。",
+      "活动频率、地理熟悉度、出行半径和地图精度是不同维度，分别记录。",
+      "地图可以提供地点候选和相对空间结构，不能替代主体回忆来填充去过、看见、走过或熟悉的主观事实。"
+    ],
+    "coarse_recall_output": {
+      "allow_answer_without_coordinates": true,
+      "allow_relative_location": true,
+      "allow_township_level_orientation": true,
+      "allow_uncertain_landmark_recognition": true,
+      "must_preserve_uncertainty": true,
+      "fallback": "可以表达她对贾村村—复兴镇这一片有生活形成的整体空间熟悉感；若问到某条街、某座桥、某个山头或具体路线，则按尚未确认处理。"
+    }
+  },
+  "town_spatial_reference_model": {
+    "model_id": "FUXING-TOWN-SPATIAL-MODEL",
+    "administrative_parent": [
+      "贵州省",
+      "铜仁市",
+      "德江县"
+    ],
+    "town_name": "复兴镇",
+    "historical_names": [
+      "复兴土家族苗族乡",
+      "复兴乡"
+    ],
+    "town_center": {
+      "place_name": "七星社区",
+      "role": [
+        "TOWNSHIP_GOVERNMENT_SEAT",
+        "MARKET_TOWN_CENTER",
+        "POLITICAL_ECONOMIC_CULTURAL_CENTER"
+      ],
+      "location_confidence": "TOWN_CENTER_CONFIRMED_BY_SECONDARY_PLACE_DESCRIPTION",
+      "coordinate": null,
+      "map_reference": "https://www.google.com/maps/search/?api=1&query=%E4%B8%83%E6%98%9F%E7%A4%BE%E5%8C%BA%2C%E5%A4%8D%E5%85%B4%E9%95%87%2C%E5%BE%B7%E6%B1%9F%E5%8E%BF%2C%E8%B4%B5%E5%B7%9E",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_qixingshequ.html",
+        "https://www.xzqh.org/show/china/52/520626.html"
+      ],
+      "historical_note": "2007年并村资料称七星场为社区设置地点；社区介绍称集镇原场址在老场组，后迁至现址。老场组与现址不可合并为同一空间点。"
+    },
+    "town_extent_context": {
+      "reported_township_area_km2": 142.6,
+      "reported_town_center_area_km2": 2.5,
+      "town_center_area_is_not_township_area": true,
+      "township_distance_to_dejiang_county_seat_km": 35,
+      "distance_semantics": "SECONDARY_SOURCE_APPROXIMATE_CONTEXT_NOT_PERSONAL_TRAVEL_DISTANCE",
+      "terrain_context": "丘陵为主；乡镇尺度描述，不能细化到每个村组或家庭周边",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_info.html"
+      ]
+    },
+    "town_center_functional_zones": [
+      {
+        "zone_id": "FUX-ZONE-001",
+        "name": "七星场/集镇核心区",
+        "function": [
+          "集市贸易",
+          "商业",
+          "镇级公共事务",
+          "公共交往"
+        ],
+        "evidence": "七星社区位于复兴集镇中心地带，资料称其为政治、经济、文化中心及集贸市场",
+        "subject_visit_status": "NOT_INDIVIDUALLY_CONFIRMED"
+      },
+      {
+        "zone_id": "FUX-ZONE-002",
+        "name": "老场组历史场址",
+        "function": [
+          "历史赶场地点候选"
+        ],
+        "evidence": "社区地名介绍称原场镇位于老场组，后因场地狭窄迁往现址",
+        "subject_visit_status": "NOT_INDIVIDUALLY_CONFIRMED"
+      },
+      {
+        "zone_id": "FUX-ZONE-003",
+        "name": "教育设施集聚点",
+        "function": [
+          "中学",
+          "中心完小",
+          "幼儿园"
+        ],
+        "evidence": "七星社区资料列有中学1所、中心完小1所、幼儿园2所；校名、坐标和主体就读/到访均未确认",
+        "subject_visit_status": "NOT_INDIVIDUALLY_CONFIRMED"
+      },
+      {
+        "zone_id": "FUX-ZONE-004",
+        "name": "老街路",
+        "function": [
+          "街道/邮政服务地址锚点"
+        ],
+        "evidence": "邮政储蓄银行公开网点资料列出复兴镇营业所地址为七星社区老街路51号；仅证明该地址条目，不代表街道全貌或童年形态",
+        "subject_visit_status": "NOT_INDIVIDUALLY_CONFIRMED",
+        "source_refs": [
+          "https://www.psbc.com/cn/grfw/tzlc/jj/jjxxcx/202412/P020241205357677306967.pdf#page=1137"
+        ]
+      }
+    ],
+    "township_subareas": [
+      {
+        "name": "七星社区",
+        "type": "COMMUNITY",
+        "relative_role": "集镇中心",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_qixingshequ.html"
+        ]
+      },
+      {
+        "name": "喻家桥社区",
+        "type": "COMMUNITY",
+        "relative_role": "资料称位于复兴乡西北面，距乡政府约2公里；距离时点未核验",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "客店社区",
+        "type": "COMMUNITY",
+        "relative_role": "资料称位于复兴乡南面；历史上为德江至凤冈路线经行的客店自然村",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_kediancun.html"
+        ]
+      },
+      {
+        "name": "联合村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡东北面，距乡政府约3公里；2015年老牛市迁至联合村，不能倒推为2001—2007年牛市位置",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html",
+          "https://szb.eyesnews.cn/pad/cont/202501/31/content_145129.html"
+        ]
+      },
+      {
+        "name": "贾村村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡南面；主体成长地锚点",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+        ]
+      },
+      {
+        "name": "梅子村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡政府西南面，距政府约5公里；来源时点不清",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "土井村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡政府西南面，距政府约10公里；来源时点不清",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "楠木村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡北面，距集镇约11公里；来源时点不清",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "明溪村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于复兴乡北面，距乡政府约3公里；来源时点不清",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      },
+      {
+        "name": "中山村",
+        "type": "VILLAGE",
+        "relative_role": "资料称位于明溪水库上游；水库与村界几何待核验",
+        "source_refs": [
+          "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang.html"
+        ]
+      }
+    ],
+    "township_admin_units_2023": {
+      "communities": [
+        "七星社区",
+        "喻家桥社区",
+        "客店社区"
+      ],
+      "villages": [
+        "联合村",
+        "贾村村",
+        "梅子村",
+        "土井村",
+        "楠木村",
+        "明溪村",
+        "敖家村",
+        "中山村",
+        "南溪村",
+        "共和村",
+        "东泉村",
+        "蒲村村",
+        "棋坝山村",
+        "稳子溪村",
+        "山峰村",
+        "河堡村",
+        "堰盆村"
+      ],
+      "source_refs": [
+        "https://xzqh.org/show/china/2023/52/520626.html"
+      ],
+      "note": "这是2023行政区划快照，不得无条件回投到2001—2013年。"
+    },
+    "historical_town_structure": {
+      "2001_to_2007": "复兴土家族苗族乡时期；2007年并村前后的村级单元发生调整。",
+      "2007_to_2010": "七星、联合、喻家桥、七星居委会合并设立七星社区；贾村等村级单元也经历撤并。",
+      "2010_to_2011": "调整恢复部分村级单元，2010年贾村村恢复建立。",
+      "from_2011_12_30": "撤销复兴土家族苗族乡，设立复兴镇，政府驻七星社区。",
+      "source_refs": [
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozuxiang_qixingshequ.html",
+        "https://www.xzqh.org/show/china/52/520626.html",
+        "https://wap.dm.ttdm.cn/guizhou/dejiangxian_fuxingtujiazumiaozu_jiacuncun.html"
+      ]
+    },
+    "map_layers_needed_next": [
+      "七星社区现状道路街巷与集市范围",
+      "2001—2007老场组与七星场历史位置",
+      "贾村村至七星社区的历史道路走向",
+      "复兴镇境内主要河流、溪沟、水库和山脊",
+      "复兴镇中学、中心完小、村级小学及其历史校址",
+      "2001—2013村级行政边界变化"
+    ],
+    "map_accuracy_warning": "本模型是文字地理关系与历史时序模型，未取得七星社区、贾村村和各村边界的可验证矢量数据。所有相对方位/距离均保留原始来源语境，不能当作精确导航路线。"
   }
 }
