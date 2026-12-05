@@ -132,3 +132,13 @@ These items are not complete merely because this section exists. The 0–25 biog
 - [x] Add topic retrieval hints so relevant experiences can be retrieved without injecting the full biography.
 - [ ] Connect the ledger to the canonical PostgreSQL bootstrap/retrieval projection and verify idempotent loading.
 - [ ] Add an incremental memory-write path that turns newly confirmed chat details into append-only events and coverage updates.
+
+
+## P4.5 — Append-only memory correction lifecycle
+- [x] Add a revision endpoint for Growth memories; preserve prior payloads and append a supersession verification event atomically.
+- [x] Enforce same-owner/same-domain revisions, source references, stable idempotency keys and one successor per revision.
+- [x] Add Python SDK support and request-contract tests.
+- [x] Extend migration ledger to 014 and document revision/retrieval behavior.
+- [ ] Confirm latest CI including PostgreSQL integration and revision endpoint tests.
+- [ ] Integrate the revision flow into Terminal's memory curation pipeline; corrections must be explicitly distinguished from new unrelated memories.
+- [ ] Run migration 014 and integration tests in a disposable PostgreSQL environment before any production rollout.
