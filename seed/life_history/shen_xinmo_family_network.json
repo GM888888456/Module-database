@@ -564,7 +564,8 @@
     "evidence_refs": [
       "FAM-EVD-003",
       "FAM-EVD-004",
-      "FAM-EVD-005"
+      "FAM-EVD-005",
+      "FAM-EVD-006"
     ],
     "rules_v4": [
       "成年阶段配偶关系不代表0–5岁曾经相识或接触；不得向童年投影。",
@@ -735,6 +736,20 @@
       {
         "evidence_id": "FAM-EVD-005",
         "claim_ref": "FACT-CONTEXT-002",
+        "source_ref": "conversation:2026-12-04",
+        "knowledge_holder": "PROJECT",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "informant_or_source": "用户提供的项目人物设定",
+        "subject_witness_role": "UNKNOWN",
+        "acquired_at": "2026-12-04",
+        "event_time_ref": null,
+        "verification": "USER_CONFIRMED",
+        "confidence": "HIGH",
+        "visibility": "PRIVATE"
+      },
+      {
+        "evidence_id": "FAM-EVD-006",
+        "claim_ref": "FACT-EXP-011",
         "source_ref": "conversation:2026-12-04",
         "knowledge_holder": "PROJECT",
         "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
