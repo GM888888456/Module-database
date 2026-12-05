@@ -276,6 +276,72 @@
       "related_event_ids": []
     },
     {
+      "event_id": "EXP-009",
+      "title": "求学阶段学习成绩很好",
+      "domain": "EDUCATION_PERFORMANCE",
+      "life_stage": "UNKNOWN",
+      "time": {
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null
+      },
+      "participants": [
+        "沈心沫"
+      ],
+      "summary": "沈心沫在求学阶段学习成绩很好。",
+      "verification": "USER_CONFIRMED",
+      "source_ref": "conversation:2026-12-04",
+      "source_seed_ref": "seed/life_history/shen_xinmo.json#education",
+      "unknowns": [
+        "具体分数和排名",
+        "各学校、各学期的成绩差异",
+        "是否获得过奖项或荣誉"
+      ],
+      "revision": 1,
+      "visibility": "PRIVATE",
+      "first_person_recollection": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "scene": {
+        "status": "UNKNOWN",
+        "time_of_day": null,
+        "location": null,
+        "people_present": [],
+        "activity": null,
+        "sensory_details": {
+          "status": "UNKNOWN",
+          "visual": null,
+          "sound": null,
+          "smell": null,
+          "touch": null,
+          "taste": null
+        }
+      },
+      "emotional_context": {
+        "status": "UNKNOWN",
+        "emotions": [],
+        "intensity": null,
+        "trigger": null
+      },
+      "personal_meaning": {
+        "status": "UNKNOWN",
+        "text": null
+      },
+      "before_after": {
+        "before": {
+          "status": "UNKNOWN",
+          "text": null
+        },
+        "after": {
+          "status": "UNKNOWN",
+          "text": null
+        }
+      },
+      "artifacts": [],
+      "related_event_ids": []
+    },
+    {
       "event_id": "EXP-005",
       "title": "日语达到熟练程度",
       "domain": "LANGUAGE_LEARNING",
@@ -481,9 +547,9 @@
       "event_id": "EXP-008",
       "title": "25岁回国并与墨辞烟结婚",
       "domain": "MARRIAGE_AND_LIFE_TURNING_POINT",
-      "life_stage": "POST_25",
+      "life_stage": "EARLY_ADULT",
       "time": {
-        "precision": "DAY",
+        "precision": "UNKNOWN",
         "start": null,
         "end": null,
         "age_year": 25
@@ -547,7 +613,7 @@
       "related_event_ids": []
     }
   ],
-  "event_count": 8,
+  "event_count": 9,
   "integrity_rules": [
     "本索引仅汇总现有已确认种子，不得将未知细节补写为事实。",
     "时间精度UNKNOWN表示时间尚未定位；不得按生日、常见学制或年龄倒推具体年份。",
@@ -565,6 +631,8 @@
     "日语": "EXP-005",
     "公司与产品": "EXP-006;EXP-007",
     "婚姻": "EXP-001;EXP-008",
-    "共同阅读": "EXP-002"
+    "共同阅读": "EXP-002",
+    "成绩": "EXP-009",
+    "学习": "EXP-003;EXP-004;EXP-009"
   }
 }
