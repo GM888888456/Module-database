@@ -248,3 +248,8 @@ Promotion does not move or edit the Growth row. A SECURITY DEFINER database func
 The Terminal reusable-knowledge learner uses module=knowledge, which maps to the shared knowledge.general domain (not module.knowledge). Grant data:read:domain:knowledge and data:write:domain:knowledge to the Terminal service credential. Other module shims remain isolated under module.<name>.
 
 KnowledgeLink.search returns a compact source-traced context block. Each result is labeled by its effective verification state (confirmed, observed, unconfirmed, inferred or proposed); Terminal adds an explicit instruction that unconfirmed entries are clues only and must not be presented as established facts.
+
+
+## Unified AKC domain integration
+
+The canonical ecosystem and domain contract is documented in docs/AKC_ARCHITECTURE.md and seed/ecosystem/amo_knowledge_center_architecture.json. Persona, life_history, relationships, company, healthcare, banking and knowledge.general all use the same PostgreSQL entity/fact/relationship/memory/provenance/retrieval model. Domain-specific scopes isolate access (for example data:read:domain:company, data:read:domain:healthcare and data:read:domain:banking); medical and banking access remains PRIVATE by default and requires explicit, least-privilege authorization. Do not create parallel databases or duplicate canonical facts. Amo runtime carries only retrieval hooks and fetches relevant domain records on demand.
