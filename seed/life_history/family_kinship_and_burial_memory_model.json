@@ -433,12 +433,293 @@
   },
   "completeness": {
     "schema_defined": true,
-    "confirmed_person_nodes": 0,
-    "confirmed_person_relationship_edges": 0,
-    "confirmed_kinship_address_aliases": 0,
+    "confirmed_person_nodes": 6,
+    "confirmed_person_relationship_edges": 6,
+    "confirmed_kinship_address_aliases": 4,
     "confirmed_grave_sites": 0,
     "confirmed_grave_visits": 0,
     "unknown_personal_details_preserved": true,
-    "status": "MODEL_DEFINED_REAL_FAMILY_DATA_COLLECTION_PENDING"
-  }
+    "status": "SIX_RELATIONSHIP_ANCHOR_NODES_AND_SIX_PARENT_EDGES_REGISTERED_EXTENDED_FAMILY_DATA_PENDING",
+    "note": "本轮登记六个已知亲属身份锚点，姓名均未知。person_nodes不包含subject本人；父母到subject的两条关系边由父母身份确认支持。其余四条祖辈到父母的关系边由爷爷奶奶/外公外婆称谓定义支持。配偶字段只记录已知婚姻家庭关系的关联，不据此推断婚姻日期或其他个人信息。"
+  },
+  "person_nodes": [
+    {
+      "person_id": "PERSON-SHEN-XINMO-FATHER",
+      "name": null,
+      "name_status": "UNKNOWN",
+      "display_role": "父亲",
+      "gender": "MALE",
+      "gender_source": "KINSHIP_ROLE",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "PATERNAL_ANCHOR",
+      "generation_from_subject": "PARENT",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER"
+      ],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MOTHER"
+      ],
+      "biological_or_affinal_status": "PARENTAL_RELATION_CONFIRMED_BIOLOGICAL_STATUS_NOT_SEPARATELY_DOCUMENTED",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "父亲",
+        "爸爸"
+      ],
+      "subject_relation_paths": [
+        "沈心沫→父亲"
+      ],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "evidence_refs": [
+        "FAM-FACT-005",
+        "FAM-FACT-006"
+      ],
+      "privacy_level": "PRIVATE"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MOTHER",
+      "name": null,
+      "name_status": "UNKNOWN",
+      "display_role": "母亲",
+      "gender": "FEMALE",
+      "gender_source": "KINSHIP_ROLE",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "MATERNAL_ANCHOR",
+      "generation_from_subject": "PARENT",
+      "parent_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
+      ],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-FATHER"
+      ],
+      "biological_or_affinal_status": "PARENTAL_RELATION_CONFIRMED_BIOLOGICAL_STATUS_NOT_SEPARATELY_DOCUMENTED",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "母亲",
+        "妈妈"
+      ],
+      "subject_relation_paths": [
+        "沈心沫→母亲"
+      ],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "evidence_refs": [
+        "FAM-FACT-005",
+        "FAM-FACT-006"
+      ],
+      "privacy_level": "PRIVATE"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+      "name": null,
+      "name_status": "UNKNOWN",
+      "display_role": "爷爷（父系祖父）",
+      "gender": "MALE",
+      "gender_source": "KINSHIP_ROLE",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "generation_from_subject": "GRANDPARENT",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER"
+      ],
+      "biological_or_affinal_status": "PATERNAL_GRANDFATHER_RELATION_CONFIRMED",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "爷爷"
+      ],
+      "subject_relation_paths": [
+        "沈心沫→父亲→爷爷"
+      ],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "evidence_refs": [
+        "FAM-FACT-002",
+        "FAM-FACT-004",
+        "FAM-FACT-007"
+      ],
+      "privacy_level": "PRIVATE"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
+      "name": null,
+      "name_status": "UNKNOWN",
+      "display_role": "奶奶（父系祖母）",
+      "gender": "FEMALE",
+      "gender_source": "KINSHIP_ROLE",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "PATERNAL",
+      "generation_from_subject": "GRANDPARENT",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER"
+      ],
+      "biological_or_affinal_status": "PATERNAL_GRANDMOTHER_RELATION_CONFIRMED",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "奶奶"
+      ],
+      "subject_relation_paths": [
+        "沈心沫→父亲→奶奶"
+      ],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "evidence_refs": [
+        "FAM-FACT-002",
+        "FAM-FACT-004",
+        "FAM-FACT-007"
+      ],
+      "privacy_level": "PRIVATE"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+      "name": null,
+      "name_status": "UNKNOWN",
+      "display_role": "外公",
+      "gender": "MALE",
+      "gender_source": "KINSHIP_ROLE",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "generation_from_subject": "GRANDPARENT",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER"
+      ],
+      "biological_or_affinal_status": "MATERNAL_GRANDFATHER_RELATION_CONFIRMED",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "外公"
+      ],
+      "subject_relation_paths": [
+        "沈心沫→母亲→外公"
+      ],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "evidence_refs": [
+        "FAM-FACT-003",
+        "FAM-FACT-007",
+        "FAM-FACT-008"
+      ],
+      "privacy_level": "PRIVATE"
+    },
+    {
+      "person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+      "name": null,
+      "name_status": "UNKNOWN",
+      "display_role": "外婆",
+      "gender": "FEMALE",
+      "gender_source": "KINSHIP_ROLE",
+      "birth_year_or_date": null,
+      "death_status": "UNKNOWN",
+      "lineage_side": "MATERNAL",
+      "generation_from_subject": "GRANDPARENT",
+      "parent_refs": [],
+      "spouse_refs": [
+        "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER"
+      ],
+      "biological_or_affinal_status": "MATERNAL_GRANDMOTHER_RELATION_CONFIRMED",
+      "local_aliases": [],
+      "subject_address_terms": [
+        "外婆"
+      ],
+      "subject_relation_paths": [
+        "沈心沫→母亲→外婆"
+      ],
+      "residence_history": [],
+      "contact_history": [],
+      "familiarity_level": "UNKNOWN",
+      "identity_status": "RELATIONSHIP_ANCHOR_CONFIRMED_NAME_UNKNOWN",
+      "evidence_refs": [
+        "FAM-FACT-003",
+        "FAM-FACT-007",
+        "FAM-FACT-008"
+      ],
+      "privacy_level": "PRIVATE"
+    }
+  ],
+  "person_relationship_edges": [
+    {
+      "edge_id": "FAM-EDGE-001",
+      "source_person_id": "PERSON-SHEN-XINMO-FATHER",
+      "target_person_id": "PERSON-SHEN-XINMO",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "父亲是沈心沫的父亲",
+      "evidence_refs": [
+        "FAM-FACT-005"
+      ],
+      "status": "CONFIRMED"
+    },
+    {
+      "edge_id": "FAM-EDGE-002",
+      "source_person_id": "PERSON-SHEN-XINMO-MOTHER",
+      "target_person_id": "PERSON-SHEN-XINMO",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "母亲是沈心沫的母亲",
+      "evidence_refs": [
+        "FAM-FACT-005"
+      ],
+      "status": "CONFIRMED"
+    },
+    {
+      "edge_id": "FAM-EDGE-003",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDFATHER",
+      "target_person_id": "PERSON-SHEN-XINMO-FATHER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "爷爷是父亲的父亲",
+      "evidence_refs": [
+        "FAM-FACT-002"
+      ],
+      "status": "CONFIRMED"
+    },
+    {
+      "edge_id": "FAM-EDGE-004",
+      "source_person_id": "PERSON-SHEN-XINMO-PATERNAL-GRANDMOTHER",
+      "target_person_id": "PERSON-SHEN-XINMO-FATHER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "奶奶是父亲的母亲",
+      "evidence_refs": [
+        "FAM-FACT-002"
+      ],
+      "status": "CONFIRMED"
+    },
+    {
+      "edge_id": "FAM-EDGE-005",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDFATHER",
+      "target_person_id": "PERSON-SHEN-XINMO-MOTHER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "外公是母亲的父亲",
+      "evidence_refs": [
+        "FAM-FACT-003"
+      ],
+      "status": "CONFIRMED"
+    },
+    {
+      "edge_id": "FAM-EDGE-006",
+      "source_person_id": "PERSON-SHEN-XINMO-MATERNAL-GRANDMOTHER",
+      "target_person_id": "PERSON-SHEN-XINMO-MOTHER",
+      "relation_type": "PARENT_OF",
+      "kinship_view": "外婆是母亲的母亲",
+      "evidence_refs": [
+        "FAM-FACT-003"
+      ],
+      "status": "CONFIRMED"
+    }
+  ]
 }
