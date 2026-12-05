@@ -90,8 +90,8 @@
     ]
   },
   "current_handoff": {
-    "canonical_registry_records": 19,
-    "experience_ledger_records": 16,
+    "canonical_registry_records": 26,
+    "experience_ledger_records": 23,
     "context_only_fact_ids": [
       "FACT-CONTEXT-001",
       "FACT-CONTEXT-002",
@@ -104,16 +104,30 @@
       "FACT-EXP-011",
       "FACT-CONTEXT-001",
       "FACT-CONTEXT-002",
-      "FACT-CONTEXT-003"
+      "FACT-CONTEXT-003",
+      "FACT-FAMILY-CARE-001",
+      "FACT-FAMILY-WORK-001",
+      "FACT-FAMILY-NEWYEAR-RETURN-001",
+      "FACT-FAMILY-NEWYEAR-VISITS-001",
+      "FACT-FAMILY-BANQUETS-001",
+      "FACT-FAMILY-SUMMER-VISITS-001",
+      "FACT-FAMILY-MATERNAL-GP-VISITS-001"
     ],
     "unassigned_childhood_source_event_ids": [
       "EXP-001",
-      "EXP-002"
+      "EXP-002",
+      "EXP-017",
+      "EXP-018",
+      "EXP-019",
+      "EXP-020",
+      "EXP-021",
+      "EXP-022",
+      "EXP-023"
     ],
     "known_childhood_scene_memories": 0,
     "capture_cells": 114,
-    "prompt_dimensions": 570,
-    "status": "B00_CANONICALIZED_B01_LINKED_NO_UNSUPPORTED_CHILDHOOD_SCENES",
+    "prompt_dimensions": 720,
+    "status": "B00_CANONICALIZED_B01_LINKED_CONTEXT_UNASSIGNED_NO_UNSUPPORTED_SCENES",
     "family_person_entities": 2,
     "family_evidence_records": 5,
     "family_relationship_edges": 1,
