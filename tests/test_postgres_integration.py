@@ -1930,3 +1930,80 @@ async def test_schedule_verification_routes_to_parent_partition_and_storage_budg
         assert accounting["delta_bytes"] > 0
     finally:
         await owner.close()
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(not OWNER_DSN, reason="PostgreSQL owner DSN not configured")
+async def test_normalized_intake_channels_persist_without_fabricated_informants():
+    owner = await asyncpg.connect(OWNER_DSN)
+    suffix = uuid4().hex
+    try:
+        subject_id = await owner.fetchval(
+            """
+            INSERT INTO entities(
+                entity_type,canonical_name,partition,visibility,
+                verification,source_type,mutability
+            ) VALUES ('PERSON',$1,'GROWTH','PRIVATE','UNCONFIRMED',
+                      'INTEGRATION_TEST','APPEND_ONLY')
+            RETURNING id
+            """,
+            f"intake-subject-{suffix}",
+        )
+
+        async def create_source(source_kind: str, label: str):
+            return await owner.fetchval(
+                """
+                INSERT INTO life_history_knowledge_sources(
+                    owner_entity_id,source_kind,display_name,verification,
+                    partition,visibility,mutability
+                ) VALUES ($1,$2,$3,'UNCONFIRMED','GROWTH','PRIVATE','APPEND_ONLY')
+                RETURNING id
+                """,
+                subject_id, source_kind, f"{label}-{suffix}",
+            )
+
+        async def create_acquisition(source_id, channel, perspective, holder, context):
+            return await owner.fetchval(
+                """
+                INSERT INTO life_history_memory_acquisitions(
+                    owner_entity_id,source_id,acquisition_channel,perspective,
+                    knowledge_holder,acquisition_context,verification,
+                    partition,visibility,mutability
+                ) VALUES ($1,$2,$3,$4,$5,$6,'UNCONFIRMED',
+                          'GROWTH','PRIVATE','APPEND_ONLY')
+                RETURNING id
+                """,
+                subject_id, source_id, channel, perspective, holder, context,
+            )
+
+        user_source = await create_source("OTHER_PERSON_ACCOUNT", "user-supplied account")
+        family_source = await create_source("FAMILY_ORAL_ACCOUNT", "unresolved family testimony")
+        subject_source = await create_source("SUBJECT_RECOLLECTION", "subject recollection")
+
+        user_acquisition = await create_acquisition(
+            user_source, "USER_SUPPLIED_ACCOUNT", "SECOND_HAND", "PROJECT", "PROJECT_INGESTION"
+        )
+        family_acquisition = await create_acquisition(
+            family_source, "FAMILY_TOLD", "THIRD_PARTY_REPORT", "UNKNOWN", "UNKNOWN"
+        )
+        subject_acquisition = await create_acquisition(
+            subject_source, "SELF_RECOLLECTION", "FIRST_PERSON", "SUBJECT", "SUBJECT_LEARNING"
+        )
+
+        rows = await owner.fetch(
+            """
+            SELECT acquisition_channel,knowledge_holder,acquisition_context,informant_entity_id
+            FROM life_history_memory_acquisitions
+            WHERE id = ANY($1::uuid[])
+            ORDER BY acquisition_channel
+            """,
+            [user_acquisition, family_acquisition, subject_acquisition],
+        )
+        by_channel = {row["acquisition_channel"]: row for row in rows}
+        assert by_channel["USER_SUPPLIED_ACCOUNT"]["knowledge_holder"] == "PROJECT"
+        assert by_channel["USER_SUPPLIED_ACCOUNT"]["acquisition_context"] == "PROJECT_INGESTION"
+        assert by_channel["FAMILY_TOLD"]["knowledge_holder"] == "UNKNOWN"
+        assert by_channel["FAMILY_TOLD"]["informant_entity_id"] is None
+        assert by_channel["SELF_RECOLLECTION"]["knowledge_holder"] == "SUBJECT"
+        assert by_channel["SELF_RECOLLECTION"]["acquisition_context"] == "SUBJECT_LEARNING"
+    finally:
+        await owner.close()
