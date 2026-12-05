@@ -1070,13 +1070,12 @@
       "fact_nature": "OCCASIONAL_KINSHIP_BANQUETS",
       "canonicality": "CANONICAL_SOURCE_RECORD",
       "domain": "KINSHIP_BANQUETS_AND_FAMILY_FEASTS",
-      "life_stage": "PRE_PRIMARY",
+      "life_stage": "UNKNOWN",
       "time": {
-        "precision": "AGE_RANGE",
-        "start": "2001-05-20",
-        "end": "2007-05-19",
-        "age_year_start": 0,
-        "age_year_end": 5
+        "precision": "UNKNOWN",
+        "start": null,
+        "end": null,
+        "human_time_label": "童年；具体年龄段未知，不能确认是否发生在0—5岁"
       },
       "participants": [
         "沈心沫"
@@ -1106,8 +1105,8 @@
       ],
       "verification": "USER_CONFIRMED",
       "source_ref": "conversation:2026-12-05",
-      "source_seed_ref": "seed/life_history/stages/pre_primary.json#FACT-FAMILY-BANQUETS-001",
-      "handling_rule": "保留0—5岁阶段背景或重复/偶发模式；不得拆成未经证据支持的逐年、逐日场景，不得推断未确认的参与者身份。",
+      "source_seed_ref": "seed/life_history/family_interaction_event_ledger_model.json#FAM-EVT-004",
+      "handling_rule": "只确认童年期间偶尔参加亲戚家酒席；具体年龄范围未知，不得归入0—5岁，不得拆成未经证据支持的具体场次。",
       "unresolved_details": [
         "办席亲戚的姓名和亲属关系",
         "酒席的具体原因/类型（不默认是婚礼、寿宴或其他某一种）",
@@ -1117,7 +1116,10 @@
       ],
       "summary": "沈心沫0–5岁童年期间，偶尔会到某位亲戚家吃席、参加其家举办的酒席。这是非固定日期的亲属社会活动背景；具体亲戚身份、办席原因、地点、年份、频率和沈心沫是否每次都参加尚未确认。",
       "knowledge_holder": "PROJECT",
-      "acquisition_context": "PROJECT_INGESTION"
+      "acquisition_context": "PROJECT_INGESTION",
+      "source_alias_refs": [
+        "FAM-EVT-004"
+      ]
     },
     {
       "fact_id": "FACT-FAMILY-SUMMER-VISITS-001",
@@ -1259,5 +1261,5 @@
     "上下文属性的用户确认不代表主体本人亲历回忆；仍须按knowledge_holder与acquisition_channel标记。",
     "复合背景句必须拆成最小可验证事实，避免一个锚点捆绑多个不同属性。"
   ],
-  "source_ledger_blob_sha": "ab3098e27717f0ca12562e7989f47c75ef149313"
+  "source_ledger_blob_sha": "be09abe3e798dee8aade6e9b030d83727efb245e"
 }
