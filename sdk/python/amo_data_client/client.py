@@ -128,6 +128,21 @@ class AmoDataClient:
             "POST", "/v1/knowledge/learning-logs", json=learning_log
         )
 
+    async def create_world_profile(self, **profile: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/world/profiles", json=profile)
+
+    async def create_knowledge_concept(self, **concept: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/knowledge/concepts", json=concept)
+
+    async def create_knowledge_claim(self, **claim: Any) -> dict[str, Any]:
+        return await self._request("POST", "/v1/knowledge/claims", json=claim)
+
+    async def search_knowledge(self, query: str, domain: str, *, limit: int = 12) -> dict[str, Any]:
+        return await self._request(
+            "GET", "/v1/knowledge/search",
+            params={"q": query, "domain": domain, "limit": limit},
+        )
+
     async def create_schedule(self, **schedule: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/schedules", json=schedule)
 
