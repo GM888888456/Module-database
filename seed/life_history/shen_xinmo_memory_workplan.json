@@ -127,8 +127,8 @@
         "database_migration_status": "NOT_RUN",
         "note": "已建立六个生日周年年龄段。只将2001-05-20出生事件放入0岁槽；家乡/民族/家庭结构作为未分期背景锚点，青梅竹马与共同阅读因年龄未知暂不分配。 已新增18个子领域、108个年龄×领域采集单元；每格默认UNKNOWN，并区分本人回忆、目击者讲述、家人转述和文档证据。",
         "historical_chat_audit": "已检索此前对话；只找到出生日期、出生/成长地、土家族、普通家庭、独生女等锚点，没有找到可确认的0–5岁具体事件。旧助手生成的亲属/场景候选草案已排除。",
-        "fine_grained_domains": 18,
-        "fine_grained_capture_cells": 108,
+        "fine_grained_domains": 19,
+        "fine_grained_capture_cells": 114,
         "family_context_dimensions": [
           "照料者",
           "父母互动",
