@@ -81,7 +81,11 @@
       "BUILDING",
       "PUBLIC_SPACE",
       "HOUSEHOLD_SITE",
-      "UNKNOWN_PLACE"
+      "UNKNOWN_PLACE",
+      "FAMILY_GRAVE_SITE",
+      "ANCESTRAL_GRAVE_CLUSTER",
+      "FORMER_GRAVE_SITE",
+      "PUBLIC_CEMETERY"
     ],
     "required_fields": [
       "place_entity_id",
@@ -132,7 +136,13 @@
       "SUBJECT_LIVED_IN",
       "SUBJECT_RECOGNIZES_LANDMARK",
       "SUBJECT_RECALLS_ROUTE_SEGMENT",
-      "SUBJECT_HAS_COARSE_DIRECTIONAL_KNOWLEDGE"
+      "SUBJECT_HAS_COARSE_DIRECTIONAL_KNOWLEDGE",
+      "CONTAINS_GRAVE_OF",
+      "ANCESTRAL_BRANCH_BURIAL_SITE",
+      "RELOCATED_FROM",
+      "RELOCATED_TO",
+      "KNOWN_TO_SUBJECT_BUT_NOT_VISITED",
+      "VISITED_BY_SUBJECT"
     ],
     "rules": [
       "空间邻近不等于社会关系。",
@@ -337,7 +347,11 @@
     "沈心沫是否记得某座没有名字的山、某条无名小河或溪沟的形状、方向和相对位置",
     "2001—2007年贾村及周边山川河流、田地、植被和道路的历史状态",
     "杭瑞高速德江段在2010—2013年的征地、施工、收尾和分段通车节点",
-    "当前地貌与2001—2007年童年地貌之间发生了哪些变化"
+    "当前地貌与2001—2007年童年地貌之间发生了哪些变化",
+    "沈心沫父系祖坟、爷爷一支及老祖一支的墓地分别在哪里，哪些墓位属于哪一房",
+    "沈心沫母系外公及外公兄弟姐妹各分支的墓地在哪里，是否有共同墓地或分散墓位",
+    "家族祖坟是否发生过迁坟、合葬、重修或因道路建设改变位置",
+    "沈心沫知道哪些祖坟的位置，亲自去过哪些墓地，参与过哪些祭扫事件"
   ],
   "privacy_rules": [
     "精确家庭住址、常用路线和未成年人活动地点默认RESTRICTED。",
@@ -1594,5 +1608,47 @@
       }
     ],
     "subject_memory_status": "NONE_INFERRED_FROM_PUBLIC_INFRASTRUCTURE_CHRONOLOGY"
+  },
+  "family_burial_spatial_layer": {
+    "layer_id": "FAMILY_BURIAL_AND_ANCESTRAL_GRAVE_SPACES",
+    "linked_model": "seed/life_history/family_kinship_and_burial_memory_model.json",
+    "purpose": "将父系祖坟、母系近亲墓地、各房支墓位和迁坟前旧址作为独立地理实体管理，并与亲属图谱的墓主及家族分支关联。",
+    "entity_types": [
+      "FAMILY_GRAVE_SITE",
+      "ANCESTRAL_GRAVE_CLUSTER",
+      "FORMER_GRAVE_SITE",
+      "PUBLIC_CEMETERY"
+    ],
+    "required_attributes": [
+      "grave_site_id",
+      "lineage_side",
+      "associated_family_branch_ref",
+      "deceased_person_refs",
+      "relative_location_description",
+      "geometry_type",
+      "geometry",
+      "valid_time",
+      "relocation_history",
+      "source_refs",
+      "subject_knows_location",
+      "subject_has_visited",
+      "privacy_level",
+      "verification_status"
+    ],
+    "rules": [
+      "祖坟与墓主身份必须通过亲属关系证据关联；同姓或同村不能作为唯一依据。",
+      "一处祖坟群可包含多座墓，墓位之间的房支关系分别记录。",
+      "旧坟址与迁移后的新坟址分别建实体，并用RELOCATED_FROM/RELOCATED_TO连接。",
+      "先允许以山坡、山脚、田地上方、沟对面等模糊方位记录，不要求精确坐标。",
+      "知道位置、听说过位置、亲自到访、参与祭扫分别记录，不能互相替代。",
+      "墓地精确坐标和路线默认RESTRICTED，不进入普通LLM上下文或公开地图输出。",
+      "没有用户或可靠来源提供的墓地资料时，保持空集合，不从地形图推断祖坟。"
+    ],
+    "current_status": {
+      "known_family_grave_sites": 0,
+      "verified_grave_geometries": 0,
+      "confirmed_subject_grave_visits": 0,
+      "status": "MODEL_DEFINED_NO_GRAVE_LOCATION_FACTS"
+    }
   }
 }
