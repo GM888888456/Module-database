@@ -296,3 +296,40 @@ async def test_sdk_imports_and_searches_local_documents_without_remote_retrieval
     assert found["retrieval"] == "LOCAL_POSTGRES_FTS_TRIGRAM"
     assert found["remote_fetches"] == 0
     assert len(requests) == 2
+
+
+
+@pytest.mark.asyncio
+async def test_sdk_reads_local_document_chunks_and_creates_local_synonyms():
+    requests = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        if request.method == "GET":
+            assert request.url.path == "/v1/knowledge/local-documents/doc-7/chunks"
+            assert request.url.params["offset"] == "10"
+            assert request.url.params["limit"] == "20"
+            return httpx.Response(200, json={"items": [{"page_start": 4}], "total": 30, "llm_calls": 0})
+        assert request.method == "POST"
+        assert request.url.path == "/v1/knowledge/local-terms"
+        assert b'"canonical_term":"长江"' in request.content
+        assert b'"alias_term":"扬子江"' in request.content
+        return httpx.Response(201, json={"id": "term-1", "llm_calls": 0, "remote_fetches": 0})
+
+    async with AmoDataClient(
+        "http://127.0.0.1:8090",
+        "local-secret",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        chunks = await client.get_local_document_chunks("doc-7", offset=10, limit=20)
+        term = await client.create_local_knowledge_term(
+            domain="world.geography",
+            canonical_term="长江",
+            alias_term="扬子江",
+            source_ref="local://verified-glossary/yangtze",
+            visibility="PRIVATE",
+        )
+
+    assert chunks["items"][0]["page_start"] == 4
+    assert term["llm_calls"] == 0
+    assert len(requests) == 2
