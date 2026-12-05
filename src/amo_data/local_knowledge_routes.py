@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from pathlib import PurePath
 from typing import Annotated, Any
 
@@ -18,6 +19,7 @@ router = APIRouter(prefix="/v1/knowledge", tags=["local-knowledge-corpus"])
 @router.post("/local-documents", status_code=201)
 async def import_local_document(
     request: Request,
+    principal: Annotated[Principal, Depends(require_scope("data:write:knowledge"))],
     domain: str = Query(min_length=1, max_length=100),
     title: str = Query(min_length=1, max_length=500),
     file_name: str = Query(min_length=1, max_length=255),
@@ -25,7 +27,6 @@ async def import_local_document(
     language_code: str | None = Query(default=None, max_length=20),
     jurisdiction: str | None = Query(default=None, max_length=100),
     edition: str | None = Query(default=None, max_length=200),
-    principal: Annotated[Principal, Depends(require_scope("data:write:knowledge"))] = None,
 ) -> dict[str, Any]:
     """Import a file into this self-hosted database; no remote fetch or LLM is called."""
     require_domain_scope(principal, "write", domain)
@@ -85,9 +86,9 @@ async def import_local_document(
                 RETURNING id
                 """,
                 domain, title, language_code, jurisdiction,
-                __import__("json").dumps({"edition": edition} if edition else {}),
+                json.dumps({"edition": edition} if edition else {}),
                 extracted.sha256, source_ref, visibility,
-                __import__("json").dumps({
+                json.dumps({
                     "file_name": safe_name,
                     "media_type": media_type,
                     "parser": extracted.parser_name,
@@ -146,9 +147,9 @@ async def import_local_document(
 
 @router.get("/local-search")
 async def search_local_documents(
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
     q: str = Query(min_length=1, max_length=300),
     domain: str = Query(min_length=1, max_length=100),
-    principal: Annotated[Principal, Depends(require_scope("data:read"))] = None,
     limit: int = Query(default=8, ge=1, le=30),
 ) -> dict[str, Any]:
     """Deterministic PostgreSQL FTS/trigram search over locally imported documents."""
