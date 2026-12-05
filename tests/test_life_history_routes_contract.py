@@ -71,3 +71,81 @@ def test_daily_activity_stream_returns_all_threads_advanced_by_shared_activity()
     assert "'relation_role', bridge.relation_role" in routes
     assert "'contribution', bridge.contribution" in routes
     assert "'resulting_status', bridge.resulting_status" in routes
+
+def test_evidence_intake_api_is_registered_and_preserves_source_acquisition_links():
+    main = (ROOT / "src/amo_data/main.py").read_text(encoding="utf-8")
+    route = (ROOT / "src/amo_data/life_history_evidence_routes.py").read_text(encoding="utf-8")
+    assert "app.include_router(life_history_evidence_router)" in main
+    assert '@router.post("/intake")' in route
+    assert 'require_scope("data:write:timeline")' in route
+    assert 'require_domain_scope(principal, "write", "life_history")' in route
+    assert "life_history_knowledge_sources" in route
+    assert "life_history_memory_acquisitions" in route
+    assert "life_history_event_source_links" in route
+    assert "life_history_fact_source_links" in route
+    assert "pg_advisory_xact_lock" in route
+    assert "source_ref_payload_mismatch" in route
+    assert "acquisition_payload_mismatch" in route
+    assert "life_history_confirmation_scope_required" in route
+
+
+def test_evidence_intake_schema_rejects_ambiguous_knowledge_and_link_targets():
+    import pytest
+    from pydantic import ValidationError
+    from uuid import uuid4
+    from amo_data.life_history_evidence_routes import LifeHistoryEvidenceIntakeRequest
+
+    base = {
+        "owner_entity_id": uuid4(),
+        "event_id": uuid4(),
+        "source_ref": "conversation:2026-12-05",
+        "source_kind": "CHAT",
+        "display_name": "User-provided conversation account",
+        "acquisition_channel": "USER_SUPPLIED_ACCOUNT",
+        "perspective": "SECOND_HAND",
+        "knowledge_holder": "PROJECT",
+        "acquisition_context": "PROJECT_INGESTION",
+    }
+    valid = LifeHistoryEvidenceIntakeRequest(**base)
+    assert valid.knowledge_holder == "PROJECT"
+
+    with pytest.raises(ValidationError, match="exactly_one_event_id_or_fact_id_required"):
+        LifeHistoryEvidenceIntakeRequest(**{**base, "fact_id": uuid4()})
+
+    with pytest.raises(ValidationError, match="knowledge_holder_acquisition_context_mismatch"):
+        LifeHistoryEvidenceIntakeRequest(**{
+            **base, "knowledge_holder": "SUBJECT", "acquisition_context": "PROJECT_INGESTION"
+        })
+
+    with pytest.raises(ValidationError, match="legacy_told_by_person_requires_informant_entity"):
+        LifeHistoryEvidenceIntakeRequest(**{
+            **base, "acquisition_channel": "TOLD_BY_PERSON"
+        })
+
+    family = LifeHistoryEvidenceIntakeRequest(**{
+        **base, "acquisition_channel": "FAMILY_TOLD", "perspective": "THIRD_PARTY_REPORT",
+        "knowledge_holder": "UNKNOWN", "acquisition_context": "UNKNOWN",
+    })
+    assert family.informant_entity_id is None
+
+
+def test_evidence_intake_rejects_naive_timestamps_and_unresolved_subject_claims():
+    import pytest
+    from pydantic import ValidationError
+    from uuid import uuid4
+    from amo_data.life_history_evidence_routes import LifeHistoryEvidenceIntakeRequest
+
+    base = {
+        "owner_entity_id": uuid4(), "fact_id": uuid4(),
+        "source_ref": "archive:item:1", "source_kind": "BOOK",
+        "display_name": "Historical source", "acquisition_channel": "READING",
+        "perspective": "DOCUMENTARY", "knowledge_holder": "UNKNOWN",
+        "acquisition_context": "UNKNOWN",
+    }
+    with pytest.raises(ValidationError, match="timezone offsets"):
+        LifeHistoryEvidenceIntakeRequest(**{**base, "learned_at": "2026-12-05T10:00:00"})
+    with pytest.raises(ValidationError, match="subject_knowledge_requires_first_person"):
+        LifeHistoryEvidenceIntakeRequest(**{
+            **base, "knowledge_holder": "SUBJECT", "acquisition_context": "SUBJECT_LEARNING",
+            "perspective": "THIRD_PARTY_REPORT",
+        })
