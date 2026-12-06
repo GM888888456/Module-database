@@ -75,14 +75,17 @@ __all__ = [
     "Episode",
     "EpisodeDetail",
     "EpisodeSourceTrace",
+    "IdempotentPersist",
     "StageRecord",
     "build_stage",
     "detail_is_firsthand",
     "enforce_epistemic_status",
     "episode_conflicts",
+    "episode_request_hash",
     "fetch_episode_sources",
     "parse_timestamp",
     "persist_episode",
+    "persist_episode_idempotent",
     "record_episode",
     "render_episode",
     "trace_episode_sources",
@@ -1277,6 +1280,134 @@ async def persist_episode(conn, episode: Episode, *, owner_entity_id: str | None
     return str(record["id"])
 
 
+def episode_request_hash(payload: Mapping[str, Any]) -> str:
+    """幂等载荷哈希（与 write_routes 的 request_hash 同语义）。
+
+    规范化 JSON（sort_keys + 紧凑分隔符）后 sha256；``dedup_key`` /
+    ``idempotency_key`` 本身不参与哈希——同一 dedup_key 配不同内容应判
+    ``idempotency_key_payload_mismatch``（409），而不是静默复用旧行。
+    """
+    material = {
+        key: value
+        for key, value in dict(payload).items()
+        if key not in {"dedup_key", "idempotency_key"}
+    }
+    canonical = json.dumps(
+        material, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+@dataclass(frozen=True)
+class IdempotentPersist:
+    """幂等持久化结果：created=False 表示命中既有行（未新增）。"""
+
+    memory_item_id: str | None
+    created: bool
+    existing_request_hash: str | None = None
+
+
+_INSERT_IDEMPOTENT_SQL = """
+INSERT INTO memory_items (
+    owner_entity_id, memory_type, domain, title, summary, content,
+    event_precision, event_start, event_end, clarity, importance,
+    emotional_context, partition, visibility, verification, confidence,
+    source_type, source_ref, epistemic_status, conflict_group, recorded_at,
+    idempotency_key, request_hash
+) VALUES (
+    $1, $2, $3, $4, $5, $6,
+    $7, $8::timestamptz, $9::timestamptz, $10, $11,
+    $12::jsonb, $13, $14, $15, $16,
+    $17, $18, $19, $20,
+    COALESCE($21::timestamptz, now()),
+    $22, $23
+)
+ON CONFLICT (owner_entity_id, idempotency_key)
+    WHERE idempotency_key IS NOT NULL
+DO NOTHING
+RETURNING id
+"""
+
+_SELECT_IDEMPOTENT_SQL = """
+SELECT id, request_hash
+FROM memory_items
+WHERE owner_entity_id = $1 AND idempotency_key = $2
+"""
+
+
+async def persist_episode_idempotent(
+    conn,
+    episode: Episode,
+    *,
+    owner_entity_id: str | None = None,
+    idempotency_key: str,
+    request_hash: str | None = None,
+) -> IdempotentPersist:
+    """按 idempotency_key 幂等写入经历行（011 的部分唯一索引语义）。
+
+    流程与 write_routes.create_memory 一致：先查既有行（命中即返回
+    ``created=False`` + 既有 request_hash，由调用方做 409 判定）；未命中
+    则 INSERT ... ON CONFLICT DO NOTHING；并发冲突（RETURNING 空）再查
+    一次。只 INSERT，绝不 UPDATE/DELETE 既有行。
+    """
+    owner = _parse_uuid(owner_entity_id or episode.owner_entity_id)
+    if owner is None:
+        raise ValueError(
+            "persist_episode_idempotent requires an owner_entity_id (uuid)"
+        )
+    if not str(idempotency_key or "").strip():
+        raise ValueError("persist_episode_idempotent requires a non-empty idempotency_key")
+
+    existing = await conn.fetchrow(_SELECT_IDEMPOTENT_SQL, owner, str(idempotency_key))
+    if existing is not None:
+        return IdempotentPersist(
+            memory_item_id=str(existing["id"]),
+            created=False,
+            existing_request_hash=existing["request_hash"],
+        )
+
+    row = episode.to_memory_item_row()
+    recorded = parse_timestamp(row["recorded_at"])
+    params = (
+        owner,
+        row["memory_type"],
+        row["domain"],
+        row["title"],
+        row["summary"],
+        row["content"],
+        row["event_precision"],
+        row["event_start"],
+        row["event_end"],
+        row["clarity"],
+        row["importance"],
+        row["emotional_context"],
+        row["partition"],
+        row["visibility"],
+        row["verification"],
+        row["confidence"],
+        row["source_type"],
+        row["source_ref"],
+        row["epistemic_status"],
+        row["conflict_group"],
+        _iso(recorded) if recorded else None,
+        str(idempotency_key),
+        request_hash,
+    )
+    record = await conn.fetchrow(_INSERT_IDEMPOTENT_SQL, *params)
+    if record is not None:
+        return IdempotentPersist(memory_item_id=str(record["id"]), created=True)
+
+    # 并发冲突：另一请求已用同一 key 写入。
+    raced = await conn.fetchrow(_SELECT_IDEMPOTENT_SQL, owner, str(idempotency_key))
+    if raced is None:
+        raise RuntimeError("persist_episode_idempotent: conflict but no existing row found")
+    return IdempotentPersist(
+        memory_item_id=str(raced["id"]),
+        created=False,
+        existing_request_hash=raced["request_hash"],
+    )
+
+
 async def fetch_episode_sources(conn, episode: Episode) -> EpisodeSourceTrace:
     """按证据指针取回原始行（回溯原文）；缺失即 broken_links（§6 事故）。
 
@@ -1319,17 +1450,24 @@ async def fetch_episode_sources(conn, episode: Episode) -> EpisodeSourceTrace:
 GAPS: list[str] = [
     "无专用 episodes/episode_stages 表：阶段链与细节序列化在 memory_items.source_ref "
     "jsonb 中，无法按阶段/aspect 做 SQL 级查询；需要新迁移才能支持阶段级检索。",
-    "检索侧（memory_retrieval）尚未按 epistemic_status 过滤 EPISODE_RECORD 行："
-    "INFERRED/UNKNOWN 细节可能进入证据包而不被隔离，需要接线（本模块已提供 "
-    "unreliable_details/is_firsthand 供其调用）。",
+    "检索侧已接：record 会镜像 retrieval_documents（source_type='EPISODE'，含 "
+    "zh_tokens），/v1/memory/retrieve 与 /v1/episodic/retrieve 均可召回；但证据包"
+    "仍不按 epistemic_status 过滤/加权 INFERRED 细节（unreliable_details/is_firsthand "
+    "已备好，待检索侧接线），镜像 zh_tokens 依赖 jieba 可用（缺失时仅 search_vector，"
+    "可由 backfill_zh_tokens 后补）。",
+    "向量召回依赖 retrieval_documents.embedding 列与本地语义编码器：两者任一缺失时 "
+    "/v1/episodic/retrieve 自动降级为 FTS 单路（响应 vector.status 标注原因），"
+    "embedding 由异步任务生成，新经历写入后非即时可向量召回。",
     "时间消耗仅支持秒级与显式时间戳；模糊耗时（『大概一小时』）只能以 "
     "duration aspect 细节（INFERRED/uncertain）表达，无法参与计算。",
     "矛盾裁决仍走 Agent5 人工确认流程：本模块只做并存标注（conflict_group），"
     "不自动选择哪个取值胜出。",
     "persist_episode 依赖 054 迁移列（epistemic_status/conflict_group）；"
+    "persist_episode_idempotent 另依赖 011 迁移列（idempotency_key/request_hash）；"
     "未迁移的库上 INSERT 会显式失败（有意的 schema 契约）。",
     "fetch_episode_sources 只覆盖 TRACEABLE_SOURCE_TABLES（memory_items/"
     "timeline_events）；指向对话原文/文档的指针暂不可回溯，需扩展白名单。",
-    "episode_id 为应用层字符串（ep-<hex>），持久化后 memory_items 行 id 是另一 "
-    "uuid；to_fragment 的 source_id 需调用方在持久化后替换为行 id。",
+    "episode_id 为应用层字符串（ep-<hex>；有 dedup_key 时为确定性派生），持久化后 "
+    "memory_items 行 id 是另一 uuid；to_fragment 的 source_id 需调用方在持久化后"
+    "替换为行 id。",
 ]

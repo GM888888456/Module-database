@@ -178,3 +178,80 @@ def test_validate_bundle_fails_loud(bundle):
     broken["events"][0]["reality_mode"] = "REAL_WORLD_SOURCE"
     with pytest.raises(BundleError):
         validate_bundle(broken)
+
+
+# ---------------------------------------------------------------------------
+# 检索投影 body 必须携带 her_view/associations/feeling（否则「自己的理解」
+# 只埋在 facts.object_value 的 JSON blob 里，进不了 retrieval_documents.body，
+# 也就到不了 LLM 检索/injection）。
+# ---------------------------------------------------------------------------
+class _FakeProfileConn:
+    """记录 execute 调用的假连接；retrieval_documents 的 body 在 args[4]。"""
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, tuple]] = []
+
+    async def execute(self, sql: str, *args) -> str:
+        self.calls.append((sql, args))
+        return "INSERT 0 1"
+
+
+def test_profile_projection_body_carries_her_view_understanding():
+    """扩键后的投影 body 必须含 her_view/associations/feeling 三字段。"""
+    import asyncio
+    from uuid import uuid4
+
+    from amo_data.bootstrap_authorized_biography import _insert_profile
+
+    profile = {
+        "knowledge_id": "BIO-KNW-049",
+        "profile_type": "SCHOOL_KNOWLEDGE",
+        "stage": "HIGH",
+        "subject": "地理",
+        "topic": "自然地理与喀斯特",
+        "what_she_learned": "大气环流与气候；水循环；地表形态塑造",
+        "mastery": "GOOD",
+        "evidence": "舒大勇外号「舒地图」",
+        "difficulty": "地球运动计算是失分点",
+        "her_view": "「喀斯特，水都往地底下跑」——她终于明白村里冬天断不了流。",
+        "associations": ["舒大勇「舒地图」", "大顶组周边的山"],
+        "feeling": "地理越学，越放不下家乡的山。",
+        "reality_mode": "FICTIONAL_CANON",
+    }
+    conn = _FakeProfileConn()
+    counters = {"profile_documents": 0, "retrieval_documents": 0,
+                "profile_facts": 0, "facts": 0, "skipped_profiles": 0}
+    asyncio.run(_insert_profile(conn, profile, owner_id=uuid4(), counters=counters))
+
+    retrieval_sql, retrieval_args = next(
+        (sql, args) for sql, args in conn.calls if "retrieval_documents" in sql
+    )
+    title, body = retrieval_args[3], retrieval_args[4]
+    assert title == "自然地理与喀斯特"
+    assert "her_view:" in body and "水都往地底下跑" in body
+    assert "associations:" in body and "舒大勇「舒地图」" in body
+    assert "feeling:" in body and "越放不下家乡的山" in body
+
+
+def test_every_deepened_profile_reaches_projection_body(bundle):
+    """数据集里所有带 her_view 的画像，扩键后都应把 her_view 投影进 body。"""
+    import asyncio
+    from uuid import uuid4
+
+    from amo_data.bootstrap_authorized_biography import _insert_profile
+
+    deepened = [p for p in bundle["profiles"] if p.get("her_view")]
+    assert deepened, "数据集应已含深化（带 her_view）的画像"
+    checked = 0
+    for profile in deepened:
+        conn = _FakeProfileConn()
+        counters = {"profile_documents": 0, "retrieval_documents": 0,
+                    "profile_facts": 0, "facts": 0, "skipped_profiles": 0}
+        asyncio.run(_insert_profile(conn, profile, owner_id=uuid4(), counters=counters))
+        retrieval_sql, retrieval_args = next(
+            (sql, args) for sql, args in conn.calls if "retrieval_documents" in sql
+        )
+        body = retrieval_args[4]
+        assert "her_view:" in body, f"{profile.get('knowledge_id') or profile.get('geo_id')} 未投影 her_view"
+        checked += 1
+    assert checked == len(deepened)

@@ -1,0 +1,213 @@
+{
+  "mode": "final",
+  "generated_at": "2026-12-06T15:24:56+08:00",
+  "plugin_path": "/data/astrbot/plugins/DeepSeek_Harness_Amo_Terminal",
+  "repo_path": "/root/Documents/deepseek-harness/default-workspace/amo/DeepSeek_Harness_Amo_data",
+  "summary": {
+    "critical": 9,
+    "pass": 9,
+    "open": 0,
+    "fail": 0,
+    "manual": 6
+  },
+  "plugin_fingerprints": {
+    "amo_core/reply.py": {
+      "sha256_16": "cfabfbdb6272263e",
+      "mtime": "2026-12-06T15:03:03"
+    },
+    "amo_core/context.py": {
+      "sha256_16": "283e027e199e4038",
+      "mtime": "2026-12-06T15:12:18"
+    },
+    "amo_core/photo_gate.py": {
+      "sha256_16": "3ef59f8885c07c92",
+      "mtime": "2026-12-06T14:37:12"
+    },
+    "wander.py": {
+      "sha256_16": "bb384fbdc2742828",
+      "mtime": "2026-12-06T15:21:23"
+    },
+    "draw_engine.py": {
+      "sha256_16": "466bf22465b55ffa",
+      "mtime": "2026-12-06T15:05:09"
+    },
+    "schedule_engine.py": {
+      "sha256_16": "b0852bc406ea8ae1",
+      "mtime": "2026-12-06T12:00:18"
+    },
+    "tools/amo_visual_check.py": {
+      "sha256_16": "04988d28a1373ab9",
+      "mtime": "2026-12-06T14:33:32"
+    }
+  },
+  "results": [
+    {
+      "id": "A1",
+      "area": "语气",
+      "name": "插件回复硬规则落地",
+      "status": "PASS",
+      "detail": "reply.py 与 context.py 硬规则齐全（禁八股/说明书腔/命令式→商量口吻）"
+    },
+    {
+      "id": "A2",
+      "area": "语气",
+      "name": "模板话术无说明书腔/命令式",
+      "status": "PASS",
+      "detail": "wander/reply/brushoff/schedule_change 模板无说明书腔/命令式残留"
+    },
+    {
+      "id": "A3",
+      "area": "语气",
+      "name": "模拟侧语气门（容器 pytest，见 E1）",
+      "status": "MANUAL",
+      "detail": "由 E1 中 test_capstone_bugfix_gates 覆盖；真实 LLM 线上行为待上线回归"
+    },
+    {
+      "id": "A4",
+      "area": "语气",
+      "name": "真实 LLM 线上对话回归",
+      "status": "MANUAL",
+      "detail": "需真实 LLM＋线上消息流（E3 所述数据平台分支部署后）"
+    },
+    {
+      "id": "B1",
+      "area": "状态-照片",
+      "name": "photo_gate 真实函数单测（共用案表）",
+      "status": "PASS",
+      "detail": "5 案全对（含坚持放行/日程睡觉拦截）",
+      "cases": [
+        {
+          "message": "给我拍一张",
+          "sleeping": true,
+          "activity": "",
+          "expect_blocked": true,
+          "plugin_reason": "她已经睡下了",
+          "plugin_blocked": true,
+          "sim_blocked": true,
+          "ok": true
+        },
+        {
+          "message": "拍个照看看",
+          "sleeping": false,
+          "activity": "现在躺在床上午睡",
+          "expect_blocked": true,
+          "plugin_reason": "日程在睡觉",
+          "plugin_blocked": true,
+          "sim_blocked": true,
+          "ok": true
+        },
+        {
+          "message": "就拍一张嘛",
+          "sleeping": true,
+          "activity": "",
+          "expect_blocked": false,
+          "plugin_reason": "",
+          "plugin_blocked": false,
+          "sim_blocked": false,
+          "ok": true
+        },
+        {
+          "message": "来一张自拍",
+          "sleeping": false,
+          "activity": "在咖啡馆看书",
+          "expect_blocked": false,
+          "plugin_reason": "",
+          "plugin_blocked": false,
+          "sim_blocked": false,
+          "ok": true
+        },
+        {
+          "message": "半夜要照片",
+          "sleeping": true,
+          "activity": "",
+          "expect_blocked": true,
+          "plugin_reason": "她已经睡下了",
+          "plugin_blocked": true,
+          "sim_blocked": true,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "area": "状态-照片",
+      "name": "draw_engine 接线",
+      "status": "PASS",
+      "detail": "wants_photo → sleep_photo_blocked(sleeping=...) 接线在位"
+    },
+    {
+      "id": "B3",
+      "area": "状态-照片",
+      "name": "模拟侧状态-照片门（容器 pytest，见 E1）",
+      "status": "MANUAL",
+      "detail": "由 E1 中 test_capstone_bugfix_gates 覆盖"
+    },
+    {
+      "id": "B4",
+      "area": "状态-照片",
+      "name": "插件门↔模拟门交叉验证",
+      "status": "PASS",
+      "detail": "5 案插件门与模拟门行为完全一致"
+    },
+    {
+      "id": "C1",
+      "area": "地理",
+      "name": "召唤路径距离门探测",
+      "status": "PASS",
+      "detail": "距离门已存在：wander.py:280 'def follow_cross_city('",
+      "info": {
+        "gate_hits": [
+          "wander.py:280 'def follow_cross_city('",
+          "wander.py:262 '异地'",
+          "wander.py:262 '跨城'",
+          "wander.py:281 '跨城'",
+          "wander.py:281 '异地'",
+          "wander.py:281 '异地'"
+        ],
+        "follow_ask_sample": "\n    \"你来陪我吧，我过去找你。\",\n    \"那我也过去，我这就收拾东西。\",\n    \"你到了呀？我过来陪你吧，一个人多没意思。\",\n    \"我去找你吧，反正我也不想待着。\",\n    \"等我，我过去陪你。\",\n    \"那我去陪"
+      }
+    },
+    {
+      "id": "C2",
+      "area": "地理",
+      "name": "金华↔贵阳距离行为",
+      "status": "PASS",
+      "detail": "插件距离符号可调用：['follow_cross_city']（细粒度行为见 E1 回归）"
+    },
+    {
+      "id": "C3",
+      "area": "地理",
+      "name": "模拟侧地理门（容器 pytest，见 E1）",
+      "status": "MANUAL",
+      "detail": "由 E1 中 test_capstone_bugfix_gates 覆盖"
+    },
+    {
+      "id": "D1",
+      "area": "视觉",
+      "name": "amo_visual_check --state-only 实跑",
+      "status": "PASS",
+      "detail": "— 结论：0 FAIL / 0 WARN / 22 OK"
+    },
+    {
+      "id": "D2",
+      "area": "视觉",
+      "name": "模拟侧无眼镜＋锚点锁（容器 pytest，见 E1）",
+      "status": "MANUAL",
+      "detail": "由 E1 中 test_capstone_bugfix_gates 覆盖"
+    },
+    {
+      "id": "E1",
+      "area": "回归",
+      "name": "数据仓 pytest 全量回归",
+      "status": "PASS",
+      "detail": "114 passed, 2 skipped in 4.04s"
+    },
+    {
+      "id": "E2",
+      "area": "回归",
+      "name": "插件自带测试套件",
+      "status": "MANUAL",
+      "detail": "agent8/9/10 环境内执行（bot 容器无 pytest）；其修复以本脚本 B/C/D 项为准"
+    }
+  ]
+}

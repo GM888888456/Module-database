@@ -324,3 +324,126 @@ async def test_write_candidate_sensitivity_and_epistemic_mapping():
     assert insert_args[7] == "INFERRED"
     assert insert_args[10] == "INFERRED"
     assert insert_args[11] == "RESTRICTED"
+
+
+# ---------------------------------------------------------------------------
+# drain 稳健性：溯源增强 + 崩溃恢复后重放的幂等
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_writer_source_ref_prefers_event_id():
+    conn = FakeConnection({
+        "SELECT id FROM memory_items": None,
+        "INSERT INTO memory_items": {"id": "mem-9"},
+    })
+    candidate = make_candidate(source={"event_id": "eid-1", "dedup_key": "dk-1"})
+    await mlj.write_candidate_to_memory(conn, candidate)
+    insert_args = next(
+        args for sql, args in conn.queries if "INSERT INTO memory_items" in sql
+    )
+    # 溯源优先事件行 id（可直查 memory_events），退才是 dedup_key
+    assert insert_args[9] == "memory_event:eid-1"
+
+
+@pytest.mark.asyncio
+async def test_process_claimed_event_enriches_event_id_binding():
+    event = claimed_event({"text": "决定采用方案A"}, dedup_key="conv:77")
+    captured: list[MemoryCandidate] = []
+
+    async def writer(candidate):
+        captured.append(candidate)
+        return "mem-1"
+
+    bridge = EventBridge()
+    await bridge.process_claimed_event(event, writer=writer, conn=FakeConnection())
+    assert captured
+    assert captured[0].source["event_id"] == str(event.id)
+    assert captured[0].source["dedup_key"] == "conv:77"
+
+
+@pytest.mark.asyncio
+async def test_crash_recover_redrain_idempotent(monkeypatch):
+    """崩溃（running 租约过期）→ recover → retry → 重放：内容已写过则不重复入库。"""
+    eid = uuid4()
+
+    # 阶段 1：recover 把租约过期的 running 事件打回 retry
+    recover_conn = FakeConnection({
+        "lease_until IS NULL OR lease_until < now()": [
+            {"id": eid, "attempts": 1, "max_attempts": 5},
+        ],
+        "SELECT task_state, attempts, max_attempts": {
+            "task_state": "running", "attempts": 1, "max_attempts": 5,
+        },
+        "UPDATE memory_events SET task_state = $2": {"task_state": "retry"},
+    })
+
+    @asynccontextmanager
+    async def recover_factory():
+        yield recover_conn
+
+    recovered = await MemoryEventIngestor(connection_factory=recover_factory) \
+        .recover_stale_events()
+    assert recovered == 1
+    recover_updates = [
+        args for sql, args in recover_conn.queries if sql.startswith("UPDATE")
+    ]
+    assert recover_updates[0][1] == "retry"
+
+    # 阶段 2：重放 drain——writer 按 content_hash 去重返回 None（崩溃前已写入）
+    drain_conn = FakeConnection({
+        "FOR UPDATE SKIP LOCKED": None,  # 先占位，下面替换为有状态的
+    })
+    claim_state = {"left": 1}
+
+    def claim_responder(sql, args):
+        if claim_state["left"] > 0:
+            claim_state["left"] -= 1
+            return {"id": eid}
+        return None
+
+    drain_conn.script["FOR UPDATE SKIP LOCKED"] = claim_responder
+    drain_conn.script["attempts = attempts + 1"] = {
+        "id": eid, "event_type": "ConversationTurn", "source": "conversation",
+        "dedup_key": "crash:1", "payload": {"text": "决定采用方案A"},
+        "owner_entity_id": None, "entity_ids": [],
+        "attempts": 2, "max_attempts": 5,
+    }
+    drain_conn.script["SELECT task_state, attempts, max_attempts"] = {
+        "task_state": "running", "attempts": 2, "max_attempts": 5,
+    }
+    drain_conn.script["UPDATE memory_events SET task_state = $2"] = {
+        "task_state": "succeeded",
+    }
+
+    import amo_data.event_bridge as eb_module
+
+    class _StubDatabase:
+        @staticmethod
+        @asynccontextmanager
+        async def connection():
+            yield drain_conn
+
+    monkeypatch.setattr(eb_module, "database", _StubDatabase())
+
+    @asynccontextmanager
+    async def drain_factory():
+        yield drain_conn
+
+    ingestor = MemoryEventIngestor(connection_factory=drain_factory)
+
+    async def dedup_writer(candidate):
+        return None  # content_hash 已存在于 memory_items：不重复写
+
+    stats = await mlj.drain_memory_events(
+        batch_size=5, writer=dedup_writer, ingestor=ingestor
+    )
+    assert stats == {
+        "processed": 1, "allowed": 1, "held": 0, "rejected": 0, "errored": 0,
+    }
+    audits = audit_rows(drain_conn)
+    # 无 CREATE/MEMORY 重复写入审计；只有「门通过但未写入」（去重）审计留痕
+    assert not any(a[1] == "CREATE" for a in audits)
+    assert any(
+        a[1] == "MEMORY_CANDIDATE" and a[4] == "ALLOW" for a in audits
+    )

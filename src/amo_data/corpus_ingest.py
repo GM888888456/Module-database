@@ -32,6 +32,7 @@ import csv
 import hashlib
 import json
 import os
+import unicodedata
 import uuid
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
@@ -185,7 +186,7 @@ class PlannedAction:
     """规划期为单个清单行决定的动作。"""
 
     row: ManifestRow
-    action: str  # insert | skip_duplicate | skip_checkpoint | skip_not_ingestible | skip_missing_body
+    action: str  # insert | skip_duplicate | skip_checkpoint | skip_not_ingestible | skip_missing_body | skip_binary
     reason: str = ""
     record: IngestRecord | None = None
 
@@ -400,6 +401,35 @@ class ExistingHashes:
     normalized: frozenset[str] = frozenset()
 
 
+#: U+FFFD 替换符占比阈值：二进制文件（图片/PDF 等）经 errors='replace' 解码为文本后
+#: 含高密度替换符；正常文本近乎为 0。实测语料中二进制图标 ratio≥0.35、正常 RFC≤0.002，
+#: 0.10 阈值 cleanly 分隔（留 ~10x 余量），避免误伤含少量替换符的正常文档。
+BINARY_REPLACEMENT_RATIO = 0.10
+#: 控制字符（除 \t \n \r）占比阈值，作为二进制/乱码的次要信号。
+BINARY_CONTROL_RATIO = 0.05
+
+
+def is_binary_content(text: str) -> bool:
+    """检测“被当作文本解码的二进制/乱码”内容（入库前过滤，保证文本语料纯净）。
+
+    信号（任一命中即判为二进制）：
+      * U+FFFD 替换符占比 ≥ ``BINARY_REPLACEMENT_RATIO``（二进制经 errors='replace'
+        解码的典型特征；PNG 等图片文件即属此类）；
+      * 控制字符（除制表/换行/回车）占比 ≥ ``BINARY_CONTROL_RATIO``。
+    正常人类文本两者都接近 0，不会误判。
+    """
+    if not text:
+        return False
+    n = len(text)
+    if text.count("\ufffd") >= n * BINARY_REPLACEMENT_RATIO:
+        return True
+    ctrl = sum(
+        1 for ch in text
+        if ch not in ("\t", "\n", "\r") and unicodedata.category(ch) == "Cc"
+    )
+    return ctrl >= n * BINARY_CONTROL_RATIO
+
+
 def plan_ingest(
     rows: Iterable[ManifestRow],
     *,
@@ -434,6 +464,9 @@ def plan_ingest(
         body = body_resolver(row) if body_resolver is not None else None
         if not body or not body.strip():
             plan.append(PlannedAction(row=row, action="skip_missing_body", reason="body_unresolved"))
+            continue
+        if is_binary_content(body):
+            plan.append(PlannedAction(row=row, action="skip_binary", reason="binary_content"))
             continue
         record = build_ingest_record(row, body)
         plan.append(PlannedAction(row=row, action="insert", reason="new", record=record))
@@ -636,6 +669,7 @@ class IngestSummary:
     skipped_checkpoint: int = 0
     skipped_not_ingestible: int = 0
     skipped_missing_body: int = 0
+    skipped_binary: int = 0
     capacity_blocked: bool = False
     errors: list[str] = field(default_factory=list)
 
@@ -647,6 +681,7 @@ class IngestSummary:
             "skipped_checkpoint": self.skipped_checkpoint,
             "skipped_not_ingestible": self.skipped_not_ingestible,
             "skipped_missing_body": self.skipped_missing_body,
+            "skipped_binary": self.skipped_binary,
             "capacity_blocked": self.capacity_blocked,
             "errors": self.errors[:20],
             "error_count": len(self.errors),
@@ -691,6 +726,8 @@ async def run_ingest(
         elif action.action == "skip_missing_body":
             summary.skipped_missing_body += 1
             summary.errors.append(f"missing_body:{action.row.document_id}")
+        elif action.action == "skip_binary":
+            summary.skipped_binary += 1
         elif action.action == "insert" and action.record is not None:
             if dry_run:
                 summary.inserted += 1

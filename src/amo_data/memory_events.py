@@ -88,6 +88,11 @@ EVENT_TYPES: frozenset[str] = frozenset({
     "FileChanged",
     "AgentHandoff",
     "IncidentResolved",
+    # 深化捕获（057 迁移扩 CHECK）：插件侧路由产生的四类语义事件。
+    "InterestExpressed",
+    "ScheduleMentioned",
+    "EmotionTriggered",
+    "PromiseMade",
 })
 
 TASK_STATES: tuple[str, ...] = (
@@ -249,12 +254,15 @@ _UNCERTAINTY_MARKERS: tuple[str, ...] = (
 )
 _DECISION_MARKERS: tuple[str, ...] = (
     "决定", "决策", "拍板", "决议", "定下来", "采用", "选定", "同意", "批准",
+    "答应", "承诺", "保证", "发誓", "说好了",
     "decided", "decision", "approve", "approved", "chose", "settled on",
+    "promise", "commit to", "guarantee",
 )
 _PREFERENCE_MARKERS: tuple[str, ...] = (
     "喜欢", "不喜欢", "偏好", "讨厌", "习惯", "更愿意",
+    "爱好", "感兴趣", "迷上", "最爱", "常去", "爱喝", "爱吃",
     "prefer", "prefers", "preferred", "like", "dislike", "favorite",
-    "favourite", "hate", "enjoy",
+    "favourite", "hate", "enjoy", "love",
 )
 _STABLE_FACT_MARKERS: tuple[str, ...] = (
     "总是", "一直", "从来", "从不", "始终", "永远", "长期",
@@ -267,7 +275,8 @@ _EXPERIENCE_MARKERS: tuple[str, ...] = (
 )
 _TIMELINE_MARKERS: tuple[str, ...] = (
     "时间线", "之前", "上次", "去年", "今年", "明年", "昨天", "明天",
-    "timeline", "previously", "last time", "earlier",
+    "周末", "待会", "一会儿", "回头", "之后去",
+    "timeline", "previously", "last time", "earlier", "plan to", "scheduled",
 )
 _DATE_RE = re.compile(r"\d{4}年|\d{1,2}月\d{1,2}日|\d{4}-\d{2}-\d{2}|\d{4}/\d{2}")
 
@@ -292,12 +301,24 @@ _BASE_CONFIDENCE: dict[str, float] = {
 
 _EVENT_CONFIDENCE_BOOST: dict[str, float] = {
     "UserCorrection": 0.15,   # 用户明确纠正：高可信
+    "InterestExpressed": 0.10,  # 明确说出兴趣/偏好
+    "PromiseMade": 0.10,       # 明确承诺
     "DecisionMade": 0.10,
     "IncidentResolved": 0.10,
     "TaskCompleted": 0.05,
     "FileChanged": 0.05,
+    "ScheduleMentioned": 0.05,  # 未来安排：中等可信（计划会变）
+    "EmotionTriggered": 0.0,    # 情绪触发：情景记录，记忆写入保守
     "AgentHandoff": 0.0,
     "ConversationTurn": 0.0,
+}
+
+#: 事件类型 → 兜底候选类型：该类型事件即使文本没命中任何标记，
+#: 事件类型本身就携带意图（路由信号），按此类型出候选。
+_EVENT_TYPE_FALLBACK_MEMORY_TYPE: dict[str, str] = {
+    "InterestExpressed": "preference",
+    "PromiseMade": "decision",
+    "ScheduleMentioned": "timeline",
 }
 _UNCERTAINTY_PENALTY = 0.30
 
@@ -429,6 +450,11 @@ def extract_candidates(
     timeline_hits = _matched_markers(blob, _TIMELINE_MARKERS)
     if has_date or timeline_hits:
         groups.append(("timeline", tuple(timeline_hits[:6]) or ("date_pattern",)))
+    # 事件类型兜底：InterestExpressed/PromiseMade/ScheduleMentioned 即使文本
+    # 未命中标记，类型本身就是路由信号（路由更准：不依赖标记覆盖率）。
+    fallback_type = _EVENT_TYPE_FALLBACK_MEMORY_TYPE.get(bound_event_type or "")
+    if fallback_type and fallback_type not in {memory_type for memory_type, _ in groups}:
+        groups.append((fallback_type, ("event_type_signal",)))
     if uncertain and not groups:
         groups.append(("unconfirmed", tuple(_matched_markers(blob, _UNCERTAINTY_MARKERS)[:6])))
 

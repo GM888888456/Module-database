@@ -42,6 +42,8 @@ class ApplyExperienceRequest(BaseModel):
     emotion_hint: str | None = Field(default=None, max_length=40)
     kind: str = Field(default="experience", pattern="^(experience|physical)$")
     magnitude: float | None = Field(default=None, ge=0.0, le=1.0)
+    trait_key: str | None = Field(default=None, max_length=200)  # 同时驱动 trait 渐进漂移
+    drift: dict[str, Any] | None = None  # 漂移方向（部分应用，DRIFT_STEP_RATIO 步长）
 
 
 class PersonaDriftRequest(BaseModel):
@@ -106,6 +108,7 @@ def _neutral_expression() -> dict[str, Any]:
 async def get_persona_state(
     principal: Annotated[Principal, Depends(require_scope(_READ_SCOPE))],
     subject_id: Annotated[str, Query(min_length=1, max_length=120)] = DEFAULT_SUBJECT_ID,
+    relationship: Annotated[str, Query(max_length=20)] = "intimate",
 ) -> dict[str, Any]:
     """稳定人格特征 + 当前情绪状态 + 外部表达倾向（回复层直接消费 hint）。"""
     from amo_data.persona_state import AsyncpgPersonaStateStore, PersonaStateEngine
@@ -123,7 +126,7 @@ async def get_persona_state(
             "emotion": _neutral_emotion(),
             "physical": _neutral_physical(),
             "expression_style": _neutral_expression(),
-            "expression_hint": _neutral_hint(),
+            "expression_hint": {**_neutral_hint(), "relationship": relationship},
         }
 
     internal = engine.internal_snapshot()
@@ -134,7 +137,7 @@ async def get_persona_state(
         "emotion": internal["emotion"],
         "physical": internal["physical"],
         "expression_style": internal["expression_style"],
-        "expression_hint": engine.external_expression_hint(),
+        "expression_hint": engine.external_expression_hint(relationship=relationship),
     }
 
 
@@ -193,6 +196,8 @@ async def apply_experience(
         emotion_hint=request.emotion_hint,
         kind=request.kind,
         magnitude=request.magnitude,
+        trait_key=request.trait_key,
+        drift=request.drift,
     )
 
     store = AsyncpgPersonaStateStore()
@@ -206,6 +211,16 @@ async def apply_experience(
                 transition = engine.emotion.history()[-1]
                 await store.append_transition(conn, request.subject_id, transition)
                 await store.save_emotion_state(conn, request.subject_id, engine.emotion.state)
+            # GROWTH 演化落库：trait 漂移（更新或追加 GROWTH 版本）＋审计。
+            if result.get("drift") and event.trait_key:
+                drift_trait = engine.persona.trait(event.trait_key)
+                drift_audit = engine.persona.audit_log()[-1]
+                if drift_trait is not None:
+                    if drift_audit.change_kind == "GROWTH_VERSION":
+                        await store.insert_trait(conn, drift_trait)
+                    else:
+                        await store.update_trait(conn, drift_trait)
+                await store.append_audit(conn, drift_audit)
     except _store_unavailable_errors() as exc:
         raise HTTPException(status_code=503, detail=f"persona_store_unavailable: {exc}") from exc
     except ValueError as exc:

@@ -204,3 +204,37 @@ def test_evaluation_out_execute_has_no_reason():
     assert out.decision == "EXECUTE"
     assert out.plan_change_reason is None
     assert out.revised is None
+
+
+# ---------------------------------------------------------------------------
+# 未竟意愿承接（昨天→今天）经路由贯通
+# ---------------------------------------------------------------------------
+
+
+def test_state_mapping_includes_yesterday_unresolved():
+    request = MotivationIntendRequest(
+        yesterday_unresolved=[{"label": "去公园散步", "reason": "赶不回来", "kind": "overflow"}]
+    )
+    state = _state_from_request(request)
+    assert state["yesterday_unresolved"] == [
+        {"label": "去公园散步", "reason": "赶不回来", "kind": "overflow"}
+    ]
+    # 缺省时不注入
+    assert "yesterday_unresolved" not in _state_from_request(MotivationIntendRequest())
+
+
+@pytest.mark.asyncio
+async def test_intend_continuity_boosts_unresolved_intention():
+    # 昨日未竟「去公园散步」→ 路由排序意愿里出现带 continuity 驱动的 GO_OUT
+    request = MotivationIntendRequest(
+        mood={"joy": 50},  # joy=50 不触发出门意愿
+        yesterday_unresolved=[{"label": "去公园散步", "kind": "overflow"}],
+        now=NOW,
+    )
+    response = await motivation_intend(request, PRINCIPAL)
+    go_out = next((i for i in response.intentions if i.kind == "GO_OUT"), None)
+    assert go_out is not None
+    rules = [d.evidence.get("rule") for d in go_out.drivers]
+    assert "continuity_carry_forward" in rules
+    state_keys = [d.evidence.get("state_key") for d in go_out.drivers]
+    assert "yesterday_unresolved[0]" in state_keys

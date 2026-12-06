@@ -87,14 +87,24 @@ MIN_STRICT_SCORE = 0.25
 MIN_RELAXED_SCORE = 0.05
 MIN_STRICT_COUNT = 1
 
-# rerank 权重：相关性(RRF 归一) + 可信度 + 时效性 + 置信度 + 域匹配。
-W_RRF = 0.50
-W_TRUST = 0.20
-W_FRESHNESS = 0.15
-W_CONFIDENCE = 0.10
-W_DOMAIN = 0.05
+# rerank 权重：相关性(RRF 归一) + 可信度 + 时效性 + 置信度 + 域匹配
+# + 查询词覆盖（词面相关度）+ 多路一致性。合计 = 1.0。
+W_RRF = 0.40
+W_TRUST = 0.18
+W_FRESHNESS = 0.12
+W_CONFIDENCE = 0.08
+W_DOMAIN = 0.04
+W_QUERY_COVERAGE = 0.12
+W_MULTIPATH = 0.06
 FRESHNESS_DECAY_DAYS = 730.0  # 线性衰减，两年归零。
 TEMPORAL_MATCH_FRESHNESS = 0.9  # 证据有效期与问题时间窗重叠时的时效得分。
+
+# abstain 精准度参数。
+CORROBORATION_MIN_OVERLAP = 0.3  # 互证：distinctive-token 包含度阈值。
+CORROBORATION_CAP = 5
+STRICT_CORROBORATED_SCORE_FACTOR = 0.8  # 严格模式下互证弱证据的分数折扣阈值。
+STRICT_CORROBORATED_MIN_CONFIDENCE = 0.5
+RELAXED_MIN_RELEVANCE_OVERLAP = 0.2  # 宽松模式：top 证据与问题的最低词面重叠。
 
 # 记忆域（§2.5 第 2 步）→ 数据库 domain 前缀（启发式映射，仅用于重排加分与审计，
 # 不作为 SQL 硬过滤，避免映射不全造成漏召回；可用 domain_prefix_overrides 覆盖）。
@@ -123,6 +133,7 @@ ABSTAIN_NO_EVIDENCE = "no_evidence"
 ABSTAIN_INSUFFICIENT_TRUST = "insufficient_trust"
 ABSTAIN_INSUFFICIENT_RELEVANCE = "insufficient_relevance"
 ABSTAIN_ALL_EXPIRED = "all_evidence_expired"
+ABSTAIN_ALL_DISPUTED = "all_evidence_disputed"
 ABSTAIN_PERMISSION_DENIED = "permission_denied"
 
 DEFAULT_TOKEN_BUDGET = 2000
@@ -196,7 +207,7 @@ class DomainRoute:
 
 @dataclass
 class RetrievalCandidate:
-    """一路召回命中的候选记忆（retrieval_documents 投影行或关系行）。"""
+    """一路召回命中的候选记忆（retrieval_documents/timeline_events/entities 投影行）。"""
 
     id: str
     source_type: str
@@ -217,6 +228,12 @@ class RetrievalCandidate:
     entity_ids: list[str] = field(default_factory=list)
     paths: list[str] = field(default_factory=list)
     conflict_group: str | None = None
+    # 跨源去重键：同一情景事件在 retrieval_documents 镜像与 timeline_events 中
+    # 共享 "timeline:<id>"；RRF 融合时按键合并（多路一致性加分 + 去重）。
+    dedup_key: str | None = None
+    # 情景时间精度（timeline_events 专有；其余来源为 None）。
+    time_label: str | None = None
+    temporal_precision: str | None = None
 
 
 @dataclass
@@ -284,6 +301,9 @@ class RankedItem:
     score: float
     expired: bool
     ranks: dict[str, int] = field(default_factory=dict)
+    query_coverage: float = 0.0
+    corroboration: int = 0
+    multipath: float = 0.0
 
 
 @dataclass
@@ -315,6 +335,9 @@ class EvidenceRecord:
     provenance: dict[str, Any]
     scores: dict[str, float]
     truncated_body: bool = False
+    corroboration: int = 0
+    query_coverage: float = 0.0
+    conflict_with: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         def iso(value: datetime | None) -> str | None:
@@ -339,6 +362,9 @@ class EvidenceRecord:
             "provenance": self.provenance,
             "scores": self.scores,
             "truncated_body": self.truncated_body,
+            "corroboration": self.corroboration,
+            "query_coverage": self.query_coverage,
+            "conflict_with": self.conflict_with,
         }
 
 
@@ -366,6 +392,9 @@ class EvidencePack:
     conflicts: list[ConflictReport] = field(default_factory=list)
     path_stats: list[dict[str, Any]] = field(default_factory=list)
     abstain: AbstainDecision | None = None
+    # 召回质量摘要：路由到的记忆域中实际有证据的覆盖率、互证条目数等。
+    domain_coverage: dict[str, int] = field(default_factory=dict)
+    corroborated_items: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -375,6 +404,8 @@ class EvidencePack:
             "tokens_used": self.tokens_used,
             "truncated_count": self.truncated_count,
             "dropped_count": self.dropped_count,
+            "domain_coverage": self.domain_coverage,
+            "corroborated_items": self.corroborated_items,
             "conflicts": [
                 {"item_ids": c.item_ids, "reason": c.reason} for c in self.conflicts
             ],
@@ -754,10 +785,12 @@ def _domains_for_principal(principal: Principal) -> tuple[list[str] | None, str 
 
 
 def _row_to_candidate(row: Any, path: str) -> RetrievalCandidate:
+    source_type = row["source_type"]
+    source_id = str(row["source_id"])
     return RetrievalCandidate(
         id=str(row["id"]),
-        source_type=row["source_type"],
-        source_id=str(row["source_id"]),
+        source_type=source_type,
+        source_id=source_id,
         domain=row["domain"],
         title=row["title"] or "",
         body=row["body"] or "",
@@ -773,6 +806,9 @@ def _row_to_candidate(row: Any, path: str) -> RetrievalCandidate:
         updated_at=row["updated_at"],
         entity_ids=[str(e) for e in (row["entity_ids"] or [])],
         paths=[path],
+        # 情景事件镜像（retrieval_documents.LIFE_HISTORY_EVENT）与 timeline_events
+        # 原件共享去重键：RRF 融合时合并为一条证据。
+        dedup_key=f"timeline:{source_id}" if source_type == "LIFE_HISTORY_EVENT" else None,
     )
 
 
@@ -940,15 +976,19 @@ async def _entity_path(
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
-    """实体关系路：问题中的实体名 → entities 解析 → 锚定文档 + ACTIVE 关系。"""
+    """实体关系路：问题中的实体名 → entities 解析（含 pg_trgm 模糊匹配）→
+    实体本身（证据类型 ENTITY）＋ 锚定文档 ＋ ACTIVE 关系。"""
     names = [name for name in (parsed.entities or ()) if name]
     if not names:
         return RouteResult("entity", "skipped", "no_entities_in_query", [])
 
     entity_rows = await conn.fetch(
         """
-        SELECT id FROM entities
-        WHERE (canonical_name = ANY($1::text[]) OR aliases && $1::text[])
+        SELECT id, entity_type, canonical_name, aliases, visibility, verification, confidence
+        FROM entities
+        WHERE (canonical_name = ANY($1::text[]) OR aliases && $1::text[]
+               OR EXISTS (SELECT 1 FROM unnest($1::text[]) AS q(name)
+                          WHERE similarity(canonical_name, q.name) >= 0.3))
           AND visibility = ANY($2::text[])
           AND verification NOT IN ('REJECTED','SUPERSEDED')
         LIMIT 50
@@ -956,9 +996,29 @@ async def _entity_path(
         names,
         allowed_visibility,
     )
-    entity_ids = [row["id"] for row in entity_rows]
-    if not entity_ids:
+    if not entity_rows:
         return RouteResult("entity", "ok", "no_entity_match", [])
+    entity_ids = [row["id"] for row in entity_rows]
+    # 实体本身也是一种证据（L2 语义记忆）：「X 是谁/别名/类型」直接可答。
+    entity_candidates = [
+        RetrievalCandidate(
+            id=f"entity:{row['id']}",
+            source_type="ENTITY",
+            source_id=str(row["id"]),
+            domain="entities",
+            title=str(row["canonical_name"] or ""),
+            body="%s（%s）；别名：%s" % (
+                row["canonical_name"],
+                row["entity_type"],
+                "、".join(row["aliases"] or []) or "无",
+            ),
+            visibility=row["visibility"],
+            verification=row["verification"],
+            confidence=float(row["confidence"]) if row["confidence"] is not None else None,
+            paths=["entity"],
+        )
+        for row in entity_rows
+    ]
 
     candidates: list[RetrievalCandidate] = []
     conditions: list[str] = [
@@ -980,6 +1040,7 @@ async def _entity_path(
     """
     doc_rows = await conn.fetch(doc_sql, *args)
     candidates.extend(_row_to_candidate(row, "entity") for row in doc_rows)
+    candidates.extend(entity_candidates)
 
     rel_rows = await conn.fetch(
         """
@@ -1073,6 +1134,91 @@ async def _time_path(
     return RouteResult("time", "ok", None, [_row_to_candidate(row, "time") for row in rows])
 
 
+async def _timeline_path(
+    conn: Any,
+    parsed: ParsedQuery,
+    *,
+    allowed_visibility: list[str],
+    limit: int,
+    include_proposed: bool,
+) -> RouteResult:
+    """情景时间线路（独立证据源 TIMELINE_EVENT）：timeline_events 携带时间精度
+    （start_at/end_at/precision/time_label），且覆盖尚未镜像进 retrieval_documents
+    的事件；与镜像行经 dedup_key 在 RRF 融合时合并去重。"""
+    tokens = parsed.tokens[:6]
+    if not tokens:
+        return RouteResult("timeline", "skipped", "no_tokens", [])
+
+    like_clauses = " OR ".join(
+        f"(t.title ILIKE ${i + 2} OR t.narrative ILIKE ${i + 2})" for i in range(len(tokens))
+    )
+    conditions = [
+        "t.visibility = ANY($1::text[])",
+        "t.verification NOT IN ('REJECTED','SUPERSEDED')",
+        f"({like_clauses})",
+    ]
+    args: list[Any] = [allowed_visibility]
+    args.extend(f"%{token}%" for token in tokens)
+    next_arg = len(tokens) + 2
+    if parsed.time_from is not None:
+        conditions.append(f"(t.end_at IS NULL OR t.end_at >= ${next_arg})")
+        args.append(parsed.time_from)
+        next_arg += 1
+    if parsed.time_to is not None:
+        conditions.append(f"(t.start_at IS NULL OR t.start_at <= ${next_arg})")
+        args.append(parsed.time_to)
+        next_arg += 1
+    if not include_proposed:
+        conditions.append("t.verification <> 'PROPOSED'")
+
+    if parsed.time_from is not None and parsed.time_to is not None:
+        args.append(parsed.time_from + (parsed.time_to - parsed.time_from) / 2)
+        order_by = (
+            f"abs(extract(epoch FROM (coalesce(t.start_at, t.recorded_at) - ${next_arg}::timestamptz))) ASC, "
+            "t.recorded_at DESC"
+        )
+        next_arg += 1
+    else:
+        order_by = "t.recorded_at DESC"
+    args.append(limit)
+    sql = f"""
+        SELECT t.id, t.title, t.narrative, t.domain, t.visibility, t.verification,
+               t.confidence, t.start_at, t.end_at, t.time_label, t."precision",
+               t.clarity, t.source_ref, t.recorded_at, t.participants, t.partition
+        FROM timeline_events t
+        WHERE {' AND '.join(conditions)}
+        ORDER BY {order_by}
+        LIMIT ${next_arg}
+    """
+    rows = await conn.fetch(sql, *args)
+    candidates = []
+    for row in rows:
+        candidates.append(
+            RetrievalCandidate(
+                id=str(row["id"]),
+                source_type="TIMELINE_EVENT",
+                source_id=str(row["id"]),
+                domain=row["domain"],
+                title=row["title"] or "",
+                body=row["narrative"] or row["title"] or "",
+                partition=row["partition"],
+                visibility=row["visibility"],
+                verification=row["verification"],
+                confidence=float(row["confidence"]) if row["confidence"] is not None else None,
+                valid_from=row["start_at"],
+                valid_to=row["end_at"],
+                recorded_at=row["recorded_at"],
+                updated_at=row["recorded_at"],
+                entity_ids=[str(p) for p in (row["participants"] or [])],
+                paths=["timeline"],
+                dedup_key=f"timeline:{row['id']}",
+                time_label=row["time_label"],
+                temporal_precision=row["precision"],
+            )
+        )
+    return RouteResult("timeline", "ok", None, candidates)
+
+
 async def hybrid_retrieve(
     parsed: ParsedQuery,
     principal: Principal,
@@ -1134,6 +1280,12 @@ async def hybrid_retrieve(
             limit=limit,
             include_proposed=include_proposed,
         ),
+        _guarded(
+            "timeline", _timeline_path, parsed,
+            allowed_visibility=allowed_visibility,
+            limit=limit,
+            include_proposed=include_proposed,
+        ),
     )
     return HybridResult(
         routes=list(routes),
@@ -1149,21 +1301,42 @@ async def hybrid_retrieve(
 # ---------------------------------------------------------------------------
 
 
+def _candidate_group_key(candidate: RetrievalCandidate) -> str:
+    """RRF 融合分组键：dedup_key（跨源同一事件）优先，否则按候选 id。"""
+    return candidate.dedup_key or f"id:{candidate.id}"
+
+
+def _merge_candidate_fields(base: RetrievalCandidate, incoming: RetrievalCandidate) -> None:
+    """同键候选合并：用后到者回填代表候选的空字段（如 timeline 的时间精度）。"""
+    for field_name in (
+        "valid_from", "valid_to", "confidence", "recorded_at", "updated_at",
+        "time_label", "temporal_precision", "source_ref", "conflict_group", "mutability",
+    ):
+        if getattr(base, field_name, None) is None and getattr(incoming, field_name, None) is not None:
+            setattr(base, field_name, getattr(incoming, field_name))
+    for entity_id in incoming.entity_ids:
+        if entity_id not in base.entity_ids:
+            base.entity_ids.append(entity_id)
+
+
 def rrf_fuse(
     rankings: Sequence[Any],
     *,
     k: int = RRF_K,
 ) -> list[FusedItem]:
-    """Reciprocal Rank Fusion：score(d) = Σ_paths 1/(k + rank)。同 id 去重、
-    合并来源路；按分数降序、最优名次、id 字典序确定性排序。
+    """Reciprocal Rank Fusion：score(d) = Σ_paths 1/(k + rank)。
+
+    同 id 去重；同 ``dedup_key`` 的不同来源候选（如 retrieval_documents 镜像与
+    timeline_events 原件）合并为一条——多路命中共用一个 RRF 分数（一致性加分），
+    证据包不出现近重复。按分数降序、最优名次、分组键确定性排序。
 
     ``rankings`` 的每一项可以是 ``(path_name, candidates)`` 元组，或带
     ``.path``/``.items`` 属性的对象（如 RouteResult）。
     """
-    scores: dict[str, float] = {}
-    ranks: dict[str, dict[str, int]] = {}
-    best_rank: dict[str, int] = {}
-    candidates: dict[str, RetrievalCandidate] = {}
+    group_scores: dict[str, float] = {}
+    group_ranks: dict[str, dict[str, int]] = {}
+    group_best_rank: dict[str, int] = {}
+    representatives: dict[str, RetrievalCandidate] = {}
 
     for position, entry in enumerate(rankings):
         if isinstance(entry, tuple):
@@ -1172,22 +1345,37 @@ def rrf_fuse(
             path = getattr(entry, "path", None) or f"path_{position}"
             items = list(getattr(entry, "items", entry))
         for rank, candidate in enumerate(items, start=1):
-            scores[candidate.id] = scores.get(candidate.id, 0.0) + 1.0 / (k + rank)
-            ranks.setdefault(candidate.id, {})[str(path)] = rank
-            best_rank[candidate.id] = min(best_rank.get(candidate.id, rank), rank)
-            existing = candidates.get(candidate.id)
-            if existing is None:
-                candidates[candidate.id] = candidate
+            key = _candidate_group_key(candidate)
+            group_scores[key] = group_scores.get(key, 0.0) + 1.0 / (k + rank)
+            path_ranks = group_ranks.setdefault(key, {})
+            path_name = str(path)
+            if path_name not in path_ranks or rank < path_ranks[path_name]:
+                path_ranks[path_name] = rank
+            group_best_rank[key] = min(group_best_rank.get(key, rank), rank)
+            representative = representatives.get(key)
+            if representative is None:
+                representatives[key] = candidate
             else:
+                _merge_candidate_fields(representative, candidate)
                 for extra_path in candidate.paths:
-                    if extra_path not in existing.paths:
-                        existing.paths.append(extra_path)
+                    if extra_path not in representative.paths:
+                        representative.paths.append(extra_path)
 
     fused = [
-        FusedItem(candidate=candidates[item_id], rrf_score=scores[item_id], ranks=ranks[item_id])
-        for item_id in scores
+        FusedItem(
+            candidate=representatives[key],
+            rrf_score=group_scores[key],
+            ranks=group_ranks[key],
+        )
+        for key in group_scores
     ]
-    fused.sort(key=lambda item: (-item.rrf_score, best_rank[item.candidate.id], item.candidate.id))
+    fused.sort(
+        key=lambda item: (
+            -item.rrf_score,
+            group_best_rank[_candidate_group_key(item.candidate)],
+            _candidate_group_key(item.candidate),
+        )
+    )
     return fused
 
 
@@ -1280,6 +1468,85 @@ def _freshness(
     return max(0.0, 1.0 - days / FRESHNESS_DECAY_DAYS)
 
 
+def _candidate_token_set(candidate: RetrievalCandidate) -> set[str]:
+    """互证/覆盖计算用的 distinctive-token 集合：CJK ≥2 字（滑窗二元）＋拉丁词。"""
+    text = (candidate.title or "") + " " + (candidate.body or "")
+    tokens: set[str] = set()
+    for run in re.findall(r"[\u4e00-\u9fff]{2,}", text):
+        if len(run) <= 3:
+            tokens.add(run)
+        else:
+            tokens.update(run[i : i + 2] for i in range(len(run) - 1))
+    tokens.update(word.lower() for word in _LATIN_WORD_RE.findall(text) if len(word) >= 2)
+    return tokens
+
+
+def _domains_related(domain_a: str, domain_b: str) -> bool:
+    return domain_a == domain_b or domain_a.startswith(domain_b + ".") or domain_b.startswith(domain_a + ".")
+
+
+def compute_corroboration(
+    fused: Sequence[FusedItem],
+    *,
+    min_overlap: float = CORROBORATION_MIN_OVERLAP,
+    cap: int = CORROBORATION_CAP,
+) -> dict[str, int]:
+    """互证计数：每条候选有多少条**独立来源**且能互证的证据（同域族、
+    distinctive-token 包含度 ≥ min_overlap、source_id 不同、非无效状态）。
+    用于 abstain 精准化：孤证弱证据仍拒答，多源互证的弱证据可作答。"""
+    token_sets = {item.candidate.id: _candidate_token_set(item.candidate) for item in fused}
+    result: dict[str, int] = {}
+    for item in fused:
+        candidate = item.candidate
+        tokens_a = token_sets.get(candidate.id) or set()
+        if not tokens_a:
+            result[candidate.id] = 0
+            continue
+        supporting_sources: set[str] = set()
+        for other in fused:
+            other_candidate = other.candidate
+            if other_candidate.id == candidate.id:
+                continue
+            if other_candidate.source_id == candidate.source_id:
+                continue
+            if other_candidate.verification in INVALID_STATUSES:
+                continue
+            if not _domains_related(candidate.domain, other_candidate.domain):
+                continue
+            tokens_b = token_sets.get(other_candidate.id) or set()
+            if not tokens_b:
+                continue
+            overlap = len(tokens_a & tokens_b) / min(len(tokens_a), len(tokens_b))
+            if overlap >= min_overlap:
+                supporting_sources.add(other_candidate.source_id)
+        result[candidate.id] = min(len(supporting_sources), cap)
+    return result
+
+
+def _query_coverage(candidate: RetrievalCandidate, query_tokens: Sequence[str]) -> float:
+    """查询词覆盖率：问题 distinctive-token 中出现在证据标题/正文里的比例。"""
+    if not query_tokens:
+        return 0.0
+    distinctive = [str(t) for t in query_tokens if len(str(t).strip()) >= 2]
+    if not distinctive:
+        return 0.0
+    text = (candidate.title or "") + (candidate.body or "")
+    hits = sum(1 for token in distinctive if token in text)
+    return hits / len(distinctive)
+
+
+def _top_evidence_relevant(ranked: RankedItem, query_tokens: Sequence[str], min_overlap: float) -> bool:
+    """宽松模式相关性闸门：top 证据须 FTS 命中或与问题词面重叠达阈值。"""
+    if "fts" in ranked.ranks:
+        return True
+    distinctive = [str(t) for t in query_tokens if len(str(t).strip()) >= 2]
+    if not distinctive:
+        return True  # 无 distinctive 查询词时不做词面闸门。
+    text = (ranked.candidate.title or "") + (ranked.candidate.body or "")
+    hits = sum(1 for token in distinctive if token in text)
+    return hits / len(distinctive) >= min_overlap
+
+
 def rerank(
     fused: Sequence[FusedItem],
     *,
@@ -1288,6 +1555,8 @@ def rerank(
     intent: str = "general",
     window: tuple[datetime, datetime] | None = None,
     routed_prefixes: Sequence[str] = (),
+    query_tokens: Sequence[str] = (),
+    corroboration: dict[str, int] | None = None,
 ) -> RerankResult:
     """§2.5 第 5 步：按相关性/可信度/时效性/权限重排。
 
@@ -1296,6 +1565,7 @@ def rerank(
     """
     now = _ensure_aware(now) if now is not None else _utcnow()
     allowed = set(allowed_visibility or ())
+    corroboration = corroboration or {}
     items: list[RankedItem] = []
     permission_filtered: list[RetrievalCandidate] = []
     invalid_filtered: list[RetrievalCandidate] = []
@@ -1316,12 +1586,16 @@ def rerank(
         domain_match = 1.0 if any(
             domain_scope_covers(prefix, candidate.domain) for prefix in routed_prefixes
         ) else 0.0
+        query_coverage = _query_coverage(candidate, query_tokens)
+        multipath = min(1.0, len(set(candidate.paths)) / 2.0)
         score = (
             W_RRF * norm_rrf
             + W_TRUST * trust
             + W_FRESHNESS * freshness
             + W_CONFIDENCE * confidence_score
             + W_DOMAIN * domain_match
+            + W_QUERY_COVERAGE * query_coverage
+            + W_MULTIPATH * multipath
         )
         expired = candidate.valid_to is not None and _ensure_aware(candidate.valid_to) < now
         items.append(
@@ -1336,6 +1610,9 @@ def rerank(
                 score=score,
                 expired=expired,
                 ranks=item.ranks,
+                query_coverage=query_coverage,
+                corroboration=int(corroboration.get(candidate.id, 0)),
+                multipath=multipath,
             )
         )
 
@@ -1369,10 +1646,20 @@ def build_evidence_pack(
     request_id: str,
     conflicts: Sequence[ConflictReport] = (),
     path_stats: Sequence[dict[str, Any]] = (),
+    routed_prefixes: Sequence[str] = (),
 ) -> EvidencePack:
     """§2.5 第 6 步：组装带来源的证据包。每条含 source_uri/provenance/
     epistemic_status（§4 防胡编：无来源不进包）；按 token budget 截断，
-    放不下的条目丢弃并计数，绝不凭空补齐。"""
+    放不下的条目丢弃并计数，绝不凭空补齐。另附质量信号：互证计数、查询
+    词覆盖率、冲突伙伴、路由域覆盖。"""
+    # 冲突伙伴映射：每条证据标出与其冲突的其它证据 id（证据包完整性）。
+    conflict_partners: dict[str, list[str]] = {}
+    for report in conflicts:
+        for item_id in report.item_ids:
+            partners = [other for other in report.item_ids if other != item_id]
+            if partners:
+                conflict_partners.setdefault(item_id, []).extend(partners)
+
     records: list[EvidenceRecord] = []
     tokens_used = 0
     truncated_count = 0
@@ -1438,11 +1725,24 @@ def build_evidence_pack(
                     "freshness": round(ranked.freshness, 6),
                     "confidence": round(ranked.confidence_score, 6),
                     "domain_match": round(ranked.domain_match, 6),
+                    "query_coverage": round(ranked.query_coverage, 6),
+                    "multipath": round(ranked.multipath, 6),
                 },
                 truncated_body=truncated,
+                corroboration=int(ranked.corroboration),
+                query_coverage=round(ranked.query_coverage, 4),
+                conflict_with=sorted(set(conflict_partners.get(candidate.id, []))),
             )
         )
         tokens_used += used
+
+    # 路由域覆盖：路由到的记忆域中实际有几条证据（召回质量信号）。
+    domain_coverage: dict[str, int] = {}
+    if routed_prefixes:
+        for prefix in routed_prefixes:
+            domain_coverage[prefix] = sum(
+                1 for record in records if domain_scope_covers(prefix, record.domain)
+            )
 
     return EvidencePack(
         request_id=request_id,
@@ -1454,6 +1754,8 @@ def build_evidence_pack(
         dropped_count=len(ranked_items) - len(records),
         conflicts=list(conflicts),
         path_stats=list(path_stats),
+        domain_coverage=domain_coverage,
+        corroborated_items=sum(1 for record in records if record.corroboration >= 1),
     )
 
 
@@ -1473,14 +1775,20 @@ def should_abstain(
     min_relaxed_score: float = MIN_RELAXED_SCORE,
     accepted_statuses: frozenset[str] = TRUST_ACCEPTED_STATUSES,
     min_strict_count: int = MIN_STRICT_COUNT,
+    query_tokens: Sequence[str] = (),
+    min_relevance_overlap: float = RELAXED_MIN_RELEVANCE_OVERLAP,
 ) -> AbstainDecision:
     """§2.5 第 7 步 + §7 "无证据问题正确拒答率 ≥ 0.95"。
 
     - 无证据 → abstain(no_evidence)（闲聊轻量模式例外：基本寒暄不依赖记忆）；
-    - 严格模式（历史事实/指代）：必须有 ≥ min_strict_count 条"足够可信"
-      （CONFIRMED/OBSERVED）且得分 ≥ min_strict_score 的证据，否则 abstain；
+    - 全部证据 DISPUTED → abstain(all_evidence_disputed)：有争议不站队；
+    - 严格模式（历史事实/指代）：≥ min_strict_count 条"足够可信"（CONFIRMED/
+      OBSERVED）且得分达标的证据；或 **互证弱证据**：≥2 条独立来源、互证、
+      高置信的弱证据（孤证弱证据仍拒答）；
     - 当前状态问题全部证据过期 → abstain(all_evidence_expired)；
-    - 宽松模式：top 得分 < min_relaxed_score → abstain(insufficient_relevance)。
+    - 宽松模式：top 得分 < min_relaxed_score → abstain(insufficient_relevance)；
+      且 top 证据须与问题词面相关（FTS 命中或 token 重叠），防止时间/实体路
+      弱命中"装相关"作答。
     """
     now = _ensure_aware(now) if now is not None else _utcnow()
 
@@ -1501,10 +1809,30 @@ def should_abstain(
         # 历史事实问题的过期证据恰恰是答案本身，继续评估。
         live = list(ranked_items)
 
+    # 精准拒答：全部有效证据处于争议状态时不作答（该拒必拒）。
+    if all(ranked.candidate.verification == "DISPUTED" for ranked in live):
+        return AbstainDecision(
+            True, ABSTAIN_ALL_DISPUTED, "all evidence is disputed; refuse rather than take sides", 0
+        )
+
     trusted = [ranked for ranked in live if ranked.candidate.verification in accepted_statuses]
 
     if strict_mode:
         qualifying = [ranked for ranked in trusted if ranked.score >= min_strict_score]
+        if not qualifying:
+            # 互证弱证据通道：独立来源互相印证、置信度足够的弱证据可作严格模式
+            # 证据——避免语料以 UNCONFIRMED 为主时历史问题几乎全部拒答。
+            corroborated = [
+                ranked for ranked in live
+                if ranked.candidate.verification not in INVALID_STATUSES
+                and ranked.candidate.verification != "DISPUTED"
+                and ranked.corroboration >= 1
+                and ranked.score >= min_strict_score * STRICT_CORROBORATED_SCORE_FACTOR
+                and (ranked.candidate.confidence or 0.0) >= STRICT_CORROBORATED_MIN_CONFIDENCE
+            ]
+            distinct_sources = {ranked.candidate.source_id for ranked in corroborated}
+            if len(corroborated) >= min_strict_count and len(distinct_sources) >= min(min_strict_count + 1, 2):
+                qualifying = corroborated
         if len(qualifying) < min_strict_count:
             if not trusted:
                 return AbstainDecision(
@@ -1521,12 +1849,21 @@ def should_abstain(
             )
         return AbstainDecision(False, None, "", len(qualifying))
 
-    top_score = max(ranked.score for ranked in live)
+    top_ranked = max(live, key=lambda ranked: ranked.score)
+    top_score = top_ranked.score
     if top_score < min_relaxed_score:
         return AbstainDecision(
             True,
             ABSTAIN_INSUFFICIENT_RELEVANCE,
             f"top score {top_score:.4f} below relaxed threshold {min_relaxed_score}",
+            0,
+        )
+    # 精准拒答：top 证据须与问题词面相关（不该拒的别拒，该拒的别装相关）。
+    if query_tokens and not _top_evidence_relevant(top_ranked, query_tokens, min_relevance_overlap):
+        return AbstainDecision(
+            True,
+            ABSTAIN_INSUFFICIENT_RELEVANCE,
+            "top evidence lacks lexical relevance to the query",
             0,
         )
     return AbstainDecision(False, None, "", len(live))
@@ -1677,6 +2014,7 @@ async def autonomous_recall(
         ok_rankings = [(route.path, route.items) for route in hybrid.routes if route.status == "ok"]
         fused_items = rrf_fuse(ok_rankings)
         conflicts = detect_conflicts(fused_items)
+        corroboration = compute_corroboration(fused_items)
         window = (
             (parsed.time_from, parsed.time_to)
             if parsed.time_from is not None and parsed.time_to is not None
@@ -1689,6 +2027,8 @@ async def autonomous_recall(
             intent=parsed.intent,
             window=window,
             routed_prefixes=prefixes,
+            query_tokens=parsed.tokens,
+            corroboration=corroboration,
         )
         decision = should_abstain(
             reranked.items,
@@ -1696,6 +2036,7 @@ async def autonomous_recall(
             strict_mode=parsed.strict_mode,
             lightweight_mode=parsed.lightweight_mode,
             now=now,
+            query_tokens=parsed.tokens,
         )
         if decision.abstain:
             # §2.5 第 8 步：证据不足 → 空证据包 + 原因，不允许凭空补齐。
@@ -1712,6 +2053,7 @@ async def autonomous_recall(
         request_id=request_id,
         conflicts=conflicts,
         path_stats=path_stats,
+        routed_prefixes=prefixes,
     )
     pack.abstain = decision
 
@@ -1764,6 +2106,7 @@ async def autonomous_recall(
 
 
 __all__ = [
+    "ABSTAIN_ALL_DISPUTED",
     "ABSTAIN_ALL_EXPIRED",
     "ABSTAIN_INSUFFICIENT_RELEVANCE",
     "ABSTAIN_INSUFFICIENT_TRUST",
@@ -1793,6 +2136,7 @@ __all__ = [
     "RetrievalCandidate",
     "TRUST_ACCEPTED_STATUSES",
     "build_evidence_pack",
+    "compute_corroboration",
     "detect_conflicts",
     "estimate_tokens",
     "hybrid_retrieve",

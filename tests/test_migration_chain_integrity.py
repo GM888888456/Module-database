@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "migrations"
 MIGRATION_PATTERN = re.compile(r"^\d{3}_[a-z0-9_]+\.sql$")
-EXPECTED_MIGRATION_COUNT = 56
+EXPECTED_MIGRATION_COUNT = 57
 
 
 def migration_files() -> list[Path]:
@@ -23,7 +23,7 @@ def read(name: str) -> str:
     return (MIGRATIONS / name).read_text(encoding="utf-8")
 
 
-def test_migration_numbers_are_contiguous_from_001_to_056():
+def test_migration_numbers_are_contiguous_from_001_to_057():
     files = migration_files()
 
     assert len(files) == EXPECTED_MIGRATION_COUNT

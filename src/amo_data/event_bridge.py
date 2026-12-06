@@ -94,6 +94,10 @@ DEFAULT_SOURCES: dict[str, str] = {
     "FileChanged": "file_watcher",
     "AgentHandoff": "handoff",
     "IncidentResolved": "incident",
+    "InterestExpressed": "interest",
+    "ScheduleMentioned": "schedule",
+    "EmotionTriggered": "emotion",
+    "PromiseMade": "promise",
 }
 
 
@@ -327,6 +331,10 @@ class EventBridge:
             owner_entity_id=event.owner_entity_id,
             entity_ids=event.entity_ids,
         )
+        # 溯源增强：事件行 id 写进候选来源绑定（writer 据此生成 source_ref，
+        # 可从记忆行直接回指 memory_events 原始行）。
+        for candidate in candidates:
+            candidate.source["event_id"] = str(event.id)
         outcomes: list[CandidateOutcome] = []
         allowed = held = rejected = errored = 0
 
@@ -508,6 +516,10 @@ emit_decision_made = _emit_wrapper("DecisionMade", "decision", "emit_decision_ma
 emit_file_changed = _emit_wrapper("FileChanged", "file_watcher", "emit_file_changed")
 emit_agent_handoff = _emit_wrapper("AgentHandoff", "handoff", "emit_agent_handoff")
 emit_incident_resolved = _emit_wrapper("IncidentResolved", "incident", "emit_incident_resolved")
+emit_interest_expressed = _emit_wrapper("InterestExpressed", "interest", "emit_interest_expressed")
+emit_schedule_mentioned = _emit_wrapper("ScheduleMentioned", "schedule", "emit_schedule_mentioned")
+emit_emotion_triggered = _emit_wrapper("EmotionTriggered", "emotion", "emit_emotion_triggered")
+emit_promise_made = _emit_wrapper("PromiseMade", "promise", "emit_promise_made")
 
 
 async def process_claimed_event(
@@ -571,6 +583,10 @@ __all__ = [
     "emit_file_changed",
     "emit_agent_handoff",
     "emit_incident_resolved",
+    "emit_interest_expressed",
+    "emit_schedule_mentioned",
+    "emit_emotion_triggered",
+    "emit_promise_made",
     "process_claimed_event",
     "audit_memory_write",
 ]

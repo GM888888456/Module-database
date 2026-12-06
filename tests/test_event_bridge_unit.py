@@ -223,7 +223,9 @@ async def test_all_seven_emits_cover_contract_event_types():
     inserts = [args for sql, args in conn.queries if "INSERT INTO memory_events" in sql]
     assert len(inserts) == 7
     emitted_types = {args[0] for args in inserts}
-    assert emitted_types == CONTRACT_EVENT_TYPES == set(EVENT_TYPES)
+    # 054 七类生产者齐备；057 扩展类型由平台 emit_interest_expressed 等覆盖。
+    assert emitted_types == CONTRACT_EVENT_TYPES
+    assert emitted_types < set(EVENT_TYPES)
     sources = {args[2] for args in inserts}
     assert {"conversation", "correction", "task_runner", "decision",
             "file_watcher", "handoff", "incident"} <= sources

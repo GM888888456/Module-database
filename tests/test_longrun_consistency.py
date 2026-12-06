@@ -23,6 +23,7 @@
    说做记彼此一致 / 同种子完全可复现）
    -> :func:`test_yesterday_influences_today`
    -> :func:`test_habit_today_influences_tomorrow`
+   -> :func:`test_habit_gap_when_walk_skipped`（加固：承接须基于真实昨日经历）
    -> :func:`test_say_do_remember_consistency`
    -> :func:`test_same_seed_full_determinism`
 10. （附加）事件队列遵循 054 契约（dedup 幂等、状态机、退避、滞留恢复）
@@ -821,6 +822,7 @@ class SimulationCore:
         self._consolidated_memory_ids: set[str] = set()
         self.pending_commits: list[dict[str, Any]] = []   # 承诺（提醒）
         self._recent_activity_phrases: list[str] = []     # 当日自主活动的口语化近况
+        self._last_walk_day: int | None = None            # 最近一次散步发生在第几天
         self.current_day = 1
         self._turn = 0
         self._id_counter = 0
@@ -1120,6 +1122,7 @@ class SimulationCore:
             )
             if self.walk_habit_enabled:
                 self.habits["散步"] = self.habits.get("散步", 0) + 1
+                self._last_walk_day = self.current_day
         else:
             self._apply_emotion_rules(
                 "活动完成", result_event.id, record.ended_at,
@@ -1257,6 +1260,7 @@ class SimulationCore:
     def day_rollover(self) -> None:
         """日终：归并当日记忆 → 跨天：情绪向基线衰减 10%（昨天影响今天）。"""
         self.consolidate_day()
+        ended_day = self.current_day   # 刚结束的那天（习惯承接判定用）
         self.current_day += 1
         self.clock = _ts(self.current_day, 7, 30)
         self._last_tick = self.clock
@@ -1275,23 +1279,42 @@ class SimulationCore:
                 delta=new - old, cause_event_id=rollover.id,
                 cause_label="跨天情绪衰减（向基线回归）",
             ))
-        # 习惯效应：散步习惯 >=2 次 → 次日基线心情加成（今天习惯影响明天）
+        # 习惯效应：散步习惯 >=2 次 **且昨天确实散了步** → 今日基线心情加成
+        # （今天习惯影响明天）；习惯已成但昨天缺席 → 「习惯未满足」低落
+        # （承接必须基于真实经历，不凭空延续——加固点 2026-12-06）。
         if self.walk_habit_enabled and self.habits.get("散步", 0) >= 2:
-            bonus = min(3.0, float(self.habits["散步"] - 1))
-            habit_event = self.data.ingest(
-                kind="habit", ts=self.clock,
-                summary=f"散步习惯已形成（重复 {self.habits['散步']} 次），"
-                        f"今日基线心情 +{bonus:.0f}",
-            )
-            self._register(habit_event)
-            old = self.emotions["mood"]
-            self.emotions["mood"] = min(100.0, old + bonus)
-            self.emotion_deltas.append(EmotionDelta(
-                ts=self.clock, dimension="mood", old=old,
-                new=self.emotions["mood"], delta=bonus,
-                cause_event_id=habit_event.id,
-                cause_label="昨日习惯延续：散步习惯带来基线加成",
-            ))
+            if self._last_walk_day == ended_day:
+                bonus = min(3.0, float(self.habits["散步"] - 1))
+                habit_event = self.data.ingest(
+                    kind="habit", ts=self.clock,
+                    summary=f"散步习惯已形成（重复 {self.habits['散步']} 次，"
+                            f"昨日已散步），今日基线心情 +{bonus:.0f}",
+                )
+                self._register(habit_event)
+                old = self.emotions["mood"]
+                self.emotions["mood"] = min(100.0, old + bonus)
+                self.emotion_deltas.append(EmotionDelta(
+                    ts=self.clock, dimension="mood", old=old,
+                    new=self.emotions["mood"], delta=bonus,
+                    cause_event_id=habit_event.id,
+                    cause_label="昨日习惯延续：散步习惯带来基线加成",
+                ))
+            else:
+                gap_event = self.data.ingest(
+                    kind="habit_gap", ts=self.clock,
+                    summary=f"习惯未满足：散步习惯已形成（重复 "
+                            f"{self.habits['散步']} 次）但昨天（第 {ended_day} 天）"
+                            f"没有散步",
+                )
+                self._register(gap_event)
+                old = self.emotions["calm"]
+                self.emotions["calm"] = max(0.0, old - 3.0)
+                self.emotion_deltas.append(EmotionDelta(
+                    ts=self.clock, dimension="calm", old=old,
+                    new=self.emotions["calm"], delta=-3.0,
+                    cause_event_id=gap_event.id,
+                    cause_label="习惯未满足：昨天缺席散步，今天有点蔫",
+                ))
 
     # -- 日终归并（真实 memory_lifecycle 纯函数） ---------------------------
 
@@ -1390,6 +1413,7 @@ class SimulationCore:
             "consolidated_memory_ids": sorted(self._consolidated_memory_ids),
             "pending_commits": list(self.pending_commits),
             "recent_activity_phrases": list(self._recent_activity_phrases),
+            "last_walk_day": self._last_walk_day,
             "active_activity": (
                 self._active_activity.to_dict() if self._active_activity else None),
             "active_queue_event_id": (
@@ -1465,6 +1489,7 @@ class SimulationCore:
         core.pending_commits = list(snapshot["pending_commits"])
         core._recent_activity_phrases = list(
             snapshot.get("recent_activity_phrases", []))
+        core._last_walk_day = snapshot.get("last_walk_day")
         active = snapshot.get("active_activity")
         if active:
             core._active_activity = ActivityRecord(
@@ -2014,6 +2039,49 @@ def test_habit_today_influences_tomorrow() -> None:
     assert rerun_cf.emotions == counterfactual.emotions
 
 
+def test_habit_gap_when_walk_skipped() -> None:
+    """加固验证：习惯已成但昨天缺席散步 → 「习惯未满足」低落，而非凭空加成。
+
+    承接必须基于真实经历（用户验收的关键判断）：昨天没做的事，今天不能
+    假装「习惯延续」受益；缺席本身注册为事件（habit_gap），情绪增量可追溯。
+    """
+    core = SimulationCore(seed=SEED)
+    core.handle_message("早啊")
+    # 习惯已形成（2 次），但最近一次散步是「前天」——昨天缺席
+    core.habits["散步"] = 2
+    core._last_walk_day = 0          # 第 0 天不存在 → 昨天（第 1 天）没散步
+    core.day_rollover()              # 结束第 1 天 → 进入第 2 天
+
+    gap_deltas = [d for d in core.emotion_deltas
+                  if "习惯未满足" in d.cause_label]
+    assert gap_deltas, "缺席散步未产生「习惯未满足」情绪"
+    delta = gap_deltas[0]
+    assert delta.delta == -3.0 and delta.dimension == "calm"
+    # 缺席事件已注册且为情绪原因（可追溯）
+    gap_events = [e for e in core.timeline if e.kind == "habit_gap"]
+    assert gap_events and gap_events[0].id == delta.cause_event_id
+    assert "没有散步" in gap_events[0].summary
+    # 没有凭空加成：心情增量中不存在「昨日习惯延续」
+    assert not [d for d in core.emotion_deltas if "昨日习惯延续" in d.cause_label]
+
+    # 对照：昨天散了步 → 正常加成（加固不破坏原行为）
+    core2 = SimulationCore(seed=SEED)
+    core2.handle_message("早啊")
+    core2.habits["散步"] = 2
+    core2._last_walk_day = 1          # 昨天（第 1 天）散了步
+    core2.day_rollover()
+    bonus_deltas = [d for d in core2.emotion_deltas
+                    if "昨日习惯延续" in d.cause_label]
+    assert bonus_deltas and bonus_deltas[0].delta > 0
+    assert not [d for d in core2.emotion_deltas if "习惯未满足" in d.cause_label]
+
+    # 跨重启：last_walk_day 随快照恢复（重启不改变承接依据）
+    restored = SimulationCore.restore(
+        json.loads(json.dumps(core.snapshot(), ensure_ascii=False)))
+    assert restored._last_walk_day == core._last_walk_day
+    assert restored.habits == core.habits
+
+
 def test_say_do_remember_consistency() -> None:
     """验收 9c：说/做/记彼此一致——说的在记忆里、记的来自真实事件、做的兑现说的。"""
     core = run_full_scenario(seed=SEED, until_day=3)
@@ -2097,13 +2165,15 @@ def test_event_queue_follows_054_state_machine() -> None:
     assert expected_delay == 4.0
     core.data.transition(first, "queued", ts + timedelta(minutes=2))  # failed→queued 合法
 
-    # c) 事件类型契约：七类之外拒绝入队
+    # c) 事件类型契约：054 七类 + 057 深化四类之外拒绝入队
     with pytest.raises(QueueContractError):
         core.data.ingest(kind="x", ts=ts, summary="非法类型",
                          event_type="NotAnEventType")
     assert set(EVENT_TYPES) == {
         "ConversationTurn", "TaskCompleted", "DecisionMade", "UserCorrection",
         "FileChanged", "AgentHandoff", "IncidentResolved",
+        "InterestExpressed", "ScheduleMentioned", "EmotionTriggered",
+        "PromiseMade",
     }
 
     # d) 滞留恢复：running + 租约过期 → retry

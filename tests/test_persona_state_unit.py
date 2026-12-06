@@ -12,10 +12,12 @@ import pytest
 
 from amo_data.persona_state import (
     BASE_INTENSITY,
+    CARRYOVER_RATIO,
     EMOTION_TONES,
     MOOD_LADDER,
     PERSONA_STATE_DDL,
     PERSONA_STATE_TABLES,
+    EmotionState,
     EmotionStateMachine,
     ExperienceEvent,
     ExpressionStyleTracker,
@@ -23,6 +25,7 @@ from amo_data.persona_state import (
     PhysicalStateTracker,
     StablePersona,
     TraitRecord,
+    TransitionRecord,
 )
 
 ROOT = Path(__file__).parents[1]
@@ -202,10 +205,14 @@ def test_emotion_persists_decays_and_is_replaced_by_later_experience():
     assert abs(mid.intensity - (BASE_INTENSITY + 0.6 * 0.5 ** (2 / 6))) < 1e-3
     assert mid.source_event_ref == "memory_events:e1"  # 衰减不改来源
 
+    mid_intensity = mid.intensity  # 快照数值（state 是可变引用，advance 后会变）
     clock.advance(hours=24)
     engine.emotion.refresh(clock())
     late = engine.emotion.state
-    assert BASE_INTENSITY <= late.intensity < 0.15  # 确定性半衰期衰减
+    # 跨天承接：不完全衰掉，保留上期强度的 CARRYOVER_RATIO（昨天的开心事今天仍有余韵）
+    assert abs(late.intensity - (BASE_INTENSITY + (mid_intensity - BASE_INTENSITY) * CARRYOVER_RATIO)) < 1e-3
+    assert late.carryover_count == 1
+    assert late.carryover_from == "memory_events:e1"
     assert late.emotion == "joy"
 
     # 之后的不愉快经历慢慢覆盖（新来源），但历史不被抹掉。
@@ -317,8 +324,11 @@ def test_internal_snapshot_and_external_expression_hint_are_separated():
     assert external["notes"]
     assert external["register"]  # 来自 VOICE canon 的稳定语域
 
-    # 内外来自同一状态：经历改变情绪后，外部语气随之自然变化。
-    engine.apply_experience(ExperienceEvent(event_ref="memory_events:e3", valence=-0.3))
+    # 内外来自同一状态：强经历改变情绪后，外部语气随之自然变化
+    # （arousal 0.5 → 事件强度 0.5 ≥ 迟滞阈值，足以切换标签）。
+    engine.apply_experience(
+        ExperienceEvent(event_ref="memory_events:e3", valence=-0.3, arousal=0.5)
+    )
     assert engine.external_expression_hint()["tone"] == EMOTION_TONES["annoyance"]
     assert engine.internal_snapshot()["emotion"]["emotion"] == "annoyance"
 
@@ -357,3 +367,143 @@ def test_facet_trackers_reject_unsourced_updates():
     expression = ExpressionStyleTracker()
     with pytest.raises(ValueError):
         expression.set_style("x", source_ref=" ")
+
+
+# ---------------------------------------------------------------------------
+# 6. JSON 通路 round-trip：to_dict → from_dict → 等值（不依赖 DB 完整重建）
+# ---------------------------------------------------------------------------
+def test_trait_record_json_round_trip():
+    record = TraitRecord(
+        trait_id="沈心沫::outdoor_love::v2",
+        subject_id="沈心沫",
+        domain="INTEREST",
+        key="outdoor_love",
+        version=2,
+        partition="GROWTH",
+        mutability="IMMUTABLE",
+        value={"level": 0.9, "tags": ["湖", "散步"]},
+        expression_rules={"max_len": 40},
+        contexts=["private", "outdoor"],
+        revision=3,
+        source_ref="memory_events:evt-1",
+        verification="USER_STATED",
+        supersedes="沈心沫::outdoor_love::v1",
+        created_at=BASE,
+        updated_at=BASE + timedelta(hours=2),
+    )
+    payload = json.loads(json.dumps(record.to_dict(), ensure_ascii=False))
+    restored = TraitRecord.from_dict(payload)
+    assert restored == record
+
+
+def test_trait_record_from_dict_defaults_and_none_fields():
+    minimal = TraitRecord.from_dict({
+        "trait_id": "t::k::v1", "subject_id": "t", "domain": "D", "key": "k",
+    })
+    assert minimal.version == 1
+    assert minimal.partition == "GROWTH"
+    assert minimal.mutability == "SLOW_DRIFT"
+    assert minimal.value == {}
+    assert minimal.contexts == []
+    assert minimal.verification is None
+    assert minimal.supersedes is None
+    assert minimal.created_at is None
+
+
+def test_emotion_state_json_round_trip():
+    state = EmotionState(
+        emotion="joy",
+        intensity=0.7,
+        mood="up",
+        mood_pressure=0.25,
+        source_event_ref="memory_events:e1",
+        since=BASE,
+        last_changed_at=BASE + timedelta(minutes=30),
+        last_decay_at=BASE + timedelta(hours=1),
+        mood_updated_at=BASE + timedelta(minutes=40),
+        changed_because="被夸了",
+        behavior_effect={"speech": "短句"},
+        revision=2,
+    )
+    payload = json.loads(json.dumps(state.to_dict(), ensure_ascii=False))
+    restored = EmotionState.from_dict(payload)
+    assert restored == state
+
+
+def test_emotion_state_from_dict_defaults():
+    restored = EmotionState.from_dict({})
+    assert restored.emotion == "calm"
+    assert restored.intensity == BASE_INTENSITY
+    assert restored.since is None
+    assert restored.last_decay_at is None
+
+
+def test_transition_record_json_round_trip():
+    transition = TransitionRecord(
+        at=BASE,
+        from_emotion="calm",
+        from_intensity=BASE_INTENSITY,
+        to_emotion="joy",
+        to_intensity=0.7,
+        trigger_event_ref="memory_events:e1",
+        trigger_kind="experience",
+        reason="被夸了",
+    )
+    payload = json.loads(json.dumps(transition.to_dict(), ensure_ascii=False))
+    restored = TransitionRecord.from_dict(payload)
+    assert restored == transition
+
+
+def test_transition_record_from_dict_optional_fields_none():
+    restored = TransitionRecord.from_dict({
+        "at": BASE.isoformat(),
+        "from_emotion": None,
+        "from_intensity": None,
+        "to_emotion": "calm",
+        "to_intensity": BASE_INTENSITY,
+        "trigger_event_ref": "memory_events:e2",
+        "trigger_kind": "physical",
+        "reason": "",
+    })
+    assert restored.from_emotion is None
+    assert restored.from_intensity is None
+    assert restored.at == BASE
+
+
+def test_persona_full_rebuild_from_json_without_db():
+    """canon 装载 → snapshot → JSON → from_dict → restore → snapshot 等值。"""
+    engine, _ = make_engine()
+    before = engine.persona.snapshot()
+    payload = json.loads(json.dumps(before, ensure_ascii=False))
+    rebuilt = StablePersona(subject_id=payload["subject_id"])
+    rebuilt.restore([TraitRecord.from_dict(d) for d in payload["traits"]])
+    assert rebuilt.snapshot() == before
+
+
+def test_emotion_machine_rebuild_from_json_without_db():
+    """经历驱动的情绪状态 + 迁移历史，经 JSON 完整重建后行为一致。"""
+    engine, clock = make_engine()
+    engine.apply_experience(
+        ExperienceEvent(event_ref="memory_events:e1", description="被夸了",
+                        valence=0.8, arousal=0.7))
+    clock.advance(hours=3)
+    engine.emotion.refresh(clock())          # 确定性衰减后再重建
+    state_payload = json.loads(
+        json.dumps(engine.emotion.state.to_dict(), ensure_ascii=False))
+    transitions_payload = json.loads(
+        json.dumps([t.to_dict() for t in engine.emotion.history()],
+                   ensure_ascii=False))
+
+    rebuilt_machine = EmotionStateMachine()
+    rebuilt_machine.restore(EmotionState.from_dict(state_payload))
+    rebuilt_machine.restore_transitions(
+        [TransitionRecord.from_dict(d) for d in transitions_payload])
+
+    assert rebuilt_machine.state == engine.emotion.state
+    assert rebuilt_machine.history() == engine.emotion.history()
+    # 重建后继续经历驱动：同一时刻刷新，衰减行为与原件一致
+    clock.advance(hours=3)
+    engine.emotion.refresh(clock())
+    rebuilt_machine.refresh(clock())
+    assert rebuilt_machine.state == engine.emotion.state
+    assert rebuilt_machine.state.intensity == engine.emotion.state.intensity

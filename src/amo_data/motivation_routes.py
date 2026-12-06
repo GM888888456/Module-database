@@ -56,6 +56,8 @@ class MotivationIntendRequest(BaseModel):
     """兴趣记录（domain/item/intensity/verification）."""
     past: list[dict[str, Any]] = Field(default_factory=list)
     """近期经历（id/place/valence/importance/recency_days）."""
+    yesterday_unresolved: list[dict[str, Any]] = Field(default_factory=list)
+    """昨日未竟意愿（label/reason/kind）→ 引擎加 continuity 驱动，今天承接."""
     needs: dict[str, float] = Field(default_factory=dict)
     """需求读数（hunger/thirst/energy/fatigue），0-100."""
     time_of_day: str = ""
@@ -135,6 +137,8 @@ def _state_from_request(request: MotivationIntendRequest) -> dict[str, Any]:
         state["interests"] = list(request.interests)
     if request.past:
         state["past_experiences"] = list(request.past)
+    if request.yesterday_unresolved:
+        state["yesterday_unresolved"] = list(request.yesterday_unresolved)
     return state
 
 

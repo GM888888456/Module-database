@@ -52,6 +52,37 @@ _TRANSACTION_COLUMNS = (
     "source_ref, created_at"
 )
 
+# Ledger sign rules (single source of truth for transaction_delta_cents and
+# the balance aggregation SQL below).
+_INFLOW_TYPES = ("INCOME", "REFUND")
+_OUTFLOW_TYPES = ("EXPENSE", "PAYMENT", "TRANSFER")
+
+
+def _sql_in_list(types: tuple[str, ...]) -> str:
+    return "(" + ",".join(f"'{value}'" for value in types) + ")"
+
+
+def transaction_delta_cents(
+    transaction_type: str, amount_cents: int, reversed_type: str | None = None
+) -> int:
+    """Signed ledger delta of one transaction for balance aggregation.
+
+    INCOME/REFUND are inflows; EXPENSE/PAYMENT/TRANSFER are outflows; a
+    REVERSAL takes the opposite sign of the transaction it compensates
+    (append-only corrections never rewrite history); OTHER and reversals
+    whose target is unknown, OTHER, or itself a REVERSAL contribute zero.
+    """
+    if transaction_type in _INFLOW_TYPES:
+        return amount_cents
+    if transaction_type in _OUTFLOW_TYPES:
+        return -amount_cents
+    if transaction_type == "REVERSAL":
+        if reversed_type in _INFLOW_TYPES:
+            return -amount_cents
+        if reversed_type in _OUTFLOW_TYPES:
+            return amount_cents
+    return 0
+
 
 # ---------------------------------------------------------------------------
 # Request / response models (defined in-module by contract; not in schemas.py)
@@ -494,22 +525,24 @@ async def get_account_balance(
     principal: Annotated[Principal, Depends(require_scope("data:read:domain:finance"))],
 ) -> FinanceBalanceResponse:
     allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    inflow_sql = _sql_in_list(_INFLOW_TYPES)
+    outflow_sql = _sql_in_list(_OUTFLOW_TYPES)
     async with database.connection() as conn:
         row = await conn.fetchrow(
-            """
+            f"""
             SELECT a.id,
                    a.currency,
                    a.balance_cents,
                    COALESCE(SUM(
                        CASE
-                           WHEN t.transaction_type IN ('INCOME','REFUND') THEN t.amount_cents
-                           WHEN t.transaction_type IN ('EXPENSE','PAYMENT','TRANSFER')
+                           WHEN t.transaction_type IN {inflow_sql} THEN t.amount_cents
+                           WHEN t.transaction_type IN {outflow_sql}
                                THEN -t.amount_cents
                            WHEN t.transaction_type = 'REVERSAL' THEN (
                                CASE
-                                   WHEN rev.transaction_type IN ('INCOME','REFUND')
+                                   WHEN rev.transaction_type IN {inflow_sql}
                                        THEN -t.amount_cents
-                                   WHEN rev.transaction_type IN ('EXPENSE','PAYMENT','TRANSFER')
+                                   WHEN rev.transaction_type IN {outflow_sql}
                                        THEN t.amount_cents
                                    ELSE 0
                                END

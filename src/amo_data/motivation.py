@@ -45,7 +45,12 @@ this module is data-model/engine only and must not be edited there):
   * schedule/weather/venue data → ``state["environment"]`` and per-intention
     ``attrs`` (cost/distance_km/open/opens_at/duration_min);
   * recent lived experiences → ``state["past_experiences"]``
-    (id/place/valence/importance/recency_days).
+    (id/place/valence/importance/recency_days);
+  * unresolved intentions carried from yesterday (``life_timeline``'s
+    ``carry_forward_unresolved``) → ``state["yesterday_unresolved"]``
+    (list of {label, reason, kind}); the engine adds a mild EXPERIENCE
+    "continuity_carry_forward" driver so unfinished wishes resurface today
+    (v4.0 生活节奏：昨天→今天一致).
 - Plugin side consumes:
   * ``rank_intentions()`` replaces ``wander.pick_destination()``'s random pick
     (motivation-driven, not random);
@@ -707,7 +712,65 @@ def _candidate_pool(state: Mapping[str, Any]) -> list[_Candidate]:
                 )
             )
 
+    # --- 未竟意愿承接（昨天→今天连续性，v4.0 生活节奏）---
+    # state["yesterday_unresolved"]：昨天「计划未发生/被改计划」的意愿
+    # （life_timeline.carry_forward_unresolved 产出）。今天对同类事温和提升
+    # 意愿——没做成/没去成的事，今天更想完成它。可追溯到具体那条未竟记录。
+    for i, item in enumerate(
+        _as_list(state.get("yesterday_unresolved") or state.get("unresolved"))
+    ):
+        if not isinstance(item, Mapping):
+            continue
+        label = str(item.get("label") or item.get("item") or "").strip()
+        reason = str(item.get("reason") or "").strip()
+        kind = _continuity_kind(label, item.get("kind"))
+        if not kind:
+            continue
+        weight = 0.25  # 承接是温和提升，不压过当下更强的需求/情绪
+        cands.append(
+            _Candidate(
+                kind,
+                ("接着昨天没做成：" + label) if label else KIND_LABELS.get(kind, "想再做一次"),
+                weight,
+                Driver(
+                    "EXPERIENCE",
+                    f"经历：未竟意愿承接（{label or kind}）",
+                    weight,
+                    {
+                        "state_key": f"yesterday_unresolved[{i}]",
+                        "label": label,
+                        "reason": reason,
+                        "origin_kind": item.get("kind"),
+                        "rule": "continuity_carry_forward",
+                    },
+                ),
+            )
+        )
+
     return cands
+
+
+def _continuity_kind(label: str, origin_kind: Any = None) -> str | None:
+    """未竟意愿 → 今天要承接的引擎 kind（关键词口径与插件 INTENT_KEYWORDS 一致）。"""
+    if origin_kind:
+        candidate = str(origin_kind).strip().upper()
+        if candidate in KIND_LABELS:
+            return candidate
+    text = str(label or "")
+    if not text:
+        return None
+    for keywords, kind in (
+        (("公园", "散步", "走走", "出门", "出去", "看看", "骑车"), "GO_OUT"),
+        (("休息", "歇", "躺", "窝", "静静", "在家", "家里", "睡"), "REST"),
+        (("吃", "饭", "喝", "饿", "做点"), "EAT"),
+        (("书", "读", "看剧", "电影", "影音"), "PURSUE_INTEREST"),
+        (("朋友", "聊", "说话", "聚", "陪", "哄"), "TALK"),
+        (("购物", "买", "商场", "超市", "菜市", "逛"), "VISIT"),
+    ):
+        if any(word in text for word in keywords):
+            return kind
+    # 想做的事没做成 → 今天更想出门把它完成（默认承接为 GO_OUT）
+    return "GO_OUT"
 
 
 def _intention_id(kind: str, label: str, drivers: tuple[Driver, ...]) -> str:

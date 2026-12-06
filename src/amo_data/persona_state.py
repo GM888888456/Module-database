@@ -46,6 +46,15 @@ __all__ = [
     "EMOTION_TONES",
     "EMOTION_BEHAVIOR_EFFECTS",
     "MOOD_LADDER",
+    "CARRYOVER_HORIZON_HOURS",
+    "CARRYOVER_RATIO",
+    "HYSTERESIS_WEAK_INTENSITY",
+    "HYSTERESIS_BLEND",
+    "SMOOTHING_RETENTION",
+    "DRIFT_STEP_RATIO",
+    "RELATIONSHIP_TIERS",
+    "EXPRESSION_STYLE_MATRIX",
+    "resolve_expression_style",
     "ExperienceEvent",
     "TraitRecord",
     "TraitAuditRecord",
@@ -69,6 +78,22 @@ def utcnow() -> datetime:
 
 def _iso(value: datetime | None) -> str | None:
     return value.isoformat() if value is not None else None
+
+
+def _parse_dt(value: Any) -> datetime | None:
+    """``_iso`` 的逆变换：ISO 字符串/datetime → datetime（naive 补 UTC）。
+
+    JSON 通路重建用（与 AsyncpgPersonaStateStore 的行重建语义一致：
+    时间戳带时区往返，naive 视为 UTC）。
+    """
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value
+    stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp
 
 
 def _clamp(value: float, low: float, high: float) -> float:
@@ -234,6 +259,14 @@ MOOD_SHIFT_THRESHOLD = 1.2             # 压力累积到该阈值 mood 才移动
 MIN_EXPERIENCED_INTENSITY = 0.3        # 有经历驱动的情绪强度下限
 MAX_TRANSITION_HISTORY = 50
 
+# 跨天/跨重启的情绪连续（V4-1 深化：迟滞 / 衰减 / 承接昨天→今天）。
+CARRYOVER_HORIZON_HOURS = 4.0          # 间隔 ≥ 该值视为跨期（隔夜/重启），启用承接
+CARRYOVER_RATIO = 0.25                 # 上期强度按比例承接进本期（昨天的情绪今天仍有残余）
+HYSTERESIS_WEAK_INTENSITY = 0.45       # 弱事件（低于该强度）不切换情绪标签，只推移当前强度
+HYSTERESIS_BLEND = 0.5                 # 弱事件对强度推移的幅度比例（迟滞：小输入不翻状态）
+SMOOTHING_RETENTION = 0.5              # 强事件切换标签时保留旧强度的一半（情绪渐变不跳变）
+DRIFT_STEP_RATIO = 0.3                 # 单次经历对 trait 的漂移步长（多次经历累积成显著变化）
+
 
 def emotion_for_valence(valence: float) -> str:
     """由经历效价确定性映射到目标情绪（无随机）。"""
@@ -266,10 +299,16 @@ class ExperienceEvent:
     kind: str = "experience"        # 'experience' | 'physical'
     magnitude: float | None = None  # physical 事件：疲劳程度 0..1
     at: datetime | None = None      # 经历发生时间（缺省用引擎时钟）
+    trait_key: str | None = None    # 该经历同时驱动的人格 trait 缓慢漂移（GROWTH 演化）
+    drift: dict[str, Any] | None = None  # trait 漂移方向（apply_partial_drift 按 step 部分应用）
 
     def __post_init__(self) -> None:
         if not isinstance(self.event_ref, str) or not self.event_ref.strip():
             raise ValueError("经历事件必须携带 event_ref（经历来源），禁止无来源变化")
+        if self.trait_key and not self.drift:
+            raise ValueError("trait_key 必须配合非空 drift（漂移方向）")
+        if self.drift and not self.trait_key:
+            raise ValueError("drift 必须指明 trait_key（漂移目标）")
         if self.kind not in ("experience", "physical"):
             raise ValueError(f"未知经历事件类型: {self.kind!r}")
         if not -1.0 <= self.valence <= 1.0:
@@ -318,7 +357,33 @@ class TraitRecord:
             "source_ref": self.source_ref,
             "verification": self.verification,
             "supersedes": self.supersedes,
+            "created_at": _iso(self.created_at),
+            "updated_at": _iso(self.updated_at),
         }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "TraitRecord":
+        """``to_dict`` 的对称逆变换：JSON 通路完整重建（不依赖 DB）。"""
+        return cls(
+            trait_id=str(data["trait_id"]),
+            subject_id=str(data["subject_id"]),
+            domain=str(data["domain"]),
+            key=str(data["key"]),
+            version=int(data.get("version", 1)),
+            partition=str(data.get("partition") or "GROWTH"),
+            mutability=str(data.get("mutability") or "SLOW_DRIFT"),
+            value=dict(data.get("value") or {}),
+            expression_rules=dict(data.get("expression_rules") or {}),
+            contexts=[str(c) for c in (data.get("contexts") or [])],
+            revision=int(data.get("revision", 0)),
+            source_ref=str(data.get("source_ref") or ""),
+            verification=(str(data["verification"])
+                          if data.get("verification") is not None else None),
+            supersedes=(str(data["supersedes"])
+                        if data.get("supersedes") is not None else None),
+            created_at=_parse_dt(data.get("created_at")),
+            updated_at=_parse_dt(data.get("updated_at")),
+        )
 
 
 @dataclass(frozen=True)
@@ -349,6 +414,37 @@ class TraitAuditRecord:
             "reason": self.reason,
             "at": _iso(self.at),
         }
+
+
+def _merge_drift(
+    current: Mapping[str, Any], proposed: Mapping[str, Any], step: float
+) -> dict[str, Any]:
+    """确定性部分合并：数值按 step 移动、列表追加去重、字典递归、标量覆盖。
+
+    渐进性来自「单次只走 step 比例 + 多次经历累积」；标量覆盖的渐进性由
+    事件频率保证，审计保留 old/new 全量。
+    """
+    merged = dict(current)
+    for key, proposed_value in proposed.items():
+        current_value = current.get(key)
+        if isinstance(proposed_value, dict) and isinstance(current_value, dict):
+            merged[key] = _merge_drift(current_value, proposed_value, step)
+        elif (
+            isinstance(proposed_value, (int, float))
+            and not isinstance(proposed_value, bool)
+            and isinstance(current_value, (int, float))
+            and not isinstance(current_value, bool)
+        ):
+            merged[key] = round(current_value + (proposed_value - current_value) * step, 4)
+        elif isinstance(proposed_value, list) and isinstance(current_value, list):
+            combined = list(current_value)
+            for item in proposed_value:
+                if item not in combined:
+                    combined.append(item)
+            merged[key] = combined
+        else:
+            merged[key] = proposed_value
+    return merged
 
 
 class StablePersona:
@@ -492,6 +588,75 @@ class StablePersona:
         self._audit.append(audit)
         return audit
 
+    def apply_partial_drift(
+        self,
+        key: str,
+        proposed: Mapping[str, Any],
+        *,
+        trigger_event_ref: str,
+        step: float = DRIFT_STEP_RATIO,
+        reason: str = "",
+        now: datetime | None = None,
+    ) -> TraitAuditRecord:
+        """经历驱动的人格 trait 渐进漂移（GROWTH 演化）。
+
+        单次经历只把提议变化按 ``step`` 比例部分应用（数值按步长移动、列表
+        追加去重、字典递归、标量覆盖），重复的同类经历累积成显著变化——
+        一次经历不重塑人格。FOUNDATION/IMMUTABLE trait 仍按 canon 规则以
+        GROWTH 新版本追加（原始版本不动）；SLOW_DRIFT trait 原地更新。
+        全部写审计（delta 含 step/proposed/previous）。
+        """
+        when = now or utcnow()
+        ref = (trigger_event_ref or "").strip()
+        if not ref:
+            raise ValueError("trait 漂移必须由经历驱动：trigger_event_ref 不能为空（禁止随机漂移）")
+        current = self._latest(key)
+        if current is None:
+            raise ValueError(f"特征不存在: {key}（读取不重生，请先 seed/装载该特征）")
+
+        old_value = copy.deepcopy(current.value)
+        merged = _merge_drift(old_value, dict(proposed), step)
+
+        if current.mutability == "IMMUTABLE":
+            max_version = max(r.version for r in self._records if r.key == key)
+            growth = replace(
+                current,
+                trait_id=f"{self.subject_id}::{key}::v{max_version + 1}",
+                version=max_version + 1,
+                partition="GROWTH",
+                mutability="SLOW_DRIFT",
+                value=merged,
+                revision=0,
+                supersedes=current.trait_id,
+                created_at=when,
+                updated_at=when,
+            )
+            self._records.append(growth)
+            changed = growth
+            change_kind = "GROWTH_VERSION"
+        else:
+            current.value = merged
+            current.revision += 1
+            current.updated_at = when
+            changed = current
+            change_kind = "SLOW_DRIFT"
+
+        audit = TraitAuditRecord(
+            audit_id=f"{self.subject_id}::{key}::audit::{len(self._audit) + 1}",
+            subject_id=self.subject_id,
+            trait_key=key,
+            trait_version=changed.version,
+            change_kind=change_kind,
+            old_value=old_value,
+            new_value=copy.deepcopy(merged),
+            delta={"step": step, "proposed": dict(proposed), "previous": old_value},
+            trigger_event_ref=ref,
+            reason=reason,
+            at=when,
+        )
+        self._audit.append(audit)
+        return audit
+
     # -- 快照（内部状态分析用；确定性、不含时间戳以保证可重复比较） ----------
     def snapshot(self) -> dict[str, Any]:
         latest = self.traits()
@@ -524,6 +689,8 @@ class EmotionState:
         default_factory=lambda: dict(EMOTION_BEHAVIOR_EFFECTS["calm"])
     )
     revision: int = 0
+    carryover_from: str = ""        # 最近一次跨期承接所承接的来源经历 ref
+    carryover_count: int = 0        # 累计承接次数（跨天/重启审计用；内存态，随进程持久化可选）
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -534,10 +701,40 @@ class EmotionState:
             "source_event_ref": self.source_event_ref,
             "since": _iso(self.since),
             "last_changed_at": _iso(self.last_changed_at),
+            "last_decay_at": _iso(self.last_decay_at),
+            "mood_updated_at": _iso(self.mood_updated_at),
             "changed_because": self.changed_because,
             "behavior_effect": dict(self.behavior_effect),
             "revision": self.revision,
+            "carryover_from": self.carryover_from,
+            "carryover_count": self.carryover_count,
         }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "EmotionState":
+        """``to_dict`` 的对称逆变换：JSON 通路完整重建（不依赖 DB）。
+
+        注意 ``to_dict`` 对 mood_pressure 做 4 位小数舍入；调用方如需
+        逐位一致，请以 to_dict 输出为重建源（round-trip 语义即如此）。
+        """
+        return cls(
+            emotion=str(data.get("emotion") or "calm"),
+            intensity=float(data.get("intensity", BASE_INTENSITY)),
+            mood=str(data.get("mood") or MOOD_DEFAULT),
+            mood_pressure=float(data.get("mood_pressure", 0.0)),
+            source_event_ref=str(data.get("source_event_ref") or ""),
+            since=_parse_dt(data.get("since")),
+            last_changed_at=_parse_dt(data.get("last_changed_at")),
+            last_decay_at=_parse_dt(data.get("last_decay_at")),
+            mood_updated_at=_parse_dt(data.get("mood_updated_at")),
+            changed_because=str(data.get("changed_because")
+                                or "初始状态，尚无经历事件"),
+            behavior_effect=dict(data.get("behavior_effect")
+                                 or dict(EMOTION_BEHAVIOR_EFFECTS["calm"])),
+            revision=int(data.get("revision", 0)),
+            carryover_from=str(data.get("carryover_from") or ""),
+            carryover_count=int(data.get("carryover_count", 0)),
+        )
 
 
 @dataclass(frozen=True)
@@ -562,6 +759,22 @@ class TransitionRecord:
             "trigger_kind": self.trigger_kind,
             "reason": self.reason,
         }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "TransitionRecord":
+        """``to_dict`` 的对称逆变换：JSON 通路完整重建（不依赖 DB）。"""
+        return cls(
+            at=_parse_dt(data["at"]),  # type: ignore[arg-type]
+            from_emotion=(str(data["from_emotion"])
+                          if data.get("from_emotion") is not None else None),
+            from_intensity=(float(data["from_intensity"])
+                            if data.get("from_intensity") is not None else None),
+            to_emotion=str(data["to_emotion"]),
+            to_intensity=float(data["to_intensity"]),
+            trigger_event_ref=str(data.get("trigger_event_ref") or ""),
+            trigger_kind=str(data.get("trigger_kind") or ""),
+            reason=str(data.get("reason") or ""),
+        )
 
 
 class EmotionStateMachine:
@@ -590,16 +803,30 @@ class EmotionStateMachine:
         return list(self._transitions)
 
     def refresh(self, now: datetime) -> None:
-        """确定性衰减：强度按半衰期向基线回落；不改变情绪标签与来源。"""
+        """确定性衰减 + 跨期承接；不改变情绪标签与来源。
+
+        跨天/跨重启连续：
+          * 短间隔（< CARRYOVER_HORIZON_HOURS）：正常半衰期衰减；
+          * 长间隔（隔夜/重启后首次 refresh）：不完全衰掉，按 CARRYOVER_RATIO
+            保留上期强度作为「今天的起点」——昨天的开心事今天仍有余韵，
+            之后随新经历或时间继续淡化；承接来源记入 carryover_from。
+        """
         state = self._state
         if state.last_decay_at is None:
             state.last_decay_at = state.last_changed_at or now
         elapsed_hours = (now - state.last_decay_at).total_seconds() / 3600.0
         if elapsed_hours > 0 and state.intensity > BASE_INTENSITY:
-            factor = _decay_factor(elapsed_hours, EMOTION_HALF_LIFE_HOURS)
-            state.intensity = max(
-                BASE_INTENSITY, round(BASE_INTENSITY + (state.intensity - BASE_INTENSITY) * factor, 4)
-            )
+            if elapsed_hours >= CARRYOVER_HORIZON_HOURS:
+                state.intensity = round(
+                    BASE_INTENSITY + (state.intensity - BASE_INTENSITY) * CARRYOVER_RATIO, 4
+                )
+                state.carryover_from = state.source_event_ref
+                state.carryover_count += 1
+            else:
+                factor = _decay_factor(elapsed_hours, EMOTION_HALF_LIFE_HOURS)
+                state.intensity = max(
+                    BASE_INTENSITY, round(BASE_INTENSITY + (state.intensity - BASE_INTENSITY) * factor, 4)
+                )
             state.last_decay_at = now
         self._decay_mood_pressure(now)
 
@@ -623,12 +850,28 @@ class EmotionStateMachine:
 
         at = event.at or now
         hint = event.emotion_hint if event.emotion_hint in EMOTION_VOCABULARY else None
-        target = hint or emotion_for_valence(event.valence)
+        event_target = hint or emotion_for_valence(event.valence)
         raw_intensity = event.arousal if event.arousal > 0 else abs(event.valence)
-        intensity = round(_clamp(raw_intensity, MIN_EXPERIENCED_INTENSITY, 1.0), 4)
+        event_intensity = round(_clamp(raw_intensity, MIN_EXPERIENCED_INTENSITY, 1.0), 4)
 
         prev_emotion = self._state.emotion
         prev_intensity = self._state.intensity
+
+        # 迟滞：弱事件（强度低于阈值）不切换情绪标签，只把当前强度向事件
+        #  implied 值推移一半——小输入不翻状态；强事件切换标签，但强度保留
+        #  旧值的一半（渐变，不每轮跳变）。两者都写 transition（经历驱动）。
+        #  显式 emotion_hint 是调用方的权威信号，绕过迟滞直接切换。
+        if (event_intensity < HYSTERESIS_WEAK_INTENSITY
+                and hint is None
+                and event_target != prev_emotion
+                and prev_intensity >= event_intensity):
+            target = prev_emotion
+            intensity = round(
+                prev_intensity + (event_intensity - prev_intensity) * HYSTERESIS_BLEND, 4
+            )
+        else:
+            target = event_target
+            intensity = round(max(event_intensity, prev_intensity * SMOOTHING_RETENTION), 4)
 
         self._state.emotion = target
         self._state.intensity = intensity
@@ -743,6 +986,46 @@ class ExpressionStyleState:
         }
 
 
+# 表达风格 × 关系层级的自动适配矩阵（V4-1 深化③）：手动 set_style 优先，
+# 未手动设定时由当前情绪 × 关系层级确定性推导（public 层不随情绪变化：
+# canon「公开距离与礼节」——得体礼貌、保持距离、不撒娇）。
+RELATIONSHIP_TIERS = ("intimate", "close", "public")
+EXPRESSION_STYLE_MATRIX: dict[str, dict[str, str]] = {
+    "intimate": {
+        "joy": "撒娇轻快，话里带甜",
+        "affection": "软糯黏人，撒娇不缠人",
+        "calm": "自然松弛，有一搭没一搭",
+        "annoyance": "傲娇嘴硬，但会给台阶",
+        "sadness": "安静，语气低低的，想被哄",
+        "anxiety": "爱确认细节，有点絮叨",
+        "guilt": "诚恳认错，不绕开责任",
+        "proud": "小小得意，会讨夸",
+    },
+    "close": {
+        "joy": "轻快明快，爱打趣",
+        "affection": "热心关照",
+        "calm": "自然舒服",
+        "annoyance": "带点刺，但不记仇",
+        "sadness": "安静一会，哄了会说",
+        "anxiety": "会找人确认",
+        "guilt": "直白道歉，不绕弯子",
+        "proud": "毫不掩饰地小得意一下",
+    },
+    "public": {
+        "_default": "得体礼貌，保持距离，不撒娇",
+    },
+}
+
+
+def resolve_expression_style(emotion: str, relationship: str) -> str:
+    """情绪 × 关系层级 → 表达风格（确定性查表；未知层级回落 intimate）。"""
+    tier = relationship if relationship in EXPRESSION_STYLE_MATRIX else "intimate"
+    table = EXPRESSION_STYLE_MATRIX[tier]
+    if tier == "public":
+        return table.get("_default") or "得体礼貌，保持距离"
+    return table.get(emotion) or table.get("calm") or "natural"
+
+
 class ExpressionStyleTracker:
     def __init__(self, initial: ExpressionStyleState | None = None) -> None:
         self._state = initial or ExpressionStyleState()
@@ -789,29 +1072,45 @@ class PersonaStateEngine:
         self.physical = physical or PhysicalStateTracker()
         self.expression = expression or ExpressionStyleTracker()
 
-    # -- 经历入口（情绪/身体变化唯一通道） ----------------------------------
+    # -- 经历入口（情绪/身体变化唯一通道；可附带 trait 漂移） ----------------
     def apply_experience(self, event: ExperienceEvent) -> dict[str, Any]:
         now = self._now()
         at = event.at or now
         if event.kind == "physical":
             self.physical.record(event, now=at)
-            return {
+            result: dict[str, Any] = {
                 "kind": "physical",
                 "event_ref": event.event_ref,
                 "emotion_changed": False,
                 "emotion": self.emotion.state.emotion,
                 "physical_updated": True,
             }
-        transition = self.emotion.apply_experience(event, now=at)
-        return {
-            "kind": "experience",
-            "event_ref": event.event_ref,
-            "emotion_changed": True,
-            "to_emotion": transition.to_emotion,
-            "to_intensity": transition.to_intensity,
-            "mood": self.emotion.state.mood,
-            "physical_updated": False,
-        }
+        else:
+            transition = self.emotion.apply_experience(event, now=at)
+            result = {
+                "kind": "experience",
+                "event_ref": event.event_ref,
+                "emotion_changed": True,
+                "to_emotion": transition.to_emotion,
+                "to_intensity": transition.to_intensity,
+                "mood": self.emotion.state.mood,
+                "physical_updated": False,
+            }
+        # GROWTH 演化：经历可同时驱动人格 trait 渐进漂移（带审计，FOUNDATION 不变）。
+        if event.trait_key and event.drift:
+            drift_audit = self.persona.apply_partial_drift(
+                event.trait_key,
+                event.drift,
+                trigger_event_ref=event.event_ref,
+                reason=f"经历 {event.event_ref}",
+                now=at,
+            )
+            result["drift"] = drift_audit.to_dict()
+            result["trait"] = (self.persona.trait(event.trait_key).to_dict()
+                               if self.persona.trait(event.trait_key) else None)
+        else:
+            result["drift"] = None
+        return result
 
     def set_expression_style(self, style: str, *, source_ref: str, reason: str = "") -> None:
         self.expression.set_style(style, source_ref=source_ref, reason=reason, now=self._now())
@@ -832,16 +1131,33 @@ class PersonaStateEngine:
             "emotion": emotion_dict,
             "physical": self.physical.snapshot(),
             "expression_style": self.expression.snapshot(),
+            "expression_style_adapted": self.expression_style_for(),
             "recent_transitions": [t.to_dict() for t in self.emotion.history()[-10:]],
         }
 
+    # -- 表达风格：手动设定优先，否则情绪 × 关系自动适配 ----------------------
+    def expression_style_for(self, relationship: str = "intimate") -> dict[str, Any]:
+        """当前表达风格：手动 set_style（带来源）优先；否则按情绪×关系层级推导。"""
+        manual = self.expression.snapshot()
+        if manual.get("source_ref"):
+            return {**manual, "auto": False}
+        self.emotion.refresh(self._now())
+        state = self.emotion.state
+        style = resolve_expression_style(state.emotion, relationship)
+        return {
+            "style": style,
+            "reason": f"自动适配：情绪 {state.emotion} × 关系 {relationship}",
+            "source_ref": "",
+            "auto": True,
+        }
+
     # -- 外部表达倾向（给回复层；纯字符串/列表，无机械状态 dump） -------------
-    def external_expression_hint(self) -> dict[str, Any]:
+    def external_expression_hint(self, relationship: str = "intimate") -> dict[str, Any]:
         now = self._now()
         self.emotion.refresh(now)
         state = self.emotion.state
         physical = self.physical.snapshot()
-        style = self.expression.snapshot()
+        style = self.expression_style_for(relationship)
 
         tone = EMOTION_TONES.get(state.emotion, "自然")
         effect = EMOTION_BEHAVIOR_EFFECTS.get(state.emotion, EMOTION_BEHAVIOR_EFFECTS["calm"])
@@ -878,6 +1194,7 @@ class PersonaStateEngine:
             "warmth": effect["warmth"],
             "pacing": pacing,
             "style": style.get("style", "natural"),
+            "relationship": relationship,
             "notes": notes,
             "avoid_misread": avoid_misread,
             "format_forbidden": self._format_forbidden(),
