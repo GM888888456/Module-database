@@ -210,6 +210,25 @@ async def test_consolidate_idempotent_by_fingerprint():
 
 
 @pytest.mark.asyncio
+async def test_fragment_window_excludes_already_consolidated_fragments():
+    """Head-of-line blocking guard: the fragment window SQL must exclude
+    fragments already referenced by memory_consolidation_sources, otherwise
+    LIMIT+ASC keeps returning covered old fragments forever and new ones
+    are silently starved (production finding 2026-12-06)."""
+    conn = FakeConn()  # no fragments → run completes with an empty plan
+    result = await mlj.consolidate_into_summary_table(conn, now=NOW)
+    assert result["errors"] == []
+    fragment_query = next(
+        query for query, _ in conn.executed if "UNION ALL" in query
+    )
+    assert "NOT EXISTS" in fragment_query
+    assert "memory_consolidation_sources" in fragment_query
+    # both columns matched → uses idx_consolidation_sources_original
+    assert "cs.source_table = fragments.source_table" in fragment_query
+    assert "cs.source_id = fragments.id" in fragment_query
+
+
+@pytest.mark.asyncio
 async def test_consolidate_fragments_match_pure_planning():
     """The DB read path feeds the same pure plan as memory_lifecycle."""
     rows = [decision_row(1), decision_row(2)]

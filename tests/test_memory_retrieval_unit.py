@@ -6,9 +6,11 @@ RRF 融合与冲突检测（第 4 步）、rerank 排序与权限过滤（第 5 
 """
 
 from datetime import datetime, timedelta, timezone
+from uuid import uuid4
 
 import pytest
 
+from amo_data.auth import Principal
 from amo_data.memory_retrieval import (
     ABSTAIN_ALL_DISPUTED,
     ABSTAIN_ALL_EXPIRED,
@@ -31,6 +33,7 @@ from amo_data.memory_retrieval import (
     compute_corroboration,
     detect_conflicts,
     estimate_tokens,
+    hybrid_retrieve,
     parse_query,
     rerank,
     route_domains,
@@ -723,3 +726,192 @@ def test_evidence_pack_conflict_with_and_quality_fields():
     payload = pack.to_dict()
     assert payload["items"][0]["conflict_with"] == ["b"]
     assert payload["corroborated_items"] == 1
+
+
+# ---------------------------------------------------------------------------
+# 深化②补充：FTS 查询词去功能词（防记忆意图词稀释主题召回 → 误 abstain）
+# ---------------------------------------------------------------------------
+
+
+def test_parse_content_tokens_strips_function_words():
+    parsed = parse_query("你还记得酸菜鱼的做法吗，以前做过", now=NOW)
+    assert "记得" in parsed.tokens
+    assert "以前" in parsed.tokens
+    # FTS/覆盖率/相关闸门用内容词：功能词被剥离
+    assert "记得" not in parsed.content_tokens
+    assert "以前" not in parsed.content_tokens
+    assert "酸菜鱼" in parsed.content_tokens
+    assert "做法" in parsed.content_tokens
+    # 意图/严格模式判定不受影响
+    assert parsed.intent == "historical_fact"
+    assert parsed.strict_mode is True
+
+
+def test_parse_content_tokens_fallback_when_all_stripped():
+    # 「的」被停用词过滤后全为功能词 → 回退原 tokens，避免空查询
+    parsed = parse_query("以前的以前", now=NOW)
+    assert parsed.content_tokens == parsed.tokens
+    assert parsed.content_tokens
+
+
+# ---------------------------------------------------------------------------
+# 并发安全：注入单连接（路由复用）时多路召回必须串行，不得触发 asyncpg
+# InterfaceError（another operation is in progress）。
+# ---------------------------------------------------------------------------
+
+
+class _SingleConnMock:
+    """模拟 asyncpg 单连接：并发查询即抛 InterfaceError。"""
+
+    def __init__(self):
+        self._inflight = 0
+        self.max_inflight = 0
+
+    async def _enter(self):
+        self._inflight += 1
+        self.max_inflight = max(self.max_inflight, self._inflight)
+        if self._inflight > 1:
+            raise RuntimeError("InterfaceError: another operation is in progress")
+
+    async def _exit(self):
+        self._inflight -= 1
+
+    async def fetch(self, sql, *args):
+        await self._enter()
+        try:
+            import asyncio as _aio
+            await _aio.sleep(0)  # 让出控制权，暴露并发
+            return []
+        finally:
+            await self._exit()
+
+    async def fetchval(self, sql, *args):
+        await self._enter()
+        try:
+            import asyncio as _aio
+            await _aio.sleep(0)
+            return False  # 无 embedding 列 → 向量路降级
+        finally:
+            await self._exit()
+
+    async def execute(self, sql, *args):
+        await self._enter()
+        try:
+            import asyncio as _aio
+            await _aio.sleep(0)
+            return None
+        finally:
+            await self._exit()
+
+
+async def test_hybrid_retrieve_serializes_injected_connection():
+    principal = Principal(
+        id=uuid4(), code="t", principal_type="PLUGIN",
+        scopes=frozenset({"data:read", "data:read:private", "data:read:domain:life_history"}),
+    )
+    conn = _SingleConnMock()
+    parsed = parse_query("爷爷昨天说的那个事", now=NOW)
+    result = await hybrid_retrieve(parsed, principal, conn=conn)
+    # 单连接上任意时刻最多 1 个在途查询（串行化生效）
+    assert conn.max_inflight == 1
+    # 没有任何一路因并发 InterfaceError 降级为 error
+    errors = [r for r in result.routes if r.status == "error"]
+    assert not errors, [r.reason for r in errors]
+    # 五路都执行了（fts/vector/entity/time/timeline）
+    assert {r.path for r in result.routes} == {"fts", "vector", "entity", "time", "timeline"}
+
+
+async def test_hybrid_retrieve_parallel_without_injected_conn_uses_pool():
+    # conn=None 时每路独立取池连接（不共享单连接锁）——此处用假池验证并发度>1。
+    import asyncio as _aio
+
+    principal = Principal(
+        id=uuid4(), code="t", principal_type="PLUGIN",
+        scopes=frozenset({"data:read", "data:read:private"}),
+    )
+    inflight = {"now": 0, "max": 0}
+
+    class _PoolConn:
+        async def fetch(self, sql, *args):
+            inflight["now"] += 1
+            inflight["max"] = max(inflight["max"], inflight["now"])
+            await _aio.sleep(0.01)
+            inflight["now"] -= 1
+            return []
+
+        async def fetchval(self, sql, *args):
+            return False
+
+    from contextlib import asynccontextmanager
+
+    from amo_data import memory_retrieval as mr
+
+    @asynccontextmanager
+    async def _fake_conn():
+        yield _PoolConn()
+
+    original = mr.database.connection
+    mr.database.connection = _fake_conn
+    try:
+        parsed = parse_query("爷爷昨天说的那个事", now=NOW)
+        result = await mr.hybrid_retrieve(parsed, principal)
+    finally:
+        mr.database.connection = original
+    assert inflight["max"] > 1, "池连接路应真并行"
+    assert not [r for r in result.routes if r.status == "error"]
+
+
+# ---------------------------------------------------------------------------
+# P1 修复验证：write_retrieval_trace 列契约 = 054 基础表 ∪ 058 扩展列；
+# 文档与迁移状态一致（P2）。
+# ---------------------------------------------------------------------------
+
+
+def test_write_retrieval_trace_column_contract():
+    import inspect
+    import re as _re
+    from pathlib import Path
+
+    from amo_data.memory_retrieval import RETRIEVAL_TRACES_DDL, write_retrieval_trace
+
+    src = inspect.getsource(write_retrieval_trace)
+    m = _re.search(r"INSERT INTO retrieval_traces \(([^)]+)\)", src, _re.S)
+    assert m, "未找到 INSERT 列清单"
+    columns = {c.strip() for c in m.group(1).split(",")}
+    expected = {
+        # 054 基础表字段
+        "request_id", "query", "mode", "recalled_ids", "evidence_pack",
+        "abstained", "latency_ms",
+        # 058 扩展列
+        "principal_id", "intent", "domains", "path_stats",
+        "fused_count", "evidence_count", "abstain_reason",
+    }
+    assert columns == expected, f"列契约漂移: {columns ^ expected}"
+
+    # 058 迁移文件存在且用幂等 ALTER 补齐扩展列
+    mig_path = (
+        Path(__file__).resolve().parents[1]
+        / "migrations" / "058_retrieval_traces_schema_convergence.sql"
+    )
+    assert mig_path.is_file()
+    mig = mig_path.read_text(encoding="utf-8")
+    for col in ("principal_id", "intent", "domains", "path_stats",
+                "fused_count", "evidence_count", "abstain_reason"):
+        assert f"ADD COLUMN IF NOT EXISTS {col}" in mig, f"058 缺列 {col}"
+
+    # DDL 常量与实际 schema（054 ∪ 058）一致
+    for col in expected:
+        assert col in RETRIEVAL_TRACES_DDL, f"DDL 常量缺列 {col}"
+
+
+def test_docs_consistency_with_migrations():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    events_src = (root / "src" / "amo_data" / "memory_events.py").read_text(encoding="utf-8")
+    # 057 已把事件扩到十一类：头部说明不得再写"七类"
+    assert "十一类" in events_src
+    assert "七类" not in events_src
+    # README 生产部署基线指向 058
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert "058" in readme

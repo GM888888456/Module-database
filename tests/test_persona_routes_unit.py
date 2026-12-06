@@ -1,8 +1,9 @@
 """persona_routes 单测（纯逻辑 + FakeDB，不连真实数据库）。
 
 覆盖：GET persona/state 与 emotion/state 的中性默认与持久化形态、
-apply-experience 校验（event_ref 必填、valence 范围）与转移落库、
-persona/drift 的 FOUNDATION→GROWTH 追加 + 审计、表未迁移时的降级。
+GET persona/traits 检索（key/value 行含 her_view、subject 过滤、未命中空、
+最新版本、降级、scope）、apply-experience 校验（event_ref 必填、valence 范围）
+与转移落库、persona/drift 的 FOUNDATION→GROWTH 追加 + 审计、表未迁移时的降级。
 """
 
 import json
@@ -35,6 +36,7 @@ class FakeConn:
         physical_row: dict[str, Any] | None = None,
         expression_row: dict[str, Any] | None = None,
         fail_with: BaseException | None = None,
+        subject_filter: bool = False,
     ) -> None:
         self.traits_rows = traits_rows or []
         self.emotion_row = emotion_row
@@ -42,6 +44,8 @@ class FakeConn:
         self.physical_row = physical_row
         self.expression_row = expression_row
         self.fail_with = fail_with
+        # True 时模拟真实 SQL 的 WHERE subject_id = $1（persona_traits 检索用）。
+        self.subject_filter = subject_filter
         self.executed: list[tuple[str, tuple[Any, ...]]] = []
 
     async def fetch(self, sql: str, *args: Any) -> list[dict[str, Any]]:
@@ -49,7 +53,10 @@ class FakeConn:
             raise self.fail_with
         self.executed.append((sql, args))
         if "FROM persona_traits" in sql:
-            return list(self.traits_rows)
+            rows = list(self.traits_rows)
+            if self.subject_filter and args:
+                rows = [row for row in rows if row.get("subject_id") == args[0]]
+            return rows
         if "FROM emotion_transitions" in sql:
             return list(self.transition_rows)
         return []
@@ -265,8 +272,11 @@ def test_persona_drift_appends_growth_version_for_foundation(api):
     assert body["foundation_immutable_respected"] is True
     assert body["trait"]["version"] == 2
     assert body["trait"]["partition"] == "GROWTH"
-    # GROWTH 新版本与审计均落库。
-    assert conn.executed_containing("INSERT INTO persona_traits", "v2")
+    # GROWTH 新版本与审计均落库（新版本 id 为确定性 uuid5，可直接写 uuid 列）。
+    from amo_data.persona_state import canonical_trait_id
+
+    growth_id = canonical_trait_id(SUBJECT, "core_temperament", 2)
+    assert conn.executed_containing("INSERT INTO persona_traits", growth_id)
     assert conn.executed_containing("INSERT INTO persona_trait_audit", "memory_events:d1")
 
 
@@ -365,3 +375,168 @@ def test_persona_state_relationship_param_adapts_style(api):
     assert "得体礼貌" in hint["style"]  # 公开层：保持距离、不撒娇
     resp = client.get("/v1/persona/state", params={"subject_id": SUBJECT})
     assert resp.json()["expression_hint"]["relationship"] == "intimate"
+
+
+# ---------------------------------------------------------------------------
+# GET /v1/persona/traits（插件侧 liberal_arts tier-1 检索：key/value 行、
+# her_view/associations/feeling 在 value 里、subject 过滤、未命中空、降级）
+# ---------------------------------------------------------------------------
+LA_HISTORY_VALUE = {
+    "subject_key": "history",
+    "name": "历史",
+    "level": "扎实",
+    "grounded": ["课本＋剧＋爷爷讲古三路输入"],
+    "her_view": "历史不是背年份，是看当时的人怎么做选择。",
+    "associations": ["朝代更替 ↔ 家里辈分与家风的变迁"],
+    "feeling": "讲历史时语气会放慢，带点感慨。",
+}
+LA_JAPANESE_VALUE = {
+    "subject_key": "japanese",
+    "name": "日语",
+    "level": "懂",
+    "her_view": "日语给她一种「换了个说法」的松弛感。",
+    "associations": ["敬语 ↔ 距离的尺子"],
+    "ability": {"recognize": True, "speak_occasionally": True, "understand": True},
+    "phrases": [{"jp": "そだね", "meaning": "可不是嘛/是啊"}],
+    "feeling": "用日语时带点小小得意。",
+}
+
+
+def _la_trait_row(
+    key: str,
+    value: dict[str, Any],
+    *,
+    subject: str = SUBJECT,
+    version: int = 1,
+    domain: str = "INTEREST",
+) -> dict[str, Any]:
+    row = _trait_row(
+        key=key, domain=domain, partition="GROWTH", mutability="SLOW_DRIFT",
+        version=version, value=value,
+    )
+    row["subject_id"] = subject
+    row["contexts"] = json.dumps(["KNOWLEDGE_QA"], ensure_ascii=False)
+    return row
+
+
+def test_persona_traits_returns_seeded_liberal_arts(api):
+    client, conn = api
+    conn.traits_rows = [
+        _la_trait_row("knowledge_history", LA_HISTORY_VALUE),
+        _la_trait_row("knowledge_japanese", LA_JAPANESE_VALUE),
+    ]
+    resp = client.get("/v1/persona/traits", params={"subject_id": SUBJECT})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["subject_id"] == SUBJECT
+    assert body["persisted"] is True
+    assert body["count"] == 2
+    by_key = {row["key"]: row for row in body["traits"]}
+    assert set(by_key) == {"knowledge_history", "knowledge_japanese"}
+    # 插件按 key/value 消费；value 携带她自己的理解（her_view/associations/feeling）。
+    history = by_key["knowledge_history"]
+    assert history["value"]["her_view"] == LA_HISTORY_VALUE["her_view"]
+    assert history["value"]["associations"] == LA_HISTORY_VALUE["associations"]
+    assert history["value"]["feeling"] == LA_HISTORY_VALUE["feeling"]
+    assert history["contexts"] == ["KNOWLEDGE_QA"]
+    japanese = by_key["knowledge_japanese"]
+    assert japanese["value"]["ability"]["recognize"] is True
+    assert japanese["value"]["phrases"][0]["jp"] == "そだね"
+    # 查询带 subject_id 过滤（WHERE subject_id = $1）。
+    assert conn.executed_containing("FROM persona_traits", SUBJECT)
+
+
+def test_persona_traits_defaults_to_canonical_subject(api):
+    client, conn = api
+    conn.traits_rows = [_la_trait_row("knowledge_history", LA_HISTORY_VALUE)]
+    resp = client.get("/v1/persona/traits")  # 缺省 subject_id → 沈心沫
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["subject_id"] == SUBJECT
+    assert body["count"] == 1
+
+
+def test_persona_traits_key_prefix_and_domain_filters(api):
+    client, conn = api
+    conn.traits_rows = [
+        _la_trait_row("knowledge_history", LA_HISTORY_VALUE),
+        _trait_row(
+            key="core_temperament", domain="TEMPERAMENT",
+            partition="FOUNDATION", mutability="IMMUTABLE",
+        ),
+    ]
+    resp = client.get(
+        "/v1/persona/traits",
+        params={"subject_id": SUBJECT, "key_prefix": "knowledge_"},
+    )
+    body = resp.json()
+    assert body["count"] == 1
+    assert body["traits"][0]["key"] == "knowledge_history"
+
+    resp = client.get(
+        "/v1/persona/traits", params={"subject_id": SUBJECT, "domain": "TEMPERAMENT"}
+    )
+    body = resp.json()
+    assert body["count"] == 1
+    assert body["traits"][0]["key"] == "core_temperament"
+
+
+def test_persona_traits_subject_filter_and_empty_miss(api):
+    client, conn = api
+    conn.subject_filter = True  # 模拟真实 SQL 的 WHERE subject_id = $1
+    conn.traits_rows = [_la_trait_row("knowledge_history", LA_HISTORY_VALUE)]
+    # 命中：只返回她的行。
+    resp = client.get("/v1/persona/traits", params={"subject_id": SUBJECT})
+    assert resp.json()["count"] == 1
+    # 未命中：空列表，不伪造、不回退默认 subject。
+    resp = client.get("/v1/persona/traits", params={"subject_id": "陌生人"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["subject_id"] == "陌生人"
+    assert body["persisted"] is False
+    assert body["count"] == 0
+    assert body["traits"] == []
+
+
+def test_persona_traits_latest_version_wins(api):
+    client, conn = api
+    conn.traits_rows = [
+        # 故意乱序：路由按 version 取最大，不依赖 SQL 排序。
+        _la_trait_row("knowledge_history", {**LA_HISTORY_VALUE, "level": "很扎实"}, version=2),
+        _la_trait_row("knowledge_history", LA_HISTORY_VALUE, version=1),
+    ]
+    resp = client.get("/v1/persona/traits", params={"subject_id": SUBJECT})
+    body = resp.json()
+    assert body["count"] == 1
+    trait = body["traits"][0]
+    assert trait["version"] == 2
+    assert trait["value"]["level"] == "很扎实"
+
+
+def test_persona_traits_degrades_when_tables_missing(api):
+    client, conn = api
+    conn.fail_with = asyncpg.exceptions.UndefinedTableError(
+        'relation "persona_traits" does not exist'
+    )
+    resp = client.get("/v1/persona/traits", params={"subject_id": SUBJECT})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["persisted"] is False
+    assert body["count"] == 0
+    assert body["traits"] == []
+    assert "未就绪" in body["note"]
+
+
+def test_persona_traits_requires_data_read_scope():
+    app = FastAPI()
+    app.include_router(persona_routes.router)
+    app.dependency_overrides[current_principal] = lambda: Principal(
+        id=uuid.uuid4(),
+        code="test",
+        principal_type="TEST",
+        scopes=frozenset({"data:write:memory"}),  # 无 data:read
+    )
+    client = TestClient(app)
+    resp = client.get("/v1/persona/traits", params={"subject_id": SUBJECT})
+    assert resp.status_code == 403
+    assert resp.json()["detail"] == "insufficient_scope"

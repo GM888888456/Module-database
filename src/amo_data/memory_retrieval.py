@@ -13,8 +13,8 @@
 6. ``build_evidence_pack`` —— 组装带来源的证据包（source_uri/provenance/
    epistemic_status），按 token budget 截断；
 7. ``should_abstain``   —— 证据不足 → abstain（返回空＋原因），不允许凭空补齐；
-8. ``write_retrieval_trace`` —— 审计轨迹；retrieval_traces 表尚不存在时降级写入
-   audit_events（复用既有审计通道），DDL 以 ``RETRIEVAL_TRACES_DDL`` 常量提供。
+8. ``write_retrieval_trace`` —— 审计轨迹；写入 054/058 定稿的 retrieval_traces
+   （054 基础字段＋058 扩展列）；仅表缺失/无权限时防御性降级 audit_events。
 
 权限裁决复用 permissions.py（``resolve_read_visibility`` /
 ``resolve_retrieval_entity_ids`` / ``domain_scope_covers``）；中文分词复用
@@ -139,26 +139,41 @@ ABSTAIN_PERMISSION_DENIED = "permission_denied"
 DEFAULT_TOKEN_BUDGET = 2000
 _EVIDENCE_RECORD_OVERHEAD_TOKENS = 24  # source_uri/provenance 等结构字段的粗略开销。
 
-# retrieval_traces 尚不存在（迁移未建）；DDL 交由 owner 执行，运行时降级写 audit_events。
+# retrieval_traces 实际 schema = 054 基础表 ＋ 058 扩展列（本常量仅作文档参照，
+# 建表以 migrations/054、058 为准）。write_retrieval_trace 的 INSERT 列与此对齐。
 RETRIEVAL_TRACES_DDL = """
 CREATE TABLE IF NOT EXISTS retrieval_traces (
-    request_id text PRIMARY KEY,
+    -- 054 基础字段
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    request_id text NOT NULL DEFAULT '',
+    query text NOT NULL DEFAULT '',
+    mode text NOT NULL DEFAULT 'pre_answer',
+    recalled_ids uuid[] NOT NULL DEFAULT '{}',
+    evidence_pack jsonb NOT NULL DEFAULT '{}',
+    abstained boolean NOT NULL DEFAULT false,
+    latency_ms integer,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    -- 058 扩展列
     principal_id uuid,
-    query_text text NOT NULL,
     intent text,
     domains jsonb NOT NULL DEFAULT '[]',
     path_stats jsonb NOT NULL DEFAULT '[]',
     fused_count integer NOT NULL DEFAULT 0,
     evidence_count integer NOT NULL DEFAULT 0,
-    abstained boolean NOT NULL DEFAULT false,
-    abstain_reason text,
-    latency_ms integer,
-    created_at timestamptz NOT NULL DEFAULT now()
+    abstain_reason text
 );
 """
 
 _ANAPHORA_MARKERS = (
     "之前", "以前", "上次", "上一次", "那次", "那个", "前面", "曾经", "当初",
+)
+
+# 记忆意图功能词：只起"提醒回看"作用，不是内容词。把它们留在 FTS OR 查询里会
+# 稀释主题召回——"你还记得X吗，以前做过"召回的全是含"记得/以前"的文档，主题
+# 证据（CONFIRMED）被挤出候选集，严格模式因此误 abstain（不该拒别拒）。
+# 意图/严格模式判定仍用完整 tokens；FTS/时间线路/覆盖率/相关闸门用 content_tokens。
+_QUERY_FUNCTION_WORDS = frozenset(
+    """记得 还记得 以前 上次 上一次 曾经 当年 当时 那时候 后来 之后 先前 之前""".split()
 )
 
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
@@ -184,6 +199,8 @@ class ParsedQuery:
 
     raw_text: str
     tokens: list[str] = field(default_factory=list)
+    # 去掉记忆意图功能词后的内容词（FTS/覆盖率/相关闸门用；空时回退 tokens）。
+    content_tokens: list[str] = field(default_factory=list)
     entities: list[str] = field(default_factory=list)
     projects: list[str] = field(default_factory=list)
     time_from: datetime | None = None
@@ -556,6 +573,12 @@ def _parse_time_window(text: str, now: datetime) -> tuple[datetime | None, datet
     return None, None, None
 
 
+def _content_tokens(tokens: Sequence[str]) -> list[str]:
+    """去掉记忆意图功能词；全被去掉时回退原 tokens（宁可稀释也不空查询）。"""
+    stripped = [t for t in tokens if t not in _QUERY_FUNCTION_WORDS]
+    return stripped or list(tokens)
+
+
 def _extract_entities(text: str, known_entities: Sequence[str]) -> list[str]:
     """实体提取：引号内专名 + 拉丁大写词 + 调用方传入的已知实体名（保守策略，
     不做未验证的 NER 猜测；宁缺毋滥，实体路召回靠别名/正则在 DB 侧匹配）。"""
@@ -644,9 +667,11 @@ def parse_query(
     strict_mode = intent in STRICT_INTENTS or (bool(anaphora) and intent != "chitchat")
     lightweight_mode = intent == "chitchat"
 
+    tokens = _segment(text)
     return ParsedQuery(
         raw_text=text,
-        tokens=_segment(text),
+        tokens=tokens,
+        content_tokens=_content_tokens(tokens),
         entities=entities,
         projects=projects,
         time_from=time_from,
@@ -852,11 +877,12 @@ async def _fts_path(
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
-    """FTS 路：复用 routes.py 的 search_vector + search_vector_zh OR 召回模式。"""
+    """FTS 路：复用 routes.py 的 search_vector + search_vector_zh OR 召回模式。
+    查询词用 content_tokens（记忆意图功能词不稀释主题召回）。"""
     conditions: list[str] = ["d.visibility = ANY($1::text[])"]
     # 注意：visibility 列表必须作为单个数组参数（$1），不能 list() 展开。
     args: list[Any] = [allowed_visibility]
-    segmented = " ".join(parsed.tokens)
+    segmented = " ".join(parsed.content_tokens or parsed.tokens)
     seg_or_query = segmented.replace(" ", " | ") if segmented else parsed.raw_text
 
     conditions.append(
@@ -1096,7 +1122,7 @@ async def _time_path(
     if parsed.time_from is None or parsed.time_to is None:
         return RouteResult("time", "skipped", "no_time_expression", [])
 
-    tokens = parsed.tokens[:6]
+    tokens = (parsed.content_tokens or parsed.tokens)[:6]
     like_clauses = " OR ".join(
         f"(d.title ILIKE ${i + 2} OR d.body ILIKE ${i + 2})" for i in range(len(tokens))
     )
@@ -1145,7 +1171,7 @@ async def _timeline_path(
     """情景时间线路（独立证据源 TIMELINE_EVENT）：timeline_events 携带时间精度
     （start_at/end_at/precision/time_label），且覆盖尚未镜像进 retrieval_documents
     的事件；与镜像行经 dedup_key 在 RRF 融合时合并去重。"""
-    tokens = parsed.tokens[:6]
+    tokens = (parsed.content_tokens or parsed.tokens)[:6]
     if not tokens:
         return RouteResult("timeline", "skipped", "no_tokens", [])
 
@@ -1237,11 +1263,17 @@ async def hybrid_retrieve(
     anchor_entity_ids = _resolve_anchor_entity_ids(scope_type, scope_entity_id)
     domains_to_query, domain_scope_error = _domains_for_principal(principal)
 
+    # 注入单连接（如 /v1/memory/retrieve 路由复用同一连接）时，asyncpg 不允许
+    # 并发查询（InterfaceError: another operation is in progress）——用锁串行化；
+    # conn=None 时每路各自从连接池取连接，保持真并行。
+    conn_lock = asyncio.Lock()
+
     async def _guarded(name: str, fn: Callable[..., Any], *args: Any, **kwargs: Any) -> RouteResult:
         started = time.monotonic()
         try:
             if conn is not None:
-                result = await fn(conn, *args, **kwargs)
+                async with conn_lock:
+                    result = await fn(conn, *args, **kwargs)
             else:
                 async with database.connection() as fresh_conn:
                     result = await fn(fresh_conn, *args, **kwargs)
@@ -1905,13 +1937,24 @@ async def write_retrieval_trace(
     evidence_count: int,
     decision: AbstainDecision,
     latency_ms: float,
+    pack: "EvidencePack | None" = None,
 ) -> str:
     """写审计轨迹，返回落地位置："retrieval_traces" 或降级 "audit_events"。
 
-    retrieval_traces 表由 RETRIEVAL_TRACES_DDL 提供（待 owner 迁移创建）；
-    表不存在/无权限时降级写入既有 audit_events 通道（outcome 受 CHECK 约束：
-    permission_denied → DENY，其余 → ALLOW；原因码走 reason_code）。
+    列契约 = 054 基础表（request_id/query/mode/recalled_ids/evidence_pack/
+    abstained/latency_ms）＋ 058 扩展列（principal_id/intent/domains/path_stats/
+    fused_count/evidence_count/abstain_reason）。表不存在/无权限时才降级写
+    audit_events（防御性；outcome 受 CHECK 约束：permission_denied → DENY，
+    其余 → ALLOW；原因码走 reason_code）。
     """
+    # recalled_ids：证据包里的 uuid 型来源 id（entity:/timeline: 前缀的合成 id 不入数组）。
+    recalled_ids: list[Any] = []
+    if pack is not None:
+        for record in pack.items:
+            try:
+                recalled_ids.append(uuid.UUID(str(record.id)))
+            except (TypeError, ValueError):
+                continue
     metadata = {
         "query_text": parsed.raw_text,
         "intent": parsed.intent,
@@ -1927,20 +1970,25 @@ async def write_retrieval_trace(
         await conn.execute(
             """
             INSERT INTO retrieval_traces (
-                request_id, principal_id, query_text, intent, domains, path_stats,
-                fused_count, evidence_count, abstained, abstain_reason, latency_ms
-            ) VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11)
+                request_id, principal_id, query, mode, recalled_ids, evidence_pack,
+                abstained, abstain_reason, fused_count, evidence_count,
+                intent, domains, path_stats, latency_ms
+            ) VALUES ($1, $2, $3, $4, $5::uuid[], $6::jsonb,
+                      $7, $8, $9, $10, $11, $12::jsonb, $13::jsonb, $14)
             """,
             request_id,
             principal_id,
             parsed.raw_text,
+            "autonomous_recall",
+            recalled_ids,
+            json.dumps(pack.to_dict(), ensure_ascii=False) if pack is not None else "{}",
+            decision.abstain,
+            decision.reason,
+            fused_count,
+            evidence_count,
             parsed.intent,
             json.dumps([route.domain for route in domain_routes], ensure_ascii=False),
             json.dumps(list(path_stats), ensure_ascii=False),
-            fused_count,
-            evidence_count,
-            decision.abstain,
-            decision.reason,
             int(latency_ms),
         )
         return "retrieval_traces"
@@ -2027,7 +2075,7 @@ async def autonomous_recall(
             intent=parsed.intent,
             window=window,
             routed_prefixes=prefixes,
-            query_tokens=parsed.tokens,
+            query_tokens=parsed.content_tokens or parsed.tokens,
             corroboration=corroboration,
         )
         decision = should_abstain(
@@ -2036,7 +2084,7 @@ async def autonomous_recall(
             strict_mode=parsed.strict_mode,
             lightweight_mode=parsed.lightweight_mode,
             now=now,
-            query_tokens=parsed.tokens,
+            query_tokens=parsed.content_tokens or parsed.tokens,
         )
         if decision.abstain:
             # §2.5 第 8 步：证据不足 → 空证据包 + 原因，不允许凭空补齐。
@@ -2073,6 +2121,7 @@ async def autonomous_recall(
                 evidence_count=pack.count,
                 decision=decision,
                 latency_ms=latency_ms,
+                pack=pack,
             )
         else:
             async with database.connection() as trace_conn:
@@ -2087,6 +2136,7 @@ async def autonomous_recall(
                     evidence_count=pack.count,
                     decision=decision,
                     latency_ms=latency_ms,
+                    pack=pack,
                 )
     except Exception as exc:
         # 审计失败不阻断召回结果，但必须留痕。

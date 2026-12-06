@@ -46,6 +46,7 @@ from amo_data.episodic_memory import (
     EPISODE_SOURCE_TYPE,
     Episode,
     episode_request_hash,
+    parse_timestamp,
     persist_episode,
     persist_episode_idempotent,
     record_episode,
@@ -533,8 +534,9 @@ async def _index_episode_for_retrieval(conn, episode: Episode, memory_item_id: s
         episode.verification,
         json.dumps(episode.to_dict(), ensure_ascii=False),
         [owner] if owner is not None else [],
-        episode.event_start,
-        episode.event_end,
+        # asyncpg 对 $n::timestamptz 参数要求 datetime 对象。
+        parse_timestamp(episode.event_start),
+        parse_timestamp(episode.event_end),
         episode.confidence,
         "APPEND_ONLY",
     )
@@ -571,8 +573,9 @@ async def retrieve_episodic(
         # -- FTS 路（simple + Jieba zh 双路 ts_rank）--
         if owner is not None:
             fts_sql = _EPISODE_FTS_SQL.format(subject="AND d.entity_ids && $6::uuid[]")
+            # $6 声明为 uuid[]：必须绑列表（asyncpg 按声明类型编码）。
             fts_params: list[Any] = [allowed_visibility, EPISODE_INDEX_SOURCE_TYPE,
-                                     raw_text, seg_or_query, limit, owner]
+                                     raw_text, seg_or_query, limit, [owner]]
         else:
             fts_sql = _EPISODE_FTS_SQL.format(subject="")
             fts_params = [allowed_visibility, EPISODE_INDEX_SOURCE_TYPE,
@@ -595,7 +598,7 @@ async def retrieve_episodic(
                         )
                         vector_params: list[Any] = [allowed_visibility,
                                                     EPISODE_INDEX_SOURCE_TYPE, query_vector,
-                                                    limit, owner]
+                                                    limit, [owner]]
                     else:
                         vector_sql = _EPISODE_VECTOR_SQL.format(subject="")
                         vector_params = [allowed_visibility, EPISODE_INDEX_SOURCE_TYPE,

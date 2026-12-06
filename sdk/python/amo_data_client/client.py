@@ -55,6 +55,26 @@ class AmoDataClient:
     async def retrieve_context(self, **query: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/context/retrieve", json=query)
 
+    async def persona_traits(
+        self, subject_id: str, *, key_prefix: str = "", domain: str = ""
+    ) -> list[dict[str, Any]]:
+        """GET /v1/persona/traits → latest-version trait rows for ``subject_id``.
+
+        Each row is a TraitRecord dict (``key``/``value``/``contexts``/…). The
+        liberal-arts profile is ``key=knowledge_<subject>`` with ``value``
+        carrying level/her_view/associations/feeling (Japanese adds
+        ability/phrases). Envelope is unwrapped: callers get the bare row list
+        that plugin-side consumers (e.g. amo_core/liberal_arts.py) normalize.
+        Optional filters: ``key_prefix`` (e.g. ``knowledge_``), ``domain``.
+        """
+        params: dict[str, Any] = {"subject_id": subject_id}
+        if key_prefix:
+            params["key_prefix"] = key_prefix
+        if domain:
+            params["domain"] = domain
+        body = await self._request("GET", "/v1/persona/traits", params=params)
+        return list((body or {}).get("traits") or [])
+
     async def create_entity(self, **record: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/entities", json=record)
 

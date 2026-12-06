@@ -534,6 +534,9 @@ class RecordHandlerTests(unittest.TestCase):
         self.assertEqual(index_params[0], "EPISODE")
         self.assertEqual(index_params[1], UUID(int=42))
         self.assertEqual(index_params[14], "APPEND_ONLY")
+        # 时间参数绑定 datetime 对象（asyncpg ::timestamptz 回归保护）
+        self.assertIsInstance(index_params[11], datetime)  # valid_from
+        self.assertIsInstance(index_params[12], datetime)  # valid_to
 
     def test_idempotent_hit_returns_existing_without_insert(self):
         episode = routes.build_episode_from_payload(full_payload())
@@ -733,7 +736,8 @@ class RetrieveHandlerTests(unittest.TestCase):
         result = self._run(conn, subject_id=OWNER)
         fts_call = next(c for c in conn.calls if "search_vector" in c[1])
         self.assertIn("entity_ids && $6::uuid[]", fts_call[1])
-        self.assertEqual(fts_call[2][5], UUID(OWNER))
+        # $6 声明为 uuid[]：绑定必须是列表（asyncpg 编码回归保护）
+        self.assertEqual(fts_call[2][5], [UUID(OWNER)])
         self.assertEqual(result["subject_id"], OWNER)
 
         with self.assertRaises(routes.HTTPException) as ctx:

@@ -87,6 +87,8 @@ def test_interest_and_relationship_traits_carry_canon_status():
 
 
 def test_trait_ids_are_deterministic_uuids_and_unique():
+    from amo_data.persona_state import canonical_trait_id
+
     first = SP.build_trait_records(SUBJECT)
     second = SP.build_trait_records(SUBJECT)
     assert [r.trait_id for r in first] == [r.trait_id for r in second]  # 重跑同值
@@ -94,6 +96,9 @@ def test_trait_ids_are_deterministic_uuids_and_unique():
     assert len(set(ids)) == len(ids)
     for trait_id in ids:
         uuid.UUID(trait_id)  # 合法 uuid（056 id 列为 uuid）
+    # 与 persona_state.canonical_trait_id 同派生式：canon 装载与播种脚本 id 一致。
+    for record in first:
+        assert record.trait_id == canonical_trait_id(record.subject_id, record.key, record.version)
     keys = [(r.subject_id, r.key, r.version) for r in first]
     assert len(set(keys)) == len(keys)  # UNIQUE(subject_id, trait_key, version) 无冲突
 
@@ -151,7 +156,8 @@ async def test_default_state_rows_are_neutral_calm():
     physical_args = next(args for sql, args in conn.calls if "INSERT INTO physical_states" in sql)
     assert physical_args == (SUBJECT, SP.SEED_SOURCE_REF)  # fatigue 0（SQL 内常量）
     expression_args = next(args for sql, args in conn.calls if "INSERT INTO expression_styles" in sql)
-    assert expression_args == (SUBJECT, SP.SEED_SOURCE_REF)  # style natural（SQL 内常量）
+    # source_ref 留空：非空会被当作「手动设定优先」，压过情绪×关系自动适配。
+    assert expression_args == (SUBJECT,)
 
 
 # ---------------------------------------------------------------------------

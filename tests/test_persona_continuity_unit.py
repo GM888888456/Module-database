@@ -4,6 +4,7 @@
 """
 
 import json
+import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from amo_data.persona_state import (
     PersonaStateEngine,
     StablePersona,
     TraitRecord,
+    canonical_trait_id,
     resolve_expression_style,
 )
 
@@ -221,6 +223,26 @@ def test_drift_event_requires_matching_trait_and_direction():
         ExperienceEvent(event_ref="x", trait_key="k")  # 缺 drift
     with pytest.raises(ValueError):
         ExperienceEvent(event_ref="x", drift={"a": 1})  # 缺 trait_key
+
+
+def test_canonical_trait_ids_are_valid_uuids_for_db_columns():
+    """回归：GROWTH 追加的 trait_id 必须可直接写 persona_traits.id（uuid 列）。
+
+    E2E 曾发现可读 id（「沈心沫::core_temperament::v2」）导致 asyncpg
+    DataError: invalid UUID → 路由 500。
+    """
+    engine, _ = make_engine()
+    for record in engine.persona.traits():
+        uuid.UUID(record.trait_id)  # canon 装载的 FOUNDATION id
+    engine.persona.apply_partial_drift(
+        "core_temperament", {"traits": ["更温柔一点"]},
+        trigger_event_ref="memory_events:u1",
+    )
+    growth = engine.persona.trait("core_temperament")
+    uuid.UUID(growth.trait_id)  # GROWTH 追加版本 id
+    # 确定性：同 (subject, key, version) 恒同 id（与 seed_persona 派生式一致）。
+    assert canonical_trait_id("s", "k", 1) == canonical_trait_id("s", "k", 1)
+    assert canonical_trait_id("s", "k", 1) != canonical_trait_id("s", "k", 2)
 
 
 # ---------------------------------------------------------------------------

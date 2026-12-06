@@ -84,9 +84,11 @@ ON CONFLICT (subject_id) DO NOTHING
 """
 _EXPRESSION_SQL = """
 INSERT INTO expression_styles (subject_id, style, reason, source_ref)
-VALUES ($1, 'natural', '', $2)
+VALUES ($1, 'natural', '', '')
 ON CONFLICT (subject_id) DO NOTHING
 """
+# 注意：expression_styles.source_ref 留空——非空 source_ref 语义是「手动设定优先」，
+# 会永久压过情绪×关系的自动适配；播种初始化行必须留空（自动适配生效）。
 
 
 def _load_canon(canon_dir: Path, name: str) -> dict[str, Any]:
@@ -215,7 +217,7 @@ async def seed_all(
         json.dumps(dict(EMOTION_BEHAVIOR_EFFECTS["calm"]), ensure_ascii=False),
     )
     await conn.execute(_PHYSICAL_SQL, subject, SEED_SOURCE_REF)
-    await conn.execute(_EXPRESSION_SQL, subject, SEED_SOURCE_REF)
+    await conn.execute(_EXPRESSION_SQL, subject)
 
     return {
         "subject_id": subject,

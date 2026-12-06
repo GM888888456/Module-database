@@ -2,6 +2,7 @@
 
 暴露 persona_state 模块的持久化状态为 HTTP 表面：
   - GET  /v1/persona/state            稳定人格特征 + 当前情绪状态 + expression_hint（回复层用）
+  - GET  /v1/persona/traits           persona_traits 检索（最新版本；插件 liberal_arts tier-1 数据源）
   - GET  /v1/emotion/state            情绪/mood/强度/来源/持续时间/行为效应（含身体/表达分面）
   - POST /v1/emotion/apply-experience 经历事件驱动情绪变化（event_ref 必填，无随机）
   - POST /v1/persona/drift            缓慢微调（trigger_event_ref 必填 + 审计；FOUNDATION 不可变）
@@ -138,6 +139,62 @@ async def get_persona_state(
         "physical": internal["physical"],
         "expression_style": internal["expression_style"],
         "expression_hint": engine.external_expression_hint(relationship=relationship),
+    }
+
+
+@router.get("/v1/persona/traits")
+async def get_persona_traits(
+    principal: Annotated[Principal, Depends(require_scope(_READ_SCOPE))],
+    subject_id: Annotated[str, Query(min_length=1, max_length=120)] = DEFAULT_SUBJECT_ID,
+    key_prefix: Annotated[str, Query(max_length=100)] = "",
+    domain: Annotated[str, Query(max_length=40)] = "",
+) -> dict[str, Any]:
+    """persona_traits 检索（插件侧 liberal_arts tier-1 数据源）。
+
+    返回该 subject 每个 trait_key 的**最新版本**（同键多版本取 version
+    最大者，不依赖 SQL 排序）。每行是
+    TraitRecord.to_dict()：key / value / contexts / domain / partition /
+    mutability / revision / source_ref / verification / supersedes / 时间戳。
+
+    文科五科 = key ``knowledge_<subject>``（history/geography/biology/
+    chinese/japanese，contexts=["KNOWLEDGE_QA"]），value 携带她自己的理解：
+    level / grounded / her_view / associations / feeling（日语另有
+    ability / phrases）——插件 amo_core/liberal_arts.py 按 key/value 消费。
+
+    可选过滤：``key_prefix``（如 ``knowledge_``）、``domain``。subject 未命中
+    返回空列表（不伪造、不回退默认 subject）；表未迁移时降级 persisted=false。
+    """
+    from amo_data.persona_state import AsyncpgPersonaStateStore
+
+    store = AsyncpgPersonaStateStore()
+    try:
+        async with database.connection() as conn:
+            records = await store.load_traits(conn, subject_id)
+    except _store_unavailable_errors() as exc:
+        return {
+            "subject_id": subject_id,
+            "persisted": False,
+            "note": f"persona 存储未就绪（迁移 055 未合入或连接池未初始化）：{exc}",
+            "count": 0,
+            "traits": [],
+        }
+
+    latest: dict[str, Any] = {}
+    for record in records:  # 同键多版本取 version 最大（不依赖 SQL 排序）
+        current = latest.get(record.key)
+        if current is None or record.version >= current.version:
+            latest[record.key] = record
+    traits = [
+        record.to_dict()
+        for _, record in sorted(latest.items())
+        if (not key_prefix or record.key.startswith(key_prefix))
+        and (not domain or record.domain == domain)
+    ]
+    return {
+        "subject_id": subject_id,
+        "persisted": bool(records),
+        "count": len(traits),
+        "traits": traits,
     }
 
 

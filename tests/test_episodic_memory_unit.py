@@ -41,6 +41,7 @@ from amo_data.episodic_memory import (
     fetch_episode_sources,
     parse_timestamp,
     persist_episode,
+    persist_episode_idempotent,
     record_episode,
     render_episode,
     trace_episode_sources,
@@ -603,6 +604,57 @@ def test_persist_episode_inserts_one_row_and_returns_id():
     assert params[16] == EPISODE_SOURCE_TYPE  # source_type 参数位
     assert params[18] == episode.weakest_epistemic  # epistemic_status 参数位（054 列）
     assert params[19] == episode.conflict_groups[0].group_id  # conflict_group 参数位
+
+
+def test_persist_episode_binds_datetime_for_timestamptz_params():
+    """asyncpg 对 $n::timestamptz 参数要求 datetime 对象（ISO 字符串会 DataError）。
+
+    回归保护：E2E（真实 PostgreSQL）曾因此失败；FakeConn 不校验类型，
+    故在此显式断言绑定参数类型。
+    """
+    episode = coffee_episode()  # 9 阶段均带时间戳
+
+    async def run():
+        conn = FakeConn(fetchrow_result=FakeRecord({"id": row_id}))
+        inserted = await persist_episode(conn, episode)
+        return inserted, conn
+
+    row_id = UUID(int=7)
+    inserted, conn = asyncio.run(run())
+    params = conn.calls[0][1]
+    assert inserted == str(row_id)
+    assert isinstance(params[7], datetime)   # event_start
+    assert isinstance(params[8], datetime)   # event_end
+    # coffee_episode 带 recorded_at -> 绑定为 datetime（COALESCE 不再需要）
+    assert isinstance(params[20], datetime)
+
+
+def test_persist_idempotent_binds_datetime_params():
+    episode = coffee_episode()
+
+    class SeqConn:
+        def __init__(self, results):
+            self.results = list(results)
+            self.calls = []
+
+        async def fetchrow(self, sql, *params):
+            self.calls.append((sql, params))
+            return self.results.pop(0) if self.results else None
+
+    conn = SeqConn([
+        None,                                 # 预查：无既有行
+        FakeRecord({"id": UUID(int=7)}),      # INSERT RETURNING
+    ])
+    result = asyncio.run(
+        persist_episode_idempotent(conn, episode, idempotency_key="k1",
+                                   request_hash="h1")
+    )
+    assert result.created is True
+    insert_params = conn.calls[1][1]
+    assert isinstance(insert_params[7], datetime)
+    assert isinstance(insert_params[8], datetime)
+    assert insert_params[21] == "k1"          # idempotency_key
+    assert insert_params[22] == "h1"          # request_hash
 
 
 def test_persist_episode_requires_owner():
