@@ -354,6 +354,9 @@ def test_embedding_sql_builders():
     assert "FOR UPDATE SKIP LOCKED" in claim
     assert "LIMIT 50" in claim
     assert "'PROCESSING'" in claim
+    # 演练实证（2026-12-06）：认领必须过滤 mutability，否则 APPEND_ONLY 行
+    # 触发迁移 005 拒绝，整条 UPDATE 失败。
+    assert "mutability IN ('MUTABLE')" in claim
     assert "$2::vector" in embedding_commit_sql("retrieval_documents")
     assert vector_literal([0.5, -1.25]) == "[0.5,-1.25]"
 
@@ -432,19 +435,30 @@ async def test_rebuild_embedding_batch_reports_absent_column_honestly():
 async def test_rebuild_embedding_batch_processes_backlog():
     row_id = uuid4()
     conn = QueueConn(
-        fetchval=[True, True],
+        fetchval=[True, True, 0],
         fetch=[[{"id": row_id, "title": "t", "body": "b"}]],
     )
     result = await rebuild_embedding_batch(conn, encoder=FakeEncoder())
-    assert result == {"status": "ok", "processed": 1, "failed": 0}
+    assert result == {"status": "ok", "processed": 1, "failed": 0, "blocked_by_policy": 0}
     executed_sql = [sql for _, sql, _ in conn.executed]
     assert any("COMPLETED" in sql and "$2::vector" in sql for sql in executed_sql)
 
 
 async def test_rebuild_embedding_batch_no_backlog():
-    conn = QueueConn(fetchval=[True, True], fetch=[])
+    conn = QueueConn(fetchval=[True, True, 0], fetch=[])
     result = await rebuild_embedding_batch(conn, encoder=FakeEncoder())
     assert result["status"] == "no_backlog"
+    assert result["blocked_by_policy"] == 0
+
+
+async def test_rebuild_embedding_batch_reports_policy_blocked_backlog():
+    conn = QueueConn(fetchval=[True, True, 7], fetch=[])
+    result = await rebuild_embedding_batch(conn, encoder=FakeEncoder())
+    assert result["blocked_by_policy"] == 7
+    snap = memory_observability.snapshot()
+    assert (
+        snap["metrics"]["memory.index.embedding_backlog_blocked"]["value"] == 7.0
+    )
 
 
 async def test_rebuild_embedding_batch_encoder_failure_resets_claimed_rows():

@@ -1497,8 +1497,8 @@ async def consolidate(
                 summary.body[:300],
                 summary.body,
                 _SUMMARY_EVENT_PRECISION,
-                summary.event_start,
-                summary.event_end,
+                _to_datetime(summary.event_start),
+                _to_datetime(summary.event_end),
                 json.dumps(emotional, ensure_ascii=False),
                 summary.partition,
                 summary.visibility,
@@ -1531,6 +1531,19 @@ def _parse_uuid(value: str | None):
         return UUID(value)
     except (TypeError, ValueError):
         return None
+
+
+def _to_datetime(value: str | datetime | None) -> datetime | None:
+    """asyncpg timestamptz 参数要求 datetime 实例；ISO 字符串需先解析。"""
+    if value is None or isinstance(value, datetime):
+        return value
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
 
 
 async def trace_summary(conn, summary_id: str) -> SummaryTrace | None:

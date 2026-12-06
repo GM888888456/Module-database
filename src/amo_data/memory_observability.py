@@ -837,6 +837,13 @@ def heartbeat() -> None:
     observability.heartbeat()
 
 
+@contextmanager
+def observe(name: str, **kwargs: Any) -> Iterator[None]:
+    """模块级快捷方式：委托给默认实例的 observe（scheduler 主循环使用）。"""
+    with observability.observe(name, **kwargs):
+        yield
+
+
 def register_persister(persister: Callable[[dict[str, Any]], Any]) -> None:
     observability.register_persister(persister)
 

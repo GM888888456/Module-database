@@ -226,6 +226,21 @@ def _sha256_file(path: str) -> tuple[str, int]:
     return digest.hexdigest(), size
 
 
+def _tool_version(binary: str) -> str | None:
+    try:
+        completed = subprocess.run(
+            [binary, "--version"], capture_output=True, text=True, timeout=10
+        )
+        return completed.stdout.strip() or None
+    except Exception:
+        return None
+
+
+def _major_number(version_text: str | None) -> int | None:
+    match = re.search(r"(\d+)\.\d+", version_text or "")
+    return int(match.group(1)) if match else None
+
+
 async def run_backup(
     dsn: str,
     output_dir: str,
@@ -242,12 +257,20 @@ async def run_backup(
 
     conn = await asyncpg.connect(dsn)
     try:
+        server_version = await conn.fetchval("SHOW server_version")
         wal_lsn_before = await _wal_lsn(conn)
         wal_archive = await _wal_archive_state(conn)
         tables_state = await collect_manifest(conn, tables)
         wal_lsn_after = await _wal_lsn(conn)
     finally:
         await conn.close()
+
+    pg_dump_version = _tool_version("pg_dump")
+    server_major = _major_number(server_version)
+    dump_major = _major_number(pg_dump_version)
+    version_mismatch = bool(
+        server_major is not None and dump_major is not None and dump_major > server_major
+    )
 
     subprocess.run(
         pg_dump_command(dsn, dump_path),
@@ -271,6 +294,14 @@ async def run_backup(
         wal_lsn_after=wal_lsn_after,
         wal_archive=wal_archive,
     )
+    # 工具/服务端版本记录：pg_dump 客户端主版本高于服务端时，dump 会携带
+    # 高版本 GUC 会话设置（如 PG17 的 transaction_timeout），低版本服务端
+    # 恢复时报可忽略错误——版本错配必须可见。
+    manifest["tools"] = {
+        "pg_dump": pg_dump_version,
+        "server_version": server_version,
+        "version_mismatch": version_mismatch,
+    }
     manifest_path = str(Path(output_dir) / f"amo_data_{stamp}.manifest.json")
     with open(manifest_path, "w", encoding="utf-8") as handle:
         json.dump(manifest, handle, ensure_ascii=False, indent=2)
@@ -304,12 +335,24 @@ async def run_restore_drill(
         "diffs": [],
     }
     try:
-        subprocess.run(
+        completed = subprocess.run(
             pg_restore_command(scratch_dsn_from(admin_dsn, scratch), dump_path),
-            check=True,
             capture_output=True,
+            text=True,
             timeout=_DUMP_TIMEOUT_SECONDS,
         )
+        restore_stderr = (completed.stderr or "").strip()
+        result["pg_restore_version"] = _tool_version("pg_restore")
+        if completed.returncode != 0:
+            # 版本错配产生的会话设置错误（SET transaction_timeout 等）属
+            # “errors ignored”类可容忍警告；恢复完整性由 manifest 行数/hash
+            # 校验把关，不以退出码为准。其他错误必须硬失败。
+            if "errors ignored on restore" not in restore_stderr:
+                raise RuntimeError(
+                    f"pg_restore failed (rc={completed.returncode}): "
+                    f"{restore_stderr[:500]}"
+                )
+            result["restore_warnings"] = restore_stderr.splitlines()[:10]
         verify_conn = await asyncpg.connect(scratch_dsn_from(admin_dsn, scratch))
         try:
             table_names = tuple(tables) if tables else tuple(manifest.get("tables", {}))

@@ -19,6 +19,10 @@ from amo_data.health_routes import router as health_router
 from amo_data.company_routes import router as company_router
 from amo_data.autonomy_routes import router as autonomy_router
 from amo_data.memory_routes import router as memory_router
+from amo_data.episodic_routes import router as episodic_router
+from amo_data.motivation_routes import router as motivation_router
+from amo_data.persona_routes import router as persona_router
+from amo_data.webui import router as webui_router
 from amo_data.ui import router as ui_router
 
 
@@ -40,6 +44,8 @@ TAGS_METADATA = [
     {"name": "domain-health", "description": "医院/健康操作界面：健康记录（只追加）、预约、用药。"},
     {"name": "domain-company", "description": "公司/组织操作界面：部门/产品单元、公司记录（只追加）。"},
     {"name": "autonomy", "description": "自主运行状态读取：打开/阻塞/暂停的线程、今日活动、最近状态迁移。"},
+    {"name": "motivation", "description": "内在动机：状态维度→排序意愿（evidence+plan_change_reason），供插件动机驱动选点。"},
+    {"name": "persona-state", "description": "人格内核与情绪连续性（V4-1）：稳定人格特征、经历驱动的情绪状态、缓慢微调审计；expression_hint 供回复层自然表达。"},
 ]
 
 
@@ -80,6 +86,10 @@ app.include_router(health_router)
 app.include_router(company_router)
 app.include_router(autonomy_router)
 app.include_router(memory_router)
+app.include_router(episodic_router)
+app.include_router(motivation_router)
+app.include_router(persona_router)
+app.include_router(webui_router)
 
 
 @app.get("/health/live", tags=["operations"])
