@@ -116,7 +116,11 @@ async def retrieve(
                 request.query,
                 principal,
                 scope_type=request.scope_type,
-                scope_entity_id=request.owner_entity_id,
+                scope_entity_id=(
+                    request.owner_entity_id
+                    if request.scope_type.upper() == "GROUP"
+                    else None
+                ),
                 limit_per_path=request.limit,
                 conn=conn,
             )
