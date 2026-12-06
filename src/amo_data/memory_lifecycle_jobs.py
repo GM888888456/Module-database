@@ -23,8 +23,14 @@ job types instead of dormant interfaces:
   automatically (marking the attempt ``LEASE_EXPIRED``), so recovery is
   audit + automatic requeue, no state is lost.
 - Periodic tasks: :func:`seed_lifecycle_schedules` idempotently seeds the
-  consolidation (15 min, §7 P95) and maintenance (6 h) schedules; the existing
-  ``enqueue_due_schedules`` loop turns them into jobs.
+  consolidation (15 min, §7 P95), maintenance (6 h) and event-drain (1 min,
+  §7 correction P95 ≤ 60s) schedules; the existing ``enqueue_due_schedules``
+  loop turns them into jobs.
+- Event drain (§2.1/§2.2): ``MEMORY_EVENT_DRAIN`` runs
+  :func:`drain_memory_events` — claim→extract→policy gate→write
+  ``memory_items`` (source_type='MEMORY_EVENT', content_hash dedup,
+  source_ref traces back to the originating event); the job handler returns
+  per-candidate counts as ``result_ref``.
 - Audit (§6): every lifecycle write (consolidation run, per-summary write,
   self-knowledge record/retire, job outcome, recovery, seeding) lands in
   ``audit_events``.
@@ -57,10 +63,22 @@ from amo_data.memory_lifecycle import (
     normalize_fragment,
     plan_consolidation,
 )
+from amo_data.event_bridge import CandidateWriter, EventBridge
+from amo_data.memory_events import (
+    EPISTEMIC_STATUS_TO_STORE,
+    SENSITIVITY_TO_STORE,
+    MemoryCandidate,
+    MemoryEventIngestor,
+)
 
 __all__ = [
     "MEMORY_CONSOLIDATION_JOB",
     "MEMORY_MAINTENANCE_JOB",
+    "MEMORY_EVENT_DRAIN_JOB",
+    "MEMORY_EVENT_DRAIN_SCHEDULE_NAME",
+    "MEMORY_EVENT_DRAIN_RULE",
+    "MEMORY_EVENT_DRAIN_WORKER_ID",
+    "MEMORY_EVENT_DRAIN_BATCH_SIZE",
     "LIFECYCLE_JOB_TYPES",
     "LIFECYCLE_JOB_HANDLERS",
     "SELF_KNOWLEDGE_ENTRY_TYPES",
@@ -78,11 +96,19 @@ __all__ = [
     "run_lifecycle_worker",
     "handle_memory_consolidation",
     "handle_memory_maintenance",
+    "handle_memory_event_drain",
+    "drain_memory_events",
+    "write_candidate_to_memory",
 ]
 
 MEMORY_CONSOLIDATION_JOB = "MEMORY_CONSOLIDATION"
 MEMORY_MAINTENANCE_JOB = "MEMORY_MAINTENANCE"
-LIFECYCLE_JOB_TYPES: tuple[str, ...] = (MEMORY_CONSOLIDATION_JOB, MEMORY_MAINTENANCE_JOB)
+MEMORY_EVENT_DRAIN_JOB = "MEMORY_EVENT_DRAIN"
+LIFECYCLE_JOB_TYPES: tuple[str, ...] = (
+    MEMORY_CONSOLIDATION_JOB,
+    MEMORY_MAINTENANCE_JOB,
+    MEMORY_EVENT_DRAIN_JOB,
+)
 
 SELF_KNOWLEDGE_ENTRY_TYPES: tuple[str, ...] = (
     "CAPABILITY", "TOOL", "LIMITATION", "VERSION", "RUNBOOK", "CONSTRAINT",
@@ -95,6 +121,12 @@ MAINTENANCE_SCHEDULE_NAME = "memory-maintenance"
 # maintenance is a slower patrol cadence.
 CONSOLIDATION_RULE = "FREQ=MINUTELY;INTERVAL=15"
 MAINTENANCE_RULE = "FREQ=HOURLY;INTERVAL=6"
+# §2.1/§2.2 + §7: 用户纠正捕获→记忆 P95 ≤ 60s，事件队列每分钟排空一次。
+MEMORY_EVENT_DRAIN_SCHEDULE_NAME = "memory-event-drain"
+MEMORY_EVENT_DRAIN_RULE = "FREQ=MINUTELY;INTERVAL=1"
+MEMORY_EVENT_DRAIN_PRIORITY = 70
+MEMORY_EVENT_DRAIN_WORKER_ID = "memory-event-drain"
+MEMORY_EVENT_DRAIN_BATCH_SIZE = 25
 
 _SUMMARY_TABLE = "memory_consolidated_summaries"
 _SOURCES_TABLE = "memory_consolidation_sources"
@@ -631,6 +663,13 @@ async def seed_lifecycle_schedules(conn, *, now: datetime | None = None) -> list
             40,
             MEMORY_MAINTENANCE_JOB,
         ),
+        (
+            MEMORY_EVENT_DRAIN_SCHEDULE_NAME,
+            "Memory event queue drain (§2.1/§2.2, event→memory P95 <= 60s)",
+            MEMORY_EVENT_DRAIN_RULE,
+            MEMORY_EVENT_DRAIN_PRIORITY,
+            MEMORY_EVENT_DRAIN_JOB,
+        ),
     )
     seeded: list[str] = []
     for name, description, rule, priority, job_type in specs:
@@ -706,9 +745,127 @@ async def handle_memory_maintenance(payload: dict[str, Any]) -> str | None:
     )
 
 
+# ---------------------------------------------------------------------------
+# Memory event queue drain (§2.1/§2.2): memory_events → 提取 → 门 → memory_items
+# ---------------------------------------------------------------------------
+
+_CANDIDATE_INSERT_SQL = """
+INSERT INTO memory_items (
+    owner_entity_id, memory_type, domain, title, summary, content,
+    event_precision, clarity, importance,
+    partition, visibility, verification, confidence,
+    source_type, source_ref, epistemic_status, sensitivity, content_hash
+) VALUES (
+    $1, $2, $3, $4, $5, $6,
+    'UNKNOWN', 'UNKNOWN', $7,
+    'GROWTH', 'PRIVATE', $8, $9,
+    'MEMORY_EVENT', $10, $11, $12, $13
+) RETURNING id
+"""
+
+_VERIFICATION_BY_EPISTEMIC = {
+    "observed": "OBSERVED",
+    "inferred": "INFERRED",
+    "unconfirmed": "UNCONFIRMED",
+}
+
+
+async def write_candidate_to_memory(conn, candidate: MemoryCandidate) -> str | None:
+    """门通过的候选写入 memory_items（source_type='MEMORY_EVENT'），返回行 id。
+
+    - owner：候选 owner_entity_id（memory_items.owner_entity_id NOT NULL + FK
+      entities）；缺失/不可解析则不写返回 None（桥接层已审计「未写入」，
+      不静默丢失，待巩固/维护层认领归属）；
+    - 去重：content_hash（054）已存在且未删除 → 不写返回 None，审计留痕；
+      逻辑重复的合并归 consolidation/maintenance（§2.3/§2.4）；
+    - 溯源：source_ref=``memory_event:<dedup_key>`` 回指原始事件行；
+      epistemic_status/sensitivity 走 054 CHECK 词表映射（054 列）。
+    """
+    owner = _parse_uuid(candidate.owner_entity_id)
+    if owner is None:
+        return None
+    existing = await conn.fetchval(
+        "SELECT id FROM memory_items"
+        " WHERE content_hash = $1 AND deleted_at IS NULL LIMIT 1",
+        candidate.content_hash,
+    )
+    if existing is not None:
+        return None
+    dedup_key = (candidate.source or {}).get("dedup_key")
+    row = await conn.fetchrow(
+        _CANDIDATE_INSERT_SQL,
+        owner,
+        candidate.memory_type.upper(),
+        "ACTIVE_MEMORY",
+        candidate.title,
+        candidate.body[:200],
+        candidate.body,
+        50,
+        _VERIFICATION_BY_EPISTEMIC.get(candidate.epistemic_status, "UNCONFIRMED"),
+        float(candidate.confidence),
+        "memory_event:%s" % (dedup_key or candidate.content_hash[:16]),
+        EPISTEMIC_STATUS_TO_STORE.get(candidate.epistemic_status, "UNKNOWN"),
+        SENSITIVITY_TO_STORE.get(candidate.sensitivity, "NORMAL"),
+        candidate.content_hash,
+    )
+    if row is None:
+        raise RuntimeError("write_candidate_to_memory: INSERT RETURNING produced no row")
+    return str(row["id"])
+
+
+async def _default_candidate_writer(candidate: MemoryCandidate) -> str | None:
+    """默认 writer：自取池连接写 memory_items（writer 契约无 conn 参数）。"""
+    async with database.connection() as conn:
+        return await write_candidate_to_memory(conn, candidate)
+
+
+async def drain_memory_events(
+    *,
+    batch_size: int = MEMORY_EVENT_DRAIN_BATCH_SIZE,
+    worker_id: str = MEMORY_EVENT_DRAIN_WORKER_ID,
+    writer: CandidateWriter | None = None,
+    ingestor: MemoryEventIngestor | None = None,
+    bridge: EventBridge | None = None,
+) -> dict[str, int]:
+    """排空 memory_events 队列：claim→提取→门→写记忆（作业 handler/单测用）。
+
+    返回 ``{processed, allowed, held, rejected, errored}``：processed 为处理
+    的事件数（事件状态由管线分诊 succeeded/retry/failed/dead_letter），
+    allowed/held/rejected/errored 为候选级计数（make_drain_handler 累计）。
+    ``ingestor``/``bridge``/``writer`` 均可注入，便于无库单测。
+    """
+    ingestor = ingestor or MemoryEventIngestor()
+    bridge = bridge or EventBridge(ingestor=ingestor)
+    stats: dict[str, int] = {
+        "processed": 0,
+        "allowed": 0,
+        "held": 0,
+        "rejected": 0,
+        "errored": 0,
+    }
+    handler = bridge.make_drain_handler(
+        writer=writer or _default_candidate_writer, stats=stats
+    )
+    stats["processed"] = await ingestor.drain_events(
+        handler, worker_id=worker_id, batch_size=batch_size
+    )
+    return stats
+
+
+async def handle_memory_event_drain(payload: Mapping[str, Any]) -> str | None:
+    """Job handler：排空事件队列（result_ref = JSON 计数）。"""
+    batch = int(
+        payload.get("batch_size", MEMORY_EVENT_DRAIN_BATCH_SIZE)
+        or MEMORY_EVENT_DRAIN_BATCH_SIZE
+    )
+    stats = await drain_memory_events(batch_size=batch)
+    return json.dumps(stats, ensure_ascii=False)
+
+
 LIFECYCLE_JOB_HANDLERS: dict[str, JobHandler] = {
     MEMORY_CONSOLIDATION_JOB: handle_memory_consolidation,
     MEMORY_MAINTENANCE_JOB: handle_memory_maintenance,
+    MEMORY_EVENT_DRAIN_JOB: handle_memory_event_drain,
 }
 
 
