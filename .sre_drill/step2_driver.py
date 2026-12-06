@@ -7,6 +7,7 @@
 
 import asyncio
 import json
+import os
 from uuid import uuid4
 
 import asyncpg
@@ -19,12 +20,12 @@ from amo_data.index_rebuild import (
 )
 
 PROD_DSN = (
-    "postgresql://amo_data_runtime:2AVueoFWay5wBEVvc5blaDsBBi_xzBlb"
-    "@postgres:5432/amo_data"
+    "postgresql://amo_data_runtime:" + os.environ.get("AMO_DATA_RUNTIME_PASSWORD", "")
+    + "@postgres:5432/amo_data"
 )
 SCRATCH_DSN = (
-    "postgresql://amo_data:_UUdLv1zj1Fwm6D6ETJ7a5hugTbvpW_d"
-    "@postgres:5432/amo_drill_20261206090005_c31e7fe3"
+    "postgresql://amo_data:" + os.environ.get("POSTGRES_PASSWORD", "")
+    + "@postgres:5432/amo_drill_20261206090005_c31e7fe3"
 )
 
 
