@@ -205,6 +205,14 @@ def test_build_ingest_record_valid_from_prefers_published():
     assert rec.valid_from == datetime(2026, 1, 1, tzinfo=timezone.utc)
 
 
+def test_build_ingest_record_strips_null_bytes():
+    # Postgres UTF8 拒绝 0x00；入库前必须从正文剥离 NUL，保留其余内容
+    row = _row()
+    rec = ci.build_ingest_record(row, "正文\x00含空字节\x00结尾")
+    assert "\x00" not in rec.body
+    assert rec.body == "正文含空字节结尾"
+
+
 # --------------------------------------------------------------------------- #
 # 去重与入库规划（纯逻辑）
 # --------------------------------------------------------------------------- #

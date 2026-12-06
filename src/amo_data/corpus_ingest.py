@@ -333,6 +333,9 @@ def parse_timestamp(value: str) -> datetime | None:
 
 def build_ingest_record(row: ManifestRow, body: str) -> IngestRecord:
     """把清单行＋正文映射为一条 ``retrieval_documents`` 记录（纯函数）。"""
+    # Postgres UTF8 拒绝 0x00 空字节（会令整条 INSERT 报 invalid byte sequence）；
+    # 入库前剥离正文中的 NUL，保留其余内容（语料源文件可能混入空字节）。
+    body = body.replace("\x00", "")
     epistemic = derive_epistemic_status(row)
     # valid time（来源何时成立）与 recorded time（系统何时知道）分离：
     # valid_from 取来源发布/创建时间；recorded_at 由数据库 now() 记录入库时刻。
