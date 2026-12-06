@@ -54,9 +54,9 @@ def test_workplan_records_latest_continuous_execution_and_blockers():
     assert snapshot["stage_progress"]["B01"] == "IN_PROGRESS"
     assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_ACQUISITION_PENDING")
     assert snapshot["stage_progress"]["B01_15"] == "NOT_STARTED"
-    assert snapshot["validation"]["passed"] == 481
+    assert snapshot["validation"]["passed"] == 533
     assert snapshot["validation"]["failed"] == 0
-    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–051"
+    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–052"
     assert snapshot["verified_inventory"]["age_0_5_personal_scene_memories"] == 0
     assert snapshot["verified_inventory"]["age_0_5_unknown_track_cells"] == 54
     assert plan["database_validation"]["production_migration_status"] == "EXECUTED_ON_MAINLINE_AND_DEPLOYED_051"

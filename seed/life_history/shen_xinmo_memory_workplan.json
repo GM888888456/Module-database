@@ -940,11 +940,11 @@
   "latest_ci_commit": "012e945ce95599ff86cfc061dd2365a5d5a2e8c7",
   "latest_ci_status": "SUCCESS",
   "latest_test_result": {
-   "passed": 481,
+   "passed": 533,
    "failed": 0,
    "skipped": 0,
-   "scope": "mainline hardening: full pytest incl. PostgreSQL 16 integration on a disposable database",
-   "executed_at": "2026-12-05T23:53:00+08:00"
+   "scope": "full suite with disposable PostgreSQL 16 (migrations 001–052)",
+   "executed_at": "2026-12-06T08:10:00+08:00"
   },
   "validated": {
    "all_migrations_apply": true,
@@ -1009,39 +1009,34 @@
   },
   "production_deployment": {
    "location": "/data/amo-data-platform",
-   "deployed_commit": "34c0e3685e53717c67ee56ffb7c651bf42c77679",
-   "deployed_image": "amo-cognitive-data:main-34c0e36",
-   "migrations_applied": 51,
-   "max_migration": "051_protect_capacity_policy.sql",
-   "calendar_days": 9357,
-   "calendar_max_date": "2026-12-31",
-   "timeline_events": 840,
-   "event_causality": 75,
-   "event_relations_concurrent": 255,
-   "facts": 660,
-   "memory_items": 501,
-   "entities": 267,
-   "retrieval_documents": 2122,
-   "coverage_ledger": {
-    "USER_CONFIRMED": 4,
-    "SOURCED": 25,
-    "PARTIAL": 16,
-    "UNKNOWN": 18
+   "deployed_commit": "f8b441bac2845d0b4fd50d2b3cd2939589f1d4ff",
+   "deployed_image": "amo-cognitive-data:main-f8b441b",
+   "migrations_applied": 52,
+   "max_migration": "052_domain_operation_modules.sql",
+   "openapi_paths": 59,
+   "ui_console": "/ui (200 HTML)",
+   "label_cleaning": {
+    "round1_tables": {
+     "timeline_events": 811,
+     "memory_items": 490,
+     "facts": 638,
+     "relationships": 443,
+     "entities": 258
+    },
+    "round1_total": 2640,
+    "round2_retrieval_documents": 1853,
+    "total_cleaned": 4493,
+    "idempotent": "second run total=0",
+    "contradictions_remaining": 0,
+    "note": "FICTIONAL_CANON 不再携带 CONFIRMED_BY_USER/CONFIRMED_BY_ADMIN/OBSERVED；retrieval_documents 于 PR #11 后补清洗。"
    },
    "runtime_role": {
-    "select": 68,
-    "insert": 66,
-    "update": 63,
-    "delete": 0,
-    "truncate": 0,
-    "audit_events_delete": "DENIED",
-    "schema_migrations_write": "DENIED"
+    "delete": "DENIED",
+    "truncate": "DENIED",
+    "ledger_write": "DENIED"
    },
    "api_health_ready": true,
-   "openapi_paths": 43,
-   "backup": "backups/amo_data_pre_b12_34c0e36_20261206_021448.dump (4,706,413 bytes, sha256 3c48c19a…1b821e)",
-   "db_size": "59 MB",
-   "verified_at": "2026-12-06T02:20:00+08:00"
+   "verified_at": "2026-12-06T08:25:00+08:00"
   },
   "authorized_biography_load": {
    "loader": "python -m amo_data.bootstrap_authorized_biography",
@@ -1055,7 +1050,7 @@
  "current_execution_snapshot": {
   "recorded_at": "2026-12-05T23:22:00+08:00",
   "branch": "mainline/db-2026-12-05",
-  "head": "34c0e3685e53717c67ee56ffb7c651bf42c77679",
+  "head": "acf771912bd407042cbcf68df14eac6a7c1e3f90",
   "stage_progress": {
    "B00": "COMPLETED",
    "B01": "IN_PROGRESS",
@@ -1106,16 +1101,17 @@
    "B12：日历扩展到 2026-12-31（9357 天）对齐近期事件；月度网格保持 2026-12-01；修复 monthly cutoff 误改。",
    "B12：定义检索→LLM→润色→落库→发送闭环与润色回答持久化契约（memory_type=ASSISTANT_RESPONSE、GROWTH、TOOL_OBSERVED、幂等、provenance），零迁移。",
    "B12：loader 写因果链与 CONCURRENT_WITH 并行关系；修复并发关系 owner 校验 bug；二次执行全 0；完整 pytest 493 passed。",
-   "B12 生产部署：/data/amo-data-platform 升级到 main-34c0e36（无新迁移），日历 9327→9357，B12 加载（并行事件 179/因果链 75/CONCURRENT_WITH 255/画像 279）幂等，二次全 0；API ready、43 路由；覆盖账本 USER_CONFIRMED 保持 4。"
+   "B12 生产部署：/data/amo-data-platform 升级到 main-34c0e36（无新迁移），日历 9327→9357，B12 加载（并行事件 179/因果链 75/CONCURRENT_WITH 255/画像 279）幂等，二次全 0；API ready、43 路由；覆盖账本 USER_CONFIRMED 保持 4。",
+   "领域操作模块上线：migration 052（银行/医院/公司领域表，只追加账本）+ /v1/finance /v1/health /v1/company /v1/autonomy/state /correction-group + /ui 控制台；八股文拦截门 polish_gate 与标签卫生 label_hygiene 上线；生产标签清洗 4493 条矛盾记录归零（含 retrieval_documents 1853）。"
   ],
   "validation": {
-   "passed": 481,
+   "passed": 533,
    "failed": 0,
    "skipped": 0,
-   "migrations_applied_in_ephemeral_ci": "001–051",
+   "migrations_applied_in_ephemeral_ci": "001–052",
    "python_compile": true,
    "postgres_integration": true,
-   "note": "2026-12-05：修复提交 012e945 的 GitHub Actions CI（PR #7）成功——迁移 001–051 从零应用、最小权限 grant_runtime（8 条语句，ledger_write_privileges=0）、pytest 481 passed / 0 failed / 0 skipped；本地一次性 PostgreSQL 16 复跑同样 481 passed。PR #7 已合并到 main（18b8037）。",
+   "note": "2026-12-06：领域操作模块（银行/医院/公司，migration 052）+ /ui 控制台 + 八股文拦截门 + 标签卫生 + 对照组已合并 main 并部署；一次性 PostgreSQL 16 完整 pytest 533 passed / 0 failed / 0 skipped（迁移 001–052）。",
    "ci_status": "SUCCESS",
    "main_ci_run_id": 47536433853,
    "production_deployment": {
@@ -1392,6 +1388,26 @@
     "openapi_paths": 43,
     "db_size": "59 MB"
    }
+  },
+  {
+   "date": "2026-12-06",
+   "result": "DOMAIN_OPERATION_MODULES_WEB_UI_POLISH_GATE_LABEL_HYGIENE_DEPLOYED",
+   "migration": "052_domain_operation_modules.sql",
+   "tests": {
+    "passed": 533,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "fresh PostgreSQL 16, migrations 001–052"
+   },
+   "production": {
+    "deployed_image": "amo-cognitive-data:main-f8b441b",
+    "migrations": 52,
+    "openapi_paths": 59,
+    "label_cleaning_total": 4493,
+    "contradictions_remaining": 0,
+    "api_health": "ready"
+   },
+   "note": "用户要求：银行/医院/公司完整操作界面、webUI 不改款式颜色、润色拦截八股文、标签清洗干净、原文不可改+追加对照组。全部落地并部署；533 tests passed。"
   }
  ]
 }
