@@ -2,7 +2,7 @@
 
 The mainline branch (`mainline/db-2026-12-05`) is the single deployable
 migration chain: world-model 001-046 plus the re-numbered akc-only migrations
-047-051 plus the domain operation modules 052. These tests are filesystem-only and do not need PostgreSQL.
+047-051 plus the domain operation modules 052 and Chinese FTS 053. These tests are filesystem-only and do not need PostgreSQL.
 """
 
 import re
@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "migrations"
 MIGRATION_PATTERN = re.compile(r"^\d{3}_[a-z0-9_]+\.sql$")
-EXPECTED_MIGRATION_COUNT = 52
+EXPECTED_MIGRATION_COUNT = 53
 
 
 def migration_files() -> list[Path]:
@@ -23,7 +23,7 @@ def read(name: str) -> str:
     return (MIGRATIONS / name).read_text(encoding="utf-8")
 
 
-def test_migration_numbers_are_contiguous_from_001_to_052():
+def test_migration_numbers_are_contiguous_from_001_to_053():
     files = migration_files()
 
     assert len(files) == EXPECTED_MIGRATION_COUNT

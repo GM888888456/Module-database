@@ -21,6 +21,33 @@ from amo_data.schemas import (
 
 router = APIRouter(prefix="/v1", tags=["cognitive-data"])
 
+_zh_jieba = None
+
+
+def _zh_tokens(text: str) -> str:
+    """Jieba-segment text into space-separated tokens so Chinese FTS matches.
+
+    The default ``simple`` tsvector tokenizer keeps a contiguous CJK run as one
+    token, so a multi-word Chinese query (AND of tokens) misses. Segmenting both
+    the stored documents (``search_vector_zh``) and the query with Jieba makes
+    natural Chinese retrieval work. Lazy import + cache avoids startup cost.
+    """
+    global _zh_jieba
+    if _zh_jieba is None:
+        import jieba
+
+        try:
+            jieba.setLogLevel(60)
+        except Exception:  # pragma: no cover - jieba logging backend variance
+            pass
+        _zh_jieba = jieba
+    tokens = _zh_jieba.cut(text or "")
+    meaningful = [
+        t for t in tokens
+        if t.strip() and any("\u4e00" <= ch <= "\u9fff" or ch.isalnum() for ch in t)
+    ]
+    return " ".join(meaningful)
+
 
 @router.post("/context/retrieve", response_model=ContextRetrieveResponse)
 async def retrieve_context(
@@ -39,13 +66,18 @@ async def retrieve_context(
         principal, request.visibility, scope_type=request.scope_type
     )
 
+    segmented_query = _zh_tokens(request.query)
+    # OR-joined tokens give Chinese recall (plainto ANDs, which misses terms that
+    # span documents); relevance is recovered by ts_rank ordering below.
+    seg_or_query = segmented_query.replace(" ", " | ") if segmented_query else request.query
     conditions = [
         "d.visibility = ANY($2::text[])",
         "coalesce(v.new_status, d.verification) NOT IN ('REJECTED','SUPERSEDED')",
-        "d.search_vector @@ plainto_tsquery('simple', $1)",
+        "(d.search_vector @@ plainto_tsquery('simple', $1)"
+        " OR d.search_vector_zh @@ to_tsquery('simple', $3))",
     ]
-    args: list[object] = [request.query, allowed_visibility]
-    next_arg = 3
+    args: list[object] = [request.query, allowed_visibility, seg_or_query]
+    next_arg = 4
 
     if not request.include_proposed:
         conditions.append("coalesce(v.new_status, d.verification) <> 'PROPOSED'")
@@ -126,7 +158,10 @@ async def retrieve_context(
             LIMIT 1
         ) v ON true
         WHERE {' AND '.join(conditions)}
-        ORDER BY ts_rank(d.search_vector, plainto_tsquery('simple', $1)) DESC,
+        ORDER BY GREATEST(
+                     ts_rank(d.search_vector, plainto_tsquery('simple', $1)),
+                     ts_rank(d.search_vector_zh, to_tsquery('simple', $3))
+                 ) DESC,
                  d.updated_at DESC
         LIMIT ${next_arg}
     """
