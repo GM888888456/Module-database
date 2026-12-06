@@ -197,19 +197,22 @@ async def run_scheduler() -> None:
     while True:
         memory_observability.heartbeat()
         try:
-            with memory_observability.observe("scheduler.enqueue_due_schedules"):
-                await enqueue_due_schedules()
-        except Exception:
-            # observe 已记录失败结局；调度循环存活，下一轮重试。
+            try:
+                with memory_observability.observe("scheduler.enqueue_due_schedules"):
+                    await enqueue_due_schedules()
+            except Exception:
+                # observe 已记录失败结局；调度循环存活，下一轮重试。
+                pass
+            # 观测刷新必须在每轮执行（包括 enqueue 失败轮）：finally 保证
+            # 故障期间指标/审计持久化仍然工作，health 才能反映故障。
+            try:
+                async with database.connection() as conn:
+                    await refresh_pipeline_metrics(conn)
+                    await maybe_persist_snapshot(conn)
+            except Exception:
+                # 观测刷新失败不得影响调度主循环。
+                memory_observability.record_metric(
+                    "scheduler.observability_refresh_errors", kind="counter"
+                )
+        finally:
             await asyncio.sleep(settings.scheduler_poll_seconds)
-            continue
-        try:
-            async with database.connection() as conn:
-                await refresh_pipeline_metrics(conn)
-                await maybe_persist_snapshot(conn)
-        except Exception:
-            # 观测刷新失败不得影响调度主循环。
-            memory_observability.record_metric(
-                "scheduler.observability_refresh_errors", kind="counter"
-            )
-        await asyncio.sleep(settings.scheduler_poll_seconds)
