@@ -8,11 +8,12 @@ LIFE = ROOT / "seed/life_history"
 def test_workplan_covers_every_life_stage_without_claiming_new_biographical_facts():
     plan = json.loads((LIFE / "shen_xinmo_memory_workplan.json").read_text(encoding="utf-8"))
     ids = [batch["id"] for batch in plan["batches"]]
-    assert len(ids) == len(set(ids)) == 13
+    assert len(ids) == len(set(ids)) == 14
     assert {"B01_PRE_PRIMARY", "B02_PRIMARY", "B03_MIDDLE", "B04_HIGH",
             "B05_UNIVERSITY", "B06_AGE_23_24", "B07_AGE_25",
             "B08_FAMILY_VILLAGE", "B09_LIFE_TEXTURE", "B10_INTEGRATION",
-            "B11_AUTHORIZED_BIOGRAPHY", "B12_BIOGRAPHY_DEEPENING"} <= set(ids)
+            "B11_AUTHORIZED_BIOGRAPHY", "B12_BIOGRAPHY_DEEPENING",
+            "B13_LIVED_EXPERIENCE"} <= set(ids)
     assert plan["coverage"]["birth_date"] == "2001-05-20"
     assert plan["coverage"]["cutoff_date"] == "2026-12-01"
     assert "不增加个人事实" in plan["purpose"]
@@ -54,12 +55,12 @@ def test_workplan_records_latest_continuous_execution_and_blockers():
     assert snapshot["stage_progress"]["B01"] == "IN_PROGRESS"
     assert snapshot["stage_progress"]["B01_13"].endswith("REAL_SCENE_ACQUISITION_PENDING")
     assert snapshot["stage_progress"]["B01_15"] == "NOT_STARTED"
-    assert snapshot["validation"]["passed"] == 533
+    assert snapshot["validation"]["passed"] == 537
     assert snapshot["validation"]["failed"] == 0
-    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–052"
+    assert snapshot["validation"]["migrations_applied_in_ephemeral_ci"] == "001–053"
     assert snapshot["verified_inventory"]["age_0_5_personal_scene_memories"] == 0
     assert snapshot["verified_inventory"]["age_0_5_unknown_track_cells"] == 54
-    assert plan["database_validation"]["production_migration_status"] == "EXECUTED_ON_MAINLINE_AND_DEPLOYED_051"
+    assert plan["database_validation"]["production_migration_status"] == "EXECUTED_ON_MAINLINE_AND_DEPLOYED_053"
     assert any("真实来源资料" in item for item in snapshot["unresolved"])
 
 def test_workplan_records_canonical_fact_mapping_and_evidence_intake_completion():

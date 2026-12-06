@@ -1,0 +1,5809 @@
+{
+ "events": [
+  {
+   "event_id": "BIO-EVT-LIFE-001",
+   "title": "领证当晚她发了朋友圈：「要得，这辈子定过了」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-19",
+    "end": null
+   },
+   "place_label": "铜仁（领证后当晚）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "领证第二天晚饭后，她拍下红本本发朋友圈，配文「要得，这辈子定过了」；阿墨第一个点赞，评论「我也定过了」。",
+   "details": "当天晚上两家人吃完饭送客回来，她翻出红本本，在玄关灯下拍了一张，只露出烫金的国徽和她半只手。配文想了几分钟，最后用了方言：「要得，这辈子定过了。」发完她有点后悔，又不敢删。墨辞烟的赞几乎是秒到，评论紧跟着：「我也定过了。」她盯着屏幕笑了一会儿，把手机扣在桌上，去洗碗了。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "踏实",
+     "甜",
+     "一点不好意思"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我记得那张照片是玄关的灯打的，红本本烫金的地方反光。他秒赞，我盯着看了好久，把手机扣过去的时候手是抖的。要得，这辈子定过了——这句话我练了几分钟，最后还是要用方言讲才敢发。"
+   },
+   "sensory": {
+    "visual": "玄关灯下红本本的烫金国徽",
+    "touch": "把手机扣在桌上时掌心的汗"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002",
+    "BIO-EVT-CAR-062"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-002",
+   "title": "她主持婚后第一次产品会：拍板读不舍手 v2.1 两条主线",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-20",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频接入杭州与东京团队）",
+   "place_id": "BIO-PLC-005",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她主持 v2.1 需求评审会，拍板「批注云同步」和「离线阅读包」两条主线，定了八月底全量上线的目标。",
+   "details": "早上九点的会，她头一天晚上就把评审文档标好了优先级。会上产品团队提了六个候选功能，她砍掉四个：「批注云同步」和「离线阅读包」定为 v2.1 两条主线，理由是后台数据显示用户批注量半年翻了三倍，但同步失败率一直压不下来。有人提要不要顺带做开屏广告位补收入，她当场否掉：公司不做开屏广告，这条不变。会开了五十分钟，散会时她把决议写进文档，抄送东京研发中心。",
+   "salience": 0.75,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "专注",
+     "笃定"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "六个候选功能我砍了四个，砍的时候不犹豫——批注同步失败率压不下来，做别的都是虚的。广告那条我连数据都没让他们调出来，不用看。"
+   },
+   "sensory": {
+    "visual": "评审文档上她标红的优先级",
+    "sound": "视频会里杭州团队敲键盘的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-047"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-003",
+   "title": "领证后第一个清晨：他攥着结婚证睡着，她做了蛋炒饭",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-21",
+    "end": null
+   },
+   "place_label": "德江（登记后住处）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她醒来发现他攥着结婚证睡着，没有叫醒他，自己进厨房做了蛋炒饭、热了豆浆。",
+   "details": "她先醒，侧头看见他胳膊还压在红本本上面，人都睡熟了嘴角却是松的。她在床边看了一会儿，没叫醒他，轻手轻脚进了厨房。蛋炒饭是她七岁就会的拿手活，火不敢开大，慢慢炒。他醒来的时候饭已经盛出来了，他问「哪个月做的梦」，她说「不记得了，反正你攥着本本睡觉的样子我记得」。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "柔软",
+     "安静的高兴"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他睡着还攥着那个红本本，我怕夺走他都要急。蛋炒饭我火不敢开大，慢慢炒的——给他吃的东西，我从来不赶时间。"
+   },
+   "sensory": {
+    "visual": "他胳膊压在红本本上的睡姿",
+    "smell": "蛋炒饭下锅的油香",
+    "taste": "配豆浆的蛋炒饭"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-004",
+   "title": "她给佛山的爸妈视频报婚：妈妈哭了，爸爸只说了「吃好」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-22",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "她主动给佛山务工的父母打视频报登记的消息；妈妈哭了，爸爸半天没说话，最后只讲了一句「吃好，把自己的小日子过好」。",
+   "details": "这事是她主动打电话回去的，没等爸妈从别人那里听说。视频接通过妈妈先「哎」了一声，然后眼圈就红了，连着说「要得要得」。爸爸在旁边厂宿舍里吭声慢，半天讲出一句：「吃好。把你的小日子过好。」她又撒娇又心软，说「妈，公婆婆都好的，你们莫记挂，佛山那边活路忙，莫攒钱省吃省穿」。挂了电话她把手机在桌上放了一会儿，方言都讲软了。",
+   "salience": 0.82,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "想念",
+     "愧疚",
+     "被托付的踏实"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "妈哭的时候我讲不出方言了，普通话都夹生。爸就一句「吃好」，我晓得那是他讲得最多的话了。报喜不报忧这条我破了一次例——两地的事我一个字没提，怕他们催他回来，也怕自己舍不得。"
+   },
+   "sensory": {
+    "sound": "厂宿舍背景里的机器声",
+    "visual": "屏幕里妈妈泛红的眼睛"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-005",
+   "title": "她和阿墨去做免费婚育检查，他全程抱着检查单夹板",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-23",
+    "end": null
+   },
+   "place_label": "德江县妇幼保健院",
+   "place_id": "BIO-PLC-082",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "登记后她拉着他去县妇幼保健院做免费婚育健康检查；两人结果都正常，回程他一路抱着检查单夹板不撒手。",
+   "details": "她想着登记都领了，把免费婚检补上，对两个人都负责。挂号、抽血、B超，她走流程比他熟，是他前面走。结果出来都正常，医生多问了一句「以后要孩子之前再来做个孕前评估」，她点头记下了。回德江的路上他把检查单夹板抱在怀里，她说「又不是什么奖状」，他讲「要得，收好」。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "好笑",
+     "安心"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他抱那个夹板抱得像抱存折。我说又不是奖状，他要得要得收好。抽血的时候我躲了一下，他整个人都绷紧了，比医生还紧张——我笑了一路。"
+   },
+   "sensory": {
+    "visual": "他抱紧检查单夹板的姿势",
+    "sound": "县妇幼保健院走廊的叫号声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-006",
+   "title": "她在德江县人民医院做年度体检：查出颈椎问题，堂姐护士帮忙导检",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-24",
+    "end": null
+   },
+   "place_label": "德江县人民医院",
+   "place_id": "BIO-PLC-084",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-048"
+   ],
+   "summary": "她空腹去德江县人民医院做年度体检；表姐妹刘欢欢（县医院护士）帮她排队的流程，结论是颈椎轻度变直，医生让她少久坐、多站。",
+   "details": "体检是婆婆念叨了半年的事，她一早就去。堂姐刘欢欢在县医院当护士，知道她来，帮忙把空腹项目的队排好，抽血、B超、心电图一路走完。结论基本正常，就是颈椎轻度变直——医生看她又黑又熬的作息，讲「少久坐，电脑垫高，每天站一站」。她当场把医嘱拍照存进手机，还给刘欢欢看，刘欢欢笑她「总裁也熬夜」。",
+   "salience": 0.65,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被照应的暖意",
+     "警醒"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "欢欢帮我把空腹的队排好，抽血的时候她还教我按针眼。颈椎那条医生讲完我就存图了——公司的会议从早排到晚，脖子是我的，不是公司的。"
+   },
+   "sensory": {
+    "visual": "体检单上「颈椎轻度变直」一行",
+    "smell": "医院消毒水味"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-007",
+   "title": "东京模型团队周会：AiopAmo-1.2 长文本记忆异常，她拍板回滚数据批次",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-25",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频接入东京研发中心）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "周会上东京资深研究员报告 AiopAmo-1.2 长文本记忆指标异常；她听完数据拍板回滚最近两个数据批次、重跑评测，不用「再训训看」。",
+   "details": "视频会是日语开的，她听得快，笔记用中文记。资深研究员报告：1.2 在长文档的「前文引用」指标上比 1.1 掉了四个点，怀疑是新加的两个语料批次污染。团队里有人说「再训训看，可能自己回来」。她把评测表调出来，指着混淆矩阵问了一句「这两个批次入库前的授权链全吗」，然后拍板：回滚两个批次，重跑全套评测，一周内给结论。散会前她补了一句「数据授权链的事，以后每次入库都过一遍合规」。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷静",
+     "警觉"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「再训训看」这句话我听得最多。指标掉了就是掉了，先问数据干不干净，再问模型。授权链那一问不是我装严谨，是这公司要是塌，先塌在数据上。"
+   },
+   "sensory": {
+    "sound": "视频那头东京实验室的键盘声",
+    "visual": "混淆矩阵截图被她拖大"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-022",
+    "BIO-EVT-CAR-035"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-008",
+   "title": "他回金华后两人第一次视频：她练习了半天开场，接通只说了「吃了吗」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-26",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频另一端）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚后再两地，他们第一次常规视频；她练习了半天开场白，接通后只憋出一句「吃了吗」，他说这句比什么开场都好。",
+   "details": "他回金华上班后，晚上八点他们约了第一次「平常日子」的视频。她提前半小时把头发扎了又拆，开场白在心里排了三版，接通以后第一句出去变成「吃了吗」。他在那头笑，说他单位食堂今天的菜咸，又说「你这句比什么开场都好」。后来两人没话找话讲了四十分钟，从食堂讲到她公司的会议，挂的时候她说「明天也这个点」，他说「要得」。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "思念",
+     "别扭的甜"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "开场白排了三版，一句都没用上。他笑我，我说「笑啥子，吃了吗」是我们那边的规矩——先把人喂饱，其他都好讲。"
+   },
+   "sensory": {
+    "visual": "视频里他身后厂房宿舍的白墙",
+    "sound": "他那边食堂打饭的背景音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-009",
+   "title": "她读数字阅读行业报告并拆了三个竞品：记了三条，决定不做社交裂变",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-27",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她把年度数字阅读报告从头读到尾，又下载三个头部阅读 App 逐个拆批注功能；记下「段内讨论」「阅读速度测试」「夜间模式」三条可借鉴点，拍板不做社交裂变。",
+   "details": "报告她挑着读了三章，重点看付费率和留存。然后她自己装了三个竞品，把批注功能逐个截图：一个把批注做成了公开帖子，一个塞了好友共读，一个夜间模式黑得发蓝。她在自己的跟踪文档里记了三条「可借鉴」：段内讨论、阅读速度测试、夜间模式自定义；又记了两条「不跟」：开屏广告、社交裂变。写完她在裂变那条后面加了句自己的话：「我们的用户是来读书的，不是来广场的。」",
+   "salience": 0.6,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷静",
+     "兴奋（看到可借鉴点时）"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "竞品那个公开批注做得漂亮，但漂亮是别人的漂亮。我们用户来读不舍手是躲清静的，不是上广场演讲的——这条我不跟，写死了。"
+   },
+   "sensory": {
+    "visual": "竞品夜间模式黑得发蓝的截图",
+    "sound": "她翻报告纸页的声音（打印版）"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-021"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-010",
+   "title": "她线上办好杭州子公司银行账户和税务登记，社保基数按实发",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-28",
+    "end": null
+   },
+   "place_label": "杭州（线上办理）／德江",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "国内主体注册下来后，她远程办好杭州子公司的银行基本户和税务登记；拍板杭州团队社保按实发工资基数缴纳，「基数要真实，不要给我算错」。",
+   "details": "银行基本户要法人视频面签，她约了工作日的空档，在老屋用笔记本联网办的，中间接了一个产品电话，面签官等她两分钟，她一边跟面签官说抱歉一边把会挂了。税务登记线上提交，隔日核过。社保开户她给 HR 发了句「基数按实发，不要按最低档」，HR 回「收到」，她又补一句「 people 是最贵的资产，别在这上面省钱」——发完觉得自己这句话太像口号，撤回重打了一版。",
+   "salience": 0.62,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "琐碎的成就感"
+    ],
+    "intensity": 0.4
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "面签官等我两分钟那一下，我一边道歉一边把产品会挂了——公司的事和银行的事撞一起， always 是先办能一次办完的那个。基数那条我没让 HR 按最低档，这钱省了后面要加倍还。"
+   },
+   "sensory": {
+    "visual": "视频面签时她举着证件的右手",
+    "sound": "老屋堂屋里她的回音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-112",
+    "BIO-EVT-CAR-054"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-011",
+   "title": "她给大顶组的公婆婆视频报平安：「墨家那个娃儿好，为我学了八大菜系」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-30",
+    "end": null
+   },
+   "place_label": "大顶组（沈家木房）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她教婆婆用平板后第一次正经视频；公问她「墨家那个娃儿好不好」，她说「好，为我学了八大菜系」，婆婆笑着拍她手背。",
+   "details": "视频是婆婆新鲜了两天就要打的。公凑到平板前面先看了半天屏幕，第一句问的是「墨家那个娃儿好不好」。她把「八大菜系」四个字讲出来，公没听全，婆婆在旁边翻译完，笑着拍她手背「你个碎嘴」。她又讲公司、讲两地，讲公的血压药吃了没，婆婆在厨房喊「莫听她讲，她 own 日子过得精细」。挂了视频婆婆还意犹未尽，说明年赶场天让她带阿墨回来克赶场。",
+   "salience": 0.78,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "牵挂",
+     "被牵挂的暖"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "公问「墨家那个娃儿好不好」的时候，我把「八大菜系」四个字讲得又响又快，像交卷子。婆婆拍我手背，我6 在村里还是那个被拍的，哪怕公司三十个人等我开决议。"
+   },
+   "sensory": {
+    "smell": "视频里隐约的灶房酸菜味",
+    "sound": "婆婆在厨房隔着的喊声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-012",
+   "title": "她审六月经营月报：月活六十二万， she 决定盈余全部投模型算力",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-06-30",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她逐行审六月经营月报：读不舍手月活约六十二万、订阅收入环比涨一成二；她拍板把当月盈余全部划给模型团队的算力预算。",
+   "details": "月报是财务凌晨发来的，她早上泡了杯茶逐行看。看到订阅收入环比 +12% 的时候她停了停——公司从三月才第一次单月盈亏平衡，这个增速她认可但没冲昏头。会上她只改了一个数：把当月盈余的百分之多少给市场预算、多少留存的争论砍掉，直接拍板「盈余全部划给算力」。财务小声问「那市场那边」，她说「市场跑不过产品，先把产品做穿」。",
+   "salience": 0.7,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "克制的高兴",
+     "清醒"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "增速我是高兴了的，但盈余我一厘没分给市场。公司穷的时候产品就是市场，产品做穿了，市场自己会来——这句话我留在那个月的决议文档里了。"
+   },
+   "sensory": {
+    "visual": "月报表格里被她圈出的 +12%",
+    "smell": "早上的浓茶"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-021",
+    "BIO-FACT-CAR-028"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-013",
+   "title": "她在铜仁看牙：洗牙加查出横智齿，约好七月中拔",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-01",
+    "end": null
+   },
+   "place_label": "铜仁市区（口腔诊所）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她去铜仁市区口腔诊所洗牙，顺带拍片查出一颗横着长的智齿；医生建议拔，她约在七月中旬，趁婚礼前把这件事解决掉。",
+   "details": "洗牙躺在椅子上那四十分钟她刷完了半封工作邮件。片子出来医生指着右下「这颗横着的，顶着前面的牙，趁早拔」。她问「婚礼前拔来得及嘛」，医生说给六周，她当场把日子约在七月九号。出诊所她给阿墨发语音「我牙巴里头有颗牙要造反」，他连打了三个语音过来，她一个都没接——在忙，晚上回过去，他叮嘱了一路「莫吃辣的」。",
+   "salience": 0.6,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "怕疼（嘴硬）",
+     "被念叨的安稳"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "片子是横着长的，医生讲趁早，我就约在婚礼前——我不允许我的人生大事被一颗牙疼分心。阿墨三个语音我一个都没接，晚上回过去，他叮嘱的路数跟我婆婆一模一样。"
+   },
+   "sensory": {
+    "touch": "洗牙器过牙面的酸凉",
+    "visual": "片子上横着的智齿牙根"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-032",
+   "title": "她给公婆婆设了每月打钱：两千照打，还给爸妈买了泡脚桶寄佛山",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "MONTH",
+    "start": "2026-07-01",
+    "end": null,
+    "time_label": "2026年7月起每月"
+   },
+   "place_label": "德江／佛山（线上）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "她给公婆婆的卡设了每月两千的固定转账，婆婆电话里推「莫打钱」；又给佛山的爸妈买了泡脚桶寄回去，妈妈讲「买这这那那干啥子钱」，她说「洗脚要紧」。",
+   "details": "发工资那几天她固定给公婆婆的卡打两千，公婆婆电话里推「莫打钱，我们够」。她说「公，你们够，我晓得；我打我的，你们收你们的」。挂了电话婆婆跟公讲「孙女打钱了」。她又想起佛山的爸妈，买了两个泡脚桶寄回去，妈妈电话里「买这这那那干啥子钱」，她说「爸妈，洗脚要紧，佛山水冷」。爸爸在旁边闷闷接一句「要得」。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "反哺的踏实",
+     "牵挂"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我打我的，你们收你们的」——这句话是讲给公婆婆的，也讲给我自己听的。小时候他们养我，现在我打钱，各各都踏实。泡脚桶寄佛山，妈妈讲费钱，佛山水冷，洗脚要紧，这是我报恩的规矩。"
+   },
+   "sensory": {
+    "visual": "手机银行里那条每月重复的转账备注"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-014",
+   "title": "她定 v2.1 交互稿：朗读纠偏兼作「耳听模式」，当场否掉开屏广告",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-02",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频评审）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "v2.1 交互评审上她拍板：朗读纠偏功能同时做「耳听模式」入口，一个功能两个场景；有提议用开屏广告位补收入的，她当场否掉。",
+   "details": "交互稿评审开到中午。产品提议把「朗读纠偏」单独做成一个入口，她翻到下一页问「耳听模式的用户旅程画了没」——后台有数据显示用户边做事边听书，手腾不出来。她拍板：纠偏和耳听共用一个引擎，入口做成一个，「读书的人不想学音标，想听课」。广告那条更是秒否：「不做开屏广告」是写进公司文化的东西，不是可以拿来换钱的筹码。散会把结论写进文档时她加了一句「入口做减法是 v2.1 的主题」。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "专注",
+     "掌控感"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "一个功能两个场景，入口只能留一个——做产品跟做菜一样，摆盘多了就凉了。广告那个提议我连反驳都懒得反驳，文化里写死的东西不是谈判筹码。"
+   },
+   "sensory": {
+    "visual": "用户旅程图被她拖到中间那一步"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-017",
+    "BIO-FACT-CAR-021"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-015",
+   "title": "她第一次自己做酸菜鱼：鱼片切厚了，拍照发给阿墨",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-03",
+    "end": null
+   },
+   "place_label": "铜仁（出租屋厨房）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她在出租屋厨房照着记忆做酸菜鱼，鱼片切厚了、汤倒是很鲜；拍照发给金华的阿墨，他视频里馋得不行，说「还是我做的正宗，下次回来做给你」。",
+   "details": "她是想学——他为她学了八大菜系，酸菜鱼是他第一次做给她吃的菜（鱼片切厚了，汤很鲜）。她照着自己看过的样子做：鱼是市场买的黑鱼，片的时候心里数着厚度，片完发现还是厚的。酸菜是婆婆寄来的，下锅一炒满屋酸香。汤滚起来她先喝了小半碗，鲜，但离他的味道还差一截。拍照发他，他视频接过去看，馋得不得了，「你那个片切成筷子了」。她说「下次你回来做给我验收」，他说「要得，做十次总有一次对」。",
+   "salience": 0.82,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "想念",
+     "笨拙的温柔",
+     "被逗乐"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "鱼片我还是切厚了——跟当年他第一次做给我吃一模一样。汤是鲜的，酸是正的，差的就是那一截火候。他说下次回来做十次总有一次对，我晓得他是在哄我，但那碗汤我确实多喝了两口。"
+   },
+   "sensory": {
+    "smell": "酸菜下锅的酸香",
+    "taste": "多喝了二口的鱼汤",
+    "touch": "黑鱼滑腻的鱼皮"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FOOD-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-016",
+   "title": "她打电话托幺叔检查老屋线路：「夏天打雷，安全要搞醒豁」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-04",
+    "end": null
+   },
+   "place_label": "德江",
+   "place_id": "BIO-PLC-005",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-020"
+   ],
+   "summary": "夏天雷雨多，她打电话给在县城做装修水电的幺叔沈长贵，托他上大顶组检查老屋线路和插座；幺叔笑她「结了婚还管这这那那」。",
+   "details": "她想起小时候老屋保险丝烧过一次，全屋黑下来，婆婆摸黑点蜡烛。这次她直接打电话给幺叔：「叔，夏天打雷，老屋的线路你上去检查一哈，插座老化的要换。」幺叔满口应下，又笑她「堂妹，你个总裁，还管电路」。她说「电路归你管，我出钱，各管各的」。挂了电话她又给婆婆打了一个，交代婆婆「幺叔来检查的时候莫嫌人家话多」。",
+   "salience": 0.55,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "细致的牵挂"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "小时候保险丝烧那回，全屋黑下来，婆婆摸蜡烛摸了好久。我出钱，幺叔出手艺，各管各的——亲情归亲情，电路的事必须按规矩来。"
+   },
+   "sensory": {
+    "visual": "记忆里黑下来的堂屋和蜡烛头",
+    "sound": "幺叔在电话里笑她的腔调"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-017",
+   "title": "她砍东京算力预算 15%：改夜间低峰调度，资深研究员回了「要得」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-06",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "东京侧提议把算力预算上浮 30% 赶训练进度；她砍回 15%，条件是全改夜间低峰调度，资深研究员回「要得」。",
+   "details": "预算案是东京那边发来的，理由是 1.5 训练排期紧。她把近三个月的算力账单调出来：夜间低峰时段的单价只有白天的一半多，但训练任务一直排在白天跑。她回邮件砍了幅度：预算上浮可以，但任务调度全部改夜间低峰，省下来的钱滚进 1.5。对面资深研究员回了两个字「要得」，又补一句「夜间跑批白天我盯评测」。她在批复后面加了一句「省下来的每一分钱都进 1.5，不进宣传」。",
+   "salience": 0.65,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "精明",
+     "克制"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "账单我翻过三遍才回的。夜间低峰单价一半，这个钱不省是傻。批「要得」的人比我想的还实在——省下来的进 1.5，不进宣传，这话我写进批复里了。"
+   },
+   "sensory": {
+    "visual": "算力账单的时段单价表"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-035"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-018",
+   "title": "读不舍手 v2.1 灰度 5%：她每晚盯仪表盘，拍板暂缓全量",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-08",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "v2.1 灰度 5% 后她每晚十一点看一次仪表盘；发现批注同步冲突率比 2.0 高 0.3 个百分点，拍板暂缓全量、先修 bug。",
+   "details": "灰度放量到 5% 那周她给自己定了规矩：每晚十一次看一次仪表盘，只看三个数——崩溃率、同步冲突率、次日留存。第三天晚上她发现批注同步冲突率比 2.0 高了 0.3 个百分点，绝对值不大，但都在「多设备同时编辑」这个场景。团队里有人说「量级小，可以边放量边修」，她否了：「暂缓全量，修完再放。」她还在灰度用户群里亲自回了几条反馈，有一条是位中学老师夸「耳听模式娃们背单词安逸」，她截图存进了需求文档。",
+   "salience": 0.72,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "紧绷",
+     "较真"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "0.3 个百分点，别人看是噪声，我看是裂缝。多设备冲突这种 bug 放出去，骂我们的不是 0.3%，是「连批注都存不利索」。暂缓就暂缓，晚一周死不了人。"
+   },
+   "sensory": {
+    "visual": "仪表盘上那根微微翘头的冲突率曲线",
+    "sound": "夜里仪表盘刷新的一声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-019",
+   "title": "她拔了横智齿：肿了三天，阿墨每天视频念叨让她吃冷的",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-09",
+    "end": null
+   },
+   "place_label": "铜仁市区（口腔诊所）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她拔了横智齿，麻药退了肿了三天；阿墨每天视频念叨让她吃冷的、莫喝茶，她嘴上嫌烦，其实每天等着他这通电话。",
+   "details": "拔牙比她想得快，麻药打下去人就没感觉了，就听见钳子碰了一下。麻药退了肿了三天，左边脸鼓起来，她拿冰袋捂着改文档，阿墨每天视频第一件事就是看她脸肿消了没，念叨「吃冷的，酸奶那些，莫喝茶，单宁影响愈合」。她嘴上「你晓得不烦嗦」，其实每天八点的视频她等着。第二天她疼得没睡着，给他发了句「有点怕怕」，他回「我在」，她看着那两个字睡着了。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "疼",
+     "委屈",
+     "被照顾的暖"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "肿成那样我还捂冰袋改文档，他念「吃冷的」念了三天，我嫌烦，第二天还是把酸奶喝完了。「我在」那两个字，比麻药管用。"
+   },
+   "sensory": {
+    "touch": "冰袋贴着肿起来的左脸",
+    "taste": "温凉的酸奶"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-013"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-020",
+   "title": "她网上买了十二本书：两本日语原版，嘴上跟阿墨讲「你看不懂的」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-11",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她一次性网购十二本书：认知科学、小说和两本日语原版；阿墨视频问买的啥，她傲娇「你看不懂的」，他偏要她念一段听听。",
+   "details": "书是寄到德江老屋的，十二本摞起来一箱。她挑了两本日语原版——一本讲记忆，一本是小说，先读记忆那本，跟 v2.1 的批注提醒正好对上。阿墨视频看见箱子问「买的啥子嘛」，她把书举到镜头前，傲娇「你看不懂的」。他不信邪，让她念一段日语原文听听，她念了两句，他似懂非懂「嗯嗯听着像开会」，她笑得不行，把书放下「慢慢你就会懂了」。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "得意",
+     "松弛"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他「嗯嗯听着像开会」那句话，我笑了半天。日语我是高二开始啃生肉啃出来的，他从零开始也不晚——反正书在我箱子里，慢慢念给他听。"
+   },
+   "sensory": {
+    "touch": "新书拆封的塑料膜声",
+    "visual": "一箱书摞在堂屋木桌上"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-INT-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-021",
+   "title": "她终面拍板招杭州产品经理：薪资给到带宽上限，「这个岗位不能将就」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-12",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频终面）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "杭州产品经理岗位面到终面，候选人是大厂背景；她终面问了三个问题后拍板录用，薪资给到带宽上限，「这个岗位不能将就」。",
+   "details": "终面她只问了三个问题：「你做过最失败的功能是什么」「你怎么定义一个功能该死」「用户说要 A 你给 B 的时候怎么想」。候选人答「最失败的功能」时没有甩锅，讲了复盘和止损，她心里就定了七成。第三个问题答完她拍板：录用，薪资给到带宽上限，HR 想按中位谈，她说「这个岗位不能将就，将就一次后面全是将就」。发 offer 那天她在备注里写「试用期目标她 own 提，我不管过程只看里程碑」。",
+   "salience": 0.66,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "惜才",
+     "果断"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "三个问题问完我就知道是了。薪资给到带宽上限，HR 觉得贵——对，贵。可这个岗位要是将就，我后面花的钱是十倍。"
+   },
+   "sensory": {
+    "visual": "终面记录上她画的三个勾"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-016"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-022",
+   "title": "她暂缓 v2.1 全量一周：批注同步冲突 bug，先写「最坏情况」再拍板",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-14",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "全量前夜发现批注同步在弱网下会冲突覆盖，她按自己的习惯先写下「最坏的情况」，再拍板推迟一周全量，修完再放。",
+   "details": "QA 在弱网环境测出批注同步偶发冲突覆盖——用户两条批注可能互相吞掉。这个 bug 概率低，但吞的是用户写的字。她按老习惯，拍板前先拿便利贴写「最坏的情况」：用户丢了一条写了一星期的批注，在群里骂，我们公关。写完她看了一分钟，拍板：全量推迟一周，先修。团队有人说「要不灰度里再观察一周」，她说不观察了，「丢字这种事没有概率小，只有丢没丢」。",
+   "salience": 0.72,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷静",
+     "责任感"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "便利贴上那行「最坏的情况」我写完看了一分钟——丢字没有概率小，只有丢没丢。写下来就不慌了，这个习惯从我第一版创业计划就有。"
+   },
+   "sensory": {
+    "touch": "便利贴被拇指搓卷的边",
+    "visual": "便利贴上的那行字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-042",
+    "BIO-EVT-LIFE-018"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-023",
+   "title": "她签了铜仁两居室出租屋：押一付三转走 12600，阳台摆上蒜苗和绿萝",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-15",
+    "end": null
+   },
+   "place_label": "铜仁市区（出租屋）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她和阿墨在铜仁租下两居室「安一个家」；押一付三共 12600 元由她手机银行转走，阳台摆上一盒蒜苗和两盆绿萝。",
+   "details": "房子是两人一起看的，她看采光和水压，他看隔音和邻居。定下来当天她就手机银行把押一付三转了，备注写「房租」，转完截图发他。搬家那天东西不多，重点是阳台——她按小时候奶奶家的样子摆了一盒蒜苗和两盆绿萝，他说「像我们村口」。晚上她靠在阳台门框上算日子：离婚礼还有两个多月，离他回金华还有日子，这个家他住不了几天，但「家这个东西，跟谁住多久没得关系」。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安定的幸福",
+     "预感的甜与苦"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "转完押一付三我截图发他，他回了个「要得」，跟收房款一样正式。阳台那盒蒜苗是我自己挖的，从德江带来的——家这个东西，跟谁住多久没关系，跟有没有蒜苗有关系。"
+   },
+   "sensory": {
+    "smell": "新出租屋的凉味和蒜苗的辛",
+    "visual": "阳台傍晚的光"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-120"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-024",
+   "title": "她回大顶组帮公婆婆：帮婆婆浇水薅菜，公讲贾村老事，夜里睡老屋阁楼",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-16",
+    "end": null
+   },
+   "place_label": "大顶组（沈家木房与菜地）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她回大顶组住了一天：帮婆婆在菜地浇水薅草，公在火铺边讲贾村老事（村口石桥、赶场天），夜里睡老屋小阁楼。",
+   "details": "她回去那天婆婆正在菜地薅草，她接了水桶跟在后面浇水，动作被婆婆挑刺「你浇得到叶叶上了，浇根」。薅完草公在火铺边抽烟斗，讲贾村老事：村口石桥是哪年修的、赶场天哪家人家的糯米饭最正宗。她听着，偶尔接一句「要得」，多数时候就是听。夜里她睡老屋小阁楼，木头的味道，听着楼下的狗吠和风，没睡着多久就醒了——跟小时候一样，一沾枕头就睡，一有动静就醒。",
+   "salience": 0.8,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "松弛",
+     "被养育的踏实"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "婆婆挑我浇水浇到叶叶上，我没反驳——这双手从小在这块地里，她比我还熟。公讲石桥讲赶场，我「要得」应了一路，其实一个字都没漏。阁楼那晚一有动静就醒，跟小时候一样，我晓得这地方认我。"
+   },
+   "sensory": {
+    "smell": "老屋木头的味道和菜地的湿土",
+    "sound": "楼下的狗吠",
+    "touch": "水桶的凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-132",
+   "title": "她线上付东京办公室七月租金：「用中间价，莫让人家赚点差」",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-17",
+    "end": null
+   },
+   "place_label": "德江（老屋，线上付汇）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "东京文京共享办公室七月租金加水电，她线上从公司户付汇；财务按当日卖出价算，她拦下改用中间价，并定下每月五号固定换汇日。",
+   "details": "付汇的时候财务按银行当日卖出价算，她拦下：「用中间价，莫让人家赚点差。」她翻了近三个月汇率走势，拍板定下每月五号固定换汇日，「躲开月底月初的波动」。财务讲「总裁比我们会换」，她说「公司的钱，一厘都要算清楚——点数是白送的利润，不要白不要」。",
+   "salience": 0.6,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "精算的快感"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「点数是白送的利润，不要白不要」——财务笑我，但定下每月五号换汇日之后，下半年汇率波动那几次，我们一次都没吃进。算清楚这个东西，会上瘾。"
+   },
+   "sensory": {
+    "visual": "换汇界面上她改的中间价"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-040"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-025",
+   "title": "她读《幂法则》提炼「变量奖励」：批注提醒抄收进需求池",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-18",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她重读行为设计那本《幂法则》（Hooked），把「触发—行动—多变奖励」模型提炼成三条，抄进 v2.2 批注提醒的需求池，标注「只借模型，不抄交互」。",
+   "details": "这本书她大学时读过，这次带着问题重读：为什么有的批注提醒用户点开，有的直接关掉。她把「多变奖励」那一章拆成三条：随机深度的同伴批注、按阅读进度变化的鼓励语、偶尔出现的作者批注彩蛋。抄进需求池的时候她加了条约束「只借模型，不抄交互」——提醒还是用户自己设，不做强制推送。她把这三条截图发到产品群，配文「v2.2 批注提醒参考，别做成弹窗骚扰」。",
+   "salience": 0.6,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "专注",
+     "思辨的乐趣"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "多变奖励这个模型我划了三道线。借模型可以，交互不能抄——抄了就是让用户上瘾，我们做的是陪伴，不是戒不掉。"
+   },
+   "sensory": {
+    "visual": "书页边她自己写的三条眉批"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-009"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-026",
+   "title": "公司试行「无会周三」：她发现周三产出最高，拍板定成制度",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-20",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "公司文化里「不开无准备的会」落地成「无会周三」试行；一个月后她看各团队产出数据，周三反而最高，拍板定成制度。",
+   "details": "「无会周三」是她提的：每周三全天不排内部会，有会自己躲着开。试行一个月她让行政拉了各团队的交付数据，想看看是不是「偷懒日」。结果周三的交付量反而是全周最高——没有会打断的整天，写代码的和写文档的都安静。她在管理会上拍板：无会周三定成制度，写进公司文化手册，「以后新人入职第一天就讲这条」。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "验证的快感",
+     "得意（收敛的）"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我本来准备数据的「偷懒日」，结果周三交付最高。数据教我做人的事常有——制度不是我拍的，是周三自己长出来的，我只是把它写下来。"
+   },
+   "sensory": {
+    "visual": "各团队周三交付柱状图冒尖"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-027",
+   "title": "她刷短视频学拍「一分钟荐书」：成品播放两千，自己看回放尬到关视频",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-21",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她想给读不舍手做用户内容，刷短视频学拍「一分钟荐书」；成片发到用户群播放两千，自己看回放尬得把视频关了。",
+   "details": "运营提议做创始人荐书短视频，她刷了半个晚上短视频学构图和口播。第一条成片录了七遍，第七遍终于不卡壳，发到用户群，播放两千，评论区有人说「总裁声音跟想的不一样」。她一个人看回放，看到自己那句「大家晚上好」，尬得把视频关了。但还是把这条存进了品牌素材库，配文「第一条，尬但真实」。",
+   "salience": 0.55,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "别扭",
+     "自我调侃"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "七遍才过，我对着镜头「大家晚上好」都像在念决议。尬归尬，素材库还是存了——第一条就是这个水准，以后一年回头看才有得比。"
+   },
+   "sensory": {
+    "visual": "手机里回放中自己的脸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-028",
+   "title": "她转了婚宴酒店定金五万，记账本上写「欠到的钱以后还」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-22",
+    "end": null
+   },
+   "place_label": "德江",
+   "place_id": "BIO-PLC-005",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚宴酒店定金五万她手机银行转走，逐项记进家庭记账本；阿墨视频要分摊一半，她说「记着，等你赚钱还」，他认真记了。",
+   "details": "定金是 wedding 第一笔大钱。她转完账把金额、日期、收款方逐项记进记账本（她一直手记加电子双轨）。阿墨视频里看见账单，要认真分摊一半，她说「阿墨，这笔记你账上，等你赚钱还」。他当真了，掏出手机真记了一笔，她笑他「你还记啊」，他说「记到了，欠到的钱以后还」。她记账本那页后面写了句自己的注解：「账要明，情更要明。」",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "好笑的甜"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他真掏出手机记了一笔，我笑他，他认真的。账要明，情更要明——这两笔我都记，一笔在记账本，一笔在他那句「欠到的钱以后还」。"
+   },
+   "sensory": {
+    "visual": "记账本上她工整的一笔一划"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-064"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-029",
+   "title": "她在赶场天中暑：婆婆的藿香正气水 + 她撒娇「我硬是得很嘛」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-24",
+    "end": null
+   },
+   "place_label": "复兴集镇（七星场老街）",
+   "place_id": "BIO-PLC-066",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她去复兴集镇买东西，日头下走久了中暑发晕；婆婆掏出藿香正气水灌给她，边灌边骂「身体硬硬喊脑壳晕」，她撒娇「我硬是得很嘛」。",
+   "details": "赶场天她去老街给老屋捎东西，日头毒，走了一圈下来太阳穴突突跳，站都站不稳。婆婆看见，从布袋里掏出藿香正气水就灌，边灌边骂「你身体硬硬的，喊啥子脑壳晕」。她靠在老街的石阶上把一瓶喝完，缓过来撒娇「婆婆，我硬是得很嘛」，婆婆骂归骂，又把水塞她手里「喝完莫乱克」。那天后续她没再去赶场，在婆婆家吃了碗绿豆粉才回。",
+   "salience": 0.6,
+   "importance": 56,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "难受",
+     "被骂的暖",
+     "撒娇后的不好意思"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "藿香正气水灌进来那股凉，我至今记得。婆婆骂我身体硬硬喊脑壳晕，我撒娇「我硬是得很嘛」——撒娇这招在婆婆面前百试百灵，挂完电话我自己都不好意思，赶紧岔开讲公司的的事。"
+   },
+   "sensory": {
+    "taste": "藿香正气水的冲",
+    "touch": "石阶被太阳晒的热",
+    "sound": "集市的吆喝"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-030",
+   "title": "AiopAmo-1.2 发布评审：她拍板推迟十天，等完整评测报告",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-26",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "1.2 内测指标全过线，团队想按原计划发布；她拍板推迟十天等完整长文本评测报告，东京团队牢骚两句但同意。",
+   "details": "1.2 的短文本指标全过线，长文本评测还差最后一轮。按排期可以发了，东京团队倾向「先发后补」。她把评测进度表看完，问了一句「长文本是 1.2 的立身之本，报告不全就发，跟 1.1 有什么区别」。拍板推迟十天。资深研究员牢骚「用户等不及」，她回「用户等的是好，不是快」。发布日改到八月初，她在日历上把那天标成「1.2 发布」。",
+   "salience": 0.66,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "笃定",
+     "顶住压力的平静"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「用户等的是好，不是快」这句话我写进了那个月的决议。十天牢骚是有的，可指标不全就发，砸的是 1.2 自己的招牌。"
+   },
+   "sensory": {
+    "visual": "日历上被她标红的那天"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-032"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-031",
+   "title": "两人定下「共读计划」：每周日晚视频讲书，她念日语原文给他听",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-28",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她和阿墨重启小时候的共读：各自挑一本书，每周日晚视频讲给对方听；第一本他选中餐的，她挑了日语原版，念了一段给他听。",
+   "details": "小时候两人互借书讲给对方听，初三分开后一度不讲了，回国重逢后又续上。这次他们定了规矩：各自挑书，每周日晚视频讲给对方听，不许查对方进度。第一周他挑了本技术书讲「变量」，她挑了日语原版那本记忆的书，念了一小段给他听，他似懂非懂，她得意「慢慢听，以后你全会懂」。挂视频前他说「这个规矩好，像我们小时候」。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "亲密",
+     "延续的宿命感"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "小时候互借书讲给对方听，这个规矩一续就是十年。我念日语那一段他似懂非懂「嗯嗯」，我得意得很——以后他全会懂的，我慢慢念给他听。"
+   },
+   "sensory": {
+    "sound": "视频里他翻页的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-INT-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-033",
+   "title": "她读行业月报记下三趋势，批注「观察，不追」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-07-31",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她每月读数字阅读行业月报，这次记下三个趋势：AI 朗读普及、批注社区化、纸质回潮；每条后面批「观察，不追」。",
+   "details": "月报她固定月底读。这次的三个趋势：AI 朗读在工具类 App 里普及率过半；批注社区化在头部产品里起量；纸质书在年轻用户里回潮。她逐条批注：AI 朗读「我们已有，深化」；批注社区化「观察，不追——用户要的是安静」；纸质回潮「跟我们无关，但读书的人还是读书的人」。读完她把月报归档进「竞品跟踪」文件夹，那个文件夹已经七十多份了。",
+   "salience": 0.58,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷静",
+     "习惯性的笃定"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「观察，不追」是我给自己留的余地——趋势是别人的趋势，我们的用户要的是安静读书。七十多份月报了，这份归档的时候我手停了一下，都是日子。"
+   },
+   "sensory": {
+    "visual": "文件夹里七十多份月报的缩略图"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-009"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-034",
+   "title": "视频通话两人各自睡着：早上醒来发现没挂，互发睡颜截图",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-01",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "晚上视频聊着聊着两人先后睡着，谁也没挂；早上醒来发现还连着，互发睡颜截图，笑对方嘴张着。",
+   "details": "那天晚上他们视频讲工作，她先撑不住，眼睛闭上就睡过去了，手机还架在桌上。他那边估计也困，也没挂。早上她被光吵醒，一看视频还连着，他那边天刚亮，趴在桌上睡，嘴张着。她截图，发给他「嘴张起」。他秒醒，回截图「你眼睛闭到一半那个」。两人笑了一分钟，她说「这个算不算同床共枕」，他说「算，要得」。",
+   "salience": 0.78,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "松弛的笑",
+     "安心的亲密"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我睡着的时候手机还亮着，醒来看到他那边的天亮，趴着睡，嘴张着。截图发过去他秒醒回我「你眼睛闭到一半那个」。他说这个算同床共枕，要得——我盯着那两个字，笑了一早上。"
+   },
+   "sensory": {
+    "visual": "视频里他趴睡的侧脸",
+    "sound": "早上被光吵醒的那一下"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-008"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-035",
+   "title": "中学老师投诉朗读读错方言词：她拍板加「西南方言词评测集」",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-02",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "一位中学老师来信投诉朗读把方言词读错、学生跟着念错；她拍板建「西南方言词评测集」，并请那位老师当「产品体验顾问」。",
+   "details": "投诉信是位中学老师写的，说班上的娃用读不舍手听写，朗读把几个本地词读错了，娃跟着念错，纠正起来费老大事。她把那几条录音调出来听，确实——普通话是标准的，方言词库是空的。她拍板两件事：建「西南方言词评测集」，把德江、铜仁一带的高频方言词录进去；给那位老师发聘书，请她当「产品体验顾问」，每月寄样品书。回信她写「您纠正的不是发音，是娃儿的口音底子」。",
+   "salience": 0.7,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "敬意",
+     "被点醒的兴奋"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "那封信我看了两遍。我生在大顶组，长在大顶组，方言词库居然是空的——这是我们的盲区。聘书发出去了，「产品体验顾问」，她纠正的不是发音，是娃儿的口音底子。"
+   },
+   "sensory": {
+    "sound": "她反复听的那几条朗读录音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-036",
+   "title": "她切菜划伤手指：「就是一个创口贴，你要喊我叫救护车嗦」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-04",
+    "end": null
+   },
+   "place_label": "铜仁（出租屋厨房）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她在出租屋厨房切菜划破手指，视频里的阿墨紧张得不行；她嘴上「就是一个创口贴，你要喊我叫救护车嗦」，还是把手举到镜头前给他看。",
+   "details": "她做饭切到手，指头一道口子，不深但流血。她随手拿创口贴贴了，没当回事。阿墨视频看见她指头的创口贴，紧张得不行，追问怎么切的、深不深、要不要打破伤风。她举着手指给他看「就是一个创口贴，你要喊我叫救护车嗦」。他不放心，逼着她用流水冲了十分钟再贴，还在旁边看着贴完才放心。挂了视频他把那天的「每日视频」改成了「每日查岗」。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被紧张到的暖",
+     "好笑",
+     "嘴硬"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他紧张得像我要克抢救，我举着手指「就是一个创口贴，你要喊我叫救护车嗦」。还是照他讲的冲了十分钟——他那是心疼，心疼的人讲的规矩，要听。"
+   },
+   "sensory": {
+    "touch": "流水冲伤口的凉",
+    "visual": "创口贴贴上去那一下"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-015"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-037",
+   "title": "她买婚房家具家电三万八：他选灰色她选暖色，「你住你作主？不，我作主」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-05",
+    "end": null
+   },
+   "place_label": "铜仁（出租屋／线上选购）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她网购婚房家具家电共 38000 元；视频里他全选灰色，她全改暖色，他问「你住你作主嗦」，她「不，我作主」。",
+   "details": "家具家电她列了清单：沙发、餐桌、冰箱、洗衣机、台灯，一共三万八。挑颜色时他全选灰色「耐脏」，她全改暖色「家要暖」。他视频里问「你住你作主嗦」，她说「不，我作主」——然后补了一句「你负责搬」。下单那天她把清单发他，他看着总价「三万八」咽了一下，她说「怕了？怕了好好工作」。他回「不怕，搬砖就行」。",
+   "salience": 0.68,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "过日子的踏实",
+     "好笑的甜"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你住你作主嗦」——「不，我作主」。这句话说出口我自己都晓得是大小姐脾气，可他迁就了。三万八他咽那一下我看见了，「怕了？怕了好好工作」，我们之间的钱从来不用藏着讲。"
+   },
+   "sensory": {
+    "visual": "购物车里全选暖色的沙发"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-064"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-038",
+   "title": "凌晨两点推理服务宕机 40 分钟：她接报告后拍板建值班轮岗与补偿",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-07",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "凌晨两点推理服务宕机 40 分钟，值班工程师修复后报告；她没骂人，拍板建三人值班轮岗和宕机补偿制度。",
+   "details": "凌晨两点她被电话吵醒——推理服务宕机，用户侧朗读功能不可用 40 分钟。值班工程师当晚定位是配置推送出错，修复后打了报告。她听完没骂人，问了三个问题：「告警为什么晚了两分钟」「用户侧有没有公告」「下次怎么提前拦住」。然后拍板：建三人值班轮岗，配宕机补偿（调休加补贴），「机器会犯错，人不能连续犯错」。她在报告批复最后写「这次事故 nobody 的错，是制度的错」。",
+   "salience": 0.74,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "克制的怒火转为冷静",
+     "担当"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "凌晨两点的电话我火气是有的，但骂人没用。三个问题问完，制度就出来了：「机器会犯错，人不能连续犯错」。批复那句「nobody 的错，是制度的错」，是写给那个孩子看的，也是写给我自己看的。"
+   },
+   "sensory": {
+    "sound": "凌晨电话铃把她吵醒那一下",
+    "visual": "监控图上那 40 分钟的凹陷"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-039",
+   "title": "她教婆婆视频通话：婆婆接通第一句「这是我家孙女嗦」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-09",
+    "end": null
+   },
+   "place_label": "德江（老屋）／大顶组",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她教婆婆用平板视频，婆婆接通第一句是「这是我家孙女嗦」；教到挂断键，婆婆按了又后悔，又打了回来。",
+   "details": "她把平板调到视频，教婆婆「点这个绿色的，看到我没」。婆婆凑近屏幕看了半天，接通第一句「这是我家孙女嗦？」，声音抖。她教第二轮：挂断按红色。婆婆按了，屏幕黑了，又赶紧打回来「莫挂莫挂，刚才是哪个教你的」。她笑「婆婆，你要克做啥子嘛」。教了三次婆婆才会，临走婆婆把一袋煮好的鸡蛋塞她包头「下次克莫空手」。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心酸",
+     "暖",
+     "耐心"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「这是我家孙女嗦」——婆婆那句声音是抖的。教挂断键她按了又后悔打回来，莫挂莫挂。我教了她三次，她教会的是「我孙女在屏幕那头」这件事本身。"
+   },
+   "sensory": {
+    "visual": "平板里婆婆凑近屏幕的脸",
+    "touch": "婆婆塞的煮鸡蛋还烫"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-011"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-040",
+   "title": "她批八月算力账单十八万六：改预留实例加夜间调度，预计省两成",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-11",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "八月算力账单 18.6 万，她批款时拍板两件事：训练任务改夜间低峰调度、部分改预留实例，预计下月省两成；财务讲「总裁比我们会算」。",
+   "details": "八月账单 18.6 万，比七月涨了一成——1.5 训练开跑。她批款时把账单拆成训练和推理两块，拍板：训练任务全改夜间低峰，长期任务改预留实例。财务算给她看预计省两成，她点头，又补一句「省下来的还是进 1.5」。财务小声讲「总裁比我们会算」，她说「不是我会算，是账单教我的」。",
+   "salience": 0.64,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "精算的快感"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「不是我会算，是账单教我的」——这句话我回给财务的。18.6 万里头省两成，省下来的还是进 1.5，这公司的钱只有两个去处：产品和人。"
+   },
+   "sensory": {
+    "visual": "账单拆分表上训练与推理两块"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-035",
+    "BIO-EVT-LIFE-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-041",
+   "title": "她翻竞品应用商店评论抓痛点：夜间模式黑得发蓝，记进 v2.2 需求池",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-13",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她逐条翻三个竞品的应用商店差评，抓到「夜间模式黑得发蓝、字发虚」这条高频痛点；记进 v2.2 需求池，批注「夜间模式要自定义，我们 v2.2 就做」。",
+   "details": "她翻了一晚上竞品的应用商店评论，专挑一星的看。翻到「夜间模式黑得发蓝，字发虚，看十分钟眼睛疼」这条出现了十几次。她截图记进 v2.2 需求池，批注「夜间模式要自定义色温和亮度，我们 v2.2 就做」，又翻到一条「批注不能导出」，她记下「v2.2 批注导出要做强」。翻完她把竞品名字和痛点列成一页纸，贴在产品组共享文档头版。",
+   "salience": 0.6,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "捕手式的专注"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "一星评论我翻得最细。「黑得发蓝」出现了十几次——用户的眼睛是骗不了人的。这一页纸贴在文档头版，做 v2.2 的人抬头就看得见。"
+   },
+   "sensory": {
+    "visual": "共享文档头版那页痛点清单"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-009"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-042",
+   "title": "她日语主持日方年中总结：拍板东京研发中心保留独立评测权",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-15",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频接入东京）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "半年度总结会用日语开，她做主报告；日方提出「评测标准要不要统一」，她拍板东京研发中心保留独立评测权，「国内不干预模型选型」。",
+   "details": "半年度总结会她全程日语，报告做了四十分钟，日方团队提问她用日语答。有人提「评测标准要不要国内统一」，她答：「标准可以统一口径，但评测权留在东京——你们最懂模型，我信你们的手艺。」又补一句「国内运营不干预模型选型，这条写进协作章程」。散会日方资深研究员用中文笨笨地讲了句「谢谢沈总信任」，她愣了半秒，笑场。",
+   "salience": 0.7,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "自信",
+     "被信任的暖"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我信你们的手艺」——这句日语我讲得很顺，因为是真的。他中文那句「谢谢沈总信任」让我愣了半秒，笑场了，但笑完我把这句写进了协作章程。"
+   },
+   "sensory": {
+    "sound": "她自己讲日语的语速比中文快"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-047",
+    "BIO-FACT-CAR-005"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-043",
+   "title": "她想家想得睡不着：半夜开车回大顶组，在院坝坐了二十分钟",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-16",
+    "end": null
+   },
+   "place_label": "大顶组（沈家木房院坝）",
+   "place_id": "BIO-PLC-015",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "夜里想家想睡不着，她一个人开车回大顶组，没进屋，在院坝坐了二十分钟，闻了闻柴房的味道，又开回德江。",
+   "details": "那晚她说不上为什么，想家想到睡不着。凌晨一点她开车回大顶组，车停在院坝口，没进去惊动公婆婆。她坐在院坝的石阶上，二十分钟，听见狗在屋后叫了一声又停了，空气里有柴房和泥土的味道。她想起小时候在这块石阶上吃赶场天买回来的糖。没哭，就是坐着。回去的路上她给自己找了个理由「想家不是病」，把车开稳了。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "思念",
+     "安静的酸"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我在院坝坐了二十分钟，没进屋，怕惊动公婆婆。狗叫了一声又停了，柴房的味道跟小时候一模一样。想家不是病——这句话是我那晚给自己讲的，讲给坐在石阶上的那个八岁的我听的。"
+   },
+   "sensory": {
+    "smell": "柴房和夜里的泥土味",
+    "sound": "屋后的狗吠",
+    "touch": "石阶的凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-044",
+   "title": "她撒娇「阿墨——你啷个才回来嘛」，撒完自己不好意思，赶紧岔开讲 v2.1",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-17",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "视频里她拖长音撒娇「阿墨——你啷个才回来嘛」，撒完自己不好意思，赶紧岔开讲 v2.1 数据；他笑她，她「笑啥子，撒娇也要本钱的」。",
+   "details": "那天视频她先撒娇，拖长音「阿墨——你啷个才回来嘛——」。撒完自己鸡皮疙瘩起来了，赶紧岔开「那个，v2.1 数据你看没」。他笑她「哟，今天嘴巴抹了蜜嗦」。她嘴硬「笑啥子，撒娇也要本钱的，你莫晓得好不好」。他认真「晓得，我晓得当你要克哪点」。她耳朵红了，把手机凑近讲数据，把话题岔到了月球。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "撒娇的甜",
+     "撒完的不好意思"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "撒完我自己先起鸡皮疙瘩，赶紧岔开讲 v2.1——撒娇这招在他面前失灵，他一句「我晓得当你要克哪点」把我将住了。耳朵是红的，数据是讲了的，两不耽误。"
+   },
+   "sensory": {
+    "touch": "耳朵发烫",
+    "sound": "他自己拖长的尾音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-133",
+   "title": "她线上申报二季度企业所得税预缴：「税要按时报，这是公司的信用」",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-18",
+    "end": null
+   },
+   "place_label": "德江（老屋，线上申报）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她跟财务核对申报表后线上完成二季度企业所得税预缴申报；财务想把部分费用递延到下季，她按实申报，「税要按时报，这是公司的信用」。",
+   "details": "申报季她亲自跟财务对了一遍申报表：收入、成本、预缴税额，逐项过。财务提可以把两笔费用递延到下季度，她想了想，按实报了：「税要按时报，这是公司的信用。费用递延不违法，但账不干净，以后融资、审计都要回头翻。」申报完她把回执归档进「公司文书」文件夹，那个文件夹跟「家庭文书」并排放着——她的文书就这两本最重要。",
+   "salience": 0.64,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "干净的踏实"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「账不干净，以后融资、审计都要回头翻」——我拒了递延，多缴的税是当期的，账干净是长期的。文书文件夹两本：公司文书、家庭文书，并排放着，我扫了一眼，摆得整整齐齐。"
+   },
+   "sensory": {
+    "visual": "申报回执归档的那一下"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-010"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-045",
+   "title": "她坐高铁去金华看他：数隧道数到二十个以后就乱了，包里塞着腊肉和糍粑",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-19",
+    "end": null
+   },
+   "place_label": "铜仁→浙江金华（高铁上）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她去金华看他，高铁上数隧道解闷，数到二十个以后就乱了；包里塞着婆婆做的腊肉和糍粑，准备给他和父母。",
+   "details": "这次金华之行她提前一周就规划好了：请了半天假，坐最早的高铁。数隧道是她解闷的老办法，数到二十个以后就乱了，干脆不数，看窗外的丘陵变多。包里塞了婆婆做的腊肉和糍粑，「给他单位门口那棵梧桐树底下的邻居分分」——其实是给他带的，腊肉她用了真空袋包了三层。到金华他来接，第一句话「你怎么来了」，第二句是看见包「这是婆婆做的嗦？」。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "期待",
+     "心疼",
+     "藏不住的在意"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "隧道我数到二十个以后就乱了，干脆看窗外。腊肉包了三层真空——他讲「这是婆婆做的嗦」那一刻，我晓得这趟来得值。他那句「你怎么来了」后面停了一下，我晓得他后面还有半句「莫乱跑」，没讲出口。"
+   },
+   "sensory": {
+    "visual": "窗外变多的丘陵",
+    "touch": "真空袋里腊肉的硬"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-066"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-046",
+   "title": "金华回程：他送到进站口，她在车上哭了一下，「我才没哭」「我晓得」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-21",
+    "end": null
+   },
+   "place_label": "金华站→高铁上",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "返程他送到进站口；她在车上还是哭了一下，拍照发他「我才没哭」，他回「我晓得」，她盯着那两个字把眼泪看完了。",
+   "details": "两天在金华，他下班陪她吃了食堂、逛了厂区门口的梧桐。回程他送到进站口，千叮嘱万叮嘱「莫熬夜，v2.1 莫管那么紧」。车开动她还是没忍住，哭了一下，赶紧擦干净，拍照发他「我才没哭」。他回「我晓得」。她盯着那三个字，把眼泪看完了，没再擦。到德江以后他消息一直没断，她回「到了」，他「要得，睡」。",
+   "salience": 0.88,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "被懂的安心"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我才没哭」是嘴硬，「我晓得」是他接住了嘴硬。那三个字我盯着看完了眼泪，没再擦——我们之间，哭这件事从来不用解释。"
+   },
+   "sensory": {
+    "visual": "进站口他站的位置",
+    "touch": "纸巾擦过眼睛"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-066",
+    "BIO-EVT-LIFE-045"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-047",
+   "title": "她重刷《千与千寻》：盯着数据的时候「看一遍心静」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-22",
+    "end": null
+   },
+   "place_label": "铜仁（出租屋）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "盯数据盯到眼睛发胀的晚上她重刷《千与千寻》；阿墨视频问怎么又看这个，她说「看一遍心静」，他记进了两人的「共同片单」。",
+   "details": "v2.1 修 bug 那几天她眼睛发胀，晚上不刷手机，把宫崎骏那部《千与千寻》重刷了一遍——这部她留学时就反复刷。阿墨视频看见她屏幕反光问「你怎么又看这个」，她说「看一遍心静」。他记性好，把「她心静片单：千与千寻」记进了两人共享的备忘录。她看见了没纠正，心里「要得」得很。",
+   "salience": 0.6,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "松弛",
+     "被记挂的暖"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「看一遍心静」不是假的——数据看多了人容易钻，千寻那个汤屋我每遍都看，心就出来了。他把「她心静片单」记进备忘录，我看见了没纠正，要得得很。"
+   },
+   "sensory": {
+    "visual": "重刷时她特意调暗的屏幕亮度"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-INT-005"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-048",
+   "title": "读不舍手 v2.1 全量上线：她亲手回完用户群前五十条评论",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-23",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "v2.1 全量上线当天她发了公告，然后蹲在用户群把前五十条评论一条条回完；那条中学老师的「耳听模式娃儿喜欢」被她截图存进了产品文档。",
+   "details": "全量那天她按惯例发了更新公告，然后没让运营代回，自己蹲在用户群把前五十条评论一条条回完。有条评论是位中学老师：「耳听模式娃儿背单词安逸，就是方言词还没进来。」她回了「在做了，九月见」，截图存进产品文档。运营说「总裁你这样回我们以后没法偷懒了」，她说「用户群是产品的最后一公里，我走一哈」。",
+   "salience": 0.75,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "成就感",
+     "亲力亲为的踏实"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "前五十条我回完，手指都酸了。「九月见」那条评论我截图存了——方言词评测集就是被这条催出来的，用户群是最后一公里，我走一哈，走一哈你们才知道哪段路烂。"
+   },
+   "sensory": {
+    "sound": "群里提示音响了一下午"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-035",
+    "BIO-EVT-LIFE-018"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-049",
+   "title": "出版社谈公版书批注版授权：她拍板先过法务，「条款不好？不签」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-25",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频会谈）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "一家出版社来谈公版书批注版授权合作；她没当场拍板，要求先过法务，「条款不好？不签」，把数据授权链的老规矩用在了出书上。",
+   "details": "出版社提议合作做「公版书批注版」：他们的公版书资源加读不舍手的批注能力。对方催得紧，想当场定意向。她把合作条款要点扫了一遍，没拍板，要求先过法务：重点看「批注数据归属」和「衍生训练权」两条。她跟团队讲「我们自己的数据政策写得再好听，出到外面就得一条一条对」，「条款不好？不签」。法务三天后回过来，两条都要改，她让对方改了再谈。",
+   "salience": 0.68,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷静",
+     "守规矩的执拗"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "对方催意向，我偏不过。数据政策写得再好听，出到外面就得一条一条对——批注数据归属和衍生训练权，这两条不改，签了就是给自己挖坑。"
+   },
+   "sensory": {
+    "visual": "合作条款上她圈出的两条"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-022"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-050",
+   "title": "视频聊小时候：她问「当年你咋个一直走我后半步」，他「走你前头你要说我显摆」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-27",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "视频聊到小时候一起走山路上学，她问「当年你咋个一直走我后半步」，他答「走你前头你要说我显摆」；她耳朵红了，骂了句「瓜娃子」先挂，又发了个「哼」的表情。",
+   "details": "聊到初中那段，她想起一起走山路上学的事，问「当年你咋个一直走我后半步，我都晓得的」。他答「走你前头你要说我显摆，后半步走得踏实」。她耳朵红了，骂了句「瓜娃子，你啷个啥子都晓得」，先挂了视频。过两分钟她发了个「哼」的表情过去，他回「这个哼我存到了」。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被撞中心事的慌",
+     "甜"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「走你前头你要说我显摆」——这句话他记了十年。我骂他瓜娃子先挂了，两分钟又发「哼」过去。有些话当面讲不出口，屏幕隔一层，反倒敢讲。"
+   },
+   "sensory": {
+    "touch": "耳朵发烫"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-051",
+   "title": "她查视力：视疲劳加近视加深，显示器灯和「20-20-20」便利贴上了屏",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-28",
+    "end": null
+   },
+   "place_label": "铜仁市区（眼科）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她眼睛干涩去查视力：视疲劳加近视加深；医生让控屏幕时间，她买了显示器挂灯，把「20-20-20」便利贴贴上了显示器边框。",
+   "details": "眼睛干涩了一个月她拖去查，结论是视疲劳加近视加深五十度。医生问是不是常年盯屏幕，她说是——改文档、看报表、开视频会。医生给的方子老套但管用：20-20-20（每二十分钟看二十英尺外二十秒）。她买了显示器挂灯，把「20-20-20」便利贴贴显示器边框上，又给公司行政发采购单：杭州和东京的工位都配挂灯。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被敲警钟",
+     "自嘲"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "加深五十度，医生看我像看一个不听劝的小孩。便利贴贴上显示器那天我给行政发采购单：杭州、东京的工位都配挂灯——公司的眼睛是自己的眼睛，这条不商量。"
+   },
+   "sensory": {
+    "visual": "显示器边框上的便利贴"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-006"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-052",
+   "title": "八月复盘会：她拍板盈余投评测和奖金池，「市场跑不过产品」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-08-31",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "八月复盘会：收入环比 +8%，她拍板把当月盈余的七成投模型评测、三成进团队奖金池，「市场跑不过产品，先把产品做穿」。",
+   "details": "八月复盘会她先念了三个数：收入环比 +8%、留存持平、客诉降了一成。然后拍板盈余分配：七成投模型评测（1.5 要用的算力加评测人力），三成进团队奖金池——「1.2 和 v2.1 是大家熬出来的」。有人提市场投放，她说「市场跑不过产品，先把产品做穿，这话我六月讲过一遍，今天再讲一遍」。奖金池那条讲完，团队在镜头前安静了一秒，然后有人发了个撒花的表情。",
+   "salience": 0.7,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "公平感",
+     "带团队的得意（收敛）"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "三成进奖金池那条讲完，镜头那头安静了一秒——那一秒我最受用。公司穷的时候产品就是市场，这话我六月讲过，今天再讲，讲三遍他们就信了。"
+   },
+   "sensory": {
+    "visual": "复盘文档上她写的两个百分比"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-012"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-053",
+   "title": "「乡村读书角」公益立项：她拍板捐图书，第一站回梅子小学",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-01",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频立项会）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她立项「乡村读书角」公益：捐一千册旧书和五十台阅读器给山里小学，第一站回梅子小学；方案标题她自己写「让娃儿读舍不得放下的书」。",
+   "details": "这个念头来自 2024 年回德江看到的梅子小学旧图书角——不足三十本旧书。立项会上她把方案标题自己写了：「让娃儿读舍不得放下的书」。内容拍板：第一站梅子小学，捐一千册适龄旧书加五十台阅读器（读不舍手预装朗读资源）；后续每所学校她亲自去看一次。团队算钱，她说「钱从公益预算出，不从产品出，别混」。散会她把梅子小学校长的电话要过来，自己打。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "初心",
+     "郑重"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "标题是我自己写的——「让娃儿读舍不得放下的书」。读不舍手这个名字就是从我小时候来的，梅子小学那个不足三十本书的旧图书角，我记了两年。钱从公益预算出，不从产品出，别混：这条是我立的规矩。"
+   },
+   "sensory": {
+    "visual": "立项文档第一页她手写的标题"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-018",
+    "BIO-FACT-CAR-025"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-054",
+   "title": "她把秀禾服试装照发给阿墨：他愣半天「像年画里走出来的人」，她扔枕头",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-03",
+    "end": null
+   },
+   "place_label": "德江／铜仁（试装现场，视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "试完秀禾服她把照片发给金华的阿墨；他愣半天憋出一句「像年画里走出来的人」，她扔了个枕头过去「哪个年画里！」。",
+   "details": "试装照是跟拍摄影师拍的，她挑了一张发过去。他那边隔了半分钟才回，一句「像年画里走出来的人」。她本来要傲娇，被这句砸中了，扔了个枕头（视频里扔的是抱枕）「哪个年画里！我才是你一个人的」。他那边笑出声，「我的，我的，年画也我的」。她截了那句「我的」存进相册，没给任何人看。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "害羞",
+     "被夸到的甜"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「像年画里走出来的人」——这句他琢磨了半分钟，我晓得他是真的不会讲漂亮话。我扔抱枕「哪个年画里」，他「我的，我的」。那句「我的」我截了，存相册，不给任何人看。"
+   },
+   "sensory": {
+    "visual": "试装照里秀禾服的金线"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-067",
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-055",
+   "title": "九月经营会：她拍板冻结非必要招聘，但开「读书角志愿者」缺口",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-04",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "九月经营会上她拍板冻结非必要招聘，但单独开「乡村读书角」志愿者缺口；「公司不大，要有方向」。",
+   "details": "经营会上她先定了调：非必要招聘冻结到年底，「人不是不能招，是现在招了没活给他干」。然后话锋一转：「乡村读书角」开志愿者缺口，设计、运营各放一个名额，「这个岗不占编制，算公益工时」。有人问为嘛读书角要占公司资源，她说「公司不大，要有方向。我们做阅读软件，读书角就是我们的方向摆出来给所有人看」。这条写进会议纪要的时候，她加了一句「方向感比编制贵」。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "清醒",
+     "带方向感的得意"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "招聘冻结，志愿者不冻——「公司不大，要有方向」，这句我写进纪要了。方向感比编制贵，人看得见方向，才愿意留下来一起熬。"
+   },
+   "sensory": {
+    "visual": "纪要上她加的那句"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-053",
+    "BIO-FACT-CAR-016"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-056",
+   "title": "发薪日：她给东京团队发项目奖金，自己的工资改回最低基数",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-05",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "发薪日她批了工资单：给东京团队发了 1.2 项目奖金，自己的工资基数改回最低档，「我多拿，财务要算错账」。",
+   "details": "发薪日工资单摆桌上，她顺手把东京团队那页改了：给 1.2 项目发了项目奖金，按贡献分档。翻到自己那页，她把自己的工资基数改回最低档，财务愣「沈总您工资不是……」，她说「我多拿，财务要算错账。公司的钱先紧着干活的人」。财务后来说，她改完那页，奖金那页的数字反而更清楚了。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "自嘲",
+     "带队的公平感"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我多拿，财务要算错账」是玩笑，也是真的——我多拿那一档，奖金那页的数字就糊了。东京那边 1.2 熬出来的，奖金先紧着他们，我基数低就低，我又不靠工资活。"
+   },
+   "sensory": {
+    "visual": "工资单上她改动的两处"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-030"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-057",
+   "title": "她给堂妹沈心蕊打钱两千：「买个东西，莫告诉大伯」，堂妹不收她硬塞",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-06",
+    "end": null
+   },
+   "place_label": "德江／铜仁（电话）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-028"
+   ],
+   "summary": "堂妹沈心蕊在铜仁学院读大一，她打电话过去硬塞两千「买个东西，莫告诉大伯」；心蕊不收，她把钱直接转进卡里「大伯那厢我负责」。",
+   "details": "心蕊 2025 年考入铜仁学院，她打电话过去，心蕊讲「姐，我月份钱够」。她说「够你吃饭，不够你买鞋」。心蕊不收，她直接手机银行转了两千进去「买个东西，莫告诉大伯」。心蕊「为啥子莫告诉大伯」，她「大伯那厢我负责，你莫管，买你的」。挂了电话她给大伯沈长林打了个招呼「心蕊在学校我照看一下」，大伯「要得要得，麻烦你了」。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "护短",
+     "长姐如母的自觉"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「大伯那厢我负责」——这句话讲出来我自己都愣了一哈，像婆婆当年讲给我听的那种话。护短这个东西是遗传的，我护的是堂妹，公婆婆护的是我。"
+   },
+   "sensory": {
+    "sound": "心蕊在那头推脱的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-058",
+   "title": "她看街头阅读纪录片看哭半截，剪片段发给阿墨「你恰饭时候看这个」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-08",
+    "end": null
+   },
+   "place_label": "铜仁（出租屋）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她看一部讲街头阅读者的纪录片看哭半截，剪了个片段发给金华的阿墨「你恰饭时候看这个」；他认真看完，回「你哭点低」。",
+   "details": "那片讲在工地上、菜市场里坚持阅读的人，有个镜头是包工头在工地板凳上看书，她看哭半截。她剪了个片段发给阿墨「你恰饭时候看这个」。他认真看完，回「你哭点低」。她傲娇「我哭点高得很，那是片子问题」。他「哦，片子问题」。她「就是片子问题」。挂了还又看了一遍。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被打动",
+     "被拆穿的不好意思"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你哭点低」——他拆我。我「片子问题」，他「哦，片子问题」，我们之间的默契就是他拆穿我我也不恼。那片我挂了又看了一遍，包工头那个镜头我又看了半遍。"
+   },
+   "sensory": {
+    "visual": "视频里包工头在板凳上看书"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-053"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-059",
+   "title": "她颈椎腰椎复查：医生开物理治疗，她买了电脑支架拍板「每天站工四十分钟」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-09",
+    "end": null
+   },
+   "place_label": "铜仁市区（医院康复科）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "颈椎问题复查加腰椎不适，医生开物理治疗和拉伸操；她买了电脑支架和腰靠，拍板「每天站工四十分钟」，还让杭州团队一人一个支架。",
+   "details": "复查结果不严重，医生开物理治疗加拉伸操，叮嘱「久坐是病根」。她买了电脑支架和腰靠，当场拍板：每天站工四十分钟，定闹钟。又给杭州行政发采购单「工位支架，一人一个」。团队收到支架都在群里发表情，她补一句「支架是公司发的，脖子是自己的」。",
+   "salience": 0.64,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "自省",
+     "行动的痛快"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「久坐是病根」五个字我记到了。支架一人一个发下去，「支架是公司发的，脖子是自己的」——这句话以后要写进公司文化手册的，健康这条不学华为学学隔壁老梁也行。"
+   },
+   "sensory": {
+    "touch": "腰靠贴上腰那一下的松"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-006"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-134",
+   "title": "她让公司闲置资金做七天通知存款：「账上睡觉的钱也要干活」",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-10",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "财务报公司账户闲置资金较多，她拍板把留存收益做七天通知存款：「账上睡觉的钱也要干活」，但只动留存收益，不动算力预算。",
+   "details": "财务报上来公司账上躺着不少闲置资金。她拍板：留存收益做七天通知存款，「账上睡觉的钱也要干活」；但算力预算和工资预留金不动，「那两笔是活钱，随时要用的」。七天通知存款利息不高，她算了一笔账：一年下来够付读书角的运费。「这种钱能赚就赚，赚不到也不强求——公司的钱跟日子一样，稳当最要紧。」",
+   "salience": 0.6,
+   "importance": 56,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "稳当的满足"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「账上睡觉的钱也要干活」——财务以前没想过这个。利息不高，但一年够付读书角运费：这种小钱我算得细，不是抠，是公司的钱跟我家的钱一样，稳当最要紧。"
+   },
+   "sensory": {
+    "visual": "她算的那笔运费账"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-053"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-060",
+   "title": "两个投资人自己找上门：她聊了九十分钟，不签意向书，对赌底线没松",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-11",
+    "end": null
+   },
+   "place_label": "杭州（子公司办公室，她现场）",
+   "place_label_note": "她此行在杭州",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "两家投资机构自己找上门谈 A 轮；她聊了九十分钟，讲了产品、模型和数据政策，不签意向书，对赌底线没松，「我不急」。",
+   "details": "两家机构是她之前拒过对赌那家的同行，自己找上门的。她破例去了一趟杭州，在子公司会议室聊了九十分钟：产品数据、1.5 进展、数据政策都摊开讲。对方提「可以先签意向书占额度」，她「让我考虑一哈」是老规矩，这次直接「意向书不签，条款谈拢再说」。对方走以后她在电梯里给自己发了条消息「我不急」。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "拿捏分寸的平静",
+     "被追逐的冷静"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「意向书不签，条款谈拢再说」——九十分钟我都在讲数据政策，他们反而更信了。电梯里那条「我不急」是发给自己的：公司不缺这一口，缺的是不乱。"
+   },
+   "sensory": {
+    "visual": "会议室白板上她画的三层架构"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-019",
+    "BIO-EVT-LIFE-007"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-061",
+   "title": "她买了全家的保险：自己和阿墨重疾，公婆婆意外，年缴两万一千",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-12",
+    "end": null
+   },
+   "place_label": "德江（老屋，线上投保）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她一次性买了全家保险：自己和阿墨的重疾险、公婆婆的意外险，年缴两万一千；她给自己那单受益人写阿墨，他视频知道了「你买这个做啥子嘛」，她「文书莫得乱改，人要好好的」。",
+   "details": "投保是她对比了三家产品做的，自己和阿墨各一份重疾，公婆婆各一份意外（老人能买的那类），年缴两万一千。她给自己那单受益人写了阿墨。阿墨视频里知道了「你买这个做啥子嘛，晦气」。她「文书莫得乱改，人要好好的。你受益了莫哭就行」。他那边沉默三秒「要得」。她把保单拍照存进「家庭文书」文件夹，那个文件夹里还有结婚证和房本复印件。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "郑重的爱",
+     "被忌讳触到的不安"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "他讲「晦气」，我讲「人要好好的」——我们俩对这件事的讲法不一样，心是一个。受益人那栏我写他名字的时候手没停，家庭文书那个文件夹里，结婚证、房本、保单，我一齐放着。"
+   },
+   "sensory": {
+    "visual": "保单上受益人那一栏"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-062",
+   "title": "她签发数据合规白皮书：亲笔加了一句「每一条批注都属于用户」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-13",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "数据合规白皮书定稿，她签发前亲笔在政策末尾加了一句「每一条批注都属于用户」，法务想删，她说「这句不删，用户看得懂」。",
+   "details": "白皮书是法务和产品一起写的，签发前她通读了一遍，在政策末尾亲笔加了一句「每一条批注都属于用户」。法务提示这句不够法律语言，要不要删，她说「这句不删，用户看得懂。法律语言他们写，人话我写」。签发出街那天，她把白皮书链接转进公司全员群和用户群，配文「我们的规矩，白纸黑字」。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "守诺的踏实"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「每一条批注都属于用户」——这句法务说不够法律语言，我说人话用户看得懂。法律语言他们写，人话我写：读不舍手走到今天，靠的就是这两行都站得住。"
+   },
+   "sensory": {
+    "visual": "白皮书末尾她手打的那句"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-022",
+    "BIO-EVT-LIFE-049"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-063",
+   "title": "她第一次做线上心理咨询：咨询师讲「你习惯了一个人拿主意」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-15",
+    "end": null
+   },
+   "place_label": "德江（老屋，线上）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "婚前焦虑加角色转变，她约了第一次线上心理咨询；咨询师一句「你习惯了一个人拿主意」戳中她，她定了每两周一次，对阿墨只讲「就是聊天」。",
+   "details": "咨询师是朋友推荐的，线上视频。头一次她准备了一堆「公司的事」要讲，讲着讲着变成自己的事：从「总裁」到「人妻」到「女儿」，角色一齐转，她发现自己不会休息。咨询师一句「你习惯了一个人拿主意」，她愣了几秒——她拿主意的习惯从梅子小学就开始了。她定了每两周一次，对阿墨只讲「就是聊天，跟咨询老师练讲话」。阿墨「哦」了一声，没多问。",
+   "salience": 0.75,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被戳中的酸",
+     "释然"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你习惯了一个人拿主意」——这句话我愣了几秒。从梅子小学起我就是自己拿主意的人，没人教过我「不拿主意」也是权利。每两周一次，对阿墨只讲「就是聊天」，他的「哦」我晓得是信任，不是不懂。"
+   },
+   "sensory": {
+    "sound": "咨询师那边翻记录本的纸声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-004"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-064",
+   "title": "她谈下铜仁教育信息化企业试点：三个月先试不打折，「行再说价钱」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-16",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频会谈）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "铜仁一家教育信息化公司想采购读不舍手企业版；她拍板三个月试点、不打折，「行再说价钱」，试点方案她亲自改了三稿。",
+   "details": "对方是铜仁本地教育信息化公司，手里有学校渠道，想拿企业版进校。她谈了三轮，拍板：三个月试点，不打折，「行再说价钱」。试点方案她亲自改了三稿：第一稿太技术，第二稿太销售，第三稿把「试点失败怎么退」写清楚了——「退路写清楚，对方才敢进」。签约那天她把试点目标写在合同附页：一个学期内，试点校学生周均阅读时长 +20%。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "谈判的快感",
+     "实在"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「行再说价钱」——企业版进校是长跑，第一口气不能喘太急。退路写清楚那条是我改的：对方敢进，才叫试点；不敢进，叫广告。"
+   },
+   "sensory": {
+    "visual": "合同附页上她写的 +20%"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-052"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-137",
+   "title": "她付婚礼摄影尾款并给两边长辈买谢礼：一万八，「婚礼钱像账，一笔记清」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-17",
+    "end": null
+   },
+   "place_label": "德江",
+   "place_id": "BIO-PLC-005",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她付婚礼摄影跟拍尾款 12000，又给两边长辈买谢礼（茶、酒、糍粑礼篮）共 6000，合计一万八；全部记账，「婚礼钱像账，一笔记清」。",
+   "details": "摄影尾款 12000 她一次付清，跟拍团队多送了两本相册。她又给两边长辈买谢礼：好茶两罐、好酒两瓶、糍粑礼篮四对，共 6000。阿墨视频陪她挑，他挑的酒她嫌「太辣」，换成 he 能喝惯的。一共一万八，她逐笔记账，记账本「婚礼」那页又厚了一页。她讲「婚礼钱像账，一笔记清」，阿墨「欠到的钱以后还」——他又来了这句，她笑。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "办大事的琐碎幸福"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「婚礼钱像账，一笔记清」——谢礼给两边长辈都买了双份，这个规矩是婆婆教的：礼要平，心要平。阿墨那句「欠到的钱以后还」又来了，我笑他，笑完把这笔也记他账上。"
+   },
+   "sensory": {
+    "visual": "记账本「婚礼」页又厚一页"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-071",
+    "BIO-EVT-LIFE-028"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-065",
+   "title": "两人吵架：婚宴座次她要让公司坐主桌侧，他坚持公的亲戚坐前，冷战一天",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-18",
+    "end": null
+   },
+   "place_label": "德江（老屋）／铜仁",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚宴座次吵起来：她想让公司团队和读书角志愿者坐侧桌，他坚持公的亲戚坐前排正桌；两人都讲了狠话，她声音没升反降，冷战一天。",
+   "details": "吵在座次表上。她想请公司四个人和读书角志愿者坐侧桌「他们跟我一路回来」，他坚持「公的亲戚要坐前排正桌，这是规矩」。她讲「公司的人为这个项目熬了多少夜」，他讲「婚礼是你家的，客是两边的」。话赶话，她声音没升反降，一字一句「你莫管公司」，他「我咋个管不到」。挂了电话谁也没先发消息，冷战了一天。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "委屈",
+     "倔",
+     "冷战里的悔"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "我生气的时候音量不升反降，这个是从小跟公学到的——越有事，话越轻。「你莫管公司」是狠话，讲完我就后悔了：他管的是婚礼，是我家的婚礼，他咋个管不到。"
+   },
+   "sensory": {
+    "visual": "座次表上被划来改去的两条线"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-066",
+   "title": "和解：他半夜转 520 备注「我错了，老板」，她笑着骂人，座次表公司坐第二桌",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-19",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "半夜他转来 520 备注「我错了，老板」；她笑着回「我也错了，我吼了」，第二天一起改座次：公司四人坐第二桌，公的亲戚前排正桌，两边都全。",
+   "details": "半夜一点他转来 520，备注「我错了，老板」。她看着那行字笑，眼睛有点酸，回「我也错了，我吼了」。他「座次照改，公司坐第二桌，公的亲戚前排正桌，各全各的」。她「要得」。第二天两人一起把座次表改完，她给公司四人发了「第二桌，菜更好」的玩笑，公司那头回「谢谢总裁安抚」。冷战一天，和解只用了一笔转账和一句「我也错了」。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "破涕为笑",
+     "台阶下的暖"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我也错了，我吼了」——这句我讲得比他那句「我错了」还快。不习惯先低头是我的毛病，但他递了 520 下来，我顺着就下来了。各全各的，这个座次表我们两个都赢了。"
+   },
+   "sensory": {
+    "visual": "半夜屏幕上的 520 转账"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-065"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-067",
+   "title": "她做完婚礼周交接：值班轮岗排好，「公司不停，我三天不碰电脑」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-20",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "婚礼前她主持交接会：公司事务交给杭州产品负责人，排好值班轮岗；她宣布「公司不停转，我三天不碰电脑」。",
+   "details": "交接会她开了四十分钟：产品、模型、财务三条线各指定了代理人，值班轮岗排到婚礼后第三天。她最后宣布「公司不停转，但婚礼那三天我不碰电脑——谁找我，打杭州值班电话」。产品负责人「沈总，万一……」，她「万一，按轮岗表；没有万一，按你的判断」。散会她把交接文档归档，标题写了「婚礼周」，归档完她自己去试了试秀禾服的裙摆。",
+   "salience": 0.68,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "有序的安心",
+     "期待"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「公司不停转，我三天不碰电脑」——这句话讲出来我自己都松了一大截。轮岗表排到第三天，万一按表，没有按判断：公司不是我一个人的，这句话我等了两年才敢正式讲。"
+   },
+   "sensory": {
+    "visual": "归档文档标题「婚礼周」"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003",
+    "BIO-EVT-LIFE-038"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-068",
+   "title": "她读一篇长期记忆新论文：转发东京团队，批「1.5 可以试这个思路」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-21",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她读到一篇长期记忆架构的新论文，挑了三个可落地点转发东京团队，批注「1.5 可以试这个思路」；资深研究员回「收到，下周试」。",
+   "details": "论文她挑着读了两遍，重点看记忆压缩和检索那两节。她把三个可落地点摘出来转发东京团队：记忆分层、按阅读进度加权、遗忘曲线可配。批注「1.5 可以试这个思路，成本先算」。资深研究员回「收到，下周试跑」。她在自己的读书笔记上把这篇归进「模型参考」，那个本子她已经记了厚厚一册。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "发现的兴奋",
+     "克制的分享欲"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「成本先算」四个字我必须带上——论文是论文的账，我们的账是夜间的账。三个落地点摘出来转发，剩下的让他们试：我读论文是为了拍板，不是为了替他们读。"
+   },
+   "sensory": {
+    "visual": "笔记本上她画的记忆分层草图"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-072"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-069",
+   "title": "她去县城新华书店泡了两小时：买三本书，跟店员聊「现在的娃儿」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-22",
+    "end": null
+   },
+   "place_label": "德江县城新华书店",
+   "place_id": "BIO-PLC-089",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她去县城新华书店泡了两小时，买了三本书；跟店员聊起「现在的娃儿都看手机」，店员说「看小说的还是有的」，她接了一句「那就还有得救」。",
+   "details": "婚礼前她想去书店静一静。在新华书店泡了两小时，买了三本：一本散文、一本给心蕊那种大学生的科普、一本日语原版。跟店员聊起来，店员讲「现在的娃儿都看手机，看纸质小说的不多了」，她接「看小说的还是有的」，店员笑「姐你这话像老师」。她走出书店又绕到老街old街角站了一下，想起小时候赶场天在百货大楼蹭书看的下午。",
+   "salience": 0.6,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安静的欢喜",
+     "怀旧"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「那就还有得救」——这句我接得自然，像回学校。小时候赶场天在百货大楼蹭书看的那个下午，跟今天这两小时是一样的：书不要钱，时间要钱，但我乐意花。"
+   },
+   "sensory": {
+    "smell": "新书的油墨味",
+    "visual": "老街斜下来的下午光"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-INT-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-070",
+   "title": "她做了个婚礼倒计时：离 wedding 还有八天，她每晚睡前看一次",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-24",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "离婚礼还有八天，她做了个手机倒计时，每晚睡前看一次；阿墨视频问「你数啥子嘛」，她「数日子过得快慢，瓜娃子」。",
+   "details": "倒计时是她在手机主屏加的-widget，每天睡前列一遍：「8、7、6……」。阿墨视频看见她手机上的数字「你数啥子嘛，又跑不掉」。她「数日子过得快慢，瓜娃子」。他「那你数慢点」。她「要得」。那天晚上她把倒计时设成了「婚礼当天自动删除」，设完又截图存了下来。",
+   "salience": 0.75,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "期待",
+     "紧张的甜"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「数日子过得快慢」——其实是数「以后日子一起过」的确定性。截图存下来那张，是怕婚礼那天一忙，把「倒数」这个动作忘了：有些仪式是办给别人的，有些是办给自己的。"
+   },
+   "sensory": {
+    "visual": "主屏上那个倒计时 widget"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-135",
+   "title": "她和阿墨开了「小家账户」：她存三千他存两千，「你攒项目，我攒小家」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-25",
+    "end": null
+   },
+   "place_label": "德江（银行 App 线上开户）",
+   "place_id": "BIO-PLC-005",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚前她提议开共同账户「小家账户」：她存三千、他存两千，「你攒项目，我攒小家」；账户名她写成「小家」，首笔截图存进家庭文书文件夹。",
+   "details": "婚前她提议两个人开个共同账户，名字她起：「小家账户」。规则她定的：每月各存一笔，她三千、他两千——「你攒项目，我攒小家，项目是小家，小家也是项目」。他「要得」。首笔她转三千、他转两千，截图她存进了「家庭文书」文件夹，结婚证旁边。她跟这个账户定了用途：「以后旅行、公的 checkup、年货，都从这个账户出。」",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "把将来定下来的踏实"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你攒项目，我攒小家，项目是小家，小家也是项目」——这个绕口令是我定的规矩。首笔截图存在结婚证旁边：家庭文书文件夹里，文书是证明，钱是日子，两样都齐。"
+   },
+   "sensory": {
+    "visual": "账户名「小家」两个字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-002",
+    "BIO-EVT-LIFE-128"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-071",
+   "title": "她结清婚礼杂项三万六：摄影、秀禾服、请帖，逐项记账，「记你账上」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-26",
+    "end": null
+   },
+   "place_label": "德江",
+   "place_id": "BIO-PLC-005",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚礼摄影、秀禾服租赁、请帖印刷等杂项共 36000 元她逐项结清记账；阿墨视频「等你赚钱还」，她「记你账上」，他真记了。",
+   "details": "婚礼杂项是零碎钱：摄影跟拍、秀禾服租赁、请帖印刷、喜糖、婚房布置，一共三万六。她逐笔结清，逐笔记账，记账本上「婚礼」那页写满了。阿墨视频「等你赚钱还」，她「记你账上」，他又掏出手机真记了一笔。她把那页拍照发他「账目清楚」，他「清楚，欠到的钱以后还」。她笑：「这句话你记了两个月了。」",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "过日子的琐碎幸福"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「欠到的钱以后还」他记了两个月，从酒店定金记到婚礼杂项。账要明，情更要明——这本账我记的是钱，他记的是心，两本都对得上。"
+   },
+   "sensory": {
+    "visual": "记账本「婚礼」那页写满的字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-028"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-072",
+   "title": "AiopAmo-1.5 立项：她拍板方向「长期阅读记忆」，规划第一句她自己写",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-28",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频立项会）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "AiopAmo-1.5 立项会她拍板方向「长期阅读记忆」，规划文档第一句她自己写：「让它记得你读过的书，和你读书时的样子。」",
+   "details": "立项会开在晚上，东京杭州都在。她拍板 1.5 的方向：长期阅读记忆——模型要记得用户读过的书、批过的注、和书的关系。规划文档第一句团队写的是技术定义，她划掉自己写：「让它记得你读过的书，和你读书时的样子。」有人问这句放规划里合不合适，她说「合适。技术是给用户用的，不是给技术看的」。立项书当天归档，编号她亲自编。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "方向感",
+     "写下那句话的郑重"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「让它记得你读过的书，和你读书时的样子」——技术定义他们写，这句话我写。1.5 要做的事说穿了就这一句：模型记住的不是语料，是人。编号我亲自编，这种文档我不想让别人编。"
+   },
+   "sensory": {
+    "visual": "规划文档第一行她划掉重写的那句"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-031",
+    "BIO-EVT-LIFE-068"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-073",
+   "title": "她撒娇让他辞工回来：「阿墨——你回来嘛——」，他「项目要钱」，她软了",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-29",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚礼前她撒娇「阿墨——你回来嘛——」，他讲「项目要钱」，她软下来「那你好好干，饭要恰饱，累了就回来」——这句话埋下了他回金华的决定。",
+   "details": "那天视频她格外黏，拖长音「阿墨——你回来嘛——公司离了你转三天」。他沉默一下「项目要钱，我回来了喝西北风嗦？」。她晓得他是认真的，软下来「那你好好干，饭要恰饱，累了就回来」。他「要得」。挂了视频她把这句话记在了心里——后来他真的回去金华了，她想起这天，「要得」那声她听了很久。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "黏",
+     "懂事的酸"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「项目要钱」四个字他讲得很轻，我晓得是重的——他这个人，挨过打、断过手、吃过西北风，钱这个东西他比我更当回事。我软下来那句「累了就回来」，是给他留的门，也是给自己的话：这个家不等他挣了钱才开。"
+   },
+   "sensory": {
+    "sound": "他自己都没料到的那声「要得」之后的安静"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-125"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-074",
+   "title": "婚礼前她跟公讲「二号你喝头排茶」，公把椅子搬到堂屋正座，婆婆烫了一夜秀禾服",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-09-30",
+    "end": null
+   },
+   "place_label": "大顶组（沈家木房）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "婚礼前两天她回大顶组，跟公讲「二号你喝头排茶」；公默默把椅子搬到堂屋正座，婆婆在灯下烫了一夜秀禾服。",
+   "details": "她回去那天公在堂屋抽烟斗，她蹲在火铺边讲「公，二号你喝头排茶，敬茶的时候你坐正座」。公「嗯」了一声，第二天她把椅子看了一遍——公把自己的椅子搬到堂屋正座了，擦了三遍。婆婆那几天在灯下烫秀禾服，烫斗冒着气，她「婆婆你歇一哈」，婆婆「烫平一哈，你穿起才精神」。夜里她睡阁楼，听着楼下婆婆烫衣服的声，想到明天就是婚礼，没睡着。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "庄重",
+     "被养育的暖",
+     "预演的紧张"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "公没讲一句「好」，第二天椅子搬到正座，擦了三遍。我晓得他答应了。婆婆烫了一夜秀禾服，烫斗的气声我在阁楼都听得见——那天夜里我想到明天，没睡着，也不慌，就是翻来覆去。"
+   },
+   "sensory": {
+    "smell": "烫斗的水汽和老屋的木头味",
+    "sound": "楼下烫衣服的滋滋声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-075",
+   "title": "婚礼前夜她给公司群留言：「明天我办喜事，急事打值班电话」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-01",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "婚礼前夜她给公司全员群留了一句话：「明天我办喜事，急事打值班电话，杭州轮岗表在群公告。」然后设了三天免打扰。",
+   "details": "前夜她最后看了一遍轮岗表，给全员群留了话：「明天我办喜事，急事打值班电话，杭州轮岗表在群公告。非急事，婚礼后见。」发完设了三天免打扰。东京团队回了一串撒花，杭州产品负责人回「沈总放心，天塌了也按轮岗表」。她看着「天塌了也按轮岗表」笑出了声，把手机反扣在桌上，去睡了——第二天婚礼。",
+   "salience": 0.72,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "交割的轻松",
+     "人生大事的庄重"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「非急事，婚礼后见」——这句话我等了两年：公司离了我转不了，但离了我转不动的日子，我不要过了。「天塌了也按轮岗表」，好，我信你们，我也信我自己排的表。"
+   },
+   "sensory": {
+    "visual": "手机反扣在桌上那一下"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-067",
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-076",
+   "title": "婚后第一个清晨：他煮粥，她朋友圈「我是有人要的人了」，他截图当壁纸",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-03",
+    "end": null
+   },
+   "place_label": "德江",
+   "place_id": "BIO-PLC-005",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚后第一个清晨他早起煮了粥；她发朋友圈「我是有人要的人了」，他截图设成壁纸，没讲一个字。",
+   "details": "婚礼第二天清晨他比她起得早，煮了粥，煎了蛋，摆桌上才叫她。她揉着头发坐下，看见粥愣了一哈——八大菜系是他学的，粥是他自己琢磨的。她发了条朋友圈「我是有人要的人了」，配了张粥的照片。他那边没评论，后来她晓得他把那条截图设成了壁纸。她晚上视频才讲出来「我晓得你设了」，他「嗯」了一声，声音是飘的。",
+   "salience": 0.88,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安定的幸福",
+     "被珍藏的甜"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "粥是他自己琢磨的，火候比我煮得好。那条朋友圈我发的时候手是抖的——「有人要的人」，六个字，我等了二十多年。他截图设壁纸没讲，我晚上视频讲出来「我晓得」，他「嗯」了一声，那声「嗯」是飘的，我录下来了，没给别人听。"
+   },
+   "sensory": {
+    "taste": "那碗粥的米油",
+    "visual": "他煎蛋边角的焦"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-138",
+   "title": "她买回门礼三千六：好茶、糍粑、阿墨挑的酒，「回门不能空手，空手丢人的是我」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-04",
+    "end": null
+   },
+   "place_label": "德江县城（青龙街道一带）",
+   "place_id": "BIO-PLC-082",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "回门前一天她买回门礼：好茶两提、糍粑两对、酒两瓶，共 3600；阿墨视频挑的酒，她「回门不能空手，空手丢人的是我」。",
+   "details": "后天就是回门，她去县城买了回门礼：好茶两提、婆婆打的新糍粑两对、酒两瓶，共 3600。酒是阿墨视频里挑的，他挑了他爸那种酒厂的老白干——「给你爸吃的」。她提回去的时候婆婆检查了一遍「糍粑是我打的，拿得出手」。她讲「回门不能空手，空手丢人的是我」，阿墨「要得，提我的酒」。",
+   "salience": 0.68,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "办礼的郑重",
+     "两家人合成一家人的暖"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「回门不能空手，空手丢人的是我」——这个理是婆婆讲的，我接过来讲给阿墨。酒他挑的老白干「给你爸吃的」：他挑他爸的酒给他爸，这个细节我记下了，回门那天的酒他要自己提。"
+   },
+   "sensory": {
+    "visual": "回门礼摆了一堂屋"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-070"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-077",
+   "title": "她和阿墨逛铜仁步行街买冬衣：他抢着提袋子，她耳朵红红地讲「是」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-06",
+    "end": null
+   },
+   "place_label": "铜仁市区的街道与步行街",
+   "place_id": "BIO-PLC-092",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚后她俩逛步行街买冬衣；他抢着提所有袋子，店员问「两件都给您先生？」，她耳朵红红地讲「是」，他又愣了一哈。",
+   "details": "买冬衣她给他挑了两件衬衫一件毛衣，他抢着提所有袋子「你提件衬衫搞哪样」。结账店员问「两件都给您先生？」——她买的是男装，店员以为给他买的。她耳朵红红地讲「是」，他愣了一哈，然后嘴角压不住。出步行街他把她那袋也抢过去，「你的我提，我的我自己提」。走到路口她发现他把自己那件毛衣的袋子撕了装她袋子里。",
+   "salience": 0.75,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "害羞的甜",
+     "过日子的踏实"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "店员那句「给您先生」把我将住了，耳朵红是红的，「是」我还是要讲——这个「是」我等了十年。他嘴角压不住那个样子，我偷拍了，没给他看。"
+   },
+   "sensory": {
+    "touch": "他抢过去的袋子",
+    "visual": "路口他把自己毛衣袋子塞进她袋子里"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-078",
+   "title": "她婚礼后第一天上班：喜糖寄遍两家团队，给东京团队的卡用日语写的",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-08",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "婚礼后她第一天上班：先看国庆增长数据（用户 +2 万），拍板继续不投广告；下午把喜糖寄给杭州和东京团队，给东京的卡片她用日语写的。",
+   "details": "假期回来她先看国庆数据：用户 +2 万，留存稳。经营会上她拍板「继续不投广告，这个钱省下来」，团队松口气。下午她处理私事：喜糖按团队名单寄，杭州一箱东京一箱；给东京团队的卡片她亲手用日语写，写到「感谢你们在我人生大事的时候还守着轮岗表」这一句，她停了停，又写了一遍。写完把卡片拍照发东京群，东京回了一串「新婚快乐」。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "回归的秩序感",
+     "感恩"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「感谢你们在我人生大事的时候还守着轮岗表」——这句日语我写了兩遍，第一遍太客气，划了重写。喜糖寄出去的时候我想起婆婆讲的「吃喜糖要趁热」，东京那边凉，心不凉就行。"
+   },
+   "sensory": {
+    "visual": "日语卡片上她工整的字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-067"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-079",
+   "title": "她去打流感疫苗：顺口给公也约了，婆婆「你打你的，莫管我」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-09",
+    "end": null
+   },
+   "place_label": "德江县（CDC 接种门诊）",
+   "place_id": "BIO-PLC-082",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她去县 CDC 接种门诊打流感疫苗，顺手给公婆婆也约了；婆婆嘴上「你打你的，莫管我」，第二天就催她「打疫苗搞哪日，我要去」。",
+   "details": "秋末她去打流感疫苗，打完留观三十分钟。她顺手给公婆婆也约了老人的流感疫苗，婆婆嘴上「你打你的，莫管我，我身体硬是得很」。留观那三十分钟她给公打电话，公在那头咳了两声「打疫苗搞哪样嘛」。她「公，打一支，莫咳。」第二天婆婆催她「打疫苗搞哪日，我要去」——嘴硬不过一天。",
+   "salience": 0.6,
+   "importance": 56,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "细致的牵挂",
+     "被嘴硬逗乐"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "公在那头咳了两声「打疫苗搞哪样嘛」——那两声咳我记到了，当时没当回事，只当是秋天的咳。婆婆嘴硬不过一天，第二天就催。家人的「莫管我」，从来都是要管的。"
+   },
+   "sensory": {
+    "sound": "留观室里的叫号声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-080",
+   "title": "企业试点首笔回款 12 万到账：她当场拍板三成投算力、两成投读书角购书",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-10",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "铜仁教育信息化公司试点首笔回款 12 万到账；她当场拍板分配：三成投 1.5 算力、两成投「乡村读书角」购书、余下进留存。",
+   "details": "首笔回款 12 万到账，财务表上她秒回：三成投 1.5 算力，两成投「乡村读书角」购书——读书角第一站的书刚好要订了。剩下五成进留存。财务「沈总，读书角不是公益预算出吗」，她说「公益预算出捐赠，购书走回款，两条线不混。读书角的书要新，公益的钱买旧书可以，新书要钱」。这条她写进了读书角的账本第一页。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "回款的痛快",
+     "两条线分明的清爽"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「公益的钱买旧书可以，新书要钱」——这条线我必须分清楚：混了，读书角就变成公司的广告位。回款当天就分完，账越清，事越长久。"
+   },
+   "sensory": {
+    "visual": "到账短信她截图转给财务"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-053",
+    "BIO-EVT-LIFE-064"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-081",
+   "title": "她看大模型发布会直播做笔记：「他们的记忆是聊天记忆，我们的要是阅读记忆」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-11",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她看完一场大模型发布会直播，边看边记笔记：竞品的记忆功能全是「聊天记忆」；她批注「我们的记忆必须是阅读记忆」，截图发东京群。",
+   "details": "发布会直播她倍速看完，笔记记了半页：三家竞品都讲了「长期记忆」，拆开看全是聊天记录记忆。她在笔记末尾批「我们的记忆必须是阅读记忆——用户跟书的关系，不是跟聊天的关系」，截图发东京群，配文「1.5 方向不变」。东京回「方向一致，继续」。她把笔记归进「竞品跟踪」，那个文件夹已经快八十份了。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "定力的确认"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「聊天记忆」和「阅读记忆」是两回事，竞品讲得热闹，我看完更定的了。1.5 方向不变这条我回给东京的时候手没停——方向这个东西，越看别人跑，越要 own 住。"
+   },
+   "sensory": {
+    "visual": "笔记末尾她批的那行字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-033",
+    "BIO-EVT-LIFE-072"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-082",
+   "title": "两口子回大顶组：他给公婆婆敬茶、帮公劈柴，公讲「这个娃儿就是自家的人」，住了两天",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-12",
+    "end": null
+   },
+   "place_label": "大顶组（沈家木房）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "婚后她带阿墨回大顶组住两天：他按规矩给公婆婆敬茶、帮公劈柴修柴房；公拍着他手背讲「这个娃儿就是自家的人」。",
+   "details": "她带他回来住两天。他按寨上规矩给公婆婆敬茶，改口叫得自然；公拉着他讲了半天话，问他手还疼不疼（初二断手两指打字的事公晓得）。他帮公劈柴、修柴房漏的瓦，公在边上看了半天，跟婆婆讲「这个娃儿就是自家的人」。走的时候公把柴房那捆上好的柴塞他车后备箱「明年回来莫砍了，烧这个」。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被接纳的暖",
+     "庄重"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "公问他手还疼不疼的时候，他愣了一哈，然后讲「早好了」。我在灶房听见了，没进去。公那句「就是自家的人」，是给我讲的，也是给他讲的——这个家把两个娃儿都收下了。"
+   },
+   "sensory": {
+    "smell": "柴房新劈的松木味",
+    "sound": "劈柴的闷响"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001",
+    "BIO-EVT-REL-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-083",
+   "title": "AiopAmo-1.5 训练开跑：她拍板加「长期记忆检索」评测维度，拿自己的阅读日记做了匿名语料",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-13",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频开跑会）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "1.5 训练开跑会上她拍板加「长期记忆检索」评测维度；为了测「人味」，她把自己写阅读日记的习惯匿名做成语料样例给团队。",
+   "details": "开跑会她拍板两件事：评测加「长期记忆检索」维度——模型要能在一万字批注里找回三周前的一条；评测集要「人味」。第二件她自己出了主意：她写了多年阅读日记（从初中记到现在），挑了匿名化的样例给团队「评测集里要有人写的东西，不能全是爬虫」。团队照做，1.5 的评测集里真有了她的日记片段，她看见标注「样本：某长期用户」，笑了一下没说话。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "分享的敞开",
+     "小得意"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "评测集里要有人写的东西——我自己的日记就是现成的。团队标「样本：某长期用户」，我看见了没吭声：我的日记喂出来的模型，以后要陪别人读书，这个账怎么算都值。"
+   },
+   "sensory": {
+    "visual": "评测集文档里她日记的匿名片段"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-072",
+    "BIO-INT-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-084",
+   "title": "她盘点婚礼份子钱 8.6 万：抽出两万投读书角购书，余下进家庭共同账户",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-15",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "婚礼份子钱共 8.6 万，她和阿墨深夜盘点；她拍板抽两万投「乡村读书角」购书基金，余下进两人共同账户，账她记，他核对。",
+   "details": "份子钱是红包堆里数出来的：8.6 万，她逐本记（哪家哪亲、多少），记到「公给了一封厚的」的时候她停了停，没数，单独放了。深夜盘点她拍板：抽两万投读书角购书基金——「这些钱是大家给我们读书的钱，用在读书上」；余下进两人共同账户。阿墨核对数字，她记账，他「账要明」，她「情更要明」——两人把那句话对上了暗号。",
+   "salience": 0.75,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "郑重",
+     "把祝福转出去的暖"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "公那封厚的我没数，单独放的——那封不是钱，是他把一辈子攒的体面都包在里面了。抽两万投读书角，「大家给我们读书的钱，用在读书上」，这句话我讲给阿墨听，他点头，这个家就定了。"
+   },
+   "sensory": {
+    "visual": "份子钱账本上公那封单独的位置"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-053",
+    "BIO-EVT-LIFE-066"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-085",
+   "title": "她刷做饭视频存了八个教程：「等他回来做给他恰」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-16",
+    "end": null
+   },
+   "place_label": "铜仁（出租屋）",
+   "place_id": "BIO-PLC-090",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她想给阿墨露一手，刷做饭视频存了八个教程（酸汤鱼、辣子鸡、丝娃娃）；阿墨视频看见她收藏夹「你学这个做啥子，我不是现成的」，她「你现成，我也想弄」。",
+   "details": "她刷做饭视频存了八个教程：酸汤鱼、辣子鸡、丝娃娃、恋爱豆腐果……全是他的菜和他爱吃的。阿墨视频翻她收藏夹「你学这个做啥子，我不是现成的」。她「你现成，我也想弄。你教我八大菜系，我学几样，互相的」。他「要得，那你先学酸汤鱼，那个我教过你婆婆」。她「哪个教的？」他「你莫管」。她把教程一个个看完，笔记记在备忘录：「酸汤鱼：酸菜要自己泡的鱼是河里现钓的」。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "想回馈的甜",
+     "拌嘴的乐"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你现成，我也想弄」——他教八大菜系是我，我学几样互相的也是他。收藏夹八个教程我一个个看完，笔记头一条「酸菜要自己泡的」：这个规矩他讲过，我记到了。"
+   },
+   "sensory": {
+    "visual": "备忘录里她记的教程要点"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FOOD-002",
+    "BIO-EVT-LIFE-015"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-086",
+   "title": "她问「你啷个才回金华」，他「二十号以后」，她「要得」，然后谁也没讲破那个情绪",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-17",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她问「你啷个才回金华」，他「二十号以后」；她「要得」，然后两人 silence，他「你噘啥子嘴」，她「哪个噘嘴」。",
+   "details": "他讲「项目要钱」讲了一个月，日子定了：二十号以后。她问「你啷个才回金华」，他「二十号以后」。她「要得」——讲完就 silence 了。他「你噘啥子嘴」。她「哪个噘嘴」。他「你那个『要得』拖了三个音」。她「要得——就是三个音」。挂了视频她坐在堂屋发了会儿呆：两地这个东西，讲破没意思，不讲也在那里。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不舍",
+     "假装轻松"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「要得」拖了三个音，他听出来了。我「哪个噘嘴」是嘴硬——两地这个东西，讲破没意思，不讲也在那里。我坐堂屋发呆那几分钟，是把「要得」又在心里讲了一遍：要得，二十号以后。"
+   },
+   "sensory": {
+    "sound": "挂视频后堂屋的安静"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-125"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-087",
+   "title": "她跟公讲「带你克铜仁 checkup」，公「浪费钱」，她「退不掉了」——一个善意的谎",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-20",
+    "end": null
+   },
+   "place_label": "大顶组（沈家木房）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "summary": "她跟公讲「十一月带你克铜仁 checkup」，公「浪费钱」，她「号都挂了，退不掉了」——善意的谎；公笑骂「你们年轻人，铺张」。",
+   "details": "她早想带公去铜仁 checkup，公一直推。这次她直接讲了「十一月带你克铜仁 checkup」，公「浪费钱，我身体硬是得很」。她「号都挂了，退不掉了」。公愣了一哈，笑骂「你们年轻人，铺张」。挂了电话她把挂号单截图发family群，婆婆「哪个带你公克？」她「我」。心里那句「号是今天才挂的」她没讲——老人「退不掉」三个字才肯去。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "孝心的机变",
+     "被骂「铺张」的暖"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「号都挂了，退不掉了」——号是今天才挂的，这个谎我讲得脸不红。老人「退不掉」三个字才肯去，这个逻辑我跟我学的：跟公讲钱是浪费，跟公讲「退不掉」是没办法。没办法里面，都是心意。"
+   },
+   "sensory": {
+    "visual": "挂号单截图"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-079"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-088",
+   "title": "她拒了视频专访、接了五百字书面采访：「公司在杭州，根在贾村」是她自己写的",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-21",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "铜仁一家本地号想专访她「年轻人返乡创业」；她拒了视频专访，接了五百字书面采访，最后一句「公司在杭州，根在贾村」是她自己写的。",
+   "details": "本地号想约她视频专访，她按惯例拒了——她极少接受个人专访。对方退一步「书面五百字行不行」，她答应了。五百字她写了二十分钟，最后一句「公司在杭州，根在贾村」是她自己写的，编辑想改成「根在家乡」，她说「就贾村，贾村是村名，家乡太软」。文章发出来那天她没转群，自己存了。",
+   "salience": 0.66,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "分寸感",
+     "落根的踏实"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「根在贾村」——编辑要改「家乡」，我「就贾村」。贾村是村名，是我奶奶的村、公的村、我八岁前每天的村。家乡太软，村名是硬的，硬的东西才站得住。"
+   },
+   "sensory": {
+    "visual": "五百字成稿最后一句被她加粗"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-046"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-089",
+   "title": "她研究日本阅读类榜单：敬语、振假名、竖排三个差异，振假名列进 v2.3 候选",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-23",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她研究日本 App Store 阅读类榜单和本地化：记了敬语、振假名、竖排三个差异；拍板「振假名支持」列进 v2.3 候选功能。",
+   "details": "做日本市场是她心里放了两年的事。她把日本阅读类榜单前二十拆了一遍，记了三个本地化差异：敬语体系（AI 伴读的「です/ます」层级）、振假名（汉字标音）、竖排模式。她在跟踪文档里批注：「振假名支持：v2.3 候选——我们用户里有中学生，汉字标音是刚需」；竖排「先做显示，不做编辑」。写完她把文档标题改成「日本市场：看，不追，等 v2.3」。",
+   "salience": 0.62,
+   "importance": 58,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "老本行的亲切",
+     "克制的布局"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "振假名这个功能，我大学论文就写过——低阅读量人群的阅读辅助。两年了，v2.3 才排上，不是不想做，是要等读不舍手站稳。看，不追，等 v2.3：这个「等」字我写得最重。"
+   },
+   "sensory": {
+    "visual": "跟踪文档标题被她改过的那行"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-004"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-090",
+   "title": "他决定回金华那晚：她没哭，帮他收拾行李，塞了十根香肠两罐腐乳「饿了先恰这些」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-25",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "他定了回金华，那晚她帮他收拾行李：塞了婆婆做的十根香肠、两罐腐乳「饿了先恰这些」；他看香肠眼圈红，她转头「看啥子，收拾」。",
+   "details": "那天晚上他讲「项目要钱，我克金华」。她没哭，帮他收拾行李：衣服叠好，香肠塞了十根进去（婆婆做的，真空包了两层），腐乳两罐——「饿了先恰这些，食堂那个汤你恰得嗦？」他看那包香肠，眼圈红了。她转头「看啥子，收拾。到了发消息」。他「要得」。送他到村口候车点，面包车开走她没回头，回家把婆婆做的腊味清单又抄了一遍——「明年他回来，够不够吃」。",
+   "salience": 0.88,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "懂事的心酸",
+     "压住的不舍"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "香肠我塞了十根，腐乳两罐——「饿了先恰这些」，这句话是我那天唯一会讲的。他眼圈红那一下我转头了，不敢看：看了我就要留，留了他这个月就白熬。村口面包车开走我没回头，回头就前功尽弃。"
+   },
+   "sensory": {
+    "touch": "真空袋里香肠的硬",
+    "sound": "面包车开走的声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-125",
+    "BIO-EVT-LIFE-073"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-091",
+   "title": "她转他一万元备注「买件厚的」，他不收，她「不收我打给婆婆喊她骂你」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-26",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（转账）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "他克金华前夜她转了一万备注「买件厚的」，他点没收；她「不收我打给婆婆喊她骂你」，他收了，回「要得，买两件」。",
+   "details": "他克金华前夜她转了一万，备注「买件厚的」。他点没收，回「我钱够」。她「收不收？」他「够」。她「不收我打给婆婆喊她骂你」。他秒收「要得，买两件」。她「买两件莫讲我买的」。他「不讲」。挂了截图她给婆婆发了条「妈，阿墨克金华了」，婆婆「喊他恰饱饭」。两地以后，钱这个东西她转得小心：转多了像施舍，转少了像客套。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "体贴的周到",
+     "被「要得」接住的暖"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「不收我打给婆婆喊她骂你」——这句是我们的暗号：他收的不是钱，是「你要管我」。转得小心是怕转多了像施舍，他「买两件」我「莫讲我买的」，两人都晓得对方的台阶，这就够了。"
+   },
+   "sensory": {
+    "visual": "转账备注「买件厚的」"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-125"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-092",
+   "title": "v2.2 需求评审：她拍板夜间模式、振假名、批注导出三项，砍掉「社区」",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-10-28",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频评审）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "v2.2 需求评审她拍板三项：自定义夜间模式、振假名支持、批注导出增强；砍掉团队提的「读书社区」，「我们不是社交产品」。",
+   "details": "评审会团队提了五个候选，她拍板三项：自定义夜间模式（竞品差评抓来的痛点）、振假名支持（日本市场铺路）、批注导出增强（12% 用户在用，做深）。团队还想保留「读书社区」入口，她砍了：「我们不是社交产品，社区入口开了，用户就不好意思读书了。」散会她把评审结论写进文档，标题「v2.2：做减法的版本」，发给全员抄送东京。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "砍需求的痛快",
+     "方向感"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我们不是社交产品」——这句我讲得很平，但评审前我准备了一晚上数据。社区入口一开，用户就不好意思读书了：读书的人要的是 anonymity，不是广场。标题「做减法的版本」，团队看见就懂。"
+   },
+   "sensory": {
+    "visual": "评审文档标题「做减法的版本」"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-041",
+    "BIO-EVT-LIFE-089"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-093",
+   "title": "她给公婆婆网购冬衣：棉马甲、护膝、防滑拖鞋，婆婆「你乱花钱」，她「挣来的」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-01",
+    "end": null
+   },
+   "place_label": "复兴镇（收货）／德江",
+   "place_id": "BIO-PLC-004",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "天冷了她在网上给公婆婆买了棉马甲、护膝、防滑拖鞋寄回复兴镇；婆婆电话「你乱花钱」，她「挣来的，你们穿起才安逸」。",
+   "details": " she 看了天气预报，复兴镇要降温，赶紧下单：公一件棉马甲、婆婆一件，护膝两副、防滑拖鞋两双，寄到复兴镇幺叔那里代收。婆婆电话「你乱花钱」，她「挣来的，你们穿起才安逸」。婆婆跟公讲「孙女买的」，公「嗯」了一声，第二天婆婆穿棉马甲在院坝剁鸡，剁得格外响——那是她的「要得」。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "反哺的暖",
+     "被「嗯」收下的踏实"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "婆婆那句「你乱花钱」是骂也是收。公第二天「嗯」了一声，穿棉马甲在院坝剁鸡剁得格外响——那个「要得」的声音我隔到电话都听得见。防滑拖鞋我选的最软底，公的牙口不行，牙口和脚底板是一路东西。"
+   },
+   "sensory": {
+    "sound": "院坝里剁鸡的响"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-032"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-094",
+   "title": "AiopAmo-1.5 中期检查：loss 曲线稳，她拍板「再跑两千步，让数据讲话」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-02",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "1.5 中期检查她看 loss 曲线和记忆检索样例：曲线稳、检索准了；她拍板按原计划再跑两千步，「让数据讲话，不按计划改」。",
+   "details": "中期检查报告东京发来：loss 曲线稳，长期记忆检索的样例比预期好——一万字批注里找回三周前那条，准确率过了她设的线。团队有人提「要不要提前收敛、省算力」，她拍板按原计划再跑两千步：「让数据讲话，不按计划改。提前收敛省的是算力，丢的是上限。」她在报告批复写「中期达标，继续」，批完自己看了下时间，东京是半夜，她这里是后半夜。",
+   "salience": 0.68,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "沉住的笃定"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「让数据讲话，不按计划改」——提前收敛省算力，丢的是上限，这个账我算得过来。批「中期达标，继续」的时候东京是半夜：他们睡觉，模型在跑，这个班我值得不冤。"
+   },
+   "sensory": {
+    "visual": "loss 曲线平滑的那段"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-072",
+    "BIO-EVT-LIFE-083"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-095",
+   "title": "她提前送阿墨生日礼物：静音红轴键盘加腕托，「键程轻，对你手指好」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-04",
+    "end": null
+   },
+   "place_label": "德江／铜仁",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "阿墨生日是 11 月 5 日，她提前一天把礼物寄到：静音红轴机械键盘加腕托，「键程轻，对你手指好」；他当晚用两根手指敲了段代码发她。",
+   "details": "他生日是 11 月 5 日，人在金华。她提前一天把礼物寄过去：静音红轴机械键盘加一个腕托，挑的是键程轻的款——「键程轻，对你手指好，你打字两指费劲」。他收到视频里拆，敲了两下「静音的，安逸」。当晚他用新键盘敲了段代码录成视频发她：屏幕上两列字符跳出来，落款是「给老板的汇报」。她看了三遍，回「汇报收到，写得一般」。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "体贴",
+     "被回应的甜"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "键程轻的款我试敲过才买的——他的右手两指，键程重一点都费劲。「给老板的汇报」那段代码我看了三遍：他不太会讲漂亮话，敲代码的手艺全在按键上。"
+   },
+   "sensory": {
+    "sound": "静音红轴敲下去的闷响"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-096",
+   "title": "阿墨生日视频：她唱的生日歌跑调，他「跑调了」，她「是手机的问题」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-05",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "阿墨生日那天视频，她清了嗓子唱生日歌，唱跑调；他「跑调了」，她「是手机的问题」，他「手机背锅」，她「就是手机的问题」。",
+   "details": "生日那天她提前录好了一段语音没敢发，晚上视频才清了嗓子唱生日歌，跑到不知所踪。他「跑调了」。她「是手机的问题」。他「手机背锅」。她「就是手机的问题，你莫换了」。他笑完讲了句「你的跑调比蛋糕有用」。她傲娇「哼，我才不稀罕唱」。挂了以后她把那段没敢发的语音删了——跑调就跑调，唱歌的心意不跑调。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "破功的笑",
+     "嘴硬的甜"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「是手机的问题」——这个锅甩得理直气壮。他「你的跑调比蛋糕有用」，我「哼，我才不稀罕唱」，挂了把录好的语音删了：跑调就跑调，唱歌的心意不跑调，这段我自己听一遍，当蛋糕了。"
+   },
+   "sensory": {
+    "sound": "她自己跑的调"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-095"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-097",
+   "title": "她和嘎公嘎婆视频：嘎公展示新编背篼「回来克装东西」，她「过年就回」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-06",
+    "end": null
+   },
+   "place_label": "田家坳（嘎公家）／德江",
+   "place_id": "BIO-PLC-057",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-005",
+    "BIO-PER-FAM-006"
+   ],
+   "summary": "她跟田家坳的嘎公嘎婆视频：嘎公举起新编的背篼「回来克装东西」，嘎婆在边上喂鸡心不在焉地听；她应「过年就回」，嘎公把背篼举高让她看口子的收法。",
+   "details": "嘎公年轻时编背篓是一绝，视频里举起新编的背篼给她看「这个口子的收法，你八岁那年学会的」。嘎婆在边上喂鸡，心不在焉地听，插一句「回来莫跑远了」。她应「过年就回，克装嘎公的苞谷」。嘎公把背篼举高「背篼给你留着，你回来背」。挂了视频她把背篼的照片设进了「家人」相册——那个相册里全是公、婆婆、嘎公嘎婆、爸妈。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被记挂的暖",
+     "乡愁"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「这个口子的收法，你八岁那年学会的」——嘎公的记性比我的好。背篼给我留着这句话，比啥都重：背篼是装的，装的是「你回来」三个字。过年就回，这个应我该讲一辈子。"
+   },
+   "sensory": {
+    "visual": "视频里背篼收口的编法",
+    "sound": "嘎婆那边鸡刨土的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-098",
+   "title": "自媒体造谣「读不舍手偷用批注训练」：她当天甩白皮书加后台审计日志，造谣者下午删帖",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-07",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "一篇自媒体文称「读不舍手偷用用户批注训练模型」；她当天回应：甩数据合规白皮书加后台审计日志截图，造谣账号下午删帖道歉。",
+   "details": "那篇文写得像真的：「内部人士透露，用户批注被用于训练」。她没公关，当天让法务和技术各出一张图：白皮书「批注默认不用于训练」条款加后台审计日志（训练数据入库全链路可查）。回应文标题她起的：「我们的批注去哪了——一条批注的旅程」。造谣账号下午删帖，私信道歉，她没回，只把回应文转进全员群「这条存着，以后用得上」。",
+   "salience": 0.75,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "冷静的怒",
+     "有备而来的痛快"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「一条批注的旅程」——这个标题我起的，技术出的图，法务过的稿，三小时内甩出去。公关的稿子他们写得软，我改硬了：「我们的批注去哪了」，答案在审计日志里，不在公关腔里。"
+   },
+   "sensory": {
+    "visual": "回应文标题被她加粗"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-062",
+    "BIO-FACT-CAR-022"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-099",
+   "title": "她电话喊爸妈「过年啥子都莫买」，爸爸「公婆婆你才要管」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-09",
+    "end": null
+   },
+   "place_label": "德江（老屋）／佛山（电话）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "她电话里喊佛山的爸妈「过年啥子都莫买，我包圆」；妈妈「你管好自家」，爸爸闷闷接一句「公婆婆你才要管」，她「要得」。",
+   "details": "快过年她电话里安排：「爸妈，过年啥子都莫买，我包圆。」妈妈「你管好自家的，莫管我们」。爸爸在旁边闷闷接一句「公婆婆你才要管」。她「要得，公婆婆我管，你们你们把自己管好」。挂了以后她把这个安排写进了「明年计划」：过年回德江，公婆婆、爸妈、阿墨，一桌子人。计划最后一行她写了「人齐」。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "担当",
+     "对「人齐」的期盼"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "爸爸那句「公婆婆你才要管」是他讲了一辈子的话：他是长子，他管老的。我接「要得」接得心服——各管各的段落，合起来就是一个家。「人齐」两个字写进计划的时候，我笔停了一下。"
+   },
+   "sensory": {
+    "sound": "爸爸在那头闷闷的腔调"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-004"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-100",
+   "title": "她拍板杭州团队五险一金按最高比例缴：「人是最贵的资产」",
+   "domain": "life_history.work",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-10",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她拍板杭州团队五险一金按最高比例为前五位员工缴纳；HR 说「这比例全行业都高」，她「人是最贵的资产，别在这上面省钱」。",
+   "details": "杭州子公司的社保开户走完，她拍板前五位员工五险一金按最高比例缴。HR 算完成本「沈总，这比例全行业都高」。她「人是最贵的资产，别在这上面省钱。公司值钱的不是算力，是敲算力的人」。HR 把这条写进制度备注，她看见了，补了一句「备注就写我这句话」。",
+   "salience": 0.68,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "公平的坚持"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「公司值钱的不是算力，是敲算力的人」——这句我六月就讲过一遍，今天讲第二遍，讲进制度备注里。制度这个东西，写进去才是真的，讲三遍不写，等于没讲。"
+   },
+   "sensory": {
+    "visual": "制度备注里她那句原话"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-010"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-101",
+   "title": "双十一她没囤货，买了两本认知书一本小说：「自己恰的，不要包装」",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-11",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "双十一她没囤日用品，买了两本认知科学书和一本小说；客服问要不要礼品包装，她「自己恰的，不要包装」。",
+   "details": "双十一她刷购物车，日用品一样没囤——家里缺的让幺叔顺路买。加购了三本书：两本认知科学（一本讲记忆固化，一本讲阅读障碍）加一本小说。客服问「需要礼品包装吗」，她「自己恰的，不要包装」。书到那天她先翻小说，小说是她给心蕊那种年轻人挑的「他们爱看的」，认知书是她自己 v2.2 需求池的弹药。",
+   "salience": 0.58,
+   "importance": 52,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "清醒的消费",
+     "小确幸"
+    ],
+    "intensity": 0.45
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「自己恰的，不要包装」——包装是给别人看的，书是给自己恰的。认知书进需求池，小说给心蕊那种年轻人挑：我的购物车从来不装样子。"
+   },
+   "sensory": {
+    "touch": "新书塑封的凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-020"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-102",
+   "title": "视频里他手伤处犯冷：她找出「两指打字康复操」视频，他镜头前示范她学，两人都笑",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-12",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "降温他右手老伤犯，她找出「两指打字康复操」视频；他镜头前示范她学，她学得四不像，两人对着屏幕笑，她「你才是专家」。",
+   "details": "降温他右手犯旧伤（初二断过的那只），敲键盘慢了。她找出一个「两指打字康复操」的视频发他，他镜头前示范：腕、指、掌三段放松。她学，学得四不像，他「你那个是鸡爪」。她「你才是专家，你做了十年」。他示范完把她那只手在镜头前摆正「这里，松」。她没躲，让他摆完，那一下视频两人都没讲话。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "被摆正那下的安定"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你那个是鸡爪」——笑完他把我手在镜头前摆正「这里，松」。他这只手十年都是这样练的，晓得到位的滋味。那一下我们都没讲话，屏幕这头那头，都晓得对方的手是怎么长的。"
+   },
+   "sensory": {
+    "visual": "视频里他的手摆正她的手"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-103",
+   "title": "2027 OKR 定调：她拍板「做少做透」，明年只做一个方向「阅读记忆」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-13",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "2027 OKR 草案会上她定调「做少做透」四个字；团队报三个候选方向，她拍板明年只做一个：「阅读记忆」，「其他方向全部进 backlog」。",
+   "details": "OKR 草案会她先定了原则：「做少做透」。团队报了三个候选方向：阅读记忆、语音伴读、企业版。她拍板：明年只做一个「阅读记忆」——1.5 的延续，做穿；其他两个进 backlog，「backlog 不是不做，是排队」。有人问「语音伴读竞品在做」，她「竞品在做的我们不一定追，我们有的要做穿」。散会把「做少做透」四个字写进了公司文化手册的候选页。",
+   "salience": 0.75,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "定调的痛快",
+     "对团队的信任"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「做少做透」四个字我写进文化手册候选页：backlog 不是不做，是排队——这个话讲给团队听，也讲给我自己听。公司做到三十人，方向一多，心就散；明年只做阅读记忆，心就齐。"
+   },
+   "sensory": {
+    "visual": "文化手册候选页那四个字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FACT-CAR-043",
+    "BIO-EVT-LIFE-072"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-104",
+   "title": "她翻出小学跟田小满的合照发给阿墨：「这是八岁的我」，他「这么小」，她「哪个有我看得清楚」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-14",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她整理旧照片，翻出小学跟田小满在梅子小学的合照，发给阿墨「这是八岁的我」；他「这么小」，她「哪个有我看得清楚」，他「我看得清楚，你耳朵上有个旋」。",
+   "details": "她整理手机旧照片，翻出小学跟田小满在梅子小学门口的那张：两人龅牙，她耳朵上有个旋。发给阿墨「这是八岁的我」。他「这么小」。她「哪个有我看得清楚」。他认真看了一遍「我看得清楚，你耳朵上有个旋，小学你就是那个旋」。她「你连这个都晓得」。他「你八岁的样子我脑壳里头存到了」。她盯着那句话看了很久，把照片存进了「家人」相册。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被记到八岁的暖",
+     "乡愁与甜混在一起"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你八岁的样子我脑壳里头存到了」——这句话我盯着看了很久。梅子小学门口的合影，田小满的龅牙，我耳朵上的旋：这些我以为只有我记到的，他存了十年。存进「家人」相册的时候，我把这张摆第一位。"
+   },
+   "sensory": {
+    "visual": "合影里她耳朵上的旋"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-SCH-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-136",
+   "title": "她执行两万元购书基金：给读书角添八百册新书，出版社打折她说「捐赠可以不打折」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-15",
+    "end": null
+   },
+   "place_label": "德江（老屋，线上下单）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她执行份子钱抽出的两万元购书基金，向出版社添八百册新书做读书角「新书轮换」；出版社提出打八折做公益宣传，她「按原价，我要最新款」。",
+   "details": "她执行份子钱抽出来的两万购书基金：向出版社下单八百册新书，做读书角的「新书轮换」——旧书捐的是存量，新书要轮换着来。出版社说「给我们打八折，我们做公益宣传」，她说「捐赠可以不打折——按原价，我要最新款。你们的书进山，比广告值钱」。书到那天她让出版社直发梅子小学和另外四所学校，还要了开箱照片：梅子小学那箱最上面是本科普，她特意挑的。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "把祝福落地成书的踏实"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你们的书进山，比广告值钱」——出版社爱这个宣传，我偏不按原价走宣传路线，要按原价走书的质量。份子钱是大家给我们「读书」的钱，买书进山，这个闭环我才敢写进账本。"
+   },
+   "sensory": {
+    "visual": "开箱照片里梅子小学那箱最上面的科普书"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-053",
+    "BIO-EVT-LIFE-084"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-105",
+   "title": "她感冒低烧 37.8：推掉一个会，婆婆电话教她姜葱发汗，她撒娇「我想恰婆婆的酸鲊肉」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-16",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "换季加熬夜她感冒低烧 37.8，推掉一个会吃药早睡；婆婆电话里教她姜葱发汗，她撒娇「我想恰婆婆的酸鲊肉」，婆婆「过年回来给你蒸」。",
+   "details": "换季加连着几天熬夜改报告，她低烧 37.8，脑袋沉。她推掉一个会，吃药早睡。婆婆电话晓得她「病了」，电话里教她姜葱ROOT发汗「发起来就退了」。她撒娇「婆婆，我想恰你做的酸鲊肉」。婆婆「过年回来给你蒸，坛子里还有一节」。她「要得，莫动」。挂了电话她把姜葱煮了，出一身汗，睡了过去——感冒这个东西，在她这里好得比谁都快，因为婆婆的电话比药管用。",
+   "salience": 0.68,
+   "importance": 64,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "病中的软",
+     "被电话治好的暖"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「过年回来给你蒸，坛子里还有一节」——婆婆这句话比药管用。酸鲊肉是我从小到大的念想，她坛子里那一节是给我留的：这个家表达爱从来不动嘴皮子，动坛子。"
+   },
+   "sensory": {
+    "smell": "姜葱汤的味道",
+    "touch": "发汗后被子换的干爽"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FOOD-011"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-106",
+   "title": "她去寨上陪墨爷爷：老人编了个背篼给她「装东西克佛山看你爸妈」，她双手接了",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-17",
+    "end": null
+   },
+   "place_label": "寨上（墨家院子）",
+   "place_id": "BIO-PLC-041",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-MO-003"
+   ],
+   "summary": "她去寨上看墨辞烟的爷爷墨正德：老人八十了还在编背篼，编了个新的给她「装东西克佛山看你爸妈」；她双手接了，应「过年跟阿墨一起回来背苞谷」。",
+   "details": "墨爷爷八十了，基本在家，年轻时做石匠，后编背篓。她去寨上看他，老人眼睛不花，编背篼的手稳。他编了个新的给她「装东西克佛山看你爸妈」，她双手接了「谢谢嘎嘎」。墨爷爷「你跟烟娃好，我就放心了」。她应「过年跟阿墨一起回来背苞谷」。走的时候老人把她送到院坝口，她想起墨辞烟初二那年的事没敢问，只是把背篼抱紧了点。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "敬",
+     "接过背篼的沉"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你跟烟娃好，我就放心了」——老人这句话，重过背篼。我双手接了，应「过年一起回来背苞谷」：这个家的苞谷地，往后有我一份。烟娃的手艺是奶奶教的，背篼是他爷爷编的，这个家把东西传给我了。"
+   },
+   "sensory": {
+    "touch": "背篼竹条的扎手与结实",
+    "visual": "院坝口老人送她的位置"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-003"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-107",
+   "title": "他到金华住进表哥出租屋：视频里那张空桌，她说「加个台灯」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-18",
+    "end": null
+   },
+   "place_label": "浙江金华（表哥出租屋）／德江",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "他到金华，先住进表哥张勇的出租屋；视频里她看见那张空桌，说「加个台灯」，他当晚真买了台灯，拍给她看。",
+   "details": "他到金华，先住表哥张勇的出租屋（张勇在金华五金厂做数控）。视频里他指那张空桌「够用了，一个人的」。她看桌面空，「加个台灯，晚上恰代码伤眼睛」。他当晚下单，第二天拍给她看：台灯立在桌角。她「要得」。她心里记了一笔：他在金华的日子，从这张桌子开始。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "两地里的细密牵挂"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「加个台灯」——我讲得轻，他当晚就买了。两地这个东西，我帮不上他干活，能帮的就是桌角那盏灯：灯是他自己买的，心意是我种的。"
+   },
+   "sensory": {
+    "visual": "视频里桌角新立的台灯"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-126",
+    "BIO-PER-MO-039"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-108",
+   "title": "他被中介坑四天没人管：她陪电话两小时教他留证据打 12345，「搞不赢就回来」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-19",
+    "end": null
+   },
+   "place_label": "浙江金华（电话）／德江",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "他在金华租房被中介坑，四天没人管；她陪电话两小时，教他留转账截图、打 12345、找市监；「搞不赢就回来」，他「我搞得赢」。",
+   "details": "他被中介坑：押一付三交完，中介拖着不交房，四天没人管。她陪电话两小时，一步一步教：转账截图留好、合同拍照、打 12345 投诉、再不行找市监。他「我搞得赢」。她「搞不赢就回来，屋有空房」。他「搞得赢」。挂了电话她没撤，帮表哥张勇打了招呼「烟娃在你那多住几日」，张勇「要得，管饭」。她给这事记了一笔：他成年以后，她开始学「不冲上去」。",
+   "salience": 0.8,
+   "importance": 76,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "克制的帮忙",
+     "骄傲"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「搞不赢就回来，屋有空房」——这句话我讲两遍，是给他留的门。「我搞得赢」是他该有的样子：他这个人，挨过打断过手都自己走过来，中介算啥子。我学的不冲上去，学的是陪他打电话。"
+   },
+   "sensory": {
+    "sound": "两小时电话里他翻合同的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-127"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-109",
+   "title": "她转他一万五「先租到房，莫硬撑」：他第一次没收钱就收了，她日记写「他收了比我硬撑好」",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-20",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（转账）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "中介的事没解决，他还要自己找房；她转一万五「先租到房，莫硬撑」，他第一次没推就收了；她当晚日记写「他收了，比我硬撑好」。",
+   "details": "中介投诉走了流程，但房还是要另租。她转一万五，备注「先租到房，莫硬撑」。他这次没推，收了「要得」。她当晚翻开日记本（她写了多年的习惯），写「他收了，比我硬撑好。这个钱不是给他，是给他松绑」。写完她把日记本合上，压在字典那一层——跟小时候攒的糖纸压在一处。",
+   "salience": 0.75,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "松了的踏实",
+     "日记里的省思"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「先租到房，莫硬撑」——硬撑是他从小的毛病，挨了打都自己扛。他收了那一下我比他还松。日记那句「他收了，比我硬撑好」：这个钱不是给他，是给他松绑，松绑这个动作，只有家人做得名正言顺。"
+   },
+   "sensory": {
+    "visual": "日记本压在她小时候的糖纸那一层"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-108",
+    "BIO-INT-017"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-110",
+   "title": "年底冲刺启动会：她定了十二月清单「读不舍手 2.2 + AiopAmo-1.5 beta」，白板上写「把开了头的做完」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-21",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "年底冲刺启动会她定了十二月清单：读不舍手 2.2 和 AiopAmo-1.5 beta；白板上她写了六个字「把开了头的做完」。",
+   "details": "启动会她只讲了一页纸：十二月两件事——读不舍手 2.2（12 月 18 日）和 AiopAmo-1.5 beta（12 月 22 日），其他全部进 backlog。白板角落她写了六个字「把开了头的做完」，有人问这句是口号嘛，她「是军令状。今年开的头，今年收完，不留到明年变成债」。散会把白板拍照存进项目文件夹，标题「2026 收官」。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "收关的紧迫",
+     "干净的痛快"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「把开了头的做完」——不是口号，是军令状。今年开的头今年收完，不留到明年变成债：公司跟我一样，怕的不是慢，是债。"
+   },
+   "sensory": {
+    "visual": "白板角落那六个字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-075",
+    "BIO-EVT-LIFE-092"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-111",
+   "title": "她让婆婆做腊肉糍粑寄两半：一半金华阿墨，一半佛山爸妈，快递「您乡音好重」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-22",
+    "end": null
+   },
+   "place_label": "大顶组（沈家木房）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004",
+    "BIO-PER-EXIST-002",
+    "BIO-PER-FAM-001",
+    "BIO-PER-FAM-002"
+   ],
+   "summary": "天冷了婆婆做腊肉打糍粑，她各包一半：金华的阿墨、佛山的爸妈；寄件时快递小哥笑「您乡音好重」，她笑回「老家味重」。",
+   "details": "婆婆秋天做了腊肉、打了糍粑，她各包了两份：金华阿墨一份、佛山爸妈一份。寄件的时候她讲了德江话跟快递小哥讲地址，小哥笑「您乡音好重」。她笑「老家味重，包严实点」。阿墨收到视频拆：腊肉切了蒸，糍粑油煎，他「安逸」。爸妈那边妈妈电话「腊肉收到，佛山水冷，正好」。她把这个安排记进「明年计划」：过年她寄，不如过年她回去做。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "分食的暖",
+     "乡音的自在"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「您乡音好重」——我笑「老家味重」。腊肉糍粑分两半，金华一半佛山一半：这个家的味道就是这样分的，分得越开，越要分得到。明年过年我不寄了，我回去做。"
+   },
+   "sensory": {
+    "smell": "腊肉的烟熏味",
+    "sound": "快递小哥的德江话口音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-032",
+    "BIO-EVT-LIFE-099"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-112",
+   "title": "读不舍手 2.2 内测评审：夜间模式过关，她定了 12 月 18 日档期，自己试用一周写了二千反馈",
+   "domain": "life_history.product",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-23",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "2.2 内测评审：自定义夜间模式过关；她定了 12 月 18 日上线档期，并公布自己试用一周写的二千反馈「自己先恰，才晓得咸淡」。",
+   "details": "2.2 内测评审会上她公布自己试用一周写的反馈：二千来字，从夜间模式色温到振假名渲染全写了。团队「沈总你自己用了？」她「自己先恰，才晓得咸淡」。评审拍板 12 月 18 日上线档期，她的二千反馈被拆成十四条改进项，十四条里她自己认领了六条——「总裁认领六条，我们认领八条」，产品负责人笑讲。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "亲测的底气",
+     "平等的乐"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「自己先恰，才晓得咸淡」——二千反馈我自己写的，十四条我认领六条。总裁认领六条这个乐子好：团队看见总裁也写反馈，他们写的时候就不糊弄；我写的时候，也不糊弄。"
+   },
+   "sensory": {
+    "visual": "反馈文档她认领的六条"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-092",
+    "BIO-EVT-LIFE-041"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-113",
+   "title": "她鼠标手犯了买护腕：阿墨视频教她他自己那套腕伸展操「一天三次，做了十年」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-24",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她长期鼠标加键盘，右手腕酸；买了护腕，阿墨视频教她他自己那套腕伸展操「一天三次，我做了十年」；她做得夸张，他「你做得不对」，她「你是专家」。",
+   "details": "她右手腕酸了一个礼拜（长期鼠标加打字），买了护腕戴上。阿墨视频看见「你鼠标手了？」，教她他自己那套腕伸展操——他右手两指打字，这套操他做了十年「一天三次，我做了十年，手指头到现在还听话」。她跟着做，做得夸张，他镜头前纠正「你那个是甩面」。她「你是专家，你做了十年」。她定了闹钟一天三次，护腕放在键盘边上。",
+   "salience": 0.64,
+   "importance": 60,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被十年经验罩住的安",
+     "笑"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「一天三次，我做了十年，手指头到现在还听话」——这句话是他十年跟手交手的战果。我做得像甩面，他纠正，我「你是专家」：专家的话要听，闹钟我定了，一天三次，一次都不少。"
+   },
+   "sensory": {
+    "touch": "护腕贴上腕骨的凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-001",
+    "BIO-EVT-LIFE-102"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-114",
+   "title": "她听出他声音哑：线上买药送到他出租屋，备注「醒来恰」；他自己那晚熬到两点",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-26",
+    "end": null
+   },
+   "place_label": "浙江金华（收货）／德江",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "视频里她听出他声音哑（他重感冒请假那两天），线上买了药和热度贴送到他出租屋，备注「醒来恰」；他那边其实熬到两点改代码。",
+   "details": "他重感冒请假那两天，视频里她听出他声音哑。她线上买了药（感冒灵、热度贴、喉糖）送到他出租屋，订单备注「醒来恰」。他收到拍照给她「要得」。她视频查岗「恰药了没」，他「恰了」。后来她从他堂弟那里才晓得：他那边感冒加失眠，有时候熬到两点——药她送了，夜她管不到，只在订单备注里多写了一句「莫熬」。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "管不到的无奈",
+     "备注里的心意"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "订单备注我写了两段：「醒来恰」是命令，「莫熬」是求他。药我送得到，夜我管不到——两地这个东西，就这些备注能替我站在他床边。"
+   },
+   "sensory": {
+    "visual": "订单备注那两段字"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-130"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-115",
+   "title": "「每晚十点视频」第一次执行：他刚下班眼都是红的，她说「明天都十二点前睡」，又聊出过年计划",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-27",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "「每晚十点视频」第一次执行，他刚下班眼都是红的；她说「明天都十二点前睡」，两人聊出过年计划：带公去铜仁 checkup，条件允许一家人克暖和地方过年。",
+   "details": "十点视频第一次正式执行，他刚下班，眼都是红的（连上七天班）。她「明天都十二点前睡」。他「要得」。聊着聊着聊出过年计划：他说「过年我回来，不克金华了」。她接「回来带公克铜仁 checkup，条件允许，一家人克暖和地方过年」。他「要得，把婆婆也带起」。她把这个计划记进「明年计划」，记完念给他听一遍，他「要得，念了」。",
+   "salience": 0.82,
+   "importance": 78,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "心疼",
+     "把年聊定下来的踏实"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「过年我回来，不克金华了」——这句他讲得像讲天气一样平，我心头炸了烟花，脸上「要得」。checkup、暖和地方、一家人：计划念给他听，他「要得，念了」：我们之间的年，就是这样一句一句念定的。"
+   },
+   "sensory": {
+    "visual": "视频里他红的眼"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-137",
+    "BIO-EVT-LIFE-087"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-116",
+   "title": "十一月复盘：收入环比 +8%，她拍板十二月模型算力预算加一成，财务「您攒过年钱嗦」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-28",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "十一月复盘：收入环比 +8%；她拍板十二月模型算力预算加一成，财务小声「您攒过年钱嗦」，她「1.5 beta 要冲，钱要花在刀刃上」。",
+   "details": "十一月复盘她念数：收入环比 +8%，2.2 内测反馈正面。拍板：十二月模型算力预算加一成——1.5 beta 要冲档期。财务小声「您攒过年钱嗦？」，她「不是攒，是花。1.5 beta 要冲，钱要花在刀刃上；过年钱公司出，你们也有一份，奖金池年底开」。财务把这条记进纪要的时候手都快了。",
+   "salience": 0.66,
+   "importance": 62,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "算得清的痛快"
+    ],
+    "intensity": 0.55
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「您攒过年钱嗦」——我「不是攒，是花」，后半句「你们也有一份」是真心话：奖金池年底开，公司出的钱里，干活的人先分。财务记纪要手都快了，这个细节我记到今天。"
+   },
+   "sensory": {
+    "visual": "纪要上她批的加一成"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-052",
+    "BIO-EVT-LIFE-094"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-117",
+   "title": "婆婆视频开酸鲊肉坛子「给你留一节」，她「过年回来恰」，婆婆「过年打糍粑等你」",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-29",
+    "end": null
+   },
+   "place_label": "大顶组（沈家木房）／德江",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "视频里婆婆开酸鲊肉坛子给她看「给你留一节」；她「过年回来恰」，婆婆「过年打糍粑等你，打你八岁那年那么大的」。",
+   "details": "视频里婆婆把酸鲊肉坛子开给她看：米粉辣椒面裹的肉封在坛里，婆婆捞了一节「给你留一节，过年回来蒸」。她「婆婆，过年我回来恰，糍粑也要恰」。婆婆「打糍粑等你，打你八岁那年那么大的」。她「要得」。挂了视频她把坛子那帧截图存了——那个坛子在灶房，她闭到眼睛都晓得摆在哪块。",
+   "salience": 0.75,
+   "importance": 70,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被坛子记挂的暖",
+     "年味未到的 anticipation"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「打你八岁那年那么大的」——婆婆的记性专挑这种地方记。酸鲊肉坛子那帧我截图存了：坛子在灶房哪块、肉封在哪层，我闭到眼睛都晓得。年这个东西，是坛子里封着的，就等人回去开。"
+   },
+   "sensory": {
+    "smell": "视频里仿佛飘出的酸香"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-FOOD-011",
+    "BIO-HOL-001"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-118",
+   "title": "夜电话听见公咳嗽：公「老毛病，莫惊动」，她「周末克 checkup」，她心里不踏实定了提醒",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-11-30",
+    "end": null
+   },
+   "place_label": "大顶组（电话）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003"
+   ],
+   "summary": "夜里她给公打电话，听见公咳了几声；公「老毛病，莫惊动」，她「周末我克 checkup」，公「莫浪费钱」；她挂了电话心里不踏实，给自己定了「周末必打」的提醒。",
+   "details": "夜里她给公打电话，电话那头公咳了几声，咳得沉。她「公，你啷个了」。公「老毛病，莫惊动」。她「周末我带你克 checkup」。公「莫浪费钱，我硬是得很」。她「号我挂到了」。挂了电话她心里不踏实——公的咳跟秋天的咳不一样。她给自己定了个提醒：「周末必打公电话」。这个提醒后来救了她：她晓得，那阵子的「不踏实」不是多心。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "不踏实",
+     "预感中的沉"
+    ],
+    "intensity": 0.75
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「老毛病，莫惊动」——公 always 这样讲。我挂了电话定的那个提醒「周末必打」，后来证明我的不踏实不是多心：家里人的「莫惊动」，有时候就是要惊动的。那个提醒我至今没删。"
+   },
+   "sensory": {
+    "sound": "电话里那几声沉咳"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-073",
+    "BIO-EVT-LIFE-079"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-119",
+   "title": "十二月经营会：她定 2.2 于 12 月 18 日、1.5 beta 于 12 月 22 日，「年底开两个复盘：一个给产品，一个给我们」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-01",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "十二月经营会她定了两个档期：读不舍手 2.2 于 12 月 18 日、AiopAmo-1.5 beta 于 12 月 22 日；她提出「年底开两个复盘：一个给产品，一个给我们」。",
+   "details": "经营会她定了两个档期：2.2 于 12 月 18 日、1.5 beta 于 12 月 22 日，中间留六天缓冲。然后她讲了年底安排「开两个复盘：一个给产品，一个给我们——产品复盘看数据，我们复盘看人」。团队「沈总，复盘还分给产品给人？」她「分。产品复盘是事，我们复盘是人：这一年谁熬了、谁成长了、谁该休息，都要摆上桌」。这条写进了年底议程。",
+   "salience": 0.7,
+   "importance": 66,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "收关的条理",
+     "对人的上心"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「产品复盘是事，我们复盘是人」——公司跟我一样，事要收好，人要安顿。谁熬了、谁成长了、谁该休息：这条摆上桌，公司才不是一部机器，是三十个人加一个我。"
+   },
+   "sensory": {
+    "visual": "年底议程上她加的那两行"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-110"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-120",
+   "title": "她列了年底书单十本：第一本是跟阿墨共读的那本《小王子》",
+   "domain": "life_history.interest",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-01",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她列了年底书单十本：给公司的评测参考、给自己的认知书、给心蕊的科普；第一本是跟阿墨共读计划里的那本《小王子》，她标注「明年读完」。",
+   "details": "书单她列了十本，分三类：评测参考三本（长期记忆、阅读障碍、儿童认知）、自己两本、给心蕊和读书角的五本。第一本她单独标了：跟阿墨共读计划里的那本《小王子》——「明年读完，读给阿墨听中文版，他听日文版」。列完她把书单拍照发阿墨「你的那本在这」。他「要得，明年读」。",
+   "salience": 0.6,
+   "importance": 55,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安排的井井",
+     "共读的期待"
+    ],
+    "intensity": 0.5
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "十本书分三类，第一本单独标出来：《小王子》，明年读完，读给阿墨听。共读这个东西是我续上的，续上就要续到底——明年这个时候，我们共读计划满一年。"
+   },
+   "sensory": {
+    "visual": "书单第一本被她单独框出来"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-031"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-121",
+   "title": "AiopAmo-1.5 beta 评审：她定了五千种子用户，beta 协议加一句「你的批注永不用于训练」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-02",
+    "end": null
+   },
+   "place_label": "德江（老屋，视频评审）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "1.5 beta 评审她定了五千种子用户（读不舍手重度用户加读书角老师优先）；beta 协议她亲笔加一句「你的批注，永不用于训练」。",
+   "details": "beta 评审她定了种子用户结构：五千名额，读不舍手重度用户和「乡村读书角」老师优先——「老师用的东西，娃儿才信」。beta 协议她逐条看，在数据条款后亲笔加了一句「你的批注，永不用于训练」，法务「这句跟白皮书重复了」，她「重复就重复，用户看协议就看这一句」。协议定稿那天她把 beta 时间表发全员：12 月 22 日上线。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "守诺的执拗"
+    ],
+    "intensity": 0.6
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「重复就重复，用户看协议就看这一句」——法务讲得对，白皮书里有了；但用户不会读白皮书，只会读协议那一行。这一行我亲笔写的：你的批注，永不用于训练。"
+   },
+   "sensory": {
+    "visual": "协议数据条款后她加的那句"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-062",
+    "BIO-EVT-LIFE-053"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-122",
+   "title": "她觉出他压抑：视频里没多讲，给她念了一页书，他听着睡着了，她挂了电话在日记写「今天给他念书念睡着了」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-02",
+    "end": null
+   },
+   "place_label": "德江（老屋）／浙江金华（视频）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "视频里她觉出他压抑（他那天讲「感到压抑」），没追问，翻开书给他念了一页；他听着睡着，她看了他十分钟睡颜才挂，日记写「今天给他念书念睡着了」。",
+   "details": "那天视频他话少，末了讲「有点压抑」。她没追问「压抑啥子」，晓得追问他更闷。她翻开共读的那本书，念了一页，声音放低。念着念着他呼吸沉了——睡着了。她没挂，看了他十分钟睡颜，轻轻挂了。当晚日记：「今天给他念书念睡着了。压抑这个东西，他讲不出来，我念一页给他，他肯睡，就是好了一哈。」",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "安静的疼",
+     "念书念到睡着的暖"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「有点压抑」三个字他讲得像讲天气。我没追问——追问要他解释，解释要力气，他那天没力气了。念一页书，他肯睡，就是好了一哈：共读续上的时候我没想到，有一天它用来哄他睡觉。"
+   },
+   "sensory": {
+    "sound": "他自己都未察觉的均匀的呼吸声"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-031",
+    "BIO-EVT-MO-132"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-123",
+   "title": "公咳得她心不安：她托幺婶盯老屋，夜里再打给公，公「得空就克」，她信了——后来她后悔信了",
+   "domain": "life_history.family",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-03",
+    "end": null
+   },
+   "place_label": "大顶组（电话）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-020"
+   ],
+   "summary": "公的咳她放心不下，托幺婶罗小敏顺路盯老屋；夜里再打给公，公「得好些了，你莫担心，得空就克」，她信了——四天以后公进监护室，她后悔信了那句「得空就克」。",
+   "details": "公的咳她放心不下，打电话托在县城的幺婶罗小敏「婶，你顺路上大顶组看我公婆婆，帮我看看公的状态」。幺婶「要得」。夜里她又打给公，公声音听着还行「得好些了，你莫担心，得空就克」。她「公，你莫硬撑，不舒服马上克医院」。公「要得，莫念」。她挂了，心里松了一哈——四天以后公进监护室，她想起那句「得空就克」，后悔：她该当天就克，不该等自己「得空」。",
+   "salience": 0.9,
+   "importance": 85,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "后怕",
+     "悔",
+     "「该当天就克」的痛"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「得空就克」——我信了。四天以后公进监护室，我坐在走廊塑料椅上，反复想这句：我该当天就克的。「得空」这两个字，是我那天讲过最错的话：家里人的病，没有得空不得空。"
+   },
+   "sensory": {
+    "sound": "幺婶在那头应「要得」的声音"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-118",
+    "BIO-EVT-CAR-073"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-124",
+   "title": "公进监护室当天她做的决定：请夜班护工 180 一天、托堂姐办手续、走廊改文档",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-04",
+    "end": null
+   },
+   "place_label": "德江县人民医院",
+   "place_id": "BIO-PLC-084",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-048"
+   ],
+   "summary": "公忽然喘不上气进监护室，她从视频会退出来开车赶医院；当天她做了三个决定：请夜班护工 180 一天、托堂姐刘欢欢帮办住院手续、夜里在走廊改文档。",
+   "details": "那天她从公司视频会里退出来，开车往县医院赶，路上闯了一个黄灯。到院的时候公已经插上管子，医生说先观察。她当天做了三个决定：一、请夜班护工，180 一天，先请一个月；二、托堂姐刘欢欢（县医院护士）帮办住院手续和跟医生沟通；三、夜里公睡了，她在走廊塑料椅上打开电脑改文档——「走廊的灯是白的，我坐在塑料椅上，手一直抖，文档改了两页，字是抖的」。",
+   "salience": 0.92,
+   "importance": 88,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "害怕",
+     "强撑",
+     "当机立断的稳"
+    ],
+    "intensity": 0.9
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "三个决定是我在走廊里定的：护工、堂姐、文档。手是抖的，决定没抖——家里出事的时候，乱是最大的敌人。文档改了两页，字是抖的，我没撕，抖就抖，改完就是改完。"
+   },
+   "sensory": {
+    "smell": "消毒水味",
+    "sound": "监护仪规律的滴滴声",
+    "visual": "走廊白灯下她抖着改的文档"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-073",
+    "BIO-EVT-LIFE-123"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-125",
+   "title": "走廊那通电话：他在金华那头哭了，她「公得好转的，你管好你自己身体」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-04",
+    "end": null
+   },
+   "place_label": "德江县人民医院（走廊）／浙江金华（电话）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "她在走廊给金华的他打电话，他那头声音带了哭腔；她「公得好转的，你管好你自己身体，过年回来」，他「要得，你莫哭」，她「我才没哭」。",
+   "details": "他在金华请不了假（单位忙），电话里声音带了哭腔「公啷个了」。她把监护室外的情况拣能讲的讲：插上管子、先观察、护工请了、堂姐在办手续。「公得好转的，你管好你自己身体，过年回来。」他「要得，你莫哭」。她「我才没哭」。挂了电话她靠在走廊墙上缓了一下——哭是没哭，就是那一下，想把自己缩成八岁，缩到婆婆背得到地方。",
+   "salience": 0.9,
+   "importance": 86,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "强撑",
+     "想缩小的委屈"
+    ],
+    "intensity": 0.85
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你莫哭」「我才没哭」——我们俩这句对话十年了，一个哭一个嘴硬，配得刚好。挂了电话我靠墙缓那一下，想缩成八岁缩到婆婆背得到地方：八岁的天塌下来，是婆婆的背扛的；现在的天，是我自己扛，扛的时候也会想缩小。"
+   },
+   "sensory": {
+    "touch": "走廊墙的凉"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-073",
+    "BIO-EVT-LIFE-124"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-126",
+   "title": "公好转：她买了家用血压计寄到医院，视频教婆婆量血压，婆婆「你钱多得没处恰」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-05",
+    "end": null
+   },
+   "place_label": "德江县人民医院",
+   "place_id": "BIO-PLC-084",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "公好转能坐起来了；她买了家用血压计寄到医院，视频教婆婆量血压；婆婆「你钱多得没处恰」，她傲娇「就是没处恰才买」。",
+   "details": "公好转了，能坐起来喝粥了。她买了个家用血压计寄到医院，视频教婆婆量：绑带松紧、袖带位置、读数记哪。婆婆嘴上「你钱多得没处恰」。她傲娇「就是没处恰才买，你恰饱我心头才踏实」。她给婆婆做了张「血压记录纸」：每天早中晚三次，记在纸上，她每晚视频对数。公在边上「要得，记」。",
+   "salience": 0.78,
+   "importance": 74,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "公好转的松",
+     "教婆婆的耐心"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「你钱多得没处恰」「就是没处恰才买」——我们俩这个对话，跟跟公讲「退不掉了」是一个路数：对老人，话要讲到他们肯收的那个角度。血压记录纸我做了三张，公记得比我还认真。"
+   },
+   "sensory": {
+    "visual": "血压记录纸上公的笔迹"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-087",
+    "BIO-EVT-CAR-073"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-127",
+   "title": "她办了公的医保备案和报销材料，付护工首周工资 1260，转婆婆五千菜钱",
+   "domain": "life_history.daily_life",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-05",
+    "end": null
+   },
+   "place_label": "德江县人民医院",
+   "place_id": "BIO-PLC-084",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "她跑医院窗口办了医保备案和报销材料清单；付护工首周工资 1260 元，又转婆婆五千「菜钱」，婆婆「你钱多得」，她「公的药钱我出，菜钱你出」。",
+   "details": "她在医院窗口办了医保备案，要了报销材料清单（发票、清单、诊断证明、身份证复印件），一样一样列在纸上。护工首周工资 1260 她当场结清。又转婆婆五千「菜钱」，婆婆「你钱多得」。她「公的药钱我出，菜钱你出，各出各的，莫推」。婆婆收了，第二天她把五千变成了一兜子菜：瘦肉、豆腐、鸡蛋、公爱吃的酸鲊肉。",
+   "salience": 0.72,
+   "importance": 68,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "当家的细",
+     "各出各的踏实"
+    ],
+    "intensity": 0.65
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「公的药钱我出，菜钱你出，各出各的」——这个家钱要分明白，心才不分明白。报销清单我列在纸上一样一样打勾：医院的规矩是死的，我把它变成我的清单，打勾的时候心头有数。"
+   },
+   "sensory": {
+    "visual": "报销材料清单上她打的勾"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-LIFE-124"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-128",
+   "title": "深夜电话挂了以后，她翻开日记写「明年计划」：带公 checkup、过年回德江、克金华看他、共读十二本书",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-05",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "深夜那通电话（他说「做完了明年就一直陪你」）挂了以后，她翻开日记写「明年计划」四行：带公 checkup、过年回德江、克金华看他一次、共读十二本书。",
+   "details": "深夜那通电话他讲「做完了明年就一直陪你」，她「要得」。挂了电话她没睡，翻开日记本写「明年计划」，写了四行：一、带公 checkup（上半年）；二、过年回德江，人齐；三、克金华看他一次（他生日前后）；四、共读十二本书，一本一本念。写完她把日记本合上，压回糖纸那一层，给自己定了闹钟：明早七点半喊他起床——他昨天讲的「我七点半起床哦」。",
+   "salience": 0.88,
+   "importance": 84,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "把日子定下来的笃定",
+     "期待"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "四行计划我写完看了一眼，没改：checkup、人齐、金华、十二本书。他讲「明年就一直陪你」，我讲「要得」——我们俩的明年，就是这样一行一行写出来的。闹钟定七点半：他讲的「我七点半起床哦」，我记到了。"
+   },
+   "sensory": {
+    "visual": "日记本上四行字和压着的糖纸"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-074",
+    "BIO-EVT-MO-134",
+    "BIO-EVT-MO-135"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-129",
+   "title": "清晨她去医院陪公：保温桶装了小米粥，婆婆「要是没把你公送来，今天就不好整了」",
+   "domain": "life_history.health",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-06",
+    "end": null
+   },
+   "place_label": "德江县人民医院",
+   "place_id": "BIO-PLC-084",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-FAM-003",
+    "BIO-PER-FAM-004"
+   ],
+   "summary": "清晨她带保温桶的小米粥去医院陪公；公能靠着坐一会，婆婆「要是没把你公送来，今天就不好整了」，她「医生讲的，要早查」。",
+   "details": "清晨她带保温桶装的小米粥去医院（食堂的淡，公恰不惯）。公能靠着坐一会，喝小半碗粥。婆婆在边上「要是没把你公送来，今天就不好整了」——意思是那天要不是她赶回来，公拖成啥样不晓得。她「婆婆，医生讲的，要早查。公自己不肯查，我们替他自己查」。公在边上「要得，要得」，像个被点名的娃儿。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "公好转的踏实",
+     "后怕的余温"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我们替他自己查」——公自己不肯查，我们替他自己查：老人的「莫担心」和「老毛病」，要翻译成「要早查」讲给他们听。小米粥是我清晨熬的，保温桶装的，公喝小半碗，够。"
+   },
+   "sensory": {
+    "smell": "小米粥的热气",
+    "touch": "保温桶的烫"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-075",
+    "BIO-EVT-LIFE-118"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-130",
+   "title": "七点半她按约打过去：他第一声就接，「我没睡着，就等这通电话」，她「晚上十点视频」",
+   "domain": "life_history.relationship",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-06",
+    "end": null
+   },
+   "place_label": "德江／浙江金华（电话）",
+   "participants": [
+    "BIO-PER-EXIST-001",
+    "BIO-PER-EXIST-002"
+   ],
+   "summary": "七点半她按约打电话过去，他第一声就接，声音还困「我没睡着，就等这通电话」；她讲了十分钟医院的事，约「晚上十点视频」，他「要得」。",
+   "details": "七点半她按约打过去，响了一声他就接了，声音还困「我没睡着，就等这通电话」。她讲了十分钟：公的好转、护工、堂姐帮忙、血压记录纸。他「要得，你莫克医院了，你也要恰饭」。她「要得，晚上十点视频」。他「要得」。挂了电话她把手机在桌上放了一下——「就等这通电话」，这五个字她听到晚上都还记得。",
+   "salience": 0.85,
+   "importance": 80,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "被等待的暖",
+     "两地里的定"
+    ],
+    "intensity": 0.8
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「我没睡着，就等这通电话」——这五个字我听到晚上都还记得。七点半这个约定是他昨天讲的「我七点半起床哦」，我按约打了：约定这个东西，两地里最怕一方忘了，我不敢忘。"
+   },
+   "sensory": {
+    "sound": "响一声就接的那一下"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-MO-135",
+    "BIO-EVT-LIFE-128"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  },
+  {
+   "event_id": "BIO-EVT-LIFE-131",
+   "title": "她定了 2.2 的 12 月 18 日档期和年底复盘 12 月 30 日：「今年没做很多事，但每件都做穿了」",
+   "domain": "life_history.company",
+   "life_stage": "EARLY_ADULT",
+   "time": {
+    "precision": "DAY",
+    "start": "2026-12-06",
+    "end": null
+   },
+   "place_label": "德江（老屋）",
+   "place_id": "BIO-PLC-001",
+   "participants": [
+    "BIO-PER-EXIST-001"
+   ],
+   "summary": "她定了读不舍手 2.2 的 12 月 18 日档期和年底复盘 12 月 30 日；给团队留言「今年没做很多事，但每件都做穿了」，对应她定的「做少做透」。",
+   "details": "年底冲刺那天她定了两个日子：2.2 于 12 月 18 日上线，年底复盘于 12 月 30 日。给团队全员群留了话：「今年没做很多事，但每件都做穿了——2.2、1.5 beta、读书角，三件事收完，我们就过年。」这条话跟她四月定的「做少做透」对上了。团队回了一串表情，她没回，把手机反扣在桌上，去了医院——年底冲刺名单最上面那行是「陪爷爷复查」，第二行才是公司。",
+   "salience": 0.75,
+   "importance": 72,
+   "clarity": "CLEAR",
+   "emotional_context": {
+    "emotions": [
+     "收关的清楚",
+     "什么重要的自知"
+    ],
+    "intensity": 0.7
+   },
+   "first_person": {
+    "status": "PRESENT",
+    "text": "「今年没做很多事，但每件都做穿了」——「做少做透」是我四月定的，年底对上了，对上的感觉比多做了三倍好。冲刺名单最上面那行「陪爷爷复查」，我写完看了一眼，没改：公司的事重要，陪爷爷更重要，这个次序我今年没排错过。"
+   },
+   "sensory": {
+    "visual": "全员群那条留言"
+   },
+   "knowledge_holder": "SUBJECT",
+   "related_event_ids": [
+    "BIO-EVT-CAR-075",
+    "BIO-EVT-LIFE-103",
+    "BIO-EVT-LIFE-110"
+   ],
+   "reality_mode": "FICTIONAL_CANON",
+   "source": "user_authorized_generation"
+  }
+ ]
+}

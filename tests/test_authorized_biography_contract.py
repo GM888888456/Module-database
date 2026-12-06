@@ -64,8 +64,8 @@ def test_volume_meets_human_memory_targets(bundle):
     # 目标：人类记忆式密度，而不是少量摘要记录
     assert 80 <= len(bundle["people"]) <= 160
     assert len(bundle["places"]) >= 70
-    assert 300 <= len(bundle["events"]) <= 800
-    assert 220 <= len(bundle["memories"]) <= 700
+    assert 300 <= len(bundle["events"]) <= 2000
+    assert 220 <= len(bundle["memories"]) <= 1000
     assert len(bundle["edges"]) >= 200
     assert len(bundle["facts"]) >= 150
     assert len(bundle["documents"]) >= 10
