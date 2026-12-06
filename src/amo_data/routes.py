@@ -23,6 +23,18 @@ router = APIRouter(prefix="/v1", tags=["cognitive-data"])
 
 _zh_jieba = None
 
+# High-frequency function words that dilute OR recall/ranking. Dropping them lets
+# distinctive content tokens (医院/爷爷/学校/读不舍手) drive ts_rank. Content
+# nouns/verbs and place/person names are NOT here, so distinctiveness is kept.
+_ZH_STOPWORDS = frozenset(
+    """的 了 着 过 吗 呢 吧 啊 呀 哦 嗯 啦 呗 嘛 哈 哟 咯 喽 是 在 有 和 就 都 也 还 又
+    很 太 最 更 把 被 给 向 对 跟 们 个 之 其 此 该 让 使 为 上 下 前 后 里 外 中 之间
+    我 你 他 她 它 我们 你们 他们 她们 咱 咱们 俺 您 谁 啥
+    什么 哪里 哪 哪儿 怎么 怎样 怎么样 多少 几 哪个 哪些 何时 几时
+    今天 明天 昨天 现在 最近 时候 时间 天 年 月 日 号 点 钟 早上 上午 中午 下午 晚上
+    去 来 做 吃 看 说 想 知道 要 会 能 可以 这个 那个 这些 那些 这样 那样 这么 那么 一个 一些""".split()
+)
+
 
 def _zh_tokens(text: str) -> str:
     """Jieba-segment text into space-separated tokens so Chinese FTS matches.
@@ -30,7 +42,8 @@ def _zh_tokens(text: str) -> str:
     The default ``simple`` tsvector tokenizer keeps a contiguous CJK run as one
     token, so a multi-word Chinese query (AND of tokens) misses. Segmenting both
     the stored documents (``search_vector_zh``) and the query with Jieba makes
-    natural Chinese retrieval work. Lazy import + cache avoids startup cost.
+    natural Chinese retrieval work. Function-word stopwords are dropped so
+    distinctive tokens drive recall/ranking. Lazy import + cache avoids startup.
     """
     global _zh_jieba
     if _zh_jieba is None:
@@ -46,7 +59,10 @@ def _zh_tokens(text: str) -> str:
         t for t in tokens
         if t.strip() and any("\u4e00" <= ch <= "\u9fff" or ch.isalnum() for ch in t)
     ]
-    return " ".join(meaningful)
+    distinctive = [t for t in meaningful if t not in _ZH_STOPWORDS]
+    # Never return empty when there were meaningful tokens: fall back to the
+    # unfiltered list so an all-stopword query still searches for something.
+    return " ".join(distinctive or meaningful)
 
 
 @router.post("/context/retrieve", response_model=ContextRetrieveResponse)
