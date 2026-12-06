@@ -75,7 +75,7 @@ def test_workplan_records_canonical_fact_mapping_and_evidence_intake_completion(
     assert inventory["canonical_context_source_links"] == 3
     assert inventory["canonical_context_acquisitions"] == 3
     assert inventory["total_bootstrapped_memory_acquisitions"] == 33
-    assert plan["database_validation"]["migration_count"] == 53
+    assert plan["database_validation"]["migration_count"] == 56
     assert plan["database_validation"]["validated"]["permissioned_evidence_intake_api"] is True
     assert plan["database_validation"]["validated"]["fresh_database_001_051_idempotent"] is True
     assert plan["database_validation"]["validated"]["full_suite_with_postgres_integration"] is True

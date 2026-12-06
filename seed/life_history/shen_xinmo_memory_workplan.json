@@ -989,8 +989,8 @@
  "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。",
  "database_validation": {
   "branch": "mainline/db-2026-12-05",
-  "latest_migration": "053_chinese_fts_search.sql",
-  "migration_count": 53,
+  "latest_migration": "056_persona_emotion_state.sql",
+  "migration_count": 56,
   "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
   "postgres_version": 16,
   "database_image": "pgvector/pgvector:pg16",

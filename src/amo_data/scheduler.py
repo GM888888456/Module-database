@@ -5,9 +5,15 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from dateutil.rrule import rrulestr
 
+from amo_data import memory_observability
 from amo_data.config import get_settings
 from amo_data.db import database
 from amo_data.jobs import enqueue_job
+from amo_data.memory_instrumentation import (
+    maybe_persist_snapshot,
+    record_scheduler_boot,
+    refresh_pipeline_metrics,
+)
 
 
 def _parse_datetime(value: str, zone: ZoneInfo) -> datetime:
@@ -178,7 +184,32 @@ async def enqueue_due_schedules(batch_size: int = 50) -> int:
 
 
 async def run_scheduler() -> None:
+    """调度主循环（Agent 7 接入 observability，§6）。
+
+    - 每轮打心跳 + 记录 enqueue 延迟/成功失败结局；
+    - 每轮只读刷新管线指标（队列深度/死信/失败率/索引新鲜度/召回延迟），
+      并按最小间隔把快照持久化到 audit_events；
+    - 单轮异常不再击穿进程（原行为：异常上抛→容器重启→内存指标全丢）；
+      改为记录失败结局后下一轮重试，health() 可持续反映故障。
+    """
     settings = get_settings()
+    record_scheduler_boot()
     while True:
-        await enqueue_due_schedules()
+        memory_observability.heartbeat()
+        try:
+            with memory_observability.observe("scheduler.enqueue_due_schedules"):
+                await enqueue_due_schedules()
+        except Exception:
+            # observe 已记录失败结局；调度循环存活，下一轮重试。
+            await asyncio.sleep(settings.scheduler_poll_seconds)
+            continue
+        try:
+            async with database.connection() as conn:
+                await refresh_pipeline_metrics(conn)
+                await maybe_persist_snapshot(conn)
+        except Exception:
+            # 观测刷新失败不得影响调度主循环。
+            memory_observability.record_metric(
+                "scheduler.observability_refresh_errors", kind="counter"
+            )
         await asyncio.sleep(settings.scheduler_poll_seconds)
