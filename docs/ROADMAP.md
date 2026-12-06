@@ -290,3 +290,19 @@ framing: **1024 MB total**, base/foundation library targeting 100–300 MB.
 - [x] Loader writes causal links to `life_history_event_causality` and same-day `CONCURRENT_WITH` relations to `life_history_event_relations`; second run returns zero for every collection.
 - [ ] Load B12 into the production instance and verify retrieval of parallel-day, knowledge-channel and geography records (pending this change's deployment).
 - [ ] Wire the Terminal/AstrBot plugin to the retrieval → LLM → polished-answer loop (separate explicit step; see E3 readiness report).
+
+## P4.17 — Domain operation modules, operable web UI, polish gate, label hygiene (2026-12-06)
+
+The user asked for complete operational interfaces for banking / hospital / company, an
+operable web UI that keeps the existing docs styling, a strict anti-formulaic polish gate,
+clean labels, and an immutable-records-plus-correction-group model.
+
+- [x] Migration 052 domain operation modules: `financial_accounts` / `financial_transactions` (append-only ledger), `health_records` (append-only) / `medical_appointments` / `medications`, `company_units` / `company_records` (append-only), each with capacity, foundation and append-only triggers.
+- [x] Domain operation APIs: `/v1/finance` (accounts, transactions, balance), `/v1/health` (records, appointments, medications), `/v1/company` (units, records) with least-privilege scopes and machine-readable errors.
+- [x] `/v1/autonomy/state/{owner_entity_id}`: reads the persona state machine (open/blocked/paused threads, today's activity, recent transitions) for scheduled or event-driven autonomous turns.
+- [x] `/v1/memories/{id}/correction-group`: immutable original plus appended corrections (the comparison group) with effective verification and an active marker.
+- [x] `/ui` operable web console (neutral styling matching the FastAPI docs) and `/docs` Swagger organized by domain tags — existing style and colors unchanged.
+- [x] `polish_gate.py`: fail-closed anti-八股文 gate — assistant/customer-service/retrieval framing hard-blocked, formulaic structure blocked over threshold; reject and regenerate rather than send formulaic prose.
+- [x] `label_hygiene.py`: clean vocabulary + contradiction rules; `FICTIONAL_CANON` must not carry `CONFIRMED_BY_USER`/`OBSERVED`; idempotent `clean_database` (temporarily disables the mutability trigger); the biography loader cleans on load.
+- [x] Full suite: 533 tests pass on a disposable PostgreSQL 16 (migrations 001–052).
+- [ ] Deploy 052 + domain modules to production and run the one-time label cleaning (pending).

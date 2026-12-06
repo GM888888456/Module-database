@@ -15,6 +15,8 @@
   → LLM 以沈心沫自己的声音生成回答（遵循 KNOWLEDGE_LEARNING_PROTOCOL：事实/推断分离、
     保留不确定、不编造个人经历）
   → 润色（polish）：把回答整理成自然、符合人设、不夹带未证实事实的成品
+  → **八股文拦截门（polish gate）**：`check_polished_answer()` fail-closed 校验；
+    命中助手/客服/检索腔或模板化八股超阈值 → **打回重生成**，绝不发送八股文
   → 落库：把「润色后的成品」作为 append-only 记录写入数据库（见 §2）
   → 发送：把同一份润色文本发给用户
 ```
@@ -83,3 +85,47 @@
 
 运行时接入（插件侧编排、token 注入、网络拓扑）见 `amo/reports/E3_data_integration_readiness.md`，
 属于独立的显式步骤；本文档只定义数据平台的检索与润色回答落库契约。
+
+## 6. 八股文拦截门（polish gate）
+
+用户要求：**宁愿打回重生成，也不要发送八股文。** `src/amo_data/polish_gate.py` 提供
+fail-closed 校验 `check_polished_answer(text)`：
+
+- **硬拦截**（命中即打回）：助手/客服腔（「作为一个人工智能」「很高兴为您服务」「如果您还有其他问题」）、
+  检索腔（「根据检索到的信息」「结合上下文」）、AI 自指与元话语（「让我为您介绍」）。
+- **软性八股**（累计超阈值 `soft_threshold=3` 打回）：模板化起承转合（「首先…其次…最后」「一方面…另一方面」）、
+  模板结论（「综上所述」「总的来说」）、填充强调（「值得注意的是」「至关重要」）、生硬连接词堆叠。
+- **真人声音通过**：德江方言/口语（「要得嘛」「莫慌」）、具体感官细节、不完美表达。
+
+返回 `PolishGateResult(passed, violations, soft_total, regeneration_hint)`；`passed=False` 时编排器
+**打回重生成**，`regeneration_hint` 指明应避免的模式。门在落库与发送之前调用。
+
+## 7. 标签卫生（label hygiene）
+
+用户要求：**哪些标签清洗一定要干净。** 核心矛盾（实测生产库曾存在 1,939 条）：
+`reality_mode=FICTIONAL_CANON`（虚构）的记录被标 `verification=CONFIRMED_BY_USER`（用户确认为真实）——
+虚构不可能是「用户确认为真」的事实。
+
+`src/amo_data/label_hygiene.py`：
+
+- **干净词表** `VOCABULARY`：与数据库 CHECK 约束一致（reality_mode / verification / partition /
+  visibility / mutability / coverage_status / life_track / event_category / knowledge_holder / source_channel）。
+- **矛盾规则**：`FICTIONAL_CANON/FICTIONAL_PROPOSAL` 不得携带 `CONFIRMED_BY_USER/CONFIRMED_BY_ADMIN/OBSERVED`；
+  FOUNDATION 不得为 `PROPOSED/UNCONFIRMED`。
+- **清洗**：`clean_database()` 幂等把矛盾记录的 `verification` 改为 `UNCONFIRMED`（虚构的「用户授权」由
+  `reality_mode=FICTIONAL_CANON` 与审计事件承载，不由 verification 承载）；`USER_ASSERTED/REAL_WORLD_SOURCE`
+  保留 `CONFIRMED_BY_USER`。
+- **接线**：`bootstrap_authorized_biography` 在落库末尾自动清洗（`labels_cleaned` 计数）；
+  也可单独运行 `python -m amo_data.label_hygiene --clean`（或 `--dry-run` 先看数量）。
+
+## 8. 对照组（不可修改 + 追加修正）
+
+用户要求：**以前的事不可修改、只可读取；后续记载记录了就不可修改；需要改时在原文下面追加一个
+已修改的对照组，她自己思考。**
+
+- 核心认知记录（memory/timeline/fact）内容**只追加**：修订经 `/v1/memories/{id}/revisions` 追加新行并以
+  `supersedes_id` 链接原文，原文永不就地编辑。
+- `GET /v1/memories/{memory_id}/correction-group` 返回**对照组**：原文 + 其下所有追加修正，按 revision 排序，
+  每条带 `verification` 与 `effective_verification`（经 `record_verification_events` 计算），并标出 `active_id`
+  （最新被确认者）。LLM 据此「自己思考」：原文是什么、被改成了什么、哪个生效、为何。
+- 领域账本（交易/健康记录/公司记录）在数据库层只追加（触发器拒绝 UPDATE/DELETE），更正以补偿记录追加。

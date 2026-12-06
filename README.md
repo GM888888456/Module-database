@@ -47,6 +47,18 @@ The 0–25 life-history work plan B00–B11 is structurally complete: 81 immutab
 
 **B12 — deepening (2026-12-06).** Per the user's request to make the record more complete and human-like, the authorized dataset now adds 179 parallel-day events across 47 days (35 trade-off days, 75 causal links showing "did B instead of A → consequence → gain"), 101 knowledge items tagged by source channel (textbook / video / friend / self-taught / hearsay / official), 55 life skills, 30 communication patterns with Dejiang-dialect example lines, 37 food preferences, 21 interests and 35 geography records for places she has been to. The daily calendar was extended to 2026-12-31 (9,357 days) to align recent events; the monthly retrieval grid keeps its own 2026-12-01 cutoff. The retrieval → LLM → polish → persist → send loop and the polished-answer persistence convention are specified in `docs/RETRIEVAL_AND_POLISHED_ANSWER.md` (project capacity framing: 1024 MB total, base library 100–300 MB). The full suite passes 493 tests.
 
+**Domain operation modules and operable console (2026-12-06).** Migration 052 adds banking
+(`financial_accounts`, append-only `financial_transactions`), hospital (`health_records`
+append-only, `medical_appointments`, `medications`) and company (`company_units`,
+append-only `company_records`) operation tables, exposed as `/v1/finance`, `/v1/health` and
+`/v1/company` with least-privilege scopes. `/v1/autonomy/state/{owner}` reads the persona
+state machine for autonomous turns, and `/v1/memories/{id}/correction-group` returns the
+immutable original plus its appended corrections. A neutral `/ui` console indexes every
+module and deep-links into the existing `/docs` Swagger (organized by domain tags, style and
+colors unchanged). The polish step is gated by `polish_gate.py` (reject-and-regenerate rather
+than send formulaic prose), and `label_hygiene.py` keeps labels clean (fiction is never
+marked user-confirmed-real). The full suite passes 533 tests.
+
 The database now includes the 300 MB FOUNDATION / 700 MB GROWTH logical allocation, immutable period scaffold, audited coverage cells, append-only memory revisions and a scoped Growth-to-Foundation promotion path. The promotion SQL function is executable only by `amo_data_runtime`; user confirmation and API scopes are checked before promotion. The Python/API path is exercised by PostgreSQL integration tests.
 
 The biography is intentionally incomplete: specific relatives, classmates, teachers, close friends, first shared book, hobbies, food preferences, cooking, daily habits, exact school dates, university course/lab details, company milestones and wedding execution details still require source-backed recollection. The next major integration step is wiring Terminal's chat-to-memory curation and topic-routed retrieval to these APIs. The code checkpoint is developed and validated on a disposable PostgreSQL 16 database; the separate production instance at `/data/amo-data-platform` was upgraded to migration 051 and bootstrapped on 2026-12-05, and the B11 authorized-biography load is applied to production as part of the same reviewed procedure (image `amo-cognitive-data:main-f6004f0`, deployed commit `f6004f0`, `/health/ready` = `ready`, 43 OpenAPI paths; the 4 seed-confirmed coverage cells are persisted and the runtime role has no DELETE/TRUNCATE privilege); see deploy/README_DEPLOY.md and the deployment evidence recorded in the workplan. This README is not rollout approval: Terminal runtime integration and five-plugin rollout are still separate, explicit steps, and production changes must follow the reviewed deployment procedure.

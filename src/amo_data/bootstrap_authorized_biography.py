@@ -1081,6 +1081,7 @@ async def apply_bundle(conn: asyncpg.Connection, bundle: dict[str, Any]) -> dict
         "unknown_participants": 0, "unknown_fact_subjects": 0,
         "causal_links": 0, "concurrent_relations": 0, "dangling_causal_links": 0,
         "profile_facts": 0, "profile_documents": 0, "skipped_profiles": 0,
+        "labels_cleaned": 0,
     }
     entity_map: dict[str, UUID] = {}
     place_map: dict[str, UUID] = {}
@@ -1355,6 +1356,14 @@ async def apply_bundle(conn: asyncpg.Connection, bundle: dict[str, Any]) -> dict
         await _write_event_relations(
             conn, bundle["events"], event_map, owner_id=owner_id, counters=counters,
         )
+
+        # 9d) 标签清洗：虚构记录不得携带「用户/管理员确认为真实」或 OBSERVED 标签。
+        #     FICTIONAL_CANON/FICTIONAL_PROPOSAL 的 verification 统一为 UNCONFIRMED；
+        #     用户授权由 reality_mode 与审计事件承载，不由 verification 承载。
+        from amo_data.label_hygiene import clean_database
+
+        cleaned = await clean_database(conn)
+        counters["labels_cleaned"] = sum(cleaned.values())
 
         # 10) 覆盖账本（年龄带 × 轨迹）
         for (band, track), event_ids in sorted(coverage_events.items()):

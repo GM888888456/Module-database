@@ -559,3 +559,104 @@ async def revise_memory(
         id=row["id"], verification=request.verification, partition="GROWTH",
         created_at=row["recorded_at"],
     )
+
+
+@router.get("/memories/{memory_id}/correction-group")
+async def memory_correction_group(
+    memory_id: str,
+    principal: Annotated[Principal, Depends(require_scope("data:read"))],
+) -> dict:
+    """The original record plus every correction appended beneath it.
+
+    Records are immutable: a correction never edits the original in place; it is
+    appended as a new row linked through ``supersedes_id``. This returns the whole
+    comparison group ordered by revision, each member with its stored and effective
+    verification, so a reader (or the persona) can see the original and every
+    modification below it and reason about which version is active.
+    """
+    try:
+        mid = UUID(memory_id)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="invalid_memory_id")
+
+    async with database.connection() as conn:
+        exists = await conn.fetchval(
+            "SELECT EXISTS(SELECT 1 FROM memory_items WHERE id=$1 AND deleted_at IS NULL)",
+            mid,
+        )
+        if not exists:
+            raise HTTPException(status_code=404, detail="memory_not_found")
+
+        rows = await conn.fetch(
+            """
+            WITH RECURSIVE up AS (
+                SELECT id, revision, 0 AS depth
+                FROM memory_items WHERE id = $1::uuid
+              UNION ALL
+                SELECT m.id, m.revision, up.depth + 1
+                FROM memory_items m JOIN up ON m.id = up.supersedes_id
+            ),
+            down AS (
+                SELECT id, revision, 0 AS depth
+                FROM memory_items WHERE id = $1::uuid
+              UNION ALL
+                SELECT m.id, m.revision, down.depth + 1
+                FROM memory_items m JOIN down ON m.supersedes_id = down.id
+            ),
+            chain AS (
+                SELECT id FROM (
+                    SELECT id FROM up UNION SELECT id FROM down
+                ) x GROUP BY id
+            )
+            SELECT m.id, m.revision, m.supersedes_id, m.title, m.summary, m.content,
+                   m.verification, m.recorded_at, m.source_ref, m.domain,
+                   m.partition, m.clarity,
+                   COALESCE(v.new_status, m.verification) AS effective_verification
+            FROM memory_items m
+            JOIN chain c ON c.id = m.id
+            LEFT JOIN LATERAL (
+                SELECT new_status FROM record_verification_events
+                WHERE source_type = 'MEMORY' AND source_id = m.id
+                ORDER BY occurred_at DESC LIMIT 1
+            ) v ON true
+            WHERE m.deleted_at IS NULL
+            ORDER BY m.revision, m.recorded_at
+            """,
+            mid,
+        )
+
+    group = [
+        {
+            "id": str(row["id"]),
+            "revision": row["revision"],
+            "supersedes_id": str(row["supersedes_id"]) if row["supersedes_id"] else None,
+            "title": row["title"],
+            "summary": row["summary"],
+            "content": row["content"],
+            "verification": row["verification"],
+            "effective_verification": row["effective_verification"],
+            "source_ref": row["source_ref"],
+            "domain": row["domain"],
+            "partition": row["partition"],
+            "clarity": row["clarity"],
+            "recorded_at": row["recorded_at"].isoformat() if row["recorded_at"] else None,
+        }
+        for row in rows
+    ]
+    confirmed = [
+        item for item in group
+        if item["effective_verification"] in ("CONFIRMED_BY_USER", "CONFIRMED_BY_ADMIN")
+    ]
+    active_id = confirmed[-1]["id"] if confirmed else None
+    root_id = next(
+        (item["id"] for item in group if item["supersedes_id"] is None),
+        group[0]["id"] if group else None,
+    )
+    return {
+        "memory_id": str(mid),
+        "root_id": root_id,
+        "active_id": active_id,
+        "correction_count": max(0, len(group) - 1),
+        "immutable": True,
+        "group": group,
+    }
