@@ -213,6 +213,32 @@ def test_build_ingest_record_strips_null_bytes():
     assert rec.body == "正文含空字节结尾"
 
 
+def test_is_binary_content_detects_png_like_junk():
+    # 图片等二进制经 errors='replace' 解码 -> 高密度 U+FFFD（实测图标 ratio≥0.35）
+    png_like = "PNG" + "\ufffd" * 500 + "IHDR" + "\ufffd" * 500
+    assert ci.is_binary_content(png_like) is True
+
+
+def test_is_binary_content_normal_text_false():
+    normal = "RFC 237 Specification for IPv6 addressing and routing." * 40
+    assert ci.is_binary_content(normal) is False
+    # 正常文档偶发少量替换符（远低于 10% 阈值）不应误判
+    assert ci.is_binary_content(normal + "\ufffd\ufffd") is False
+
+
+def test_is_binary_content_control_chars():
+    # 高比例控制字符（除 \t\n\r）也判为二进制
+    assert ci.is_binary_content("text" + "\x01\x02\x03\x04" * 100) is True
+
+
+def test_plan_ingest_skips_binary_body():
+    rows = [_row(document_id="doc-bin")]
+    plan_bin = ci.plan_ingest(rows, body_resolver=lambda r: "PNG" + "\ufffd" * 500)
+    assert plan_bin[0].action == "skip_binary"
+    plan_ok = ci.plan_ingest(rows, body_resolver=lambda r: "正常文本内容。" * 20)
+    assert plan_ok[0].action == "insert"
+
+
 # --------------------------------------------------------------------------- #
 # 去重与入库规划（纯逻辑）
 # --------------------------------------------------------------------------- #

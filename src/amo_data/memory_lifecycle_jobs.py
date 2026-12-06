@@ -791,7 +791,9 @@ async def write_candidate_to_memory(conn, candidate: MemoryCandidate) -> str | N
     )
     if existing is not None:
         return None
-    dedup_key = (candidate.source or {}).get("dedup_key")
+    source_binding = candidate.source or {}
+    # 溯源：优先事件行 id（process_claimed_event 已注入），退而用 dedup_key。
+    event_ref = source_binding.get("event_id") or source_binding.get("dedup_key")
     row = await conn.fetchrow(
         _CANDIDATE_INSERT_SQL,
         owner,
@@ -803,7 +805,7 @@ async def write_candidate_to_memory(conn, candidate: MemoryCandidate) -> str | N
         50,
         _VERIFICATION_BY_EPISTEMIC.get(candidate.epistemic_status, "UNCONFIRMED"),
         float(candidate.confidence),
-        "memory_event:%s" % (dedup_key or candidate.content_hash[:16]),
+        "memory_event:%s" % (event_ref or candidate.content_hash[:16]),
         EPISTEMIC_STATUS_TO_STORE.get(candidate.epistemic_status, "UNKNOWN"),
         SENSITIVITY_TO_STORE.get(candidate.sensitivity, "NORMAL"),
         candidate.content_hash,

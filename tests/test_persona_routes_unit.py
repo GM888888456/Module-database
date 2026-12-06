@@ -324,3 +324,44 @@ def test_routes_degrade_when_persona_tables_missing(api):
         },
     )
     assert resp.status_code == 503
+
+# ---------------------------------------------------------------------------
+# V4-1 深化：经历驱动 trait 漂移（落库＋审计）与关系层级表达适配
+# ---------------------------------------------------------------------------
+def test_apply_experience_with_trait_drift_persists_update_and_audit(api):
+    client, conn = api
+    conn.traits_rows = [_trait_row(
+        key="late_night_snack", domain="HABIT", partition="GROWTH", mutability="SLOW_DRIFT",
+        value={"sweetness": 0.4},
+    )]
+    resp = client.post(
+        "/v1/emotion/apply-experience",
+        json={
+            "subject_id": SUBJECT,
+            "event_ref": "memory_events:d1",
+            "valence": 0.6,
+            "arousal": 0.5,
+            "trait_key": "late_night_snack",
+            "drift": {"sweetness": 1.0},
+        },
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    drift = body["result"]["drift"]
+    assert drift["change_kind"] == "SLOW_DRIFT"
+    assert drift["trigger_event_ref"] == "memory_events:d1"
+    assert body["result"]["trait"]["value"]["sweetness"] == 0.58  # 0.4 + (1.0-0.4)*0.3
+    # 漂移与审计均落库。
+    assert conn.executed_containing("UPDATE persona_traits")
+    assert conn.executed_containing("INSERT INTO persona_trait_audit", "memory_events:d1")
+
+
+def test_persona_state_relationship_param_adapts_style(api):
+    client, conn = api
+    resp = client.get("/v1/persona/state", params={"subject_id": SUBJECT, "relationship": "public"})
+    assert resp.status_code == 200
+    hint = resp.json()["expression_hint"]
+    assert hint["relationship"] == "public"
+    assert "得体礼貌" in hint["style"]  # 公开层：保持距离、不撒娇
+    resp = client.get("/v1/persona/state", params={"subject_id": SUBJECT})
+    assert resp.json()["expression_hint"]["relationship"] == "intimate"

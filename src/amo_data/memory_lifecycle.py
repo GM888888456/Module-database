@@ -2073,17 +2073,20 @@ async def request_human_approval(conn, finding: MaintenanceFinding) -> str:
 # ---------------------------------------------------------------------------
 
 GAPS: tuple[str, ...] = (
-    "G1 无专用巩固摘要表：摘要暂存 memory_items(source_type='CONSOLIDATION')，"
-    "source_ref 存指针链 JSON；建议迁移新增 memory_consolidated_summaries 表与指纹唯一索引。",
-    "G2 memory_events（054 迁移）是持久事件队列（摄入侧），尚未作为巩固来源；"
-    "consolidate() 目前读取 memory_items/timeline_events 的规范化情景记录。"
-    "提取管线若把情景记录写入其他表，需同步更新 TRACEABLE_SOURCE_TABLES 与分层映射。",
+    "G1（2026-12-06 已解决）专用巩固摘要表已落地：memory_consolidated_summaries"
+    "（迁移 055_memory_lifecycle_tables）＋指纹去重；摘要不再暂存 "
+    "memory_items(source_type='CONSOLIDATION')。",
+    "G2 memory_events（054 迁移）经 MEMORY_EVENT_DRAIN 消费写入 memory_items"
+    "(source_type='MEMORY_EVENT')，consolidate() 经 memory_items/timeline_events "
+    "的规范化情景记录间接承接事件来源；提取管线若把情景记录写入其他表，"
+    "需同步更新 TRACEABLE_SOURCE_TABLES 与分层映射。",
     "G3 无备份状态数据源：check_system_health 的 backup 只能报 INFO 缺口。",
     "G4 无 embedding_status/indexed_at 列：embedding 失败巡检（check_embedding_failures）"
     "当前无 DB 数据源，仅纯函数可用；需迁移补列后接入 maintain()。",
     "G5 L5 Self Memory 无承载表。",
-    "G6 未接入调度：scheduler/jobs 尚未注册 MEMORY_CONSOLIDATION / MEMORY_MAINTENANCE "
-    "job_type；接入时以 enqueue_job(conn, job_type=..., payload={...}) 调用本模块 async 入口。",
+    "G6（2026-12-06 已解决）调度已接入：memory_lifecycle_jobs.py 注册 "
+    "MEMORY_EVENT_DRAIN / MEMORY_CONSOLIDATION / MEMORY_MAINTENANCE handler；"
+    "生产三条 schedule 启用、async_jobs 均 SUCCEEDED（含 per-minute drain）。",
     "G7 近重复检测在 DB 层用 pg_trgm 标题相似度，纯函数层用 token Jaccard；"
     "正文级近重复需 chunk 级 trgm 巡检。",
 )

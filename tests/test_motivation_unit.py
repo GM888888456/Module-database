@@ -35,6 +35,7 @@ from amo_data.motivation import (
     Outcome,
     PersistDecision,
     Plan,
+    _continuity_kind,
     evaluate_constraints,
     form_intention,
     micro_experience,
@@ -430,3 +431,67 @@ def test_record_outcome_rejects_unknown_stage():
 def test_persistence_levels_are_closed_vocabulary():
     assert set(PERSISTENCE_LEVELS) == {"PERSIST", "EPHEMERAL"}
     assert set(CONSTRAINT_KINDS) == {"MONEY", "DISTANCE", "OPEN", "TIME"}
+
+
+# ---------------------------------------------------------------------------
+# 未竟意愿承接（昨天→今天连续性，v4.0 生活节奏）
+# ---------------------------------------------------------------------------
+
+
+def test_continuity_kind_maps_label_to_engine_kind():
+    assert _continuity_kind("去公园散步") == "GO_OUT"
+    assert _continuity_kind("在家休息") == "REST"
+    assert _continuity_kind("吃顿饭") == "EAT"
+    assert _continuity_kind("找朋友聊天") == "TALK"
+    assert _continuity_kind("逛商场") == "VISIT"
+    # 显式 origin_kind 优先（引擎认识的 kind 直接沿用）
+    assert _continuity_kind("随便什么", "GO_OUT") == "GO_OUT"
+    assert _continuity_kind("", "REST") == "REST"
+    # 无标签无 kind → 不承接
+    assert _continuity_kind("") is None
+
+
+def test_yesterday_unresolved_adds_traceable_continuity_driver():
+    base = {"feel": {"joy": 50}}  # 无强驱动：joy=50 不触发 GO_OUT
+    with_unresolved = {
+        "feel": {"joy": 50},
+        "yesterday_unresolved": [
+            {"label": "去公园散步", "reason": "这趟赶不回来", "kind": "overflow"}
+        ],
+    }
+    # 基线没有 GO_OUT
+    assert all(i.kind != "GO_OUT" for i in rank_intentions(base))
+    ranked = rank_intentions(with_unresolved)
+    go_out = next((i for i in ranked if i.kind == "GO_OUT"), None)
+    assert go_out is not None, "未竟的「去公园散步」应在今天承接出 GO_OUT 意愿"
+    continuity = [
+        d for d in go_out.drivers
+        if d.evidence.get("rule") == "continuity_carry_forward"
+    ]
+    assert continuity, "承接意愿必须带 continuity 驱动（可追溯）"
+    driver = continuity[0]
+    assert driver.source == "EXPERIENCE"
+    assert driver.evidence["state_key"] == "yesterday_unresolved[0]"
+    assert driver.evidence["label"] == "去公园散步"
+    assert driver.weight == 0.25  # 温和承接，不压过更强驱动
+
+
+def test_continuity_does_not_outrank_stronger_need():
+    # 饿（强需求）+ 昨日未竟散步 → EAT 仍排在 GO_OUT 承接之前
+    state = {
+        "needs": {"hunger": 95},
+        "yesterday_unresolved": [{"label": "去公园散步", "kind": "overflow"}],
+    }
+    ranked = rank_intentions(state)
+    kinds = [i.kind for i in ranked]
+    assert "EAT" in kinds and "GO_OUT" in kinds
+    assert kinds.index("EAT") < kinds.index("GO_OUT")
+
+
+def test_continuity_accepts_unresolved_alias_and_skips_bad_items():
+    state = {"unresolved": [{"label": "吃顿饭"}]}  # alias 也认
+    ranked = rank_intentions(state)
+    assert any(i.kind == "EAT" for i in ranked)
+    # 非 dict 项被跳过，不报错
+    ranked2 = rank_intentions({"yesterday_unresolved": [None, 1, {"label": "休息"}]})
+    assert any(i.kind == "REST" for i in ranked2)

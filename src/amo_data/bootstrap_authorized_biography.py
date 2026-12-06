@@ -1019,7 +1019,8 @@ async def _insert_profile(
     for key in ("region", "terrain", "climate", "nearby_landmarks", "distance_from_home_km",
                 "travel_notes", "what_she_knows", "knowledge_channel",
                 "what_she_learned", "details", "pattern", "origin_memory", "progression",
-                "evidence", "difficulty", "examples", "trigger", "current_level",
+                "evidence", "difficulty", "her_view", "associations", "feeling",
+                "examples", "trigger", "current_level",
                 "textbook", "source_channel", "who_cooks", "frequency", "formed_at",
                 "learned_from", "learned_at_age", "proficiency", "mastery", "preference",
                 "state", "outcome", "gain"):

@@ -106,12 +106,13 @@ def test_write_endpoints_carry_health_write_scope_and_domain_guard():
         scopes = _dependency_scopes(routes[key])
         assert "data:write:domain:health" in scopes, key
     source = (ROOT / "src/amo_data/health_routes.py").read_text(encoding="utf-8")
-    assert source.count('require_domain_scope(principal, "write", DOMAIN)') == 5
+    # 3 个创建端点 + 2 个 PATCH + conditions/assess
+    assert source.count('require_domain_scope(principal, "write", DOMAIN)') == 6
     assert source.count("DOMAIN = \"health\"") == 1
-    # 三个创建端点都执行治理标签检查
+    # 3 个创建端点 + conditions/assess 都执行治理标签检查
     assert source.count(
         "check_write_labels(principal, request.visibility, request.verification)"
-    ) == 3
+    ) == 4
 
 
 def test_read_endpoints_carry_health_read_scope_and_visibility_resolution():
@@ -122,8 +123,8 @@ def test_read_endpoints_carry_health_read_scope_and_visibility_resolution():
         scopes = _dependency_scopes(routes[key])
         assert "data:read:domain:health" in scopes, key
     source = (ROOT / "src/amo_data/health_routes.py").read_text(encoding="utf-8")
-    # 3 个列表端点 + 1 个单条读取端点
-    assert source.count("resolve_read_visibility(principal") == 4
+    # 3 个列表端点 + 1 个单条读取端点 + 药价估算的 medication 查询
+    assert source.count("resolve_read_visibility(principal") == 5
 
 
 def test_request_model_fields_cover_migration_columns():
@@ -195,9 +196,9 @@ def test_request_enums_match_migration_check_constraints():
 
 def test_writes_stamp_governance_columns_and_audit_events():
     source = (ROOT / "src/amo_data/health_routes.py").read_text(encoding="utf-8")
-    # records：append-only 账本；appointments/medications：可变状态表
-    assert source.count("'GROWTH'") >= 3
-    assert source.count("'APPEND_ONLY'") == 1
+    # records 与 conditions/assess 写入 append-only 账本；状态表可变
+    assert source.count("'GROWTH'") >= 4
+    assert source.count("'APPEND_ONLY'") == 2
     assert source.count("'MUTABLE'") == 2
     assert source.count("'PLUGIN_EVENT'") >= 3
     # reality_mode 默认 USER_ASSERTED（模型默认值）
@@ -215,6 +216,13 @@ def test_writes_stamp_governance_columns_and_audit_events():
         "medication_not_found",
         "appointment_is_not_mutable",
         "medication_is_not_mutable",
+        "severity_deterioration_must_be_adjacent",
+        "unknown_condition_severity",
+        "medication_frequency_required",
+        "unsupported_medication_frequency",
+        "negative_medication_cost_input",
+        "negative_insurance_input",
+        "coverage_ratio_out_of_range",
     ):
         assert detail in source
 
@@ -377,6 +385,93 @@ async def test_health_domain_api_flow_and_append_only_guarantee():
             assert finished.status_code == 200, finished.text
             assert finished.json()["status"] == "COMPLETED"
 
+            # 7) 病情分级：相邻档恶化放行并落 FOLLOWUP 账本；跳档恶化 409
+            assess_ok = await client.post(
+                "/v1/health/conditions/assess",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "condition": "慢性胃炎",
+                    "current_severity": "MILD",
+                    "proposed_severity": "MODERATE",
+                    "note": "复诊评估上调一档",
+                },
+            )
+            assert assess_ok.status_code == 200, assess_ok.text
+            assess_body = assess_ok.json()
+            assert assess_body["transition"] == "DETERIORATED"
+            assert assess_body["current_level"] == 1
+            assert assess_body["proposed_level"] == 2
+            async with pool.acquire() as conn:
+                assess_row = await conn.fetchrow(
+                    """
+                    SELECT record_type, mutability, title FROM health_records
+                    WHERE id = $1
+                    """,
+                    assess_body["record_id"],
+                )
+                assert assess_row["record_type"] == "FOLLOWUP"
+                assert assess_row["mutability"] == "APPEND_ONLY"
+            assess_bad = await client.post(
+                "/v1/health/conditions/assess",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "condition": "慢性胃炎",
+                    "current_severity": "MILD",
+                    "proposed_severity": "CRITICAL",
+                },
+            )
+            assert assess_bad.status_code == 409
+            assert assess_bad.json()["detail"] == "severity_deterioration_must_be_adjacent"
+            assess_improve = await client.post(
+                "/v1/health/conditions/assess",
+                json={
+                    "owner_entity_id": str(owner_id),
+                    "condition": "慢性胃炎",
+                    "current_severity": "CRITICAL",
+                    "proposed_severity": "MILD",
+                },
+            )
+            assert assess_improve.status_code == 200
+            assert assess_improve.json()["transition"] == "IMPROVED"
+
+            # 8) 药价估算（BID × 14 天 × 150 分 = 4200 分）
+            cost = await client.post(
+                "/v1/health/medications/cost-estimates",
+                json={
+                    "frequency": "BID",
+                    "price_per_dose_cents": 150,
+                    "days": 14,
+                },
+            )
+            assert cost.status_code == 200, cost.text
+            assert cost.json()["total_doses"] == 28
+            assert cost.json()["total_cost_cents"] == 4200
+            bad_frequency = await client.post(
+                "/v1/health/medications/cost-estimates",
+                json={
+                    "frequency": "PRN",
+                    "price_per_dose_cents": 150,
+                    "days": 7,
+                },
+            )
+            assert bad_frequency.status_code == 422
+            assert bad_frequency.json()["detail"] == "unsupported_medication_frequency"
+
+            # 9) 医保结算：(3000-1000)×0.7 = 1400 可报销
+            insurance = await client.post(
+                "/v1/health/insurance/assess",
+                json={
+                    "total_cost_cents": 3000,
+                    "coverage_ratio": 0.7,
+                    "deductible_cents": 1000,
+                },
+            )
+            assert insurance.status_code == 200, insurance.text
+            insurance_body = insurance.json()
+            assert insurance_body["reimbursable_cents"] == 1400
+            assert insurance_body["out_of_pocket_cents"] == 1600
+            assert insurance_body["applied_deductible_cents"] == 1000
+
             # 治理列落库 + 审计事件
             async with pool.acquire() as conn:
                 stored = await conn.fetchrow(
@@ -431,12 +526,13 @@ async def test_health_domain_api_flow_and_append_only_guarantee():
                     appointment_id,
                 )
     finally:
-        # 清理临时数据。health_records 受 append-only 触发器保护，
-        # 需临时停用保护触发器再删除；knowledge_storage_events 为数据库级
-        # append-only 记账，按设计保留。
+        # 清理临时数据（按测试 owner 范围删除，覆盖全部测试行）。
+        # health_records 受 append-only 触发器保护，需临时停用保护触发器
+        # 再删除；knowledge_storage_events 为数据库级 append-only 记账，
+        # 按设计保留。
         try:
             async with pool.acquire() as conn:
-                if record_id is not None:
+                if owner_id is not None:
                     await conn.execute(
                         "ALTER TABLE health_records DISABLE TRIGGER protect_health_records_mutation"
                     )
@@ -444,7 +540,8 @@ async def test_health_domain_api_flow_and_append_only_guarantee():
                         "ALTER TABLE health_records DISABLE TRIGGER protect_foundation_health_records"
                     )
                     await conn.execute(
-                        "DELETE FROM health_records WHERE id = $1", record_id
+                        "DELETE FROM health_records WHERE owner_entity_id = $1",
+                        owner_id,
                     )
                     await conn.execute(
                         "ALTER TABLE health_records ENABLE TRIGGER protect_health_records_mutation"
@@ -452,14 +549,13 @@ async def test_health_domain_api_flow_and_append_only_guarantee():
                     await conn.execute(
                         "ALTER TABLE health_records ENABLE TRIGGER protect_foundation_health_records"
                     )
-                if appointment_id is not None:
                     await conn.execute(
-                        "DELETE FROM medical_appointments WHERE id = $1",
-                        appointment_id,
+                        "DELETE FROM medical_appointments WHERE owner_entity_id = $1",
+                        owner_id,
                     )
-                if medication_id is not None:
                     await conn.execute(
-                        "DELETE FROM medications WHERE id = $1", medication_id
+                        "DELETE FROM medications WHERE owner_entity_id = $1",
+                        owner_id,
                     )
                 if principal_id is not None:
                     await conn.execute(

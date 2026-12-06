@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from amo_data.memory_retrieval import (
+    ABSTAIN_ALL_DISPUTED,
     ABSTAIN_ALL_EXPIRED,
     ABSTAIN_INSUFFICIENT_RELEVANCE,
     ABSTAIN_INSUFFICIENT_TRUST,
@@ -21,10 +22,13 @@ from amo_data.memory_retrieval import (
     RRF_K,
     TEMPORAL_MATCH_FRESHNESS,
     TRUST_BY_VERIFICATION,
+    ConflictReport,
+    FusedItem,
     RankedItem,
     RetrievalCandidate,
     RouteResult,
     build_evidence_pack,
+    compute_corroboration,
     detect_conflicts,
     estimate_tokens,
     parse_query,
@@ -54,11 +58,14 @@ def make_candidate(
     conflict_group: str | None = None,
     source_ref: str | None = None,
     updated_at: datetime | None = None,
+    dedup_key: str | None = None,
+    source_id: str | None = None,
+    time_label: str | None = None,
 ) -> RetrievalCandidate:
     return RetrievalCandidate(
         id=cid,
         source_type="FACT",
-        source_id=cid,
+        source_id=source_id or cid,
         domain=domain,
         title=title,
         body=body,
@@ -72,6 +79,8 @@ def make_candidate(
         conflict_group=conflict_group,
         source_ref=source_ref,
         paths=list(paths),
+        dedup_key=dedup_key,
+        time_label=time_label,
     )
 
 
@@ -82,6 +91,8 @@ def make_ranked(
     verification: str = "UNCONFIRMED",
     expired: bool = False,
     visibility: str = "PRIVATE",
+    corroboration: int = 0,
+    ranks=None,
     **candidate_kwargs,
 ) -> RankedItem:
     candidate = make_candidate(cid, verification=verification, visibility=visibility, **candidate_kwargs)
@@ -95,7 +106,8 @@ def make_ranked(
         domain_match=0.0,
         score=score,
         expired=expired,
-        ranks={"fts": 1},
+        ranks=ranks if ranks is not None else {"fts": 1},
+        corroboration=corroboration,
     )
 
 
@@ -513,3 +525,201 @@ def test_evidence_pack_records_conflicts_and_path_stats():
     payload = pack.to_dict()
     assert payload["count"] == 1
     assert payload["items"][0]["provenance"]["rank"] == 1
+
+# ---------------------------------------------------------------------------
+# 深化①：跨源 dedup_key 合并（镜像事件 + timeline 原件）
+# ---------------------------------------------------------------------------
+
+
+def test_rrf_fuse_dedup_key_merges_cross_source():
+    mirror = make_candidate("doc-1", dedup_key="timeline:9", paths=["fts"])
+    original = make_candidate(
+        "tl-9",
+        dedup_key="timeline:9",
+        paths=["timeline"],
+        valid_from=datetime(2000, 1, 1, tzinfo=timezone.utc),
+        time_label="2000年立冬",
+    )
+    fused = rrf_fuse([("fts", [mirror]), ("timeline", [original])])
+    assert len(fused) == 1
+    item = fused[0]
+    # 代表候选为先到者，但空字段由后到者回填（时间精度不丢）。
+    assert item.candidate.id == "doc-1"
+    assert sorted(item.candidate.paths) == ["fts", "timeline"]
+    assert item.candidate.valid_from == datetime(2000, 1, 1, tzinfo=timezone.utc)
+    assert item.candidate.time_label == "2000年立冬"
+    assert item.rrf_score == pytest.approx(2.0 / (RRF_K + 1))
+    assert item.ranks == {"fts": 1, "timeline": 1}
+
+
+def test_rrf_fuse_dedup_key_keeps_distinct_candidates_apart():
+    a = make_candidate("a", dedup_key="timeline:1")
+    b = make_candidate("b", dedup_key="timeline:2")
+    assert len(rrf_fuse([("fts", [a, b])])) == 2
+
+
+# ---------------------------------------------------------------------------
+# 深化①/②：互证计数（compute_corroboration）
+# ---------------------------------------------------------------------------
+
+
+def test_compute_corroboration_counts_independent_sources():
+    text_title = "爷爷的村子"
+    text_body = "爷爷住在嘎公嘎婆的村子，每年春节回去"
+    a = make_candidate("a", title=text_title, body=text_body)
+    b = make_candidate("b", title=text_title, body=text_body)  # 同文不同源
+    fused = rrf_fuse([("fts", [a, b])])
+    corr = compute_corroboration(fused)
+    assert corr["a"] == 1
+    assert corr["b"] == 1
+
+
+def test_compute_corroboration_excludes_same_source_and_other_domain():
+    text = "爷爷的村子在嘎公嘎婆旁边"
+    a = make_candidate("a", title="爷爷的村子", body=text)
+    same_source = make_candidate("dup", source_id="a", title="爷爷的村子", body=text)
+    other_domain = make_candidate("c", domain="knowledge.manual", title="爷爷的村子", body=text)
+    rejected = make_candidate("r", title="爷爷的村子", body=text, verification="REJECTED")
+    fused = rrf_fuse([("fts", [a, same_source, other_domain, rejected])])
+    corr = compute_corroboration(fused)
+    # 同源不算互证；异域不算；REJECTED 不算 → a 无互证。
+    assert corr["a"] == 0
+
+
+# ---------------------------------------------------------------------------
+# 深化③：查询词覆盖 + 多路一致性加分
+# ---------------------------------------------------------------------------
+
+
+def test_rerank_query_coverage_boost():
+    relevant = make_candidate("rel", title="爷爷的村子", body="爷爷住在村子")
+    irrelevant = make_candidate("irr", title="别的", body="完全无关的内容")
+    fused = [
+        FusedItem(candidate=irrelevant, rrf_score=0.0164, ranks={"fts": 1}),
+        FusedItem(candidate=relevant, rrf_score=0.0164, ranks={"fts": 1}),
+    ]
+    result = rerank(fused, allowed_visibility=["PRIVATE"], now=NOW, query_tokens=("爷爷", "村子"))
+    by_id = {item.candidate.id: item for item in result.items}
+    assert by_id["rel"].query_coverage == pytest.approx(1.0)
+    assert by_id["irr"].query_coverage == 0.0
+    assert result.items[0].candidate.id == "rel"
+
+
+def test_rerank_multipath_bonus():
+    multi = make_candidate("multi", paths=["fts", "timeline"])
+    single = make_candidate("single", paths=["fts"])
+    result = rerank(
+        _equal_rrf_fused(single, multi),
+        allowed_visibility=["PRIVATE"],
+        now=NOW,
+    )
+    by_id = {item.candidate.id: item for item in result.items}
+    assert by_id["multi"].multipath == 1.0
+    assert by_id["single"].multipath == 0.5
+    assert result.items[0].candidate.id == "multi"
+
+
+# ---------------------------------------------------------------------------
+# 深化②：abstain 精准化（disputed 闸门 / 互证弱证据 / 词面相关闸门）
+# ---------------------------------------------------------------------------
+
+
+def test_abstain_all_disputed_refuses():
+    items = [
+        make_ranked("d1", score=0.9, verification="DISPUTED"),
+        make_ranked("d2", score=0.8, verification="DISPUTED"),
+    ]
+    decision = should_abstain(items, intent="general", now=NOW)
+    assert decision.abstain is True
+    assert decision.reason == ABSTAIN_ALL_DISPUTED
+
+
+def test_abstain_strict_corroborated_weak_evidence_passes():
+    # 两条独立来源、互证、高置信的弱证据 → 严格模式可作答（不该拒别拒）。
+    items = [
+        make_ranked(
+            "w1", score=0.3, verification="UNCONFIRMED",
+            corroboration=1, confidence=0.8,
+        ),
+        make_ranked(
+            "w2", score=0.3, verification="UNCONFIRMED",
+            corroboration=1, confidence=0.8,
+        ),
+    ]
+    decision = should_abstain(items, intent="historical_fact", strict_mode=True, now=NOW)
+    assert decision.abstain is False
+
+
+def test_abstain_strict_single_weak_source_still_abstains():
+    # 只有一条互证弱证据（独立来源不足 2）→ 仍拒答（该拒不拒的反面：孤证不作答）。
+    items = [
+        make_ranked(
+            "w1", score=0.3, verification="UNCONFIRMED",
+            corroboration=1, confidence=0.8,
+        ),
+    ]
+    decision = should_abstain(items, intent="historical_fact", strict_mode=True, now=NOW)
+    assert decision.abstain is True
+    assert decision.reason == ABSTAIN_INSUFFICIENT_TRUST
+
+
+def test_abstain_strict_corroborated_low_confidence_abstains():
+    items = [
+        make_ranked(
+            "w1", score=0.3, verification="UNCONFIRMED",
+            corroboration=1, confidence=0.2,
+        ),
+        make_ranked(
+            "w2", score=0.3, verification="UNCONFIRMED",
+            corroboration=1, confidence=0.2,
+        ),
+    ]
+    decision = should_abstain(items, intent="historical_fact", strict_mode=True, now=NOW)
+    assert decision.abstain is True
+
+
+def test_abstain_relaxed_relevance_gate():
+    # 时间/实体路弱命中但词面无关 → 拒答（不该作答时别装相关）。
+    weak = make_ranked(
+        "weak", score=0.5, ranks={"time": 1},
+        title="记录", body="完全无关的正文",
+    )
+    decision = should_abstain([weak], query_tokens=("爷爷", "学校"), now=NOW)
+    assert decision.abstain is True
+    assert decision.reason == ABSTAIN_INSUFFICIENT_RELEVANCE
+
+    # FTS 路命中 → 词面闸门豁免。
+    fts_hit = make_ranked("weak", score=0.5, ranks={"fts": 2}, title="记录", body="完全无关")
+    assert should_abstain([fts_hit], query_tokens=("爷爷", "学校"), now=NOW).abstain is False
+
+    # 词面重叠达阈值 → 通过。
+    overlap = make_ranked(
+        "weak", score=0.5, ranks={"time": 1},
+        title="爷爷的学校", body="爷爷的学校在乡下",
+    )
+    assert should_abstain([overlap], query_tokens=("爷爷", "学校"), now=NOW).abstain is False
+
+
+# ---------------------------------------------------------------------------
+# 深化③：证据包冲突标注 / 互证计数 / 域覆盖
+# ---------------------------------------------------------------------------
+
+
+def test_evidence_pack_conflict_with_and_quality_fields():
+    a = make_ranked("a", corroboration=2)
+    b = make_ranked("b")
+    pack = build_evidence_pack(
+        [a, b],
+        token_budget=1000,
+        request_id="req-q",
+        conflicts=[ConflictReport(item_ids=["a", "b"], reason="conflict_group")],
+        routed_prefixes=("life_history",),
+    )
+    by_id = {record.id: record for record in pack.items}
+    assert by_id["a"].conflict_with == ["b"]
+    assert by_id["b"].conflict_with == ["a"]
+    assert pack.corroborated_items == 1
+    assert pack.domain_coverage == {"life_history": 2}
+    payload = pack.to_dict()
+    assert payload["items"][0]["conflict_with"] == ["b"]
+    assert payload["corroborated_items"] == 1

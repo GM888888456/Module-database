@@ -40,6 +40,13 @@ CONTRACT_EVENT_TYPES = {
     "AgentHandoff",
     "IncidentResolved",
 }
+#: 057 深化捕获扩展（插件侧路由产生）。
+DEEPENED_EVENT_TYPES = {
+    "InterestExpressed",
+    "ScheduleMentioned",
+    "EmotionTriggered",
+    "PromiseMade",
+}
 CONTRACT_TASK_STATES = {
     "queued", "running", "retry", "succeeded", "failed", "dead_letter",
 }
@@ -121,10 +128,50 @@ def make_candidate(**overrides) -> MemoryCandidate:
 
 
 def test_contract_enums_match_migration_054():
-    assert set(EVENT_TYPES) == CONTRACT_EVENT_TYPES
+    # 054 核心七类始终保留（057 只做扩展）；六态不变。
+    assert CONTRACT_EVENT_TYPES <= set(EVENT_TYPES)
     assert set(TASK_STATES) == CONTRACT_TASK_STATES
-    assert len(EVENT_TYPES) == 7
+    assert len(CONTRACT_EVENT_TYPES) == 7
     assert len(TASK_STATES) == 6
+
+
+def test_event_types_include_deepened_capture_057():
+    # 054 七类 + 057 深化四类；契约常量与迁移 CHECK 一致。
+    assert set(EVENT_TYPES) == CONTRACT_EVENT_TYPES | DEEPENED_EVENT_TYPES
+    assert len(EVENT_TYPES) == 11
+    assert set(TASK_STATES) == CONTRACT_TASK_STATES
+
+
+def test_interest_event_fallback_preference_candidate():
+    # InterestExpressed 即使文本无标记：事件类型本身就是路由信号 → preference 候选。
+    candidates = extract_candidates(
+        {"text": "咖啡喝起来真不错"}, event_type="InterestExpressed"
+    )
+    assert candidates
+    preference = candidates[0]
+    assert preference.memory_type == "preference"
+    assert preference.matched_markers == ("event_type_signal",)
+    assert preference.confidence >= 0.85  # 0.75 + 0.10 兴趣事件加成
+    assert preference.epistemic_status == "observed"
+
+
+def test_promise_and_schedule_marker_routing():
+    promise = extract_candidates(
+        {"text": "我答应你每周都去"}, event_type="PromiseMade"
+    )
+    assert any(c.memory_type == "decision" for c in promise)
+    decision = next(c for c in promise if c.memory_type == "decision")
+    assert decision.confidence >= 0.9  # 0.80 + 0.10 承诺加成
+
+    schedule = extract_candidates(
+        {"text": "周末待会儿一起去"}, event_type="ScheduleMentioned"
+    )
+    assert any(c.memory_type == "timeline" for c in schedule)
+
+
+def test_emotion_event_no_forced_memory_candidates():
+    # EmotionTriggered：情景记录进事件队列，但不强行产出记忆候选（路由保守）。
+    assert extract_candidates({"text": "今天好难过"}, event_type="EmotionTriggered") == []
 
 
 def test_store_vocabulary_mappings_cover_candidate_values():
