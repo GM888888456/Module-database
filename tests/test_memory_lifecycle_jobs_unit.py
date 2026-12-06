@@ -155,6 +155,18 @@ async def test_consolidate_writes_summary_source_chain_and_audit():
 
     # G1 summary table insert happened (fetchrow RETURNING id)
     assert any("INSERT INTO memory_consolidated_summaries" in q for q in conn.statements())
+    # asyncpg timestamptz params must be datetime instances (prod bug regression):
+    # $11/$12 = event_start/event_end, $17 = generated_at
+    summary_args = next(
+        args for query, args in conn.executed
+        if "INSERT INTO memory_consolidated_summaries" in query
+    )
+    from datetime import datetime as _dt
+    assert isinstance(summary_args[10], _dt) and isinstance(summary_args[11], _dt)
+    assert isinstance(summary_args[16], _dt)
+    # source-chain rows: recorded_at converted too
+    source_rows = conn.executed_many[0][1]
+    assert all(row[5] is None or isinstance(row[5], _dt) for row in source_rows)
     # normalized SourcePointer chain: one row per original, in recorded order
     assert len(conn.executed_many) == 1
     source_rows = conn.executed_many[0][1]
@@ -320,21 +332,32 @@ async def test_recover_stale_lifecycle_jobs_audits_without_state_rewrite():
 async def test_seed_lifecycle_schedules_idempotent_and_job_typed():
     conn = FakeConn()
     seeded = await mlj.seed_lifecycle_schedules(conn, now=NOW)
-    assert seeded == ["memory-consolidation", "memory-maintenance"]
+    assert seeded == [
+        "memory-consolidation",
+        "memory-maintenance",
+        "memory-event-drain",
+    ]
 
     inserts = [args for query, args in conn.executed if "INSERT INTO schedules" in query]
-    assert len(inserts) == 2
+    assert len(inserts) == 3
     payloads = [json.loads(args[4]) for args in inserts]
-    assert payloads == [{"job_type": "MEMORY_CONSOLIDATION"}, {"job_type": "MEMORY_MAINTENANCE"}]
+    assert payloads == [
+        {"job_type": "MEMORY_CONSOLIDATION"},
+        {"job_type": "MEMORY_MAINTENANCE"},
+        {"job_type": "MEMORY_EVENT_DRAIN"},
+    ]
     recurrences = [json.loads(args[2]) for args in inserts]
     assert recurrences[0]["rule"] == "FREQ=MINUTELY;INTERVAL=15"
     assert recurrences[1]["rule"] == "FREQ=HOURLY;INTERVAL=6"
+    assert recurrences[2]["rule"] == "FREQ=MINUTELY;INTERVAL=1"
     schedule_sql = next(q for q in conn.statements() if "INSERT INTO schedules" in q)
     assert "'OBSERVED'" in schedule_sql  # passes the enqueue verification filter
-    assert conn.audit_actions().count("MEMORY_LIFECYCLE_SCHEDULE_SEEDED") == 2
+    assert conn.audit_actions().count("MEMORY_LIFECYCLE_SCHEDULE_SEEDED") == 3
 
-    # second run: both names exist → existence checks happen, nothing seeded
-    conn.existing_schedules.update({"memory-consolidation", "memory-maintenance"})
+    # second run: all names exist → existence checks happen, nothing seeded
+    conn.existing_schedules.update(
+        {"memory-consolidation", "memory-maintenance", "memory-event-drain"}
+    )
     inserts_before = sum(
         1 for q in conn.statements() if "INSERT INTO schedules" in q
     )
@@ -342,7 +365,7 @@ async def test_seed_lifecycle_schedules_idempotent_and_job_typed():
     inserts_after = sum(
         1 for q in conn.statements() if "INSERT INTO schedules" in q
     )
-    assert inserts_after == inserts_before == 2
+    assert inserts_after == inserts_before == 3
 
 
 # ---------------------------------------------------------------------------

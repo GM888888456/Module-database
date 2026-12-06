@@ -413,12 +413,16 @@ class EventBridge:
         authorized_owners: Any = None,
         principal_id: UUID | None = None,
         request_id: str | None = None,
+        stats: dict[str, int] | None = None,
     ) -> EventHandler:
         """生成 ``drain_events(handler=...)`` 可用的 handler。
 
         进程内累积已允许候选的 content_hash（跨事件去重）；存在 ERROR
         候选时抛 :class:`MemoryEventError`，由管线分诊为 retry/dead_letter
         （at-least-once：重放时已写入候选依赖存储层去重合并）。
+
+        ``stats`` 给定时按候选结论累计 ``allowed/held/rejected/errored``
+        （调度器作业用它把计数放进 result_ref）。
         """
         seen_hashes: set[str] = set()
 
@@ -437,6 +441,11 @@ class EventBridge:
             for outcome in result.outcomes:
                 if outcome.decision.action == GATE_ALLOW and outcome.error is None:
                     seen_hashes.add(outcome.candidate.content_hash)
+            if stats is not None:
+                stats["allowed"] = stats.get("allowed", 0) + result.allowed
+                stats["held"] = stats.get("held", 0) + result.held
+                stats["rejected"] = stats.get("rejected", 0) + result.rejected
+                stats["errored"] = stats.get("errored", 0) + result.errored
             if result.errored:
                 raise MemoryEventError(
                     f"{result.errored} candidate write error(s) while processing event {event.id}"
