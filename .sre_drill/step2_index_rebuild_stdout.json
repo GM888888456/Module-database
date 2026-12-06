@@ -1,0 +1,130 @@
+{
+  "prod": {
+    "fts": [
+      {
+        "index": "idx_retrieval_fts",
+        "result": "healthy"
+      },
+      {
+        "index": "idx_retrieval_fts_zh",
+        "result": "healthy"
+      }
+    ],
+    "embedding": {
+      "status": "embedding_column_absent",
+      "processed": 0,
+      "failed": 0,
+      "blocked_by_policy": 0
+    },
+    "before": {
+      "memory_items": 522,
+      "async_jobs": 2
+    },
+    "after": {
+      "memory_items": 522,
+      "async_jobs": 2
+    }
+  },
+  "scratch": {
+    "healthy_detect": {
+      "index": "idx_retrieval_fts",
+      "result": "healthy"
+    },
+    "drop_then_created": {
+      "index": "idx_retrieval_fts",
+      "result": "created"
+    },
+    "created_index_valid": true,
+    "embedding_absent_degrade": {
+      "status": "embedding_column_absent",
+      "processed": 0,
+      "failed": 0,
+      "blocked_by_policy": 0
+    },
+    "embedding_batch_ok": {
+      "status": "ok",
+      "processed": 10,
+      "failed": 0,
+      "blocked_by_policy": 2273
+    },
+    "embedding_rows_after": [
+      {
+        "embedding_status": "COMPLETED",
+        "has_indexed_at": true,
+        "has_vector": true
+      },
+      {
+        "embedding_status": "COMPLETED",
+        "has_indexed_at": true,
+        "has_vector": true
+      },
+      {
+        "embedding_status": "COMPLETED",
+        "has_indexed_at": true,
+        "has_vector": true
+      }
+    ],
+    "embedding_fail_batch": {
+      "status": "encoder_unavailable",
+      "processed": 0,
+      "failed": 1,
+      "blocked_by_policy": 2273
+    },
+    "fail_row_status_after": "FAILED"
+  },
+  "metrics": {
+    "memory.index.rebuild_embedding.duration_ms": {
+      "kind": "latency",
+      "count": 4,
+      "total_ms": 97.198,
+      "avg_ms": 24.3,
+      "p50_ms": 17.03854277729988,
+      "p95_ms": 64.03280980885029,
+      "p99_ms": 64.03280980885029,
+      "max_ms": 64.033,
+      "window_samples": 4
+    },
+    "memory.index.rebuild_fts.duration_ms": {
+      "kind": "latency",
+      "count": 4,
+      "total_ms": 284.372,
+      "avg_ms": 71.093,
+      "p50_ms": 2.6858211494982243,
+      "p95_ms": 278.3595849759877,
+      "p99_ms": 278.3595849759877,
+      "max_ms": 278.36,
+      "window_samples": 4
+    },
+    "memory.index.embedding_backlog_blocked": {
+      "kind": "gauge",
+      "value": 2273.0,
+      "updated_at": "2026-12-06T05:53:44+00:00"
+    },
+    "memory.index.embedding_pipeline_unavailable": {
+      "kind": "gauge",
+      "value": 1.0,
+      "updated_at": "2026-12-06T05:53:44+00:00"
+    },
+    "memory.index.encoder_unavailable": {
+      "kind": "gauge",
+      "value": 1.0,
+      "updated_at": "2026-12-06T05:53:44+00:00"
+    },
+    "memory.index.rebuild_embedding.batches": {
+      "kind": "counter",
+      "total": 4.0
+    },
+    "memory.index.rebuild_embedding.rows": {
+      "kind": "counter",
+      "total": 10.0
+    },
+    "memory.index.rebuild_fts.created": {
+      "kind": "counter",
+      "total": 1.0
+    },
+    "memory.index.rebuild_fts.healthy": {
+      "kind": "counter",
+      "total": 3.0
+    }
+  }
+}

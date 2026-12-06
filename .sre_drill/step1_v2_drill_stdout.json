@@ -1,0 +1,61 @@
+{
+  "drill_passed": true,
+  "duration_ms": 60767.88,
+  "manifest_path": ".sre_drill/backup/amo_data_20261206T085949Z.manifest.json",
+  "dump_sha256": "c75729c59a22f1c099c076a665c7f052aad03135af8a2d415edf7bcd1c9ae61b",
+  "wal": {
+    "lsn_before": "0/BA168900",
+    "lsn_after": "0/BA16E000",
+    "archive": {
+      "archive_mode": "off",
+      "archive_command": "(disabled)",
+      "wal_level": "replica"
+    }
+  },
+  "restore": {
+    "scratch_database": "amo_drill_20261206090005_c31e7fe3",
+    "dump_path": ".sre_drill/backup/amo_data_20261206T085949Z.dump",
+    "verified": true,
+    "diffs": [],
+    "pg_restore_version": "pg_restore (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)",
+    "restore_warnings": [
+      "pg_restore: error: could not execute query: ERROR:  unrecognized configuration parameter \"transaction_timeout\"",
+      "Command was: SET transaction_timeout = 0;",
+      "pg_restore: warning: errors ignored on restore: 1"
+    ],
+    "restored_tables": {
+      "memory_items": {
+        "row_count": 539,
+        "content_hash": "36d8ef813c9290f875efeeb9160d5abe"
+      },
+      "retrieval_documents": {
+        "row_count": 7607,
+        "content_hash": "e9662cd93b1cdba64e16b64191984ad5"
+      },
+      "facts": {
+        "row_count": 660,
+        "content_hash": "ca3a5697c01c342521a59f4bc86b41dd"
+      },
+      "memory_events": {
+        "row_count": 45,
+        "content_hash": "b28070f42d9b9dab47707d68a76a90a6"
+      },
+      "async_jobs": {
+        "row_count": 178,
+        "content_hash": "02cfaef0fc04db00a84970bef3a94e9d"
+      },
+      "audit_events": {
+        "row_count": 666,
+        "content_hash": "ae1790b421c7d696bb5eecc268cec95e"
+      },
+      "entities": {
+        "row_count": 271,
+        "content_hash": "e1a3c3da2dffb1bf10b248c95795959a"
+      },
+      "principals": {
+        "row_count": 3,
+        "content_hash": "8e3c8013d2c67561708acbdad42714fc"
+      }
+    }
+  }
+}

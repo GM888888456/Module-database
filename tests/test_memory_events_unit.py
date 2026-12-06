@@ -47,6 +47,12 @@ DEEPENED_EVENT_TYPES = {
     "EmotionTriggered",
     "PromiseMade",
 }
+#: 065 上下文检索引擎扩展（记忆更新三步产出，context_retrieval.py 同常量）。
+CONTEXT_ENGINE_EVENT_TYPES = {
+    "MessageReceived",
+    "ConversationSummarized",
+    "RelationExtracted",
+}
 CONTRACT_TASK_STATES = {
     "queued", "running", "retry", "succeeded", "failed", "dead_letter",
 }
@@ -136,9 +142,11 @@ def test_contract_enums_match_migration_054():
 
 
 def test_event_types_include_deepened_capture_057():
-    # 054 七类 + 057 深化四类；契约常量与迁移 CHECK 一致。
-    assert set(EVENT_TYPES) == CONTRACT_EVENT_TYPES | DEEPENED_EVENT_TYPES
-    assert len(EVENT_TYPES) == 11
+    # 054 七类 + 057 深化四类 + 065 上下文引擎三类；契约常量与迁移 CHECK 一致。
+    assert set(EVENT_TYPES) == (
+        CONTRACT_EVENT_TYPES | DEEPENED_EVENT_TYPES | CONTEXT_ENGINE_EVENT_TYPES
+    )
+    assert len(EVENT_TYPES) == 14
     assert set(TASK_STATES) == CONTRACT_TASK_STATES
 
 

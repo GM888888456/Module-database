@@ -1,0 +1,37 @@
+{
+  "step": "3-production-health",
+  "checked_at": "2026-12-06T05:59:00+00:00",
+  "containers": {
+    "api": "Up 49m (no restarts)",
+    "scheduler": "Up 49m (no restarts)",
+    "postgres": "healthy 15h"
+  },
+  "api_health_endpoint": {
+    "status": 200,
+    "write_latency_samples": 11,
+    "recall_latency_samples": 5,
+    "recall_p95_ms": 1250.6,
+    "abstentions": 2,
+    "failure_rate_recent": 0.0,
+    "dead_letter_count": 0,
+    "note": "写/召回钩子生产实证：POST /v1/memory/events 200 ×N（11 写入延迟样本）"
+  },
+  "critical_finding": {
+    "issue": "scheduler run_scheduler 停滞",
+    "evidence": [
+      "consolidation 到期 05:57:10，05:58:27 仍未入队（async_jobs 无新行）",
+      "05:50:58 的两次入队为外部/手动动作（非容器内 run_scheduler）",
+      "lifecycle worker 1s claim 轮询存活（backend qage 每秒重置）",
+      "SQL 路径经 ROLLBACK 事务验证健康（due_schedules=2，INSERT 可执行）",
+      "MEMORY_METRICS_SNAPSHOT 审计行停留在 04:19（容器 05:04 启动后零写入）"
+    ],
+    "remediation": "重启 scheduler 容器＋重建部署（含 run_scheduler finally 修复：观测刷新在 enqueue 失败轮也执行）；检测信号＝MEMORY_METRICS_SNAPSHOT 审计行超 300s 未更新即调度器停滞"
+  },
+  "other_gaps": [
+    "memory_events 队列 10 条 queued 无消费者（05:44–05:52 入库，事件管线 worker 未部署）",
+    "生产 archive_mode=off / archive_command=(disabled)：无 WAL 归档，PITR 不可用",
+    "embedding 管线未部署：retrieval_documents 无 embedding 列；2273 行积压被 mutability 策略阻塞，需 bootstrap 角色 worker 或策略豁免",
+    "pg_dump 17.12 客户端 vs PG16 服务端版本错配（可忽略告警，已以 hash 校验为唯一门槛）",
+    "/v1/memory/health 仅暴露 snapshot()，未暴露 health() 判定"
+  ]
+}

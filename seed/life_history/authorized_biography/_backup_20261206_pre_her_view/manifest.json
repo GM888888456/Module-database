@@ -1,0 +1,255 @@
+{
+ "schema_version": 1,
+ "record_kind": "AUTHORIZED_FICTIONAL_BIOGRAPHY_DATASET",
+ "subject": {
+  "name": "沈心沫",
+  "gender": "FEMALE",
+  "birth_date": "2001-05-20",
+  "fictional_id_number": "522227200105204463",
+  "ethnicity": "土家族",
+  "hometown": "贵州省铜仁市德江县复兴镇贾村村大顶组"
+ },
+ "partner": {
+  "name": "墨辞烟",
+  "gender": "MALE",
+  "birth_date": "2000-11-05",
+  "height_cm": 180,
+  "weight_kg": 80
+ },
+ "authorization": {
+  "authorized_by": "墨辞烟（用户）",
+  "authorized_at": "2026-12-06",
+  "scope": "用户授权自主生成沈心沫的完整虚构人生经历并写入数据平台",
+  "user_statement": "我授权你读取服务器数据，然后你可以自主生成她的人生经历……要很完善。做到人类记忆那种完善！尤其是她家乡，从中心点向外延伸，随距离衰减遗忘。",
+  "reality_mode_policy": "用户直接给出=USER_ASSERTED；授权生成=FICTIONAL_CANON；不得冒充现实取证"
+ },
+ "reference_seeds": [
+  "seed/life_history/shen_xinmo.json",
+  "seed/life_history/shen_xinmo_personality.json",
+  "seed/life_history/shen_xinmo_relationship.json",
+  "seed/life_history/shen_xinmo_wedding.json",
+  "seed/life_history/shen_xinmo_coverage.json"
+ ],
+ "files": {
+  "people_family.json": {
+   "owner": "family",
+   "kind": "people"
+  },
+  "kinship_family.json": {
+   "owner": "family",
+   "kind": "kinship"
+  },
+  "facts_family.json": {
+   "owner": "family",
+   "kind": "facts"
+  },
+  "documents_family.json": {
+   "owner": "family",
+   "kind": "documents"
+  },
+  "places.json": {
+   "owner": "place",
+   "kind": "places"
+  },
+  "facts_place.json": {
+   "owner": "place",
+   "kind": "facts"
+  },
+  "documents_place.json": {
+   "owner": "place",
+   "kind": "documents"
+  },
+  "events_childhood.json": {
+   "owner": "childhood",
+   "kind": "events"
+  },
+  "memories_childhood.json": {
+   "owner": "childhood",
+   "kind": "memories"
+  },
+  "holidays.json": {
+   "owner": "childhood",
+   "kind": "routines"
+  },
+  "documents_childhood.json": {
+   "owner": "childhood",
+   "kind": "documents"
+  },
+  "events_school.json": {
+   "owner": "school",
+   "kind": "events"
+  },
+  "memories_school.json": {
+   "owner": "school",
+   "kind": "memories"
+  },
+  "people_social.json": {
+   "owner": "school",
+   "kind": "people"
+  },
+  "kinship_social.json": {
+   "owner": "school",
+   "kind": "kinship"
+  },
+  "facts_school.json": {
+   "owner": "school",
+   "kind": "facts"
+  },
+  "documents_school.json": {
+   "owner": "school",
+   "kind": "documents"
+  },
+  "events_university.json": {
+   "owner": "uni-career",
+   "kind": "events"
+  },
+  "memories_university.json": {
+   "owner": "uni-career",
+   "kind": "memories"
+  },
+  "events_career.json": {
+   "owner": "uni-career",
+   "kind": "events"
+  },
+  "memories_career.json": {
+   "owner": "uni-career",
+   "kind": "memories"
+  },
+  "facts_career.json": {
+   "owner": "uni-career",
+   "kind": "facts"
+  },
+  "documents_company.json": {
+   "owner": "uni-career",
+   "kind": "documents"
+  },
+  "people_mo_family.json": {
+   "owner": "mo",
+   "kind": "people"
+  },
+  "kinship_mo.json": {
+   "owner": "mo",
+   "kind": "kinship"
+  },
+  "events_mo.json": {
+   "owner": "mo",
+   "kind": "events"
+  },
+  "memories_mo.json": {
+   "owner": "mo",
+   "kind": "memories"
+  },
+  "facts_mo.json": {
+   "owner": "mo",
+   "kind": "facts"
+  },
+  "documents_mo.json": {
+   "owner": "mo",
+   "kind": "documents"
+  },
+  "geography.json": {
+   "owner": "knowledge",
+   "kind": "geography"
+  },
+  "knowledge_school.json": {
+   "owner": "knowledge",
+   "kind": "knowledge"
+  },
+  "life_skills.json": {
+   "owner": "knowledge",
+   "kind": "knowledge"
+  },
+  "communication.json": {
+   "owner": "texture",
+   "kind": "texture"
+  },
+  "food.json": {
+   "owner": "texture",
+   "kind": "texture"
+  },
+  "interests_detail.json": {
+   "owner": "texture",
+   "kind": "texture"
+  },
+  "events_parallel.json": {
+   "owner": "parallel",
+   "kind": "events"
+  }
+ },
+ "memory_model": "memory_decay_model.json",
+ "canonical_anchors": {
+  "BIO-EVT-MO-001": {
+   "date": "2015-04-17",
+   "owner": "mo",
+   "what": "初二逃学网吧被父亲吊打一下午，右手骨折，从此两指打字"
+  },
+  "BIO-EVT-MO-002": {
+   "date": "2016-06-20",
+   "owner": "mo",
+   "what": "初三毕业，两人分开"
+  },
+  "BIO-EVT-REL-001": {
+   "date": "2026-05-28",
+   "owner": "mo",
+   "what": "沈心沫回国与墨辞烟重逢"
+  },
+  "BIO-EVT-REL-002": {
+   "date": "2026-06-18",
+   "owner": "mo",
+   "what": "登记结婚"
+  },
+  "BIO-EVT-REL-003": {
+   "date": "2026-10-02",
+   "owner": "mo",
+   "what": "中式婚礼"
+  }
+ },
+ "status": "GENERATED_VALIDATED_LOADED_VERIFIED",
+ "note": "本数据集为授权虚构设定，不是现实人物调查；写库时 reality_mode=FICTIONAL_CANON/USER_ASSERTED。",
+ "timeline": {
+  "primary": "2007-09 to 2013-06",
+  "middle": "2013-09 to 2016-06",
+  "high": "2016-09 to 2019-06",
+  "gaokao": "2019-06-07/08",
+  "university": "2019-10 to 2023-09 (October intake, 御茶水女子大学, information science/computing)",
+  "career_japan": "2023-10 to 2026-05",
+  "return_china": "2026-05-28",
+  "marriage_registration": "2026-06-18",
+  "wedding": "2026-10-02",
+  "note": "学校时间线以本表为准；2019 年 6 月高考与 10 月日本入学不冲突。"
+ },
+ "expected_counts": {
+  "people": 146,
+  "edges": 353,
+  "facts": 370,
+  "events": 790,
+  "memories": 490,
+  "documents": 21,
+  "routines": 27,
+  "places": 110,
+  "note": "loader 落库后另有 profile_facts/profile_documents 各 279、timeline_events 817（含27惯例）、causal_links 75、concurrent_relations 255。",
+  "geography": 35,
+  "event_routines": 27,
+  "memories_first_person": 490,
+  "facts_shard": 370,
+  "relationship_edges": 353,
+  "narrative_documents": 21,
+  "knowledge_items": 101,
+  "life_skills": 55,
+  "communication": 30,
+  "food": 37,
+  "interests": 21,
+  "profiles_total": 279,
+  "parallel_days": 47,
+  "parallel_events": 179,
+  "tradeoff_days": 35,
+  "causal_links": 75
+ },
+ "verification": {
+  "postgres": "一次性 PostgreSQL 16 从零加载：bootstrap_life_history + bootstrap_authorized_biography",
+  "first_run": "people_entities=144 place_entities=110 facts=370 relationships=340 timeline_events=638 event_people=1524 event_time_bounds=611 day_event_links=403 memories=490 retrieval_documents=1403 documents=21 coverage_cells_updated=37 period_coverage_updated=162 routines=27 missing_calendar_days=9",
+  "second_run": "全部为 0",
+  "tests": "full pytest 492 passed on fresh PostgreSQL 16",
+  "db_after_load": "entities=267 facts=381 relationships=456 timeline_events=661 memory_items=501 retrieval_documents=1664 coverage=4 confirmed/20 sourced/17 partial/22 unknown"
+ }
+}

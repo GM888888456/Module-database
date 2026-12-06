@@ -1,0 +1,64 @@
+{
+  "verification": "post-057 + main-cd3cc6a",
+  "at": "2026-12-06T09:02:00+00:00",
+  "backup_drill": {
+    "passed": true,
+    "verified": true,
+    "diffs": [],
+    "duration_ms": 60767,
+    "tables": {
+      "memory_items": 539,
+      "retrieval_documents": 7607,
+      "facts": 660,
+      "memory_events": 45,
+      "async_jobs": 178,
+      "audit_events": 666,
+      "entities": 271,
+      "principals": 3
+    },
+    "zero_delete": true,
+    "scratch_dropped": true,
+    "gap": "archive_mode=off (no PITR)"
+  },
+  "index_rebuild": {
+    "prod_readonly": {
+      "fts": [
+        "healthy",
+        "healthy"
+      ],
+      "embedding": "embedding_column_absent",
+      "zero_writes": true
+    },
+    "scratch_e2e": {
+      "drop_created_valid": true,
+      "committed_with_vector": 10,
+      "failed_reset": 10,
+      "blocked_by_policy": 2287
+    }
+  },
+  "health": {
+    "api_health_http": 200,
+    "write_latency_samples": 16,
+    "write_p95_ms": 9.67,
+    "recall_samples": 2,
+    "failure_rate": 0.0,
+    "dead_letter": 0,
+    "persister_errors": 0,
+    "logs_clean": true
+  },
+  "scheduler": {
+    "run_scheduler_stalled": false,
+    "evidence": [
+      "MEMORY_EVENT_DRAIN 166 SUCCEEDED (每分钟持续)",
+      "MEMORY_CONSOLIDATION 14 on-schedule",
+      "memory_events queued=0",
+      "dead_letters=0",
+      "obs_audit 41 rows @ exact 300s interval"
+    ],
+    "deployed_code_includes_agent7_finally_fix": true
+  },
+  "remaining_gaps": [
+    "WAL 归档 off（PITR 不可用）",
+    "embedding 管线未部署（2287 行 mutability 阻塞积压）"
+  ]
+}

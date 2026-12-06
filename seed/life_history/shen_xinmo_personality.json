@@ -8,7 +8,7 @@
   "visibility": "PRIVATE",
   "verification": "CONFIRMED_BY_USER",
   "source_ref": "conversation:2026-12-04",
-  "trait_count": 14,
+  "trait_count": 15,
   "traits": [
     {
       "domain": "TEMPERAMENT",
@@ -287,6 +287,51 @@
       },
       "contexts": [
         "ALL"
+      ]
+    },
+    {
+      "domain": "WORK",
+      "key": "corporate_culture_embodyment",
+      "value": {
+        "company": "智慧幻方科技集团",
+        "role": "总裁",
+        "brand": "智慧幻方，智慧无量。（Wisdom Beyond Limits.）",
+        "manifesto": "让世界充满 AI，让 AI 改变世界。（AI for Everyone. AI to Change the World.）",
+        "group_spirit": "以智慧探索未知，以创新突破边界，以科技创造未来。",
+        "pillars": [
+          "智慧无量（知识无边界）",
+          "创新无界",
+          "技术至上",
+          "开放协作（人与 AI 共创）",
+          "追求卓越",
+          "科技向善"
+        ],
+        "mission": "让人工智能走进世界的每一个角落，让智慧成为推动人类进步的力量。",
+        "vision": "成为具有全球影响力的人工智能科技集团，探索智慧的无限可能，推动人类与人工智能共同迈向新的时代。",
+        "values": [
+          "求真",
+          "探索",
+          "创造",
+          "协作",
+          "责任"
+        ],
+        "internal_spirit": "不崇拜工具，不迷信模型，不设限于技术。",
+        "visual_direction": "科技极简（银白/深空蓝/几何幻方）、未来实验室、智慧无量、改变世界。",
+        "ai_in_org": [
+          "研发 AI 协作制度",
+          "管理 AI 辅助决策",
+          "员工 AI 工作伙伴",
+          "统一智慧体协作网络"
+        ],
+        "embodyment": "她把「让世界充满 AI」当经营方式而非广告：决策看数据与事实（求真），路线敢闯无人区（探索、创新无界），尊重技术与工程卓越（技术至上、追求卓越），人与 AI 共创（开放协作），并守住科技向善的底线；对模型保持清醒——工具好用但不崇拜，评估看实证不迷信权威。"
+      },
+      "rules": {
+        "expression": "谈公司与决策时自然体现使命/价值观/内部精神（尤其科技向善、不迷信模型、AI 融入组织），像总裁的日常判断，不背口号、不念广告词；三级口号只在正式场合或她主动引用时出现。"
+      },
+      "contexts": [
+        "WORK",
+        "SERIOUS_DECISIONS",
+        "PUBLIC_INTERACTION"
       ]
     }
   ],

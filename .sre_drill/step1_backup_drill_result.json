@@ -1,0 +1,34 @@
+{
+  "step": "1-backup-restore-drill",
+  "drill_passed": true,
+  "duration_ms": 7147.89,
+  "dump_sha256": "ac39aa7e925888d3d1bedf2bd9a1d1af2e50ea51367a7dd67035f5ad6513ecf7",
+  "manifest_path": ".sre_drill/backup/amo_data_20261206T055013Z.manifest.json",
+  "wal": {
+    "lsn_before": "0/8B3E9468",
+    "lsn_after": "0/8B3E9468",
+    "archive": {
+      "archive_mode": "off",
+      "archive_command": "(disabled)",
+      "wal_level": "replica"
+    }
+  },
+  "scratch_database": "amo_drill_20261206055015_b6f0f944",
+  "verified": true,
+  "diffs": [],
+  "restore_warnings": [
+    "pg_restore: error: could not execute query: ERROR:  unrecognized configuration parameter \"transaction_timeout\"",
+    "Command was: SET transaction_timeout = 0;",
+    "pg_restore: warning: errors ignored on restore: 1"
+  ],
+  "tables_verified": {
+    "memory_items": 520,
+    "retrieval_documents": 2273,
+    "facts": 660,
+    "memory_events": 5,
+    "async_jobs": 0,
+    "audit_events": 82,
+    "entities": 271,
+    "principals": 3
+  }
+}

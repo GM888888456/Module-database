@@ -2165,7 +2165,7 @@ def test_event_queue_follows_054_state_machine() -> None:
     assert expected_delay == 4.0
     core.data.transition(first, "queued", ts + timedelta(minutes=2))  # failed→queued 合法
 
-    # c) 事件类型契约：054 七类 + 057 深化四类之外拒绝入队
+    # c) 事件类型契约：054 七类 + 057 深化四类 + 065 上下文引擎三类之外拒绝入队
     with pytest.raises(QueueContractError):
         core.data.ingest(kind="x", ts=ts, summary="非法类型",
                          event_type="NotAnEventType")
@@ -2174,6 +2174,7 @@ def test_event_queue_follows_054_state_machine() -> None:
         "FileChanged", "AgentHandoff", "IncidentResolved",
         "InterestExpressed", "ScheduleMentioned", "EmotionTriggered",
         "PromiseMade",
+        "MessageReceived", "ConversationSummarized", "RelationExtracted",
     }
 
     # d) 滞留恢复：running + 租约过期 → retry

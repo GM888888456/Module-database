@@ -1,0 +1,30 @@
+{
+  "step": "2-index-rebuild-drill",
+  "prod_readonly_probe": {
+    "fts": [
+      "healthy",
+      "healthy"
+    ],
+    "embedding": "embedding_column_absent",
+    "zero_writes": true,
+    "counts": {
+      "memory_items": 522,
+      "async_jobs": 2
+    }
+  },
+  "scratch_end_to_end": {
+    "healthy_detect": "healthy",
+    "drop_then_created": "created",
+    "created_index_valid": true,
+    "embedding_batch": {
+      "status": "ok",
+      "processed": 10,
+      "failed": 0,
+      "blocked_by_policy": 2273
+    },
+    "fail_batch_status": "encoder_unavailable",
+    "fail_row_reset": "FAILED"
+  },
+  "bug_found_and_fixed": "claim SQL 未按 mutability 过滤 → APPEND_ONLY 行触发迁移005拒绝使整批 UPDATE 失败；已修复（认领仅 MUTABLE + blocked 积压单独上报）",
+  "blocked_backlog_metric": 2273.0
+}

@@ -92,9 +92,12 @@ def test_write_endpoints_require_company_write_scope():
     for key, route in write_routes.items():
         scopes = _collect_dependency_scopes(route)
         assert "data:write:domain:company" in scopes, f"{key} missing write scope"
-    assert ROUTES_SOURCE.count('require_scope("data:write:domain:company")') == 3
-    assert ROUTES_SOURCE.count('require_domain_scope(principal, "write", "company")') == 3
-    assert ROUTES_SOURCE.count("check_write_labels(principal") == 2
+    # 059 完整版 + 062 运营层（deals/customers/contracts/invoices/payments/
+    # cash/payables/financings/ops）后重新钉计数；_transition_deal 共享一个
+    # require_domain_scope，故 write 两计数差 5（6 个动作端点共用 1 处）。
+    assert ROUTES_SOURCE.count('require_scope("data:write:domain:company")') == 31
+    assert ROUTES_SOURCE.count('require_domain_scope(principal, "write", "company")') == 26
+    assert ROUTES_SOURCE.count("check_write_labels(principal") == 12
     assert "INSERT INTO audit_events" in ROUTES_SOURCE
 
 
@@ -111,9 +114,10 @@ def test_read_endpoints_require_company_read_scope_and_visibility_resolution():
     for key, route in read_routes.items():
         scopes = _collect_dependency_scopes(route)
         assert "data:read:domain:company" in scopes, f"{key} missing read scope"
-    assert ROUTES_SOURCE.count('require_scope("data:read:domain:company")') == 3
-    assert ROUTES_SOURCE.count('require_domain_scope(principal, "read", "company")') == 3
-    assert ROUTES_SOURCE.count("resolve_read_visibility(principal") == 3
+    # 059 完整版 + 062 运营层读端点（cash/market/org/deals 查询等）后重新钉计数
+    assert ROUTES_SOURCE.count('require_scope("data:read:domain:company")') == 21
+    assert ROUTES_SOURCE.count('require_domain_scope(principal, "read", "company")') == 21
+    assert ROUTES_SOURCE.count("resolve_read_visibility(principal") == 22
 
 
 def test_request_and_response_models_have_complete_fields():
@@ -130,7 +134,9 @@ def test_request_and_response_models_have_complete_fields():
         "lead_person", "status", "visibility", "verification", "reality_mode",
         "source_ref",
     } <= set(CompanyUnitCreate.model_fields)
-    assert {"status", "lead_person"} == set(CompanyUnitUpdate.model_fields)
+    # 062 运营层扩展：单元可改名称/预算/上级（汇报链）
+    assert {"status", "lead_person", "unit_name", "budget", "parent_unit_id"} == set(
+        CompanyUnitUpdate.model_fields)
     assert {
         "owner_entity_id", "unit_id", "record_type", "title", "description",
         "recorded_on", "visibility", "verification", "reality_mode",

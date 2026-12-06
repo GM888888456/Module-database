@@ -1,0 +1,1171 @@
+"""Company / organization domain operation routes (migration 052).
+
+company_units is MUTABLE state (department / team / product / project ...);
+company_records is an append-only ledger (milestones, decisions, fundraising,
+...): corrections are new compensating records, never in-place edits.
+"""
+
+import json
+from datetime import date, datetime
+from typing import Annotated, Any, Literal
+from uuid import UUID, uuid4
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
+
+from amo_data.auth import Principal, require_scope
+from amo_data.db import database
+from amo_data.permissions import (
+    check_write_labels,
+    require_domain_scope,
+    resolve_read_visibility,
+)
+
+router = APIRouter(prefix="/v1/company", tags=["domain-company"])
+
+UNIT_TYPES = (
+    "DEPARTMENT", "TEAM", "PRODUCT", "PROJECT", "BRANCH", "COMMITTEE", "OTHER",
+)
+UNIT_STATUSES = ("ACTIVE", "INACTIVE", "DISSOLVED")
+RECORD_TYPES = (
+    "MILESTONE", "DECISION", "FUNDRAISING", "PARTNERSHIP", "HIRING",
+    "PRODUCT_RELEASE", "FINANCE", "LEGAL", "OTHER",
+)
+
+_VISIBILITY = Literal["PRIVATE", "RELATIONSHIP", "GROUP", "PUBLIC"]
+_VERIFICATION = Literal[
+    "CONFIRMED_BY_USER", "CONFIRMED_BY_ADMIN", "OBSERVED", "PROPOSED",
+    "UNCONFIRMED", "INFERRED", "DISPUTED", "SUPERSEDED", "REJECTED",
+]
+_REALITY_MODE = Literal[
+    "REAL_WORLD_SOURCE", "FICTIONAL_CANON", "FICTIONAL_PROPOSAL",
+    "USER_ASSERTED", "TOOL_OBSERVED",
+]
+
+_UNIT_COLUMNS = """
+    id, owner_entity_id, organization_entity_id, unit_name, unit_type,
+    lead_person, status, partition, visibility, verification, mutability,
+    reality_mode, source_type, source_ref, created_at, updated_at
+"""
+_RECORD_COLUMNS = """
+    id, owner_entity_id, unit_id, record_type, title, description,
+    recorded_on, amount, currency, partition, visibility, verification,
+    mutability, reality_mode, source_type, source_ref, created_at
+"""
+
+
+class CompanyUnitCreate(BaseModel):
+    owner_entity_id: UUID
+    organization_entity_id: UUID | None = None
+    unit_name: str = Field(min_length=1, max_length=200)
+    unit_type: Literal[
+        "DEPARTMENT", "TEAM", "PRODUCT", "PROJECT", "BRANCH", "COMMITTEE", "OTHER",
+    ] = "DEPARTMENT"
+    lead_person: str | None = Field(default=None, max_length=200)
+    status: Literal["ACTIVE", "INACTIVE", "DISSOLVED"] = "ACTIVE"
+    visibility: _VISIBILITY = "PRIVATE"
+    verification: _VERIFICATION = "UNCONFIRMED"
+    reality_mode: _REALITY_MODE = "USER_ASSERTED"
+    source_ref: str | None = Field(default=None, max_length=500)
+
+
+class CompanyUnitUpdate(BaseModel):
+    status: Literal["ACTIVE", "INACTIVE", "DISSOLVED"] | None = None
+    lead_person: str | None = Field(default=None, max_length=200)
+
+
+class CompanyRecordCreate(BaseModel):
+    owner_entity_id: UUID
+    unit_id: UUID | None = None
+    record_type: Literal[
+        "MILESTONE", "DECISION", "FUNDRAISING", "PARTNERSHIP", "HIRING",
+        "PRODUCT_RELEASE", "FINANCE", "LEGAL", "OTHER",
+    ]
+    title: str = Field(min_length=1, max_length=300)
+    description: str | None = None
+    recorded_on: date | None = None
+    amount: float | None = None
+    currency: str = Field(default="CNY", max_length=8)
+    visibility: _VISIBILITY = "PRIVATE"
+    verification: _VERIFICATION = "UNCONFIRMED"
+    reality_mode: _REALITY_MODE = "USER_ASSERTED"
+    source_ref: str | None = Field(default=None, max_length=500)
+
+
+class CompanyUnitResponse(BaseModel):
+    id: UUID
+    owner_entity_id: UUID
+    organization_entity_id: UUID | None
+    unit_name: str
+    unit_type: str
+    lead_person: str | None
+    status: str
+    partition: str
+    visibility: str
+    verification: str
+    mutability: str
+    reality_mode: str
+    source_type: str
+    source_ref: str | None
+    created_at: datetime
+    updated_at: datetime
+
+
+class CompanyRecordResponse(BaseModel):
+    id: UUID
+    owner_entity_id: UUID
+    unit_id: UUID | None
+    record_type: str
+    title: str
+    description: str | None
+    recorded_on: date | None
+    amount: float | None
+    currency: str
+    partition: str
+    visibility: str
+    verification: str
+    mutability: str
+    reality_mode: str
+    source_type: str
+    source_ref: str | None
+    created_at: datetime
+
+
+async def _ensure_entity_exists(conn, entity_id: UUID, detail: str) -> None:
+    exists = await conn.fetchval(
+        "SELECT EXISTS(SELECT 1 FROM entities WHERE id = $1 AND deleted_at IS NULL)",
+        entity_id,
+    )
+    if not exists:
+        raise HTTPException(status_code=404, detail=detail)
+
+
+@router.post("/units", response_model=CompanyUnitResponse)
+async def create_company_unit(
+    request: CompanyUnitCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> CompanyUnitResponse:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", "company")
+    unit_id = uuid4()
+    async with database.connection() as conn:
+        async with conn.transaction():
+            await _ensure_entity_exists(conn, request.owner_entity_id, "owner_entity_not_found")
+            if request.organization_entity_id is not None:
+                await _ensure_entity_exists(
+                    conn, request.organization_entity_id, "organization_entity_not_found",
+                )
+            row = await conn.fetchrow(
+                f"""
+                INSERT INTO company_units (
+                    id, owner_entity_id, organization_entity_id, unit_name,
+                    unit_type, lead_person, status, partition, visibility,
+                    verification, mutability, reality_mode, source_type, source_ref
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,'GROWTH',$8,$9,'MUTABLE',$10,
+                    'PLUGIN_EVENT',$11
+                )
+                RETURNING {_UNIT_COLUMNS}
+                """,
+                unit_id, request.owner_entity_id, request.organization_entity_id,
+                request.unit_name, request.unit_type, request.lead_person,
+                request.status, request.visibility, request.verification,
+                request.reality_mode, request.source_ref,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'CREATE','COMPANY_UNIT',$2,'ALLOW',$3::jsonb)
+                """,
+                principal.id, str(unit_id),
+                json.dumps({"unit_name": request.unit_name, "unit_type": request.unit_type}),
+            )
+    return CompanyUnitResponse(**dict(row))
+
+
+@router.get("/units")
+async def list_company_units(
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+    owner_entity_id: UUID | None = None,
+    unit_type: str | None = None,
+    status: str | None = None,
+) -> dict[str, Any]:
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    if unit_type is not None and unit_type not in UNIT_TYPES:
+        raise HTTPException(status_code=422, detail="invalid_unit_type_filter")
+    if status is not None and status not in UNIT_STATUSES:
+        raise HTTPException(status_code=422, detail="invalid_status_filter")
+    async with database.connection() as conn:
+        rows = await conn.fetch(
+            f"""
+            SELECT {_UNIT_COLUMNS}
+            FROM company_units
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+              AND ($3::text IS NULL OR unit_type = $3)
+              AND ($4::text IS NULL OR status = $4)
+            ORDER BY created_at DESC
+            LIMIT 200
+            """,
+            allowed_visibility, owner_entity_id, unit_type, status,
+        )
+    items = [CompanyUnitResponse(**dict(row)).model_dump(mode="json") for row in rows]
+    return {"items": items, "count": len(items)}
+
+
+@router.patch("/units/{unit_id}", response_model=CompanyUnitResponse)
+async def update_company_unit(
+    unit_id: UUID,
+    request: CompanyUnitUpdate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> CompanyUnitResponse:
+    require_domain_scope(principal, "write", "company")
+    changes = request.model_dump(exclude_unset=True)
+    if not changes:
+        raise HTTPException(status_code=422, detail="no_fields_to_update")
+    async with database.connection() as conn:
+        async with conn.transaction():
+            current = await conn.fetchrow(
+                f"""
+                SELECT {_UNIT_COLUMNS}
+                FROM company_units WHERE id = $1
+                FOR UPDATE
+                """,
+                unit_id,
+            )
+            if current is None:
+                raise HTTPException(status_code=404, detail="company_unit_not_found")
+            if current["mutability"] in {"IMMUTABLE", "APPEND_ONLY"}:
+                raise HTTPException(status_code=409, detail="company_unit_not_mutable")
+            status = changes.get("status", current["status"])
+            lead_person = changes.get("lead_person", current["lead_person"])
+            row = await conn.fetchrow(
+                f"""
+                UPDATE company_units
+                SET status = $2, lead_person = $3, updated_at = now()
+                WHERE id = $1
+                RETURNING {_UNIT_COLUMNS}
+                """,
+                unit_id, status, lead_person,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'UPDATE','COMPANY_UNIT',$2,'ALLOW',$3::jsonb)
+                """,
+                principal.id, str(unit_id),
+                json.dumps({"changed": sorted(changes)}),
+            )
+    return CompanyUnitResponse(**dict(row))
+
+
+@router.post("/records", response_model=CompanyRecordResponse)
+async def create_company_record(
+    request: CompanyRecordCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> CompanyRecordResponse:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", "company")
+    record_id = uuid4()
+    async with database.connection() as conn:
+        async with conn.transaction():
+            await _ensure_entity_exists(conn, request.owner_entity_id, "owner_entity_not_found")
+            if request.unit_id is not None:
+                unit = await conn.fetchrow(
+                    "SELECT owner_entity_id FROM company_units WHERE id = $1",
+                    request.unit_id,
+                )
+                if unit is None:
+                    raise HTTPException(status_code=404, detail="record_unit_not_found")
+                if unit["owner_entity_id"] != request.owner_entity_id:
+                    raise HTTPException(status_code=409, detail="record_unit_owner_mismatch")
+            row = await conn.fetchrow(
+                f"""
+                INSERT INTO company_records (
+                    id, owner_entity_id, unit_id, record_type, title,
+                    description, recorded_on, amount, currency, partition,
+                    visibility, verification, mutability, reality_mode,
+                    source_type, source_ref
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,'GROWTH',$10,$11,'APPEND_ONLY',$12,
+                    'PLUGIN_EVENT',$13
+                )
+                RETURNING {_RECORD_COLUMNS}
+                """,
+                record_id, request.owner_entity_id, request.unit_id,
+                request.record_type, request.title, request.description,
+                request.recorded_on, request.amount, request.currency,
+                request.visibility, request.verification,
+                request.reality_mode, request.source_ref,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'CREATE','COMPANY_RECORD',$2,'ALLOW',$3::jsonb)
+                """,
+                principal.id, str(record_id),
+                json.dumps({
+                    "record_type": request.record_type,
+                    "unit_id": str(request.unit_id) if request.unit_id else None,
+                }),
+            )
+    return CompanyRecordResponse(**dict(row))
+
+
+@router.get("/records")
+async def list_company_records(
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+    owner_entity_id: UUID | None = None,
+    unit_id: UUID | None = None,
+    record_type: str | None = None,
+    recorded_on_from: date | None = None,
+    recorded_on_to: date | None = None,
+) -> dict[str, Any]:
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    if record_type is not None and record_type not in RECORD_TYPES:
+        raise HTTPException(status_code=422, detail="invalid_record_type_filter")
+    if (
+        recorded_on_from is not None
+        and recorded_on_to is not None
+        and recorded_on_from > recorded_on_to
+    ):
+        raise HTTPException(status_code=422, detail="invalid_recorded_on_range")
+    async with database.connection() as conn:
+        rows = await conn.fetch(
+            f"""
+            SELECT {_RECORD_COLUMNS}
+            FROM company_records
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+              AND ($3::uuid IS NULL OR unit_id = $3)
+              AND ($4::text IS NULL OR record_type = $4)
+              AND ($5::date IS NULL OR recorded_on >= $5)
+              AND ($6::date IS NULL OR recorded_on <= $6)
+            ORDER BY recorded_on DESC NULLS LAST, created_at DESC
+            LIMIT 200
+            """,
+            allowed_visibility, owner_entity_id, unit_id, record_type,
+            recorded_on_from, recorded_on_to,
+        )
+    items = [CompanyRecordResponse(**dict(row)).model_dump(mode="json") for row in rows]
+    return {"items": items, "count": len(items)}
+
+
+@router.get("/records/{record_id}", response_model=CompanyRecordResponse)
+async def get_company_record(
+    record_id: UUID,
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+) -> CompanyRecordResponse:
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    async with database.connection() as conn:
+        row = await conn.fetchrow(
+            f"""
+            SELECT {_RECORD_COLUMNS}
+            FROM company_records
+            WHERE id = $1 AND visibility = ANY($2::text[])
+            """,
+            record_id, allowed_visibility,
+        )
+    if row is None:
+        raise HTTPException(status_code=404, detail="record_not_found")
+    return CompanyRecordResponse(**dict(row))
+
+# ---------------------------------------------------------------------------
+# Full company module (migration 059): profile / members / financials plus
+# read-side aggregations the control panel consumes (one overview call).
+# ---------------------------------------------------------------------------
+
+PROFILE_COLUMNS = """
+    id, owner_entity_id, company_name, industry, scale, headcount, status,
+    founded_on, hq, description, partition, visibility, verification,
+    mutability, reality_mode, source_type, source_ref, created_at, updated_at
+"""
+MEMBER_COLUMNS = """
+    id, owner_entity_id, unit_id, person_entity_id, name, role, status,
+    joined_on, note, partition, visibility, verification, mutability,
+    reality_mode, source_type, source_ref, created_at, updated_at
+"""
+FINANCIAL_COLUMNS = """
+    id, owner_entity_id, unit_id, period, revenue, cost, currency, note,
+    partition, visibility, verification, mutability, reality_mode,
+    source_type, source_ref, created_at
+"""
+
+MEMBER_STATUSES = ("ACTIVE", "INACTIVE", "LEFT")
+
+
+class CompanyProfileCreate(BaseModel):
+    owner_entity_id: UUID
+    company_name: str = Field(min_length=1, max_length=200)
+    industry: str | None = Field(default=None, max_length=120)
+    scale: str | None = Field(default=None, max_length=120)
+    headcount: int | None = Field(default=None, ge=0)
+    status: Literal["ACTIVE", "INACTIVE", "DISSOLVED"] = "ACTIVE"
+    founded_on: date | None = None
+    hq: str | None = Field(default=None, max_length=200)
+    description: str | None = None
+    visibility: _VISIBILITY = "PRIVATE"
+    verification: _VERIFICATION = "UNCONFIRMED"
+    reality_mode: _REALITY_MODE = "USER_ASSERTED"
+    source_ref: str | None = Field(default=None, max_length=500)
+
+
+class CompanyProfileUpdate(BaseModel):
+    company_name: str | None = Field(default=None, min_length=1, max_length=200)
+    industry: str | None = Field(default=None, max_length=120)
+    scale: str | None = Field(default=None, max_length=120)
+    headcount: int | None = Field(default=None, ge=0)
+    status: Literal["ACTIVE", "INACTIVE", "DISSOLVED"] | None = None
+    founded_on: date | None = None
+    hq: str | None = Field(default=None, max_length=200)
+    description: str | None = None
+
+
+class CompanyProfileResponse(BaseModel):
+    id: UUID
+    owner_entity_id: UUID
+    company_name: str
+    industry: str | None
+    scale: str | None
+    headcount: int | None
+    status: str
+    founded_on: date | None
+    hq: str | None
+    description: str | None
+    partition: str
+    visibility: str
+    verification: str
+    mutability: str
+    reality_mode: str
+    source_type: str
+    source_ref: str | None
+    created_at: datetime
+    updated_at: datetime
+
+
+class CompanyMemberCreate(BaseModel):
+    owner_entity_id: UUID
+    unit_id: UUID | None = None
+    person_entity_id: UUID | None = None
+    name: str = Field(min_length=1, max_length=200)
+    role: str | None = Field(default=None, max_length=120)
+    status: Literal["ACTIVE", "INACTIVE", "LEFT"] = "ACTIVE"
+    joined_on: date | None = None
+    note: str | None = None
+    visibility: _VISIBILITY = "PRIVATE"
+    verification: _VERIFICATION = "UNCONFIRMED"
+    reality_mode: _REALITY_MODE = "USER_ASSERTED"
+    source_ref: str | None = Field(default=None, max_length=500)
+
+
+class CompanyMemberUpdate(BaseModel):
+    unit_id: UUID | None = None
+    person_entity_id: UUID | None = None
+    name: str | None = Field(default=None, min_length=1, max_length=200)
+    role: str | None = Field(default=None, max_length=120)
+    status: Literal["ACTIVE", "INACTIVE", "LEFT"] | None = None
+    joined_on: date | None = None
+    note: str | None = None
+
+
+class CompanyMemberResponse(BaseModel):
+    id: UUID
+    owner_entity_id: UUID
+    unit_id: UUID | None
+    person_entity_id: UUID | None
+    name: str
+    role: str | None
+    status: str
+    joined_on: date | None
+    note: str | None
+    partition: str
+    visibility: str
+    verification: str
+    mutability: str
+    reality_mode: str
+    source_type: str
+    source_ref: str | None
+    created_at: datetime
+    updated_at: datetime
+
+
+class CompanyFinancialCreate(BaseModel):
+    owner_entity_id: UUID
+    unit_id: UUID | None = None
+    period: str = Field(pattern=r"^[0-9]{4}-(0[1-9]|1[0-2])$")
+    revenue: float = 0.0
+    cost: float = 0.0
+    currency: str = Field(default="CNY", max_length=8)
+    note: str | None = None
+    visibility: _VISIBILITY = "PRIVATE"
+    verification: _VERIFICATION = "UNCONFIRMED"
+    reality_mode: _REALITY_MODE = "USER_ASSERTED"
+    source_ref: str | None = Field(default=None, max_length=500)
+
+
+class CompanyFinancialResponse(BaseModel):
+    id: UUID
+    owner_entity_id: UUID
+    unit_id: UUID | None
+    period: str
+    revenue: float
+    cost: float
+    currency: str
+    note: str | None
+    partition: str
+    visibility: str
+    verification: str
+    mutability: str
+    reality_mode: str
+    source_type: str
+    source_ref: str | None
+    created_at: datetime
+
+
+async def _ensure_unit_same_owner(conn, unit_id: UUID, owner_entity_id: UUID) -> None:
+    """Unit must exist and belong to the same owner (same rule as records)."""
+    unit = await conn.fetchrow(
+        "SELECT owner_entity_id FROM company_units WHERE id = $1", unit_id,
+    )
+    if unit is None:
+        raise HTTPException(status_code=404, detail="record_unit_not_found")
+    if unit["owner_entity_id"] != owner_entity_id:
+        raise HTTPException(status_code=409, detail="record_unit_owner_mismatch")
+
+
+# ---- company profile (公司详情：规模 / 行业 / 状态) ------------------------
+
+@router.get("/profile", response_model=CompanyProfileResponse)
+async def get_company_profile(
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+    owner_entity_id: UUID = Query(...),
+) -> CompanyProfileResponse:
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    async with database.connection() as conn:
+        row = await conn.fetchrow(
+            f"""
+            SELECT {PROFILE_COLUMNS}
+            FROM company_profiles
+            WHERE owner_entity_id = $1 AND visibility = ANY($2::text[])
+            ORDER BY updated_at DESC
+            LIMIT 1
+            """,
+            owner_entity_id, allowed_visibility,
+        )
+    if row is None:
+        raise HTTPException(status_code=404, detail="profile_not_found")
+    return CompanyProfileResponse(**dict(row))
+
+
+@router.post("/profile", response_model=CompanyProfileResponse)
+async def upsert_company_profile(
+    request: CompanyProfileCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> CompanyProfileResponse:
+    """One profile per owner entity: insert, or update the existing row."""
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", "company")
+    async with database.connection() as conn:
+        async with conn.transaction():
+            await _ensure_entity_exists(conn, request.owner_entity_id, "owner_entity_not_found")
+            row = await conn.fetchrow(
+                f"""
+                INSERT INTO company_profiles (
+                    id, owner_entity_id, company_name, industry, scale,
+                    headcount, status, founded_on, hq, description, partition,
+                    visibility, verification, mutability, reality_mode,
+                    source_type, source_ref
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'GROWTH',$11,$12,'MUTABLE',$13,
+                    'PLUGIN_EVENT',$14
+                )
+                ON CONFLICT (owner_entity_id) DO UPDATE SET
+                    company_name = EXCLUDED.company_name,
+                    industry = EXCLUDED.industry,
+                    scale = EXCLUDED.scale,
+                    headcount = EXCLUDED.headcount,
+                    status = EXCLUDED.status,
+                    founded_on = EXCLUDED.founded_on,
+                    hq = EXCLUDED.hq,
+                    description = EXCLUDED.description,
+                    updated_at = now()
+                RETURNING {PROFILE_COLUMNS}
+                """,
+                uuid4(), request.owner_entity_id, request.company_name,
+                request.industry, request.scale, request.headcount,
+                request.status, request.founded_on, request.hq,
+                request.description, request.visibility, request.verification,
+                request.reality_mode, request.source_ref,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'UPSERT','COMPANY_PROFILE',$2,'ALLOW',$3::jsonb)
+                """,
+                principal.id, str(row["id"]),
+                json.dumps({"company_name": request.company_name}),
+            )
+    return CompanyProfileResponse(**dict(row))
+
+
+@router.patch("/profile/{profile_id}", response_model=CompanyProfileResponse)
+async def update_company_profile(
+    profile_id: UUID,
+    request: CompanyProfileUpdate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> CompanyProfileResponse:
+    require_domain_scope(principal, "write", "company")
+    changes = request.model_dump(exclude_unset=True)
+    if not changes:
+        raise HTTPException(status_code=422, detail="no_fields_to_update")
+    async with database.connection() as conn:
+        async with conn.transaction():
+            current = await conn.fetchrow(
+                f"""
+                SELECT {PROFILE_COLUMNS}
+                FROM company_profiles WHERE id = $1
+                FOR UPDATE
+                """,
+                profile_id,
+            )
+            if current is None:
+                raise HTTPException(status_code=404, detail="profile_not_found")
+            if current["mutability"] in {"IMMUTABLE", "APPEND_ONLY"}:
+                raise HTTPException(status_code=409, detail="company_profile_not_mutable")
+            row = await conn.fetchrow(
+                f"""
+                UPDATE company_profiles SET
+                    company_name = $2, industry = $3, scale = $4, headcount = $5,
+                    status = $6, founded_on = $7, hq = $8, description = $9,
+                    updated_at = now()
+                WHERE id = $1
+                RETURNING {PROFILE_COLUMNS}
+                """,
+                profile_id,
+                changes.get("company_name", current["company_name"]),
+                changes.get("industry", current["industry"]),
+                changes.get("scale", current["scale"]),
+                changes.get("headcount", current["headcount"]),
+                changes.get("status", current["status"]),
+                changes.get("founded_on", current["founded_on"]),
+                changes.get("hq", current["hq"]),
+                changes.get("description", current["description"]),
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'UPDATE','COMPANY_PROFILE',$2,'ALLOW',$3::jsonb)
+                """,
+                principal.id, str(profile_id),
+                json.dumps({"changed": sorted(changes)}),
+            )
+    return CompanyProfileResponse(**dict(row))
+
+
+# ---- company members (公司成员 / 角色) ------------------------------------
+
+@router.get("/members")
+async def list_company_members(
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+    owner_entity_id: UUID | None = None,
+    unit_id: UUID | None = None,
+    role: str | None = None,
+    status: str | None = None,
+) -> dict[str, Any]:
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    if status is not None and status not in MEMBER_STATUSES:
+        raise HTTPException(status_code=422, detail="invalid_status_filter")
+    async with database.connection() as conn:
+        rows = await conn.fetch(
+            f"""
+            SELECT {MEMBER_COLUMNS}
+            FROM company_members
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+              AND ($3::uuid IS NULL OR unit_id = $3)
+              AND ($4::text IS NULL OR role = $4)
+              AND ($5::text IS NULL OR status = $5)
+            ORDER BY status ASC, created_at DESC
+            LIMIT 500
+            """,
+            allowed_visibility, owner_entity_id, unit_id, role, status,
+        )
+    items = [CompanyMemberResponse(**dict(row)).model_dump(mode="json") for row in rows]
+    return {"items": items, "count": len(items)}
+
+
+@router.post("/members", response_model=CompanyMemberResponse)
+async def create_company_member(
+    request: CompanyMemberCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> CompanyMemberResponse:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", "company")
+    member_id = uuid4()
+    async with database.connection() as conn:
+        async with conn.transaction():
+            await _ensure_entity_exists(conn, request.owner_entity_id, "owner_entity_not_found")
+            if request.unit_id is not None:
+                await _ensure_unit_same_owner(conn, request.unit_id, request.owner_entity_id)
+            if request.person_entity_id is not None:
+                await _ensure_entity_exists(
+                    conn, request.person_entity_id, "person_entity_not_found",
+                )
+            row = await conn.fetchrow(
+                f"""
+                INSERT INTO company_members (
+                    id, owner_entity_id, unit_id, person_entity_id, name, role,
+                    status, joined_on, note, partition, visibility, verification,
+                    mutability, reality_mode, source_type, source_ref
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,'GROWTH',$10,$11,'MUTABLE',$12,
+                    'PLUGIN_EVENT',$13
+                )
+                RETURNING {MEMBER_COLUMNS}
+                """,
+                member_id, request.owner_entity_id, request.unit_id,
+                request.person_entity_id, request.name, request.role,
+                request.status, request.joined_on, request.note,
+                request.visibility, request.verification,
+                request.reality_mode, request.source_ref,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'CREATE','COMPANY_MEMBER',$2,'ALLOW',$3::jsonb)
+                """,
+                principal.id, str(member_id),
+                json.dumps({"name": request.name, "role": request.role}),
+            )
+    return CompanyMemberResponse(**dict(row))
+
+
+@router.patch("/members/{member_id}", response_model=CompanyMemberResponse)
+async def update_company_member(
+    member_id: UUID,
+    request: CompanyMemberUpdate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> CompanyMemberResponse:
+    """Role / status / unit changes. Removal = status LEFT (runtime keeps no
+    DELETE grant; hard delete is owner-only ops, see delete endpoint below)."""
+    require_domain_scope(principal, "write", "company")
+    changes = request.model_dump(exclude_unset=True)
+    if not changes:
+        raise HTTPException(status_code=422, detail="no_fields_to_update")
+    async with database.connection() as conn:
+        async with conn.transaction():
+            current = await conn.fetchrow(
+                f"""
+                SELECT {MEMBER_COLUMNS}
+                FROM company_members WHERE id = $1
+                FOR UPDATE
+                """,
+                member_id,
+            )
+            if current is None:
+                raise HTTPException(status_code=404, detail="member_not_found")
+            if current["mutability"] in {"IMMUTABLE", "APPEND_ONLY"}:
+                raise HTTPException(status_code=409, detail="company_member_not_mutable")
+            row = await conn.fetchrow(
+                f"""
+                UPDATE company_members SET
+                    unit_id = $2, person_entity_id = $3, name = $4, role = $5,
+                    status = $6, joined_on = $7, note = $8, updated_at = now()
+                WHERE id = $1
+                RETURNING {MEMBER_COLUMNS}
+                """,
+                member_id,
+                changes.get("unit_id", current["unit_id"]),
+                changes.get("person_entity_id", current["person_entity_id"]),
+                changes.get("name", current["name"]),
+                changes.get("role", current["role"]),
+                changes.get("status", current["status"]),
+                changes.get("joined_on", current["joined_on"]),
+                changes.get("note", current["note"]),
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'UPDATE','COMPANY_MEMBER',$2,'ALLOW',$3::jsonb)
+                """,
+                principal.id, str(member_id),
+                json.dumps({"changed": sorted(changes)}),
+            )
+    return CompanyMemberResponse(**dict(row))
+
+
+@router.delete("/members/{member_id}")
+async def delete_company_member(
+    member_id: UUID,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> dict[str, Any]:
+    """Hard delete (owner-controlled ops). Runtime role has no DELETE grant,
+    so day-to-day removal goes through PATCH status=LEFT."""
+    require_domain_scope(principal, "write", "company")
+    async with database.connection() as conn:
+        async with conn.transaction():
+            deleted = await conn.fetchval(
+                "DELETE FROM company_members WHERE id = $1 RETURNING id", member_id,
+            )
+            if deleted is None:
+                raise HTTPException(status_code=404, detail="member_not_found")
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'DELETE','COMPANY_MEMBER',$2,'ALLOW','{}'::jsonb)
+                """,
+                principal.id, str(member_id),
+            )
+    return {"ok": True, "deleted": str(deleted)}
+
+
+# ---- company financials (经营数据：营收 / 成本 / 利润) ---------------------
+
+@router.get("/financials")
+async def list_company_financials(
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+    owner_entity_id: UUID | None = None,
+    unit_id: UUID | None = None,
+    period_from: str | None = None,
+    period_to: str | None = None,
+) -> dict[str, Any]:
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    async with database.connection() as conn:
+        rows = await conn.fetch(
+            f"""
+            SELECT {FINANCIAL_COLUMNS}
+            FROM company_financials
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+              AND ($3::uuid IS NULL OR unit_id = $3)
+              AND ($4::text IS NULL OR period >= $4)
+              AND ($5::text IS NULL OR period <= $5)
+            ORDER BY period DESC, created_at DESC
+            LIMIT 200
+            """,
+            allowed_visibility, owner_entity_id, unit_id, period_from, period_to,
+        )
+    items = []
+    for row in rows:
+        item = CompanyFinancialResponse(**dict(row)).model_dump(mode="json")
+        item["profit"] = round(float(item["revenue"]) - float(item["cost"]), 2)
+        items.append(item)
+    return {"items": items, "count": len(items)}
+
+
+@router.post("/financials", response_model=CompanyFinancialResponse)
+async def create_company_financial(
+    request: CompanyFinancialCreate,
+    principal: Annotated[Principal, Depends(require_scope("data:write:domain:company"))],
+) -> CompanyFinancialResponse:
+    check_write_labels(principal, request.visibility, request.verification)
+    require_domain_scope(principal, "write", "company")
+    fin_id = uuid4()
+    async with database.connection() as conn:
+        async with conn.transaction():
+            await _ensure_entity_exists(conn, request.owner_entity_id, "owner_entity_not_found")
+            if request.unit_id is not None:
+                await _ensure_unit_same_owner(conn, request.unit_id, request.owner_entity_id)
+            row = await conn.fetchrow(
+                f"""
+                INSERT INTO company_financials (
+                    id, owner_entity_id, unit_id, period, revenue, cost,
+                    currency, note, partition, visibility, verification,
+                    mutability, reality_mode, source_type, source_ref
+                ) VALUES (
+                    $1,$2,$3,$4,$5,$6,$7,$8,'GROWTH',$9,$10,'APPEND_ONLY',$11,
+                    'PLUGIN_EVENT',$12
+                )
+                RETURNING {FINANCIAL_COLUMNS}
+                """,
+                fin_id, request.owner_entity_id, request.unit_id, request.period,
+                request.revenue, request.cost, request.currency, request.note,
+                request.visibility, request.verification,
+                request.reality_mode, request.source_ref,
+            )
+            await conn.execute(
+                """
+                INSERT INTO audit_events
+                    (principal_id, action, resource_type, resource_id, outcome, metadata)
+                VALUES ($1,'CREATE','COMPANY_FINANCIAL',$2,'ALLOW',$3::jsonb)
+                """,
+                principal.id, str(fin_id),
+                json.dumps({"period": request.period, "unit_id": str(request.unit_id) if request.unit_id else None}),
+            )
+    return CompanyFinancialResponse(**dict(row))
+
+
+@router.get("/financials/summary")
+async def company_financials_summary(
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+    owner_entity_id: UUID | None = None,
+    unit_id: UUID | None = None,
+) -> dict[str, Any]:
+    """Latest-row-per-period aggregation (append-only corrections win):
+    totals + per-period breakdown + profit margin."""
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    async with database.connection() as conn:
+        rows = await conn.fetch(
+            """
+            SELECT DISTINCT ON (period)
+                period, revenue, cost, currency
+            FROM company_financials
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+              AND ($3::uuid IS NULL OR unit_id = $3)
+            ORDER BY period, created_at DESC, id DESC
+            """,
+            allowed_visibility, owner_entity_id, unit_id,
+        )
+    periods = []
+    revenue_total = 0.0
+    cost_total = 0.0
+    for row in rows:
+        revenue = float(row["revenue"])
+        cost = float(row["cost"])
+        revenue_total += revenue
+        cost_total += cost
+        periods.append({
+            "period": row["period"],
+            "revenue": round(revenue, 2),
+            "cost": round(cost, 2),
+            "profit": round(revenue - cost, 2),
+            "currency": row["currency"],
+        })
+    periods.reverse()
+    profit_total = round(revenue_total - cost_total, 2)
+    return {
+        "periods": len(periods),
+        "revenue_total": round(revenue_total, 2),
+        "cost_total": round(cost_total, 2),
+        "profit_total": profit_total,
+        "margin": round(profit_total / revenue_total, 4) if revenue_total else None,
+        "by_period": periods,
+    }
+
+
+# ---- market / business aggregation over the records ledger ----------------
+
+@router.get("/market-summary")
+async def company_market_summary(
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+    owner_entity_id: UUID | None = None,
+    unit_id: UUID | None = None,
+) -> dict[str, Any]:
+    """Record counts + money sums by record_type (fundraising / partnership /
+    finance ... amounts) plus the most recent records for panel cards."""
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    async with database.connection() as conn:
+        agg_rows = await conn.fetch(
+            """
+            SELECT record_type, count(*) AS n,
+                   sum(amount) AS amount_total,
+                   count(amount) AS amount_rows
+            FROM company_records
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+              AND ($3::uuid IS NULL OR unit_id = $3)
+            GROUP BY record_type
+            ORDER BY record_type
+            """,
+            allowed_visibility, owner_entity_id, unit_id,
+        )
+        recent_rows = await conn.fetch(
+            f"""
+            SELECT {_RECORD_COLUMNS}
+            FROM company_records
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+              AND ($3::uuid IS NULL OR unit_id = $3)
+            ORDER BY recorded_on DESC NULLS LAST, created_at DESC
+            LIMIT 8
+            """,
+            allowed_visibility, owner_entity_id, unit_id,
+        )
+    by_type = []
+    total = 0
+    amount_total = 0.0
+    for row in agg_rows:
+        entry = {
+            "record_type": row["record_type"],
+            "count": row["n"],
+            "amount_total": round(float(row["amount_total"]), 2)
+            if row["amount_total"] is not None else None,
+            "amount_rows": row["amount_rows"],
+        }
+        by_type.append(entry)
+        total += row["n"]
+        if entry["amount_total"] is not None:
+            amount_total += entry["amount_total"]
+    return {
+        "total": total,
+        "amount_total": round(amount_total, 2),
+        "by_type": by_type,
+        "recent": [CompanyRecordResponse(**dict(r)).model_dump(mode="json") for r in recent_rows],
+    }
+
+
+# ---- one-shot overview for the control panel (fast first paint) -----------
+
+@router.get("/overview")
+async def company_overview(
+    principal: Annotated[Principal, Depends(require_scope("data:read:domain:company"))],
+    owner_entity_id: UUID | None = None,
+) -> dict[str, Any]:
+    """Bundle the panel needs in one round-trip: profile, unit/member/record
+    counts, financial summary and the recent-activity cards."""
+    require_domain_scope(principal, "read", "company")
+    allowed_visibility = resolve_read_visibility(principal, scope_type="PRIVATE")
+    async with database.connection() as conn:
+        profile = await conn.fetchrow(
+            f"""
+            SELECT {PROFILE_COLUMNS}
+            FROM company_profiles
+            WHERE ($1::uuid IS NULL OR owner_entity_id = $1)
+              AND visibility = ANY($2::text[])
+            ORDER BY updated_at DESC
+            LIMIT 1
+            """,
+            owner_entity_id, allowed_visibility,
+        )
+        unit_rows = await conn.fetch(
+            """
+            SELECT unit_type, status, count(*) AS n
+            FROM company_units
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+            GROUP BY unit_type, status
+            """,
+            allowed_visibility, owner_entity_id,
+        )
+        member_counts = await conn.fetchrow(
+            """
+            SELECT count(*) AS total,
+                   count(*) FILTER (WHERE status = 'ACTIVE') AS active,
+                   count(*) FILTER (WHERE status = 'LEFT') AS left_count
+            FROM company_members
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+            """,
+            allowed_visibility, owner_entity_id,
+        )
+        record_agg = await conn.fetch(
+            """
+            SELECT count(*) AS total,
+                   count(amount) AS amount_rows,
+                   sum(amount) AS amount_total
+            FROM company_records
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+            """,
+            allowed_visibility, owner_entity_id,
+        )
+        fin_rows = await conn.fetch(
+            """
+            SELECT DISTINCT ON (period) period, revenue, cost, currency
+            FROM company_financials
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+            ORDER BY period, created_at DESC, id DESC
+            """,
+            allowed_visibility, owner_entity_id,
+        )
+        recent_records = await conn.fetch(
+            f"""
+            SELECT {_RECORD_COLUMNS}
+            FROM company_records
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+            ORDER BY recorded_on DESC NULLS LAST, created_at DESC
+            LIMIT 5
+            """,
+            allowed_visibility, owner_entity_id,
+        )
+        recent_units = await conn.fetch(
+            f"""
+            SELECT {_UNIT_COLUMNS}
+            FROM company_units
+            WHERE visibility = ANY($1::text[])
+              AND ($2::uuid IS NULL OR owner_entity_id = $2)
+            ORDER BY created_at DESC
+            LIMIT 5
+            """,
+            allowed_visibility, owner_entity_id,
+        )
+
+    units_total = 0
+    units_active = 0
+    units_by_type: dict[str, int] = {}
+    units_by_status: dict[str, int] = {}
+    for row in unit_rows:
+        units_total += row["n"]
+        if row["status"] == "ACTIVE":
+            units_active += row["n"]
+        units_by_type[row["unit_type"]] = units_by_type.get(row["unit_type"], 0) + row["n"]
+        units_by_status[row["status"]] = units_by_status.get(row["status"], 0) + row["n"]
+
+    revenue_total = 0.0
+    cost_total = 0.0
+    fin_periods = []
+    for row in fin_rows:
+        revenue = float(row["revenue"])
+        cost = float(row["cost"])
+        revenue_total += revenue
+        cost_total += cost
+        fin_periods.append(row["period"])
+    fin_periods.sort()
+    profit_total = round(revenue_total - cost_total, 2)
+
+    return {
+        "owner_entity_id": str(owner_entity_id) if owner_entity_id else None,
+        "profile": CompanyProfileResponse(**dict(profile)).model_dump(mode="json")
+        if profile is not None else None,
+        "units": {
+            "total": units_total,
+            "active": units_active,
+            "by_type": units_by_type,
+            "by_status": units_by_status,
+        },
+        "members": {
+            "total": member_counts["total"],
+            "active": member_counts["active"],
+            "left": member_counts["left_count"],
+        },
+        "records": {
+            "total": record_agg["total"],
+            "amount_rows": record_agg["amount_rows"],
+            "amount_total": round(float(record_agg["amount_total"]), 2)
+            if record_agg["amount_total"] is not None else None,
+        },
+        "financials": {
+            "periods": len(fin_periods),
+            "revenue_total": round(revenue_total, 2),
+            "cost_total": round(cost_total, 2),
+            "profit_total": profit_total,
+            "margin": round(profit_total / revenue_total, 4) if revenue_total else None,
+            "first_period": fin_periods[0] if fin_periods else None,
+            "last_period": fin_periods[-1] if fin_periods else None,
+        },
+        "recent_records": [
+            CompanyRecordResponse(**dict(r)).model_dump(mode="json") for r in recent_records
+        ],
+        "recent_units": [
+            CompanyUnitResponse(**dict(r)).model_dump(mode="json") for r in recent_units
+        ],
+    }

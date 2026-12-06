@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException
 from amo_data.config import get_settings
 from amo_data.db import database
 from amo_data.routes import router
+from amo_data.relations_routes import router as relations_router
 from amo_data.write_routes import router as write_router
 from amo_data.schedule_routes import router as schedule_router
 from amo_data.job_routes import router as job_router
@@ -31,6 +32,7 @@ from amo_data.ui import router as ui_router
 TAGS_METADATA = [
     {"name": "operations", "description": "健康检查与服务根信息。"},
     {"name": "cognitive-data", "description": "核心认知数据读取：实体、事实、关系、时间线、记忆、检索上下文。"},
+    {"name": "relations", "description": "关系模块完整版：图谱（带权重）、人物档案、关系权限/分组、群记忆、关系变迁（对照 private_companion 关系与记忆/关系与权限页）。"},
     {"name": "cognitive-writes", "description": "核心认知数据写入与修订：实体/关系/时间线/记忆的幂等创建、修订（对照组）与基础提升。"},
     {"name": "life-history", "description": "人生史采集：年龄带/期覆盖、日历、检索点。"},
     {"name": "life-history-evidence", "description": "证据 intake：来源、获知渠道、事件/事实链接、来源谱系。"},
@@ -72,6 +74,7 @@ app = FastAPI(
 )
 app.include_router(ui_router)
 app.include_router(router)
+app.include_router(relations_router)
 app.include_router(write_router)
 app.include_router(schedule_router)
 app.include_router(job_router)
