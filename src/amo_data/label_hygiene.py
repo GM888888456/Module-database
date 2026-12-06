@@ -61,7 +61,7 @@ REAL_CONFIRM_VERIFICATIONS = {"CONFIRMED_BY_USER", "CONFIRMED_BY_ADMIN", "OBSERV
 # 带这些标签列的表（用于数据库清洗与校验）。
 LABELED_TABLES = (
     "timeline_events", "memory_items", "facts", "relationships", "entities",
-    "personality_traits", "style_examples", "schedules",
+    "personality_traits", "style_examples", "schedules", "retrieval_documents",
     "financial_accounts", "financial_transactions",
     "health_records", "medical_appointments", "medications",
     "company_units", "company_records",
