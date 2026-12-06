@@ -181,7 +181,9 @@ async def test_authorized_biography_loader_is_idempotent_and_writes_canon_record
             "FROM timeline_events WHERE title = '爷爷背她上山看日出'"
         )
         assert event["reality_mode"] == "FICTIONAL_CANON"
-        assert event["verification"] == "CONFIRMED_BY_USER"
+        # 标签卫生：FICTIONAL_CANON 不得携带 CONFIRMED_BY_USER（虚构≠用户确认为真），
+        # loader 落库末尾的清洗将其置为 UNCONFIRMED；用户授权由 reality_mode 与审计承载。
+        assert event["verification"] == "UNCONFIRMED"
         assert event["precision"] == "DAY"
         assert event["start_at"] is not None
         memory = await owner.fetchrow(

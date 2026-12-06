@@ -931,8 +931,8 @@
  "completion_definition": "完成指事实有来源、时间精度和人物关系，并能检索；不以填满所有槽位、生成大量文字或虚构细节作为完成标准。",
  "database_validation": {
   "branch": "mainline/db-2026-12-05",
-  "latest_migration": "051_protect_capacity_policy.sql",
-  "migration_count": 51,
+  "latest_migration": "052_domain_operation_modules.sql",
+  "migration_count": 52,
   "migration_runner": "SESSION_ADVISORY_LOCK_AND_SHA256_CHECKSUM",
   "postgres_version": 16,
   "database_image": "pgvector/pgvector:pg16",
@@ -973,7 +973,8 @@
    "migration_runner_discovery_and_checksum": true,
    "fresh_database_001_051_idempotent": true,
    "full_suite_with_postgres_integration": true,
-   "runtime_role_privilege_provisioning": true
+   "runtime_role_privilege_provisioning": true,
+   "fresh_database_001_052_idempotent": true
   },
   "production_migration_status": "EXECUTED_ON_MAINLINE_AND_DEPLOYED_051",
   "terminal_runtime_integration_status": "NOT_EXECUTED",
