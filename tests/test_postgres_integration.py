@@ -504,7 +504,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
             "canonical_fact_registry_rows": 26,
             "canonical_fact_source_links": 3,
             "public_context_sources": 4,
-            "personality_traits": 14,
+            "personality_traits": 15,
             "timeline_events": 23,
             "event_people": 29,
             "event_time_bounds": 23,
@@ -865,7 +865,7 @@ async def test_confirmed_life_history_seed_bootstrap_is_idempotent_and_loads_sou
         )
         assert home_context["location_label"] == "贵州省铜仁市德江县复兴镇贾村村"
         assert home_context["location_precision"] == "REGION"
-        assert personality_count == 14
+        assert personality_count == 15  # canon 已扩到 15 条（062 corporate_culture_embodyment）
         assert foundation_memory_count == 6
         assert growth_memory_count == 5
         assert spouse_edge_count == 1

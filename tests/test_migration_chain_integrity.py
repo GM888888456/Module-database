@@ -2,8 +2,18 @@
 
 The mainline branch (`mainline/db-2026-12-05`) is the single deployable
 migration chain: world-model 001-046 plus the re-numbered akc-only migrations
-047-051 plus the domain operation modules 052, Chinese FTS 053, and the
-active-memory series 054-058. These tests are filesystem-only and do not need PostgreSQL.
+047-051 plus the domain operation modules 052, Chinese FTS 053, the
+active-memory series 054-058, and the multi-agent domain expansions 059-065
+(company/health 059, finance/relationship 060, relation governance 061,
+company/finance/hospital operations 062, finance realtime balance 063,
+finance balance backfill 064, context retrieval engine 065).
+
+Since 058 the chain grew by domain module: several migrations may share one
+number prefix (the ledger primary key is the full file name and
+`python -m amo_data.migrate` sorts by name, so shared prefixes are applied in
+a deterministic order). The 001-058 core chain must stay hole-free; numbers
+beyond 058 may repeat but must never skip. These tests are filesystem-only
+and do not need PostgreSQL.
 """
 
 import re
@@ -13,7 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "migrations"
 MIGRATION_PATTERN = re.compile(r"^\d{3}_[a-z0-9_]+\.sql$")
-EXPECTED_MIGRATION_COUNT = 58
+#: 001-058 核心链 + 059-065 域模块扩展（含共享编号：059×2、060×2、062×3）。
+EXPECTED_MIGRATION_COUNT = 69
+#: 核心链止于 058；域模块扩展后的最大编号。
+CORE_CHAIN_LAST = 58
+MAX_MIGRATION_NUMBER = 65
 
 
 def migration_files() -> list[Path]:
@@ -24,14 +38,16 @@ def read(name: str) -> str:
     return (MIGRATIONS / name).read_text(encoding="utf-8")
 
 
-def test_migration_numbers_are_contiguous_from_001_to_058():
+def test_migration_numbers_are_contiguous_from_001_to_065():
     files = migration_files()
 
     assert len(files) == EXPECTED_MIGRATION_COUNT
     numbers = [int(path.name[:3]) for path in files]
-    # No holes and no duplicated version numbers: the ledger primary key is the
-    # file name and `python -m amo_data.migrate` sorts by name.
-    assert numbers == list(range(1, EXPECTED_MIGRATION_COUNT + 1))
+    # 001-058 核心链无洞无重复；059 起允许域模块共享编号，但不得跳号。
+    core = [n for n in numbers if n <= CORE_CHAIN_LAST]
+    assert core == list(range(1, CORE_CHAIN_LAST + 1))
+    assert sorted(set(numbers)) == list(range(1, MAX_MIGRATION_NUMBER + 1))
+    # 账本主键是文件名：文件名唯一，migrate 按名排序确定性应用。
     assert len(set(path.name for path in files)) == EXPECTED_MIGRATION_COUNT
 
 

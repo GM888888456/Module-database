@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 
 from amo_data.config import get_settings
+from amo_data.context_routes import router as context_router
 from amo_data.db import database
 from amo_data.routes import router
 from amo_data.relations_routes import router as relations_router
@@ -31,6 +32,7 @@ from amo_data.ui import router as ui_router
 # default style or colors; they only organize the operable surface by domain.
 TAGS_METADATA = [
     {"name": "operations", "description": "健康检查与服务根信息。"},
+    {"name": "context-engine", "description": "Context Retrieval Engine（065 五类表）：retrieve（识别→双检索合并→组装→模型 payload，原文/模型摘要来源分开）、recognize、assemble、update（记忆更新计划/执行）。/v1/context/retrieve 先于旧 FTS 路由注册，webui/SDK 入口命中引擎实现。"},
     {"name": "cognitive-data", "description": "核心认知数据读取：实体、事实、关系、时间线、记忆、检索上下文。"},
     {"name": "relations", "description": "关系模块完整版：图谱（带权重）、人物档案、关系权限/分组、群记忆、关系变迁（对照 private_companion 关系与记忆/关系与权限页）。"},
     {"name": "cognitive-writes", "description": "核心认知数据写入与修订：实体/关系/时间线/记忆的幂等创建、修订（对照组）与基础提升。"},
@@ -73,6 +75,10 @@ app = FastAPI(
     openapi_tags=TAGS_METADATA,
 )
 app.include_router(ui_router)
+# Context Retrieval Engine 路由必须先于 routes.router 注册：/v1/context/retrieve
+# 与 routes.py 旧 FTS 路由同路径同方法，FastAPI 按注册顺序首个匹配生效——
+# 此顺序保证 webui/SDK 入口真正调到 context_retrieval.py 的引擎实现。
+app.include_router(context_router)
 app.include_router(router)
 app.include_router(relations_router)
 app.include_router(write_router)

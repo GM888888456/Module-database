@@ -909,9 +909,10 @@ def test_docs_consistency_with_migrations():
 
     root = Path(__file__).resolve().parents[1]
     events_src = (root / "src" / "amo_data" / "memory_events.py").read_text(encoding="utf-8")
-    # 057 已把事件扩到十一类：头部说明不得再写"七类"
-    assert "十一类" in events_src
+    # 057 扩到十一类、065 再扩上下文引擎三类＝十四类：头部说明须与迁移一致
+    assert "十四类" in events_src
     assert "七类" not in events_src
+    assert "十一类" not in events_src
     # README 生产部署基线指向 058
     readme = (root / "README.md").read_text(encoding="utf-8")
     assert "058" in readme

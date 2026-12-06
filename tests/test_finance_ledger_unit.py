@@ -74,8 +74,10 @@ def _transaction_row(**overrides):
     row = {
         "id": TRANSACTION, "owner_entity_id": OWNER, "account_id": ACCOUNT,
         "transaction_type": "EXPENSE", "amount_cents": 30000, "currency": "CNY",
-        "counterparty": "测试商户", "category": "grocery", "transaction_at": NOW,
-        "note": None, "reverses_transaction_id": None, "partition": "GROWTH",
+        "counterparty": "测试商户", "category": "grocery", "tags": [],
+        "transaction_at": NOW,
+        "note": None, "reverses_transaction_id": None,
+        "transfer_group_id": None, "loan_id": None, "partition": "GROWTH",
         "visibility": "PRIVATE", "verification": "UNCONFIRMED",
         "mutability": "APPEND_ONLY", "reality_mode": "USER_ASSERTED",
         "source_type": "PLUGIN_EVENT", "source_ref": None, "created_at": NOW,
@@ -283,8 +285,11 @@ class BalanceSqlConsistencyTests(unittest.TestCase):
         source = (ROOT / "src/amo_data/finance_routes.py").read_text(encoding="utf-8")
         inflow_sql = finance_routes._sql_in_list(finance_routes._INFLOW_TYPES)
         outflow_sql = finance_routes._sql_in_list(finance_routes._OUTFLOW_TYPES)
-        self.assertEqual(inflow_sql, "('INCOME','REFUND')")
-        self.assertEqual(outflow_sql, "('EXPENSE','PAYMENT','TRANSFER')")
+        # 060 扩 TRANSFER_IN（转账入方）、062 扩 LOAN_REPAYMENT/LOAN_DISBURSE。
+        self.assertEqual(
+            inflow_sql, "('INCOME','REFUND','TRANSFER_IN','LOAN_REPAYMENT')")
+        self.assertEqual(
+            outflow_sql, "('EXPENSE','PAYMENT','TRANSFER','LOAN_DISBURSE')")
         self.assertIn("IN {inflow_sql}", source)
         self.assertIn("IN {outflow_sql}", source)
         self.assertIn("'REVERSAL'", source)
@@ -292,6 +297,7 @@ class BalanceSqlConsistencyTests(unittest.TestCase):
     def test_delta_function_covers_every_transaction_type(self):
         for tx_type in (
             "INCOME", "EXPENSE", "TRANSFER", "REFUND", "PAYMENT", "REVERSAL", "OTHER",
+            "TRANSFER_IN", "LOAN_DISBURSE", "LOAN_REPAYMENT",
         ):
             value = transaction_delta_cents(tx_type, 100, reversed_type=None)
             self.assertIsInstance(value, int)
@@ -529,7 +535,8 @@ class RouteHandlerTests(unittest.TestCase):
     # -- create_transaction ------------------------------------------------
 
     def test_create_transaction_success_is_append_only_and_audited(self):
-        self.conn.account_row = FakeRecord({"owner_entity_id": OWNER})
+        # create_transaction 现在 SELECT owner_entity_id, currency 并校验币种一致。
+        self.conn.account_row = FakeRecord({"owner_entity_id": OWNER, "currency": "CNY"})
         self.conn.insert_transaction_result = FakeRecord({"created_at": NOW})
         request = FinanceTransactionCreateRequest(
             owner_entity_id=OWNER, account_id=ACCOUNT,
@@ -549,11 +556,13 @@ class RouteHandlerTests(unittest.TestCase):
             p for k, sql, p in self.conn.calls
             if k == "fetchrow" and "INSERT INTO financial_transactions" in sql
         )
-        self.assertEqual(len(params), 17)
+        # 062 运营层扩展后 INSERT 带 tags/transfer_group_id/loan_id，共 20 个参数。
+        self.assertEqual(len(params), 20)
         self.assertEqual(params[2], ACCOUNT)
         self.assertEqual(params[3], "EXPENSE")
         self.assertEqual(params[4], 30000)
-        self.assertIsNotNone(params[8].utcoffset())  # transaction_at 默认带时区
+        self.assertEqual(params[8], [])  # tags 默认空列表
+        self.assertIsNotNone(params[9].utcoffset())  # transaction_at 默认带时区
 
         audits = [p for k, sql, p in self.conn.calls
                   if k == "execute" and "'CREATE','FINANCIAL_TRANSACTION'" in sql]
@@ -596,7 +605,8 @@ class RouteHandlerTests(unittest.TestCase):
         )
 
     def test_create_transaction_reversal_target_missing_returns_404(self):
-        self.conn.account_row = FakeRecord({"owner_entity_id": OWNER})
+        # create_transaction 现在 SELECT owner_entity_id, currency 并校验币种一致。
+        self.conn.account_row = FakeRecord({"owner_entity_id": OWNER, "currency": "CNY"})
         self.conn.reversal_row = None
         request = FinanceTransactionCreateRequest(
             owner_entity_id=OWNER, account_id=ACCOUNT,
@@ -609,7 +619,8 @@ class RouteHandlerTests(unittest.TestCase):
         self.assertEqual(ctx.exception.detail, "reverses_transaction_not_found")
 
     def test_create_transaction_reversal_mismatch_returns_422(self):
-        self.conn.account_row = FakeRecord({"owner_entity_id": OWNER})
+        # create_transaction 现在 SELECT owner_entity_id, currency 并校验币种一致。
+        self.conn.account_row = FakeRecord({"owner_entity_id": OWNER, "currency": "CNY"})
         self.conn.reversal_row = FakeRecord({
             "owner_entity_id": OWNER, "account_id": uuid4(),
         })
@@ -622,6 +633,22 @@ class RouteHandlerTests(unittest.TestCase):
             asyncio.run(finance_routes.create_transaction(request, _principal()))
         self.assertEqual(ctx.exception.status_code, 422)
         self.assertEqual(ctx.exception.detail, "reverses_transaction_mismatch")
+
+    def test_create_transaction_currency_mismatch_returns_422(self):
+        # 余额实时准的前提：入账币种必须与账户币种一致（不在账本里混币）。
+        self.conn.account_row = FakeRecord(
+            {"owner_entity_id": OWNER, "currency": "USD"})
+        request = FinanceTransactionCreateRequest(
+            owner_entity_id=OWNER, account_id=ACCOUNT,
+            transaction_type="EXPENSE", amount_cents=1, currency="CNY",
+        )
+        with self.assertRaises(HTTPException) as ctx:
+            asyncio.run(finance_routes.create_transaction(request, _principal()))
+        self.assertEqual(ctx.exception.status_code, 422)
+        self.assertEqual(ctx.exception.detail, "transaction_currency_mismatch")
+        self.assertEqual(
+            self.conn.sql_of("fetchrow", "INSERT INTO financial_transactions"), [],
+        )
 
     def test_create_transaction_negative_amount_rejected_by_model(self):
         with self.assertRaises(ValidationError):
@@ -743,12 +770,14 @@ class RouteHandlerTests(unittest.TestCase):
     def test_list_transactions_binds_filters_and_visibility(self):
         self.conn.transaction_rows = [_transaction_row()]
         self.conn.transaction_count = 1
+        time_from = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        time_to = datetime(2026, 12, 6, tzinfo=timezone.utc)
         response = asyncio.run(finance_routes.list_transactions(
             _principal(READ_SCOPES),
             account_id=ACCOUNT, transaction_type="EXPENSE",
             owner_entity_id=OWNER,
-            time_from=datetime(2026, 1, 1, tzinfo=timezone.utc),
-            time_to=datetime(2026, 12, 6, tzinfo=timezone.utc),
+            time_from=time_from,
+            time_to=time_to,
             limit=10, offset=5,
         ))
         self.assertEqual(response.count, 1)
@@ -761,8 +790,14 @@ class RouteHandlerTests(unittest.TestCase):
         self.assertEqual(params[1], ACCOUNT)
         self.assertEqual(params[2], "EXPENSE")
         self.assertEqual(params[3], OWNER)
-        self.assertEqual(params[6], 10)
-        self.assertEqual(params[7], 5)
+        # 062 扩展过滤位：tag($5)/loan_id($6) 未传则为 None；
+        # time_from/time_to 移到 $7/$8，limit/offset 为 $9/$10。
+        self.assertIsNone(params[4])
+        self.assertIsNone(params[5])
+        self.assertEqual(params[6], time_from)
+        self.assertEqual(params[7], time_to)
+        self.assertEqual(params[8], 10)
+        self.assertEqual(params[9], 5)
 
     def test_list_transactions_without_private_scope_sees_public_only(self):
         self.conn.transaction_rows = []
@@ -851,8 +886,9 @@ class RouteHandlerTests(unittest.TestCase):
         self.assertEqual(response.transaction_count, 3)
         balance_sql = self.conn.sql_of("fetchrow", "transaction_net_cents")[0]
         self.assertIn("'REVERSAL'", balance_sql)
-        self.assertIn("('INCOME','REFUND')", balance_sql)
-        self.assertIn("('EXPENSE','PAYMENT','TRANSFER')", balance_sql)
+        # 060/062 扩展后的完整符号规则元组。
+        self.assertIn("('INCOME','REFUND','TRANSFER_IN','LOAN_REPAYMENT')", balance_sql)
+        self.assertIn("('EXPENSE','PAYMENT','TRANSFER','LOAN_DISBURSE')", balance_sql)
 
     def test_credit_account_status_lifecycle(self):
         # 企业信贷场景：LOAN 账户建立 → 冻结 → 关闭（状态机由 PATCH 驱动）

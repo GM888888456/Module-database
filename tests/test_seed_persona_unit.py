@@ -53,7 +53,7 @@ class FakeConn:
 # ---------------------------------------------------------------------------
 def test_canon_maps_into_allowedFOUNDATION_immutable_traits():
     records = SP.build_trait_records(SUBJECT)
-    assert len(records) == 16  # 14 人格 + 1 兴趣 + 1 关系
+    assert len(records) == 17  # 15 人格 + 1 兴趣 + 1 关系
     for record in records:
         assert record.domain in SP.ALLOWED_DOMAINS  # 056 CHECK 白名单
         assert record.partition == "FOUNDATION"
@@ -64,7 +64,7 @@ def test_canon_maps_into_allowedFOUNDATION_immutable_traits():
     social = next(r for r in records if r.key == "public_distance_and_courtesy")
     assert social.domain == "BOUNDARY"
     assert not any(r.domain == "SOCIAL" for r in records)
-    # 人格 canon 的 14 条全部保留。
+    # 人格 canon 的全部条目（现 15 条）保留。
     canon = json.loads((ROOT / "seed/life_history/shen_xinmo_personality.json").read_text())
     canon_keys = {t["key"] for t in canon["traits"]}
     assert canon_keys <= {r.key for r in records}
@@ -111,13 +111,13 @@ async def test_seed_sql_is_idempotent_and_never_overwrites():
     conn = FakeConn()
     records = SP.build_trait_records(SUBJECT)
     summary = await SP.seed_all(conn, SUBJECT, records, now=NOW)
-    assert summary["traits_planned"] == 16
-    assert summary["traits_inserted"] == 16
+    assert summary["traits_planned"] == 17
+    assert summary["traits_inserted"] == 17
     first_run = list(conn.calls)
 
     conn2 = FakeConn()
     summary2 = await SP.seed_all(conn2, SUBJECT, records, now=NOW)
-    assert summary2["traits_inserted"] == 16  # 假连接总是报告插入；真实库由 DO NOTHING 去重
+    assert summary2["traits_inserted"] == 17  # 假连接总是报告插入；真实库由 DO NOTHING 去重
     second_run = list(conn2.calls)
 
     # 两轮 SQL 完全一致（同参数、同语句）→ 重复执行无副作用。
@@ -131,7 +131,7 @@ async def test_seed_sql_is_idempotent_and_never_overwrites():
         assert not re.search(r"\b(UPDATE|DELETE)\b", sql, re.IGNORECASE)
     # traits 去重键 = subject+key+version；状态表去重键 = subject（不覆盖演化状态）。
     trait_sqls = [sql for sql, _ in first_run if "persona_traits" in sql]
-    assert len(trait_sqls) == 16
+    assert len(trait_sqls) == 17
     assert all("(subject_id, trait_key, version)" in sql for sql in trait_sqls)
     state_sqls = [sql for sql, _ in first_run if "emotion_states" in sql
                   or "physical_states" in sql or "expression_styles" in sql]
@@ -166,7 +166,7 @@ async def test_default_state_rows_are_neutral_calm():
 def test_dry_run_plan_reports_counts_without_db():
     p = SP.plan(SUBJECT)
     assert p["subject_id"] == SUBJECT
-    assert p["trait_count"] == 16
+    assert p["trait_count"] == 17
     assert p["domains"]["TEMPERAMENT"] == 3
     assert p["domains"]["VOICE"] == 4
     assert p["domains"]["INTEREST"] == 1
@@ -179,4 +179,4 @@ def test_dry_run_plan_reports_counts_without_db():
 def test_cli_dry_run_exits_zero(capsys):
     assert SP.main(["--dry-run", "--subject", SUBJECT]) == 0
     out = capsys.readouterr().out
-    assert json.loads(out)["trait_count"] == 16
+    assert json.loads(out)["trait_count"] == 17

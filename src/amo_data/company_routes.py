@@ -44,8 +44,9 @@ _REALITY_MODE = Literal[
 
 _UNIT_COLUMNS = """
     id, owner_entity_id, organization_entity_id, unit_name, unit_type,
-    lead_person, status, partition, visibility, verification, mutability,
-    reality_mode, source_type, source_ref, created_at, updated_at
+    lead_person, status, budget, parent_unit_id, partition, visibility,
+    verification, mutability, reality_mode, source_type, source_ref,
+    created_at, updated_at
 """
 _RECORD_COLUMNS = """
     id, owner_entity_id, unit_id, record_type, title, description,
@@ -105,6 +106,9 @@ class CompanyUnitResponse(BaseModel):
     unit_type: str
     lead_person: str | None
     status: str
+    # 062 运营层扩展：预算与上级单元（汇报链）。
+    budget: float | None = None
+    parent_unit_id: UUID | None = None
     partition: str
     visibility: str
     verification: str

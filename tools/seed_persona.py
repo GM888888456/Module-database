@@ -7,7 +7,7 @@ expression_styles 三张默认状态表（calm/steady 中性默认）。
 
 canon → traits 映射：
   * seed/life_history/shen_xinmo_personality.json
-      → 14 条人格特征（TEMPERAMENT/AGENCY/RELATIONSHIP/VOICE/PRIVACY/TRUTH/WORK…）；
+      → 15 条人格特征（TEMPERAMENT/AGENCY/RELATIONSHIP/VOICE/PRIVACY/TRUTH/WORK…）；
         canon 的 SOCIAL 域不在 056 trait_domain CHECK 白名单内，映射为 BOUNDARY
         （公开距离与礼节＝公共边界语义）；其余域原样。
   * seed/life_history/shen_xinmo_interests.json
@@ -104,7 +104,7 @@ def build_trait_records(subject: str, canon_dir: Path = CANON_DIR) -> list[Trait
     """canon → TraitRecord 列表（FOUNDATION / IMMUTABLE / 带 source_ref）。"""
     records: list[TraitRecord] = []
 
-    # 1) 人格 canon：14 条基础人格与语气/边界/隐私/真实性特征。
+    # 1) 人格 canon：15 条基础人格与语气/边界/隐私/真实性特征。
     personality = _load_canon(canon_dir, "shen_xinmo_personality.json")
     partition = str(personality.get("partition") or "FOUNDATION")
     mutability = str(personality.get("mutability") or "IMMUTABLE")

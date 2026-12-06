@@ -61,8 +61,8 @@ def test_canon_persona_loads_without_regeneration():
     snapshot_a = persona.snapshot()
     snapshot_b = persona.snapshot()
     assert snapshot_a == snapshot_b  # 重复读取结果完全一致（不每轮重新生成）
-    assert snapshot_a["trait_count"] == CANON["trait_count"] == 14
-    assert snapshot_a["foundation_count"] == 14
+    assert snapshot_a["trait_count"] == CANON["trait_count"] == 15
+    assert snapshot_a["foundation_count"] == 15
 
     core = persona.trait("core_temperament")
     assert core is not None
@@ -313,7 +313,7 @@ def test_internal_snapshot_and_external_expression_hint_are_separated():
     assert emotion["changed_because"]
     assert emotion["duration_minutes"] >= 0
     assert isinstance(emotion["behavior_effect"], dict) and emotion["behavior_effect"]
-    assert internal["persona"]["trait_count"] == 14
+    assert internal["persona"]["trait_count"] == 15
     assert internal["recent_transitions"]
     assert internal["physical"]["fatigue"] == 0.0
     assert internal["expression_style"]["style"] == "natural"
