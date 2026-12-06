@@ -15,13 +15,13 @@
 * 队列持久化：``memory_events`` 表即队列，调度器重启后由
   :meth:`MemoryEventIngestor.recover_stale_events` 恢复滞留任务（§6）。
 
-与 054 迁移的契约（event_type 七类、task_state 六态、dedup_key 唯一）对应
-常量 :data:`EVENT_TYPES` / :data:`TASK_STATES`。期望表结构（列名若与 054
+与 054/057 迁移的契约（event_type 十一类、task_state 六态、dedup_key 唯一）对应
+常量 :data:`EVENT_TYPES` / :data:`TASK_STATES`。期望表结构（列名若与 054/057
 定稿不一致，仅需调整本文件 SQL 常量）::
 
     CREATE TABLE memory_events (
         id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-        event_type      text NOT NULL,      -- CHECK IN 七类事件
+        event_type      text NOT NULL,      -- CHECK IN 十一类事件（057 扩展）
         task_state      text NOT NULL DEFAULT 'queued',  -- CHECK IN 六态
         dedup_key       text NOT NULL UNIQUE,
         source          text NOT NULL,

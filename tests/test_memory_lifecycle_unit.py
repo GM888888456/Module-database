@@ -333,10 +333,44 @@ async def test_consolidate_is_idempotent_for_covered_fragment_sets():
     )
     conn.marker_rows.append(marker)
     second = await consolidate(conn, now=NOW, min_fragments=2)
+    # covered fragments are now excluded *before* planning (head-of-line
+    # blocking guard), so no group forms at all and nothing is inserted
     assert second.summaries_created == ()
-    assert second.skipped_already_consolidated == 1
+    assert second.singleton_fragments == 0
     # only the first run inserted
     assert len(conn.executed) == 1
+
+
+@pytest.mark.asyncio
+async def test_consolidate_excludes_covered_fragments_frees_window_for_new_ones():
+    """Head-of-line blocking guard: covered fragments must not occupy the
+    whole LIMIT window; uncovered fragments need a chance to consolidate."""
+    covered = [memory_item_row(1, memory_type="DECISION"), memory_item_row(2, memory_type="DECISION")]
+    marker = json.dumps(
+        {"source_pointers": [
+            {"source_table": "memory_items", "source_id": row["id"]} for row in covered
+        ]},
+        ensure_ascii=False,
+    )
+    # window holds 2 covered fragments + 3 new ones
+    rows = covered + [
+        memory_item_row(3, memory_type="DECISION"),
+        memory_item_row(4, memory_type="DECISION"),
+        memory_item_row(5, memory_type="DECISION"),
+    ]
+    conn = FakeConn(fragment_rows=rows, marker_rows=[marker])
+    result = await consolidate(conn, now=NOW, min_fragments=2)
+    # the 3 uncovered fragments form a fresh summary without the covered ones
+    assert len(result.summaries_created) == 1
+    new_ids = set(result.summaries_created[0].source_document_ids)
+    assert new_ids == {row["id"] for row in rows[2:]}
+    assert result.singleton_fragments == 0
+
+    # all-covered window → nothing planned, nothing inserted
+    conn2 = FakeConn(fragment_rows=covered, marker_rows=[marker])
+    result2 = await consolidate(conn2, now=NOW, min_fragments=2)
+    assert result2.summaries_created == ()
+    assert result2.fragments_seen == 2
 
 
 # ---------------------------------------------------------------------------

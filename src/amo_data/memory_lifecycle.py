@@ -1438,12 +1438,20 @@ async def consolidate(
     for row in rows:
         data = {key: row[key] for key in row.keys()}
         fragments.append(normalize_fragment(data, source_table=str(row["source_table"])))
+    fragments_fetched = len(fragments)
 
     try:
         covered = await _already_consolidated_keys(conn)
     except Exception as error:
         covered = set()
         errors.append(f"consolidation marker query failed: {error}")
+
+    # head-of-line blocking guard: fragments already covered by an existing
+    # summary must not occupy the whole LIMIT window, or newer fragments
+    # would be silently starved of consolidation forever.
+    covered_ids = {source_id for group in covered for source_id in group}
+    if covered_ids:
+        fragments = [f for f in fragments if f.source_id not in covered_ids]
 
     plan = plan_consolidation(fragments, min_fragments=min_fragments)
     created: list[ConsolidatedSummary] = []
@@ -1515,7 +1523,7 @@ async def consolidate(
 
     return ConsolidationRunResult(
         summaries_created=tuple(created),
-        fragments_seen=len(fragments),
+        fragments_seen=fragments_fetched,
         skipped_already_consolidated=skipped,
         singleton_fragments=len(plan.singletons),
         errors=tuple(errors),

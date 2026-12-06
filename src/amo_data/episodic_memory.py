@@ -1251,6 +1251,9 @@ async def persist_episode(conn, episode: Episode, *, owner_entity_id: str | None
         )
     row = episode.to_memory_item_row()
     recorded = parse_timestamp(row["recorded_at"])
+    # asyncpg 对 $n::timestamptz 参数要求 datetime 对象（ISO 字符串会 DataError）。
+    event_start = parse_timestamp(row["event_start"])
+    event_end = parse_timestamp(row["event_end"])
     params = (
         owner,
         row["memory_type"],
@@ -1259,8 +1262,8 @@ async def persist_episode(conn, episode: Episode, *, owner_entity_id: str | None
         row["summary"],
         row["content"],
         row["event_precision"],
-        row["event_start"],
-        row["event_end"],
+        event_start,
+        event_end,
         row["clarity"],
         row["importance"],
         row["emotional_context"],
@@ -1272,7 +1275,7 @@ async def persist_episode(conn, episode: Episode, *, owner_entity_id: str | None
         row["source_ref"],
         row["epistemic_status"],
         row["conflict_group"],
-        _iso(recorded) if recorded else None,
+        recorded,
     )
     record = await conn.fetchrow(_INSERT_SQL, *params)
     if record is None:
@@ -1368,6 +1371,9 @@ async def persist_episode_idempotent(
 
     row = episode.to_memory_item_row()
     recorded = parse_timestamp(row["recorded_at"])
+    # asyncpg 对 $n::timestamptz 参数要求 datetime 对象（与 persist_episode 同）。
+    event_start = parse_timestamp(row["event_start"])
+    event_end = parse_timestamp(row["event_end"])
     params = (
         owner,
         row["memory_type"],
@@ -1376,8 +1382,8 @@ async def persist_episode_idempotent(
         row["summary"],
         row["content"],
         row["event_precision"],
-        row["event_start"],
-        row["event_end"],
+        event_start,
+        event_end,
         row["clarity"],
         row["importance"],
         row["emotional_context"],
@@ -1389,7 +1395,7 @@ async def persist_episode_idempotent(
         row["source_ref"],
         row["epistemic_status"],
         row["conflict_group"],
-        _iso(recorded) if recorded else None,
+        recorded,
         str(idempotency_key),
         request_hash,
     )

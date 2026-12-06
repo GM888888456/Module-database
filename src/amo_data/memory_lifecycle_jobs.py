@@ -150,6 +150,14 @@ _FRAGMENT_SQL = """
         FROM timeline_events
         WHERE ($2::uuid IS NULL OR owner_entity_id = $2::uuid)
     ) fragments
+    WHERE NOT EXISTS (
+        -- 已巩固过的片段不再进入窗口：否则 LIMIT+ASC 会被旧片段
+        -- 永久占满（head-of-line blocking），新片段静默饿死。
+        -- 双列匹配命中 idx_consolidation_sources_original(source_table, source_id)。
+        SELECT 1 FROM memory_consolidation_sources cs
+        WHERE cs.source_table = fragments.source_table
+          AND cs.source_id = fragments.id
+    )
     ORDER BY recorded_at ASC
     LIMIT $1
     """

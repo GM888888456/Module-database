@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import copy
 import json
+import uuid
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from typing import Any, Callable, Iterable, Mapping, Sequence
@@ -55,6 +56,7 @@ __all__ = [
     "RELATIONSHIP_TIERS",
     "EXPRESSION_STYLE_MATRIX",
     "resolve_expression_style",
+    "canonical_trait_id",
     "ExperienceEvent",
     "TraitRecord",
     "TraitAuditRecord",
@@ -98,6 +100,15 @@ def _parse_dt(value: Any) -> datetime | None:
 
 def _clamp(value: float, low: float, high: float) -> float:
     return max(low, min(high, value))
+
+
+def canonical_trait_id(subject: str, key: str, version: int = 1) -> str:
+    """确定性 uuid5 trait id——persona_traits.id 是 uuid 列，必须可直接落库。
+
+    与 tools/seed_persona.py 的派生式一致：同一 (subject, key, version) 无论
+    经 canon 装载还是播种脚本，都得到同一 id（ON CONFLICT 幂等的前提）。
+    """
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"amo-persona::{subject}::{key}::v{version}"))
 
 
 # ---------------------------------------------------------------------------
@@ -475,7 +486,7 @@ class StablePersona:
             key = str(trait["key"])
             persona.add_trait(
                 TraitRecord(
-                    trait_id=f"{subject}::{key}::v1",
+                    trait_id=canonical_trait_id(subject, key, 1),
                     subject_id=subject,
                     domain=str(trait["domain"]),
                     key=key,
@@ -552,7 +563,7 @@ class StablePersona:
             max_version = max(r.version for r in self._records if r.key == key)
             growth = replace(
                 current,
-                trait_id=f"{self.subject_id}::{key}::v{max_version + 1}",
+                trait_id=canonical_trait_id(self.subject_id, key, max_version + 1),
                 version=max_version + 1,
                 partition="GROWTH",
                 mutability="SLOW_DRIFT",
@@ -621,7 +632,7 @@ class StablePersona:
             max_version = max(r.version for r in self._records if r.key == key)
             growth = replace(
                 current,
-                trait_id=f"{self.subject_id}::{key}::v{max_version + 1}",
+                trait_id=canonical_trait_id(self.subject_id, key, max_version + 1),
                 version=max_version + 1,
                 partition="GROWTH",
                 mutability="SLOW_DRIFT",
@@ -1137,7 +1148,12 @@ class PersonaStateEngine:
 
     # -- 表达风格：手动设定优先，否则情绪 × 关系自动适配 ----------------------
     def expression_style_for(self, relationship: str = "intimate") -> dict[str, Any]:
-        """当前表达风格：手动 set_style（带来源）优先；否则按情绪×关系层级推导。"""
+        """当前表达风格：手动 set_style（带来源）优先；否则按情绪×关系层级推导。
+
+        手动/自动判定：expression_styles.source_ref 非空 = 手动设定；为空 =
+        无手动设定，自动适配生效。播种初始化行（seed_persona）必须留空
+        source_ref，否则会永久压过自动适配（E2E 验证发现的坑）。
+        """
         manual = self.expression.snapshot()
         if manual.get("source_ref"):
             return {**manual, "auto": False}
