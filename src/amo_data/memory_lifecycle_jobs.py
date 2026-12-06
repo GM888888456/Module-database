@@ -165,6 +165,22 @@ def _parse_uuid(value: str | None) -> UUID | None:
         return None
 
 
+def _to_datetime(value: str | datetime | None) -> datetime | None:
+    """asyncpg timestamptz 参数要求 datetime 实例；ISO 字符串需先解析。
+
+    解析失败返回 None（列可空），避免单条脏时间戳击穿整个巩固作业。
+    """
+    if value is None or isinstance(value, datetime):
+        return value
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
 async def _audit(
     conn,
     *,
@@ -267,13 +283,13 @@ async def consolidate_into_summary_table(
                 summary.partition,
                 summary.verification,
                 summary.confidence,
-                summary.event_start,
-                summary.event_end,
+                _to_datetime(summary.event_start),
+                _to_datetime(summary.event_end),
                 summary.conflict_group,
                 summary.fingerprint,
                 json.dumps(pointer_payload, ensure_ascii=False),
                 len(summary.fragments),
-                summary.generated_at,
+                _to_datetime(summary.generated_at),
             )
         except Exception as error:
             errors.append(f"summary insert failed for {target}: {error}")
@@ -293,7 +309,7 @@ async def consolidate_into_summary_table(
                         pointer.source_table,
                         pointer.source_id,
                         pointer.label,
-                        pointer.recorded_at,
+                        _to_datetime(pointer.recorded_at),
                     )
                     for ordinal, pointer in enumerate(summary.source_pointers)
                 ],
@@ -470,8 +486,8 @@ async def record_self_knowledge(
         body,
         status,
         version_semantic,
-        valid_from,
-        valid_until,
+        _to_datetime(valid_from),
+        _to_datetime(valid_until),
         _parse_uuid(supersedes_id),
         source_ref,
         _parse_uuid(created_by),

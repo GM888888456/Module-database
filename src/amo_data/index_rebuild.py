@@ -91,14 +91,27 @@ def rebuild_index_steps(spec: dict[str, Any]) -> list[str]:
     ]
 
 
-def embedding_claim_sql(table: str, limit: int) -> str:
-    """keyset 分批认领：SKIP LOCKED + PROCESSING 标记（防并发重复处理）。"""
+def embedding_claim_sql(
+    table: str,
+    limit: int,
+    claimable_mutabilities: tuple[str, ...] = ("MUTABLE",),
+) -> str:
+    """keyset 分批认领：SKIP LOCKED + PROCESSING 标记（防并发重复处理）。
+
+    只认领 mutability 允许状态回写的行：迁移 005 的 reject_foundation_mutation()
+    对 IMMUTABLE/APPEND_ONLY/ADMIN_ONLY（runtime 角色）行拒绝一切 UPDATE，
+    混入认领会让整条 UPDATE 语句失败（2026-12-06 演练实证）。被策略挡住的
+    积压由 embedding_backlog_blocked 指标单独上报，需 bootstrap 角色 worker
+    或策略豁免才能处理。
+    """
+    mutability_list = ", ".join(f"'{m}'" for m in claimable_mutabilities) or "'MUTABLE'"
     return f"""
         UPDATE {table} t
         SET embedding_status = 'PROCESSING', updated_at = now()
         WHERE t.id IN (
             SELECT id FROM {table}
             WHERE embedding_status IN ('PENDING','FAILED')
+              AND mutability IN ({mutability_list})
             ORDER BY id
             LIMIT {int(limit)}
             FOR UPDATE SKIP LOCKED
@@ -250,27 +263,46 @@ async def rebuild_embedding_batch(
     table: str = EMBEDDING_TABLE,
     batch_size: int = 100,
     encoder: Any = None,
+    claimable_mutabilities: tuple[str, ...] = ("MUTABLE",),
 ) -> dict[str, Any]:
     """处理一批 embedding 积压；encoder 缺省时惰性获取本地语义编码器。
 
-    返回 {"status", "processed", "failed"}；status ∈
+    返回 {"status", "processed", "failed", "blocked_by_policy"}；status ∈
     ok/no_backlog/embedding_column_absent/encoder_unavailable/failed。
-    降级是诚实上报：列/模型不可用时不把行标成 COMPLETED。
+    降级是诚实上报：列/模型不可用时不把行标成 COMPLETED；被 mutability
+    策略挡住的积压单独计数（不能靠重试解决）。
     """
     started = time.monotonic()
     status = "ok"
     processed = 0
     failed = 0
+    mutability_list = ", ".join(f"'{m}'" for m in claimable_mutabilities) or "'MUTABLE'"
     try:
         if not await _column_exists(conn, table, "embedding"):
             status = "embedding_column_absent"
             memory_observability.record_metric(
                 "memory.index.embedding_pipeline_unavailable", 1, kind="gauge"
             )
-            return {"status": status, "processed": 0, "failed": 0}
+            return {"status": status, "processed": 0, "failed": 0, "blocked_by_policy": 0}
         if not await _column_exists(conn, table, "embedding_status"):
             status = "embedding_column_absent"
-            return {"status": status, "processed": 0, "failed": 0}
+            return {"status": status, "processed": 0, "failed": 0, "blocked_by_policy": 0}
+
+        # 被 mutability 策略挡住的积压：runtime 角色无法回写状态，单独上报。
+        blocked = int(
+            await conn.fetchval(
+                f"""
+                SELECT count(*) FROM {table}
+                WHERE embedding_status IN ('PENDING','FAILED')
+                  AND mutability NOT IN ({mutability_list})
+                """
+            )
+            or 0
+        )
+        if blocked:
+            memory_observability.record_metric(
+                "memory.index.embedding_backlog_blocked", float(blocked), kind="gauge"
+            )
 
         if encoder is None:
             try:
@@ -282,12 +314,24 @@ async def rebuild_embedding_batch(
                 memory_observability.record_metric(
                     "memory.index.encoder_unavailable", 1, kind="gauge"
                 )
-                return {"status": status, "processed": 0, "failed": 0}
+                return {
+                    "status": status,
+                    "processed": 0,
+                    "failed": 0,
+                    "blocked_by_policy": blocked,
+                }
 
-        rows = await conn.fetch(embedding_claim_sql(table, batch_size))
+        rows = await conn.fetch(
+            embedding_claim_sql(table, batch_size, claimable_mutabilities)
+        )
         if not rows:
             status = "no_backlog"
-            return {"status": status, "processed": 0, "failed": 0}
+            return {
+                "status": status,
+                "processed": 0,
+                "failed": 0,
+                "blocked_by_policy": blocked,
+            }
 
         texts = [f"{row['title'] or ''}\n{row['body'] or ''}".strip() for row in rows]
         try:
@@ -300,7 +344,12 @@ async def rebuild_embedding_batch(
             memory_observability.record_metric(
                 "memory.index.encoder_unavailable", 1, kind="gauge"
             )
-            return {"status": status, "processed": 0, "failed": len(rows)}
+            return {
+                "status": status,
+                "processed": 0,
+                "failed": len(rows),
+                "blocked_by_policy": blocked,
+            }
 
         commit_sql = embedding_commit_sql(table)
         fail_sql = embedding_fail_sql(table)
@@ -311,13 +360,19 @@ async def rebuild_embedding_batch(
             except Exception:
                 await conn.execute(fail_sql, row["id"])
                 failed += 1
-        return {"status": status, "processed": processed, "failed": failed}
+        return {
+            "status": status,
+            "processed": processed,
+            "failed": failed,
+            "blocked_by_policy": blocked,
+        }
     except Exception as error:
         status = "failed"
         return {
             "status": status,
             "processed": processed,
             "failed": failed,
+            "blocked_by_policy": locals().get("blocked", 0),
             "error": f"{type(error).__name__}: {error}"[:300],
         }
     finally:
