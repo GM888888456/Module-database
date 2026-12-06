@@ -18,6 +18,7 @@ from amo_data.finance_routes import router as finance_router
 from amo_data.health_routes import router as health_router
 from amo_data.company_routes import router as company_router
 from amo_data.autonomy_routes import router as autonomy_router
+from amo_data.memory_routes import router as memory_router
 from amo_data.ui import router as ui_router
 
 
@@ -78,6 +79,7 @@ app.include_router(finance_router)
 app.include_router(health_router)
 app.include_router(company_router)
 app.include_router(autonomy_router)
+app.include_router(memory_router)
 
 
 @app.get("/health/live", tags=["operations"])

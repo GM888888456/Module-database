@@ -1,0 +1,515 @@
+"""memory_retrieval 纯逻辑单测（不依赖数据库）。
+
+覆盖 §2.5 管线的可单测环节：指代/时间/意图解析（第 1 步）、记忆域路由（第 2 步）、
+RRF 融合与冲突检测（第 4 步）、rerank 排序与权限过滤（第 5 步）、
+证据包组装与 token budget 截断（第 6 步）、abstain 阈值（第 7 步）。
+"""
+
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from amo_data.memory_retrieval import (
+    ABSTAIN_ALL_EXPIRED,
+    ABSTAIN_INSUFFICIENT_RELEVANCE,
+    ABSTAIN_INSUFFICIENT_TRUST,
+    ABSTAIN_NO_EVIDENCE,
+    MEMORY_DOMAIN_EPISODIC,
+    MEMORY_DOMAIN_PROJECT,
+    MEMORY_DOMAIN_SELF,
+    MEMORY_DOMAIN_USER,
+    RRF_K,
+    TEMPORAL_MATCH_FRESHNESS,
+    TRUST_BY_VERIFICATION,
+    RankedItem,
+    RetrievalCandidate,
+    RouteResult,
+    build_evidence_pack,
+    detect_conflicts,
+    estimate_tokens,
+    parse_query,
+    rerank,
+    route_domains,
+    rrf_fuse,
+    should_abstain,
+)
+
+# 固定基准时间：2026-06-15 是星期一，便于"上周/本月"的确定性断言。
+NOW = datetime(2026, 6, 15, 12, 0, 0, tzinfo=timezone.utc)
+
+
+def make_candidate(
+    cid: str,
+    *,
+    verification: str = "UNCONFIRMED",
+    visibility: str = "PRIVATE",
+    domain: str = "life_history.family",
+    title: str = "标题",
+    body: str = "正文",
+    confidence: float | None = None,
+    valid_from: datetime | None = None,
+    valid_to: datetime | None = None,
+    paths=("fts",),
+    entity_ids=(),
+    conflict_group: str | None = None,
+    source_ref: str | None = None,
+    updated_at: datetime | None = None,
+) -> RetrievalCandidate:
+    return RetrievalCandidate(
+        id=cid,
+        source_type="FACT",
+        source_id=cid,
+        domain=domain,
+        title=title,
+        body=body,
+        visibility=visibility,
+        verification=verification,
+        confidence=confidence,
+        valid_from=valid_from,
+        valid_to=valid_to,
+        updated_at=updated_at,
+        entity_ids=list(entity_ids),
+        conflict_group=conflict_group,
+        source_ref=source_ref,
+        paths=list(paths),
+    )
+
+
+def make_ranked(
+    cid: str,
+    *,
+    score: float = 0.5,
+    verification: str = "UNCONFIRMED",
+    expired: bool = False,
+    visibility: str = "PRIVATE",
+    **candidate_kwargs,
+) -> RankedItem:
+    candidate = make_candidate(cid, verification=verification, visibility=visibility, **candidate_kwargs)
+    return RankedItem(
+        candidate=candidate,
+        rrf_score=0.016,
+        norm_rrf=1.0,
+        trust=TRUST_BY_VERIFICATION.get(verification, 0.3),
+        freshness=0.5,
+        confidence_score=0.5,
+        domain_match=0.0,
+        score=score,
+        expired=expired,
+        ranks={"fts": 1},
+    )
+
+
+# ---------------------------------------------------------------------------
+# 第 4 步：RRF 融合
+# ---------------------------------------------------------------------------
+
+
+def test_rrf_fuse_scores_and_order():
+    x, y, z, w = (make_candidate(c) for c in ("x", "y", "z", "w"))
+    fused = rrf_fuse([("fts", [x, y, z]), ("entity", [y, z, w])])
+    scores = {item.candidate.id: item.rrf_score for item in fused}
+    assert scores["x"] == pytest.approx(1.0 / (RRF_K + 1))
+    assert scores["y"] == pytest.approx(1.0 / (RRF_K + 2) + 1.0 / (RRF_K + 1))
+    assert scores["z"] == pytest.approx(1.0 / (RRF_K + 3) + 1.0 / (RRF_K + 2))
+    assert scores["w"] == pytest.approx(1.0 / (RRF_K + 3))
+    # 两路都命中的 y、z 高于单路命中的 x、w。
+    assert [item.candidate.id for item in fused] == ["y", "z", "x", "w"]
+
+
+def test_rrf_fuse_dedupes_and_merges_paths():
+    first = make_candidate("dup", paths=["fts"])
+    second = make_candidate("dup", paths=["entity"])
+    fused = rrf_fuse([("fts", [first]), ("entity", [second])])
+    assert len(fused) == 1
+    item = fused[0]
+    assert sorted(item.candidate.paths) == ["entity", "fts"]
+    assert item.ranks == {"fts": 1, "entity": 1}
+
+
+def test_rrf_fuse_empty_rankings():
+    assert rrf_fuse([]) == []
+
+
+def test_rrf_fuse_accepts_route_result_objects():
+    x, y = make_candidate("x"), make_candidate("y")
+    rankings = [
+        RouteResult("fts", "ok", None, [x, y]),
+        RouteResult("entity", "ok", None, [y]),
+    ]
+    fused = rrf_fuse(rankings)
+    by_id = {item.candidate.id: item for item in fused}
+    assert by_id["y"].ranks == {"fts": 2, "entity": 1}
+    assert by_id["x"].ranks == {"fts": 1}
+
+
+def test_detect_conflicts_shared_group():
+    a = make_candidate("a", conflict_group="cg1")
+    b = make_candidate("b", conflict_group="cg1")
+    reports = detect_conflicts(rrf_fuse([("fts", [a, b])]))
+    assert len(reports) == 1
+    assert reports[0].reason == "conflict_group"
+    assert reports[0].item_ids == ["a", "b"]
+
+
+def test_detect_conflicts_divergent_bodies_same_title():
+    a = make_candidate("a", title="爷爷的年龄", body="82 岁")
+    b = make_candidate("b", title="爷爷的年龄", body="85 岁")
+    reports = detect_conflicts(rrf_fuse([("fts", [a, b])]))
+    reasons = {report.reason for report in reports}
+    assert "divergent_bodies_same_title" in reasons
+
+
+def test_detect_conflicts_trust_on_shared_entity():
+    a = make_candidate("a", verification="CONFIRMED_BY_USER", entity_ids=["e1"])
+    b = make_candidate("b", verification="DISPUTED", entity_ids=["e1"])
+    reports = detect_conflicts(rrf_fuse([("fts", [a, b])]))
+    reasons = {report.reason for report in reports}
+    assert "trust_conflict_on_shared_entity" in reasons
+
+
+def test_detect_conflicts_none():
+    a = make_candidate("a")
+    b = make_candidate("b", domain="knowledge.x", title="别的标题", body="别的正文")
+    assert detect_conflicts(rrf_fuse([("fts", [a, b])])) == []
+
+
+# ---------------------------------------------------------------------------
+# 第 5 步：rerank 排序 / 权限过滤 / 时效性
+# ---------------------------------------------------------------------------
+
+
+def _equal_rrf_fused(*candidates: RetrievalCandidate):
+    from amo_data.memory_retrieval import FusedItem
+
+    return [FusedItem(candidate=c, rrf_score=0.0164, ranks={"fts": 1}) for c in candidates]
+
+
+def test_rerank_trust_outranks_at_equal_relevance():
+    confirmed = make_candidate("confirmed", verification="CONFIRMED_BY_USER")
+    weak = make_candidate("weak", verification="UNCONFIRMED")
+    result = rerank(
+        _equal_rrf_fused(confirmed, weak),
+        allowed_visibility=["PRIVATE"],
+        now=NOW,
+    )
+    assert [item.candidate.id for item in result.items] == ["confirmed", "weak"]
+
+
+def test_rerank_filters_unauthorized_visibility():
+    private_item = make_candidate("private", visibility="PRIVATE")
+    public_item = make_candidate("public", visibility="PUBLIC")
+    result = rerank(
+        _equal_rrf_fused(private_item, public_item),
+        allowed_visibility=["PRIVATE"],
+        now=NOW,
+    )
+    # §7 "权限越权召回 = 0"：权限之外的候选必须被硬过滤。
+    assert [item.candidate.id for item in result.items] == ["private"]
+    assert [c.id for c in result.permission_filtered] == ["public"]
+
+
+def test_rerank_drops_invalid_statuses():
+    rejected = make_candidate("rejected", verification="REJECTED")
+    superseded = make_candidate("superseded", verification="SUPERSEDED")
+    ok = make_candidate("ok", verification="OBSERVED")
+    result = rerank(
+        _equal_rrf_fused(rejected, superseded, ok),
+        allowed_visibility=["PRIVATE"],
+        now=NOW,
+    )
+    assert [item.candidate.id for item in result.items] == ["ok"]
+    assert sorted(c.id for c in result.invalid_filtered) == ["rejected", "superseded"]
+
+
+def test_rerank_status_intent_penalizes_expired_evidence():
+    expired = make_candidate(
+        "expired", valid_from=datetime(2020, 1, 1, tzinfo=timezone.utc),
+        valid_to=datetime(2023, 1, 1, tzinfo=timezone.utc),
+    )
+    fresh = make_candidate("fresh")
+    result = rerank(
+        _equal_rrf_fused(expired, fresh),
+        allowed_visibility=["PRIVATE"],
+        now=NOW,
+        intent="status",
+    )
+    by_id = {item.candidate.id: item for item in result.items}
+    assert by_id["expired"].expired is True
+    assert by_id["expired"].freshness == 0.0
+    assert result.items[0].candidate.id == "fresh"
+
+
+def test_rerank_temporal_window_boost_for_historical_intent():
+    window = (datetime(2020, 3, 1, tzinfo=timezone.utc), datetime(2020, 4, 1, tzinfo=timezone.utc))
+    in_window = make_candidate(
+        "in_window",
+        valid_from=datetime(2020, 2, 1, tzinfo=timezone.utc),
+        valid_to=datetime(2020, 6, 1, tzinfo=timezone.utc),
+    )
+    unrelated = make_candidate(
+        "unrelated",
+        valid_from=datetime(2010, 1, 1, tzinfo=timezone.utc),
+        valid_to=datetime(2010, 6, 1, tzinfo=timezone.utc),
+    )
+    result = rerank(
+        _equal_rrf_fused(unrelated, in_window),
+        allowed_visibility=["PRIVATE"],
+        now=NOW,
+        intent="historical_fact",
+        window=window,
+    )
+    assert result.items[0].candidate.id == "in_window"
+    assert result.items[0].freshness == TEMPORAL_MATCH_FRESHNESS
+    # 历史事实问题：与问题时间窗重叠的过期证据仍排第一（它恰恰是历史答案）。
+    assert result.items[0].expired is True
+
+
+def test_rerank_domain_match_boost():
+    home = make_candidate("home", domain="life_history.family")
+    other = make_candidate("other", domain="knowledge.manual")
+    result = rerank(
+        _equal_rrf_fused(other, home),
+        allowed_visibility=["PRIVATE"],
+        now=NOW,
+        routed_prefixes=("life_history",),
+    )
+    assert result.items[0].candidate.id == "home"
+    assert result.items[0].domain_match == 1.0
+    assert result.items[1].domain_match == 0.0
+
+
+# ---------------------------------------------------------------------------
+# 第 7 步：abstain 阈值
+# ---------------------------------------------------------------------------
+
+
+def test_abstain_no_evidence():
+    decision = should_abstain([], intent="historical_fact", strict_mode=True, now=NOW)
+    assert decision.abstain is True
+    assert decision.reason == ABSTAIN_NO_EVIDENCE
+
+
+def test_abstain_lightweight_chitchat_needs_no_evidence():
+    decision = should_abstain([], intent="chitchat", lightweight_mode=True, now=NOW)
+    assert decision.abstain is False
+    # 但闲聊模式不豁免历史事实问题。
+    decision_historical = should_abstain([], intent="historical_fact", lightweight_mode=True, now=NOW)
+    assert decision_historical.abstain is True
+
+
+def test_abstain_strict_requires_trusted_evidence():
+    items = [
+        make_ranked("weak1", score=0.9, verification="UNCONFIRMED"),
+        make_ranked("weak2", score=0.8, verification="PROPOSED"),
+    ]
+    decision = should_abstain(items, intent="historical_fact", strict_mode=True, now=NOW)
+    assert decision.abstain is True
+    assert decision.reason == ABSTAIN_INSUFFICIENT_TRUST
+
+
+def test_abstain_strict_passes_with_confirmed_evidence():
+    items = [make_ranked("good", score=0.5, verification="CONFIRMED_BY_USER")]
+    decision = should_abstain(items, intent="historical_fact", strict_mode=True, now=NOW)
+    assert decision.abstain is False
+    assert decision.qualifying_count == 1
+
+
+def test_abstain_strict_threshold_boundary_is_inclusive():
+    good = make_ranked("good", score=0.5, verification="OBSERVED")
+    decision = should_abstain(
+        [good], strict_mode=True, min_strict_score=0.5, now=NOW
+    )
+    assert decision.abstain is False
+
+    borderline = make_ranked("borderline", score=0.49, verification="OBSERVED")
+    decision_low = should_abstain(
+        [borderline], strict_mode=True, min_strict_score=0.5, now=NOW
+    )
+    assert decision_low.abstain is True
+    # 有可信证据但分数不够 → 相关性不足（而非可信度不足）。
+    assert decision_low.reason == ABSTAIN_INSUFFICIENT_RELEVANCE
+
+
+def test_abstain_all_expired_for_status_intent():
+    items = [
+        make_ranked("old1", score=0.9, expired=True, verification="CONFIRMED_BY_USER"),
+        make_ranked("old2", score=0.8, expired=True, verification="OBSERVED"),
+    ]
+    decision = should_abstain(items, intent="status", now=NOW)
+    assert decision.abstain is True
+    assert decision.reason == ABSTAIN_ALL_EXPIRED
+
+
+def test_abstain_historical_all_expired_still_answerable():
+    # 历史事实问题的证据本来就"过期"，不应拒答。
+    items = [make_ranked("history", score=0.6, expired=True, verification="CONFIRMED_BY_USER")]
+    decision = should_abstain(items, intent="historical_fact", strict_mode=True, now=NOW)
+    assert decision.abstain is False
+
+
+def test_abstain_relaxed_low_relevance():
+    items = [make_ranked("weak", score=0.01)]
+    decision = should_abstain(items, intent="general", now=NOW)
+    assert decision.abstain is True
+    assert decision.reason == ABSTAIN_INSUFFICIENT_RELEVANCE
+
+
+# ---------------------------------------------------------------------------
+# 第 1 步：指代 / 时间 / 意图 / 实体解析
+# ---------------------------------------------------------------------------
+
+
+def test_parse_anaphora_markers():
+    parsed = parse_query("上次说的那个方案后来怎么样了", now=NOW)
+    assert parsed.has_anaphora is True
+    assert "上次" in parsed.anaphora
+    assert "那个" in parsed.anaphora
+    assert parsed.intent == "historical_fact"
+    assert parsed.strict_mode is True
+
+
+def test_parse_time_absolute():
+    parsed = parse_query("2023年3月5日去了北京", now=NOW)
+    assert parsed.time_from == datetime(2023, 3, 5, tzinfo=timezone.utc)
+    assert parsed.time_to == datetime(2023, 3, 6, tzinfo=timezone.utc)
+
+    parsed = parse_query("2023年3月的安排", now=NOW)
+    assert parsed.time_from == datetime(2023, 3, 1, tzinfo=timezone.utc)
+    assert parsed.time_to == datetime(2023, 4, 1, tzinfo=timezone.utc)
+
+    parsed = parse_query("2023年发生了什么", now=NOW)
+    assert parsed.time_from == datetime(2023, 1, 1, tzinfo=timezone.utc)
+    assert parsed.time_to == datetime(2024, 1, 1, tzinfo=timezone.utc)
+
+
+def test_parse_time_relative_against_fixed_now():
+    parsed = parse_query("昨天做了什么", now=NOW)
+    assert parsed.time_from == datetime(2026, 6, 14, 0, 0, tzinfo=timezone.utc)
+    assert parsed.time_to == datetime(2026, 6, 15, 0, 0, tzinfo=timezone.utc)
+
+    parsed = parse_query("上周的会议", now=NOW)  # 2026-06-15 是星期一
+    assert parsed.time_from == datetime(2026, 6, 8, 0, 0, tzinfo=timezone.utc)
+    assert parsed.time_to == datetime(2026, 6, 15, 0, 0, tzinfo=timezone.utc)
+
+    parsed = parse_query("上个月的事", now=NOW)
+    assert parsed.time_from == datetime(2026, 5, 1, 0, 0, tzinfo=timezone.utc)
+    assert parsed.time_to == datetime(2026, 6, 1, 0, 0, tzinfo=timezone.utc)
+
+    parsed = parse_query("最近怎么样", now=NOW)
+    assert parsed.time_from == NOW - timedelta(days=30)
+    assert parsed.time_to == NOW
+
+    parsed = parse_query("去年去哪了", now=NOW)
+    assert parsed.time_from == datetime(2025, 1, 1, tzinfo=timezone.utc)
+    assert parsed.time_to == datetime(2026, 1, 1, tzinfo=timezone.utc)
+
+
+def test_parse_intent_and_modes():
+    assert parse_query("我去年去过哪里", now=NOW).intent == "historical_fact"
+    assert parse_query("我去年去过哪里", now=NOW).strict_mode is True
+
+    chitchat = parse_query("你好呀", now=NOW)
+    assert chitchat.intent == "chitchat"
+    assert chitchat.lightweight_mode is True
+
+    assert parse_query("项目进展如何", now=NOW).intent == "status"
+    assert parse_query("你能做什么", now=NOW).intent == "self_knowledge"
+    # 闲聊 + 实质内容不算闲聊。
+    assert parse_query("你好，帮我查下项目进展", now=NOW).intent != "chitchat"
+
+
+def test_parse_projects_entities_and_known_names():
+    parsed = parse_query("项目：阿波罗 部署好了吗", now=NOW)
+    assert parsed.projects == ["阿波罗"]
+    assert "阿波罗" in parsed.entities
+
+    parsed = parse_query("他提到了「北京」的医院", now=NOW)
+    assert "北京" in parsed.entities
+
+    parsed = parse_query("爷爷最近身体怎么样", now=NOW, known_entities=["爷爷"])
+    assert "爷爷" in parsed.entities
+
+
+# ---------------------------------------------------------------------------
+# 第 2 步：记忆域路由
+# ---------------------------------------------------------------------------
+
+
+def test_route_domains_baseline_and_triggers():
+    parsed = parse_query("我去年去过哪里", now=NOW)
+    domains = {route.domain for route in route_domains(parsed)}
+    assert MEMORY_DOMAIN_USER in domains  # 基线域始终存在
+    assert MEMORY_DOMAIN_EPISODIC in domains  # 时间表达 + 历史意图
+
+    self_routes = {route.domain for route in route_domains(parse_query("你能做什么", now=NOW))}
+    assert MEMORY_DOMAIN_SELF in self_routes
+
+    project_routes = {route.domain for route in route_domains(parse_query("项目：阿波罗 部署好了吗", now=NOW))}
+    assert MEMORY_DOMAIN_PROJECT in project_routes
+
+    # 每条路由必须带理由（可审计）。
+    for route in route_domains(parsed):
+        assert route.reason
+
+
+# ---------------------------------------------------------------------------
+# 第 6 步：证据包组装 / token budget / provenance 覆盖率
+# ---------------------------------------------------------------------------
+
+
+def test_estimate_tokens():
+    assert estimate_tokens("") == 0
+    assert estimate_tokens("你好世界") == 4  # 4 个 CJK 字符各计 1
+    assert estimate_tokens("hello world") == 2  # 2 个拉丁词各计 1
+    assert estimate_tokens("hello world 你好") == 4  # 2 词 + 2 CJK 字符
+
+
+def test_evidence_pack_truncates_by_token_budget():
+    items = [
+        make_ranked(f"item{i}", body="记" * 200, title="标题")
+        for i in range(3)
+    ]
+    pack = build_evidence_pack(items, token_budget=300, request_id="req-1")
+    assert pack.count == 2  # 第一条完整，第二条截断，第三条丢弃
+    assert pack.tokens_used <= 300
+    assert pack.truncated_count == 1
+    assert pack.dropped_count == 1
+    assert pack.items[0].truncated_body is False
+    assert pack.items[1].truncated_body is True
+    assert len(pack.items[1].body) < 200
+
+
+def test_evidence_pack_provenance_coverage():
+    a = make_ranked("a", source_ref="file:///docs/a.md")
+    b = make_ranked("b")
+    pack = build_evidence_pack([a, b], token_budget=10_000, request_id="req-2")
+    assert pack.count == 2
+    for record in pack.items:
+        # §4/§7：每条证据必须带来源（source_uri / provenance / epistemic_status）。
+        assert record.source_uri
+        assert record.provenance.get("source_type")
+        assert record.provenance.get("source_id") is not None
+        assert record.epistemic_status in {
+            "CONFIRMED", "OBSERVED", "UNVERIFIED", "INFERRED",
+            "PROPOSED", "DISPUTED", "INVALID",
+        }
+    by_id = {record.id: record for record in pack.items}
+    assert by_id["a"].source_uri == "file:///docs/a.md"  # source_ref 优先
+    assert by_id["b"].source_uri == "amo-data://FACT/b"  # 否则合成来源 URI
+
+
+def test_evidence_pack_records_conflicts_and_path_stats():
+    from amo_data.memory_retrieval import ConflictReport
+
+    pack = build_evidence_pack(
+        [make_ranked("a")],
+        token_budget=1000,
+        request_id="req-3",
+        conflicts=[ConflictReport(item_ids=["a", "b"], reason="conflict_group")],
+        path_stats=[{"path": "fts", "status": "ok", "count": 1}],
+    )
+    assert len(pack.conflicts) == 1
+    assert pack.path_stats[0]["path"] == "fts"
+    payload = pack.to_dict()
+    assert payload["count"] == 1
+    assert payload["items"][0]["provenance"]["rank"] == 1
