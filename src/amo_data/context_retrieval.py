@@ -52,6 +52,7 @@ __all__ = [
     "SOURCE_MEMORY_EVENT",
     "SOURCE_ENTITY_RELATION",
     "SOURCE_RETRIEVAL_DOCUMENT",
+    "SOURCE_KNOWLEDGE_GRAPH",
     "SOURCE_KIND_LABELS",
     "MODEL_GENERATED_KINDS",
     # 事件类型（065 扩展的三类）
@@ -119,6 +120,8 @@ SOURCE_MODEL_SUMMARY = "MODEL_SUMMARY"
 SOURCE_MEMORY_EVENT = "MEMORY_EVENT"
 SOURCE_ENTITY_RELATION = "ENTITY_RELATION"
 SOURCE_RETRIEVAL_DOCUMENT = "RETRIEVAL_DOCUMENT"
+#: 知识图谱交叉引用命中（066 迁移：顺着 related_*_ids 多跳带出的关联节点）。
+SOURCE_KNOWLEDGE_GRAPH = "KNOWLEDGE_GRAPH"
 
 #: 来源类别 → 中文标签（渲染/标签用）。
 SOURCE_KIND_LABELS: dict[str, str] = {
@@ -127,6 +130,7 @@ SOURCE_KIND_LABELS: dict[str, str] = {
     SOURCE_MEMORY_EVENT: "事件",
     SOURCE_ENTITY_RELATION: "人物关系",
     SOURCE_RETRIEVAL_DOCUMENT: "知识文档",
+    SOURCE_KNOWLEDGE_GRAPH: "知识图谱关联",
 }
 
 #: 模型生成的来源类别：渲染时必须显式标注“非原文”。
@@ -638,6 +642,7 @@ _SECTION_PRIORITY: dict[str, int] = {
     "relations": 3,
     "events": 4,
     "semantic_evidence": 5,
+    "knowledge_graph": 6,
 }
 
 _SECTION_TITLES: dict[str, str] = {
@@ -647,6 +652,7 @@ _SECTION_TITLES: dict[str, str] = {
     "relations": "人物关系与称呼",
     "events": "相关记忆事件",
     "semantic_evidence": "语义相关历史证据（按来源标注）",
+    "knowledge_graph": "知识图谱关联（交叉引用带出的人物/事实/概念/抉择）",
 }
 
 
@@ -690,6 +696,8 @@ def assemble_context(
     summary_items = [i for i in items if i.source_kind == SOURCE_MODEL_SUMMARY]
     event_items = [i for i in items if i.source_kind == SOURCE_MEMORY_EVENT]
     relation_items = [i for i in items if i.source_kind == SOURCE_ENTITY_RELATION]
+    # 知识图谱关联项（066）：保持多跳产出顺序（跳1 在前、跳2 在后），不重排。
+    graph_items = [i for i in items if i.source_kind == SOURCE_KNOWLEDGE_GRAPH]
     other_items = [
         i for i in items if i.source_kind not in _SECTION_TITLES_KINDS
     ]
@@ -716,6 +724,7 @@ def assemble_context(
         ("relations", relation_items),
         ("events", event_items),
         ("semantic_evidence", other_items),
+        ("knowledge_graph", graph_items),
     ):
         if not group:
             continue
@@ -1128,6 +1137,13 @@ class ContextStore(Protocol):
 
     async def add_embedding(self, record: EmbeddingRecord) -> None: ...
 
+    async def cross_reference_hop(
+        self, terms: Sequence[str], *, limit: int = 12
+    ) -> list[ContextItem]:
+        """知识图谱多跳（066）：按词命中知识块/概念，顺着 related_*_ids
+        带出关联的人物/事实/概念/抉择节点。实现方可返回空列表。"""
+        ...
+
 
 class InMemoryContextStore:
     """内存存储：单测与离线开发用；语义检索用余弦相似度真算。"""
@@ -1279,6 +1295,13 @@ class InMemoryContextStore:
 
     async def add_embedding(self, record: EmbeddingRecord) -> None:
         self.embeddings.append(record)
+
+    async def cross_reference_hop(
+        self, terms: Sequence[str], *, limit: int = 12
+    ) -> list[ContextItem]:
+        """内存存储无知识图谱表，返回空（多跳贯通由 PostgresContextStore 实现）。"""
+        del terms, limit
+        return []
 
 
 def message_to_item(
@@ -1444,6 +1467,131 @@ WHERE search_vector @@ plainto_tsquery('simple', $1)
 ORDER BY occurred_at DESC
 LIMIT $3
 """
+
+# ---------------------------------------------------------------------------
+# 知识图谱多跳（066 交叉引用列）：锚点匹配 + 引用解析 SQL 构造器
+# ---------------------------------------------------------------------------
+
+#: 锚点①：知识块按内容/节标题 ILIKE 命中任一检索词（$1=text[]，$2=limit）。
+SQL_KG_MATCH_CHUNKS = """
+SELECT id, document_id, section_title, left(content, 160) AS snippet,
+       related_entity_ids, related_fact_ids,
+       related_concept_ids, related_decision_ids
+FROM knowledge_document_chunks
+WHERE EXISTS (
+    SELECT 1 FROM unnest($1::text[]) AS t(term)
+    WHERE content ILIKE '%' || t.term || '%'
+       OR COALESCE(section_title, '') ILIKE '%' || t.term || '%'
+)
+ORDER BY document_id, chunk_index
+LIMIT $2
+"""
+
+#: 锚点②：概念节点按标题/别名/键命中（$1=text[]，$2=limit）。
+SQL_KG_MATCH_CONCEPTS = """
+SELECT id, domain, subject, title, left(definition, 160) AS snippet,
+       related_concept_ids, related_entity_ids,
+       related_fact_ids, related_decision_ids
+FROM knowledge_concepts
+WHERE EXISTS (
+    SELECT 1 FROM unnest($1::text[]) AS t(term)
+    WHERE title ILIKE '%' || t.term || '%'
+       OR concept_key ILIKE '%' || t.term || '%'
+       OR EXISTS (
+           SELECT 1 FROM unnest(aliases) AS a(alias)
+           WHERE a.alias ILIKE '%' || t.term || '%'
+       )
+)
+LIMIT $2
+"""
+
+#: 锚点③：知识文档按标题命中（$1=text[]，$2=limit）。
+SQL_KG_MATCH_DOCUMENTS = """
+SELECT id, title, related_entity_ids, related_fact_ids,
+       related_concept_ids, related_decision_ids
+FROM knowledge_documents
+WHERE EXISTS (
+    SELECT 1 FROM unnest($1::text[]) AS t(term)
+    WHERE title ILIKE '%' || t.term || '%'
+)
+LIMIT $2
+"""
+
+#: 第二跳：概念节点顺 related_concept_ids 带出相邻概念（$1=uuid[]，$2=limit）。
+SQL_KG_CONCEPT_NEIGHBORS = """
+SELECT id, title, left(definition, 160) AS snippet,
+       related_concept_ids, related_entity_ids,
+       related_fact_ids, related_decision_ids
+FROM knowledge_concepts
+WHERE id = ANY($1::uuid[])
+LIMIT $2
+"""
+
+#: 引用解析：实体/事实/概念/抉择事件各一条批量查询（$1=uuid[]）。
+SQL_KG_RESOLVE_ENTITIES = """
+SELECT id, canonical_name, entity_type
+FROM entities
+WHERE id = ANY($1::uuid[]) AND deleted_at IS NULL
+"""
+
+SQL_KG_RESOLVE_FACTS = """
+SELECT id, predicate, left(object_value::text, 140) AS object_text
+FROM facts
+WHERE id = ANY($1::uuid[]) AND deleted_at IS NULL
+"""
+
+SQL_KG_RESOLVE_CONCEPTS = """
+SELECT id, title, left(definition, 140) AS snippet
+FROM knowledge_concepts
+WHERE id = ANY($1::uuid[])
+"""
+
+SQL_KG_RESOLVE_DECISIONS = """
+SELECT id, title, start_at
+FROM timeline_events
+WHERE id = ANY($1::uuid[])
+"""
+
+#: 交叉引用列 → (引用种类, 解析表)。hop 输出按此顺序组织。
+_KG_REF_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("related_entity_ids", "entities"),
+    ("related_fact_ids", "facts"),
+    ("related_concept_ids", "concepts"),
+    ("related_decision_ids", "decisions"),
+)
+
+
+def _balance_graph_items(items: list[ContextItem]) -> list[ContextItem]:
+    """按（节点类型 × 跳数）轮转重排（截断前调用）。
+
+    交叉引用批量回填后，单类引用（如事实）可能远超 limit 窗口，按
+    entities→facts→concepts→decisions 的解析顺序直接截断会把后段类型/
+    后跳节点全部挤掉；轮转保证每一类、每一跳在窗口内都有代表
+    （同类型内 hop1 先于 hop2 交替），同类同跳保持原解析顺序。
+    """
+    buckets: dict[str, list[ContextItem]] = {}
+    for item in items:
+        meta = item.metadata or {}
+        key = f"{meta.get('node_type', '')}|{meta.get('hop', 1)}"
+        buckets.setdefault(key, []).append(item)
+    types = ["entities", "facts", "concepts", "decisions"]
+    hops = sorted(
+        {key.split("|", 1)[1] for key in buckets},
+        key=lambda h: (0, int(h)) if str(h).isdigit() else (1, 0),
+    )
+    keys = [f"{t}|{h}" for t in types for h in hops]
+    keys += [key for key in buckets if key not in keys]
+    out: list[ContextItem] = []
+    while True:
+        added = False
+        for key in keys:
+            bucket = buckets.get(key)
+            if bucket:
+                out.append(bucket.pop(0))
+                added = True
+        if not added:
+            break
+    return out
 
 
 def _uuid_or_none(value: str | None) -> Any:
@@ -1699,6 +1847,186 @@ class PostgresContextStore:
             record.target_id,
         )
 
+    # -- 知识图谱多跳（066 交叉引用列） ------------------------------------
+
+    async def cross_reference_hop(
+        self, terms: Sequence[str], *, limit: int = 12
+    ) -> list[ContextItem]:
+        """顺着交叉引用多跳（不止单表关键词）：
+
+        跳0 锚点：检索词命中知识块/概念/文档（ILIKE，走 trgm/标题）。
+        跳1 引用：命中行顺 related_entity/fact/concept/decision_ids 带出
+              关联的人物/事实/概念/抉择节点（批量解析为可读标签）。
+        跳2 概念图：概念节点的 related_concept_ids 再跟一跳（如 算法复杂度
+              ↔ 离散数学 ↔ 她的抉择），带出邻居概念及其挂接节点。
+
+        只查交叉引用列指向的行；引用悬空（指向未写入的行）时静默跳过。
+        """
+        clean_terms = [term.strip() for term in terms if term and term.strip()][:8]
+        if not clean_terms or limit <= 0:
+            return []
+
+        chunk_rows = await self.conn.fetch(SQL_KG_MATCH_CHUNKS, clean_terms, 6)
+        concept_rows = await self.conn.fetch(SQL_KG_MATCH_CONCEPTS, clean_terms, 6)
+        doc_rows = await self.conn.fetch(SQL_KG_MATCH_DOCUMENTS, clean_terms, 4)
+
+        refs: dict[str, set[str]] = {kind: set() for _, kind in _KG_REF_COLUMNS}
+        anchors: dict[str, str] = {}
+
+        def _collect(row: Mapping[str, Any], anchor: str) -> None:
+            for column, kind in _KG_REF_COLUMNS:
+                for value in row.get(column) or ():
+                    node_id = str(value)
+                    refs[kind].add(node_id)
+                    anchors.setdefault(node_id, anchor)
+
+        for row in chunk_rows:
+            _collect(row, f"知识块·{row['section_title'] or row['snippet'][:30]}")
+        for row in doc_rows:
+            _collect(row, f"知识文档·{row['title']}")
+        for row in concept_rows:
+            _collect(row, f"概念·{row['title']}")
+
+        items = await self._resolve_graph_refs(refs, anchors, limit, hop=1)
+
+        # 跳2：命中概念 + 跳1 已引用的概念，顺 related_concept_ids 跟邻居。
+        seed_concept_ids = {
+            str(value) for row in concept_rows for value in (row["related_concept_ids"] or ())
+        }
+        seed_concept_ids |= refs["concepts"]
+        if seed_concept_ids:
+            neighbor_rows = await self.conn.fetch(
+                SQL_KG_CONCEPT_NEIGHBORS, sorted(seed_concept_ids)[:20], 12
+            )
+            hop2_refs: dict[str, set[str]] = {kind: set() for kind in refs}
+            hop2_anchors: dict[str, str] = {}
+            for row in neighbor_rows:
+                label = f"概念·{row['title']}"
+                for column, kind in _KG_REF_COLUMNS:
+                    for value in row.get(column) or ():
+                        node_id = str(value)
+                        if node_id not in refs[kind]:
+                            hop2_refs[kind].add(node_id)
+                            hop2_anchors.setdefault(node_id, label)
+            items.extend(
+                await self._resolve_graph_refs(hop2_refs, hop2_anchors, limit, hop=2)
+            )
+        return _balance_graph_items(items)[:limit]
+
+    async def _resolve_graph_refs(
+        self,
+        refs: Mapping[str, set[str]],
+        anchors: Mapping[str, str],
+        limit: int,
+        *,
+        hop: int,
+    ) -> list[ContextItem]:
+        """把引用 id 批量解析为 ContextItem（source_kind=KNOWLEDGE_GRAPH）。"""
+        items: list[ContextItem] = []
+        if limit <= 0:
+            return items
+
+        def _anchor(node_id: str) -> str:
+            return anchors.get(node_id, "")
+
+        if refs["entities"]:
+            rows = await self.conn.fetch(
+                SQL_KG_RESOLVE_ENTITIES, sorted(refs["entities"])
+            )
+            for row in sorted(rows, key=lambda r: str(r["id"])):
+                node_id = str(row["id"])
+                items.append(
+                    ContextItem(
+                        id=f"kg:entity:{node_id}",
+                        source_kind=SOURCE_KNOWLEDGE_GRAPH,
+                        source_table="entities",
+                        source_id=node_id,
+                        title=row["canonical_name"],
+                        body=(
+                            f"人物/实体（{row['entity_type']}）｜交叉引用关联自："
+                            f"{_anchor(node_id)}"
+                        ),
+                        metadata={
+                            "hop": hop,
+                            "via": "related_entity_ids",
+                            "anchor": _anchor(node_id),
+                            "node_type": "entity",
+                        },
+                    )
+                )
+        if refs["facts"]:
+            rows = await self.conn.fetch(SQL_KG_RESOLVE_FACTS, sorted(refs["facts"]))
+            for row in sorted(rows, key=lambda r: str(r["id"])):
+                node_id = str(row["id"])
+                items.append(
+                    ContextItem(
+                        id=f"kg:fact:{node_id}",
+                        source_kind=SOURCE_KNOWLEDGE_GRAPH,
+                        source_table="facts",
+                        source_id=node_id,
+                        title=row["predicate"],
+                        body=(
+                            f"事实｜{row['object_text']}｜交叉引用关联自："
+                            f"{_anchor(node_id)}"
+                        ),
+                        metadata={
+                            "hop": hop,
+                            "via": "related_fact_ids",
+                            "anchor": _anchor(node_id),
+                            "node_type": "fact",
+                        },
+                    )
+                )
+        if refs["concepts"]:
+            rows = await self.conn.fetch(
+                SQL_KG_RESOLVE_CONCEPTS, sorted(refs["concepts"])
+            )
+            for row in sorted(rows, key=lambda r: str(r["id"])):
+                node_id = str(row["id"])
+                items.append(
+                    ContextItem(
+                        id=f"kg:concept:{node_id}",
+                        source_kind=SOURCE_KNOWLEDGE_GRAPH,
+                        source_table="knowledge_concepts",
+                        source_id=node_id,
+                        title=row["title"],
+                        body=f"概念｜{row['snippet']}｜关联自：{_anchor(node_id)}",
+                        metadata={
+                            "hop": hop,
+                            "via": "related_concept_ids",
+                            "anchor": _anchor(node_id),
+                            "node_type": "concept",
+                        },
+                    )
+                )
+        if refs["decisions"]:
+            rows = await self.conn.fetch(
+                SQL_KG_RESOLVE_DECISIONS, sorted(refs["decisions"])
+            )
+            for row in sorted(rows, key=lambda r: str(r["id"])):
+                node_id = str(row["id"])
+                items.append(
+                    ContextItem(
+                        id=f"kg:decision:{node_id}",
+                        source_kind=SOURCE_KNOWLEDGE_GRAPH,
+                        source_table="timeline_events",
+                        source_id=node_id,
+                        title=row["title"],
+                        body=(
+                            "抉择/转折事件｜交叉引用关联自："
+                            f"{_anchor(node_id)}"
+                        ),
+                        occurred_at=row["start_at"],
+                        metadata={
+                            "hop": hop,
+                            "via": "related_decision_ids",
+                            "anchor": _anchor(node_id),
+                            "node_type": "decision",
+                        },
+                    )
+                )
+        return _balance_graph_items(items)[:limit]
+
 
 def _is_uuid(value: str) -> bool:
     import uuid as _uuid
@@ -1725,6 +2053,8 @@ class EngineResult:
     model_payload: list[dict[str, str]]
     temporal_count: int = 0
     semantic_count: int = 0
+    #: 知识图谱多跳带出的关联节点数（066 交叉引用；未实现多跳的存储为 0）。
+    cross_ref_count: int = 0
 
     @property
     def has_raw_evidence(self) -> bool:
@@ -1822,9 +2152,26 @@ class ContextRetrievalEngine:
             temporal_items, semantic_items, config=self.merge_config
         )
 
+        # ②b 知识图谱多跳（066 交叉引用）：以识别话题/人物/消息词为种子，
+        # 顺 related_*_ids 带出关联的人物/事实/概念/抉择节点。存储未实现或
+        # 出错时回退为原双检索结果，不影响既有检索契约。
+        cross_ref_items: list[ContextItem] = []
+        hop_fn = getattr(self.store, "cross_reference_hop", None)
+        if hop_fn is not None:
+            seed_terms = self._cross_reference_terms(message, recognized)
+            if seed_terms:
+                try:
+                    cross_ref_items = await hop_fn(
+                        seed_terms,
+                        limit=max(6, self.merge_config.max_items // 2),
+                    )
+                except Exception:
+                    cross_ref_items = []
+        merged_items = list(merged) + cross_ref_items
+
         # ③ 组装（来源保留：原文/摘要分节）。
         bundle = assemble_context(
-            merged, budget_tokens=self.budget_tokens
+            merged_items, budget_tokens=self.budget_tokens
         )
 
         # ④ 交模型：产出 payload（引擎自身不调用模型）。
@@ -1835,12 +2182,27 @@ class ContextRetrievalEngine:
         )
         return EngineResult(
             recognized=recognized,
-            merged_items=tuple(merged),
+            merged_items=tuple(merged_items),
             bundle=bundle,
             model_payload=payload,
             temporal_count=len(temporal_items),
             semantic_count=len(semantic_items),
+            cross_ref_count=len(cross_ref_items),
         )
+
+    def _cross_reference_terms(
+        self, message: str, recognized: RecognizedContext
+    ) -> list[str]:
+        """多跳种子词：识别话题 + 人物名 + 当前消息确定性分词（去重截断）。"""
+        candidates: list[str] = list(recognized.topics)
+        candidates.extend(person.name for person in recognized.persons)
+        candidates.extend(tokenize(message))
+        terms: list[str] = []
+        for value in candidates:
+            value = value.strip()
+            if len(value) >= 2 and value not in terms:
+                terms.append(value)
+        return terms[:8]
 
     # -- 步骤⑤ -------------------------------------------------------------
 

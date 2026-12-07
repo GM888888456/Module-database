@@ -1,0 +1,364 @@
+{
+  "domain": "life_commonsense",
+  "visibility": "PRIVATE",
+  "items": [
+    {
+      "id": "kitchen-01",
+      "category": "kitchen_cooking",
+      "category_zh": "厨房/烹饪",
+      "file": "life_commonsense_kitchen_01_hot_pan_cold_oil.md",
+      "title": "为什么炒菜要热锅冷油",
+      "rule": "炒锅先充分预热再倒油、随即下菜",
+      "reason": "预热使金属微孔闭合并形成均匀油膜，食材先接触油膜而非金属，蛋白质不与金属离子黏合故不粘；油温快升使食材表面迅速定型锁水",
+      "principle": "粘连=蛋白质与金属表面黏合+微孔吸附；莱顿冯效应指示锅温；发烟点是油脂分解有害物阈值",
+      "tags": [
+        "热锅冷油",
+        "防粘",
+        "蛋白质变性",
+        "莱顿冯效应",
+        "发烟点"
+      ]
+    },
+    {
+      "id": "kitchen-02",
+      "category": "kitchen_cooking",
+      "category_zh": "厨房/烹饪",
+      "file": "life_commonsense_kitchen_02_blanch_meat.md",
+      "title": "为什么肉要冷水焯水去腥",
+      "rule": "肉冷水下锅缓慢升温、撇沫后捞出",
+      "reason": "血红蛋白与组织液是腥味主要来源；冷水慢升温让内部血水析出凝固成沫被撇除，腥味物质随加热挥发",
+      "principle": "蛋白质约60-75℃变性凝固；热水下锅使表面蛋白瞬间凝固封闭毛孔锁住血水",
+      "tags": [
+        "焯水",
+        "去腥",
+        "血红蛋白",
+        "蛋白质变性",
+        "冷水下锅"
+      ]
+    },
+    {
+      "id": "kitchen-03",
+      "category": "kitchen_cooking",
+      "category_zh": "厨房/烹饪",
+      "file": "life_commonsense_kitchen_03_sprouted_potato.md",
+      "title": "为什么土豆发芽不能吃（龙葵素）",
+      "rule": "发芽/变绿/发苦的土豆不吃，轻微发芽须深挖芽眼削净绿皮",
+      "reason": "发芽土豆龙葵素含量从<10mg/100g飙升至数百mg/100g，刺激黏膜并神经毒性；龙葵素耐热，炖煮不能破坏，发苦即毒素已扩散",
+      "principle": "龙葵素是土豆的防御性糖苷生物碱（天然农药），对人神经毒+黏膜刺激；变绿伴随毒素升高",
+      "tags": [
+        "土豆发芽",
+        "龙葵素",
+        "茄碱",
+        "糖苷生物碱",
+        "神经毒"
+      ]
+    },
+    {
+      "id": "kitchen-04",
+      "category": "kitchen_cooking",
+      "category_zh": "厨房/烹饪",
+      "file": "life_commonsense_kitchen_04_raw_cooked_split.md",
+      "title": "为什么生熟要分开（沙门氏菌交叉污染）",
+      "rule": "生熟分刀分板分容器、冰箱熟上生下、处理生肉后洗手",
+      "reason": "生肉蛋水产携带沙门氏菌等，汁液经器具手交叉污染即食食品；熟食不加热杀菌，细菌直接入口，李斯特菌低温仍繁殖",
+      "principle": "食源性疾病需要载体链（污染源→媒介→即食→口），切断链条比事后杀菌可靠；70℃1-2分钟杀菌",
+      "tags": [
+        "生熟分开",
+        "交叉污染",
+        "沙门氏菌",
+        "李斯特菌",
+        "冰箱存放"
+      ]
+    },
+    {
+      "id": "kitchen-05",
+      "category": "kitchen_cooking",
+      "category_zh": "厨房/烹饪",
+      "file": "life_commonsense_kitchen_05_pressure_cooker_lid.md",
+      "title": "为什么高压锅不能强行开盖",
+      "rule": "先泄压（自然冷却或排气），确认压力指示落下再开盖",
+      "reason": "锅内约1.8大气压下水沸点约117℃；带压强行开盖瞬间失压，过热液体闪蒸剧烈膨胀喷涌，造成严重烫伤",
+      "principle": "沸点随气压升高（气液平衡）；过热液体失压瞬间整体汽化；压力阀是机械联锁信号灯",
+      "tags": [
+        "高压锅",
+        "泄压",
+        "沸点",
+        "闪蒸",
+        "烫伤"
+      ]
+    },
+    {
+      "id": "health-01",
+      "category": "health_hygiene",
+      "category_zh": "健康/卫生",
+      "file": "life_commonsense_health_01_wash_hands.md",
+      "title": "为什么饭前要洗手",
+      "rule": "饭前便后肥皂+流动水搓洗至少20秒",
+      "reason": "许多肠道病原体（诺如、轮状、甲肝、痢疾）走粪-口传播，手是主要介质；肥皂+流水机械搓擦去除绝大多数病原体",
+      "principle": "病毒分包膜（酒精易灭活）与无包膜（酒精抗性），诺如场景必须流水肥皂；20秒覆盖全部位",
+      "tags": [
+        "洗手",
+        "粪口传播",
+        "诺如病毒",
+        "肥皂",
+        "无包膜病毒"
+      ]
+    },
+    {
+      "id": "health-02",
+      "category": "health_hygiene",
+      "category_zh": "健康/卫生",
+      "file": "life_commonsense_health_02_cold_water.md",
+      "title": "为什么感冒要多喝水",
+      "rule": "少量多次按口渴补水，发热适当加量，不猛灌",
+      "reason": "发热不显性失水增加；水保持呼吸道黏膜湿润维持黏液纤毛清除、稀释痰液、支持免疫运输；但感冒是自限性疾病，水是支持治疗非对因治疗",
+      "principle": "体温每升1℃代谢约升13%；肾排水上限约0.8-1.0L/小时，超过致稀释性低钠水中毒",
+      "tags": [
+        "感冒",
+        "喝水",
+        "黏液纤毛清除",
+        "不显性失水",
+        "低钠血症"
+      ]
+    },
+    {
+      "id": "health-03",
+      "category": "health_hygiene",
+      "category_zh": "健康/卫生",
+      "file": "life_commonsense_health_03_empty_stomach_drinking.md",
+      "title": "为什么不能空腹喝大量酒",
+      "rule": "饮酒前先吃含主食蛋白质脂肪的食物，控速控量",
+      "reason": "食物延迟酒精进入小肠（主吸收部位）的速度，血酒精上升平缓；空腹吸收快30分钟-1.5小时达峰，且直接溶蚀胃黏膜保护层、抑制糖异生致低血糖",
+      "principle": "乙醇→乙醛→乙酸代谢路径酶容量有限；乙醛为致癌物；胃黏膜屏障=黏液碳酸氢盐层，酒精亲脂溶蚀",
+      "tags": [
+        "空腹饮酒",
+        "胃黏膜",
+        "乙醛",
+        "酒精低血糖",
+        "吸收速度"
+      ]
+    },
+    {
+      "id": "health-04",
+      "category": "health_hygiene",
+      "category_zh": "健康/卫生",
+      "file": "life_commonsense_health_04_staying_up_late.md",
+      "title": "为什么熬夜伤身（内分泌）",
+      "rule": "固定作息避免长期熬夜，睡前减强光，不用补觉长期抵消",
+      "reason": "生长激素在深睡眠脉冲分泌负责修复免疫，褪黑素仅黑暗中分泌，皮质醇晨高夜低；熬夜扰乱视交叉上核节律→褪黑素减少、皮质醇反转、胰岛素抵抗、月经紊乱、免疫记忆T细胞减少",
+      "principle": "昼夜节律由视网膜→SCN→松果体/肾上腺光信号通路校准；生长激素绑定慢波睡眠；伤的是时钟错位非仅时长",
+      "tags": [
+        "熬夜",
+        "内分泌",
+        "昼夜节律",
+        "褪黑素",
+        "生长激素",
+        "皮质醇"
+      ]
+    },
+    {
+      "id": "health-05",
+      "category": "health_hygiene",
+      "category_zh": "健康/卫生",
+      "file": "life_commonsense_health_05_iodophor_vs_alcohol.md",
+      "title": "为什么伤口消毒用碘伏不用酒精",
+      "rule": "破损伤口黏膜用碘伏，酒精只用于完整皮肤，碘酒不用于破损",
+      "reason": "碘伏是PVP碘络合物缓释游离碘杀菌，刺激小不剧痛可用于破损和黏膜；75%酒精使伤口细胞蛋白凝固坏死并刺激暴露神经末梢致剧痛，凝固蛋白层阻碍愈合",
+      "principle": "杀菌本质都是氧化/变性蛋白，差别在选择性：碘伏缓释氧化力杀菌而宿主损伤小，酒精无差别变性",
+      "tags": [
+        "碘伏",
+        "酒精消毒",
+        "PVP碘",
+        "蛋白质变性",
+        "伤口护理"
+      ]
+    },
+    {
+      "id": "home-01",
+      "category": "household_life",
+      "category_zh": "家务/生活",
+      "file": "life_commonsense_home_01_baking_soda.md",
+      "title": "为什么白衣服发黄要用小苏打",
+      "rule": "温水+小苏打或过碳酸钠浸泡30分钟以上再洗；蛋白纤维衣物慎用",
+      "reason": "发黄主因是皮脂汗液蛋白油脂氧化沉积+皂垢残留；小苏打弱碱性皂化水解油脂、软化硬水、提升去力；过碳酸钠释放双氧水氧化发色基团",
+      "principle": "油脂碱性水解为甘油+脂肪酸盐（皂化）；蛋白遇热凝固难复溶；氯漂致黄固化+氯胺刺激+伤纤维",
+      "tags": [
+        "小苏打",
+        "白衣服发黄",
+        "皂化",
+        "过碳酸钠",
+        "氯漂"
+      ]
+    },
+    {
+      "id": "home-02",
+      "category": "household_life",
+      "category_zh": "家务/生活",
+      "file": "life_commonsense_home_02_nonstick_pan.md",
+      "title": "为什么不粘锅不能用铁铲",
+      "rule": "用硅胶/木铲、中小火、不空烧，涂层脱落即换锅",
+      "reason": "PTFE涂层表面能极低故不粘，铁铲硬度高机械划伤不可逆，划伤处焦糊粘锅并暴露铝基材腐蚀析出铝",
+      "principle": "PTFE氟碳聚合物极低表面能；260℃以上不稳定、350℃以上分解有害烟气，故忌空烧猛火",
+      "tags": [
+        "不粘锅",
+        "PTFE",
+        "特氟龙",
+        "涂层",
+        "铁铲"
+      ]
+    },
+    {
+      "id": "home-03",
+      "category": "household_life",
+      "category_zh": "家务/生活",
+      "file": "life_commonsense_home_03_washing_machine.md",
+      "title": "为什么洗衣机要定期清槽（霉菌）",
+      "rule": "每月槽清洁剂清槽一次，洗后敞干橡胶圈和洗涤剂盒",
+      "reason": "内外筒间潮湿密闭+洗涤剂残留养分形成生物膜（霉斑、念珠菌），洗涤时孢子污膜附着衣物等于脏水洗衣，致皮肤妇科呼吸道问题",
+      "principle": "生物膜=微生物+胞外聚合物基质，附着强度远超普通污垢，清水冲不掉，需氧化剂/高温强碱分解",
+      "tags": [
+        "洗衣机",
+        "清槽",
+        "生物膜",
+        "霉菌",
+        "槽清洁剂"
+      ]
+    },
+    {
+      "id": "home-04",
+      "category": "household_life",
+      "category_zh": "家务/生活",
+      "file": "life_commonsense_home_04_microwave_metal.md",
+      "title": "为什么微波炉不能放金属",
+      "rule": "不放金属器皿/铝箔/金银边碗碟；整蛋密封罐也不放",
+      "reason": "微波使极性分子高频旋转摩擦生热，金属反射微波且感应电流在尖端缝隙积累电荷击穿空气产生电弧火花，可引燃物烧磁控管",
+      "principle": "微波2.45GHz非电离辐射，加热=偶极旋转摩擦热；金属反射+感应电流；炉门金属网孔小于波长故屏蔽",
+      "tags": [
+        "微波炉",
+        "金属",
+        "电弧",
+        "磁控管",
+        "2.45GHz"
+      ]
+    },
+    {
+      "id": "safety-01",
+      "category": "safety_emergency",
+      "category_zh": "安全/应急",
+      "file": "life_commonsense_safety_01_oil_fire.md",
+      "title": "为什么油锅起火不能浇水",
+      "rule": "关火源，盖锅盖窒息或下青菜降温，绝不浇水",
+      "reason": "燃烧三要素：可燃物+氧气+温度达燃点；盖盖切氧、青菜降温、关源断能各切一要素",
+      "principle": "水密度大于油沉底，油温200-300℃远超水温点，水瞬间汽化膨胀约1700倍把燃烧热油炸成油滴喷成火球",
+      "tags": [
+        "油锅起火",
+        "浇水",
+        "窒息灭火",
+        "汽化膨胀",
+        "燃烧三要素"
+      ]
+    },
+    {
+      "id": "safety-02",
+      "category": "safety_emergency",
+      "category_zh": "安全/应急",
+      "file": "life_commonsense_safety_02_gas_leak.md",
+      "title": "为什么燃气泄漏不能开灯",
+      "rule": "关总阀、轻开窗通风、不触任何电器开关、到室外再打电话",
+      "reason": "关阀开窗是纯机械动作不产生火花；开关触点分离闭合瞬间产生电弧，燃气浓度处爆炸极限内（液化气1.5%-9.5%、甲烷5%-15%）时毫焦级火花即引爆",
+      "principle": "爆炸三要素+爆炸极限区间；开关电弧为高温等离子体，能量远超最小点火能",
+      "tags": [
+        "燃气泄漏",
+        "开灯",
+        "电火花",
+        "爆炸极限",
+        "电弧"
+      ]
+    },
+    {
+      "id": "safety-03",
+      "category": "safety_emergency",
+      "category_zh": "安全/应急",
+      "file": "life_commonsense_safety_03_electric_shock.md",
+      "title": "为什么触电要先断电再救人",
+      "rule": "先断电；无法断电用干燥木棍塑料棒挑线，站在绝缘物上施救",
+      "reason": "人体是导体，触电者是电路一部分，直接拉则电流经触电者导入救护者形成回路双人触电；电流10mA致肌肉痉挛无法摆脱，50mA过心脏致室颤",
+      "principle": "电击伤害=电流×时间×路径（过心脏最危险）；干燥木塑料低压绝缘；心脏骤停黄金4分钟",
+      "tags": [
+        "触电",
+        "断电",
+        "绝缘",
+        "心室颤动",
+        "心肺复苏"
+      ]
+    },
+    {
+      "id": "safety-04",
+      "category": "safety_emergency",
+      "category_zh": "安全/应急",
+      "file": "life_commonsense_safety_04_burn_first_aid.md",
+      "title": "为什么烧烫伤要冲脱泡盖送",
+      "rule": "冲20分钟以上→脱→泡→盖→送，不涂抹不冰敷不挑水泡",
+      "reason": "去热源后余热仍向深层传导造成余热损伤，流动冷水带走余热限制损伤深度并镇痛；涂抹牙膏酱油保温污染创面干扰判断，冰敷致冻伤+烧伤双重损伤",
+      "principle": "组织热惯性使热损伤持续；冲=中断继续热损伤；深度三度分类是治疗依据，涂抹物干扰评估带入细菌",
+      "tags": [
+        "烧烫伤",
+        "冲脱泡盖送",
+        "余热损伤",
+        "冷水",
+        "冰敷禁忌"
+      ]
+    },
+    {
+      "id": "social-01",
+      "category": "social_commonsense",
+      "category_zh": "人际/社会常识",
+      "file": "life_commonsense_social_01_return_borrowed.md",
+      "title": "为什么借东西要还",
+      "rule": "按时归还保持完好，损坏主动赔偿，延用提前打招呼",
+      "reason": "借是财物与信任的暂时让渡非所有权转移；按时归还维持对方可预期性，失信则被贴不可靠标签、社交信用扣减，重建成本远高于物品价值",
+      "principle": "互惠规范+声誉机制；重复博弈中以牙还牙有效前提是长期预期；借-还循环是信任最小闭环",
+      "tags": [
+        "借东西",
+        "归还",
+        "信任",
+        "声誉机制",
+        "互惠"
+      ]
+    },
+    {
+      "id": "social-02",
+      "category": "social_commonsense",
+      "category_zh": "人际/社会常识",
+      "file": "life_commonsense_social_02_no_interrupting.md",
+      "title": "为什么别人说话别打断",
+      "rule": "听完或自然停顿再接，确认先复述，紧急先示意",
+      "reason": "打断切断思路链致信息丢失，听者感不被尊重产生防御心理；打断传递地位信号升级为权力之争",
+      "principle": "会话分析：话轮转换发生在转换相关位置（语法+意图完成点）；大脑编码解码不能并行，打断=双通道关闭",
+      "tags": [
+        "打断",
+        "话轮转换",
+        "会话分析",
+        "倾听",
+        "转换相关位置"
+      ]
+    },
+    {
+      "id": "social-03",
+      "category": "social_commonsense",
+      "category_zh": "人际/社会常识",
+      "file": "life_commonsense_social_03_specific_apology.md",
+      "title": "为什么道歉要具体",
+      "rule": "道歉三要素：具体错处+承认感受+补救预防；不说对不起但是",
+      "reason": "具体道歉证明认知共情、对方情绪被看见才化解；含糊道歉推责给过度敏感或止于自我内疚，是二次伤害",
+      "principle": "情绪命名降低杏仁核反应增强前额叶调节；三要素对应确认事实→接纳情绪→重建预期",
+      "tags": [
+        "道歉",
+        "具体道歉",
+        "情绪命名",
+        "共情",
+        "补救"
+      ]
+    }
+  ]
+}

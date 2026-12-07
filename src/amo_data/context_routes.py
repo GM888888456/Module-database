@@ -174,6 +174,8 @@ def _item_to_dict(item: ContextItem) -> dict[str, Any]:
             if item.source_id
             else item.source_table
         ),
+        # 知识图谱多跳（066）：hop/via/anchor/node_type 等交叉引用溯源信息。
+        "metadata": dict(item.metadata),
     }
 
 
@@ -463,6 +465,8 @@ async def context_engine_retrieve(
                 1 for item in result.merged_items
                 if item.source_kind == SOURCE_ENTITY_RELATION
             ),
+            # 知识图谱多跳（066）：顺交叉引用带出的关联节点数。
+            "cross_refs": result.cross_ref_count,
             "bundle_items": result.bundle.item_count,
             "token_estimate": result.bundle.token_estimate,
         },
