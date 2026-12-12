@@ -58,10 +58,14 @@ async def test_panel_asset_route_serves_allowlisted_files():
     css = await panel_asset("panel.css")
     js = await panel_asset("panel-01.js")
     api = await panel_asset("panel-api.js")
+    bank = await panel_asset("panel-bank.css")
+    company = await panel_asset("panel-company.css")
     assert css.media_type == "text/css"
     assert js.media_type == "application/javascript"
     assert api.media_type == "application/javascript"
     assert b"window.AmoApi" in api.body
+    assert b".bk-bar" in bank.body
+    assert b".cmy-bar" in company.body
     assert b":root" in css.body
     assert b"function esc" in js.body
 
