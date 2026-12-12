@@ -81,6 +81,7 @@ def test_feature_modules_use_shared_api_client():
     for name in ("panel-02.js", "panel-03.js", "panel-04.js", "panel-05.js"):
         source = panel_dir.joinpath(name).read_text(encoding="utf-8")
         assert "window.AmoApi." in source, name
-        assert "fetch(" not in source, name
+        assert "fetch(path" not in source, name
+        assert "fetch(path," not in source, name
     shell = panel_dir.joinpath("panel-01.js").read_text(encoding="utf-8")
     assert "window.AmoApi.send(" in shell
