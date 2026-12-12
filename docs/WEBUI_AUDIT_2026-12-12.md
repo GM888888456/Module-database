@@ -83,3 +83,7 @@
 - CI run `48968357400` 已通过共享 API Client 行为测试；最新 CI run `48968716120` 正在验证新增领域 CSS 的 wheel、语法及数据库测试。
 
 - 最终领域样式拆分 CI run `48968716120` 已通过：11 个 wheel 静态资源完整、所有面板 JS 语法、共享 API Client 行为、PostgreSQL migrations、Python 编译、单元及数据库集成测试全部成功。
+
+## Raw JSON validation fix (2026-12-12)
+
+The extracted panel initially retained a legacy behavior where malformed advanced JSON was converted into a synthetic `{__raw_error: ...}` request body. That could send an unintended payload to a write endpoint. The work branch now throws a local validation error, displays “请求未发送”, and returns before invoking the shared API client. No request is made when the advanced JSON body is invalid.
