@@ -72,6 +72,8 @@ jobs:
           done
       - name: Test shared WebUI API client
         run: node --test tests/webui_api_client.test.cjs
+      - name: Test WebUI raw JSON validation
+        run: node --test tests/webui_raw_json.test.cjs
       - name: Provision database roles
         env:
           PGPASSWORD: postgres
