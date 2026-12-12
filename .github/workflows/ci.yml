@@ -49,6 +49,8 @@ jobs:
                   "index.html",
                   "panel.css",
                   "panel-api.js",
+                  "panel-bank.css",
+                  "panel-company.css",
                   "panel-01.js",
                   "panel-02.js",
                   "panel-03.js",
