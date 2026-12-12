@@ -72,3 +72,12 @@
 - 新增 Node 内置测试，覆盖认证头、同源策略、JSON body、HTTP 错误、诊断模式及超时 abort；Node API Client 行为测试已在 CI run `48968357400` 通过（认证头、请求体、HTTP 错误、诊断响应、超时中止）；新增移动端 CSS 断言正在最新 CI 中验证。
 
 **当前边界：** 尚未执行真实浏览器/iPhone/iPad 视觉回归；不宣称已完成视觉验收。未触碰生产数据库或真实数据。
+
+
+## 第三轮：领域样式独立化
+
+- 将银行模块约 8.2 KB 的 `bk-*` 样式、公司模块约 5.6 KB 的 `cmy-*` 样式从 JavaScript 注入字符串中提取为独立 CSS 文件。
+- 保留首次进入模块才加载样式的行为：`panel-03.js` / `panel-04.js` 只创建带唯一 ID 的 stylesheet link；业务 DOM、事件和 API 不变。
+- 新增静态资源 allowlist、wheel 内容校验、资源路由测试和懒加载引用测试。
+- 当前 WebUI 静态资源共 11 个：HTML、基础 CSS、共享 API Client、银行 CSS、公司 CSS、六段业务 JS。
+- CI run `48968357400` 已通过共享 API Client 行为测试；最新 CI run `48968716120` 正在验证新增领域 CSS 的 wheel、语法及数据库测试。
