@@ -25,4 +25,5 @@ def test_panel_template_loads_external_assets_in_order():
     assert 'href="/panel/assets/panel.css"' in html
     for index in range(1, 7):
         assert f'src="/panel/assets/panel-{index:02d}.js"' in html
+    assert html.startswith("<!doctype html>")
     assert "__CONFIG__" in html
