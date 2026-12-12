@@ -48,6 +48,7 @@ jobs:
               for name in (
                   "index.html",
                   "panel.css",
+                  "panel-api.js",
                   "panel-01.js",
                   "panel-02.js",
                   "panel-03.js",
@@ -62,6 +63,11 @@ jobs:
               raise SystemExit(f"wheel is missing WebUI assets: {missing}")
           print(f"verified {len(expected)} WebUI assets in {wheel.name}")
           PY
+      - name: Check WebUI JavaScript syntax
+        run: |
+          for file in src/amo_data/static/panel/*.js; do
+            node --check "$file"
+          done
       - name: Provision database roles
         env:
           PGPASSWORD: postgres
