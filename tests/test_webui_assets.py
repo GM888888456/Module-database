@@ -99,6 +99,15 @@ def test_feature_modules_use_shared_api_client():
     assert "window.AmoApi.send(" in shell
 
 
+def test_hospital_view_ignores_stale_async_responses():
+    panel_dir = files("amo_data").joinpath("static", "panel")
+    source = panel_dir.joinpath("panel-02.js").read_text(encoding="utf-8")
+    assert "let renderSeq = 0;" in source
+    assert "const seq = ++renderSeq;" in source
+    assert "if (seq !== renderSeq) return;" in source
+    assert "seq === renderSeq && view === vKey" in source
+
+
 def test_mobile_panel_styles_prevent_ios_input_zoom_and_toolbar_overflow():
     panel_dir = files("amo_data").joinpath("static", "panel")
     css = panel_dir.joinpath("panel.css").read_text(encoding="utf-8")
