@@ -41,3 +41,17 @@
 - 不连接生产数据库，不执行迁移、清理、重置或写入。
 - 不把真实 SQLite/PG 数据库文件提交到 Git。
 - 快照说明必须准确区分“schema 导出”与“含数据备份”；数据备份应存放在受控、加密、可校验的备份介质。
+
+
+## 本轮已完成（工作分支）
+
+工作分支：`work/webui-recovery-20261212`；草稿 PR：#22。
+
+- 已将原 `webui.py` 内联 HTML/CSS/六段业务 JavaScript 拆到 `src/amo_data/static/panel/`；原先约 7,984 行的 Python 模块现约 717 行，主要保留面板配置和路由。
+- 保持原脚本顺序，首帧主题脚本和 `CONFIG` 引导仍在 HTML 中；业务脚本按原先独立 script scope 分别加载，避免合并脚本造成全局词法变量冲突。
+- 新增静态资源 allowlist 路由，只允许读取明确列出的资源名；没有开放任意文件路径。
+- 在 setuptools package-data 中声明 HTML/CSS/JS，避免源码运行正常但 wheel 部署丢资源。
+- 新增资源存在、HTML 配置注入、脚本顺序、资源 MIME 和路径拒绝测试。
+- 修正快照说明：当前 Git 目录只有 schema，没有四个 SQLite 数据库文件，不能作为数据恢复备份。
+
+**验证状态：** GitHub Actions 的最新 PR CI 正在运行；在 CI 完成前，不宣称该拆分已通过构建或运行验收。浏览器端布局/交互回归尚未执行。
