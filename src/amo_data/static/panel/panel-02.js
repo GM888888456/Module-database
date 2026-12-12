@@ -62,25 +62,10 @@ window.HospitalModule = (() => {
     if (!o) throw new Error("请先在顶部工具栏填写 owner_entity_id 并保存");
     return o;
   }
-  function authHeaders() {
-    const h = { "Content-Type": "application/json" };
-    const t = token();
-    if (t) h["Authorization"] = "Bearer " + t;
-    return h;
-  }
   async function api(method, path, body) {
-    const init = { method, headers: authHeaders() };
-    if (body !== undefined) init.body = JSON.stringify(body);
-    const resp = await fetch(path, init);
-    const text = await resp.text();
-    let data = null;
-    try { data = JSON.parse(text); } catch (e) { data = text; }
-    if (!resp.ok) {
-      const d = data && data.detail !== undefined ? data.detail : text.slice(0, 200);
-      throw new Error(typeof d === "string" ? d : JSON.stringify(d));
-    }
-    return data;
+    return window.AmoApi.request(path, { method: method, body: body });
   }
+
   function qs(params) {
     const parts = [];
     for (const [k, v] of Object.entries(params || {})) {
