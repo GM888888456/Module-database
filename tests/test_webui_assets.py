@@ -91,3 +91,12 @@ def test_feature_modules_use_shared_api_client():
         assert "window.AmoApi." in source, name
     shell = panel_dir.joinpath("panel-01.js").read_text(encoding="utf-8")
     assert "window.AmoApi.send(" in shell
+
+
+def test_mobile_panel_styles_prevent_ios_input_zoom_and_toolbar_overflow():
+    panel_dir = files("amo_data").joinpath("static", "panel")
+    css = panel_dir.joinpath("panel.css").read_text(encoding="utf-8")
+    assert "@media (max-width: 560px)" in css
+    assert "font-size: 16px !important" in css
+    assert "min-height: 42px" in css
+    assert ".toolbar label" in css
