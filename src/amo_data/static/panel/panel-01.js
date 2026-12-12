@@ -36,33 +36,25 @@ async function runOp(panelId, idx, outEl){
   scope.querySelectorAll('[data-k]').forEach(el => { vals[el.dataset.k] = el.value.trim(); });
   const rawEl = scope.querySelector('#raw-' + panelId + '-' + idx);
   const method = op.method;
-  const headers = {'Content-Type': 'application/json'};
-  const tk = token();
-  if (tk) headers['Authorization'] = 'Bearer ' + tk;
   const url = buildUrl(op, vals);
-  const init = {method, headers};
-  if (method !== 'GET' && method !== 'HEAD') {
-    const body = buildBody(op, vals, rawEl);
-    if (method === 'PUT' || method === 'PATCH' || method === 'POST' || method === 'DELETE') {
-      init.body = JSON.stringify(body);
-    }
-  }
+  const requestBody = method !== 'GET' && method !== 'HEAD'
+    && ['PUT', 'PATCH', 'POST', 'DELETE'].includes(method)
+    ? buildBody(op, vals, rawEl) : undefined;
   outEl.classList.add('show'); outEl.classList.remove('err');
   outEl.textContent = '请求中… ' + method + ' ' + url;
-  const t0 = performance.now();
   try {
-    const resp = await fetch(url, init);
-    const ms = Math.round(performance.now() - t0);
-    let data = null;
-    const text = await resp.text();
-    try { data = JSON.parse(text); } catch (e) { data = text; }
-    const pretty = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
-    outEl.textContent = 'HTTP ' + resp.status + ' · ' + ms + 'ms · ' + method + ' ' + url + '\\n\\n'
-      + (pretty.length > 6000 ? pretty.slice(0, 6000) + '\\n…(截断)' : pretty);
-    if (!resp.ok) outEl.classList.add('err');
+    const result = await window.AmoApi.send(url, {
+      method: method, body: requestBody, timeoutMs: 60000, throwOnError: false
+    });
+    const pretty = typeof result.data === 'string'
+      ? result.data : JSON.stringify(result.data, null, 2);
+    outEl.textContent = 'HTTP ' + result.response.status + ' · ' + result.elapsedMs
+      + 'ms · ' + method + ' ' + url + '\n\n'
+      + (pretty.length > 6000 ? pretty.slice(0, 6000) + '\n…(截断)' : pretty);
+    if (!result.response.ok) outEl.classList.add('err');
   } catch (e) {
     outEl.classList.add('err');
-    outEl.textContent = '请求失败：' + e;
+    outEl.textContent = '请求失败：' + String(e && e.message || e);
   }
 }
 const PANEL_ICONS = {
