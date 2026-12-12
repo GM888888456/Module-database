@@ -287,15 +287,10 @@ async function loadTermStatus(force){
     paintTermStatus(termStatusCache);
     return termStatusCache;
   }
-  const tk = token();
-  const hdr = tk ? { Authorization: 'Bearer ' + tk } : {};
   const get = async (path) => {
     try {
-      const r = await fetch(path, { headers: hdr, cache: 'no-store' });
-      const t = await r.text();
-      let d = null;
-      try { d = JSON.parse(t); } catch (e) { d = t; }
-      return { ok: r.ok, status: r.status, data: d };
+      const result = await window.AmoApi.send(path, { method: 'GET', throwOnError: false });
+      return { ok: result.response.ok, status: result.response.status, data: result.data };
     } catch (e) { return { ok: false, status: 0, data: null }; }
   };
   const owner = ownerDefault();
@@ -613,9 +608,9 @@ function render(){
 async function checkHealth(){
   const dot = $('#dot'), st = $('#status-text');
   try {
-    const r = await fetch('/health/ready');
-    if (r.ok) { dot.classList.add('ok'); st.textContent = '数据库就绪'; }
-    else { dot.classList.add('bad'); st.textContent = '数据库不可用 (' + r.status + ')'; }
+    const result = await window.AmoApi.send('/health/ready', { method: 'GET', throwOnError: false });
+    if (result.response.ok) { dot.classList.add('ok'); st.textContent = '数据库就绪'; }
+    else { dot.classList.add('bad'); st.textContent = '数据库不可用 (' + result.response.status + ')'; }
   } catch (e) { dot.classList.add('bad'); st.textContent = '无法连接'; }
 }
 
