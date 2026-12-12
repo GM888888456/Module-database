@@ -14,6 +14,8 @@ def test_panel_assets_are_packaged():
         "index.html",
         "panel.css",
         "panel-api.js",
+        "panel-bank.css",
+        "panel-company.css",
         "panel-01.js",
         "panel-02.js",
         "panel-03.js",
@@ -100,3 +102,17 @@ def test_mobile_panel_styles_prevent_ios_input_zoom_and_toolbar_overflow():
     assert "font-size: 16px !important" in css
     assert "min-height: 42px" in css
     assert ".toolbar label" in css
+
+
+def test_domain_stylesheets_are_extracted_and_lazy_loaded():
+    panel_dir = files("amo_data").joinpath("static", "panel")
+    bank = panel_dir.joinpath("panel-bank.css").read_text(encoding="utf-8")
+    company = panel_dir.joinpath("panel-company.css").read_text(encoding="utf-8")
+    assert ".bk-bar" in bank and ".bk-form" in bank
+    assert ".cmy-bar" in company and ".cmy-form" in company
+    bank_js = panel_dir.joinpath("panel-03.js").read_text(encoding="utf-8")
+    company_js = panel_dir.joinpath("panel-04.js").read_text(encoding="utf-8")
+    assert "/panel/assets/panel-bank.css" in bank_js
+    assert "/panel/assets/panel-company.css" in company_js
+    assert "s.textContent=[" not in bank_js
+    assert "s.textContent = [" not in company_js
