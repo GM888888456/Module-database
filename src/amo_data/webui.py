@@ -677,6 +677,7 @@ _CONFIG = {"panels": PANELS, "modules": MODULES}
 
 _PANEL_ASSET_DIR = files("amo_data").joinpath("static", "panel")
 _PANEL_ASSETS = {
+    "panel-api.js": "application/javascript",
     "panel.css": "text/css",
     "panel-01.js": "application/javascript",
     "panel-02.js": "application/javascript",
