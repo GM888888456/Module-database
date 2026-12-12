@@ -46,7 +46,6 @@ window.CompanyModule = (function () {
   }
   function pct(v) { return v == null ? '—' : (Number(v) * 100).toFixed(1) + '%'; }
   function owner() { try { return ((window.ownerDefault ? ownerDefault() : '') || '').trim(); } catch (e) { return ''; } }
-  function tk() { try { return ((window.token ? token() : '') || '').trim(); } catch (e) { return ''; } }
   function ownerQs() { var o = owner(); return o ? ('?owner_entity_id=' + encodeURIComponent(o)) : ''; }
 
   function api(method, path, body) {
