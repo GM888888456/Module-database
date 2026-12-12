@@ -93,3 +93,21 @@ The extracted panel initially retained a legacy behavior where malformed advance
 The platform exposes both `/ui` and `/panel`; the new panel links to `/ui` as the old module index. Keep `/ui` as a compatibility route while extracting and modernizing `/panel`; do not silently redirect or remove it as part of the static-asset refactor.
 
 The migration runner uses each complete SQL filename as the `schema_migrations.version` key and sorts filenames lexicographically. Repeated three-digit prefixes (for example 059, 060, and 062) therefore do not automatically overwrite one another or disappear from the ledger. The remaining risk is dependency ordering and human ambiguity. Keep already-applied filenames and checksums immutable; document the full-filename identity rule and use unique monotonic prefixes for future migrations.
+
+
+## Final code-review pass (2026-12-12)
+
+- Latest database PR CI run `48972233407` completed successfully, including the raw-JSON regression test, wheel asset verification, migration application, Python compilation, unit tests, and database integration tests.
+- Latest Core-module PR CI run `48972296342` completed successfully, including import smoke tests, dashboard JavaScript syntax checks, and the test suite.
+- Reviewed the extracted asset-serving route: it resolves only names present in the explicit `_PANEL_ASSETS` allowlist and returns 404 for unknown names; it does not join arbitrary request paths into filesystem paths. The regression test covers a traversal-style name.
+- Reviewed the shared API client: it reads the configured Bearer token, uses same-origin credentials, disables caching by default, normalizes JSON/text responses, and aborts timed-out requests.
+- The new panel HTML keeps the old `/ui` link and preserves script load order. The Core-module terminal shell retains its intentional official-host bridge fallback difference; the duplicate shell files must not be blindly unified.
+- No review threads or review submissions are currently attached to either PR.
+
+**Remaining acceptance risks (not covered by CI):**
+1. A real browser/iPhone/iPad visual and interaction pass is still required. CI verifies syntax, package contents, and selected CSS contracts, not actual rendered layout or touch behavior.
+2. The Bearer token remains in `localStorage`. Treat all data inserted into `innerHTML` as untrusted and audit/escape it; a future hardening pass should consider a safer token/session strategy compatible with the host deployment.
+3. The duplicate `POST /v1/context/retrieve` registration still needs an explicit route-contract test and a deliberate canonical-handler decision. Do not remove either implementation without checking callers and payload compatibility.
+4. No production database, live service, or real backup was accessed. Repository snapshot metadata is not proof of a recoverable backup.
+
+Both PRs remain draft and unmerged. These checks do not authorize deployment or production database changes.
