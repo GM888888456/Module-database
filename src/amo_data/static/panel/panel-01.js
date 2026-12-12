@@ -257,7 +257,7 @@ async function loadIndex(){
   if (!grid) return;
   let counts = {};
   try {
-    const spec = await fetch('/openapi.json').then(r => r.json());
+    const spec = await window.AmoApi.get('/openapi.json');
     for (const [path, ops] of Object.entries(spec.paths || {})) {
       for (const [method, op] of Object.entries(ops)) {
         for (const tag of (op.tags || [])) counts[tag] = (counts[tag] || 0) + 1;
