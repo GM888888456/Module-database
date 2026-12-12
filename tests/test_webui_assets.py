@@ -85,7 +85,7 @@ def test_feature_modules_use_shared_api_client():
     panel_dir = files("amo_data").joinpath("static", "panel")
     for name in ("panel-01.js", "panel-02.js", "panel-03.js", "panel-04.js", "panel-05.js", "panel-06.js"):
         source = panel_dir.joinpath(name).read_text(encoding="utf-8")
-        assert re.search(r"(?<![.\\w])fetch\\s*\\(", source) is None, name
+        assert "fetch(" not in source.replace(".fetch(", ""), name
     for name in ("panel-02.js", "panel-03.js", "panel-04.js", "panel-05.js"):
         source = panel_dir.joinpath(name).read_text(encoding="utf-8")
         assert "window.AmoApi." in source, name
