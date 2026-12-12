@@ -26,4 +26,5 @@ def test_panel_template_loads_external_assets_in_order():
     for index in range(1, 7):
         assert f'src="/panel/assets/panel-{index:02d}.js"' in html
     assert html.startswith("<!doctype html>")
-    assert "__CONFIG__" in html
+    assert "<script>const CONFIG = __CONFIG__;</script>" in html
+    assert "const CONFIG = __CONFIG__;" not in panel_dir.joinpath("panel-01.js").read_text(encoding="utf-8")
