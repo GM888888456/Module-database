@@ -12,8 +12,15 @@ window.AmoApi = (function () {
     error.status = response.status; error.data = data; error.url = path;
     return error;
   }
+  function assertSameOrigin(path) {
+    var url = new URL(String(path), window.location.href);
+    if (!/^https?:$/.test(url.protocol) || url.origin !== window.location.origin) {
+      throw new Error('拒绝跨域 API 请求：' + url.origin);
+    }
+  }
   async function send(path, options) {
     options = options || {};
+    assertSameOrigin(path);
     var method = String(options.method || 'GET').toUpperCase();
     var headers = Object.assign({}, options.headers || {});
     var body = options.body;
