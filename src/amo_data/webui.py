@@ -1894,7 +1894,8 @@ function buildUrl(op, vals){
 }
 function buildBody(op, vals, rawEl){
   if (op.raw && rawEl && rawEl.value.trim()) {
-    try { return JSON.parse(rawEl.value); } catch (e) { return {__raw_error: rawEl.value}; }
+    try { return JSON.parse(rawEl.value); }
+    catch (e) { throw new Error('JSON 格式无效：' + e.message); }
   }
   const body = {};
   for (const f of (op.body || [])) {
@@ -1918,7 +1919,13 @@ async function runOp(panelId, idx, outEl){
   const url = buildUrl(op, vals);
   const init = {method, headers};
   if (method !== 'GET' && method !== 'HEAD') {
-    const body = buildBody(op, vals, rawEl);
+    let body;
+    try { body = buildBody(op, vals, rawEl); }
+    catch (e) {
+      outEl.classList.add('show', 'err');
+      outEl.textContent = '请求未发送：' + e.message;
+      return;
+    }
     if (method === 'PUT' || method === 'PATCH' || method === 'POST' || method === 'DELETE') {
       init.body = JSON.stringify(body);
     }
