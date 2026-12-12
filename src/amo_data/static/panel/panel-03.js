@@ -61,26 +61,7 @@ window.BankModule = (function () {
   function num(id){var v=val(id);return v===''?null:(isFinite(Number(v))?Number(v):null);}
 
   function api(method,path,body){
-    var headers={'Content-Type':'application/json'};
-    var t=tk();
-    if(t)headers['Authorization']='Bearer '+t;
-    var init={method:method,headers:headers};
-    if(body!==undefined)init.body=JSON.stringify(body);
-    return fetch(path,init).then(function(r){
-      return r.text().then(function(txt){
-        var d=null;
-        try{d=JSON.parse(txt);}catch(e){d=txt;}
-        if(!r.ok){
-          var m='HTTP '+r.status;
-          if(d&&typeof d==='object'&&d.detail!=null){
-            m=(typeof d.detail==='string')?d.detail:JSON.stringify(d.detail);
-          }
-          var err=new Error(m);err.status=r.status;
-          throw err;
-        }
-        return d;
-      });
-    });
+    return window.AmoApi.request(path,{method:method,body:body});
   }
 
   function toast(msg,bad){
