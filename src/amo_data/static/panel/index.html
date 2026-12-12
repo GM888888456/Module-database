@@ -1,0 +1,90 @@
+"<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Amo Cognitive Data · 控制面板</title>
+<link rel="stylesheet" href="/panel/assets/panel.css">
+<script>
+/* V2 首帧主题：白色默认，暗色仅手动（localStorage 记忆）——在样式生效前写入 data-theme，避免闪白。 */
+(function () {
+  try {
+    var t = localStorage.getItem('amo_panel_theme');
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+</head>
+<body>
+<div id="homeShell">
+  <aside class="rail" id="rail" aria-label="模块导航">
+    <div class="rail-head">
+      <a class="rail-brand" href="/panel" title="Amo Cognitive Data Platform">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+        <span class="nm"><strong>Amo Cognitive Data</strong><small>控制面板 · V2</small></span>
+      </a>
+      <button class="rail-collapse" id="railCollapse" type="button" title="折叠 / 展开左栏" aria-label="折叠 / 展开左栏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="rail-close" id="railClose" type="button" aria-label="关闭导航">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="rail-scroll" id="railNav"><!-- JS：分组导航（图标＋ops 计数） --></div>
+    <div class="rail-foot">
+      <div class="rail-status"><span class="dot" id="dot"></span><span id="status-text">检测中…</span></div>
+      <div class="rail-foot-row">
+        <button class="theme-toggle" id="themeToggle" type="button" title="切换深浅主题（手动）" aria-label="切换深浅主题（手动）" aria-pressed="false">
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+        </button>
+        <span class="rf-label" style="font-size:var(--fs-micro);color:var(--t-text-faint)">主题 · 手动切换</span>
+      </div>
+      <div class="rail-links">
+        <a href="/ui" target="_blank" rel="noopener">旧版 /ui</a>
+        <a href="/docs" target="_blank" rel="noopener">Swagger /docs</a>
+        <a href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
+      </div>
+    </div>
+  </aside>
+  <div class="rail-scrim" id="railScrim"></div>
+  <main class="main">
+    <div class="topbar">
+      <button class="icon-btn" id="railOpen" type="button" aria-label="打开导航">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="topbar-title" id="viewTitle">首页总览</div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-chip" id="topbarChip">—</span>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <label>Bearer token <input id="token-input" type="password" placeholder="API token（存 localStorage）"/></label>
+      <label>owner_entity_id <input id="owner-input" placeholder="UUID，自动预填"/></label>
+      <button class="btn primary" type="button" onclick="saveToolbar();checkHealth()">保存并刷新</button>
+    </div>
+    <section class="home" id="homeView" hidden><!-- JS：hero＋实时 stat 格＋12 模块直达卡 --></section>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<dialog id="confirmationDialog" class="cd" aria-labelledby="cdTitle">
+  <div class="cd-copy">
+    <span class="cd-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.8 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/></svg></span>
+    <div>
+      <h2 id="cdTitle">请确认此操作</h2>
+      <p id="cdMessage"></p>
+    </div>
+  </div>
+  <div class="cd-actions">
+    <button class="cd-btn" id="cdCancel" type="button">取消</button>
+    <button class="cd-btn accept" id="cdAccept" type="button">确认</button>
+  </div>
+</dialog>
+<script src="/panel/assets/panel-01.js"></script>
+<script src="/panel/assets/panel-02.js"></script>
+
+<script src="/panel/assets/panel-03.js"></script>
+<script src="/panel/assets/panel-04.js"></script>
+<script src="/panel/assets/panel-05.js"></script>
+<script src="/panel/assets/panel-06.js"></script>
+</body>
+</html>
