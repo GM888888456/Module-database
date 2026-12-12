@@ -26,14 +26,6 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
     });
   }
-  function tokenVal() { return (localStorage.getItem('amo_panel_token') || '').trim(); }
-  function reqHeaders(json) {
-    var h = {};
-    if (json) h['Content-Type'] = 'application/json';
-    var tk = tokenVal();
-    if (tk) h['Authorization'] = 'Bearer ' + tk;
-    return h;
-  }
   async function apiGet(path) {
     return window.AmoApi.get(path);
   }
