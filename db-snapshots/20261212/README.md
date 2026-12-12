@@ -1,13 +1,19 @@
-# 数据库快照 2026-12-12
+# 数据库快照说明（2026-12-12）
 
-原 PG 部署（/data/amo-data-platform + amo_data_pg 卷）已从宿主机消失（无目录/卷/容器），
-PG dump 无处可导。本快照为当前存活的唯一记忆数据：SQLite 重建版
-（amo-data-platform-api-1，:8090，按客户端契约同构实现）。
+**重要：当前 Git 目录不是可恢复的数据备份。**
 
-- data_v4.db —— AstrBot 主库（会话/人设/统计）
-- memory.db —— 记忆库（990 记忆 + 事件摄取口）
-- relationship.db —— 关系库
-- amo_forever.db —— 终端 kv（同意账本等）
-- schema.sql —— 四库建表汇总
+本目录当前只跟踪：
+- `README.md`
+- `schema.sql`：从 SQLite 数据库导出的建表结构汇总，不包含记录数据。
 
-若日后找回 PG dump，按本目录惯例另置子目录并保留本快照作时间线对照。
+此前说明中提到的以下文件并未出现在当前 Git 提交的文件树中：
+- `data_v4.db`
+- `memory.db`
+- `relationship.db`
+- `amo_forever.db`
+
+因此不能从本目录恢复会话、人设、记忆、关系或终端 KV 数据。请勿将此目录描述为“当前存活的唯一记忆数据”或完整 SQLite 快照。
+
+仓库的 Data safety 规则禁止把实时数据库文件、WAL、备份、日志、媒体和缓存作为源码工件提交到 Git。真实数据备份应存放在受控的加密备份介质中，并记录备份时间、数据库版本、文件大小和 SHA-256 校验值；恢复前先在隔离环境验证。
+
+如果未来找回 PostgreSQL dump，应作为独立、受控的恢复来源处理；本目录的 schema.sql 仅作为结构参考，不能替代数据备份。
