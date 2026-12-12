@@ -11,6 +11,7 @@ def test_panel_assets_are_packaged():
     expected = [
         "index.html",
         "panel.css",
+        "panel-api.js",
         "panel-01.js",
         "panel-02.js",
         "panel-03.js",
@@ -29,6 +30,8 @@ def test_panel_template_loads_external_assets_in_order():
     html = panel_dir.joinpath("index.html").read_text(encoding="utf-8")
     assert html.startswith("<!doctype html>")
     assert 'href="/panel/assets/panel.css"' in html
+    assert 'src="/panel/assets/panel-api.js"' in html
+    assert html.index("panel-api.js") < html.index("panel-01.js")
     for index in range(1, 7):
         assert f'src="/panel/assets/panel-{index:02d}.js"' in html
     assert '<script>const CONFIG = __CONFIG__;</script>' in html
@@ -61,3 +64,23 @@ async def test_panel_asset_route_rejects_unknown_names():
     with pytest.raises(HTTPException) as exc:
         await panel_asset("../webui.py")
     assert exc.value.status_code == 404
+
+
+def test_shared_api_client_has_timeout_auth_and_same_origin_policy():
+    panel_dir = files("amo_data").joinpath("static", "panel")
+    client = panel_dir.joinpath("panel-api.js").read_text(encoding="utf-8")
+    assert "DEFAULT_TIMEOUT_MS = 30000" in client
+    assert "credentials: 'same-origin'" in client
+    assert "cache: options.cache || 'no-store'" in client
+    assert "Authorization = 'Bearer ' + token" in client
+    assert "controller.abort()" in client
+
+
+def test_feature_modules_use_shared_api_client():
+    panel_dir = files("amo_data").joinpath("static", "panel")
+    for name in ("panel-02.js", "panel-03.js", "panel-04.js", "panel-05.js"):
+        source = panel_dir.joinpath(name).read_text(encoding="utf-8")
+        assert "window.AmoApi." in source, name
+        assert "fetch(" not in source, name
+    shell = panel_dir.joinpath("panel-01.js").read_text(encoding="utf-8")
+    assert "window.AmoApi.send(" in shell
