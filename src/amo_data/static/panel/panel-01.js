@@ -1,4 +1,3 @@
-const CONFIG = __CONFIG__;
 const $ = (s, el) => (el || document).querySelector(s);
 
 /* ---- 基础工具（逐字保留） ---- */
