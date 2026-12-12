@@ -1,5 +1,14 @@
 # Amo Cognitive Data Platform
 
+> **Operational status notice — 2026-12-12**
+>
+> This notice supersedes older deployment statements later in this README. The latest mainline commit records that the former PostgreSQL deployment directory and `amo_data_pg` volume were no longer present on the host. The older statement that production was at migration 058 on 2026-12-06 is historical, not a verified current deployment status.
+>
+> The Git-tracked `db-snapshots/20261212/` directory currently contains only `README.md` and `schema.sql`. It does **not** contain `data_v4.db`, `memory.db`, `relationship.db`, or `amo_forever.db`; therefore it is not a restorable data backup. The snapshot manifest has been corrected on the WebUI recovery branch.
+>
+> The schema directory contains migration 066 (`066_knowledge_cross_reference_graph.sql`), but a migration number does not prove that any live database has applied it. Before recovery or deployment, verify the actual host, containers, volumes, database files, and checksums independently. Do not run migrations or restore procedures against an unverified target.
+
+
 Amo 五个插件共同使用的独立认知数据底座（Private）。
 
 **这里不是第六个插件，也不是 Terminal 的子模块。**

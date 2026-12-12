@@ -26,6 +26,9 @@ semantic = ["sentence-transformers>=3,<6"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+amo_data = ["static/panel/*.html", "static/panel/*.css", "static/panel/*.js"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
