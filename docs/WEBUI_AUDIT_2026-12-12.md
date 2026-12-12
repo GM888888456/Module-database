@@ -87,3 +87,9 @@
 ## Raw JSON validation fix (2026-12-12)
 
 The extracted panel initially retained a legacy behavior where malformed advanced JSON was converted into a synthetic `{__raw_error: ...}` request body. That could send an unintended payload to a write endpoint. The work branch now throws a local validation error, displays “请求未发送”, and returns before invoking the shared API client. No request is made when the advanced JSON body is invalid.
+
+## Additional review: console compatibility and migration naming
+
+The platform exposes both `/ui` and `/panel`; the new panel links to `/ui` as the old module index. Keep `/ui` as a compatibility route while extracting and modernizing `/panel`; do not silently redirect or remove it as part of the static-asset refactor.
+
+The migration runner uses each complete SQL filename as the `schema_migrations.version` key and sorts filenames lexicographically. Repeated three-digit prefixes (for example 059, 060, and 062) therefore do not automatically overwrite one another or disappear from the ledger. The remaining risk is dependency ordering and human ambiguity. Keep already-applied filenames and checksums immutable; document the full-filename identity rule and use unique monotonic prefixes for future migrations.
