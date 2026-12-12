@@ -53,6 +53,7 @@ window.HospitalModule = (() => {
 
   let root = null, opened = false, view = "overview";
   const cache = Object.create(null);
+  let renderSeq = 0;
   let recordTypeFilter = "", medFilter = "ACTIVE", vitalFilter = "";
 
   /* ---- 基础 ---- */
@@ -642,9 +643,10 @@ window.HospitalModule = (() => {
 
   async function renderView(force) {
     const v = VIEWS[view];
-    if (!root) return;
+    if (!v || !root) return;
     const host = root.querySelector("#hospView");
     if (!host) return;
+    const seq = ++renderSeq;
     const cached = cache[view];
     if (!force && cached && Date.now() - cached.ts < TTL) {
       host.innerHTML = cached.html;
@@ -655,13 +657,15 @@ window.HospitalModule = (() => {
     try {
       const data = v.fetch ? await v.fetch() : null;
       const html = v.html(data);
+      /* 同一子页连续刷新时，只允许最后一次请求写缓存和 DOM。 */
+      if (seq !== renderSeq) return;
       cache[vKey] = { ts: Date.now(), html };
       /* 异步返回时用户可能已切走子页：只回写仍然可见的视图 */
       if (view === vKey && root.querySelector("#hospView")) {
         root.querySelector("#hospView").innerHTML = html;
       }
     } catch (err) {
-      if (view === vKey && host.isConnected) {
+      if (seq === renderSeq && view === vKey && host.isConnected) {
         host.innerHTML = '<div class="hosp-card"><span class="hosp-err">' + esc(String(err && err.message || err)) + "</span></div>";
       }
     }
