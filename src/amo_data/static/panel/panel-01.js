@@ -18,7 +18,8 @@ function buildUrl(op, vals){
 }
 function buildBody(op, vals, rawEl){
   if (op.raw && rawEl && rawEl.value.trim()) {
-    try { return JSON.parse(rawEl.value); } catch (e) { return {__raw_error: rawEl.value}; }
+    try { return JSON.parse(rawEl.value); }
+    catch (e) { throw new Error('JSON 格式无效：' + e.message); }
   }
   const body = {};
   for (const f of (op.body || [])) {
@@ -37,9 +38,16 @@ async function runOp(panelId, idx, outEl){
   const rawEl = scope.querySelector('#raw-' + panelId + '-' + idx);
   const method = op.method;
   const url = buildUrl(op, vals);
-  const requestBody = method !== 'GET' && method !== 'HEAD'
-    && ['PUT', 'PATCH', 'POST', 'DELETE'].includes(method)
-    ? buildBody(op, vals, rawEl) : undefined;
+  let requestBody;
+  try {
+    requestBody = method !== 'GET' && method !== 'HEAD'
+      && ['PUT', 'PATCH', 'POST', 'DELETE'].includes(method)
+      ? buildBody(op, vals, rawEl) : undefined;
+  } catch (e) {
+    outEl.classList.add('show', 'err');
+    outEl.textContent = '请求未发送：' + String(e && e.message || e);
+    return;
+  }
   outEl.classList.add('show'); outEl.classList.remove('err');
   outEl.textContent = '请求中… ' + method + ' ' + url;
   try {
