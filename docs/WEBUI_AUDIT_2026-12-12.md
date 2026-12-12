@@ -69,6 +69,6 @@
 - 高级操作保留原始 HTTP 状态码和耗时展示；状态探测允许读取非 2xx 响应，不会把服务不可用误当成网络异常。
 - 增加 iPhone 窄屏样式：输入框采用 16px 字号避免 Safari 聚焦自动放大，工具栏字段纵向铺满，导航触控高度提升。
 - CI 新增 Node.js 语法检查；该门禁发现主 shell 原有两个 inline onclick 转义错误及 DELETE 确认拦截器正则转义错误，已修正。提交 `544f5060430db6e902db6a03335bc80510a0073d` 的 JavaScript 语法、wheel、迁移、Python 编译和数据库测试全部通过。
-- 新增 Node 内置测试，覆盖认证头、同源策略、JSON body、HTTP 错误、诊断模式及超时 abort；该项和移动端 CSS 测试正在最新 CI 中验证。
+- 新增 Node 内置测试，覆盖认证头、同源策略、JSON body、HTTP 错误、诊断模式及超时 abort；Node API Client 行为测试已在 CI run `48968357400` 通过（认证头、请求体、HTTP 错误、诊断响应、超时中止）；新增移动端 CSS 断言正在最新 CI 中验证。
 
 **当前边界：** 尚未执行真实浏览器/iPhone/iPad 视觉回归；不宣称已完成视觉验收。未触碰生产数据库或真实数据。
