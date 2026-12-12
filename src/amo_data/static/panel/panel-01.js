@@ -408,7 +408,7 @@ function goContext(){
 
 /* ---- 左栏导航：图标＋ops 计数＋折叠＋移动抽屉 ---- */
 function navItemHtml(id, label, iconId, count){
-  return '<button type="button" class="nav-item" data-id="' + id + '" onclick="show(\\'' + id + '\\')" aria-pressed="false">'
+  return '<button type="button" class="nav-item" data-id="' + id + '" onclick="show(\'' + id + '\')" aria-pressed="false">'
     + iconSvg(iconId, 'nico')
     + '<span class="nlabel">' + esc(label) + '</span>'
     + (count != null && count !== '' ? '<span class="ncount">' + esc(String(count)) + '</span>' : '')
@@ -542,7 +542,7 @@ function initConfirmDialog(){
   document.addEventListener('click', function (e) {
     const btn = e.target.closest ? e.target.closest('button.run') : null;
     if (!btn) return;
-    const m = /runOp\\('([^']+)',\\s*(\\d+)/.exec(btn.getAttribute('onclick') || '');
+    const m = /runOp\('([^']+)',\s*(\d+)/.exec(btn.getAttribute('onclick') || '');
     if (!m) return;
     const panel = CONFIG.panels.find(p => p.id === m[1]);
     const op = panel && panel.ops[parseInt(m[2], 10)];
