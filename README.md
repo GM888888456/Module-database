@@ -1,5 +1,4 @@
 # Amo Cognitive Data Platform
-# Amo Cognitive Data Platform
 
 > **Operational status notice — 2026-12-12**
 >
