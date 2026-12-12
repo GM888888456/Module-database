@@ -35,19 +35,12 @@
     return h;
   }
   async function apiGet(path) {
-    var r = await fetch(path, { headers: reqHeaders(false), cache: 'no-store' });
-    var t = await r.text(); var d = null;
-    try { d = JSON.parse(t); } catch (e) { d = t; }
-    if (!r.ok) throw new Error((d && d.detail) || ('HTTP ' + r.status));
-    return d;
+    return window.AmoApi.get(path);
   }
   async function apiPost(path, body) {
-    var r = await fetch(path, { method: 'POST', headers: reqHeaders(true), body: JSON.stringify(body || {}) });
-    var t = await r.text(); var d = null;
-    try { d = JSON.parse(t); } catch (e) { d = t; }
-    if (!r.ok) throw new Error((d && (d.detail || d.msg)) || ('HTTP ' + r.status));
-    return d;
+    return window.AmoApi.post(path, body || {});
   }
+
   function fmtTime(v) {
     if (!v) return '—';
     try { return new Date(v).toLocaleString('zh-CN', { hour12: false }); } catch (e) { return String(v); }
