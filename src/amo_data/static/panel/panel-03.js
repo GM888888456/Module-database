@@ -54,7 +54,6 @@ window.BankModule = (function () {
     return '<span class="bk-amt '+cls+'">'+(cents>0?'+':'')+money(cents,currency)+'</span>';
   }
   function owner(){try{return ((window.ownerDefault?ownerDefault():'')||'').trim();}catch(e){return '';}}
-  function tk(){try{return ((window.token?token():'')||'').trim();}catch(e){return '';}}
   function ownerQs(){var o=owner();return o?('?owner_entity_id='+encodeURIComponent(o)):'';}
   function g(id){return document.getElementById(id);}
   function val(id){var e=g(id);return e?String(e.value).trim():'';}
