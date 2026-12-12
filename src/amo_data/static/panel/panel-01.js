@@ -104,7 +104,7 @@ function renderOp(panel, idx){
     + '<span class="verb ' + op.method + '">' + op.method + '</span>'
     + '<span class="path">' + esc(op.path) + '</span>' + note + '</div>'
     + '<div class="row">' + fields.join('') + bodyInputs
-    + '<button class="run" onclick="runOp(\'' + panel.id + '\\',' + idx + ',this.parentNode.nextElementSibling)">执行</button></div>'
+    + '<button class="run" onclick="runOp(\'' + panel.id + '\',' + idx + ',this.parentNode.nextElementSibling)">执行</button></div>'
     + rawBlock
     + '<pre class="out"></pre>'
     + '</div>';
