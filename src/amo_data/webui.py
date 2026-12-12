@@ -1,19 +1,9 @@
-"""Amo 控制面板 WebUI（V4 用户要求：沿用现有 webUI 样式的全模块可操作控制台）。
+"""Amo control panel HTTP surface.
 
-路由 ``/panel``：单页应用，左侧模块导航 + 右侧操作面板。2026-12-06 审美升级：
-与终端面板同一套 token（中性灰阶 + 玫红强调、白卡片、发丝线、柔影），
-深浅主题自动跟随系统并可手动切换；操作配置与交互逻辑保持不变。
-
-设计：
-  - 配置驱动：PANELS 数组描述每个模块的操作（method/path/字段），JS 通用渲染与执行；
-  - 所有数据平台 API 面（finance/health/company/life_history/memory/persona/
-    motivation/episodic/autonomy/schedules/jobs/knowledge/world 等）都有入口；
-  - 鉴权：工具栏输入 Bearer token（localStorage 持久化），随请求附 Authorization；
-  - owner_entity_id 全局默认值自动预填到对应字段；
-  - 每个操作支持「原始 JSON body」覆盖，满足高级参数。
-
-分步交付：本文件先落骨架 + 核心模块（生活流/关系/金融/健康/公司），
-记忆操作/人格情绪/日程任务/知识世界/动机面板随后追加。
+The panel configuration remains in this module. Its HTML, stylesheet, and ordered
+feature scripts live in ``static/panel/`` as package data so the API module stays
+reviewable and each UI asset can be tested independently. The public ``/panel``
+route and all existing operation contracts remain stable.
 """
 
 from __future__ import annotations
