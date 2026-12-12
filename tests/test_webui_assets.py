@@ -1,6 +1,8 @@
 from fastapi import HTTPException
 from importlib.resources import files
 
+import re
+
 import pytest
 
 from amo_data.webui import control_panel, panel_asset
@@ -53,8 +55,11 @@ async def test_panel_route_injects_config_and_keeps_asset_urls():
 async def test_panel_asset_route_serves_allowlisted_files():
     css = await panel_asset("panel.css")
     js = await panel_asset("panel-01.js")
+    api = await panel_asset("panel-api.js")
     assert css.media_type == "text/css"
     assert js.media_type == "application/javascript"
+    assert api.media_type == "application/javascript"
+    assert b"window.AmoApi" in api.body
     assert b":root" in css.body
     assert b"function esc" in js.body
 
@@ -78,10 +83,11 @@ def test_shared_api_client_has_timeout_auth_and_same_origin_policy():
 
 def test_feature_modules_use_shared_api_client():
     panel_dir = files("amo_data").joinpath("static", "panel")
+    for name in ("panel-01.js", "panel-02.js", "panel-03.js", "panel-04.js", "panel-05.js", "panel-06.js"):
+        source = panel_dir.joinpath(name).read_text(encoding="utf-8")
+        assert re.search(r"(?<![.\\w])fetch\\s*\\(", source) is None, name
     for name in ("panel-02.js", "panel-03.js", "panel-04.js", "panel-05.js"):
         source = panel_dir.joinpath(name).read_text(encoding="utf-8")
         assert "window.AmoApi." in source, name
-        assert "fetch(path" not in source, name
-        assert "fetch(path," not in source, name
     shell = panel_dir.joinpath("panel-01.js").read_text(encoding="utf-8")
     assert "window.AmoApi.send(" in shell
