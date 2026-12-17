@@ -2194,9 +2194,11 @@ GAPS: tuple[str, ...] = (
     "的规范化情景记录间接承接事件来源；提取管线若把情景记录写入其他表，"
     "需同步更新 TRACEABLE_SOURCE_TABLES 与分层映射。",
     "G3 无备份状态数据源：check_system_health 的 backup 只能报 INFO 缺口。",
-    "G4 无 embedding_status/indexed_at 列：embedding 失败巡检（check_embedding_failures）"
-    "当前无 DB 数据源，仅纯函数可用；需迁移补列后接入 maintain()。",
-    "G5 L5 Self Memory 无承载表。",
+    "G4（2026-12-17 已解决）迁移 054 已为 memory_items / retrieval_documents 增加"
+    "embedding_status/indexed_at；maintain()._indexing 已巡检 FAILED、长期 PENDING/"
+    "PROCESSING 与 COMPLETED 但索引滞后的记录；FTS 不因可选向量缺失而停用。",
+    "G5（2026-12-17 已解决）迁移 055 已提供 self_knowledge_entries，"
+    "memory_lifecycle_jobs.list_active_self_knowledge() 提供有效自我知识读取。",
     "G6（2026-12-06 已解决）调度已接入：memory_lifecycle_jobs.py 注册 "
     "MEMORY_EVENT_DRAIN / MEMORY_CONSOLIDATION / MEMORY_MAINTENANCE handler；"
     "生产三条 schedule 启用、async_jobs 均 SUCCEEDED（含 per-minute drain）。",
