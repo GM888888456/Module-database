@@ -175,3 +175,20 @@ async def test_timeline_path_applies_domain_and_owner_predicates():
     assert "t.domain = ANY($4::text[])" in conn.sql
     assert "t.participants && $5::uuid[]" in conn.sql
     assert len(conn.args) == 9
+
+
+@pytest.mark.asyncio
+async def test_memory_route_rejects_private_recall_without_owner_entity():
+    from fastapi import HTTPException
+    from amo_data.memory_routes import RetrieveRequest, retrieve
+
+    principal = Principal(
+        id=uuid4(),
+        code="terminal",
+        principal_type="PLUGIN",
+        scopes=frozenset({"data:read", "data:read:private", "data:read:domain:life_history"}),
+    )
+    with pytest.raises(HTTPException) as exc:
+        await retrieve(RetrieveRequest(query="以前发生的事"), principal)
+    assert exc.value.status_code == 422
+    assert exc.value.detail == "owner_entity_id_required"
