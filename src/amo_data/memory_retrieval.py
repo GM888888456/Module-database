@@ -75,6 +75,23 @@ EPISTEMIC_BY_VERIFICATION: dict[str, str] = {
     "SUPERSEDED": "INVALID",
 }
 
+
+def lifecycle_state_for(verification: str, *, expired: bool = False) -> str:
+    """Map existing evidence semantics onto AI Brain Library's four lifecycle states.
+
+    This is a derived presentation state: provenance and verification remain the
+    authoritative data, so no duplicate status column or migration is required.
+    """
+    status = str(verification or "").strip().upper()
+    if status in {"REJECTED", "SUPERSEDED"}:
+        return "SEALED"
+    if status in {"DISPUTED", "PROPOSED"}:
+        return "QUARANTINED"
+    if expired:
+        return "STALE"
+    return "ACTIVE"
+
+
 # 严格证据模式认可的"足够可信"状态（§2.5 第 8 步：高风险/历史事实问题）。
 TRUST_ACCEPTED_STATUSES = frozenset({"CONFIRMED_BY_USER", "CONFIRMED_BY_ADMIN", "OBSERVED"})
 INVALID_STATUSES = frozenset({"REJECTED", "SUPERSEDED"})
@@ -355,6 +372,8 @@ class EvidenceRecord:
     corroboration: int = 0
     query_coverage: float = 0.0
     conflict_with: list[str] = field(default_factory=list)
+    # AI Brain Library compatibility: derived state, never a second source of truth.
+    lifecycle_state: str = "ACTIVE"
 
     def to_dict(self) -> dict[str, Any]:
         def iso(value: datetime | None) -> str | None:
@@ -382,6 +401,7 @@ class EvidenceRecord:
             "corroboration": self.corroboration,
             "query_coverage": self.query_coverage,
             "conflict_with": self.conflict_with,
+            "lifecycle_state": self.lifecycle_state,
         }
 
 
@@ -1803,6 +1823,9 @@ def build_evidence_pack(
                 corroboration=int(ranked.corroboration),
                 query_coverage=round(ranked.query_coverage, 4),
                 conflict_with=sorted(set(conflict_partners.get(candidate.id, []))),
+                lifecycle_state=lifecycle_state_for(
+                    candidate.verification, expired=ranked.expired
+                ),
             )
         )
         tokens_used += used
