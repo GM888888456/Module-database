@@ -805,7 +805,7 @@ def _domains_for_principal(principal: Principal) -> tuple[list[str] | None, str 
         if scope.startswith("data:read:domain:")
     }
     if not allowed_domains:
-        return None, "read_domain_scope_required"
+        raise PermissionDenied("read_domain_scope_required")
     return sorted(allowed_domains), None
 
 
@@ -964,6 +964,7 @@ async def _vector_path(
     *,
     allowed_visibility: list[str],
     anchor_entity_ids: Sequence[Any] = (),
+    domains_to_query: list[str] | None = None,
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
@@ -983,6 +984,9 @@ async def _vector_path(
     if not include_proposed:
         conditions.append("coalesce(v.new_status, d.verification) <> 'PROPOSED'")
     args: list[Any] = [allowed_visibility, query_vector]
+    if domains_to_query:
+        conditions.append(_DOMAIN_CONDITION.format(n=len(args) + 1))
+        args.append(domains_to_query)
     if anchor_entity_ids:
         conditions.append(f"d.entity_ids && ${len(args) + 1}::uuid[]")
         args.append(list(anchor_entity_ids))
@@ -1005,11 +1009,12 @@ async def _entity_path(
     *,
     allowed_visibility: list[str],
     anchor_entity_ids: Sequence[Any] = (),
+    domains_to_query: list[str] | None = None,
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
-    """实体关系路；带 owner/group 锚定时跳过无锚实体发现，避免跨主体泄漏。"""
-    if anchor_entity_ids:
+    """实体关系路；有主体或域限制时跳过未实现完整过滤的实体发现路径。"""
+    if anchor_entity_ids or domains_to_query is not None:
         return RouteResult("entity", "skipped", "entity_path_requires_scoped_entity_resolution", [])
     names = [name for name in (parsed.entities or ()) if name]
     if not names:
@@ -1123,10 +1128,11 @@ async def _time_path(
     *,
     allowed_visibility: list[str],
     anchor_entity_ids: Sequence[Any] = (),
+    domains_to_query: list[str] | None = None,
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
-    """时间路：时间窗 + 词面弱匹配；owner/group 检索必须同时命中实体锚点。"""
+    """时间路：时间窗 + 词面弱匹配；owner/group 与域范围均须匹配。"""
     if parsed.time_from is None or parsed.time_to is None:
         return RouteResult("time", "skipped", "no_time_expression", [])
 
@@ -1145,6 +1151,9 @@ async def _time_path(
 
     args: list[Any] = [allowed_visibility]
     args.extend(f"%{token}%" for token in tokens)
+    if domains_to_query:
+        conditions.append(_DOMAIN_CONDITION.format(n=len(args) + 1))
+        args.append(domains_to_query)
     if anchor_entity_ids:
         conditions.append(f"d.entity_ids && ${len(args) + 1}::uuid[]")
         args.append(list(anchor_entity_ids))
@@ -1181,10 +1190,11 @@ async def _timeline_path(
     *,
     allowed_visibility: list[str],
     anchor_entity_ids: Sequence[Any] = (),
+    domains_to_query: list[str] | None = None,
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
-    """情景时间线；owner/group 检索必须命中 participants 实体锚点。"""
+    """情景时间线；owner/group 与域范围均须匹配。"""
     tokens = (parsed.content_tokens or parsed.tokens)[:6]
     if not tokens:
         return RouteResult("timeline", "skipped", "no_tokens", [])
@@ -1199,6 +1209,9 @@ async def _timeline_path(
     ]
     args: list[Any] = [allowed_visibility]
     args.extend(f"%{token}%" for token in tokens)
+    if domains_to_query:
+        conditions.append(_DOMAIN_CONDITION.format(n=len(args) + 1).replace("d.domain", "t.domain"))
+        args.append(domains_to_query)
     if anchor_entity_ids:
         conditions.append(f"t.participants && ${len(args) + 1}::uuid[]")
         args.append(list(anchor_entity_ids))
@@ -1316,6 +1329,7 @@ async def hybrid_retrieve(
             "vector", _vector_path, parsed,
             allowed_visibility=allowed_visibility,
             anchor_entity_ids=anchor_entity_ids,
+            domains_to_query=domains_to_query,
             limit=limit,
             include_proposed=include_proposed,
         ),
@@ -1323,6 +1337,7 @@ async def hybrid_retrieve(
             "entity", _entity_path, parsed,
             allowed_visibility=allowed_visibility,
             anchor_entity_ids=anchor_entity_ids,
+            domains_to_query=domains_to_query,
             limit=limit,
             include_proposed=include_proposed,
         ),
@@ -1330,6 +1345,7 @@ async def hybrid_retrieve(
             "time", _time_path, parsed,
             allowed_visibility=allowed_visibility,
             anchor_entity_ids=anchor_entity_ids,
+            domains_to_query=domains_to_query,
             limit=limit,
             include_proposed=include_proposed,
         ),
@@ -1337,6 +1353,7 @@ async def hybrid_retrieve(
             "timeline", _timeline_path, parsed,
             allowed_visibility=allowed_visibility,
             anchor_entity_ids=anchor_entity_ids,
+            domains_to_query=domains_to_query,
             limit=limit,
             include_proposed=include_proposed,
         ),
