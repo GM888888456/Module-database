@@ -51,14 +51,7 @@ Common read scopes:
 - data:read:proposed — explicitly permits proposed candidates.
 
 For `POST /v1/memory/retrieve`, every request must include `owner_entity_id`. PRIVATE scope uses that UUID as the sole owner anchor; GROUP scope uses it as the registered group UUID. The service applies the anchor and granted domain filters to FTS, vector, time and timeline paths. The unscoped entity-discovery path is skipped for owner/domain-scoped callers. A token without at least one `data:read:domain:NAME` scope (or `data:read:all`) fails closed.
-- data:read:domain:NAME — grants retrieval for one domain.
-- data:read:all — grants retrieval across all domains.
-- data:read:private — additionally permits PRIVATE records.
-- data:read:relationship — additionally permits RELATIONSHIP records.
-- data:read:group — additionally permits GROUP records.
-- data:read:proposed — explicitly permits proposed candidates.
-
-The context request may include an explicit `visibility` filter and a `scope_type`. The API rejects any requested visibility not granted to the caller; it never treats a request filter as an authorization grant. Private retrieval uses `scope_type=PRIVATE` and the owner entity in `entity_ids`. Group retrieval must use `scope_type=GROUP` plus the registered group UUID in `scope_entity_id`; the server ignores `entity_ids` for group scope and anchors only to that group entity. Request only `GROUP` and `PUBLIC` in group scope. Never include the bot owner entity as a group anchor: entity matching is overlap-based, so doing so would make memories from other groups match. Private retrieval must not request `GROUP` visibility.
+`POST /v1/context/retrieve` is the conversation-context engine (conversation ID, recent turns, summaries and provenance). It is not a substitute for canonical long-term memory retrieval. Use `POST /v1/memory/retrieve` for the owner-anchored memory library.
 
 Common write scopes:
 - data:write:life_history domain access uses data:write:timeline plus data:write:domain:life_history; USER_CONFIRMED coverage additionally requires data:verify:domain:life_history and data:confirm:user.
