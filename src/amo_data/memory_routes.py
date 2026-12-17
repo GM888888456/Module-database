@@ -15,7 +15,7 @@ from __future__ import annotations
 import dataclasses
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from amo_data.auth import Principal, require_scope
@@ -110,17 +110,19 @@ async def retrieve(
     started = time.perf_counter()
     outcome = "success"
     res = None
+    scope_type = request.scope_type.upper()
+    if scope_type not in {"PRIVATE", "GROUP"}:
+        raise HTTPException(status_code=422, detail="unsupported_retrieval_scope")
+    if not request.owner_entity_id:
+        raise HTTPException(status_code=422, detail="owner_entity_id_required")
     try:
         async with database.connection() as conn:
             res = await memory_retrieval.autonomous_recall(
                 request.query,
                 principal,
-                scope_type=request.scope_type,
-                scope_entity_id=(
-                    request.owner_entity_id
-                    if request.scope_type.upper() == "GROUP"
-                    else None
-                ),
+                scope_type=scope_type,
+                scope_entity_id=request.owner_entity_id if scope_type == "GROUP" else None,
+                entity_ids=[request.owner_entity_id] if scope_type == "PRIVATE" else None,
                 limit_per_path=request.limit,
                 conn=conn,
             )
