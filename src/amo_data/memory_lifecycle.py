@@ -1944,6 +1944,38 @@ async def maintain(
             )
             for row in coverage
         )
+
+        # 迁移 054 已给 memory_items / retrieval_documents 增加
+        # embedding_status + indexed_at；现在把这两条核心记忆索引链纳入巡检。
+        memory_index_rows = await conn.fetch(
+            """
+            SELECT 'memory_items' AS __table__, id::text AS id,
+                   embedding_status, indexed_at, updated_at
+            FROM memory_items
+            WHERE deleted_at IS NULL AND (
+                embedding_status = 'FAILED'
+                OR (embedding_status = 'PROCESSING' AND updated_at < now() - interval '10 minutes')
+                OR (embedding_status = 'PENDING' AND updated_at < now() - interval '1 hour')
+                OR (embedding_status = 'COMPLETED' AND
+                    (indexed_at IS NULL OR indexed_at < updated_at - interval '2 minutes'))
+            )
+            UNION ALL
+            SELECT 'retrieval_documents' AS __table__, id::text AS id,
+                   embedding_status, indexed_at, updated_at
+            FROM retrieval_documents
+            WHERE
+                embedding_status = 'FAILED'
+                OR (embedding_status = 'PROCESSING' AND updated_at < now() - interval '10 minutes')
+                OR (embedding_status = 'PENDING' AND updated_at < now() - interval '1 hour')
+                OR (embedding_status = 'COMPLETED' AND
+                    (indexed_at IS NULL OR indexed_at < updated_at - interval '2 minutes'))
+            LIMIT $1
+            """,
+            sample_size,
+        )
+        out.extend(check_memory_embedding_health(
+            [dict(row) for row in memory_index_rows], now=moment
+        ))
         return out
 
     # 7. stale projects (company units without recent records).
