@@ -174,4 +174,4 @@ async def test_timeline_path_applies_domain_and_owner_predicates():
     )
     assert "t.domain = ANY($4::text[])" in conn.sql
     assert "t.participants && $5::uuid[]" in conn.sql
-    assert len(conn.args) == 8
+    assert len(conn.args) == 9
