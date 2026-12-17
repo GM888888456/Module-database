@@ -12,6 +12,7 @@ The API currently exposes 43 registered paths; the list below groups them. `GET 
 
 - GET /health/live, GET /health/ready, GET /
 - POST /v1/context/retrieve (supports optional life-stage, life-track, event-category and age-month filters)
+- POST /v1/memory/retrieve (autonomous hybrid recall; requires an owner/group entity anchor and domain-scoped read permissions)
 - POST /v1/entities, GET /v1/entities/resolve?canonical_name=...
 - POST /v1/facts
 - POST /v1/relationships
@@ -41,15 +42,16 @@ Write endpoints create GROWTH records only. Foundation data must be loaded throu
 Every token is attached to one principal. The principal identity and scopes come from the stored token hash, never from request JSON.
 
 Common read scopes:
-- data:read — enables the retrieval endpoint.
-- data:read:domain:NAME — grants retrieval for one domain.
-- data:read:all — grants retrieval across all domains.
-- data:read:private — additionally permits PRIVATE records.
+- data:read — enables retrieval endpoints.
+- data:read:domain:NAME — limits canonical memory retrieval to one domain namespace (dot-delimited child domains are included).
+- data:read:all — grants retrieval across all domains; reserve for explicitly trusted orchestrators.
+- data:read:private — permits PRIVATE records.
 - data:read:relationship — additionally permits RELATIONSHIP records.
 - data:read:group — additionally permits GROUP records.
 - data:read:proposed — explicitly permits proposed candidates.
 
-The context request may include an explicit `visibility` filter and a `scope_type`. The API rejects any requested visibility not granted to the caller; it never treats a request filter as an authorization grant. Private retrieval uses `scope_type=PRIVATE` and the owner entity in `entity_ids`. Group retrieval must use `scope_type=GROUP` plus the registered group UUID in `scope_entity_id`; the server ignores `entity_ids` for group scope and anchors only to that group entity. Request only `GROUP` and `PUBLIC` in group scope. Never include the bot owner entity as a group anchor: entity matching is overlap-based, so doing so would make memories from other groups match. Private retrieval must not request `GROUP` visibility.
+For `POST /v1/memory/retrieve`, every request must include `owner_entity_id`. PRIVATE scope uses that UUID as the sole owner anchor; GROUP scope uses it as the registered group UUID. The service applies the anchor and granted domain filters to FTS, vector, time and timeline paths. The unscoped entity-discovery path is skipped for owner/domain-scoped callers. A token without at least one `data:read:domain:NAME` scope (or `data:read:all`) fails closed.
+`POST /v1/context/retrieve` is the conversation-context engine (conversation ID, recent turns, summaries and provenance). It is not a substitute for canonical long-term memory retrieval. Use `POST /v1/memory/retrieve` for the owner-anchored memory library.
 
 Common write scopes:
 - data:write:life_history domain access uses data:write:timeline plus data:write:domain:life_history; USER_CONFIRMED coverage additionally requires data:verify:domain:life_history and data:confirm:user.
@@ -138,7 +140,7 @@ Changing a schedule updates the database record. No code change or plugin restar
 
 The shared Python SDK is in sdk/python. From a plugin deployment that can access this private repository, install the subdirectory package using the organization's GitHub authentication mechanism:
 
-    pip install "git+https://github.com/GM888888456/DeepSeek_Harness_Amo_data.git#subdirectory=sdk/python"
+    pip install "git+https://github.com/GM888888456/Module-database.git#subdirectory=sdk/python"
 
 Do not embed a personal access token in the dependency URL or requirements file. Use the deployment's secret manager or GitHub App credential flow. The SDK uses HTTP only; it never imports asyncpg or connects to PostgreSQL.
 

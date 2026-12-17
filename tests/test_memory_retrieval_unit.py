@@ -827,7 +827,7 @@ async def test_hybrid_retrieve_parallel_without_injected_conn_uses_pool():
 
     principal = Principal(
         id=uuid4(), code="t", principal_type="PLUGIN",
-        scopes=frozenset({"data:read", "data:read:private"}),
+        scopes=frozenset({"data:read", "data:read:private", "data:read:domain:life_history"}),
     )
     inflight = {"now": 0, "max": 0}
 

@@ -55,6 +55,26 @@ class AmoDataClient:
     async def retrieve_context(self, **query: Any) -> dict[str, Any]:
         return await self._request("POST", "/v1/context/retrieve", json=query)
 
+    async def retrieve_memory(
+        self,
+        query: str,
+        owner_entity_id: str,
+        *,
+        scope_type: str = "PRIVATE",
+        limit: int = 20,
+    ) -> dict[str, Any]:
+        """Scoped autonomous recall with mandatory owner/group entity anchoring."""
+        return await self._request(
+            "POST",
+            "/v1/memory/retrieve",
+            json={
+                "query": query,
+                "owner_entity_id": owner_entity_id,
+                "scope_type": scope_type,
+                "limit": limit,
+            },
+        )
+
     async def persona_traits(
         self, subject_id: str, *, key_prefix: str = "", domain: str = ""
     ) -> list[dict[str, Any]]:

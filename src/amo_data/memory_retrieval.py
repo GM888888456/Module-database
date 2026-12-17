@@ -785,11 +785,11 @@ def _resolve_visibility(principal: Principal, scope_type: str = "PRIVATE") -> li
 
 
 def _resolve_anchor_entity_ids(
-    scope_type: str, scope_entity_id: Any
+    scope_type: str, scope_entity_id: Any, entity_ids: Sequence[Any] | None = None
 ) -> list[Any]:
-    """复用 permissions.resolve_retrieval_entity_ids（GROUP 只锚定群实体）。"""
+    """PRIVATE 以 owner 实体锚定；GROUP 只锚定群实体。"""
     try:
-        return resolve_retrieval_entity_ids(scope_type, scope_entity_id, None)
+        return resolve_retrieval_entity_ids(scope_type, scope_entity_id, entity_ids)
     except Exception as exc:
         detail = getattr(exc, "detail", None) or str(exc)
         raise PermissionDenied(f"scope:{detail}") from exc
@@ -805,7 +805,7 @@ def _domains_for_principal(principal: Principal) -> tuple[list[str] | None, str 
         if scope.startswith("data:read:domain:")
     }
     if not allowed_domains:
-        return None, "read_domain_scope_required"
+        raise PermissionDenied("read_domain_scope_required")
     return sorted(allowed_domains), None
 
 
@@ -963,6 +963,8 @@ async def _vector_path(
     parsed: ParsedQuery,
     *,
     allowed_visibility: list[str],
+    anchor_entity_ids: Sequence[Any] = (),
+    domains_to_query: list[str] | None = None,
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
@@ -981,14 +983,21 @@ async def _vector_path(
     ]
     if not include_proposed:
         conditions.append("coalesce(v.new_status, d.verification) <> 'PROPOSED'")
-    args: list[Any] = [allowed_visibility, query_vector, limit]  # $1, $2, $3
+    args: list[Any] = [allowed_visibility, query_vector]
+    if domains_to_query:
+        conditions.append(_DOMAIN_CONDITION.format(n=len(args) + 1))
+        args.append(domains_to_query)
+    if anchor_entity_ids:
+        conditions.append(f"d.entity_ids && ${len(args) + 1}::uuid[]")
+        args.append(list(anchor_entity_ids))
+    args.append(limit)
     sql = f"""
         SELECT {_DOC_COLUMNS}
         FROM retrieval_documents d
         {_VERIFICATION_JOIN}
         WHERE {' AND '.join(conditions)}
         ORDER BY d.embedding <=> $2::vector
-        LIMIT $3
+        LIMIT ${len(args)}
     """
     rows = await conn.fetch(sql, *args)
     return RouteResult("vector", "ok", None, [_row_to_candidate(row, "vector") for row in rows])
@@ -999,11 +1008,14 @@ async def _entity_path(
     parsed: ParsedQuery,
     *,
     allowed_visibility: list[str],
+    anchor_entity_ids: Sequence[Any] = (),
+    domains_to_query: list[str] | None = None,
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
-    """实体关系路：问题中的实体名 → entities 解析（含 pg_trgm 模糊匹配）→
-    实体本身（证据类型 ENTITY）＋ 锚定文档 ＋ ACTIVE 关系。"""
+    """实体关系路；有主体或域限制时跳过未实现完整过滤的实体发现路径。"""
+    if anchor_entity_ids or domains_to_query is not None:
+        return RouteResult("entity", "skipped", "entity_path_requires_scoped_entity_resolution", [])
     names = [name for name in (parsed.entities or ()) if name]
     if not names:
         return RouteResult("entity", "skipped", "no_entities_in_query", [])
@@ -1115,10 +1127,12 @@ async def _time_path(
     parsed: ParsedQuery,
     *,
     allowed_visibility: list[str],
+    anchor_entity_ids: Sequence[Any] = (),
+    domains_to_query: list[str] | None = None,
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
-    """时间路：问题含时间窗时，按有效期交叠 + 词面弱匹配召回，按时间邻近排序。"""
+    """时间路：时间窗 + 词面弱匹配；owner/group 与域范围均须匹配。"""
     if parsed.time_from is None or parsed.time_to is None:
         return RouteResult("time", "skipped", "no_time_expression", [])
 
@@ -1126,16 +1140,9 @@ async def _time_path(
     like_clauses = " OR ".join(
         f"(d.title ILIKE ${i + 2} OR d.body ILIKE ${i + 2})" for i in range(len(tokens))
     )
-    time_to_arg = len(tokens) + 2
-    time_from_arg = len(tokens) + 3
-    midpoint_arg = len(tokens) + 4
-    limit_arg = len(tokens) + 5
-
     conditions = [
         "d.visibility = ANY($1::text[])",
         "coalesce(v.new_status, d.verification) NOT IN ('REJECTED','SUPERSEDED')",
-        f"(d.valid_from IS NULL OR d.valid_from <= ${time_to_arg})",
-        f"(d.valid_to IS NULL OR d.valid_to >= ${time_from_arg})",
     ]
     if not include_proposed:
         conditions.append("coalesce(v.new_status, d.verification) <> 'PROPOSED'")
@@ -1144,8 +1151,25 @@ async def _time_path(
 
     args: list[Any] = [allowed_visibility]
     args.extend(f"%{token}%" for token in tokens)
-    args.extend([parsed.time_to, parsed.time_from, parsed.time_from + (parsed.time_to - parsed.time_from) / 2])
+    if domains_to_query:
+        conditions.append(_DOMAIN_CONDITION.format(n=len(args) + 1))
+        args.append(domains_to_query)
+    if anchor_entity_ids:
+        conditions.append(f"d.entity_ids && ${len(args) + 1}::uuid[]")
+        args.append(list(anchor_entity_ids))
+
+    time_to_arg = len(args) + 1
+    args.append(parsed.time_to)
+    time_from_arg = len(args) + 1
+    args.append(parsed.time_from)
+    midpoint_arg = len(args) + 1
+    args.append(parsed.time_from + (parsed.time_to - parsed.time_from) / 2)
+    limit_arg = len(args) + 1
     args.append(limit)
+    conditions.extend([
+        f"(d.valid_from IS NULL OR d.valid_from <= ${time_to_arg})",
+        f"(d.valid_to IS NULL OR d.valid_to >= ${time_from_arg})",
+    ])
     sql = f"""
         SELECT {_DOC_COLUMNS}
         FROM retrieval_documents d
@@ -1165,12 +1189,12 @@ async def _timeline_path(
     parsed: ParsedQuery,
     *,
     allowed_visibility: list[str],
+    anchor_entity_ids: Sequence[Any] = (),
+    domains_to_query: list[str] | None = None,
     limit: int,
     include_proposed: bool,
 ) -> RouteResult:
-    """情景时间线路（独立证据源 TIMELINE_EVENT）：timeline_events 携带时间精度
-    （start_at/end_at/precision/time_label），且覆盖尚未镜像进 retrieval_documents
-    的事件；与镜像行经 dedup_key 在 RRF 融合时合并去重。"""
+    """情景时间线；owner/group 与域范围均须匹配。"""
     tokens = (parsed.content_tokens or parsed.tokens)[:6]
     if not tokens:
         return RouteResult("timeline", "skipped", "no_tokens", [])
@@ -1185,7 +1209,13 @@ async def _timeline_path(
     ]
     args: list[Any] = [allowed_visibility]
     args.extend(f"%{token}%" for token in tokens)
-    next_arg = len(tokens) + 2
+    if domains_to_query:
+        conditions.append(_DOMAIN_CONDITION.format(n=len(args) + 1).replace("d.domain", "t.domain"))
+        args.append(domains_to_query)
+    if anchor_entity_ids:
+        conditions.append(f"t.participants && ${len(args) + 1}::uuid[]")
+        args.append(list(anchor_entity_ids))
+    next_arg = len(args) + 1
     if parsed.time_from is not None:
         conditions.append(f"(t.end_at IS NULL OR t.end_at >= ${next_arg})")
         args.append(parsed.time_from)
@@ -1253,6 +1283,7 @@ async def hybrid_retrieve(
     include_proposed: bool = False,
     scope_type: str = "PRIVATE",
     scope_entity_id: Any = None,
+    entity_ids: Sequence[Any] | None = None,
     conn: Any = None,
 ) -> HybridResult:
     """§2.5 第 3 步：并行多路召回。任一路失败/降级不影响其他路（error/skipped 记录在案）。
@@ -1260,7 +1291,7 @@ async def hybrid_retrieve(
     ``conn`` 可注入（测试/复用连接）；缺省从 ``database`` 连接池按路取连接并行执行。
     """
     allowed_visibility = _resolve_visibility(principal, scope_type)
-    anchor_entity_ids = _resolve_anchor_entity_ids(scope_type, scope_entity_id)
+    anchor_entity_ids = _resolve_anchor_entity_ids(scope_type, scope_entity_id, entity_ids)
     domains_to_query, domain_scope_error = _domains_for_principal(principal)
 
     # 注入单连接（如 /v1/memory/retrieve 路由复用同一连接）时，asyncpg 不允许
@@ -1297,24 +1328,32 @@ async def hybrid_retrieve(
         _guarded(
             "vector", _vector_path, parsed,
             allowed_visibility=allowed_visibility,
+            anchor_entity_ids=anchor_entity_ids,
+            domains_to_query=domains_to_query,
             limit=limit,
             include_proposed=include_proposed,
         ),
         _guarded(
             "entity", _entity_path, parsed,
             allowed_visibility=allowed_visibility,
+            anchor_entity_ids=anchor_entity_ids,
+            domains_to_query=domains_to_query,
             limit=limit,
             include_proposed=include_proposed,
         ),
         _guarded(
             "time", _time_path, parsed,
             allowed_visibility=allowed_visibility,
+            anchor_entity_ids=anchor_entity_ids,
+            domains_to_query=domains_to_query,
             limit=limit,
             include_proposed=include_proposed,
         ),
         _guarded(
             "timeline", _timeline_path, parsed,
             allowed_visibility=allowed_visibility,
+            anchor_entity_ids=anchor_entity_ids,
+            domains_to_query=domains_to_query,
             limit=limit,
             include_proposed=include_proposed,
         ),
@@ -2030,6 +2069,7 @@ async def autonomous_recall(
     known_entities: Sequence[str] = (),
     scope_type: str = "PRIVATE",
     scope_entity_id: Any = None,
+    entity_ids: Sequence[Any] | None = None,
     now: datetime | None = None,
     conn: Any = None,
 ) -> AutonomousRecallResult:
@@ -2056,6 +2096,7 @@ async def autonomous_recall(
             include_proposed=include_proposed,
             scope_type=scope_type,
             scope_entity_id=scope_entity_id,
+            entity_ids=entity_ids,
             conn=conn,
         )
         path_stats = hybrid.path_stats()
