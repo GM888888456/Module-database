@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feature/shen-xinmo-world-model-cognition]
+    branches: [main, feature/shen-xinmo-world-model-cognition, fix/external-memory-bridge-20261217]
   pull_request:
 
 jobs:
