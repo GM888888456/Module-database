@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import dataclasses
 from typing import Annotated, Any
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -46,7 +47,7 @@ class EventIngestRequest(BaseModel):
 
 class RetrieveRequest(BaseModel):
     query: str = Field(min_length=1, max_length=4000)
-    owner_entity_id: str | None = None
+    owner_entity_id: UUID | None = None
     scope_type: str = "PRIVATE"
     limit: int = Field(default=20, ge=1, le=50)
 
