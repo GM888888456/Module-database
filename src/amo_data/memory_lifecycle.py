@@ -77,6 +77,7 @@ __all__ = [
     "check_low_confidence",
     "check_index_lag",
     "check_embedding_failures",
+    "check_memory_embedding_health",
     "check_stale_projects",
     "check_system_health",
     "build_maintenance_report",
@@ -1041,6 +1042,78 @@ def check_index_lag(
                     "优先重建该文档索引；检查 embedding 队列是否积压",
                 )
             )
+    return findings
+
+
+def check_memory_embedding_health(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    now: datetime | None = None,
+    pending_after_seconds: float = 3600.0,
+    processing_after_seconds: float = 600.0,
+    max_index_lag_seconds: float = 120.0,
+) -> list[MaintenanceFinding]:
+    """Inspect embedding lifecycle for canonical memory and retrieval projections.
+
+    PENDING is informational only after one hour (FTS remains available);
+    PROCESSING older than ten minutes, FAILED, or a completed-but-unindexed
+    record is actionable. A completed vector is stale only when it trails the
+    source row's updated_at, not merely because the source itself is old.
+    """
+    moment = now or datetime.now(timezone.utc)
+    findings: list[MaintenanceFinding] = []
+    for record in records:
+        status = str(record.get("embedding_status") or "").upper()
+        table = str(record.get("__table__") or "memory_items")
+        record_id = _as_str(record.get("id"))
+        updated_at = record.get("updated_at")
+        indexed_at = record.get("indexed_at")
+
+        def _aware(value: Any) -> datetime | None:
+            if value is None:
+                return None
+            if not isinstance(value, datetime):
+                try:
+                    value = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+                except (TypeError, ValueError):
+                    return None
+            return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value
+
+        updated = _aware(updated_at)
+        indexed = _aware(indexed_at)
+        age = (moment - updated).total_seconds() if updated else 0.0
+
+        if status == "FAILED":
+            findings.append(_finding(
+                "EMBEDDING_FAILURE", "WARN", table, record_id,
+                f"{table} 记录 {record_id} 的 embedding 失败",
+                "按指数退避重试；连续失败进入死信并告警，不静默丢弃",
+            ))
+        elif status == "COMPLETED" and indexed is None:
+            findings.append(_finding(
+                "UNINDEXED", "WARN", table, record_id,
+                f"{table} 记录 {record_id} 标记为 COMPLETED，但 indexed_at 为空",
+                "修复索引回写并重新核对向量覆盖；FTS 召回仍可用",
+            ))
+        elif status == "COMPLETED" and updated and indexed and (updated - indexed).total_seconds() > max_index_lag_seconds:
+            lag = (updated - indexed).total_seconds()
+            findings.append(_finding(
+                "INDEX_LAG", "WARN", table, record_id,
+                f"{table} 记录 {record_id} 的向量索引落后源记录 {lag:.0f}s",
+                "仅重建该记录的向量索引；保留原始记忆与来源链",
+            ))
+        elif status == "PROCESSING" and age > processing_after_seconds:
+            findings.append(_finding(
+                "INDEX_LAG", "WARN", table, record_id,
+                f"{table} 记录 {record_id} embedding 已处理 {age:.0f}s 仍未完成",
+                "检查 worker 心跳与任务租约；超时任务进入可重试队列",
+            ))
+        elif status == "PENDING" and age > pending_after_seconds:
+            findings.append(_finding(
+                "INDEX_LAG", "INFO", table, record_id,
+                f"{table} 记录 {record_id} embedding 等待 {age:.0f}s（FTS 仍可用）",
+                "检查可选向量索引队列；不阻断全文检索",
+            ))
     return findings
 
 
