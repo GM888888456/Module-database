@@ -55,4 +55,4 @@ def test_lingshu_router_always_keeps_user_baseline_and_adds_relevant_domains():
     assert "user" in domains
     assert "episodic" in domains
     assert "project" in domains
-    assert "reference" in domains
+    assert "domain" in domains
