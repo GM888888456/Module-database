@@ -86,3 +86,92 @@ async def test_entity_discovery_is_skipped_when_owner_or_domain_scoped():
     )
     assert result.status == "skipped"
     assert result.reason == "entity_path_requires_scoped_entity_resolution"
+
+
+class _CaptureConn:
+    def __init__(self):
+        self.sql = ""
+        self.args = ()
+
+    async def fetch(self, sql, *args):
+        self.sql = sql
+        self.args = args
+        return []
+
+
+@pytest.mark.asyncio
+async def test_vector_path_applies_domain_and_owner_predicates(monkeypatch):
+    conn = _CaptureConn()
+    monkeypatch.setattr(retrieval, "_retrieval_has_embedding_column", _async_true)
+    monkeypatch.setattr(retrieval, "_encode_query_vector", lambda _text: [0.0] * 4)
+    await retrieval._vector_path(
+        conn,
+        retrieval.parse_query("finance loan"),
+        allowed_visibility=["PRIVATE"],
+        domains_to_query=["module.finance"],
+        anchor_entity_ids=[uuid4()],
+        limit=5,
+        include_proposed=False,
+    )
+    assert "d.domain = ANY($3::text[])" in conn.sql
+    assert "d.entity_ids && $4::uuid[]" in conn.sql
+    assert conn.args[2] == ["module.finance"]
+    assert len(conn.args) == 5
+
+
+async def _async_true(*_args, **_kwargs):
+    return True
+
+
+@pytest.mark.asyncio
+async def test_time_path_applies_domain_and_owner_predicates():
+    from datetime import timedelta
+
+    now = datetime.now(timezone.utc)
+    parsed = retrieval.ParsedQuery(
+        raw_text="finance loan",
+        tokens=["finance", "loan"],
+        content_tokens=["finance", "loan"],
+        time_from=now - timedelta(days=2),
+        time_to=now,
+    )
+    conn = _CaptureConn()
+    await retrieval._time_path(
+        conn,
+        parsed,
+        allowed_visibility=["PRIVATE"],
+        domains_to_query=["module.finance"],
+        anchor_entity_ids=[uuid4()],
+        limit=5,
+        include_proposed=False,
+    )
+    assert "d.domain = ANY($4::text[])" in conn.sql
+    assert "d.entity_ids && $5::uuid[]" in conn.sql
+    assert len(conn.args) == 9
+
+
+@pytest.mark.asyncio
+async def test_timeline_path_applies_domain_and_owner_predicates():
+    from datetime import timedelta
+
+    now = datetime.now(timezone.utc)
+    parsed = retrieval.ParsedQuery(
+        raw_text="finance loan",
+        tokens=["finance", "loan"],
+        content_tokens=["finance", "loan"],
+        time_from=now - timedelta(days=2),
+        time_to=now,
+    )
+    conn = _CaptureConn()
+    await retrieval._timeline_path(
+        conn,
+        parsed,
+        allowed_visibility=["PRIVATE"],
+        domains_to_query=["module.finance"],
+        anchor_entity_ids=[uuid4()],
+        limit=5,
+        include_proposed=False,
+    )
+    assert "t.domain = ANY($4::text[])" in conn.sql
+    assert "t.participants && $5::uuid[]" in conn.sql
+    assert len(conn.args) == 8
